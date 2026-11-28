@@ -819,4 +819,340 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
       a: 'No. Carlos Uzcategui (Florida Licensed Realtor® SL705771, licenciado desde 2001) prepara cada revisión en español e inglés de forma confidencial y sin obligación de firmar contrato de listado ni garantía de precio o plazo.',
     },
   ],
+  'beyond-offer-price-south-florida-representation-2026': [
+    {
+      q: 'Why is the highest offer not always the strongest executable offer for a South Florida seller?',
+      a: 'Contract structure around price — financing reliability, escrow deposit size, inspection timelines, credits, and closing flexibility — often determines whether a contract actually closes cleanly and protects the seller’s net proceeds.',
+    },
+    {
+      q: 'What negotiations commonly happen after a South Florida contract is signed?',
+      a: 'Post-contract discussions frequently arise around inspection findings, insurance and insurability reviews, appraisal outcomes, association approvals, and closing possession schedules.',
+    },
+    {
+      q: 'How do Homestead, Section 121, and Section 1031 timelines affect real estate planning?',
+      a: 'Residency timing, occupancy windows, and exchange rules must be coordinated with a qualified CPA or real estate attorney before closing so the transaction sequence supports eligibility requirements.',
+    },
+  ],
+  'firpta-withholding-foreign-seller-south-florida-2026': [
+    {
+      q: 'Is FIRPTA withholding an extra tax on a non-resident seller’s profit?',
+      a: 'No. FIRPTA withholding is a federal advance collection calculated on the amount realized — typically the gross sale price — rather than the gain, with the final tax determined separately when a U.S. return is filed.',
+    },
+    {
+      q: 'What is the standard FIRPTA withholding rate and when can it be reduced?',
+      a: 'The default IRS rate is 15 percent of the amount realized, with narrower residential-use exceptions or a pre-closing Withholding Certificate process when expected actual tax is materially lower.',
+    },
+    {
+      q: 'What should a foreign owner prepare before listing a South Florida property?',
+      a: 'Confirm tax classification with a CPA early, prepare ITIN and closing documentation well ahead of contract deadlines, and align buyer timelines before going live on the MLS.',
+    },
+  ],
+  'florida-amendment-3-property-tax-investors-landlords-2027': [
+    {
+      q: 'What does Florida Amendment 3 change for non-homestead property owners starting in 2027?',
+      a: 'Approved by voters on November 3, 2026 and effective January 1, 2027, Amendment 3 lowers the annual assessment-growth limit for qualifying non-homestead property such as rentals and second homes from 10% to 5%.',
+    },
+    {
+      q: 'Does a seller’s existing 5% or 10% assessment cap transfer to a buyer on acquisition?',
+      a: 'No. Under Florida reassessment rules, a qualifying change of ownership or control generally resets the property’s assessed value to just value on the following tax roll, so buyers should underwrite on post-sale tax assumptions.',
+    },
+    {
+      q: 'How can renovations affect non-homestead property tax assessments in South Florida?',
+      a: 'Depending on property category and local rules, qualifying additions and improvements can enter the tax roll at just value on the next assessment cycle, making parcel-specific confirmation with the county property appraiser important.',
+    },
+  ],
+  'highest-price-buyer-agent-network-south-florida-2026': [
+    {
+      q: 'Why do buyer agents play a decisive role in achieving top sale price in South Florida?',
+      a: 'Many relocation, move-up, and international buyers who pay strong prices rely on a trusted buyer agent to identify and validate properties rather than browsing portals alone.',
+    },
+    {
+      q: 'What distribution channels does an eligible Miami MLS listing access?',
+      a: 'Eligible properties enter the daily working ecosystem of 93,000 Miami and South Florida REALTORS® member agents and approved syndication across 200+ global portals in 19 languages, 260+ U.S. MLSs via RPR, and 437+ international agreements.',
+    },
+    {
+      q: 'Does broader MLS exposure guarantee a specific sale price or timeline?',
+      a: 'No. Broad MLS and brokerage reach increases qualified buyer-agent discovery and competitive leverage, while final outcome always depends on pricing discipline, property condition, terms, and negotiation.',
+    },
+  ],
+  'insurability-roof-wind-mitigation-south-florida-sale-2026': [
+    {
+      q: 'Why do insurance issues frequently reprice South Florida sales late in escrow?',
+      a: 'Buyers often apply for homeowners insurance after inspections and appraisals are complete; undocumented roof age or missing wind-mitigation credits can trigger unexpected carrier quotes and late credit requests.',
+    },
+    {
+      q: 'What property documentation should sellers assemble before listing for underwriting clarity?',
+      a: 'Collect closed municipal roof permits, final inspection records, four-point electrical/plumbing/HVAC details, and a uniform wind mitigation inspection where applicable.',
+    },
+    {
+      q: 'How does insurability work differently when selling a South Florida condominium?',
+      a: 'For condos, underwriting focuses heavily on the association’s master policy, deductible structure, structural inspection compliance, and reserve funding status alongside unit-level systems.',
+    },
+  ],
+  'international-luxury-properties-miami-buyer-agents-global-desk': [
+    {
+      q: 'What does the Miami Global Desk do for international property owners and agencies?',
+      a: 'Directed by Carlos Uzcategui (Florida Licensed Realtor® SL705771) within United Realty Group, the Global Desk provides a structured U.S. brokerage activation and buyer-agent cooperation layer while the local international agency retains its local mandate.',
+    },
+    {
+      q: 'Does the Global Desk replace the local agency or provide foreign brokerage licensing?',
+      a: 'No. Carlos Uzcategui holds a Florida real estate license only and does not replace local Spanish or international brokerage mandates; each jurisdiction’s licensed professionals handle local showings and local closing execution.',
+    },
+    {
+      q: 'Are acceptance, MLS placement, buyers, or pricing guaranteed through the Global Desk?',
+      a: 'No. Inventory is reviewed selectively, compensation and cooperation terms are documented property by property in writing, and no buyers, placement, price, or closing timeline are guaranteed.',
+    },
+  ],
+  'miami-listing-desk-spanish-prime-real-estate': [
+    {
+      q: 'Why should Spanish luxury agencies and developers position prime inventory in Miami’s brokerage ecosystem?',
+      a: 'Affluent U.S. and Latin American buyers evaluating Madrid, Marbella, or Mallorca frequently make decisions alongside an established Florida real estate advisor rather than contacting an overseas portal unassisted.',
+    },
+    {
+      q: 'How does the Miami Listing Desk make Spanish properties agent-ready for South Florida buyer agents?',
+      a: 'The Desk prepares agent-facing presentation materials, verified brokerage cooperation terms, and clear buyer-registration protection so Florida agents within United Realty Group and Miami and South Florida REALTORS® can introduce qualified inventory professionally.',
+    },
+    {
+      q: 'How are compensation and regulatory boundaries handled between Spain and Florida?',
+      a: 'Compensation and referral structures are property-specific and agreed in writing subject to applicable laws, brokerage approval, and MLS policies, with Carlos Uzcategui operating strictly under Florida license SL705771.',
+    },
+  ],
+  'mortgage-rate-lock-in-south-florida-sellers-2026': [
+    {
+      q: 'Does a 7.18% national mortgage rate determine what a South Florida home is worth?',
+      a: 'No. National mortgage rates provide financing context, while an individual property’s value is set by current competing inventory, recent closed comparables, condition, insurability, and buyer demand in its submarket.',
+    },
+    {
+      q: 'Why should locked-in homeowners calculate both net proceeds and replacement monthly cost before listing?',
+      a: 'Selling at a favorable price can still squeeze household cash flow if a replacement mortgage creates a large payment jump; modeling net equity alongside replacement PITI, taxes, insurance, and HOA fees clarifies the full move.',
+    },
+    {
+      q: 'What three decisions should a move-up seller review before choosing a listing date?',
+      a: 'Establish usable net cash after closing expenses, model replacement-property financing or cash scenarios, and evaluate submarket inventory competition and days-to-contract before launching on the MLS.',
+    },
+  ],
+  'selling-aventura-florida-2026': [
+    {
+      q: 'What variables drive condo pricing differences across Aventura buildings?',
+      a: 'In Aventura, pricing varies materially by building financial health, structural certification status, floor height, stack orientation, exposure, and whether a tower sits along the Williams Island or Turnberry waterfront corridor.',
+    },
+    {
+      q: 'Why do the first 30 days on market carry added weight for Aventura condominiums?',
+      a: 'Because towers often feature multiple similar floor plans, overpricing on launch invites buyers to compare competing units in the same line and weakens leverage as days on market climb.',
+    },
+    {
+      q: 'How does Miami MLS distribution support Aventura luxury condo sellers?',
+      a: 'Eligible Aventura listings enter the daily workflow of 93,000 Miami and South Florida REALTORS® members with approved syndication to 200+ global portals in 19 languages and 437+ international agreements to reach domestic and international buyers.',
+    },
+  ],
+  'selling-boca-raton-home-2026': [
+    {
+      q: 'How do gated and country club memberships affect selling a home in Boca Raton?',
+      a: 'Many Boca Raton communities carry mandatory equity contributions, annual dues, transfer fees, or waitlist rules that directly influence buyer qualification and net-cost comparisons, so early disclosure is essential.',
+    },
+    {
+      q: 'Who comprises the primary buyer pool for Boca Raton homes?',
+      a: 'Domestic relocation buyers from the Northeast, Midwest, and California make up a major share of demand, and they typically conduct thorough inspection, wind-mitigation, four-point insurance, and pool reviews.',
+    },
+    {
+      q: 'Why does comparable analysis in Boca Raton need to stay hyperlocal?',
+      a: 'With prices spanning townhomes around $400,000 to $10M+ coastal estates, lot orientation, school zone, renovation quality, and community amenities prevent citywide averages from pricing a home accurately.',
+    },
+  ],
+  'selling-coral-springs-home-2026': [
+    {
+      q: 'How do Broward County school boundaries influence Coral Springs home demand?',
+      a: 'In Coral Springs, assigned A-rated school zones act as a primary filter for move-up and relocating families, creating measurable demand and pricing differences between adjacent subdivisions.',
+    },
+    {
+      q: 'What community documentation matters most to Coral Springs buyers and lenders?',
+      a: 'Clearly presenting HOA rules, monthly fees, reserve status, and rental or architectural restrictions in communities like Heron Bay or Eagle Trace helps buyer agents qualify clients early.',
+    },
+    {
+      q: 'How should a Coral Springs seller price for the initial launch window?',
+      a: 'Calibrate asking price against recent closed comparables in the exact school zone and community tier rather than citywide averages so buyer-agent traffic concentrates during the first weeks.',
+    },
+  ],
+  'selling-downtown-miami-condo-2026': [
+    {
+      q: 'Why does building financial health weigh so heavily on Downtown Miami condo sales?',
+      a: 'Florida milestone inspections and structural reserve mandates make HOA budgets, reserve balances, special assessments, and investor-vs-owner ratios decisive for buyer financing and underwriting.',
+    },
+    {
+      q: 'How does transit proximity such as Brightline affect Downtown Miami condo demand?',
+      a: 'Walkability to MiamiCentral Brightline, Brickell, and the arts corridor adds distinct utility for urban professionals commuting regionally, separating transit-accessible towers from car-dependent stock.',
+    },
+    {
+      q: 'What closing costs should a Downtown Miami condo seller review before pricing?',
+      a: 'Factor in prorated monthly HOA dues, association transfer or estoppel fees, documentary stamp taxes, mortgage payoffs, and negotiated credits before anchoring a target net figure.',
+    },
+  ],
+  'selling-hallandale-beach-condo-2026': [
+    {
+      q: 'How do oceanfront, Intracoastal, and inland Hallandale Beach condos differ in pricing?',
+      a: 'Values step sharply from direct oceanfront towers with beach access, to Intracoastal water-view residences, to inland buildings, requiring building- and view-specific MLS comparables.',
+    },
+    {
+      q: 'What building safety documents do Hallandale Beach condo buyers inspect early?',
+      a: 'With older coastal towers, buyers and lenders routinely scrutinize structural integrity studies, milestone inspection reports, reserve funding compliance, and any pending special assessments.',
+    },
+    {
+      q: 'Who are the main buyers for Hallandale Beach condominiums?',
+      a: 'Demand comes from seasonal Northeastern and Midwestern residents as well as international buyers reached through the 93,000-member Miami and South Florida REALTORS® MLS and global portal syndication.',
+    },
+  ],
+  'selling-kendall-home-2026': [
+    {
+      q: 'What features matter most to single-family homebuyers in Kendall?',
+      a: 'Kendall buyers prioritize school zone assignment, lot size, roof and HVAC age, impact windows, and practical commuting access without hidden deferred maintenance.',
+    },
+    {
+      q: 'Why does pre-listing preparation reduce inspection renegotiations in Kendall?',
+      a: 'Mid-market single-family buyers frequently rely on financed offers and detailed inspections, so resolving minor repairs, open permits, and four-point items beforehand protects contract stability.',
+    },
+    {
+      q: 'How critical are the first 30 days on market for a Kendall home?',
+      a: 'With buyers comparing multiple suburban choices across western Miami-Dade, launching aligned with recent 90-day closed comparables captures peak buyer-agent tour volume early.',
+    },
+  ],
+  'selling-north-miami-home-2026': [
+    {
+      q: 'What attracts buyers to North Miami residential neighborhoods?',
+      a: 'Relative entry value in Miami-Dade combined with proximity to the Biscayne Boulevard corridor, Midtown, the Design District, and coastal employment centers draws steady first-time and move-up demand.',
+    },
+    {
+      q: 'What due-diligence issues surface most often in older North Miami homes?',
+      a: 'Because much of the housing stock dates from the 1950s and 1960s CBS era, buyers focus closely on roof age, cast-iron or updated plumbing, electrical panels, and closed municipal permits.',
+    },
+    {
+      q: 'How can a North Miami seller position a renovated or vintage home effectively?',
+      a: 'Verify accurate square footage, document upgrades and permits clearly for buyer agents, and pair professional photography with MLS comps matched by construction era and condition.',
+    },
+  ],
+  'selling-plantation-home-2026': [
+    {
+      q: 'What property traits command premiums in Plantation single-family neighborhoods?',
+      a: 'Generous lot sizes, mature tree-canopied streets, usable yard or pool space, build quality, and documented roof and window updates strongly separate Plantation listings from denser subdivisions.',
+    },
+    {
+      q: 'Who is actively buying homes in Plantation in 2026?',
+      a: 'Plantation draws South Florida move-up families and relocating professionals seeking central Broward access between Fort Lauderdale and western corridors.',
+    },
+    {
+      q: 'How does United Realty Group’s headquarters presence benefit Plantation sellers?',
+      a: 'With United Realty Group headquartered in Plantation and operating 3,500+ agents across 19 Florida office locations plus 93,000 Miami and South Florida REALTORS® members, listings reach active Broward buyer agents promptly.',
+    },
+  ],
+  'selling-pompano-beach-home-2026': [
+    {
+      q: 'How does water-access classification drive pricing in Pompano Beach?',
+      a: 'Direct oceanfront residences, deep-water canals with no fixed bridges to the inlet, and canals with fixed bridges trade in completely separate tiers that cannot be priced from broad city averages.',
+    },
+    {
+      q: 'How has beachfront redevelopment influenced Pompano Beach residential interest?',
+      a: 'Ongoing municipal investment in Pompano Beach’s beachfront district, public walkways, and hospitality venues has broadened appeal among boating and coastal relocation buyers from the Northeast and Midwest.',
+    },
+    {
+      q: 'What should waterfront and condo sellers prepare before listing in Pompano Beach?',
+      a: 'Confirm seawall condition, dockage dimensions, bridge clearance if applicable, flood-zone documentation, and HOA or condo reserve details before buyer-agent showings begin.',
+    },
+  ],
+  'selling-sunny-isles-beach-condo-2026': [
+    {
+      q: 'Why does Sunny Isles Beach behave as a building-by-building condo market?',
+      a: 'Each Sunny Isles Beach tower carries distinct reserve levels, monthly assessments, amenity profiles, and exposure lines, meaning one building can turn inventory quickly while an adjacent tower holds higher supply.',
+    },
+    {
+      q: 'How does Florida Senate Bill 4-D affect Sunny Isles Beach condominium sellers?',
+      a: 'Condominium buildings of three stories or more must comply with structural integrity reserve studies and milestone inspection rules, making clean association financials central to buyer confidence.',
+    },
+    {
+      q: 'How should luxury oceanfront units above $2M or $5M be marketed in Sunny Isles Beach?',
+      a: 'Upper-tier residences require tailored presentation and Miami and South Florida REALTORS® global syndication across 200+ portals in 19 languages and 437+ international bilateral channels alongside domestic buyer-agent outreach.',
+    },
+  ],
+  'selling-sunrise-home-2026': [
+    {
+      q: 'How does proximity to Weston shape the buyer pool for Sunrise homes?',
+      a: 'Many buyers who start searching in Weston expand into adjacent Sunrise communities to balance square footage, commute access, and monthly HOA or purchase budgets.',
+    },
+    {
+      q: 'Which factors separate pricing across Sunrise residential subdivisions?',
+      a: 'Gated vs. non-gated entry, HOA amenities, proximity to western Broward corridors, lot configuration, and roof/impact-window age drive wide spreads across comparable Sunrise floor plans.',
+    },
+    {
+      q: 'What should Sunrise sellers highlight in MLS remarks and buyer-agent packets?',
+      a: 'Document community amenities, HOA fee coverage, school assignments, and mechanical or wind-mitigation updates alongside cross-market comparisons against neighboring western Broward sales.',
+    },
+  ],
+  'south-florida-april-2026-market-signal-home-sellers': [
+    {
+      q: 'Does lower inventory mean every South Florida seller can raise their asking price?',
+      a: 'No. While April 2026 MIAMI REALTORS® data showed tighter single-family supply and higher closed sales across Miami-Dade, Broward, and Palm Beach, final price still depends on neighborhood comps, condition, and terms.',
+    },
+    {
+      q: 'Why should sellers review strategy before launching onto the MLS?',
+      a: 'The opening launch window sets market perception; pricing calibration, condition preparation, photography, and buyer-agent terms should be aligned before the listing becomes public.',
+    },
+    {
+      q: 'How does MLS and brokerage distribution support a stronger listing launch?',
+      a: 'Eligible properties reach 93,000 Miami and South Florida REALTORS® members, 200+ global portals in 19 languages, 260+ U.S. MLSs via RPR, and 437+ international agreements without guaranteeing a specific price or timeline.',
+    },
+  ],
+  'spain-american-investors-2026': [
+    {
+      q: 'Was Spain’s proposed 100% tax on non-EU property purchases enacted into law?',
+      a: 'No. While a draft bill proposing higher taxation on non-resident, non-EU purchases was announced and submitted to parliament, it had not passed into law as reviewed in 2026; purchase taxes remain governed by regional ITP for resales or VAT plus AJD for new builds.',
+    },
+    {
+      q: 'How does Spanish rental income and capital gains tax affect U.S. investors differently?',
+      a: 'Non-EU/EEA non-residents generally face a 24% tax on gross rental income without expense deductions, while capital gains on sale are taxed at 19% under article 25.1.f, and U.S. taxpayers still report worldwide income subject to foreign tax credit rules.',
+    },
+    {
+      q: 'Can buying real estate in Spain still qualify for a Spanish Golden Visa in 2026?',
+      a: 'No. Spain abolished its real estate Golden Visa under Organic Law 1/2025, ceasing new applications on April 3, 2025, so acquisitions should be underwritten on fundamentals rather than residency-by-investment.',
+    },
+  ],
+  'weston-4-bedroom-single-family-market-june-2026': [
+    {
+      q: 'What did the June 2026 MLS snapshot show for 4-bedroom single-family homes in Weston?',
+      a: 'Bridge / Miami MLS data from May 3 through June 2, 2026 showed newly listed 4-bedroom active inventory spanning $689,999 to $2,749,000, a median closed sale price of $877,500, 32 median days on market, and 10 pending sales.',
+    },
+    {
+      q: 'Why is there a gap between active asking prices and closed medians in Weston 4-bedroom homes?',
+      a: 'Weston buyers remain selective across updated versus original-condition homes and subdivision tiers, rewarding properties priced in line with recent closed $392/sq ft benchmarks rather than ambitious asking anchors.',
+    },
+    {
+      q: 'How should a Weston 4-bedroom homeowner use segment data before listing?',
+      a: 'Benchmark against active, pending, and closed 4-bedroom homes in the same community tier and launch with Miami and South Florida REALTORS® MLS distribution to capture qualified family and relocation buyers early.',
+    },
+  ],
+  'weston-downsizing-equity-post-occupancy-homestead-portability': [
+    {
+      q: 'How does a post-closing occupancy agreement help South Florida downsizers buy cash?',
+      a: 'It allows a seller to close, receive net sale proceeds, and remain in the residence temporarily under agreed written terms so they can purchase the replacement home in cash without contingency financing risk.',
+    },
+    {
+      q: 'What is Florida Homestead Portability and why does timing matter?',
+      a: 'Portability allows eligible homeowners to transfer accumulated Save Our Homes tax-assessment savings to a new Florida primary residence within statutory timelines, making occupancy dates and January 1 residency status critical to verify with a tax advisor or property appraiser.',
+    },
+    {
+      q: 'Why compare total monthly carrying cost even when buying the next home in cash?',
+      a: 'Eliminating a mortgage still leaves property taxes, homeowners insurance, association dues, maintenance, and reserves to budget alongside invested net proceeds.',
+    },
+  ],
+  'weston-homebuyer-purchase-assistance-2026': [
+    {
+      q: 'What housing assistance programs are listed on the City of Weston resource page?',
+      a: 'Depending on current county funding and eligibility, Weston’s page outlines up to $120,000 in Broward County purchase assistance, plus historically described homestead repair/hardening loans up to $60,000 and barrier-free upgrades up to $100,000.',
+    },
+    {
+      q: 'Are the June 30, 2026 Weston home repair and barrier-free pre-application windows still open?',
+      a: 'Those listed June 30, 2026 pre-application deadlines have passed; homeowners must contact Broward County at 954-357-4900 to confirm whether a new funding cycle is open before relying on assistance.',
+    },
+    {
+      q: 'Why should Weston owners review existing assistance loans or PACE assessments before selling?',
+      a: 'Subordinate assistance loans and PACE property assessments carry payoff, subordination, or transfer obligations that should be reviewed with the title company, lender, and program administrator before setting contract terms.',
+    },
+  ],
 };
