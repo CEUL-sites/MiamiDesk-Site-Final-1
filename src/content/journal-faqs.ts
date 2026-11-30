@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'broward-county-real-estate-market-2026-2027-guide': [
+    {
+      q: 'What are Broward County median home and condo prices entering 2027?',
+      a: 'In MIAMI REALTORS® October 2026 county reports, Broward County single-family homes posted a $610,000 median sale price (-0.2% year-over-year) with 4.4 months of supply and 41 median days to contract, while condominiums and townhouses posted a $240,300 median (-7.2% YoY) across 10.6 months of supply, 65 median days, and a 52.7% all-cash share.',
+    },
+    {
+      q: 'How did Broward County perform in the FHFA Q3 2026 House Price Index?',
+      a: 'In the November 24, 2026 FHFA Q3 2026 House Price Index release, the Fort Lauderdale–Pompano Beach–Sunrise MSAD all-transactions repeat-sales index rose +0.80% year-over-year (Q3 2025 to Q3 2026), trailing Miami (+3.65%), West Palm Beach (+5.34%), Florida (+2.13%), and the U.S. national index (+2.52%). Unlike monthly MLS medians, FHFA indices hold property quality constant across repeat single-family sales.',
+    },
+    {
+      q: 'How do Fort Lauderdale, Weston, Plantation, and Coral Springs compare in Q2 2026 city reports?',
+      a: 'In Q2 2026 MIAMI REALTORS® official city reports, single-family medians stood at $1,200,000 in Parkland (4.1 months supply), $920,275 in Weston (4.9 months), $850,000 in Davie (3.8 months), $762,500 in Fort Lauderdale (6.3 months), $725,000 in Plantation (3.7 months), $700,000 in Coral Springs (2.6 months, 17 days), and $660,000 in Pembroke Pines (2.9 months), while condo supply reached 10.4 months in Fort Lauderdale ($483,263), 14.2 months in Hollywood ($318,500), and 19.6 months in Hallandale Beach ($240,000).',
+    },
+    {
+      q: 'What 2026–2027 regulatory deadlines affect Broward County sellers and buyers?',
+      a: "December 31, 2026 marks both the coordinated SIRS cutoff for Broward condo associations with year-end Milestone Inspections under Fla. Stat. § 553.899 and HB 913 and the permanent Florida residency cutoff for Amendment 3's $150,000 (2027) and $250,000 (2028) non-school homestead tiers. On January 1, 2027, FHFA's $855,400 conforming loan limit and Citizens' flood insurance mandate take effect (after a 12.6% average Broward HO-3 rate cut), followed by Florida's February 1, 2027 online portal property tax display rule.",
+    },
+  ],
   'miami-dade-county-real-estate-market-2026-2027-guide': [
     {
       q: 'What are Miami-Dade County median home and condo prices entering 2027?',
