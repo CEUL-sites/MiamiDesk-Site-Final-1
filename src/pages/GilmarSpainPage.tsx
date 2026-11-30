@@ -878,13 +878,13 @@ export default function GilmarSpainPage() {
               className="g-serif mt-4 text-4xl font-medium leading-[1.12] text-white drop-shadow-sm sm:text-5xl md:text-6xl"
             >
               {es
-                ? "Su comprador quiere España. Usted conserva la relación."
-                : "Your buyer wants Spain. You keep the relationship."}
+                ? "Su cliente compra en España. Refiéralo a GILMAR. Siga siendo su agente."
+                : "Your client is buying in Spain. Refer them to GILMAR. Stay their agent."}
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base font-normal leading-relaxed text-white/95 md:text-lg">
               {es
-                ? "Los equipos de GILMAR atienden a su cliente en España. Usted sigue siendo su agente, con todo honorario de referencia acordado por escrito y abonado a través de su brokerage."
-                : "GILMAR's teams serve your client in Spain. You remain their agent, with any referral fee agreed in writing and paid through your brokerage."}
+                ? "Los equipos de GILMAR atienden a su cliente en España. Todo honorario de referencia se acuerda por escrito y se abona a través de su brokerage."
+                : "GILMAR's teams serve your client in Spain. Any referral fee is agreed in writing and paid through your brokerage."}
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
