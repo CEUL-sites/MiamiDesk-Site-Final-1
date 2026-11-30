@@ -427,8 +427,8 @@ function getFaqs(lang: Lang) {
     {
       q: es ? "¿Cómo se determina el honorario de referencia?" : "How is the referral fee determined?",
       a: es
-        ? "La estructura de honorarios varía según el producto (obra nueva, vivienda de segunda mano, activos de inversión o inmobiliario comercial) y el nivel de servicio. Cada caso tiene su propio honorario negociado, respetado por escrito tras la aprobación de GILMAR España y abonado al cierre a través de United Realty Group directamente a su brokerage."
-        : "Compensation depends on the product category (new developments, resale residential, investment real estate, or commercial) and level of service. Each case carries its own negotiated fee, respected in writing once approved by GILMAR Spain and paid at closing through United Realty Group directly to your brokerage.",
+        ? "La estructura de honorarios varía según el producto (obra nueva, vivienda de segunda mano, activos de inversión o inmobiliario comercial) y el nivel de servicio. Cada caso tiene su propio honorario negociado, respetado por escrito tras la aprobación de GILMAR España y pagadero, si la operación se cierra, a través de United Realty Group a su brokerage."
+        : "Compensation depends on the product category (new developments, resale residential, investment real estate, or commercial) and level of service. Each case carries its own negotiated fee, respected in writing once approved by GILMAR Spain and payable, if the transaction closes, through United Realty Group to your brokerage.",
     },
     {
       q: es ? "¿Por qué no se publican porcentajes de comisión en esta página?" : "Why are commission percentages not published openly on this page?",
@@ -445,8 +445,8 @@ function getFaqs(lang: Lang) {
     {
       q: es ? "¿Quién me paga y en qué momento?" : "Who pays my brokerage and when?",
       a: es
-        ? "GILMAR abona la compensación acordada a United Realty Group en el cierre en España, y United Realty Group paga de brokerage a brokerage a su agencia conforme al acuerdo escrito aprobado."
-        : "GILMAR pays the agreed compensation to United Realty Group at closing in Spain, and United Realty Group disburses payment directly to your brokerage under the approved written agreement.",
+        ? "Si se aprueba un acuerdo escrito, la compensación acordada se remite a United Realty Group tras el cierre en España y United Realty Group la abona a su brokerage conforme a dicho acuerdo. El pago no está garantizado."
+        : "Where a written agreement is approved, any agreed compensation is remitted to United Realty Group after closing in Spain and disbursed by United Realty Group to your brokerage under that agreement. Payment is not guaranteed.",
     },
     {
       q: es ? "¿Tiene Carlos Uzcategui licencia para ejercer en España?" : "Is Carlos Uzcategui licensed in Spain?",
@@ -704,8 +704,8 @@ export default function GilmarSpainPage() {
       titleEs: "Ejecución Local GILMAR (36 Equipos)",
       buyerAgencyEn: "GILMAR runs showings, Centro Hipotecario financing, legal, and tax coordination while you represent the buyer.",
       buyerAgencyEs: "GILMAR gestiona visitas, Centro Hipotecario y asesoría jurídica/fiscal mientras usted representa al comprador.",
-      referralEn: "United Realty Group and GILMAR manage local viewings, advisory, and negotiation in 10 languages.",
-      referralEs: "United Realty Group y GILMAR gestionan visitas, asesoría y negociación en 10 idiomas.",
+      referralEn: "GILMAR's local teams manage viewings, advisory, and negotiation in 10 languages.",
+      referralEs: "Los equipos locales de GILMAR gestionan visitas, asesoría y negociación en 10 idiomas.",
     },
     {
       step: "4.",
@@ -720,12 +720,12 @@ export default function GilmarSpainPage() {
     {
       step: "5.",
       code: "05",
-      titleEn: "Broker Payout via United Realty Group",
+      titleEn: "Brokerage Payout via United Realty Group",
       titleEs: "Pago vía United Realty Group",
-      buyerAgencyEn: "At closing, GILMAR remits to United Realty Group and URG pays broker to broker to your brokerage.",
-      buyerAgencyEs: "Al cierre, GILMAR liquida a United Realty Group y URG abona de brokerage a brokerage a su agencia.",
-      referralEn: "At closing, United Realty Group disburses the agreed referral commission directly to your brokerage.",
-      referralEs: "Al cierre, United Realty Group abona el honorario de referencia directamente a su brokerage.",
+      buyerAgencyEn: "Where terms are approved in writing, GILMAR remits to United Realty Group at closing and URG pays your brokerage.",
+      buyerAgencyEs: "Si las condiciones están aprobadas por escrito, al cierre GILMAR liquida a United Realty Group y URG abona de brokerage a brokerage a su agencia.",
+      referralEn: "Where terms are approved in writing, United Realty Group disburses the agreed referral commission to your brokerage at closing.",
+      referralEs: "Si las condiciones están aprobadas por escrito, United Realty Group abona al cierre el honorario de referencia a su brokerage.",
     },
   ] as const;
 
@@ -833,23 +833,14 @@ export default function GilmarSpainPage() {
           {/* Top Co-Branding & Single Language Switcher Bar (zero white box — transparent pro lockup) */}
           <div className="relative z-10 mx-auto w-full max-w-[1170px] px-6">
             <div className="flex flex-wrap items-center justify-between gap-5 border-b border-white/30 pb-5">
-              <div className="inline-flex items-center gap-5 sm:gap-7">
-                <img
-                  src="/images/gilmar/gilmar-logo-trimmed.png"
-                  alt="GILMAR Consulting Inmobiliario"
-                  width="2367"
-                  height="644"
-                  className="h-8 w-auto object-contain brightness-0 invert drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-10"
-                />
-                <span className="h-7 w-[1px] bg-white/45 sm:h-8" aria-hidden="true" />
-                <img
-                  src="/images/gilmar/urg-logo-pro.png"
-                  alt="United Realty Group"
-                  width="1024"
-                  height="331"
-                  className="h-8 w-auto object-contain brightness-0 invert drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-10"
-                />
-              </div>
+              {/* GILMAR's own white logo, as gilmar.es uses it over photography */}
+              <img
+                src="/images/gilmar/gilmar-logo-white.svg"
+                alt="GILMAR"
+                width="159"
+                height="42"
+                className="h-10 w-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-12"
+              />
 
               <div
                 className="inline-flex items-center gap-1 rounded-[3px] border border-white/40 bg-[#2d2d2d]/55 p-1 backdrop-blur-sm"
@@ -879,8 +870,8 @@ export default function GilmarSpainPage() {
           <div className="relative z-10 mx-auto my-auto w-full max-w-[920px] px-6 py-12 text-center md:py-16">
             <p className="text-xs font-medium tracking-[0.22em] text-white/90 uppercase">
               {es
-                ? "GILMAR ESPAÑA × UNITED REALTY GROUP · DESK BILATERAL"
-                : "GILMAR SPAIN × UNITED REALTY GROUP · BILATERAL DESK"}
+                ? "GILMAR · MIAMI GLOBAL DESK"
+                : "GILMAR · MIAMI GLOBAL DESK"}
             </p>
             <h1
               id="gilmar-spain-h1"
@@ -973,13 +964,13 @@ export default function GilmarSpainPage() {
               <div className="space-y-4 text-[15px] leading-7 text-[#5b5b5f]">
                 <p>
                   {es
-                    ? "GILMAR lidera la consultoría inmobiliaria residencial en las principales zonas de Madrid, Costa del Sol, costa de Cádiz, Sevilla e Islas Canarias, con 36 equipos comerciales especializados y atención en 10 idiomas."
+                    ? "GILMAR opera en los principales mercados residenciales de España (Madrid, Costa del Sol, Málaga, Sevilla, Cádiz e Islas Canarias) con 36 equipos comerciales y atención en 10 idiomas."
                     : "GILMAR operates across Spain’s prime residential markets—Madrid, Costa del Sol, Málaga, Seville, Cádiz, and the Canary Islands—through 36 specialized commercial teams serving clients in 10 languages."}
                 </p>
                 <p>
                   {es
-                    ? "A través del escritorio bilateral con United Realty Group en Florida, cada agente conserva su relación profesional con el comprador mientras los equipos locales en España ejecutan visitas, verificación registral y firma ante notario."
-                    : "Through the bilateral desk with United Realty Group in Florida, originating professionals retain their client relationship while GILMAR’s local Spanish teams execute tours, legal review, financing, and closing."}
+                    ? "A través del Miami Global Desk en Florida, cada agente conserva su relación profesional con el comprador mientras los equipos locales en España ejecutan visitas, verificación registral y firma ante notario."
+                    : "Through the Miami Global Desk in Florida, originating professionals retain their client relationship while GILMAR’s local Spanish teams execute tours, legal review, financing, and closing."}
                 </p>
               </div>
               <div className="g-split-divider space-y-6">
@@ -1009,6 +1000,9 @@ export default function GilmarSpainPage() {
                     </p>
                   </div>
                 </div>
+                <p className="mt-3 text-xs text-[#5b5b5f]">
+                  {es ? "Fuente: información de GILMAR, revisada nov. 2026." : "Source: GILMAR information, reviewed Nov 2026."}
+                </p>
               </div>
             </div>
 
@@ -1510,6 +1504,9 @@ export default function GilmarSpainPage() {
                 );
               })}
             </div>
+            <p className="mt-4 text-center text-xs text-[#5b5b5f]">
+              {es ? "Fuente: información de GILMAR, revisada nov. 2026." : "Source: GILMAR information, reviewed Nov 2026."}
+            </p>
 
             <div className="mt-10 flex flex-wrap justify-center gap-4">
               <button
@@ -1543,8 +1540,8 @@ export default function GilmarSpainPage() {
                 </p>
                 <h2 id="coop-heading" className="g-serif mt-3 text-3xl font-medium text-[#282828] md:text-5xl">
                   {es
-                    ? "Honorarios negociados por tipo de activo — protegidos por escrito."
-                    : "Negotiated referral fees by asset class — protected in writing."}
+                    ? "Condiciones de referido negociadas por tipo de activo — documentadas por escrito."
+                    : "Negotiated referral terms by asset class — documented in writing."}
                 </h2>
               </div>
 
@@ -1671,8 +1668,8 @@ export default function GilmarSpainPage() {
                   </h2>
                   <p className="mt-4 text-[15px] leading-relaxed text-[#5b5b5f]">
                     {es
-                      ? "Nuestros equipos coordinan búsquedas a medida en obra nueva, segunda mano, inversión y activo comercial en toda España, con la misma protección escrita para su agencia."
-                      : "Our teams coordinate tailored searches across new developments, prime resale, investment assets, and commercial property throughout Spain under the same written brokerage protection."}
+                      ? "Los equipos de GILMAR en España coordinan búsquedas a medida en obra nueva, segunda mano, inversión y activo comercial en toda España, con condiciones de cooperación por escrito para su agencia."
+                      : "GILMAR's Spanish teams coordinate tailored searches across new developments, prime resale, investment assets, and commercial property throughout Spain under written cooperation terms."}
                   </p>
                   <div className="mt-7 flex flex-wrap gap-3">
                     <button
@@ -1774,7 +1771,7 @@ export default function GilmarSpainPage() {
                   alt="GILMAR Consulting Inmobiliario"
                   width="2367"
                   height="644"
-                  className="h-7 w-auto object-contain sm:h-8"
+                  className="h-10 w-auto object-contain sm:h-12"
                 />
                 <span className="h-6 w-[1px] bg-[#c6b296]" aria-hidden="true" />
                 <img
@@ -1782,7 +1779,7 @@ export default function GilmarSpainPage() {
                   alt="United Realty Group"
                   width="1024"
                   height="331"
-                  className="h-7 w-auto object-contain sm:h-8"
+                  className="h-5 w-auto object-contain opacity-70 sm:h-6"
                 />
               </div>
               <div className="flex items-center justify-center gap-2 text-xs text-[#5b5b5f]">
@@ -1790,6 +1787,47 @@ export default function GilmarSpainPage() {
                 <span>{PUBLIC_COMPLIANCE}</span>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* ── 7b. Alliance structure — who does what (URG shown only as the Florida brokerage of record) ── */}
+        <section className="border-t border-[#ece7dc] bg-[#f8f7f1] py-16 md:py-20" aria-labelledby="alliance-structure-heading">
+          <div className="mx-auto max-w-[1140px] px-6">
+            <div className="text-center">
+              <p className="g-eyebrow">{es ? "LA ALIANZA, POR ESCRITO" : "THE ALLIANCE, IN WRITING"}</p>
+              <h2 id="alliance-structure-heading" className="g-serif mt-3 text-3xl font-medium text-[#282828] md:text-4xl">
+                {es ? "Quién hace qué en cada operación." : "Who does what in every transaction."}
+              </h2>
+            </div>
+            <div className="mt-10 grid gap-px border border-[#ddd8cc] bg-[#ddd8cc] md:grid-cols-3">
+              {[
+                {
+                  role: "GILMAR",
+                  en: "Serves the client in Spain: viewings, legal and registry review, mortgage desk, valuation, negotiation and notary closing.",
+                  es: "Atiende al cliente en España: visitas, revisión jurídica y registral, centro hipotecario, tasación, negociación y cierre ante notario.",
+                },
+                {
+                  role: "Miami Global Desk",
+                  en: "Carlos Uzcategui, Florida-licensed sales associate with United Realty Group, coordinates the introduction in English or Spanish under a written cooperation agreement.",
+                  es: "Carlos Uzcategui, Sales Associate con licencia de Florida en United Realty Group, coordina la presentación en inglés o en español bajo un acuerdo de cooperación escrito.",
+                },
+                {
+                  role: "United Realty Group",
+                  en: "The Florida brokerage of record. Any agreed referral compensation is paid through United Realty Group to your brokerage.",
+                  es: "El brokerage de Florida responsable. Todo honorario de referencia acordado se abona a través de United Realty Group a su brokerage.",
+                },
+              ].map((item) => (
+                <div key={item.role} className="bg-white p-6 md:p-8">
+                  <p className="text-xs font-medium tracking-[0.18em] text-[#817360] uppercase">{item.role}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#3d3d40]">{es ? item.es : item.en}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-5 text-center text-xs leading-relaxed text-[#5b5b5f]">
+              {es
+                ? "Las condiciones se emiten por escrito tras el registro del cliente. No se garantiza aceptación, venta ni pago."
+                : "Terms are issued in writing after client registration. Acceptance, a sale or payment is not guaranteed."}
+            </p>
           </div>
         </section>
 
