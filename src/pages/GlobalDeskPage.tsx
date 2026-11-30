@@ -3,7 +3,6 @@ import { CARLOS_PROFILE } from "../content/carlosProfile";
 import { AssociationFilms } from "../components/AssociationFilms";
 import { GlobalResearchLinks } from "../components/GlobalResearchLinks";
 import { DistributionMetrics } from "../components/DistributionMetrics";
-import { SpainPartnerPortal } from "../components/SpainPartnerPortal";
 import { RealtorAssociationVideoHub } from "../components/RealtorAssociationVideoHub";
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
@@ -70,13 +69,26 @@ const COPY = {
     formBody: "Tell us whether you represent a property, agency or development, and what you want to discuss. We review eligibility and commercial terms privately, property by property, before proposing an activation route.",
     faqTitle: "Common questions",
     faqs: [
-      ["Can Spanish or European properties be listed directly on the Miami MLS?", "Yes. Through a bilateral mandate structure, Carlos Uzcategui operates as the licensed Florida principal of record (Realtor® SL705771 · United Realty Group) placing eligible prime international inventory directly into the Miami MLS for discovery by 93,000 South Florida member agents and their buyer clients, while the local Spanish agency retains the mandate, on-the-ground client relationship, and local closing."],
+      ["Can Spanish or other international properties be listed on the Miami MLS?", "A property or development can be reviewed for Miami MLS eligibility. Any listing is subject to United Realty Group brokerage approval, the MLS’s rules and the necessary written authority from the owner or the agency that holds the mandate. Carlos Uzcategui (Florida Licensed Realtor® SL705771 · United Realty Group) conducts the review, while the local agency keeps the mandate, the client relationship and the local closing. Compensation between brokerages is agreed privately in writing and is kept outside the MLS."],
       ["Is Miami Global Desk another property portal?", "No. It is a professional activation and cooperation layer for selected international property entering a South Florida real estate conversation."],
       ["Does my local mandate change?", "No. The originating agency, developer, or listing professional keeps the mandate, client relationship, local negotiation, and closing."],
-      ["Who provides property photography, renderings, and documentation?", "Originating listing principals, developers, and cooperating agencies provide verified professional photography, architectural renderings, floor plans, and property documentation. The Miami Global Desk provides licensed Florida MLS activation, professional distribution across the 93,000-member network, bilingual property positioning, and broker-to-broker cooperation management. Carlos operates as the licensed Florida-side principal of record (Realtor® SL705771 · United Realty Group) and does not hold a real estate broker or agency license in Spain."],
+      ["Who provides property photography, renderings, and documentation?", "Originating listing principals, developers, and cooperating agencies provide verified professional photography, architectural renderings, floor plans, and property documentation. The Miami Global Desk provides the Miami MLS eligibility review, professional South Florida distribution where approved, bilingual property positioning, and broker-to-broker cooperation management. Carlos operates as the licensed Florida-side principal of record (Realtor® SL705771 · United Realty Group) and does not hold a real estate broker or agency license in Spain."],
       ["What happens when buyer interest is identified?", "Relevant interest can be prepared and introduced to the originating team, which controls the local transaction and next steps."],
       ["Is exposure or a buyer guaranteed?", "No. Activation is subject to brokerage approval, platform rules, property eligibility, cooperation terms, and applicable compliance requirements."],
     ],
+    distribution: {
+      eyebrow: "HOMESPROFESSIONAL.COM · MIAMI GLOBAL DESK",
+      heading: "Bring Your Properties to South Florida’s Agent Network",
+      body: "We help international owners, agencies and developers introduce eligible properties to South Florida agents working with buyers. Carlos Uzcategui and United Realty Group review your property or development for Miami MLS eligibility and coordinate distribution. The local team retains the mandate and leads the transaction in its market.",
+      primaryCta: "Submit a Property or Development",
+      secondaryCta: "Discuss a Brokerage Partnership",
+      exampleLabel: "In practice",
+      example: "A South Florida agent can discover an eligible listing, share it with a buyer through their own brokerage workflow and bring qualified interest back to your local team.",
+      partnershipHeading: "For Spanish agencies and developers",
+      partnershipCopy: "If you hold an active sales mandate and work with cooperating brokers, let’s discuss your inventory, South Florida distribution and written referral terms.",
+      agentLink: "Working with a buyer interested in Spain? Explore the Florida agent referral program",
+      agentHref: "/gilmar-spain",
+    },
     compliance: "Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.",
     pageTitle: "Miami Global Desk | International Listing Activation",
     pageDescription: "Miami Global Desk activates selected international property for professional South Florida visibility and buyer-agent cooperation while the local listing mandate remains with the originating team.",
@@ -125,13 +137,26 @@ const COPY = {
     formBody: "Indíquenos si representa una propiedad, agencia o promoción y qué desea explorar. Revisamos la elegibilidad y las condiciones comerciales en privado antes de proponer una vía de activación.",
     faqTitle: "Preguntas frecuentes",
     faqs: [
-      ["¿Pueden las propiedades de España o Europa publicarse directamente en el MLS de Miami?", "Sí. Mediante una estructura de mandato bilateral, Carlos Uzcategui opera como principal de registro con licencia en Florida (Realtor® SL705771 · United Realty Group), posicionando inventario internacional prime elegible directamente en el MLS de Miami ante 93.000 agentes miembros del sur de Florida y sus clientes compradores, mientras la agencia local en España conserva el mandato, la relación con el cliente y el cierre local."],
+      ["¿Pueden publicarse en el MLS de Miami inmuebles de España u otros países?", "Un inmueble o una promoción puede someterse a una revisión de requisitos para el MLS de Miami. Cualquier publicación está sujeta a la aprobación de United Realty Group como correduría, a las normas del MLS y a la autorización escrita necesaria del propietario o de la agencia que tiene el mandato. Carlos Uzcategui (Florida Licensed Realtor® SL705771 · United Realty Group) realiza la revisión, mientras la agencia local conserva el mandato, la relación con el cliente y el cierre local. La compensación entre agencias se acuerda en privado y por escrito, fuera del MLS."],
       ["¿Miami Global Desk es otro portal inmobiliario?", "No. Es una capa profesional de activación y cooperación para propiedades internacionales seleccionadas que entran en una conversación inmobiliaria en el sur de Florida."],
       ["¿Cambia mi mandato local?", "No. La agencia, promotora o profesional de origen conserva el mandato, la relación con el cliente, la negociación local y el cierre."],
-      ["¿Quién proporciona la fotografía, infografías y documentación de la propiedad?", "Los promotores, agencias colaboradoras y profesionales con mandato de origen proporcionan fotografía profesional verificada, infografías arquitectónicas, planos y documentación del inmueble. Miami Global Desk aporta la activación en el MLS de Florida, distribución profesional ante la red de 93.000 miembros, posicionamiento bilingüe y gestión de cooperación broker a broker. Carlos opera como principal de registro con licencia en Florida (Realtor® SL705771 · United Realty Group) y no posee licencia de agencia ni corretaje en España."],
+      ["¿Quién proporciona la fotografía, infografías y documentación de la propiedad?", "Los promotores, agencias colaboradoras y profesionales con mandato de origen proporcionan fotografía profesional verificada, infografías arquitectónicas, planos y documentación del inmueble. Miami Global Desk aporta la revisión de requisitos para el MLS de Miami, la difusión profesional en el sur de Florida cuando se aprueba, el posicionamiento bilingüe y la gestión de cooperación broker a broker. Carlos opera como principal de registro con licencia en Florida (Realtor® SL705771 · United Realty Group) y no posee licencia de agencia ni corretaje en España."],
       ["¿Qué ocurre cuando se identifica interés comprador?", "El interés relevante puede prepararse y presentarse al equipo de origen, que controla la operación local y los siguientes pasos."],
       ["¿Se garantiza exposición o comprador?", "No. La activación está sujeta a aprobación de corretaje, reglas de plataforma, elegibilidad del inmueble, términos de cooperación y requisitos de cumplimiento."],
     ],
+    distribution: {
+      eyebrow: "HOMESPROFESSIONAL.COM · MIAMI GLOBAL DESK",
+      heading: "Presente sus inmuebles a la red de agentes del sur de Florida",
+      body: "Ayudamos a propietarios, agencias y promotores internacionales a presentar inmuebles que cumplan los requisitos a agentes del sur de Florida que trabajan con compradores. Carlos Uzcategui y United Realty Group revisan si su inmueble o promoción cumple los requisitos del MLS de Miami y coordinan su difusión. El equipo local conserva el mandato de venta y dirige la operación en su mercado.",
+      primaryCta: "Presentar un inmueble o una promoción",
+      secondaryCta: "Hablar sobre una colaboración entre agencias",
+      exampleLabel: "En la práctica",
+      example: "Un agente del sur de Florida puede encontrar un inmueble que cumpla los requisitos, compartirlo con un comprador a través de las herramientas de su agencia y trasladar el interés de ese comprador a su equipo local.",
+      partnershipHeading: "Para agencias y promotores en España",
+      partnershipCopy: "Si cuenta con un mandato de venta vigente y colabora con otras agencias, hablemos de su cartera, su difusión en el sur de Florida y las condiciones de referencia que puedan acordarse por escrito.",
+      agentLink: "¿Tiene un comprador interesado en España? Consulte el programa de referencias para agentes de Florida",
+      agentHref: "/gilmar-spain?lang=es",
+    },
     compliance: "Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.",
     pageTitle: "Miami Global Desk | Activación Internacional de Propiedades",
     pageDescription: "Miami Global Desk activa propiedades internacionales seleccionadas para visibilidad profesional y cooperación con agentes compradores del sur de Florida, preservando el mandato local.",
@@ -149,6 +174,16 @@ export default function GlobalDeskPage() {
       const saved = localStorage.getItem("gd-lang");
       if (saved === "en" || saved === "es") setLang(saved);
     } catch { /* Keep the English default when storage is unavailable. */ }
+  }, []);
+
+  // Inbound deep links (e.g. /global-desk#gilmar-global-desk, /gilmar-spain#spain-idx):
+  // createRoot replaces the prerendered DOM and this page is lazy-loaded, so the browser's
+  // native hash jump is lost. Re-apply it once the page has mounted.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const timer = window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 150);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const chooseLanguage = (next: Lang) => {
@@ -289,7 +324,7 @@ export default function GlobalDeskPage() {
               <p className="global-desk-hero-summary">{lang === "es" ? "Propiedades internacionales seleccionadas, presentadas a agentes de compradores del sur de Florida." : "Selected international property, introduced to relevant South Florida buyer agents."}</p>
               <div className="global-desk-hero-actions">
                 <a href="#listing-request" className="global-desk-hero-primary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "private_discussion",cta_location: "hero",language: lang})}>{lang === "es" ? "Consultar su propiedad" : "Discuss Your Listing"}<ArrowRight size={18} aria-hidden="true" /></a>
-                <a href="#gilmar-global-desk" className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "explore_gilmar_spain",cta_location: "hero",language: lang})}>{lang === "es" ? "Portal de socios en España" : "Spain Partner Portal"}</a>
+                <a href="#brokerage-partnership" className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "brokerage_partnership",cta_location: "hero",language: lang})}>{lang === "es" ? "Colaboración entre agencias" : "Brokerage Partnerships"}</a>
                 <a href="#how-it-works" className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "explore_activation",cta_location: "hero",language: lang})}>{lang === "es" ? "Cómo funciona" : "How It Works"}</a>
               </div>
               <p className="global-desk-hero-signature">Carlos Uzcategui <span aria-hidden="true">·</span> United Realty Group</p>
@@ -304,15 +339,69 @@ export default function GlobalDeskPage() {
           </div>
         </section>
 
+        {/* International distribution & brokerage cooperation — HomesProfessional-branded and
+            partner-neutral. Sits directly under the hero so owners, agencies and developers
+            reach the intake before the videos and association statistics. GILMAR's name,
+            imagery and portfolio figures live only on /gilmar-spain. */}
+        <section id="international-distribution" data-sticky-cta-guard aria-labelledby="international-distribution-heading" className="scroll-mt-20 border-b border-bone bg-ivory px-6 py-14 text-navy-deep md:py-20">
+          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-start lg:gap-14">
+            <div className="min-w-0">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold-ink">{t.distribution.eyebrow}</p>
+              <h2 id="international-distribution-heading" className="mt-4 text-balance font-serif text-3xl leading-tight md:text-5xl">{t.distribution.heading}</h2>
+              <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-navy/85 md:text-lg">{t.distribution.body}</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a
+                  href="#listing-request"
+                  onClick={() => {
+                    setIntakeTab("developer");
+                    pushEvent("global_desk_cta_click", { cta_type: "submit_property", cta_location: "international_distribution", language: lang });
+                  }}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 bg-navy-deep px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-gold hover:text-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink"
+                >
+                  {t.distribution.primaryCta}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </a>
+                <a
+                  href="#listing-request"
+                  onClick={() => {
+                    setIntakeTab("cooperation");
+                    pushEvent("global_desk_cta_click", { cta_type: "brokerage_partnership", cta_location: "international_distribution", language: lang });
+                  }}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 border border-navy-deep/40 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-gold-ink hover:text-gold-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink"
+                >
+                  {t.distribution.secondaryCta}
+                </a>
+              </div>
+              <div className="mt-10 border-l-2 border-gold pl-5">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold-ink">{t.distribution.exampleLabel}</p>
+                <p className="mt-2 max-w-2xl font-sans text-base leading-relaxed text-navy/85">{t.distribution.example}</p>
+              </div>
+            </div>
+            <aside id="brokerage-partnership" aria-labelledby="brokerage-partnership-heading" className="scroll-mt-24 rounded-xl border border-gold/35 bg-navy-deep p-6 text-white shadow-lg sm:p-8">
+              {/* Legacy anchor: inbound links to /global-desk#gilmar-global-desk land on the partnership invitation. */}
+              <span id="gilmar-global-desk" className="block scroll-mt-24" aria-hidden="true" />
+              <Handshake size={22} className="text-gold" aria-hidden="true" />
+              <h3 id="brokerage-partnership-heading" className="mt-4 font-serif text-2xl leading-snug text-white md:text-3xl">{t.distribution.partnershipHeading}</h3>
+              <p className="mt-4 font-sans text-sm leading-relaxed text-white/85 md:text-base">{t.distribution.partnershipCopy}</p>
+            </aside>
+          </div>
+          <p className="mx-auto mt-10 max-w-6xl font-sans text-sm text-navy/75">
+            <a
+              href={t.distribution.agentHref}
+              onClick={() => pushEvent("global_desk_cta_click", { cta_type: "florida_agent_referral_program", cta_location: "international_distribution", language: lang })}
+              className="underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink"
+            >
+              {t.distribution.agentLink} <span aria-hidden="true">→</span>
+            </a>
+          </p>
+        </section>
+
         <section aria-label="Network proof" className="border-b border-bone bg-white px-6 py-10 md:py-12">
           <div className="mx-auto max-w-6xl">
             <DistributionMetrics lang={lang} />
             <GlobalResearchLinks lang={lang} />
           </div>
         </section>
-
-        {/* Spain Partner Portal — compact gateway; the GILMAR showcase lives on /gilmar-spain */}
-        <SpainPartnerPortal lang={lang} />
 
         {/* MIAMI REALTORS® + RWorld Video Hub (Only a REALTOR® · Global Ecosystem) */}
         <RealtorAssociationVideoHub variant="global-desk" lang={lang} />
