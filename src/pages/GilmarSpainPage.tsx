@@ -833,23 +833,14 @@ export default function GilmarSpainPage() {
           {/* Top Co-Branding & Single Language Switcher Bar (zero white box — transparent pro lockup) */}
           <div className="relative z-10 mx-auto w-full max-w-[1170px] px-6">
             <div className="flex flex-wrap items-center justify-between gap-5 border-b border-white/30 pb-5">
-              <div className="inline-flex items-center gap-5 sm:gap-7">
-                <img
-                  src="/images/gilmar/gilmar-logo-trimmed.png"
-                  alt="GILMAR Consulting Inmobiliario"
-                  width="2367"
-                  height="644"
-                  className="h-8 w-auto object-contain brightness-0 invert drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-10"
-                />
-                <span className="h-7 w-[1px] bg-white/45 sm:h-8" aria-hidden="true" />
-                <img
-                  src="/images/gilmar/urg-logo-pro.png"
-                  alt="United Realty Group"
-                  width="1024"
-                  height="331"
-                  className="h-8 w-auto object-contain brightness-0 invert drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-10"
-                />
-              </div>
+              {/* GILMAR's own white logo, as gilmar.es uses it over photography */}
+              <img
+                src="/images/gilmar/gilmar-logo-white.svg"
+                alt="GILMAR"
+                width="159"
+                height="42"
+                className="h-10 w-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-12"
+              />
 
               <div
                 className="inline-flex items-center gap-1 rounded-[3px] border border-white/40 bg-[#2d2d2d]/55 p-1 backdrop-blur-sm"
@@ -1774,7 +1765,7 @@ export default function GilmarSpainPage() {
                   alt="GILMAR Consulting Inmobiliario"
                   width="2367"
                   height="644"
-                  className="h-7 w-auto object-contain sm:h-8"
+                  className="h-10 w-auto object-contain sm:h-12"
                 />
                 <span className="h-6 w-[1px] bg-[#c6b296]" aria-hidden="true" />
                 <img
@@ -1782,7 +1773,7 @@ export default function GilmarSpainPage() {
                   alt="United Realty Group"
                   width="1024"
                   height="331"
-                  className="h-7 w-auto object-contain sm:h-8"
+                  className="h-5 w-auto object-contain opacity-70 sm:h-6"
                 />
               </div>
               <div className="flex items-center justify-center gap-2 text-xs text-[#5b5b5f]">

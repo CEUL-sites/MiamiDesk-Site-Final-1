@@ -1,5 +1,6 @@
 import { ArrowRight, BadgeCheck, Building2, Landmark, Lock, Scale, ShieldCheck } from "lucide-react";
 import { CONTACT } from "../constants";
+import { UrgLogo } from "./UrgLogo";
 
 /**
  * Global Desk → Spain Partner Portal.
@@ -161,25 +162,15 @@ export function SpainPartnerPortal({
                 </span>
               </div>
 
-              <div className="mt-6 inline-flex items-center gap-4 bg-white px-4 py-2.5">
-                <img
-                  src="/images/gilmar/gilmar-consulting-horizontal.png"
-                  alt="GILMAR Consulting Inmobiliario"
-                  width="120"
-                  height="43"
-                  loading="lazy"
-                  className="h-8 w-auto object-contain"
-                />
-                <span className="font-serif text-lg text-navy-deep" aria-hidden="true">×</span>
-                <img
-                  src="/images/urg-logo-original.webp"
-                  alt="United Realty Group"
-                  width="110"
-                  height="35"
-                  loading="lazy"
-                  className="h-7 w-auto object-contain"
-                />
-              </div>
+              {/* GILMAR's own white logo (published on gilmar.es for dark backgrounds). GILMAR leads; URG appears only as the compliance seal below. */}
+              <img
+                src="/images/gilmar/gilmar-logo-white.svg"
+                alt="GILMAR"
+                width="159"
+                height="42"
+                loading="lazy"
+                className="mt-7 h-10 w-auto sm:h-12"
+              />
 
               <h3 className="mt-6 font-serif text-2xl leading-snug text-white md:text-3xl">
                 {es
@@ -201,6 +192,16 @@ export function SpainPartnerPortal({
               <p className="mt-2 font-mono text-xs uppercase tracking-[0.14em] text-white/60">
                 {es ? "Fuente: información de GILMAR, revisada nov. 2026" : "Source: GILMAR information, reviewed Nov 2026"}
               </p>
+
+              {/* Compliance seal — licensing disclosure, not URG marketing */}
+              <div className="mt-6 flex items-center gap-4 border-t border-gold/25 pt-5">
+                <UrgLogo inverted className="h-6 w-auto shrink-0 opacity-70" />
+                <p className="font-sans text-xs leading-relaxed text-white/60">
+                  {es
+                    ? "Comisiones y acuerdos de referido a través de United Realty Group · Carlos Uzcategui, Florida Licensed Realtor® SL705771"
+                    : "Commissions and referral arrangements through United Realty Group · Carlos Uzcategui, Florida Licensed Realtor® SL705771"}
+                </p>
+              </div>
             </div>
 
             <div className="flex flex-col justify-between gap-6 lg:col-span-5">
