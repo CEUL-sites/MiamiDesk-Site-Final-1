@@ -821,7 +821,7 @@ export default function GilmarSpainPage() {
         >
           <img
             src="/images/gilmar/balcon-residence.jpg"
-            alt={es ? "Balcón del Mediterráneo — Salón con vistas al mar en España" : "Balcón del Mediterráneo — Sunlit Mediterranean interior in Spain"}
+            alt={es ? "Balcón del Mediterráneo, visualización de la promoción" : "Balcón del Mediterráneo interior, project visualization"}
             width="1920"
             height="1080"
             fetchPriority="high"
@@ -870,21 +870,21 @@ export default function GilmarSpainPage() {
           <div className="relative z-10 mx-auto my-auto w-full max-w-[920px] px-6 py-12 text-center md:py-16">
             <p className="text-xs font-medium tracking-[0.22em] text-white/90 uppercase">
               {es
-                ? "GILMAR · MIAMI GLOBAL DESK"
-                : "GILMAR · MIAMI GLOBAL DESK"}
+                ? "GILMAR · DESK DE AGENTES DE MIAMI"
+                : "GILMAR · MIAMI AGENTS DESK"}
             </p>
             <h1
               id="gilmar-spain-h1"
               className="g-serif mt-4 text-4xl font-medium leading-[1.12] text-white drop-shadow-sm sm:text-5xl md:text-6xl"
             >
               {es
-                ? "Su comprador quiere España. Conserve la relación, documentada por escrito."
-                : "Your buyer wants Spain. Keep the relationship, documented in writing."}
+                ? "Su cliente compra en España. Refiéralo a GILMAR. Siga siendo su agente."
+                : "Your client is buying in Spain. Refer them to GILMAR. Stay their agent."}
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base font-normal leading-relaxed text-white/95 md:text-lg">
               {es
-                ? "Acompañe a su cliente en más de 2.000 propiedades del catálogo de GILMAR en España, con condiciones de cooperación por escrito y ejecución local de GILMAR (fundada en 1983)."
-                : "Established in 1983 with 36 commercial teams and service in 10 languages, GILMAR connects your clients to 2,000+ properties in its Spain portfolio under written brokerage cooperation."}
+                ? "Los equipos de GILMAR atienden a su cliente en España. Todo honorario de referencia se acuerda por escrito y se abona a través de su brokerage."
+                : "GILMAR's teams serve your client in Spain. Any referral fee is agreed in writing and paid through your brokerage."}
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
@@ -904,6 +904,13 @@ export default function GilmarSpainPage() {
                 {es ? "Explorar el catálogo de 2.000+ propiedades" : "Browse the 2,000+ Spain portfolio"}
               </a>
             </div>
+            <a
+              href="#featured-residences"
+              className="mt-5 inline-flex items-center gap-2 text-xs font-medium tracking-[0.18em] text-white/90 uppercase underline-offset-4 transition-colors hover:text-white hover:underline"
+            >
+              {es ? "Ver obra nueva destacada en España" : "View featured new developments in Spain"}
+              <ArrowRight size={13} aria-hidden="true" />
+            </a>
           </div>
 
           {/* Bottom Hairline Trust Strip */}
@@ -934,10 +941,8 @@ export default function GilmarSpainPage() {
                 </span>
               </div>
             </div>
-            <p className="mt-3 text-right text-xs text-white/65">
-              {es
-                ? "Visualización de promoción · Balcón del Mediterráneo, Estepona"
-                : "Project visualization · Balcón del Mediterráneo, Estepona"}
+            <p className="mt-2 text-right text-xs text-white/75">
+              {es ? "Imagen ilustrativa de promoción · no corresponde a una unidad concreta" : "Illustrative project visualization · not a specific unit"}
             </p>
           </div>
         </section>

@@ -1,7 +1,6 @@
 import "../components/global-desk-hero.css";
 import { CARLOS_PROFILE } from "../content/carlosProfile";
 import { AssociationFilms } from "../components/AssociationFilms";
-import { GlobalResearchLinks } from "../components/GlobalResearchLinks";
 import { DistributionMetrics } from "../components/DistributionMetrics";
 import { SpainPartnerPortal } from "../components/SpainPartnerPortal";
 import { RealtorAssociationVideoHub } from "../components/RealtorAssociationVideoHub";
@@ -307,7 +306,6 @@ export default function GlobalDeskPage() {
         <section aria-label="Network proof" className="border-b border-bone bg-white px-6 py-10 md:py-12">
           <div className="mx-auto max-w-6xl">
             <DistributionMetrics lang={lang} />
-            <GlobalResearchLinks lang={lang} />
           </div>
         </section>
 
