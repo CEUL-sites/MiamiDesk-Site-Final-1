@@ -437,10 +437,10 @@ function getFaqs(lang: Lang) {
         : "Brokerage-to-brokerage fee structures are kept private from public consumer traffic so end buyers do not request fee discounts and each transaction is structured properly. Written terms for your specific referral are issued after registering your license and client details.",
     },
     {
-      q: es ? "¿Cómo accedo al catálogo de más de 2.000 propiedades en España?" : "How do I access the 2,000+ Spain property IDX portfolio?",
+      q: es ? "¿Cómo accedo al catálogo de más de 2.000 propiedades en España?" : "How do I access the 2,000+ Spain property portfolio?",
       a: es
         ? "Regístrese en el formulario inferior con su licencia profesional (o como comprador) indicando zona, tipo de activo y presupuesto. Nuestro equipo habilita el acceso guiado a la cartera de GILMAR en Madrid, Costa del Sol, Islas Canarias, Sevilla y Cádiz."
-        : "Complete the registration form below with your real estate license (or as a buyer) noting your target region, asset class, and budget. Our desk enables guided access to GILMAR’s 2,000+ active properties across Madrid, Costa del Sol, the Canary Islands, Seville, and Cádiz.",
+        : "Complete the registration form below with your real estate license (or as a buyer) noting your target region, asset class, and budget. Our desk enables guided access to GILMAR’s 2,000+ properties across Madrid, Costa del Sol, the Canary Islands, Seville, and Cádiz.",
     },
     {
       q: es ? "¿Quién me paga y en qué momento?" : "Who pays my brokerage and when?",
@@ -878,13 +878,13 @@ export default function GilmarSpainPage() {
               className="g-serif mt-4 text-4xl font-medium leading-[1.12] text-white drop-shadow-sm sm:text-5xl md:text-6xl"
             >
               {es
-                ? "Su comprador quiere España. Conserve la relación y el honorario."
-                : "Your buyer wants Spain. Keep the relationship and the commission."}
+                ? "Su comprador quiere España. Conserve la relación, documentada por escrito."
+                : "Your buyer wants Spain. Keep the relationship, documented in writing."}
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base font-normal leading-relaxed text-white/95 md:text-lg">
               {es
-                ? "La tranquilidad y seguridad de acompañar a su cliente en más de 2.000 propiedades activas en España, con honorarios negociados por escrito y respaldo local de GILMAR desde 1983."
-                : "Established in 1983 with 36 commercial teams and service in 10 languages, GILMAR connects your clients to 2,000+ active properties across Spain under written brokerage cooperation."}
+                ? "Acompañe a su cliente en más de 2.000 propiedades del catálogo de GILMAR en España, con condiciones de cooperación por escrito y ejecución local de GILMAR (fundada en 1983)."
+                : "Established in 1983 with 36 commercial teams and service in 10 languages, GILMAR connects your clients to 2,000+ properties in its Spain portfolio under written brokerage cooperation."}
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
@@ -901,7 +901,7 @@ export default function GilmarSpainPage() {
                 className="g-btn-taupe"
               >
                 <Lock size={14} />
-                {es ? "Explorar 2.000+ propiedades IDX" : "Browse 2,000+ Spain IDX"}
+                {es ? "Explorar el catálogo de 2.000+ propiedades" : "Browse the 2,000+ Spain portfolio"}
               </a>
             </div>
           </div>
@@ -996,7 +996,7 @@ export default function GilmarSpainPage() {
                   <div>
                     <p className="g-serif text-4xl font-medium text-[#282828]">2,000+</p>
                     <p className="mt-1 text-xs tracking-wider text-[#817360] uppercase">
-                      {es ? "Propiedades activas" : "Active Listings"}
+                      {es ? "Propiedades en cartera" : "Properties in portfolio"}
                     </p>
                   </div>
                 </div>
@@ -1415,8 +1415,8 @@ export default function GilmarSpainPage() {
                   <Lock size={13} />
                   <span>
                     {es
-                      ? "CATÁLOGO IDX PRIVADO · MÁS DE 2.000 PROPIEDADES EN ESPAÑA"
-                      : "REGISTERED IDX ACCESS · 2,000+ ACTIVE PROPERTIES IN SPAIN"}
+                      ? "CATÁLOGO PRIVADO · MÁS DE 2.000 PROPIEDADES EN ESPAÑA"
+                      : "REGISTERED PORTFOLIO ACCESS · 2,000+ PROPERTIES IN SPAIN"}
                   </span>
                 </div>
                 <h2 id="idx-heading" className="g-serif mt-3 text-3xl font-medium text-[#282828] md:text-5xl">
@@ -1496,7 +1496,7 @@ export default function GilmarSpainPage() {
                         onClick={() => jumpToRegister("agent")}
                         className="mt-5 inline-flex items-center gap-1.5 border-t border-[#ece7dc] pt-3 text-xs font-medium tracking-wider text-[#282828] uppercase transition-colors hover:text-[#817360]"
                       >
-                        {es ? "Registrar para ver IDX" : "Register to browse"}
+                        {es ? "Registrar para ver el catálogo" : "Register to browse"}
                         <ArrowRight size={13} />
                       </button>
                     </div>
@@ -1522,7 +1522,7 @@ export default function GilmarSpainPage() {
                 onClick={() => jumpToRegister("buyer")}
                 className="g-btn-outline"
               >
-                {es ? "Registro de Comprador para IDX" : "Buyer IDX Registration"}
+                {es ? "Registro de Comprador" : "Buyer Portfolio Registration"}
               </button>
             </div>
           </div>
@@ -1721,13 +1721,13 @@ export default function GilmarSpainPage() {
               </p>
               <h2 id="register-desk-heading" className="g-serif mt-3 text-3xl font-medium text-[#282828] md:text-5xl">
                 {es
-                  ? "Regístrese para acceder al catálogo IDX y recibir condiciones por escrito."
-                  : "Register to unlock the 2,000+ IDX portfolio and written referral terms."}
+                  ? "Regístrese para acceder al catálogo y recibir condiciones por escrito."
+                  : "Register to access the 2,000+ portfolio and written referral terms."}
               </h2>
               <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-[#5b5b5f]">
                 {es
                   ? "Seleccione su perfil: registro profesional de agente con licencia o solicitud directa de comprador."
-                  : "Choose your registration path below: licensed agent referral registration or direct buyer IDX inquiry."}
+                  : "Choose your registration path below: licensed agent referral registration or direct buyer portfolio inquiry."}
               </p>
             </div>
 
@@ -1752,7 +1752,7 @@ export default function GilmarSpainPage() {
                     : "border-transparent text-[#87868a] hover:text-[#282828]"
                 }`}
               >
-                {es ? "02 · Registro de Comprador IDX" : "02 · Buyer IDX Registration"}
+                {es ? "02 · Registro de Comprador" : "02 · Buyer Portfolio Registration"}
               </button>
             </div>
 

@@ -27,7 +27,7 @@ const GILMAR_STATS = [
   { value: "1983", en: "Founded", es: "Fundación" },
   { value: "36", en: "Teams", es: "Equipos" },
   { value: "10", en: "Languages", es: "Idiomas" },
-  { value: "2,000+", en: "Spain listings", es: "Propiedades" },
+  { value: "2,000+", en: "Spain properties", es: "Propiedades" },
 ] as const;
 
 const GILMAR_SAFEGUARDS = [
