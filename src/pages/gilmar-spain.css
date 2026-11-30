@@ -77,6 +77,45 @@
   border-color: var(--g-taupe);
 }
 
+/* Primary hero action — solid, highest-contrast button on its own row */
+.gilmar-editorial .g-btn-hero-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 56px;
+  padding: 0.95rem 2rem;
+  background: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 3px;
+  color: var(--g-ink);
+  font-family: var(--g-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.gilmar-editorial .g-btn-hero-primary:hover {
+  background: var(--g-cream);
+  border-color: var(--g-cream);
+}
+
+/* Secondary hero actions share a row with equal weight and wrap cleanly */
+.gilmar-editorial .gilmar-hero-actions .g-btn-hero-ghost {
+  padding: 0.875rem 1.25rem;
+  text-align: center;
+  line-height: 1.35;
+}
+
+/* Visible keyboard focus for every GILMAR button style */
+.gilmar-editorial :is(.g-btn-hero-primary, .g-btn-hero-ghost, .g-btn-taupe, .g-btn-charcoal, .g-btn-outline):focus-visible {
+  outline: 3px solid var(--g-taupe);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
 /* Signature Gilmar solid taupe CTA (matches header Registro button) */
 .gilmar-editorial .g-btn-taupe {
   display: inline-flex;

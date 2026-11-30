@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Loader2, Send } from "lucide-react";
 import { CONTACT } from "../../constants";
 import { trackLead, pushEvent, navigateAfterTracking } from "../../lib/analytics";
@@ -13,8 +13,10 @@ const INITIAL: Record<string, string> = {
   clientTimeline: "", clientLocation: "", clientPropertyAddress: "", clientSharingConsent: "",
 };
 
-export function ReferralIntakeForm({language = "en", initialPurpose = "agent_registration", sourcePage}: {
+export function ReferralIntakeForm({language = "en", initialPurpose = "agent_registration", sourcePage, requestNote}: {
   language?: "en" | "es"; initialPurpose?: Purpose;
+  /** Optional context a page CTA can place in an empty message field (e.g. a resale portfolio access request). */
+  requestNote?: string;
   /** Page/program tag carried into HubSpot (e.g. "gilmar-spain-referral"). Never changes the Netlify form-name. */
   sourcePage?: string;
 } = {}) {
@@ -22,7 +24,15 @@ export function ReferralIntakeForm({language = "en", initialPurpose = "agent_reg
   const t = (en: string, spanish: string) => es ? spanish : en;
   const formName = es ? "referral-intake-es" : "referral-intake";
   const page = sourcePage || formName;
-  const [form, setForm] = useState<Record<string, string>>({...INITIAL, registrationPurpose: initialPurpose});
+  const [form, setForm] = useState<Record<string, string>>({...INITIAL, registrationPurpose: initialPurpose, clientSummary: requestNote ?? ""});
+  // Page CTAs ("Register as a Florida Agent", "Register a Client Referral") retarget
+  // the purpose of an already-mounted form. Only the purpose (and an empty message)
+  // change, so anything the visitor already typed is kept.
+  useEffect(() => {
+    setForm(old => ({...old, registrationPurpose: initialPurpose,
+      clientSummary: old.clientSummary.trim() ? old.clientSummary : (requestNote ?? "")}));
+  }, [initialPurpose, requestNote]);
+  const spainProgram = /^gilmar/i.test(sourcePage ?? "");
   const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
   const [err, setErr] = useState("");
   const renderedAt = useRef(Date.now());
@@ -145,7 +155,7 @@ export function ReferralIntakeForm({language = "en", initialPurpose = "agent_reg
             <Field id={id("clientNeed")} label={t("Client requirement *", "Necesidad del cliente *")}>
               <select id={id("clientNeed")} required name="clientNeed" className="form-input w-full" value={form.clientNeed} onChange={set("clientNeed")}>
                 <option value="">{t("Select…", "Seleccionar…")}</option>
-                <option value="buyer">{t("Buying in South Florida", "Comprar en South Florida")}</option>
+                <option value="buyer">{spainProgram ? t("Buying in Spain", "Comprar en España") : t("Buying in South Florida", "Comprar en South Florida")}</option>
                 <option value="seller">{t("Selling in South Florida", "Vender en South Florida")}</option>
                 <option value="international_owner">{t("International property owner", "Propietario de un inmueble internacional")}</option>
               </select>
