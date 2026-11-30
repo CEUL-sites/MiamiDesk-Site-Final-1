@@ -94,8 +94,8 @@ export function SpainPartnerPortal({
 
   const intro = forBuyers
     ? es
-      ? "Cada promotora y agencia del portal opera bajo un acuerdo de cooperación firmado con United Realty Group. Usted recibe ejecución local en España y un único punto de contacto en Florida, en inglés o en español."
-      : "Every developer and agency in the portal works under a signed cooperation agreement with United Realty Group. You get local execution in Spain and one point of contact in Florida, in English or Spanish."
+      ? "Cada promotora y agencia del portal opera bajo un acuerdo de cooperación firmado con United Realty Group. Usted recibe ejecución local en España y un único punto de contacto, un sales associate con licencia de Florida, en inglés o en español."
+      : "Every developer and agency in the portal works under a signed cooperation agreement with United Realty Group. You get local execution in Spain and one point of contact, a Florida-licensed sales associate, in English or Spanish."
     : es
       ? "Cada promotora y agencia del portal opera bajo un acuerdo de cooperación firmado con United Realty Group. Su comprador recibe ejecución local en España; su relación y su honorario quedan documentados antes de la primera presentación."
       : "Every developer and agency in the portal works under a signed cooperation agreement with United Realty Group. Your buyer gets local execution in Spain; your relationship and your fee are documented before the first introduction.";
@@ -135,6 +135,13 @@ export function SpainPartnerPortal({
           <p className="mt-5 font-sans text-base leading-relaxed text-white/75 md:text-lg">
             {intro}
           </p>
+          {!forBuyers && (
+            <p className="mt-5 border-l-2 border-gold pl-4 font-sans text-sm leading-relaxed text-white/85 md:text-base">
+              {es
+                ? "Agentes del sur de Florida: refieran a sus clientes con destino a España a agencias y promotoras españolas establecidas. Conserven la relación. Todo honorario de referencia acordado se abona a través de su brokerage conforme a condiciones escritas."
+                : "South Florida agents: refer Spain-bound clients to established Spanish agencies and developers. Keep the relationship. Any agreed referral fee is paid through your brokerage under written terms."}
+            </p>
+          )}
         </div>
 
         {/* Founding partner — GILMAR */}
@@ -252,6 +259,28 @@ export function SpainPartnerPortal({
             );
           })}
         </div>
+
+        {!forBuyers && (
+          <a
+            href={variant === "global-desk" ? "#listing-request" : "/global-desk#listing-request"}
+            className="mt-4 flex flex-col gap-3 border border-gold/40 bg-gold/[0.06] p-5 transition-colors hover:border-gold sm:flex-row sm:items-center sm:justify-between"
+          >
+            <span>
+              <span className="block font-mono text-xs uppercase tracking-[0.12em] text-gold">
+                {es ? "Agencias y promotoras en España" : "Spanish agencies and developers"}
+              </span>
+              <span className="mt-1.5 block font-serif text-lg text-white">
+                {es
+                  ? "Solicite la incorporación al portal y la cooperación con agentes del sur de Florida."
+                  : "Apply to join the portal and work with South Florida agents."}
+              </span>
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-gold">
+              {es ? "Solicitar una conversación" : "Request a partner discussion"}
+              <ArrowRight size={14} aria-hidden="true" />
+            </span>
+          </a>
+        )}
 
         <p className="mt-6 max-w-4xl font-sans text-xs leading-relaxed text-white/60">
           {disclosure}
