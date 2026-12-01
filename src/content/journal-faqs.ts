@@ -411,20 +411,20 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   ],
   'home-sale-capital-gains-exclusion-500k-2026': [
     {
-      q: 'How much capital gain can I exclude when I sell my home?',
-      a: 'Under IRC Section 121, a single filer may exclude up to $250,000 of gain on the sale of a primary residence, and a married couple filing jointly may exclude up to $500,000, if the ownership and use tests are met.',
+      q: 'How much capital gain can a Florida homeowner exclude under IRC Section 121?',
+      a: 'Under IRC Section 121, a single filer may exclude up to $250,000 of capital gain on the sale of a primary residence, and a married couple filing jointly may exclude up to $500,000, provided the ownership and use tests are met. Florida charges zero state individual income tax.',
     },
     {
-      q: 'What are the requirements to qualify?',
-      a: 'Generally, during the five years ending on the sale date you must have owned the home for at least two years and lived in it as your main home for at least two years. The periods need not be continuous.',
+      q: 'What are the 2-of-5-year ownership, use, and frequency rules?',
+      a: 'During the five years ending on the closing date, you must have owned the home for at least two years and lived in it as your main residence for at least two years (both spouses must meet the use test for the $500,000 exclusion). Generally, you cannot claim the exclusion again within two years of another excluded sale.',
     },
     {
-      q: 'Does the exclusion apply to a rental or second home?',
-      a: 'No. The exclusion is for a primary residence. Property used as a rental may have depreciation that must be recaptured, and second homes are treated differently. Consult a tax professional.',
+      q: 'Does Section 121 apply to South Florida rentals, second homes, or foreign sellers?',
+      a: 'No. Section 121 covers primary residences only. Rental or home-office depreciation may require recapture, investment properties use IRC Section 1031 exchanges, and foreign-person sellers face federal FIRPTA withholding. Consult a licensed CPA or tax attorney.',
     },
     {
-      q: 'Can I use the home-sale exclusion more than once?',
-      a: 'Generally you cannot claim the exclusion if you used it on the sale of another home within the two years before the current sale.',
+      q: 'How does federal capital gains planning interact with Florida Homestead Portability and Amendment 3?',
+      a: 'Federal Section 121 excludes sale gain, while Florida Save Our Homes portability transfers up to $500,000 of accumulated homestead assessment savings to a new Florida primary residence. Establishing permanent Florida residency by December 31, 2026 also locks Amendment 3 expanded non-school exemption tiers of $150,000 in 2027 and $250,000 in 2028.',
     },
   ],
   '1031-exchange-south-florida-investment-property-2026': [
@@ -447,16 +447,20 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   ],
   'post-occupancy-agreement-south-florida-2026': [
     {
-      q: 'What is a post-closing occupancy agreement?',
-      a: 'It is a written addendum to the purchase contract under which the buyer takes ownership at closing but the seller remains in the property for an agreed short period afterward, governed by terms such as duration, an occupancy fee, and a security deposit.',
+      q: 'How do FR/BAR Rider U and a Florida Chapter 83 lease work in post-closing occupancy?',
+      a: 'FR/BAR Comprehensive Rider U preserves the seller right to stay after closing as a contract contingency, requiring both parties to sign a separate written lease or occupancy agreement before closing—commonly governed by Florida Statutes Chapter 83, Part II so both sides have clear statutory remedies.',
     },
     {
-      q: 'How long can a seller stay after closing?',
-      a: 'These arrangements are meant to be short. Because owner-occupant buyers’ lenders typically expect the buyer to move in within about 60 days, longer periods must be checked against the buyer’s mortgage terms.',
+      q: 'How long can a South Florida seller stay after closing?',
+      a: 'Post-closing occupancy is structured for short bridges, typically 7 to 60 days. When the buyer finances as an owner-occupant, mortgage notes generally require the buyer to take occupancy within 60 days of closing.',
     },
     {
-      q: 'Does the seller pay to stay after closing?',
-      a: 'Usually yes — the addendum commonly sets a daily or monthly occupancy fee, often approximating the buyer’s carrying costs, plus a refundable security deposit. The terms are negotiated as part of the contract.',
+      q: 'Who pays daily rent, escrow deposits, and insurance during post-closing occupancy?',
+      a: 'Sellers typically pay a daily occupancy fee aligned with the buyer prorated PITI carrying costs, leave a refundable security deposit in escrow with the title or closing agent, and carry renter insurance for personal contents while the buyer maintains the hazard policy as the new owner.',
+    },
+    {
+      q: 'Does post-closing occupancy affect HOA approvals or Florida Homestead Portability?',
+      a: 'Condo and HOA communities may still require occupant registration or leasing approval even for a former owner, so association rules must be checked early. A short post-closing occupancy does not block Save Our Homes portability as long as the seller establishes the next Florida homestead within the statutory period.',
     },
   ],
   'listing-online-vs-activating-the-market-south-florida-2026': [
