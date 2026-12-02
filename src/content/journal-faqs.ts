@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'relisting-expired-home-south-florida-2027-guide': [
+    {
+      q: 'What do October 2026 list-to-sale ratios show for expired South Florida listings?',
+      a: 'In MIAMI REALTORS® October 2026 county reports, single-family sellers captured 95.5% of original list price in Miami-Dade (42 median days, 5.4 months supply), 95.7% in Broward (41 days, 4.4 months), and 94.2% in Palm Beach (37 days, 3.9 months). Condominium sellers captured 93.9% in Miami-Dade (12.7 months supply), 92.1% in Broward (10.6 months), and 93.0% in Palm Beach (7.1 months), showing buyers reject asking prices detached from recent closed comps.',
+    },
+    {
+      q: 'Do I have to give written notice when a Florida listing agreement expires?',
+      a: 'Under Florida Statutes § 475.25(1)(r), a written listing agreement must include a definite expiration date and may not require the owner to notify the brokerage of an intent to cancel after that expiration date. Owners should still review any post-expiration protection clause with a Florida real estate attorney and confirm the MLS status shows Expired before relisting.',
+    },
+    {
+      q: 'Does relisting on the Miami MLS erase my Days on Market and price history?',
+      a: 'A new MLS entry may show a fresh listing count depending on MLS reset rules, but public consumer portals and MLS history logs still display cumulative days on market and prior price reductions to buyer agents. An evidence-backed price reset, new photography, and pre-packaged insurability and reserve documents carry far more weight than cosmetic small cuts.',
+    },
+    {
+      q: 'How do 2027 loan, insurance, and tax rules affect a relisted South Florida home?',
+      a: "Four 2027 rules change buyer underwriting: the January 1, 2027 $855,400 FHFA conforming loan limit ($1,069,250 purchase price at 20% down), the December 31, 2026 condo SIRS and Milestone Inspection cutoff (with only 0.9% of tri-county condo buildings FHA-approved), Citizens' January 1, 2027 flood insurance mandate on remaining personal wind policies, and Florida's February 1, 2027 portal property tax display law under Fla. Stat. § 689.261.",
+    },
+  ],
   'broward-county-real-estate-market-2026-2027-guide': [
     {
       q: 'What are Broward County median home and condo prices entering 2027?',

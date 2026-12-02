@@ -1,4 +1,129 @@
 {
+  "relisting-expired-home-south-florida-2027-guide": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/relisting-expired-home-south-florida-2027-guide#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "headline": "Relisting an Expired South Florida Home for 2027: Pricing, DOM & Net Guide",
+        "datePublished": "2026-12-02T07:30:00-05:00",
+        "dateModified": "2026-12-02T07:30:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/relisting-expired-home-south-florida-2027-guide.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#agent",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida Licensed Realtor®",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "Expired listing in Miami-Dade, Broward, or Palm Beach? Compare Oct 2026 list-to-sale ratios, DOM resets, and 2027 loan/tax cutoffs before relisting.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/relisting-expired-home-south-florida-2027-guide"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
+          "addressRegion": "FL",
+          "postalCode": "33331",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "South Florida Expired Listing Relaunch Strategy",
+          "Miami-Dade, Broward & Palm Beach Comparative Market Analysis",
+          "Florida Listing Agreement Expiration Under Fla. Stat. 475.25",
+          "Florida Condo SIRS & Fannie Mae Warrantability",
+          "FHFA 2027 Conforming Loan Limits & Fla. Stat. 689.261",
+          "Certified Luxury Home Marketing Specialist"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/relisting-expired-home-south-florida-2027-guide#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What do October 2026 list-to-sale ratios show for expired South Florida listings?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In MIAMI REALTORS® October 2026 county reports, single-family sellers captured 95.5% of original list price in Miami-Dade (42 median days, 5.4 months supply), 95.7% in Broward (41 days, 4.4 months), and 94.2% in Palm Beach (37 days, 3.9 months). Condominium sellers captured 93.9% in Miami-Dade (12.7 months supply), 92.1% in Broward (10.6 months), and 93.0% in Palm Beach (7.1 months), showing buyers reject asking prices detached from recent closed comps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I have to give written notice when a Florida listing agreement expires?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under Florida Statutes § 475.25(1)(r), a written listing agreement must include a definite expiration date and may not require the owner to notify the brokerage of an intent to cancel after that expiration date. Owners should still review any post-expiration protection clause with a Florida real estate attorney and confirm the MLS status shows Expired before relisting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does relisting on the Miami MLS erase my Days on Market and price history?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A new MLS entry may show a fresh listing count depending on MLS reset rules, but public consumer portals and MLS history logs still display cumulative days on market and prior price reductions to buyer agents. An evidence-backed price reset, new photography, and pre-packaged insurability and reserve documents carry far more weight than cosmetic small cuts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do 2027 loan, insurance, and tax rules affect a relisted South Florida home?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Four 2027 rules change buyer underwriting: the January 1, 2027 $855,400 FHFA conforming loan limit ($1,069,250 purchase price at 20% down), the December 31, 2026 condo SIRS and Milestone Inspection cutoff (with only 0.9% of tri-county condo buildings FHA-approved), Citizens' January 1, 2027 flood insurance mandate on remaining personal wind policies, and Florida's February 1, 2027 portal property tax display law under Fla. Stat. § 689.261."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/relisting-expired-home-south-florida-2027-guide#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Relisting an Expired South Florida Home for 2027: Pricing, DOM & Net Guide",
+            "item": "https://homesprofessional.com/journal/relisting-expired-home-south-florida-2027-guide"
+          }
+        ]
+      }
+    ]
+  },
   "broward-county-real-estate-market-2026-2027-guide": {
     "@context": "https://schema.org",
     "@graph": [
