@@ -21,6 +21,7 @@ import { ReferralIntakeForm } from "../components/forms/ReferralIntakeForm";
 import { BuyerMandateForm } from "../components/forms/BuyerMandateForm";
 import { CONTACT, PUBLIC_COMPLIANCE } from "../constants";
 import { HouseBotHero } from "../components/housebot/HouseBotHero";
+import { pushEvent } from "../lib/analytics";
 import "./gilmar-spain.css";
 
 type Lang = "en" | "es";
@@ -427,26 +428,32 @@ function getFaqs(lang: Lang) {
     {
       q: es ? "¿Cómo se determina el honorario de referencia?" : "How is the referral fee determined?",
       a: es
-        ? "La estructura de honorarios varía según el producto (obra nueva, vivienda de segunda mano, activos de inversión o inmobiliario comercial) y el nivel de servicio. Cada caso tiene su propio honorario negociado, respetado por escrito tras la aprobación de GILMAR España y abonado al cierre a través de United Realty Group directamente a su brokerage."
-        : "Compensation depends on the product category (new developments, resale residential, investment real estate, or commercial) and level of service. Each case carries its own negotiated fee, respected in writing once approved by GILMAR Spain and paid at closing through United Realty Group directly to your brokerage.",
+        ? "La estructura de honorarios varía según el producto (obra nueva, vivienda de segunda mano, activos de inversión o inmobiliario comercial) y el nivel de servicio. Cada caso tiene su propio honorario negociado, respetado por escrito tras la aprobación de GILMAR España y pagadero, si la operación se cierra, a través de United Realty Group a su brokerage."
+        : "Compensation depends on the product category (new developments, resale residential, investment real estate, or commercial) and level of service. Each case carries its own negotiated fee, respected in writing once approved by GILMAR Spain and payable, if the transaction closes, through United Realty Group to your brokerage.",
     },
     {
-      q: es ? "¿Por qué no se publican porcentajes de comisión en esta página?" : "Why are commission percentages not published openly on this page?",
+      q: es ? "¿Por qué no se publican las condiciones de referencia en esta página?" : "Why are referral terms not published on this page?",
       a: es
-        ? "Las tarifas de cooperación entre agencias no se muestran al público ni a compradores finales para evitar solicitudes de descuento y preservar la negociación profesional. Las condiciones específicas de su operación se entregan por escrito tras registrar su licencia profesional y los datos iniciales del cliente."
-        : "Brokerage-to-brokerage fee structures are kept private from public consumer traffic so end buyers do not request fee discounts and each transaction is structured properly. Written terms for your specific referral are issued after registering your license and client details.",
+        ? "Las condiciones escritas dependen del inmueble concreto y del acuerdo que se firme. Por eso se confirman por escrito para cada referencia, antes de presentar al cliente, en lugar de publicarse como una tarifa general."
+        : "Written terms depend on the specific property and the agreement that is signed. They are confirmed in writing for each referral, before your client is introduced, rather than published as a general rate.",
     },
     {
-      q: es ? "¿Cómo accedo al catálogo de más de 2.000 propiedades en España?" : "How do I access the 2,000+ Spain property IDX portfolio?",
+      q: es ? "¿Cómo accedo a la cartera de más de 2.000 inmuebles en España?" : "How do I access the 2,000+ Spain property portfolio?",
       a: es
-        ? "Regístrese en el formulario inferior con su licencia profesional (o como comprador) indicando zona, tipo de activo y presupuesto. Nuestro equipo habilita el acceso guiado a la cartera de GILMAR en Madrid, Costa del Sol, Islas Canarias, Sevilla y Cádiz."
-        : "Complete the registration form below with your real estate license (or as a buyer) noting your target region, asset class, and budget. Our desk enables guided access to GILMAR’s 2,000+ active properties across Madrid, Costa del Sol, the Canary Islands, Seville, and Cádiz.",
+        ? "Regístrese como agente de Florida con su licencia, su agencia y sus datos profesionales; no necesita tener todavía un comprador. Nuestro equipo revisa la solicitud y coordina el acceso guiado a la cartera de GILMAR en Madrid, Costa del Sol, Islas Canarias, Sevilla y Cádiz. Enviar el formulario no confirma la verificación de la licencia, el acceso a la cartera ni la aceptación de una referencia."
+        : "Register as a Florida agent with your license, brokerage and business contact details; you do not need a buyer yet. Our team reviews the request and coordinates guided access to GILMAR’s portfolio across Madrid, Costa del Sol, the Canary Islands, Seville and Cádiz. Submitting the form does not confirm license verification, portfolio access or referral acceptance.",
+    },
+    {
+      q: es ? "¿En qué se diferencian la referencia de cliente y la agencia de comprador?" : "How is a client referral different from buyer agency?",
+      a: es
+        ? "En una referencia de cliente, usted registra al cliente con su autorización y el equipo local de GILMAR atiende la operación en España; los honorarios de referencia que correspondan se abonan tras el cierre según el acuerdo firmado. En la agencia de comprador, usted sigue acompañando a su cliente durante la operación bajo condiciones escritas aprobadas por GILMAR y por su agencia, dentro de lo que permita su licencia. Cada opción requiere su propio acuerdo escrito antes de la presentación."
+        : "In a client referral, you register the client with their permission and GILMAR’s local team serves the transaction in Spain; any referral fee due is paid after closing under the signed agreement. In buyer agency, you stay involved with your client through the transaction under written terms approved by GILMAR and your brokerage, within what your license permits. Each option requires its own written agreement before the introduction.",
     },
     {
       q: es ? "¿Quién me paga y en qué momento?" : "Who pays my brokerage and when?",
       a: es
-        ? "GILMAR abona la compensación acordada a United Realty Group en el cierre en España, y United Realty Group paga de brokerage a brokerage a su agencia conforme al acuerdo escrito aprobado."
-        : "GILMAR pays the agreed compensation to United Realty Group at closing in Spain, and United Realty Group disburses payment directly to your brokerage under the approved written agreement.",
+        ? "Si se aprueba un acuerdo escrito, la compensación acordada se remite a United Realty Group tras el cierre en España y United Realty Group la abona a su brokerage conforme a dicho acuerdo. El pago no está garantizado."
+        : "Where a written agreement is approved, any agreed compensation is remitted to United Realty Group after closing in Spain and disbursed by United Realty Group to your brokerage under that agreement. Payment is not guaranteed.",
     },
     {
       q: es ? "¿Tiene Carlos Uzcategui licencia para ejercer en España?" : "Is Carlos Uzcategui licensed in Spain?",
@@ -659,6 +666,10 @@ export default function GilmarSpainPage() {
   const [pipelineMode, setPipelineMode] = useState<"buyer_agency" | "referral">("buyer_agency");
   const [activePipelineNode, setActivePipelineNode] = useState<number>(0);
   const [intakeTab, setIntakeTab] = useState<"agent" | "buyer">("agent");
+  // Agent registration and client referral are distinct actions on the same verified
+  // referral-intake workflow; the CTA that was clicked decides which one is preselected.
+  const [agentPurpose, setAgentPurpose] = useState<"agent_registration" | "client_referral">("agent_registration");
+  const [agentRequestNote, setAgentRequestNote] = useState<string | undefined>(undefined);
   const [selectedProperty, setSelectedProperty] = useState<PropertyDetail | null>(null);
 
   useEffect(() => {
@@ -672,6 +683,16 @@ export default function GilmarSpainPage() {
     document.head.appendChild(link);
   }, []);
 
+  // Inbound deep links (e.g. /global-desk#gilmar-global-desk, /gilmar-spain#spain-idx):
+  // createRoot replaces the prerendered DOM and this page is lazy-loaded, so the browser's
+  // native hash jump is lost. Re-apply it once the page has mounted.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const timer = window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 150);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   const es = lang === "es";
   const faqs = getFaqs(lang);
   const selectedMarket = IDX_MARKETS.find((m) => m.key === activeMarketKey) ?? IDX_MARKETS[0];
@@ -680,22 +701,22 @@ export default function GilmarSpainPage() {
     {
       step: "1.",
       code: "01",
-      titleEn: "Florida Agent Registration (GD-Ref)",
-      titleEs: "Registro en Florida (GD-Ref)",
-      buyerAgencyEn: "Submit your Florida license, brokerage details, and client initials to issue your GD-Ref prior to introduction.",
-      buyerAgencyEs: "Envíe licencia de Florida, brokerage e iniciales para emitir su GD-Ref antes de la presentación.",
-      referralEn: "Register license and buyer criteria prior to any introduction to protect your client relationship.",
-      referralEs: "Registre licencia y criterios del comprador antes de presentar al cliente para proteger la relación.",
+      titleEn: "Agent Registration & Client Referral",
+      titleEs: "Registro del agente y de la referencia",
+      buyerAgencyEn: "Register your Florida license and brokerage, then register the specific client with their permission before any introduction.",
+      buyerAgencyEs: "Registre su licencia de Florida y su agencia y, con la autorización del cliente, registre al cliente antes de cualquier presentación.",
+      referralEn: "Register your Florida license and brokerage, then register the client and their criteria with their permission before any introduction.",
+      referralEs: "Registre su licencia de Florida y su agencia y, con la autorización del cliente, registre sus criterios antes de cualquier presentación.",
     },
     {
       step: "2.",
       code: "02",
-      titleEn: "Written Fee Agreement & GILMAR Approval",
-      titleEs: "Acuerdo Escrito y Aprobación GILMAR",
-      buyerAgencyEn: "Receive case-by-case written buyer-agency cooperation terms approved by GILMAR Spain and your brokerage.",
-      buyerAgencyEs: "Reciba condiciones escritas de agencia de comprador aprobadas por GILMAR España y su brokerage.",
-      referralEn: "Each referral receives an asset-specific negotiated fee documented in writing upon GILMAR Spain approval.",
-      referralEs: "Cada referido recibe un honorario negociado por activo documentado por escrito tras aprobación de GILMAR.",
+      titleEn: "Written Terms for the Specific Property",
+      titleEs: "Condiciones escritas para el inmueble",
+      buyerAgencyEn: "Written buyer-agency cooperation terms for the specific property are approved by GILMAR Spain and your brokerage before the introduction.",
+      buyerAgencyEs: "Las condiciones escritas de agencia de comprador para el inmueble concreto se aprueban por GILMAR España y su agencia antes de la presentación.",
+      referralEn: "Carlos Uzcategui and United Realty Group coordinate written referral terms for the specific property before your client is introduced.",
+      referralEs: "Carlos Uzcategui y United Realty Group coordinan por escrito las condiciones de referencia del inmueble antes de presentar al cliente.",
     },
     {
       step: "3.",
@@ -704,8 +725,8 @@ export default function GilmarSpainPage() {
       titleEs: "Ejecución Local GILMAR (36 Equipos)",
       buyerAgencyEn: "GILMAR runs showings, Centro Hipotecario financing, legal, and tax coordination while you represent the buyer.",
       buyerAgencyEs: "GILMAR gestiona visitas, Centro Hipotecario y asesoría jurídica/fiscal mientras usted representa al comprador.",
-      referralEn: "United Realty Group and GILMAR manage local viewings, advisory, and negotiation in 10 languages.",
-      referralEs: "United Realty Group y GILMAR gestionan visitas, asesoría y negociación en 10 idiomas.",
+      referralEn: "GILMAR's local teams manage viewings, advisory, and negotiation in 10 languages.",
+      referralEs: "Los equipos locales de GILMAR gestionan visitas, asesoría y negociación en 10 idiomas.",
     },
     {
       step: "4.",
@@ -720,12 +741,12 @@ export default function GilmarSpainPage() {
     {
       step: "5.",
       code: "05",
-      titleEn: "Broker Payout via United Realty Group",
+      titleEn: "Brokerage Payout via United Realty Group",
       titleEs: "Pago vía United Realty Group",
-      buyerAgencyEn: "At closing, GILMAR remits to United Realty Group and URG pays broker to broker to your brokerage.",
-      buyerAgencyEs: "Al cierre, GILMAR liquida a United Realty Group y URG abona de brokerage a brokerage a su agencia.",
-      referralEn: "At closing, United Realty Group disburses the agreed referral commission directly to your brokerage.",
-      referralEs: "Al cierre, United Realty Group abona el honorario de referencia directamente a su brokerage.",
+      buyerAgencyEn: "Where terms are approved in writing, GILMAR remits to United Realty Group at closing and URG pays your brokerage.",
+      buyerAgencyEs: "Si las condiciones están aprobadas por escrito, al cierre GILMAR liquida a United Realty Group y URG abona de brokerage a brokerage a su agencia.",
+      referralEn: "Any referral fee due under the signed agreement is paid through United Realty Group to your brokerage after closing.",
+      referralEs: "Tras el cierre, United Realty Group abona a su agencia los honorarios de referencia que correspondan según el acuerdo firmado.",
     },
   ] as const;
 
@@ -740,8 +761,31 @@ export default function GilmarSpainPage() {
     }
   };
 
-  const jumpToRegister = (tab: "agent" | "buyer") => {
-    setIntakeTab(tab);
+  const resaleRequestNote = es
+    ? "Solicito acceso guiado a la cartera de viviendas de segunda mano de GILMAR en España."
+    : "Requesting guided access to GILMAR’s resale portfolio in Spain.";
+
+  /**
+   * Scrolls to the registration desk with the right action preselected.
+   * - "agent": Florida agent registration (no buyer record required)
+   * - "referral": client referral (client details + sharing authorization)
+   * - "resale": agent registration carrying a resale-portfolio access request
+   * - "buyer": secondary direct-buyer inquiry
+   * CTA clicks are tracked as navigation only; lead conversions still fire on /thanks/*.
+   */
+  const jumpToRegister = (action: "agent" | "referral" | "resale" | "buyer", ctaLocation = "page") => {
+    if (action === "buyer") {
+      setIntakeTab("buyer");
+    } else {
+      setIntakeTab("agent");
+      setAgentPurpose(action === "referral" ? "client_referral" : "agent_registration");
+      setAgentRequestNote(action === "resale" ? resaleRequestNote : undefined);
+    }
+    pushEvent("gilmar_cta_click", {
+      cta_type: action === "agent" ? "agent_registration" : action === "referral" ? "client_referral" : action === "resale" ? "resale_access_request" : "direct_buyer_inquiry",
+      cta_location: ctaLocation,
+      language: lang,
+    });
     const el = document.getElementById("register-desk");
     el?.scrollIntoView({ behavior: "smooth" });
   };
@@ -751,15 +795,15 @@ export default function GilmarSpainPage() {
       <Helmet>
         <title>
           {es
-            ? "GILMAR × URG España | Carlos Uzcategui"
-            : "GILMAR × URG Spain Desk | Carlos Uzcategui"}
+            ? "Inmuebles en España para agentes de Florida | GILMAR × United Realty Group"
+            : "Property in Spain for South Florida Agents | GILMAR × United Realty Group"}
         </title>
         <meta
           name="description"
           content={
             es
-              ? "Cartera de más de 2.000 propiedades en España con GILMAR Consulting Inmobiliario y honorarios de referencia negociados por escrito vía United Realty Group."
-              : "Browse 2,000+ properties across Spain with GILMAR Consulting Inmobiliario through registration, backed by written negotiated referral agreements via United Realty Group."
+              ? "Para agentes del sur de Florida: explore viviendas de segunda mano y obra nueva de GILMAR en España y registre referencias de clientes con condiciones por escrito vía United Realty Group."
+              : "For South Florida agents: explore GILMAR resale homes and new developments in Spain and register client referrals under written terms through United Realty Group."
           }
         />
         <link rel="canonical" href="https://homesprofessional.com/gilmar-spain" />
@@ -767,17 +811,27 @@ export default function GilmarSpainPage() {
         <meta property="og:url" content="https://homesprofessional.com/gilmar-spain" />
         <meta
           property="og:title"
-          content="GILMAR × URG Spain Desk | Carlos Uzcategui, REALTOR®"
+          content={es
+            ? "Inmuebles en España para agentes de Florida | GILMAR × United Realty Group"
+            : "Property in Spain for South Florida Agents | GILMAR × United Realty Group"}
         />
         <meta
           property="og:description"
-          content="Bilateral Spain–South Florida portal connecting licensed agents and buyers to 2,000+ Spanish properties with written negotiated referral agreements."
+          content={es
+            ? "Ayude a sus clientes a comprar en España. Registro de agentes de Florida y referencias de clientes con GILMAR y United Realty Group."
+            : "Help your clients buy in Spain. Florida agent registration and client referrals with GILMAR and United Realty Group."}
         />
         <meta
           property="og:image"
           content="https://homesprofessional.com/images/gilmar/balcon-residence.jpg"
         />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content={es
+            ? "Inmuebles en España para agentes de Florida | GILMAR × United Realty Group"
+            : "Property in Spain for South Florida Agents | GILMAR × United Realty Group"}
+        />
         <meta
           name="twitter:image"
           content="https://homesprofessional.com/images/gilmar/balcon-residence.jpg"
@@ -827,29 +881,22 @@ export default function GilmarSpainPage() {
             fetchPriority="high"
             className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
           />
-          {/* Balanced neutral charcoal veil — keeps the interior luminous while ensuring crisp white headline contrast */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#2d2d2d]/72 via-[#2d2d2d]/42 to-[#2d2d2d]/68" />
+          {/* Consistent charcoal veil + centre scrim: the headline, subtitle and CTAs keep
+              white-text contrast on every desktop and mobile crop of the bright interior. */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#2d2d2d]/80 via-[#2d2d2d]/62 to-[#2d2d2d]/82" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(29,29,29,0.45)_0%,rgba(29,29,29,0)_70%)]" />
 
           {/* Top Co-Branding & Single Language Switcher Bar (zero white box — transparent pro lockup) */}
           <div className="relative z-10 mx-auto w-full max-w-[1170px] px-6">
             <div className="flex flex-wrap items-center justify-between gap-5 border-b border-white/30 pb-5">
-              <div className="inline-flex items-center gap-5 sm:gap-7">
-                <img
-                  src="/images/gilmar/gilmar-logo-trimmed.png"
-                  alt="GILMAR Consulting Inmobiliario"
-                  width="2367"
-                  height="644"
-                  className="h-8 w-auto object-contain brightness-0 invert drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-10"
-                />
-                <span className="h-7 w-[1px] bg-white/45 sm:h-8" aria-hidden="true" />
-                <img
-                  src="/images/gilmar/urg-logo-pro.png"
-                  alt="United Realty Group"
-                  width="1024"
-                  height="331"
-                  className="h-8 w-auto object-contain brightness-0 invert drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-10"
-                />
-              </div>
+              {/* GILMAR's own white logo, as gilmar.es uses it over photography */}
+              <img
+                src="/images/gilmar/gilmar-logo-white.svg"
+                alt="GILMAR"
+                width="159"
+                height="42"
+                className="h-10 w-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-12"
+              />
 
               <div
                 className="inline-flex items-center gap-1 rounded-[3px] border border-white/40 bg-[#2d2d2d]/55 p-1 backdrop-blur-sm"
@@ -877,41 +924,51 @@ export default function GilmarSpainPage() {
 
           {/* Centered Editorial Hero Headline & Restrained CTAs */}
           <div className="relative z-10 mx-auto my-auto w-full max-w-[920px] px-6 py-12 text-center md:py-16">
-            <p className="text-xs font-medium tracking-[0.22em] text-white/90 uppercase">
+            <p className="text-xs font-medium tracking-[0.22em] text-white/90 uppercase [text-shadow:0_1px_6px_rgba(0,0,0,0.5)]">
               {es
-                ? "GILMAR ESPAÑA × UNITED REALTY GROUP · DESK BILATERAL"
-                : "GILMAR SPAIN × UNITED REALTY GROUP · BILATERAL DESK"}
+                ? "GILMAR × UNITED REALTY GROUP · PARA PROFESIONALES INMOBILIARIOS DEL SUR DE FLORIDA"
+                : "GILMAR × UNITED REALTY GROUP · FOR SOUTH FLORIDA AGENTS"}
             </p>
             <h1
               id="gilmar-spain-h1"
-              className="g-serif mt-4 text-4xl font-medium leading-[1.12] text-white drop-shadow-sm sm:text-5xl md:text-6xl"
+              className="g-serif mt-4 text-4xl font-medium leading-[1.12] text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.45)] sm:text-5xl md:text-6xl"
             >
-              {es
-                ? "Su comprador quiere España. Conserve la relación y el honorario."
-                : "Your buyer wants Spain. Keep the relationship and the commission."}
+              {es ? "Ayude a sus clientes a comprar en España" : "Help Your Clients Buy in Spain"}
             </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-base font-normal leading-relaxed text-white/95 md:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base font-normal leading-relaxed text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.5)] md:text-lg">
               {es
-                ? "La tranquilidad y seguridad de acompañar a su cliente en más de 2.000 propiedades activas en España, con honorarios negociados por escrito y respaldo local de GILMAR desde 1983."
-                : "Established in 1983 with 36 commercial teams and service in 10 languages, GILMAR connects your clients to 2,000+ active properties across Spain under written brokerage cooperation."}
+                ? "Explore viviendas de segunda mano y promociones de obra nueva con GILMAR. Fundada en 1983, GILMAR cuenta con 36 equipos comerciales, atiende a clientes en 10 idiomas y dispone de una cartera de más de 2.000 inmuebles en España."
+                : "Explore resale homes and new developments with GILMAR. Founded in 1983, GILMAR has 36 commercial teams serving clients in 10 languages and a portfolio of more than 2,000 properties across Spain."}
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+            {/* Registration is the primary action on its own row; resale and new
+                developments share the second row with equal weight. There is no public
+                resale catalog to open, so the resale action is a guided-access request. */}
+            <div className="gilmar-hero-actions mx-auto mt-9 flex max-w-xl flex-col items-stretch gap-3">
               <button
                 type="button"
-                onClick={() => jumpToRegister("agent")}
-                className="g-btn-hero-ghost"
+                onClick={() => jumpToRegister("agent", "hero")}
+                className="g-btn-hero-primary w-full justify-center"
               >
-                {es ? "Registrar licencia y cliente" : "Register License & Client"}
-                <ArrowRight size={15} />
+                {es ? "Registrarme como agente de Florida" : "Register as a Florida Agent"}
+                <ArrowRight size={16} aria-hidden="true" />
               </button>
-              <a
-                href="#spain-idx"
-                className="g-btn-taupe"
-              >
-                <Lock size={14} />
-                {es ? "Explorar 2.000+ propiedades IDX" : "Browse 2,000+ Spain IDX"}
-              </a>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => jumpToRegister("resale", "hero")}
+                  className="g-btn-hero-ghost w-full justify-center"
+                >
+                  {es ? "Solicitar acceso a la cartera de segunda mano" : "Request Resale Portfolio Access"}
+                </button>
+                <a
+                  href="#featured-residences"
+                  onClick={() => pushEvent("gilmar_cta_click", { cta_type: "explore_new_developments", cta_location: "hero", language: lang })}
+                  className="g-btn-hero-ghost w-full justify-center"
+                >
+                  {es ? "Explorar promociones de obra nueva" : "Explore New Developments"}
+                </a>
+              </div>
             </div>
           </div>
 
@@ -922,8 +979,8 @@ export default function GilmarSpainPage() {
                 <Scale size={15} className="shrink-0 text-[#f2f0e1]" />
                 <span>
                   {es
-                    ? "Honorarios negociados por tipo de activo"
-                    : "Negotiated referral fees by asset class"}
+                    ? "Condiciones por escrito para cada inmueble"
+                    : "Written terms for each specific property"}
                 </span>
               </div>
               <div className="flex items-center justify-center gap-2">
@@ -943,7 +1000,7 @@ export default function GilmarSpainPage() {
                 </span>
               </div>
             </div>
-            <p className="mt-3 text-right text-[11px] text-white/65">
+            <p className="mt-3 text-right text-xs text-white/65">
               {es
                 ? "Visualización de promoción · Balcón del Mediterráneo, Estepona"
                 : "Project visualization · Balcón del Mediterráneo, Estepona"}
@@ -951,121 +1008,31 @@ export default function GilmarSpainPage() {
           </div>
         </section>
 
-        {/* ── 2. Editorial Intro & Heritage Split (gilmar.es/vender/ Section 5 rhythm) ── */}
-        <section className="bg-white py-16 md:py-24" aria-labelledby="heritage-heading">
-          <div className="mx-auto max-w-[1140px] px-6">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="g-eyebrow">
-                {es
-                  ? "GILMAR CONSULTING INMOBILIARIO · DESDE 1983"
-                  : "GILMAR CONSULTING INMOBILIARIO · SINCE 1983"}
-              </p>
-              <h2 id="heritage-heading" className="g-serif mt-3 text-3xl font-medium text-[#282828] md:text-5xl">
-                {es
-                  ? "¿Por qué acompañar a su cliente en España con GILMAR?"
-                  : "Why serve your Spain-bound buyer through GILMAR?"}
+        {/* ── 1b. Referral band — a buyer already in mind ── */}
+        <section id="client-referral" className="scroll-mt-24 border-b border-[#ddd8cc] bg-white py-10 md:py-12" aria-labelledby="client-referral-heading">
+          <div className="mx-auto flex max-w-[1140px] flex-col gap-6 px-6 md:flex-row md:items-center md:justify-between md:gap-10">
+            <div className="max-w-3xl">
+              <h2 id="client-referral-heading" className="g-serif text-2xl font-medium text-[#282828] md:text-3xl">
+                {es ? "¿Ya tiene un comprador interesado?" : "Already have a buyer in mind?"}
               </h2>
-              <div className="mx-auto mt-5 h-[1px] w-16 bg-[#c6b296]" />
+              <p className="mt-3 text-[15px] leading-relaxed text-[#5b5b5f]">
+                {es
+                  ? "Con la autorización de su cliente, registre la referencia. Carlos Uzcategui y United Realty Group coordinan por escrito las condiciones aplicables al inmueble antes de presentar al cliente al equipo local de GILMAR. Tras el cierre, United Realty Group abona a su agencia los honorarios de referencia que correspondan según el acuerdo firmado."
+                  : "With your client’s permission, register the referral. Carlos Uzcategui and United Realty Group coordinate written terms for the specific property before introducing your client to GILMAR’s local team. Any referral fee due under the signed agreement is paid through United Realty Group to your brokerage after closing."}
+              </p>
             </div>
-
-            {/* Two-column editorial narrative with Gilmar's signature vertical hairline divider */}
-            <div className="mt-12 grid gap-8 md:grid-cols-2 md:items-center">
-              <div className="space-y-4 text-[15px] leading-7 text-[#5b5b5f]">
-                <p>
-                  {es
-                    ? "GILMAR lidera la consultoría inmobiliaria residencial en las principales zonas de Madrid, Costa del Sol, costa de Cádiz, Sevilla e Islas Canarias, con 36 equipos comerciales especializados y atención en 10 idiomas."
-                    : "GILMAR operates across Spain’s prime residential markets—Madrid, Costa del Sol, Málaga, Seville, Cádiz, and the Canary Islands—through 36 specialized commercial teams serving clients in 10 languages."}
-                </p>
-                <p>
-                  {es
-                    ? "A través del escritorio bilateral con United Realty Group en Florida, cada agente conserva su relación profesional con el comprador mientras los equipos locales en España ejecutan visitas, verificación registral y firma ante notario."
-                    : "Through the bilateral desk with United Realty Group in Florida, originating professionals retain their client relationship while GILMAR’s local Spanish teams execute tours, legal review, financing, and closing."}
-                </p>
-              </div>
-              <div className="g-split-divider space-y-6">
-                <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 md:grid-cols-2">
-                  <div>
-                    <p className="g-serif text-4xl font-medium text-[#282828]">1983</p>
-                    <p className="mt-1 text-xs tracking-wider text-[#817360] uppercase">
-                      {es ? "Año de fundación" : "Year Founded"}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="g-serif text-4xl font-medium text-[#282828]">36</p>
-                    <p className="mt-1 text-xs tracking-wider text-[#817360] uppercase">
-                      {es ? "Equipos comerciales" : "Commercial Teams"}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="g-serif text-4xl font-medium text-[#282828]">10</p>
-                    <p className="mt-1 text-xs tracking-wider text-[#817360] uppercase">
-                      {es ? "Idiomas de atención" : "Languages Served"}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="g-serif text-4xl font-medium text-[#282828]">2,000+</p>
-                    <p className="mt-1 text-xs tracking-wider text-[#817360] uppercase">
-                      {es ? "Propiedades activas" : "Active Listings"}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Clean inline placement for the Miami Desk AI concierge on light canvas */}
-            <div className="mt-10 border-t border-[#e8e3da] pt-6">
-              <HouseBotHero variant="globalDesk" lang={lang} tone="light" className="justify-center" />
-            </div>
+            <button
+              type="button"
+              onClick={() => jumpToRegister("referral", "referral_band")}
+              className="g-btn-charcoal shrink-0 self-start md:self-center"
+            >
+              {es ? "Registrar una referencia de cliente" : "Register a Client Referral"}
+              <ArrowRight size={14} aria-hidden="true" />
+            </button>
           </div>
         </section>
 
-        {/* ── 3. Numbered 1.–4. Integral Advisory Spread (gilmar.es/vender/ numbered editorial rows) ── */}
-        <section className="border-t border-[#ece7dc] bg-white py-16 md:py-24" aria-labelledby="advisory-heading">
-          <div className="mx-auto max-w-[1140px] px-6">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="g-eyebrow">
-                {es ? "SERVICIOS INTEGRALES 360" : "INTEGRAL 360 ADVISORY"}
-              </p>
-              <h2 id="advisory-heading" className="g-serif mt-3 text-3xl font-medium text-[#282828] md:text-5xl">
-                {es
-                  ? "Una operación completa en España, paso a paso."
-                  : "A complete purchase in Spain, supported end to end."}
-              </h2>
-              <p className="mt-4 text-[15px] leading-relaxed text-[#5b5b5f]">
-                {es
-                  ? "Cuatro divisiones especializadas dentro de GILMAR cubren cada etapa técnica, financiera y jurídica de la compra para su cliente."
-                  : "Four specialized in-house divisions within GILMAR handle every legal, financing, renovation, and closing detail for your buyer."}
-              </p>
-            </div>
-
-            <div className="mt-14 grid gap-x-12 gap-y-12 md:grid-cols-2">
-              {ADVISORY_PILLARS.map((pillar) => (
-                <article
-                  key={pillar.titleEn}
-                  className="border-t border-[#c6b296] pt-7"
-                >
-                  <h3 className="g-serif text-2xl font-medium text-[#282828] sm:text-3xl">
-                    <span className="g-num mr-2">{pillar.num}</span>
-                    {es ? pillar.titleEs : pillar.titleEn}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-[#5b5b5f]">
-                    {es ? pillar.bodyEs : pillar.bodyEn}
-                  </p>
-                  <ul className="mt-5 space-y-2.5">
-                    {(es ? pillar.pointsEs : pillar.pointsEn).map((point) => (
-                      <li key={point} className="g-serif flex items-start gap-3 text-[17px] leading-snug text-[#282828]">
-                        <Check size={16} className="mt-1 shrink-0 text-[#817360]" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── 4. Three Selected Residences (Warm #F2F0E1 Gilmar Cream Canvas) ── */}
+        {/* ── 2. Inventory · New developments — Three Selected Residences (Warm #F2F0E1 Gilmar Cream Canvas) ── */}
         <section id="featured-residences" className="bg-[#f2f0e1] py-16 md:py-24" aria-labelledby="residences-heading">
           <div className="mx-auto max-w-[1170px] px-6">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -1191,10 +1158,10 @@ export default function GilmarSpainPage() {
                         <div>
                           {/* Non-overlapping structured region + tax metadata row */}
                           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ece7dc] pb-3">
-                            <span className="text-[11px] font-medium tracking-[0.14em] text-[#817360] uppercase">
+                            <span className="text-xs font-medium tracking-[0.14em] text-[#817360] uppercase">
                               {prop.code} · {es ? prop.regionEs : prop.regionEn}
                             </span>
-                            <span className="bg-[#f2f0e1] px-2 py-0.5 text-[11px] font-medium text-[#5b5b5f]">
+                            <span className="bg-[#f2f0e1] px-2 py-0.5 text-xs font-medium text-[#5b5b5f]">
                               {es ? prop.taxBadgeEs : prop.taxBadgeEn}
                             </span>
                           </div>
@@ -1211,13 +1178,13 @@ export default function GilmarSpainPage() {
 
                           <div className="mt-4 grid grid-cols-2 gap-3 border-y border-[#ece7dc] py-3">
                             <div>
-                              <span className="block text-[11px] tracking-wider text-[#87868a] uppercase">
+                              <span className="block text-xs tracking-wider text-[#87868a] uppercase">
                                 {es ? "Construidos" : "Built"}
                               </span>
                               <span className="g-serif text-lg font-medium text-[#282828]">{builtVal}</span>
                             </div>
                             <div className="border-l border-[#ece7dc] pl-3">
-                              <span className="block text-[11px] tracking-wider text-[#87868a] uppercase">
+                              <span className="block text-xs tracking-wider text-[#87868a] uppercase">
                                 {es ? "Exterior" : "Outdoor"}
                               </span>
                               <span className="g-serif text-lg font-medium text-[#282828]">{outVal}</span>
@@ -1243,7 +1210,7 @@ export default function GilmarSpainPage() {
                             </button>
                             <button
                               type="button"
-                              onClick={() => jumpToRegister("agent")}
+                              onClick={() => jumpToRegister("referral", "development_card")}
                               className="g-btn-taupe min-w-0 flex-1 px-3 py-2.5 text-center text-xs"
                             >
                               {es ? "Registrar Cliente" : "Register Client"}
@@ -1278,7 +1245,7 @@ export default function GilmarSpainPage() {
                               {es ? prop.locationEs : prop.locationEn}
                             </p>
                           </div>
-                          <span className="bg-[#f2f0e1] px-2.5 py-0.5 text-[11px] text-[#5b5b5f]">
+                          <span className="bg-[#f2f0e1] px-2.5 py-0.5 text-xs text-[#5b5b5f]">
                             {es ? prop.taxBadgeEs : prop.taxBadgeEn}
                           </span>
                         </div>
@@ -1323,7 +1290,7 @@ export default function GilmarSpainPage() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => jumpToRegister("agent")}
+                            onClick={() => jumpToRegister("referral", "development_compare")}
                             className="g-btn-taupe flex-1 px-3 py-2 text-xs"
                           >
                             {es ? "Registrar" : "Register"}
@@ -1383,7 +1350,7 @@ export default function GilmarSpainPage() {
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => jumpToRegister("agent")}
+                                  onClick={() => jumpToRegister("referral", "development_table")}
                                   className="g-btn-taupe px-3 py-1.5 text-xs"
                                 >
                                   {es ? "Registrar" : "Register"}
@@ -1412,7 +1379,7 @@ export default function GilmarSpainPage() {
           </div>
         </section>
 
-        {/* ── 5. Registration-Gated 2,000+ Spain IDX Portfolio (Clean White Editorial Canvas) ── */}
+        {/* ── 3. Inventory · Resale portfolio by region — Guided-access 2,000+ Spain IDX Portfolio (Clean White Editorial Canvas) ── */}
         <section id="spain-idx" className="scroll-mt-24 bg-white py-16 md:py-24" aria-labelledby="idx-heading">
           <div className="mx-auto max-w-[1170px] px-6">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -1421,14 +1388,14 @@ export default function GilmarSpainPage() {
                   <Lock size={13} />
                   <span>
                     {es
-                      ? "CATÁLOGO IDX PRIVADO · MÁS DE 2.000 PROPIEDADES EN ESPAÑA"
-                      : "REGISTERED IDX ACCESS · 2,000+ ACTIVE PROPERTIES IN SPAIN"}
+                      ? "ACCESO GUIADO · CARTERA DE MÁS DE 2.000 INMUEBLES EN ESPAÑA"
+                      : "GUIDED ACCESS · 2,000+ PROPERTY SPAIN PORTFOLIO"}
                   </span>
                 </div>
                 <h2 id="idx-heading" className="g-serif mt-3 text-3xl font-medium text-[#282828] md:text-5xl">
                   {es
-                    ? "Explore más de 2.000 propiedades en España mediante registro."
-                    : "Browse 2,000+ properties across Spain through registration."}
+                    ? "Viviendas de segunda mano en toda la cartera de GILMAR en España."
+                    : "Resale homes across GILMAR’s full Spain portfolio."}
                 </h2>
 
                 <div className="mt-6 flex flex-wrap gap-2">
@@ -1482,14 +1449,14 @@ export default function GilmarSpainPage() {
                         className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                       />
                       {"credit" in market && (
-                        <span className="pointer-events-none absolute right-1.5 bottom-1 text-[9px] tracking-wide text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
+                        <span className="pointer-events-none absolute right-1.5 bottom-1 text-xs tracking-wide text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
                           {market.credit}
                         </span>
                       )}
                     </div>
                     <div className="flex flex-1 flex-col justify-between p-5">
                       <div>
-                        <p className="text-[11px] font-medium tracking-[0.16em] text-[#817360] uppercase">
+                        <p className="text-xs font-medium tracking-[0.12em] text-[#817360] uppercase">
                           {es ? market.regionEs : market.regionEn}
                         </p>
                         <p className="g-serif mt-1 text-3xl font-medium text-[#282828]">{market.count}</p>
@@ -1499,10 +1466,10 @@ export default function GilmarSpainPage() {
                       </div>
                       <button
                         type="button"
-                        onClick={() => jumpToRegister("agent")}
+                        onClick={() => jumpToRegister("agent", "portfolio_region")}
                         className="mt-5 inline-flex items-center gap-1.5 border-t border-[#ece7dc] pt-3 text-xs font-medium tracking-wider text-[#282828] uppercase transition-colors hover:text-[#817360]"
                       >
-                        {es ? "Registrar para ver IDX" : "Register to browse"}
+                        {es ? "Solicitar acceso a la cartera" : "Request portfolio access"}
                         <ArrowRight size={13} />
                       </button>
                     </div>
@@ -1510,123 +1477,33 @@ export default function GilmarSpainPage() {
                 );
               })}
             </div>
+            <p className="mt-4 text-center text-xs text-[#5b5b5f]">
+              {es
+                ? "Fuente: información de GILMAR, revisada nov. 2026. La cifra de más de 2.000 inmuebles corresponde a toda la cartera de GILMAR en España. El acceso es guiado y se coordina tras revisar el registro."
+                : "Source: GILMAR information, reviewed Nov 2026. The 2,000+ figure covers GILMAR’s full Spain portfolio. Access is guided and coordinated after the registration is reviewed."}
+            </p>
 
             <div className="mt-10 flex flex-wrap justify-center gap-4">
               <button
                 type="button"
-                onClick={() => jumpToRegister("agent")}
+                onClick={() => jumpToRegister("agent", "portfolio")}
                 className="g-btn-charcoal"
               >
-                {es ? "Registro de Agente (Licencia)" : "Agent Registration (License Required)"}
+                {es ? "Registrarme como agente de Florida" : "Register as a Florida Agent"}
                 <ArrowRight size={14} />
               </button>
               <button
                 type="button"
-                onClick={() => jumpToRegister("buyer")}
+                onClick={() => jumpToRegister("buyer", "portfolio")}
                 className="g-btn-outline"
               >
-                {es ? "Registro de Comprador para IDX" : "Buyer IDX Registration"}
+                {es ? "¿Compra para usted? Consulta directa" : "Buying for yourself? Direct inquiry"}
               </button>
             </div>
           </div>
         </section>
 
-        {/* ── 6. Interactive 5-Stage Cooperation Protocol (Numbered Editorial Rhythm) ── */}
-        <section className="border-t border-[#ece7dc] bg-[#f8f7f1] py-16 md:py-24" aria-labelledby="coop-heading">
-          <div className="mx-auto max-w-[1170px] px-6">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div className="max-w-2xl">
-                <p className="g-eyebrow">
-                  {es
-                    ? "COOPERACIÓN ENTRE BROKERAGES · ACUERDOS POR OPERACIÓN"
-                    : "BROKERAGE-TO-BROKERAGE COOPERATION · WRITTEN REFERRAL AGREEMENTS"}
-                </p>
-                <h2 id="coop-heading" className="g-serif mt-3 text-3xl font-medium text-[#282828] md:text-5xl">
-                  {es
-                    ? "Honorarios negociados por tipo de activo — protegidos por escrito."
-                    : "Negotiated referral fees by asset class — protected in writing."}
-                </h2>
-              </div>
-
-              <div className="inline-flex border border-[#c6b296] bg-white p-0.5" role="group" aria-label={es ? "Modalidad de cooperación" : "Cooperation mode"}>
-                <button
-                  type="button"
-                  aria-pressed={pipelineMode === "buyer_agency"}
-                  onClick={() => setPipelineMode("buyer_agency")}
-                  className={`px-4 py-2 text-xs font-medium tracking-wider uppercase transition-colors ${
-                    pipelineMode === "buyer_agency" ? "bg-[#2d2d2d] text-white" : "text-[#5b5b5f] hover:text-[#282828]"
-                  }`}
-                >
-                  {es ? "Agencia de comprador" : "Buyer Agency"}
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={pipelineMode === "referral"}
-                  onClick={() => setPipelineMode("referral")}
-                  className={`px-4 py-2 text-xs font-medium tracking-wider uppercase transition-colors ${
-                    pipelineMode === "referral" ? "bg-[#2d2d2d] text-white" : "text-[#5b5b5f] hover:text-[#282828]"
-                  }`}
-                >
-                  {es ? "Solo referencia" : "Referral Only"}
-                </button>
-              </div>
-            </div>
-
-            <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5" role="tablist">
-              {pipelineNodes.map((node, idx) => {
-                const selected = activePipelineNode === idx;
-                return (
-                  <button
-                    key={node.code}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    onClick={() => setActivePipelineNode(idx)}
-                    className={`flex flex-col border p-5 text-left transition-all ${
-                      selected
-                        ? "border-[#2d2d2d] bg-[#2d2d2d] text-white shadow-sm"
-                        : "border-[#ddd8cc] bg-white text-[#282828] hover:border-[#817360]"
-                    }`}
-                  >
-                    <span className={`g-serif text-2xl font-medium ${selected ? "text-[#c6b296]" : "text-[#817360]"}`}>
-                      {node.step}
-                    </span>
-                    <span className="g-serif mt-2 text-lg font-medium leading-snug">
-                      {es ? node.titleEs : node.titleEn}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-6 border border-[#c6b296] bg-white p-6 md:p-8">
-              <div className="max-w-2xl">
-                <p className="text-xs font-medium tracking-[0.16em] text-[#817360] uppercase">
-                  {es ? `Etapa ${activeNode.code}` : `Stage ${activeNode.code}`} ·{" "}
-                  {pipelineMode === "buyer_agency"
-                    ? es ? "Agencia de comprador hasta el cierre" : "Buyer Agency Through Closing"
-                    : es ? "Solo referencia" : "Referral Only"}
-                </p>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#282828]">
-                  {pipelineMode === "buyer_agency"
-                    ? es ? activeNode.buyerAgencyEs : activeNode.buyerAgencyEn
-                    : es ? activeNode.referralEs : activeNode.referralEn}
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => jumpToRegister("agent")}
-                className="g-btn-taupe"
-              >
-                {es ? "Registrar cliente y recibir condiciones" : "Register a client and receive terms"}
-                <ArrowRight size={14} />
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {/* ── 6b. Team & Custom Search Callout (gilmar.es/vender/ "Nuestro equipo, tu ventaja" framing) ── */}
+        {/* ── 4. Inventory · Team & Custom Search Callout (gilmar.es/vender/ "Nuestro equipo, tu ventaja" framing) ── */}
         <section className="bg-white py-16 md:py-24" aria-labelledby="beyond-developments-heading">
           <div className="mx-auto max-w-[1140px] px-6">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
@@ -1671,25 +1548,24 @@ export default function GilmarSpainPage() {
                   </h2>
                   <p className="mt-4 text-[15px] leading-relaxed text-[#5b5b5f]">
                     {es
-                      ? "Nuestros equipos coordinan búsquedas a medida en obra nueva, segunda mano, inversión y activo comercial en toda España, con la misma protección escrita para su agencia."
-                      : "Our teams coordinate tailored searches across new developments, prime resale, investment assets, and commercial property throughout Spain under the same written brokerage protection."}
+                      ? "Los equipos de GILMAR en España coordinan búsquedas a medida en obra nueva, segunda mano, inversión y activo comercial en toda España, con condiciones de cooperación por escrito para su agencia."
+                      : "GILMAR's Spanish teams coordinate tailored searches across new developments, prime resale, investment assets, and commercial property throughout Spain under written cooperation terms."}
                   </p>
                   <div className="mt-7 flex flex-wrap gap-3">
                     <button
                       type="button"
-                      onClick={() => jumpToRegister("buyer")}
+                      onClick={() => jumpToRegister("referral", "custom_search")}
                       className="g-btn-charcoal"
                     >
-                      {es ? "Enviar criterios de búsqueda" : "Send the search brief"}
+                      {es ? "Registrar una referencia de cliente" : "Register a Client Referral"}
                       <ArrowRight size={14} />
                     </button>
                     <button
                       type="button"
-                      onClick={() => jumpToRegister("agent")}
+                      onClick={() => jumpToRegister("buyer", "custom_search")}
                       className="g-btn-outline"
                     >
-                      {es ? "Registrar un cliente para España" : "Register a client for Spain"}
-                      <ArrowRight size={14} />
+                      {es ? "¿Compra para usted? Envíe su búsqueda" : "Buying for yourself? Send a search brief"}
                     </button>
                   </div>
                 </div>
@@ -1707,30 +1583,348 @@ export default function GilmarSpainPage() {
               </summary>
               <p className="mt-3">
                 {es
-                  ? "Unidades seleccionadas según información de GILMAR (revisada en noviembre de 2026). Disponibilidad, precios, impuestos y entrega requieren confirmación escrita vigente. Las imágenes son ilustrativas y no muestran las residencias concretas. Los honorarios de cooperación son negociables, se determinan por operación y nivel de servicio, no se publican en esta página y se documentan fuera del MLS: las condiciones se emiten por escrito tras el registro del cliente y requieren un acuerdo firmado y la aprobación de United Realty Group. El registro no garantiza aceptación ni pago."
-                  : "Selected units based on GILMAR information (reviewed Nov 2026). Availability, prices, taxes, and delivery require current written confirmation. Images are illustrative and do not depict the specific residences. Cooperating compensation is negotiable, determined per transaction and level of service, is not published on this page, and is documented outside the MLS: terms are issued in writing after client registration and require a signed agreement and United Realty Group approval. Registration does not guarantee acceptance or payment."}{" "}
+                  ? "Unidades seleccionadas según información de GILMAR (revisada en noviembre de 2026). Disponibilidad, precios, impuestos y entrega requieren confirmación escrita vigente. Las imágenes son ilustrativas y no muestran las residencias concretas. Las condiciones de cooperación dependen del inmueble concreto y del acuerdo firmado, no se publican en esta página y se documentan fuera del MLS: se confirman por escrito antes de presentar al cliente y requieren un acuerdo firmado y la aprobación de United Realty Group. El registro no confirma la verificación de la licencia ni garantiza acceso, aceptación ni pago."
+                  : "Selected units based on GILMAR information (reviewed Nov 2026). Availability, prices, taxes, and delivery require current written confirmation. Images are illustrative and do not depict the specific residences. Cooperation terms depend on the specific property and the signed agreement, are not published on this page, and are documented outside the MLS: they are confirmed in writing before your client is introduced and require a signed agreement and United Realty Group approval. Registration does not confirm license verification and does not guarantee access, acceptance or payment."}{" "}
                 {CONTACT.licenseDisplay} · {CONTACT.brokerage}.
               </p>
             </details>
           </div>
         </section>
 
-        {/* ── 7. Bilateral Registration Desk (gilmar.es/vender/ #F2F0E1 warm cream lead band) ── */}
+        {/* ── 5. How referrals work — Client Referral vs Buyer Agency + 5-Stage Cooperation Protocol (Numbered Editorial Rhythm) ── */}
+        <section className="border-t border-[#ece7dc] bg-[#f8f7f1] py-16 md:py-24" aria-labelledby="coop-heading">
+          <div className="mx-auto max-w-[1170px] px-6">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div className="max-w-2xl">
+                <p className="g-eyebrow">
+                  {es
+                    ? "COOPERACIÓN ENTRE BROKERAGES · ACUERDOS POR OPERACIÓN"
+                    : "BROKERAGE-TO-BROKERAGE COOPERATION · WRITTEN REFERRAL AGREEMENTS"}
+                </p>
+                <h2 id="coop-heading" className="g-serif mt-3 text-3xl font-medium text-[#282828] md:text-5xl">
+                  {es
+                    ? "Cómo funcionan las referencias."
+                    : "How referrals work."}
+                </h2>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#5b5b5f]">
+                  {es
+                    ? "Dos opciones distintas, cada una con sus propios requisitos. Las condiciones dependen del inmueble concreto y se acuerdan por escrito antes de la presentación."
+                    : "Two separate options, each with its own requirements. Terms depend on the specific property and are agreed in writing before the introduction."}
+                </p>
+              </div>
+
+              <div className="inline-flex border border-[#c6b296] bg-white p-0.5" role="group" aria-label={es ? "Modalidad de cooperación" : "Cooperation mode"}>
+                <button
+                  type="button"
+                  aria-pressed={pipelineMode === "buyer_agency"}
+                  onClick={() => setPipelineMode("buyer_agency")}
+                  className={`px-4 py-2 text-xs font-medium tracking-wider uppercase transition-colors ${
+                    pipelineMode === "buyer_agency" ? "bg-[#2d2d2d] text-white" : "text-[#5b5b5f] hover:text-[#282828]"
+                  }`}
+                >
+                  {es ? "Agencia de comprador" : "Buyer Agency"}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={pipelineMode === "referral"}
+                  onClick={() => setPipelineMode("referral")}
+                  className={`px-4 py-2 text-xs font-medium tracking-wider uppercase transition-colors ${
+                    pipelineMode === "referral" ? "bg-[#2d2d2d] text-white" : "text-[#5b5b5f] hover:text-[#282828]"
+                  }`}
+                >
+                  {es ? "Solo referencia" : "Referral Only"}
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
+              {[
+                {
+                  key: "referral",
+                  titleEn: "Client Referral",
+                  titleEs: "Referencia de cliente",
+                  bodyEn: "You introduce the client; GILMAR’s local team serves the transaction in Spain.",
+                  bodyEs: "Usted presenta al cliente; el equipo local de GILMAR atiende la operación en España.",
+                  reqEn: [
+                    "Florida license and brokerage details",
+                    "Your client’s permission to share their details",
+                    "Signed referral agreement for the specific property",
+                    "Any referral fee due is paid through United Realty Group to your brokerage after closing",
+                  ],
+                  reqEs: [
+                    "Licencia de Florida y datos de su agencia",
+                    "Autorización del cliente para compartir sus datos",
+                    "Acuerdo de referencia firmado para el inmueble concreto",
+                    "Los honorarios de referencia que correspondan se abonan a su agencia a través de United Realty Group tras el cierre",
+                  ],
+                },
+                {
+                  key: "buyer_agency",
+                  titleEn: "Buyer Agency",
+                  titleEs: "Agencia de comprador",
+                  bodyEn: "You stay involved with your client through the transaction alongside GILMAR’s local team.",
+                  bodyEs: "Usted sigue acompañando a su cliente durante la operación junto al equipo local de GILMAR.",
+                  reqEn: [
+                    "Florida license and brokerage details",
+                    "Your client’s permission to share their details",
+                    "Written buyer-agency terms approved by GILMAR Spain and your brokerage before the introduction",
+                    "Your role stays within what your license and brokerage permit; local execution in Spain remains with GILMAR",
+                  ],
+                  reqEs: [
+                    "Licencia de Florida y datos de su agencia",
+                    "Autorización del cliente para compartir sus datos",
+                    "Condiciones escritas de agencia de comprador aprobadas por GILMAR España y su agencia antes de la presentación",
+                    "Su papel se ajusta a lo que permitan su licencia y su agencia; la ejecución local en España corresponde a GILMAR",
+                  ],
+                },
+              ].map((option) => (
+                <article key={option.key} className="border border-[#ddd8cc] bg-white p-6 md:p-7">
+                  <h3 className="g-serif text-2xl font-medium text-[#282828]">{es ? option.titleEs : option.titleEn}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#5b5b5f]">{es ? option.bodyEs : option.bodyEn}</p>
+                  <p className="mt-4 text-xs font-medium tracking-[0.14em] text-[#817360] uppercase">{es ? "Requisitos" : "Requirements"}</p>
+                  <ul className="mt-2 space-y-2">
+                    {(es ? option.reqEs : option.reqEn).map((req) => (
+                      <li key={req} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#282828]">
+                        <Check size={15} className="mt-0.5 shrink-0 text-[#817360]" aria-hidden="true" />
+                        <span>{req}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+
+            <p className="mt-10 text-xs font-medium tracking-[0.14em] text-[#817360] uppercase">
+              {es ? "Etapas de la operación" : "Transaction stages"}
+            </p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5" role="tablist">
+              {pipelineNodes.map((node, idx) => {
+                const selected = activePipelineNode === idx;
+                return (
+                  <button
+                    key={node.code}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setActivePipelineNode(idx)}
+                    className={`flex flex-col border p-5 text-left transition-all ${
+                      selected
+                        ? "border-[#2d2d2d] bg-[#2d2d2d] text-white shadow-sm"
+                        : "border-[#ddd8cc] bg-white text-[#282828] hover:border-[#817360]"
+                    }`}
+                  >
+                    <span className={`g-serif text-2xl font-medium ${selected ? "text-[#c6b296]" : "text-[#817360]"}`}>
+                      {node.step}
+                    </span>
+                    <span className="g-serif mt-2 text-lg font-medium leading-snug">
+                      {es ? node.titleEs : node.titleEn}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-6 border border-[#c6b296] bg-white p-6 md:p-8">
+              <div className="max-w-2xl">
+                <p className="text-xs font-medium tracking-[0.16em] text-[#817360] uppercase">
+                  {es ? `Etapa ${activeNode.code}` : `Stage ${activeNode.code}`} ·{" "}
+                  {pipelineMode === "buyer_agency"
+                    ? es ? "Agencia de comprador hasta el cierre" : "Buyer Agency Through Closing"
+                    : es ? "Solo referencia" : "Referral Only"}
+                </p>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#282828]">
+                  {pipelineMode === "buyer_agency"
+                    ? es ? activeNode.buyerAgencyEs : activeNode.buyerAgencyEn
+                    : es ? activeNode.referralEs : activeNode.referralEn}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => jumpToRegister("referral", "referral_options")}
+                className="g-btn-taupe"
+              >
+                {es ? "Registrar una referencia de cliente" : "Register a Client Referral"}
+                <ArrowRight size={14} />
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 6. Who handles the transaction — Alliance structure — who does what (URG shown only as the Florida brokerage of record) ── */}
+        <section className="border-t border-[#ece7dc] bg-[#f8f7f1] py-16 md:py-20" aria-labelledby="alliance-structure-heading">
+          <div className="mx-auto max-w-[1140px] px-6">
+            <div className="text-center">
+              <p className="g-eyebrow">{es ? "LA ALIANZA, POR ESCRITO" : "THE ALLIANCE, IN WRITING"}</p>
+              <h2 id="alliance-structure-heading" className="g-serif mt-3 text-3xl font-medium text-[#282828] md:text-4xl">
+                {es ? "Quién hace qué en cada operación." : "Who does what in every transaction."}
+              </h2>
+            </div>
+            <div className="mt-10 grid gap-px border border-[#ddd8cc] bg-[#ddd8cc] md:grid-cols-3">
+              {[
+                {
+                  role: "GILMAR",
+                  en: "Serves the client in Spain: viewings, legal and registry review, mortgage desk, valuation, negotiation and notary closing.",
+                  es: "Atiende al cliente en España: visitas, revisión jurídica y registral, centro hipotecario, tasación, negociación y cierre ante notario.",
+                },
+                {
+                  role: "Miami Global Desk",
+                  en: "Carlos Uzcategui, Florida-licensed sales associate with United Realty Group, coordinates the introduction in English or Spanish under a written cooperation agreement.",
+                  es: "Carlos Uzcategui, Sales Associate con licencia de Florida en United Realty Group, coordina la presentación en inglés o en español bajo un acuerdo de cooperación escrito.",
+                },
+                {
+                  role: "United Realty Group",
+                  en: "The Florida brokerage of record. Any agreed referral compensation is paid through United Realty Group to your brokerage.",
+                  es: "El brokerage de Florida responsable. Todo honorario de referencia acordado se abona a través de United Realty Group a su brokerage.",
+                },
+              ].map((item) => (
+                <div key={item.role} className="bg-white p-6 md:p-8">
+                  <p className="text-xs font-medium tracking-[0.18em] text-[#817360] uppercase">{item.role}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#3d3d40]">{es ? item.es : item.en}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-5 text-center text-xs leading-relaxed text-[#5b5b5f]">
+              {es
+                ? "Las condiciones se confirman por escrito para el inmueble concreto antes de presentar al cliente. No se garantiza aceptación, venta ni pago."
+                : "Terms are confirmed in writing for the specific property before your client is introduced. Acceptance, a sale or payment is not guaranteed."}
+            </p>
+          </div>
+        </section>
+
+        {/* ── 6b. Who handles the transaction — GILMAR heritage & Heritage Split (gilmar.es/vender/ Section 5 rhythm) ── */}
+        <section className="bg-white py-16 md:py-24" aria-labelledby="heritage-heading">
+          <div className="mx-auto max-w-[1140px] px-6">
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="g-eyebrow">
+                {es
+                  ? "GILMAR CONSULTING INMOBILIARIO · DESDE 1983"
+                  : "GILMAR CONSULTING INMOBILIARIO · SINCE 1983"}
+              </p>
+              <h2 id="heritage-heading" className="g-serif mt-3 text-3xl font-medium text-[#282828] md:text-5xl">
+                {es
+                  ? "¿Por qué acompañar a su cliente en España con GILMAR?"
+                  : "Why serve your Spain-bound buyer through GILMAR?"}
+              </h2>
+              <div className="mx-auto mt-5 h-[1px] w-16 bg-[#c6b296]" />
+            </div>
+
+            {/* Two-column editorial narrative with Gilmar's signature vertical hairline divider */}
+            <div className="mt-12 grid gap-8 md:grid-cols-2 md:items-center">
+              <div className="space-y-4 text-[15px] leading-7 text-[#5b5b5f]">
+                <p>
+                  {es
+                    ? "GILMAR opera en los principales mercados residenciales de España (Madrid, Costa del Sol, Málaga, Sevilla, Cádiz e Islas Canarias) con 36 equipos comerciales y atención en 10 idiomas."
+                    : "GILMAR operates across Spain’s prime residential markets—Madrid, Costa del Sol, Málaga, Seville, Cádiz, and the Canary Islands—through 36 specialized commercial teams serving clients in 10 languages."}
+                </p>
+                <p>
+                  {es
+                    ? "A través del Miami Global Desk en Florida, cada agente conserva su relación profesional con el comprador mientras los equipos locales en España ejecutan visitas, verificación registral y firma ante notario."
+                    : "Through the Miami Global Desk in Florida, originating professionals retain their client relationship while GILMAR’s local Spanish teams execute tours, legal review, financing, and closing."}
+                </p>
+              </div>
+              <div className="g-split-divider space-y-6">
+                <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 md:grid-cols-2">
+                  <div>
+                    <p className="g-serif text-4xl font-medium text-[#282828]">1983</p>
+                    <p className="mt-1 text-xs tracking-wider text-[#817360] uppercase">
+                      {es ? "Año de fundación" : "Year Founded"}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="g-serif text-4xl font-medium text-[#282828]">36</p>
+                    <p className="mt-1 text-xs tracking-wider text-[#817360] uppercase">
+                      {es ? "Equipos comerciales" : "Commercial Teams"}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="g-serif text-4xl font-medium text-[#282828]">10</p>
+                    <p className="mt-1 text-xs tracking-wider text-[#817360] uppercase">
+                      {es ? "Idiomas de atención" : "Languages Served"}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="g-serif text-4xl font-medium text-[#282828]">2,000+</p>
+                    <p className="mt-1 text-xs tracking-wider text-[#817360] uppercase">
+                      {es ? "Propiedades en cartera" : "Properties in portfolio"}
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-3 text-xs text-[#5b5b5f]">
+                  {es ? "Fuente: información de GILMAR, revisada nov. 2026." : "Source: GILMAR information, reviewed Nov 2026."}
+                </p>
+              </div>
+            </div>
+
+            {/* Clean inline placement for the Miami Desk AI concierge on light canvas */}
+            <div className="mt-10 border-t border-[#e8e3da] pt-6">
+              <HouseBotHero variant="globalDesk" lang={lang} tone="light" className="justify-center" />
+            </div>
+          </div>
+        </section>
+
+        {/* ── 6c. Who handles the transaction — Numbered 1.–4. Integral Advisory Spread (gilmar.es/vender/ numbered editorial rows) ── */}
+        <section className="border-t border-[#ece7dc] bg-white py-16 md:py-24" aria-labelledby="advisory-heading">
+          <div className="mx-auto max-w-[1140px] px-6">
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="g-eyebrow">
+                {es ? "SERVICIOS INTEGRALES 360" : "INTEGRAL 360 ADVISORY"}
+              </p>
+              <h2 id="advisory-heading" className="g-serif mt-3 text-3xl font-medium text-[#282828] md:text-5xl">
+                {es
+                  ? "Una operación completa en España, paso a paso."
+                  : "A complete purchase in Spain, supported end to end."}
+              </h2>
+              <p className="mt-4 text-[15px] leading-relaxed text-[#5b5b5f]">
+                {es
+                  ? "Cuatro divisiones especializadas dentro de GILMAR cubren cada etapa técnica, financiera y jurídica de la compra para su cliente."
+                  : "Four specialized in-house divisions within GILMAR handle every legal, financing, renovation, and closing detail for your buyer."}
+              </p>
+            </div>
+
+            <div className="mt-14 grid gap-x-12 gap-y-12 md:grid-cols-2">
+              {ADVISORY_PILLARS.map((pillar) => (
+                <article
+                  key={pillar.titleEn}
+                  className="border-t border-[#c6b296] pt-7"
+                >
+                  <h3 className="g-serif text-2xl font-medium text-[#282828] sm:text-3xl">
+                    <span className="g-num mr-2">{pillar.num}</span>
+                    {es ? pillar.titleEs : pillar.titleEn}
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[#5b5b5f]">
+                    {es ? pillar.bodyEs : pillar.bodyEn}
+                  </p>
+                  <ul className="mt-5 space-y-2.5">
+                    {(es ? pillar.pointsEs : pillar.pointsEn).map((point) => (
+                      <li key={point} className="g-serif flex items-start gap-3 text-[17px] leading-snug text-[#282828]">
+                        <Check size={16} className="mt-1 shrink-0 text-[#817360]" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── 7. Registration Desk — agent path first, direct buyers second (gilmar.es/vender/ #F2F0E1 warm cream lead band) ── */}
         <section id="register-desk" className="scroll-mt-24 bg-[#f2f0e1] py-16 md:py-24" aria-labelledby="register-desk-heading">
           <div className="mx-auto max-w-4xl px-6">
             <div className="text-center">
               <p className="g-eyebrow">
-                {es ? "MESA DE REGISTRO BILATERAL" : "BILATERAL REGISTRATION DESK"}
+                {es ? "REGISTRO PARA AGENTES DE FLORIDA" : "FLORIDA AGENT REGISTRATION"}
               </p>
               <h2 id="register-desk-heading" className="g-serif mt-3 text-3xl font-medium text-[#282828] md:text-5xl">
                 {es
-                  ? "Regístrese para acceder al catálogo IDX y recibir condiciones por escrito."
-                  : "Register to unlock the 2,000+ IDX portfolio and written referral terms."}
+                  ? "Regístrese como agente o registre una referencia de cliente."
+                  : "Register as an agent or register a client referral."}
               </h2>
               <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-[#5b5b5f]">
                 {es
-                  ? "Seleccione su perfil: registro profesional de agente con licencia o solicitud directa de comprador."
-                  : "Choose your registration path below: licensed agent referral registration or direct buyer IDX inquiry."}
+                  ? "El registro de agente solo requiere sus datos profesionales; no necesita un comprador. La referencia de cliente añade los datos que su cliente le haya autorizado a compartir. Enviar el formulario inicia una revisión profesional: no confirma la verificación de la licencia, el acceso a la cartera ni la aceptación de la referencia."
+                  : "Agent registration needs only your professional details; no buyer is required. A client referral adds the details your client has authorized you to share. Submitting starts a professional review: it does not confirm license verification, portfolio access or referral acceptance."}
               </p>
             </div>
 
@@ -1738,30 +1932,37 @@ export default function GilmarSpainPage() {
               <button
                 type="button"
                 onClick={() => setIntakeTab("agent")}
+                aria-pressed={intakeTab === "agent"}
                 className={`border-b-2 px-6 py-3.5 text-xs font-medium tracking-[0.14em] uppercase transition-colors ${
                   intakeTab === "agent"
                     ? "border-[#2d2d2d] text-[#282828]"
                     : "border-transparent text-[#87868a] hover:text-[#282828]"
                 }`}
               >
-                {es ? "01 · Registro de Agente y Referido" : "01 · Agent & Referral Registration"}
+                {es ? "01 · Agentes de Florida" : "01 · Florida Agents"}
               </button>
               <button
                 type="button"
                 onClick={() => setIntakeTab("buyer")}
+                aria-pressed={intakeTab === "buyer"}
                 className={`border-b-2 px-6 py-3.5 text-xs font-medium tracking-[0.14em] uppercase transition-colors ${
                   intakeTab === "buyer"
                     ? "border-[#2d2d2d] text-[#282828]"
                     : "border-transparent text-[#87868a] hover:text-[#282828]"
                 }`}
               >
-                {es ? "02 · Registro de Comprador IDX" : "02 · Buyer IDX Registration"}
+                {es ? "02 · Compradores directos" : "02 · Direct Buyers"}
               </button>
             </div>
 
             <div className="gilmar-form-shell mt-8">
               {intakeTab === "agent" ? (
-                <ReferralIntakeForm language={lang} initialPurpose="client_referral" sourcePage="gilmar-spain-referral" />
+                <ReferralIntakeForm
+                  language={lang}
+                  initialPurpose={agentPurpose}
+                  requestNote={agentRequestNote}
+                  sourcePage="gilmar-spain-referral"
+                />
               ) : (
                 <BuyerMandateForm variant="gilmar-spain" language={lang} />
               )}
@@ -1774,7 +1975,7 @@ export default function GilmarSpainPage() {
                   alt="GILMAR Consulting Inmobiliario"
                   width="2367"
                   height="644"
-                  className="h-7 w-auto object-contain sm:h-8"
+                  className="h-10 w-auto object-contain sm:h-12"
                 />
                 <span className="h-6 w-[1px] bg-[#c6b296]" aria-hidden="true" />
                 <img
@@ -1782,7 +1983,7 @@ export default function GilmarSpainPage() {
                   alt="United Realty Group"
                   width="1024"
                   height="331"
-                  className="h-7 w-auto object-contain sm:h-8"
+                  className="h-5 w-auto object-contain opacity-70 sm:h-6"
                 />
               </div>
               <div className="flex items-center justify-center gap-2 text-xs text-[#5b5b5f]">
@@ -1801,7 +2002,7 @@ export default function GilmarSpainPage() {
                 {es ? "PREGUNTAS FRECUENTES" : "FREQUENTLY ASKED QUESTIONS"}
               </p>
               <h2 id="gilmar-faq-heading" className="g-serif mt-3 text-3xl font-medium text-[#282828] md:text-5xl">
-                {es ? "Protocolo de cooperación e inventario en España." : "Cooperation protocol & Spain portfolio access."}
+                {es ? "Referencias, condiciones y acceso a la cartera." : "Referrals, terms and portfolio access."}
               </h2>
             </div>
             <div className="mt-10">
@@ -1824,7 +2025,7 @@ export default function GilmarSpainPage() {
           property={selectedProperty}
           lang={lang}
           onClose={() => setSelectedProperty(null)}
-          onRegister={() => jumpToRegister("agent")}
+          onRegister={() => jumpToRegister("referral", "development_modal")}
         />
       )}
     </>

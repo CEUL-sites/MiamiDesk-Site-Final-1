@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Menu, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { CONTACT } from "../constants";
+import { CONTACT, isSpanishLangRoute } from "../constants";
 import { trackContact, trackMicroConversion } from "../lib/analytics";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { UrgLogo } from "./UrgLogo";
@@ -18,6 +18,18 @@ const NAV_ITEMS: NavItem[] = [
   { name: "Global Desk", href: "/global-desk" },
   { name: "Journal",     href: "/journal" },
   { name: "Contact",     href: "/contact" },
+];
+
+// Spanish chrome for /es routes. Links go to the Spanish page where one exists.
+const NAV_ITEMS_ES: NavItem[] = [
+  { name: "Vender",      href: "/es/vender" },
+  { name: "Valoración",  href: "/home-value" },
+  { name: "Comprar",     href: "/es/comprar" },
+  { name: "Mercados",    href: "/markets" },
+  { name: "Agentes",     href: "/es/agentes" },
+  { name: "Global Desk", href: "/global-desk" },
+  { name: "Journal",     href: "/journal" },
+  { name: "Contacto",    href: "/contact" },
 ];
 
 const SUNLIT_LIGHT_ROUTES = new Set([
@@ -40,6 +52,10 @@ export function Navbar() {
   const isSunlitRoute = SUNLIT_LIGHT_ROUTES.has(currentPath);
   const hasInlineLanguageSelector = currentPath === "/global-desk" || isGilmarSpain;
   const hideNavbarLogo = isGilmarSpain && !pastHero;
+  const es = isSpanishLangRoute(currentPath);
+  const navItems = es ? NAV_ITEMS_ES : NAV_ITEMS;
+  const sellLabel = es ? "Vender mi casa" : "Sell My Home";
+  const sellHref = es ? "/es#list-here" : "/#list-here";
 
   useEffect(() => {
     const fn = () => {
@@ -74,7 +90,7 @@ export function Navbar() {
         }}
         className="skip-link"
       >
-        Skip to content
+        {es ? "Saltar al contenido" : "Skip to content"}
       </a>
       <nav
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,padding,box-shadow] duration-200 ${
@@ -88,9 +104,6 @@ export function Navbar() {
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 lg:px-8">
 
         {/* ── Logo ──────────────────────────────────────────── */}
-        {/* No aria-label: the accessible name composes from the visible
-            content (UrgLogo's own label + the visible spans), so it always
-            matches what's on screen at every breakpoint. */}
         <a
           href="/"
           aria-hidden={hideNavbarLogo ? true : undefined}
@@ -110,7 +123,7 @@ export function Navbar() {
 
         {/* ── Desktop nav ───────────────────────────────────── */}
         <div className="hidden flex-1 items-center justify-center gap-2 xl:flex">
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const active = currentPath === item.href;
             return (
               <a
@@ -129,7 +142,7 @@ export function Navbar() {
         </div>
 
         {/* ── Desktop right actions ─────────────────────────── */}
-        <div className="hidden shrink-0 items-center gap-3.5 lg:flex">
+        <div className="hidden shrink-0 items-center gap-3 lg:flex">
           {hasInlineLanguageSelector ? null : <LanguageSwitcher onLight={onLight} />}
 
           <a
@@ -138,30 +151,30 @@ export function Navbar() {
               trackContact("phone", "navbar");
               trackMicroConversion("hp_cta_click", { type: "phone_call", location: "navbar" });
             }}
-            className={`hidden items-center gap-1.5 font-sans text-[13px] font-medium tabular-nums transition-colors duration-200 2xl:flex ${
-              onLight ? "text-ink-muted hover:text-bronze" : "text-white/75 hover:text-white"
+            className={`hidden items-center gap-1.5 font-mono text-xs tracking-[0.12em] transition-colors duration-200 min-[1680px]:flex ${
+              onLight ? "text-navy/70 hover:text-gold" : "text-white/65 hover:text-white"
             }`}
           >
-            <Phone size={13} className={onLight ? "text-bronze" : "text-gold"} />
+            <Phone size={11} className="text-gold" />
             {CONTACT.phoneUSDisplay}
           </a>
 
           <a
-            href="/#list-here"
-            className={`inline-flex items-center whitespace-nowrap rounded-sm px-4 py-2 font-sans text-[13px] font-semibold transition-colors duration-200 ${
+            href={sellHref}
+            className={`inline-flex min-h-[44px] items-center whitespace-nowrap px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] transition-all duration-300 ${
               onLight
-                ? "bg-ink text-white hover:bg-bronze"
+                ? "bg-navy text-white hover:bg-gold hover:text-navy"
                 : "border border-gold/60 text-white hover:bg-gold hover:text-navy"
             }`}
           >
-            Sell My Home
+            {sellLabel}
           </a>
         </div>
 
         {/* ── Hamburger ─────────────────────────────────────── */}
         <button
           type="button"
-          aria-label="Open navigation menu"
+          aria-label={es ? "Abrir menú de navegación" : "Open navigation menu"}
           onClick={() => setIsOpen(true)}
           className={`-mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center transition-colors xl:hidden ${onLight ? "text-navy" : "text-white"}`}
         >
@@ -185,23 +198,45 @@ export function Navbar() {
               <div className="flex items-start justify-between">
                 <a href="/" onClick={() => setIsOpen(false)} className="flex flex-col gap-2 text-white">
                   <UrgLogo className="h-9 w-auto" inverted />
-                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/70">
-                    Carlos Uzcategui, REALTOR® · FL SL705771 · Since 2001
+                  <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
+                    Carlos Uzcategui, REALTOR® · FL SL705771 · {es ? "Desde 2001" : "Since 2001"}
                   </span>
                 </a>
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  aria-label="Close navigation menu"
+                  aria-label={es ? "Cerrar menú de navegación" : "Close navigation menu"}
                   className="-mr-2 -mt-2 inline-flex h-11 w-11 shrink-0 items-center justify-center text-white/60 transition-colors hover:text-gold"
                 >
                   <X size={24} />
                 </button>
               </div>
 
+              {/* Primary actions first, so they are visible without scrolling the menu */}
+              <div className="mt-6 grid grid-cols-2 gap-3">
+                <a
+                  href={CONTACT.phoneUSLink}
+                  onClick={() => {
+                    trackContact("phone", "navbar_mobile");
+                    trackMicroConversion("hp_cta_click", { type: "phone_call", location: "navbar_mobile" });
+                  }}
+                  className="flex w-full items-center justify-center gap-2 border border-white/20 px-3 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-white transition-colors hover:border-gold hover:text-gold"
+                >
+                  <Phone size={14} className="text-gold" />
+                  {CONTACT.phoneUSDisplay}
+                </a>
+                <a
+                  href={sellHref}
+                  onClick={() => setIsOpen(false)}
+                  className="flex w-full items-center justify-center bg-gold px-3 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-navy font-semibold"
+                >
+                  {sellLabel}
+                </a>
+              </div>
+
               {/* Nav links */}
-              <div className="mt-10 flex flex-col gap-0.5">
-                {NAV_ITEMS.map((item, index) => {
+              <div className="mt-6 flex flex-col gap-0.5">
+                {navItems.map((item, index) => {
                   const active = currentPath === item.href;
                   return (
                     <motion.a
@@ -211,7 +246,7 @@ export function Navbar() {
                       initial={{ opacity: 0, x: 16 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.04 }}
-                      className={`border-b border-white/8 py-4 font-serif text-2xl transition-colors hover:text-gold ${
+                      className={`border-b border-white/8 py-3 font-serif text-2xl transition-colors hover:text-gold ${
                         active ? "text-gold" : "text-white"
                       }`}
                     >
@@ -224,27 +259,9 @@ export function Navbar() {
               {/* Drawer footer */}
               <div className="mt-auto space-y-4 border-t border-gold/20 pt-8">
                 <LanguageSwitcher />
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/70 leading-loose">
-                  United Realty Group · FL SL705771 · Equal Housing Opportunity
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-white/70 leading-loose">
+                  United Realty Group · FL SL705771 · {es ? "Igualdad de Acceso a la Vivienda" : "Equal Housing Opportunity"}
                 </p>
-                <a
-                  href={CONTACT.phoneUSLink}
-                  onClick={() => {
-                    trackContact("phone", "navbar_mobile");
-                    trackMicroConversion("hp_cta_click", { type: "phone_call", location: "navbar_mobile" });
-                  }}
-                  className="flex w-full items-center justify-center gap-2.5 border border-white/20 px-6 py-4 font-mono text-[11px] uppercase tracking-[0.18em] text-white transition-colors hover:border-gold hover:text-gold"
-                >
-                  <Phone size={14} className="text-gold" />
-                  {CONTACT.phoneUSDisplay}
-                </a>
-                <a
-                  href="/#list-here"
-                  onClick={() => setIsOpen(false)}
-                  className="flex w-full items-center justify-center bg-gold px-6 py-4 font-mono text-[11px] uppercase tracking-[0.18em] text-navy font-semibold"
-                >
-                  Sell My Home
-                </a>
               </div>
             </div>
           </motion.div>

@@ -1,5 +1,6 @@
 import { ArrowRight, BadgeCheck, Building2, Landmark, Lock, Scale, ShieldCheck } from "lucide-react";
 import { CONTACT } from "../constants";
+import { UrgLogo } from "./UrgLogo";
 
 /**
  * Global Desk → Spain Partner Portal.
@@ -26,7 +27,7 @@ const GILMAR_STATS = [
   { value: "1983", en: "Founded", es: "Fundación" },
   { value: "36", en: "Teams", es: "Equipos" },
   { value: "10", en: "Languages", es: "Idiomas" },
-  { value: "2,000+", en: "Spain listings", es: "Propiedades" },
+  { value: "2,000+", en: "Spain properties", es: "Propiedades" },
 ] as const;
 
 const GILMAR_SAFEGUARDS = [
@@ -93,8 +94,8 @@ export function SpainPartnerPortal({
 
   const intro = forBuyers
     ? es
-      ? "Cada promotora y agencia del portal opera bajo un acuerdo de cooperación firmado con United Realty Group. Usted recibe ejecución local en España y un único punto de contacto en Florida, en inglés o en español."
-      : "Every developer and agency in the portal works under a signed cooperation agreement with United Realty Group. You get local execution in Spain and one point of contact in Florida, in English or Spanish."
+      ? "Cada promotora y agencia del portal opera bajo un acuerdo de cooperación firmado con United Realty Group. Usted recibe ejecución local en España y un único punto de contacto, un sales associate con licencia de Florida, en inglés o en español."
+      : "Every developer and agency in the portal works under a signed cooperation agreement with United Realty Group. You get local execution in Spain and one point of contact, a Florida-licensed sales associate, in English or Spanish."
     : es
       ? "Cada promotora y agencia del portal opera bajo un acuerdo de cooperación firmado con United Realty Group. Su comprador recibe ejecución local en España; su relación y su honorario quedan documentados antes de la primera presentación."
       : "Every developer and agency in the portal works under a signed cooperation agreement with United Realty Group. Your buyer gets local execution in Spain; your relationship and your fee are documented before the first introduction.";
@@ -120,7 +121,7 @@ export function SpainPartnerPortal({
       <div className="mx-auto max-w-6xl px-6">
         {/* Portal header */}
         <div className="max-w-3xl">
-          <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-gold">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
             {es ? "PORTAL DE SOCIOS EN ESPAÑA · ESPAÑA ↔ FLORIDA" : "SPAIN PARTNER PORTAL · SPAIN ↔ FLORIDA"}
           </p>
           <h2
@@ -134,6 +135,13 @@ export function SpainPartnerPortal({
           <p className="mt-5 font-sans text-base leading-relaxed text-white/75 md:text-lg">
             {intro}
           </p>
+          {!forBuyers && (
+            <p className="mt-5 border-l-2 border-gold pl-4 font-sans text-sm leading-relaxed text-white/85 md:text-base">
+              {es
+                ? "Agentes del sur de Florida: refieran a sus clientes con destino a España a agencias y promotoras españolas establecidas. Conserven la relación. Todo honorario de referencia acordado se abona a través de su brokerage conforme a condiciones escritas."
+                : "South Florida agents: refer Spain-bound clients to established Spanish agencies and developers. Keep the relationship. Any agreed referral fee is paid through your brokerage under written terms."}
+            </p>
+          )}
         </div>
 
         {/* Founding partner — GILMAR */}
@@ -152,34 +160,24 @@ export function SpainPartnerPortal({
           <div className="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10">
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-1.5 bg-gold px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-navy-deep">
+                <span className="inline-flex items-center gap-1.5 bg-gold px-3 py-1 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep">
                   <BadgeCheck size={12} aria-hidden="true" />
                   {es ? "Socio fundador" : "Founding partner"}
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/60">
+                <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/60">
                   Madrid · Costa del Sol · {es ? "Sevilla" : "Seville"} · {es ? "Canarias" : "Canary Islands"}
                 </span>
               </div>
 
-              <div className="mt-6 inline-flex items-center gap-4 bg-white px-4 py-2.5">
-                <img
-                  src="/images/gilmar/gilmar-consulting-horizontal.png"
-                  alt="GILMAR Consulting Inmobiliario"
-                  width="120"
-                  height="43"
-                  loading="lazy"
-                  className="h-8 w-auto object-contain"
-                />
-                <span className="font-serif text-lg text-navy-deep" aria-hidden="true">×</span>
-                <img
-                  src="/images/urg-logo-original.webp"
-                  alt="United Realty Group"
-                  width="110"
-                  height="35"
-                  loading="lazy"
-                  className="h-7 w-auto object-contain"
-                />
-              </div>
+              {/* GILMAR's own white logo (published on gilmar.es for dark backgrounds). GILMAR leads; URG appears only as the compliance seal below. */}
+              <img
+                src="/images/gilmar/gilmar-logo-white.svg"
+                alt="GILMAR"
+                width="159"
+                height="42"
+                loading="lazy"
+                className="mt-7 h-10 w-auto sm:h-12"
+              />
 
               <h3 className="mt-6 font-serif text-2xl leading-snug text-white md:text-3xl">
                 {es
@@ -192,15 +190,25 @@ export function SpainPartnerPortal({
                   <div key={stat.value} className="bg-[#071526]/90 px-4 py-3">
                     <dt className="sr-only">{es ? stat.es : stat.en}</dt>
                     <dd className="font-serif text-2xl font-semibold text-gold md:text-3xl">{stat.value}</dd>
-                    <dd className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-white/60" aria-hidden="true">
+                    <dd className="mt-0.5 font-mono text-xs uppercase tracking-[0.14em] text-white/60" aria-hidden="true">
                       {es ? stat.es : stat.en}
                     </dd>
                   </div>
                 ))}
               </dl>
-              <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-white/45">
+              <p className="mt-2 font-mono text-xs uppercase tracking-[0.14em] text-white/60">
                 {es ? "Fuente: información de GILMAR, revisada nov. 2026" : "Source: GILMAR information, reviewed Nov 2026"}
               </p>
+
+              {/* Compliance seal — licensing disclosure, not URG marketing */}
+              <div className="mt-6 flex items-center gap-4 border-t border-gold/25 pt-5">
+                <UrgLogo inverted className="h-6 w-auto shrink-0 opacity-70" />
+                <p className="font-sans text-xs leading-relaxed text-white/60">
+                  {es
+                    ? "Comisiones y acuerdos de referido a través de United Realty Group · Carlos Uzcategui, Florida Licensed Realtor® SL705771"
+                    : "Commissions and referral arrangements through United Realty Group · Carlos Uzcategui, Florida Licensed Realtor® SL705771"}
+                </p>
+              </div>
             </div>
 
             <div className="flex flex-col justify-between gap-6 lg:col-span-5">
@@ -216,14 +224,14 @@ export function SpainPartnerPortal({
               <div className="flex flex-col gap-3">
                 <a
                   href={gilmarHref}
-                  className="inline-flex items-center justify-between gap-3 bg-gold px-6 py-4 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-navy-deep shadow-lg transition-colors hover:bg-gold-soft"
+                  className="inline-flex items-center justify-between gap-3 bg-gold px-6 py-4 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep shadow-lg transition-colors hover:bg-gold-soft"
                 >
                   {es ? "Ver residencias y catálogo GILMAR" : "View GILMAR residences & portfolio"}
                   <ArrowRight size={15} aria-hidden="true" />
                 </a>
                 <a
                   href={registerHref}
-                  className="inline-flex items-center justify-between gap-3 border border-white/25 px-6 py-4 font-mono text-[11px] uppercase tracking-[0.16em] text-white transition-colors hover:border-gold hover:text-gold"
+                  className="inline-flex items-center justify-between gap-3 border border-white/25 px-6 py-4 font-mono text-xs uppercase tracking-[0.12em] text-white transition-colors hover:border-gold hover:text-gold"
                 >
                   {registerLabel}
                   <ArrowRight size={15} aria-hidden="true" />
@@ -241,7 +249,7 @@ export function SpainPartnerPortal({
               <div key={slot.en[0]} className="flex items-start gap-4 border border-dashed border-white/20 bg-white/[0.02] p-5">
                 <Lock size={16} className="mt-1 shrink-0 text-gold/70" aria-hidden="true" />
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold/80">
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/80">
                     {es ? "Admisión por acuerdo escrito" : "Admitted by written agreement"}
                   </p>
                   <p className="mt-1.5 font-serif text-lg text-white">{title}</p>
@@ -252,7 +260,29 @@ export function SpainPartnerPortal({
           })}
         </div>
 
-        <p className="mt-6 max-w-4xl font-sans text-[11px] leading-relaxed text-white/50">
+        {!forBuyers && (
+          <a
+            href={variant === "global-desk" ? "#listing-request" : "/global-desk#listing-request"}
+            className="mt-4 flex flex-col gap-3 border border-gold/40 bg-gold/[0.06] p-5 transition-colors hover:border-gold sm:flex-row sm:items-center sm:justify-between"
+          >
+            <span>
+              <span className="block font-mono text-xs uppercase tracking-[0.12em] text-gold">
+                {es ? "Agencias y promotoras en España" : "Spanish agencies and developers"}
+              </span>
+              <span className="mt-1.5 block font-serif text-lg text-white">
+                {es
+                  ? "Solicite la incorporación al portal y la cooperación con agentes del sur de Florida."
+                  : "Apply to join the portal and work with South Florida agents."}
+              </span>
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-gold">
+              {es ? "Solicitar una conversación" : "Request a partner discussion"}
+              <ArrowRight size={14} aria-hidden="true" />
+            </span>
+          </a>
+        )}
+
+        <p className="mt-6 max-w-4xl font-sans text-xs leading-relaxed text-white/60">
           {disclosure}
           {CONTACT.licenseDisplay} · {CONTACT.brokerage}.
         </p>

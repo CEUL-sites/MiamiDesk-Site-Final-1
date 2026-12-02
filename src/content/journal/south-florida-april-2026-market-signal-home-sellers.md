@@ -55,7 +55,7 @@ The objective is not more noise. The objective is more qualified exposure, bette
 
 ## Recommended Next Step
 
-If you are considering a sale in Miami-Dade, Broward, Palm Beach, or another South Florida market, request a Private Seller Strategy Review before deciding your price, timing, and launch plan.
+If you are considering a sale in Miami-Dade, Broward, Palm Beach, or another South Florida market, request a [Private Seller Strategy Review](/sell) or a [confidential home value review](/home-value) before deciding your price, timing, and launch plan.
 
 The review should answer four questions: what the current market signal means for your property type and location, which buyer profile is most likely to create competitive pressure, how the property should be positioned before it becomes public, and which listing terms, preparation steps, and distribution channels should be addressed before launch.
 

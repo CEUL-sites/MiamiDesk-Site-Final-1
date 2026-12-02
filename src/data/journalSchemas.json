@@ -1,4 +1,878 @@
 {
+  "broward-county-real-estate-market-2026-2027-guide": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/broward-county-real-estate-market-2026-2027-guide#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "headline": "Broward County Real Estate Market 2026–2027: Fort Lauderdale, Weston & Plantation Guide",
+        "datePublished": "2026-11-30T08:00:00-05:00",
+        "dateModified": "2026-11-30T08:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/broward-county-real-estate-market-2026-2027-guide.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#agent",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida Licensed Realtor®",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "Broward SFH medians held at $610,000 (4.4 mos supply) vs. $240,300 condos (10.6 mos). Compare Fort Lauderdale, Weston, Plantation, and 2027 rules.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/broward-county-real-estate-market-2026-2027-guide"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2691 E Oakland Park Blvd",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "Broward County Real Estate Market",
+          "Fort Lauderdale, Weston & Plantation Seller Representation",
+          "FHFA Repeat-Sales HPI vs. MLS Comparative Market Analysis",
+          "Florida Condo SIRS & Fannie Mae Warrantability",
+          "Florida Amendment 3 Homestead & Citizens Flood Compliance",
+          "Certified Luxury Home Marketing Specialist"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/broward-county-real-estate-market-2026-2027-guide#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are Broward County median home and condo prices entering 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In MIAMI REALTORS® October 2026 county reports, Broward County single-family homes posted a $610,000 median sale price (-0.2% year-over-year) with 4.4 months of supply and 41 median days to contract, while condominiums and townhouses posted a $240,300 median (-7.2% YoY) across 10.6 months of supply, 65 median days, and a 52.7% all-cash share."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How did Broward County perform in the FHFA Q3 2026 House Price Index?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In the November 24, 2026 FHFA Q3 2026 House Price Index release, the Fort Lauderdale–Pompano Beach–Sunrise MSAD all-transactions repeat-sales index rose +0.80% year-over-year (Q3 2025 to Q3 2026), trailing Miami (+3.65%), West Palm Beach (+5.34%), Florida (+2.13%), and the U.S. national index (+2.52%). Unlike monthly MLS medians, FHFA indices hold property quality constant across repeat single-family sales."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Fort Lauderdale, Weston, Plantation, and Coral Springs compare in Q2 2026 city reports?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Q2 2026 MIAMI REALTORS® official city reports, single-family medians stood at $1,200,000 in Parkland (4.1 months supply), $920,275 in Weston (4.9 months), $850,000 in Davie (3.8 months), $762,500 in Fort Lauderdale (6.3 months), $725,000 in Plantation (3.7 months), $700,000 in Coral Springs (2.6 months, 17 days), and $660,000 in Pembroke Pines (2.9 months), while condo supply reached 10.4 months in Fort Lauderdale ($483,263), 14.2 months in Hollywood ($318,500), and 19.6 months in Hallandale Beach ($240,000)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What 2026–2027 regulatory deadlines affect Broward County sellers and buyers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "December 31, 2026 marks both the coordinated SIRS cutoff for Broward condo associations with year-end Milestone Inspections under Fla. Stat. § 553.899 and HB 913 and the permanent Florida residency cutoff for Amendment 3's $150,000 (2027) and $250,000 (2028) non-school homestead tiers. On January 1, 2027, FHFA's $855,400 conforming loan limit and Citizens' flood insurance mandate take effect (after a 12.6% average Broward HO-3 rate cut), followed by Florida's February 1, 2027 online portal property tax display rule."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/broward-county-real-estate-market-2026-2027-guide#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Broward County Real Estate Market 2026–2027: Fort Lauderdale, Weston & Plantation Guide",
+            "item": "https://homesprofessional.com/journal/broward-county-real-estate-market-2026-2027-guide"
+          }
+        ]
+      }
+    ]
+  },
+  "miami-dade-county-real-estate-market-2026-2027-guide": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/miami-dade-county-real-estate-market-2026-2027-guide#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "headline": "Miami-Dade County Real Estate Market 2026–2027: Coral Gables, Brickell & Doral Guide",
+        "datePublished": "2026-11-29T08:00:00-05:00",
+        "dateModified": "2026-11-29T08:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/miami-dade-county-real-estate-market-2026-2027-guide.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#agent",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida Licensed Realtor®",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "Miami-Dade SFH medians reached $706,000 (+3.5% YoY) at 5.4 mos supply vs. 12.7 mos for condos. Compare Coral Gables, Brickell, Doral, and 2027 rules.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/miami-dade-county-real-estate-market-2026-2027-guide"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2691 E Oakland Park Blvd",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "Miami-Dade County Real Estate Market",
+          "Coral Gables, Brickell & Doral Seller Representation",
+          "FHFA Repeat-Sales HPI vs. MLS Comparative Market Analysis",
+          "Florida Condo SIRS & Fannie Mae Warrantability",
+          "Florida Amendment 3 Homestead & Citizens Flood Compliance",
+          "Certified Luxury Home Marketing Specialist"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/miami-dade-county-real-estate-market-2026-2027-guide#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are Miami-Dade County median home and condo prices entering 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In MIAMI REALTORS® October 2026 county reports, Miami-Dade County single-family homes posted a $706,000 median sale price (+3.5% year-over-year) with 5.4 months of supply and 42 median days to contract, while condominiums and townhouses posted a $397,500 median (-0.6% YoY) across 12.7 months of supply and 70 median days to contract."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How did Miami-Dade perform in the FHFA Q3 2026 House Price Index?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In the November 24, 2026 FHFA Q3 2026 House Price Index release, the Miami–Miami Beach–Kendall MSAD all-transactions repeat-sales index rose +3.65% year-over-year (Q3 2025 to Q3 2026), outperforming Florida statewide (+2.13%), the U.S. national index (+2.5%), and Fort Lauderdale (+0.80%). Unlike monthly MLS medians, FHFA indices hold property quality constant across repeat single-family sales."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Coral Gables, Doral, Kendall, and Brickell/Miami compare in Q2 2026 city reports?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Q2 2026 MIAMI REALTORS® official city reports, single-family medians stood at $2,635,000 in Coral Gables (5.1 months supply), $2,500,000 in Pinecrest (7.3 months), $1,100,000 in Kendall (4.2 months), $1,022,500 in Doral (6.1 months), and $799,000 across the City of Miami (6.6 months), while condo medians ranged from $420,000 in Aventura (17.7 months) and $467,500 in Doral (7.5 months) to $595,000 in the City of Miami (16.0 months)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What year-end 2026 deadlines affect Miami-Dade buyers and sellers in 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "December 31, 2026 marks both the final statutory SIRS and Milestone Inspection cutoff for qualifying Florida condo associations under HB 913 and the permanent Florida residency deadline for Amendment 3's expanded $150,000 (2027) and $250,000 (2028) non-school homestead exemptions. On January 1, 2027, FHFA's $855,400 conforming loan limit and Citizens' mandatory flood coverage rule take effect, followed by Florida's February 1, 2027 online portal property tax display law."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/miami-dade-county-real-estate-market-2026-2027-guide#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Miami-Dade County Real Estate Market 2026–2027: Coral Gables, Brickell & Doral Guide",
+            "item": "https://homesprofessional.com/journal/miami-dade-county-real-estate-market-2026-2027-guide"
+          }
+        ]
+      }
+    ]
+  },
+  "south-florida-spain-cross-border-real-estate-2027-guide": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/south-florida-spain-cross-border-real-estate-2027-guide#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "headline": "South Florida and Spain Cross-Border Real Estate 2027: Cash, Tax, and MLS Guide",
+        "datePublished": "2026-11-28T08:00:00-05:00",
+        "dateModified": "2026-11-28T08:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/south-florida-spain-cross-border-real-estate-2027-guide.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#agent",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida Licensed Realtor®",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "Compare South Florida cash liquidity, FIRPTA, Amendment 3's 5% cap, Spain's Golden Visa repeal, and bilateral buyer-agent distribution for 2027.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/south-florida-spain-cross-border-real-estate-2027-guide"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2691 E Oakland Park Blvd",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "South Florida International Real Estate Representation",
+          "Miami Global Desk Cross-Border Distribution",
+          "FIRPTA Pre-Listing Coordination for Foreign Sellers",
+          "Florida Amendment 3 Non-Homestead Tax Cap Analysis",
+          "Spain and South Florida Luxury Buyer-Agent Cooperation",
+          "Certified Luxury Home Marketing Specialist"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/south-florida-spain-cross-border-real-estate-2027-guide#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much of South Florida real estate closes all-cash entering 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In MIAMI REALTORS® October 2026 county reports, all-cash buyers accounted for 37.9% of Miami-Dade closings, 38.8% in Broward, and 51.7% in Palm Beach. Across international residential transactions in South Florida, MIAMI REALTORS® International Report benchmarks show 51% close all-cash and 51% target condominiums."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do FIRPTA and Florida Amendment 3 affect non-resident owners in 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under FIRPTA (IRC § 1445), foreign sellers generally face 15% withholding on the gross sale price (or 10% between $300,001 and $1,000,000 if a buyer signs a residential-use affidavit), though IRS Form 8288-B can reduce withholding to estimated tax liability. Separately, Florida Amendment 3 lowers the annual non-homestead assessment cap from 10% to 5% starting in 2027 for second homes and rental properties."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What changed for U.S. buyers in Spain after the Golden Visa repeal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Spain's Ley Orgánica 1/2025 repealed the €500,000 real estate Golden Visa pathway effective April 3, 2025, so property purchases no longer confer residency. Non-EU buyers such as U.S. residents also budget 6% ITP resale transfer tax in Madrid or 7% in Andalucía (10% IVA plus stamp duty on new builds) and a 24% non-resident tax on gross rental income with no expense deductions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Miami Global Desk distribute Spanish prime listings in South Florida?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Subject to property, brokerage, platform, legal, and compliance review, the Miami Global Desk prepares eligible international inventory with English narratives, square-foot metrics, and dollar context for buyer-agent activation inside the 93,000-member Miami and South Florida REALTORS® ecosystem while the originating Spanish agency retains the client relationship and local representation."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/south-florida-spain-cross-border-real-estate-2027-guide#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "South Florida and Spain Cross-Border Real Estate 2027: Cash, Tax, and MLS Guide",
+            "item": "https://homesprofessional.com/journal/south-florida-spain-cross-border-real-estate-2027-guide"
+          }
+        ]
+      }
+    ]
+  },
+  "palm-beach-county-real-estate-market-2026-2027-guide": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/palm-beach-county-real-estate-market-2026-2027-guide#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "headline": "Palm Beach County Real Estate Market 2026–2027: Boca Raton, Delray & West Palm Guide",
+        "datePublished": "2026-11-27T08:00:00-05:00",
+        "dateModified": "2026-11-27T08:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/palm-beach-county-real-estate-market-2026-2027-guide.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#agent",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida Licensed Realtor®",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "Palm Beach County SFH medians reached $682,500 (+6.1% YoY) at 3.9 months supply. Compare Boca Raton, Delray Beach, Jupiter, and West Palm Beach for 2027.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/palm-beach-county-real-estate-market-2026-2027-guide"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2691 E Oakland Park Blvd",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "Palm Beach County Real Estate Market Analysis",
+          "Boca Raton Delray Beach and West Palm Beach Seller Representation",
+          "South Florida Home Seller Pricing and Distribution",
+          "Florida Condo SIRS and Warrantability Diligence",
+          "Certified Luxury Home Marketing Specialist",
+          "MLS Institutional Syndication Strategy"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/palm-beach-county-real-estate-market-2026-2027-guide#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are Palm Beach County median home and condo prices entering 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In MIAMI REALTORS® October 2026 county reports, Palm Beach County single-family homes posted a $682,500 median sale price (+6.1% year-over-year) with 3.9 months of supply and 37 median days to contract, while condos and townhouses posted a $300,000 median (-4.8% YoY) with 7.1 months of supply."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Boca Raton, Delray Beach, Jupiter, and West Palm Beach compare?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Q2 2026 official city reports, single-family medians stood at $1,300,000 in Boca Raton (3.9 months supply), $1,099,900 in Jupiter (3.0 months), $800,000 in Delray Beach (4.1 months), and $651,000 in West Palm Beach (4.8 months), while condo medians ranged from $364,500 in West Palm Beach to $578,000 in Boca Raton."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is Palm Beach County more insulated from 7.21% mortgage rates than other markets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In October 2026, all-cash buyers accounted for 45.9% of Palm Beach County single-family closings and 59.7% of condo closings. Combined with the 2027 conforming loan limit increasing to $855,400 on January 1, 2027, high cash liquidity supports well-priced single-family homes and reserve-compliant condos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What must Palm Beach County home and condo sellers prepare before listing in 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Single-family sellers should prepare an official County Property Appraiser tax estimate for the February 1, 2027 portal rule alongside current 4-Point and wind-mitigation records, while condo sellers should assemble Phase 1 and Phase 2 Milestone Inspection reports, SIRS reserve studies, and association financials upfront."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/palm-beach-county-real-estate-market-2026-2027-guide#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Palm Beach County Real Estate Market 2026–2027: Boca Raton, Delray & West Palm Guide",
+            "item": "https://homesprofessional.com/journal/palm-beach-county-real-estate-market-2026-2027-guide"
+          }
+        ]
+      }
+    ]
+  },
+  "florida-2027-online-listing-property-tax-estimate-law-south-florida": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "headline": "Florida 2027 Online Listing Property Tax Law: South Florida Guide",
+        "datePublished": "2026-11-26T11:00:00-05:00",
+        "dateModified": "2026-11-26T11:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/florida-2027-online-listing-property-tax-estimate-law-south-florida.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#agent",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida Licensed Realtor®",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "Starting Feb 1, 2027, Florida bars portals from using sellers' capped property taxes. Compare South Florida reassessment rules, 7.21% rates, and seller steps.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2691 E Oakland Park Blvd",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "South Florida Home Seller Representation",
+          "Florida Property Tax Disclosure and Reassessment Strategy",
+          "Miami-Dade Broward and Palm Beach Real Estate",
+          "Save Our Homes Portability and Amendment 3 Planning",
+          "Certified Luxury Home Marketing Specialist",
+          "MLS Institutional Syndication Strategy"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does Florida's February 1, 2027 online listing property tax law require?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Effective February 1, 2027, under amended Florida Statutes § 689.261 (HB 7031E), online residential listing platforms that display estimated property taxes or payment calculators cannot use the current seller's historical, Save Our Homes-capped tax bill. Platforms must estimate prospective taxes from the listing price and Florida Department of Revenue or county aggregate millage data, or omit the estimate and link to the County Property Appraiser's estimator."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do Florida property taxes often jump after a South Florida home purchase?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Florida's Save Our Homes cap restricts annual homestead assessment increases to 3% or CPI for existing owners. When a property changes ownership, the County Property Appraiser removes the prior owner's cap and reassesses the home at market value on the next January 1, which can substantially raise the buyer's subsequent tax bill."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Florida Amendment 3 interact with 2027 buyer property tax estimates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under Florida Amendment 3, homeowners who establish permanent Florida residency by December 31, 2026 qualify for the expanded up to $150,000 non-school homestead exemption in 2027 (rising to $250,000 in 2028). Buyers establishing residency on or after January 1, 2027 receive the baseline $50,000 non-school exemption during their first four years, while school taxes retain the $25,000 exemption."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should South Florida sellers prepare for higher portal tax estimates in 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sellers should run an official County Property Appraiser tax estimate before launch, pair it with current 4-Point and wind-mitigation insurance documentation, and price accurately against local single-family or condo inventory so financed buyers underwrite true monthly carrying costs upfront without mid-contract renegotiation."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Florida 2027 Online Listing Property Tax Law: South Florida Guide",
+            "item": "https://homesprofessional.com/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida"
+          }
+        ]
+      }
+    ]
+  },
+  "florida-citizens-2027-flood-insurance-mandate-south-florida-sellers": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "headline": "Florida Citizens 2027 Flood Insurance Mandate: South Florida Seller & Buyer Guide",
+        "datePublished": "2026-11-26T07:30:00-05:00",
+        "dateModified": "2026-11-26T07:30:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#agent",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida Licensed Realtor®",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "Starting Jan 1, 2027, all Citizens wind policies require flood insurance—even in Zone X. Compare 2026 tri-county rate cuts, takeout rules, and seller steps.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2691 E Oakland Park Blvd",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "South Florida Home Seller Representation",
+          "Florida Citizens Property Insurance and Flood Compliance",
+          "Miami-Dade Broward and Palm Beach Real Estate",
+          "Wind Mitigation and Pre-Listing Insurability Positioning",
+          "Certified Luxury Home Marketing Specialist",
+          "MLS Institutional Syndication Strategy"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Who is affected by the January 1, 2027 Florida Citizens flood insurance requirement?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Effective January 1, 2027, under Florida Statutes § 627.351(6), all remaining Citizens Property Insurance personal residential policyholders with wind coverage must carry separate flood insurance, regardless of FEMA flood zone (including Zone X) or Coverage A dwelling value."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are Florida condominium unit owners exempt from the Citizens 2027 flood mandate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Personal HO-6 condominium unit-owner policies, HO-4 tenant contents policies, and policies excluding windstorm coverage are exempt from the personal Citizens flood mandate, though condo associations remain subject to master insurance and lender warrantability standards."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much did Citizens HO-3 insurance rates drop in South Florida in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under Florida OIR-approved 2026 filings effective on renewals on or after July 1, 2026, Citizens HO-3 average renewal rates declined roughly 13.0% in Miami-Dade, 12.6% in Broward, and 11.7% in Palm Beach, though individual premiums vary by roof age, wind mitigation, and territory."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the 20% Citizens takeout rule affect South Florida home sellers and buyers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If an approved private insurer offers comparable coverage within 20% of the Citizens premium, the homeowner or buyer is generally ineligible for Citizens. Because private carriers do not require flood insurance in low-risk Zone X, a private policy with strong wind-mitigation credits can sometimes lower a buyer's total monthly escrow."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Florida Citizens 2027 Flood Insurance Mandate: South Florida Seller & Buyer Guide",
+            "item": "https://homesprofessional.com/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers"
+          }
+        ]
+      }
+    ]
+  },
+  "south-florida-2027-conforming-loan-limits-855400-guide": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/south-florida-2027-conforming-loan-limits-855400-guide#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "headline": "South Florida 2027 Conforming Loan Limits ($855,400): Buyer and Seller Guide",
+        "datePublished": "2026-11-25T07:30:00-05:00",
+        "dateModified": "2026-11-25T07:30:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/south-florida-2027-conforming-loan-limits-855400-guide.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#agent",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida Licensed Realtor®",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "FHFA raises 2027 Miami-Dade, Broward, and Palm Beach conforming loan limits to $855,400. Compare purchase-price ceilings, jumbo rules, and seller strategy.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/south-florida-2027-conforming-loan-limits-855400-guide"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2691 E Oakland Park Blvd",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "South Florida Conforming and Jumbo Loan Thresholds",
+          "Miami-Dade Broward and Palm Beach Real Estate",
+          "Single-Family and Condominium Buyer Representation",
+          "2-4 Unit Residential Multifamily Valuation",
+          "Certified Luxury Home Marketing Specialist",
+          "Seller Pricing and Distribution Strategy"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/south-florida-2027-conforming-loan-limits-855400-guide#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the 2027 conforming loan limit in Miami-Dade, Broward, and Palm Beach?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On November 24, 2026, FHFA set the 2027 baseline conforming loan limit for Miami-Dade, Broward, and Palm Beach counties at $855,400 for 1-unit properties, $1,095,250 for 2-unit duplexes, $1,323,900 for 3-unit triplexes, and $1,645,350 for 4-unit fourplexes, effective January 1, 2027."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How expensive a home can you buy in South Florida before needing a jumbo loan in 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because the $855,400 limit applies to the loan balance rather than the sale price, a 1-unit buyer can purchase up to $900,421 with 5% down, $950,444 with 10% down, $1,006,353 with 15% down, $1,069,250 with 20% down, or $1,140,533 with 25% down before crossing into jumbo territory."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do South Florida condominiums qualify for the $855,400 2027 conforming loan limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, eligible warrantable condominiums and townhomes share the $855,400 1-unit limit, provided the association clears Fannie Mae Full Review or Freddie Mac project standards covering insurance, reserves, and Florida Milestone Inspection and SIRS compliance. Non-warrantable buildings still require cash or portfolio loans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should South Florida sellers priced between $900,000 and $1,140,000 use the 2027 loan limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sellers in Weston, Doral, Fort Lauderdale, Miami, Plantation, and Boca Raton can align asking prices or targeted closing-cost credits so 10% to 20% down buyers keep their loan at or below $855,400, avoiding jumbo reserve requirements and expanding qualified financed demand."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "South Florida 2027 Conforming Loan Limits ($855,400): Buyer and Seller Guide",
+            "item": "https://homesprofessional.com/journal/south-florida-2027-conforming-loan-limits-855400-guide"
+          }
+        ]
+      }
+    ]
+  },
   "south-florida-new-construction-vs-resale-rate-buydowns-2026": {
     "@context": "https://schema.org",
     "@graph": [

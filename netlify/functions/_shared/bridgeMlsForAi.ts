@@ -150,7 +150,7 @@ export const getBridgeMlsContextForAi = async (intent: AiDeskIntent): Promise<Ai
     const params = new URLSearchParams({
       $filter: buildFilters(intent, status),
       $orderby: "ListPrice desc",
-      $top: intent.mlsNeed === "seller_context" ? "4" : "6",
+      $top: "3",
       $select: selectedFields,
     });
 
@@ -172,7 +172,7 @@ export const getBridgeMlsContextForAi = async (intent: AiDeskIntent): Promise<Ai
     }
   }
 
-  const limitedRecords = records.slice(0, 10);
+  const limitedRecords = records.slice(0, 4);
   const summary = describeRecords(limitedRecords);
 
   return {

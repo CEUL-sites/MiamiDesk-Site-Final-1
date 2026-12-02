@@ -73,6 +73,12 @@ const RESTRICTED_PATTERNS: Array<{ pattern: RegExp; replacement: string }> = [
 
 /** Exclamation marks are banned in all public copy, including chat. */
 const stripExclamations = (s: string) => s.replace(/¡/g, "").replace(/!+/g, ".").replace(/\.{2,}/g, ".");
+/** Strip markdown headings and excessive blank lines so chat replies stay clean. */
+const normalizeStructure = (s: string) =>
+  s
+    .replace(/\r\n?/g, "\n")
+    .replace(/^[ \t]*#{1,6}[ \t]+/gm, "")
+    .replace(/\n{3,}/g, "\n\n");
 const tidy = (s: string) => s.replace(/[ \t]{2,}/g, " ").replace(/ +([.,;:])/g, "$1").replace(/[,;:]+\./g, ".");
 
 export const guardAiDeskResponse = (text: string) => {
@@ -80,5 +86,5 @@ export const guardAiDeskResponse = (text: string) => {
   for (const { pattern, replacement } of RESTRICTED_PATTERNS) {
     guarded = guarded.replace(pattern, replacement);
   }
-  return tidy(stripExclamations(guarded)).trim();
+  return tidy(stripExclamations(normalizeStructure(guarded))).trim();
 };

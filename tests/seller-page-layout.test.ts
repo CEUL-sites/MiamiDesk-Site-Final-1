@@ -129,10 +129,15 @@ test("phase 11 mounts primary Bridge IDX browser on Home and Buyers, interactive
   assert.match(home, /<ListingsBrowser compact \/>/);
   assert.match(buyers, /<ListingsBrowser[\s\S]*compact/);
   assert.match(buyers, /<SpainPartnerPortal variant="buyers" \/>/);
-  // Global Desk, Agents and Buyers carry only the compact partner gateway; the
-  // full GILMAR showcase (residences, IDX, pipeline, advisory) lives on /gilmar-spain.
-  assert.match(globalDesk, /<SpainPartnerPortal lang=\{lang\} \/>/);
+  // Agents and Buyers carry the compact GILMAR partner gateway. Global Desk is a
+  // partner-neutral, HomesProfessional-branded introduction: no GILMAR branding,
+  // only an understated link to the Florida agent referral program on /gilmar-spain.
+  assert.doesNotMatch(globalDesk, /<SpainPartnerPortal/);
   assert.doesNotMatch(globalDesk, /<GilmarGlobalDeskSection/);
+  assert.match(globalDesk, /id="international-distribution"/);
+  assert.match(globalDesk, /id="brokerage-partnership"/);
+  assert.match(globalDesk, /id="gilmar-global-desk"/, "legacy inbound anchor must keep resolving");
+  assert.match(globalDesk, /agentHref: "\/gilmar-spain"/);
   assert.match(agents, /<SpainPartnerPortal variant="agents" \/>/);
   assert.match(reviews, /<ReviewMarquee/);
   assert.match(reviews, /<ReviewModal/);

@@ -5,6 +5,9 @@ import NotFoundPage from './NotFoundPage';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { MobileStickyCTA } from '../components/MobileStickyCTA';
+import { DesktopStickyCTA } from '../components/DesktopStickyCTA';
+import { ExitIntentModal } from '../components/ExitIntentModal';
+import { HeroSellerForm } from '../components/HeroSellerForm';
 import { JournalSellerCTA } from '../components/JournalSellerCTA';
 import { AuthorBio } from '../components/AuthorBio';
 import { getPostBySlug, getAllPosts, loadPostHtml, getCachedPostHtml } from '../lib/markdown';
@@ -73,6 +76,11 @@ export default function JournalPostPage() {
 
   const dateModified = post.updated || post.date;
   const faqs = JOURNAL_FAQS[post.slug] ?? [];
+  const showInlineSellerForm =
+    post.content_goal !== 'international_listing' &&
+    post.content_goal !== 'buyer_lead' &&
+    post.slug !== 'weston-homebuyer-purchase-assistance-2026' &&
+    post.slug !== 'international-luxury-properties-miami-buyer-agents-global-desk';
 
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -220,7 +228,7 @@ export default function JournalPostPage() {
           <div className="mx-auto max-w-3xl">
             {/* Breadcrumb */}
             <nav aria-label="Breadcrumb" className="mb-8">
-              <ol className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">
+              <ol className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
                 <li>
                   <Link to="/journal" className="hover:text-gold transition-colors">
                     Journal
@@ -232,7 +240,7 @@ export default function JournalPostPage() {
             </nav>
 
             {/* Category badge */}
-            <span className="inline-block border border-gold/40 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
+            <span className="inline-block border border-gold/40 px-3 py-1 font-mono text-xs uppercase tracking-[0.12em] text-gold">
               {post.category}
             </span>
 
@@ -242,7 +250,7 @@ export default function JournalPostPage() {
             </h1>
 
             {/* Date + byline + read time */}
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
               <span>{formatDate(post.date)}</span>
               <span aria-hidden="true">·</span>
               <span>Carlos Uzcategui · FL SL705771</span>
@@ -317,7 +325,7 @@ export default function JournalPostPage() {
         {/* Internal links — money pages */}
         <section className="mx-auto max-w-3xl px-5 pb-10 lg:px-8">
           <div className="border border-bone bg-ivory p-7">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold mb-5">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-5">
               Continue Your Research
             </p>
             <ul className="divide-y divide-bone">
@@ -329,7 +337,7 @@ export default function JournalPostPage() {
                   <span className="font-serif text-[15px] leading-snug text-navy group-hover:text-gold transition-colors">
                     Get a no-cost home valuation for your South Florida property
                   </span>
-                  <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-gold/60 group-hover:text-gold transition-colors mt-0.5">
+                  <span className="shrink-0 font-mono text-xs uppercase tracking-[0.12em] text-gold/60 group-hover:text-gold transition-colors mt-0.5">
                     →
                   </span>
                 </Link>
@@ -342,7 +350,7 @@ export default function JournalPostPage() {
                   <span className="font-serif text-[15px] leading-snug text-navy group-hover:text-gold transition-colors">
                     How professional MLS positioning works for sellers
                   </span>
-                  <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-gold/60 group-hover:text-gold transition-colors mt-0.5">
+                  <span className="shrink-0 font-mono text-xs uppercase tracking-[0.12em] text-gold/60 group-hover:text-gold transition-colors mt-0.5">
                     →
                   </span>
                 </Link>
@@ -355,7 +363,7 @@ export default function JournalPostPage() {
                   <span className="font-serif text-[15px] leading-snug text-navy group-hover:text-gold transition-colors">
                     International owners: list South Florida property through a licensed U.S. principal
                   </span>
-                  <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-gold/60 group-hover:text-gold transition-colors mt-0.5">
+                  <span className="shrink-0 font-mono text-xs uppercase tracking-[0.12em] text-gold/60 group-hover:text-gold transition-colors mt-0.5">
                     →
                   </span>
                 </Link>
@@ -364,6 +372,23 @@ export default function JournalPostPage() {
           </div>
         </section>
 
+        {showInlineSellerForm && (
+          <section id="contact" className="mx-auto max-w-3xl px-5 pb-10 lg:px-8">
+            <div className="rounded-xl border border-gold/30 bg-navy-deep p-6 text-white shadow-lg sm:p-8">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-gold">
+                Private Seller Desk · South Florida
+              </p>
+              <h2 className="mt-3 font-serif text-2xl leading-snug text-white">
+                Request a property-specific strategy review
+              </h2>
+              <p className="mt-2 mb-6 max-w-2xl font-sans text-sm leading-relaxed text-white/75">
+                Enter your South Florida property address to review comparable sales, pricing posture, and net proceeds directly with Carlos Uzcategui. No listing commitment.
+              </p>
+              <HeroSellerForm compact sourcePage={`journal-${post.slug}`} />
+            </div>
+          </section>
+        )}
+
         {/* Bottom CTA */}
         <JournalSellerCTA variant="bottom" post={post} />
 
@@ -371,7 +396,7 @@ export default function JournalPostPage() {
         {relatedPosts.length > 0 && (
           <section className="bg-ivory py-14 md:py-20">
             <div className="mx-auto max-w-3xl px-5 lg:px-8">
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold mb-8">More from the Journal</p>
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-8">More from the Journal</p>
               <div className="grid gap-5 sm:grid-cols-3">
                 {relatedPosts.map((rp) => (
                   <Link
@@ -379,7 +404,7 @@ export default function JournalPostPage() {
                     to={`/journal/${rp.slug}`}
                     className="flex flex-col border border-hairline bg-white p-6 hover:border-gold/40 hover:shadow-sm transition-all"
                   >
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold/70 mb-3">{rp.category}</p>
+                    <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/70 mb-3">{rp.category}</p>
                     <h3 className="font-serif text-base text-navy-deep leading-snug">{rp.title}</h3>
                     <p className="mt-4 font-sans text-xs uppercase tracking-[0.14em] text-gold/70">Read →</p>
                   </Link>
@@ -393,7 +418,7 @@ export default function JournalPostPage() {
         <div className="mx-auto max-w-3xl px-5 pb-10 lg:px-8">
           <Link
             to="/journal"
-            className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-navy/70 transition-colors hover:text-gold"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-navy/70 transition-colors hover:text-gold"
           >
             <span aria-hidden="true">←</span> Back to Journal
           </Link>
@@ -401,6 +426,8 @@ export default function JournalPostPage() {
 
         <Footer />
         <MobileStickyCTA />
+        <DesktopStickyCTA />
+        <ExitIntentModal />
       </main>
     </>
   );

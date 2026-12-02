@@ -12,6 +12,7 @@ const INITIAL_FORM_DATA = {
   propertyAddress: "",
   city: "",
   timeline: "30-90 days",
+  inquiryIntent: "",
   message: ""
 };
 
@@ -82,8 +83,9 @@ export function LeadForm({ desk: suppliedDesk, intent = "seller", compactHeading
         message: formData.message, sourcePage: "seller-consultation", formName: "seller-consultation", leadSource: getLeadSource(),
         botField: "", formRenderedAt: String(renderedAt.current),
         ...(desk ? { desk } : {}),
+        crmFields: { inquiryIntent: formData.inquiryIntent },
       });
-      trackLead(intent === "buyer" ? "buyer" : intent === "seller" ? "seller" : "agent", { form: "seller-consultation", form_location: window.location.pathname, ...(desk ? { desk } : {}) });
+      trackLead(desk ? (desk === "buyer" ? "buyer" : "agent") : formData.inquiryIntent === "seller" ? "seller" : formData.inquiryIntent === "buyer" ? "buyer" : "inquiry", { form: "seller-consultation", form_location: window.location.pathname, ...(desk ? { desk } : {}) });
       setStatus("success");
       setFormData(INITIAL_FORM_DATA);
     } catch (error) {
@@ -106,7 +108,7 @@ export function LeadForm({ desk: suppliedDesk, intent = "seller", compactHeading
           <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-gold/10 text-gold md:mb-6">
             <CheckCircle2 size={34} />
           </div>
-          <div className="font-mono mb-3 text-[10px] uppercase tracking-[0.35em] text-gold-ink">Request Received</div>
+          <div className="font-mono mb-3 text-xs uppercase tracking-[0.12em] text-gold-ink">Request Received</div>
           <Heading className="font-serif text-2xl text-navy md:text-3xl">Our team will review your inquiry.</Heading>
           <p className="mx-auto mt-4 max-w-md font-sans text-sm leading-relaxed text-navy/70">
             Your request has been routed through HomesProfessional.com. For urgent timing, use WhatsApp at {CONTACT.phoneUS}.
@@ -125,7 +127,7 @@ export function LeadForm({ desk: suppliedDesk, intent = "seller", compactHeading
       <div className="absolute right-0 top-0 h-32 w-32 -translate-y-16 translate-x-16 -rotate-45 bg-ivory" />
       <div className="relative z-10">
         <div className={`${compactHeading ? "contact-form-heading " : ""}mb-5 md:mb-8`}>
-          <div className="font-mono mb-2 text-[10px] uppercase tracking-[0.35em] text-gold-ink">Private Access · Carlos Uzcategui</div>
+          <div className="font-mono mb-2 text-xs uppercase tracking-[0.12em] text-gold-ink">Private Access · Carlos Uzcategui</div>
           <Heading className="font-serif text-2xl text-navy md:text-3xl">{contactMode ? intentLabel : "Request a Seller Strategy Review"}</Heading>
           <p className="mt-3 font-sans text-[13px] font-light leading-relaxed text-navy/70">
             {contactMode ? "Share your objectives and how Carlos can reach you. Property details are optional for buyers, partners and referrals." : "Share your property address, timing and objectives so Carlos can prepare for your conversation."}
@@ -135,6 +137,12 @@ export function LeadForm({ desk: suppliedDesk, intent = "seller", compactHeading
         <form name="seller-consultation" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleSubmit} onFocus={handleFormFocus} className="space-y-4 md:space-y-6">
           <input type="hidden" name="form-name" value="seller-consultation" />
           {desk && <input type="hidden" name="desk" value={desk} readOnly />}
+          {!desk && <div className="flex flex-col gap-2">
+            <label className="input-label" htmlFor={fid("inquiryIntent")}>What would you like to discuss? (optional)</label>
+            <select id={fid("inquiryIntent")} name="inquiryIntent" className="form-input" value={formData.inquiryIntent} onChange={(e) => setFormData({ ...formData, inquiryIntent: e.target.value })}>
+              <option value="">Please select</option><option value="seller">Selling a property</option><option value="buyer">Buying a property</option><option value="professional">Professional or business inquiry</option><option value="unsure">Something else / not sure</option>
+            </select>
+          </div>}
           <div style={{ position: "absolute", left: "-9999px", top: "-9999px" }} aria-hidden="true">
             <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" />
           </div>
@@ -194,7 +202,7 @@ export function LeadForm({ desk: suppliedDesk, intent = "seller", compactHeading
             )}
           </p>
 
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-navy/70">
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
             <span className="text-navy/70">Prefer to talk now?</span>
             <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center text-gold-ink underline hover:text-gold-deep">
               WhatsApp US +1 954-865-6622
@@ -208,7 +216,7 @@ export function LeadForm({ desk: suppliedDesk, intent = "seller", compactHeading
             {status === "submitting" ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />}
             {status === "submitting" ? "Sending…" : "Request a Private Conversation"}
           </button>
-          <p className="font-mono text-center text-[11px] uppercase tracking-[0.2em] text-navy/70">
+          <p className="font-mono text-center text-xs uppercase tracking-[0.12em] text-navy/70">
             {PUBLIC_COMPLIANCE}
           </p>
         </form>

@@ -2,7 +2,6 @@ import "../components/global-desk-hero.css";
 import { CARLOS_PROFILE } from "../content/carlosProfile";
 import { GlobalResearchLinks } from "../components/GlobalResearchLinks";
 import { DistributionMetrics } from "../components/DistributionMetrics";
-import { SpainPartnerPortal } from "../components/SpainPartnerPortal";
 import { RealtorAssociationVideoHub } from "../components/RealtorAssociationVideoHub";
 import { GlobalCorridor3D } from "../components/GlobalCorridor3D";
 import { useEffect, useState } from "react";
@@ -348,8 +347,8 @@ export default function GlobalDeskPage() {
           </div>
         </section>
 
-        {/* Spain Partner Portal */}
-        <SpainPartnerPortal lang={lang} />
+        {/* Legacy anchor for inbound /global-desk#gilmar-global-desk links */}
+        <span id="gilmar-global-desk" className="block scroll-mt-24" aria-hidden="true" />
 
         {/* MIAMI REALTORS® + RWorld Video Hub */}
         <RealtorAssociationVideoHub variant="global-desk" lang={lang} />

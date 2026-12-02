@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Loader2, Send } from "lucide-react";
 import { CONTACT } from "../../constants";
 import { trackLead, pushEvent, navigateAfterTracking } from "../../lib/analytics";
@@ -13,8 +13,10 @@ const INITIAL: Record<string, string> = {
   clientTimeline: "", clientLocation: "", clientPropertyAddress: "", clientSharingConsent: "",
 };
 
-export function ReferralIntakeForm({language = "en", initialPurpose = "agent_registration", sourcePage}: {
+export function ReferralIntakeForm({language = "en", initialPurpose = "agent_registration", sourcePage, requestNote}: {
   language?: "en" | "es"; initialPurpose?: Purpose;
+  /** Optional context a page CTA can place in an empty message field (e.g. a resale portfolio access request). */
+  requestNote?: string;
   /** Page/program tag carried into HubSpot (e.g. "gilmar-spain-referral"). Never changes the Netlify form-name. */
   sourcePage?: string;
 } = {}) {
@@ -22,7 +24,15 @@ export function ReferralIntakeForm({language = "en", initialPurpose = "agent_reg
   const t = (en: string, spanish: string) => es ? spanish : en;
   const formName = es ? "referral-intake-es" : "referral-intake";
   const page = sourcePage || formName;
-  const [form, setForm] = useState<Record<string, string>>({...INITIAL, registrationPurpose: initialPurpose});
+  const [form, setForm] = useState<Record<string, string>>({...INITIAL, registrationPurpose: initialPurpose, clientSummary: requestNote ?? ""});
+  // Page CTAs ("Register as a Florida Agent", "Register a Client Referral") retarget
+  // the purpose of an already-mounted form. Only the purpose (and an empty message)
+  // change, so anything the visitor already typed is kept.
+  useEffect(() => {
+    setForm(old => ({...old, registrationPurpose: initialPurpose,
+      clientSummary: old.clientSummary.trim() ? old.clientSummary : (requestNote ?? "")}));
+  }, [initialPurpose, requestNote]);
+  const spainProgram = /^gilmar/i.test(sourcePage ?? "");
   const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
   const [err, setErr] = useState("");
   const renderedAt = useRef(Date.now());
@@ -87,7 +97,7 @@ export function ReferralIntakeForm({language = "en", initialPurpose = "agent_reg
   return (
     <div className="border border-bone bg-white text-navy">
       <div className="border-b border-bone bg-navy-deep px-8 py-6">
-        <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-gold">{t("Agent & Agency Partner Desk", "Mesa de agentes y agencias")}</p>
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t("Agent & Agency Partner Desk", "Mesa de agentes y agencias")}</p>
         <h3 className="mt-2 font-serif text-2xl text-white">{t("Register as an agent or refer a client", "Regístrese como agente o refiera un cliente")}</h3>
         <p className="mt-2 font-sans text-sm text-white/70">{t("Your professional profile and your client's details are kept separate. Cooperation terms are agreed in writing before client engagement.", "Su perfil profesional y los datos de su cliente se mantienen separados. Las condiciones de colaboración se acuerdan por escrito antes de atender al cliente.")}</p>
       </div>
@@ -145,7 +155,7 @@ export function ReferralIntakeForm({language = "en", initialPurpose = "agent_reg
             <Field id={id("clientNeed")} label={t("Client requirement *", "Necesidad del cliente *")}>
               <select id={id("clientNeed")} required name="clientNeed" className="form-input w-full" value={form.clientNeed} onChange={set("clientNeed")}>
                 <option value="">{t("Select…", "Seleccionar…")}</option>
-                <option value="buyer">{t("Buying in South Florida", "Comprar en South Florida")}</option>
+                <option value="buyer">{spainProgram ? t("Buying in Spain", "Comprar en España") : t("Buying in South Florida", "Comprar en South Florida")}</option>
                 <option value="seller">{t("Selling in South Florida", "Vender en South Florida")}</option>
                 <option value="international_owner">{t("International property owner", "Propietario de un inmueble internacional")}</option>
               </select>
@@ -165,15 +175,15 @@ export function ReferralIntakeForm({language = "en", initialPurpose = "agent_reg
           <textarea id={id("clientSummary")} name="clientSummary" required={clientReferral} rows={4} className="form-input" value={form.clientSummary} onChange={set("clientSummary")} />
         </Field>
         {status === "error" && <p role="alert" className="font-sans text-sm text-red-600">{err}</p>}
-        <button type="submit" disabled={status === "submitting"} className="group flex w-full items-center justify-center gap-3 bg-navy py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white transition-all hover:bg-gold disabled:opacity-60">
+        <button type="submit" disabled={status === "submitting"} className="group flex w-full items-center justify-center gap-3 bg-navy py-4 font-mono text-xs uppercase tracking-[0.12em] text-white transition-all hover:bg-gold disabled:opacity-60">
           {status === "submitting" ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
           {status === "submitting" ? t("Sending…", "Enviando…") : clientReferral ? t("Register client referral", "Registrar cliente referido") : t("Submit professional registration", "Enviar registro profesional")}
         </button>
-        <p className="text-center font-mono text-[10px] uppercase tracking-[0.18em] text-navy/70">{t("Confidential · Professional review · Written agreements", "Confidencial · Revisión profesional · Acuerdos escritos")} · {CONTACT.shortLicense}</p>
+        <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-navy/70">{t("Confidential · Professional review · Written agreements", "Confidencial · Revisión profesional · Acuerdos escritos")} · {CONTACT.shortLicense}</p>
       </form>
     </div>
   );
 }
 function Field({id, label, children}: {id: string; label: string; children: React.ReactNode}) {
-  return <div className="flex flex-col gap-1.5"><label htmlFor={id} className="font-mono text-[10px] uppercase tracking-[0.2em] text-navy/70">{label}</label>{children}</div>;
+  return <div className="flex flex-col gap-1.5"><label htmlFor={id} className="font-mono text-xs uppercase tracking-[0.12em] text-navy/70">{label}</label>{children}</div>;
 }
