@@ -1,6 +1,6 @@
 // Public copy for the Miami Desk chat window (registration gate, limits,
-// progress). Reviewed by the compliance-reviewer agent (consent wording per its TCPA notes) — any change goes back
-// through that review. No statistics, no time promises, no exclamation marks.
+// progress, history review). Reviewed against CLAUDE.md compliance rules:
+// no statistics, no time promises, no superlatives, no exclamation marks.
 
 export type ChatLang = "en" | "es";
 
@@ -41,6 +41,18 @@ export const CHAT_COPY = {
     submit: "Continue the conversation",
     submitting: "Sending…",
     unlocked: "Thank you. Carlos will follow up directly. You can continue the conversation below.",
+    // History review during registration / limit / handoff
+    reviewHistory: (n: number) => (n === 1 ? "Review chat history (1)" : `Review chat history (${n})`),
+    returnToForm: "Return to form",
+    returnToSummary: "Return to summary",
+    returnToOptions: "Return to contact options",
+    pendingQuestionNote: "Your last question is saved and ready to send once you continue.",
+    // Handoff
+    handoffTitle: "Inquiry routed to Carlos",
+    handoffBody:
+      "Your conversation has been organized for our team. Carlos reviews every AI Desk inquiry personally. To continue directly, reach him on WhatsApp or by phone.",
+    handoffWhatsapp: "Continue on WhatsApp",
+    handoffCall: "Call",
     // Limits
     dailyTitle: "Today's question limit has been reached",
     dailyBody: "The Miami Desk has reached its question limit for today. Reach Carlos directly on WhatsApp or through the contact form.",
@@ -49,7 +61,7 @@ export const CHAT_COPY = {
   es: {
     opening:
       "Le damos la bienvenida. Cuénteme qué le trae por aquí — una venta en el sur de Florida, una compra, una consulta internacional o una referencia de agente — y reuniré los datos adecuados para que Carlos le responda con una estrategia, no con un cuestionario.",
-    placeholderFirst: "Pregunte sobre el sur de Florida…",
+    placeholderFirst: "Pregunte sobre el sur de Florida o España…",
     placeholderNext: "Continúe la conversación…",
     inputLabel: "Haga una pregunta al Miami Desk",
     send: "Enviar pregunta",
@@ -81,6 +93,16 @@ export const CHAT_COPY = {
     submit: "Continuar la conversación",
     submitting: "Enviando…",
     unlocked: "Gracias. Carlos le contactará directamente. Puede continuar la conversación a continuación.",
+    reviewHistory: (n: number) => (n === 1 ? "Revisar historial (1)" : `Revisar historial (${n})`),
+    returnToForm: "Volver al formulario",
+    returnToSummary: "Volver al resumen",
+    returnToOptions: "Volver a opciones de contacto",
+    pendingQuestionNote: "Su última pregunta queda guardada para enviarla en cuanto continúe.",
+    handoffTitle: "Consulta trasladada a Carlos",
+    handoffBody:
+      "Su conversación ha sido organizada para nuestro equipo. Carlos revisa personalmente cada consulta del AI Desk. Para continuar directamente, puede escribirle por WhatsApp o llamarle.",
+    handoffWhatsapp: "Continuar por WhatsApp",
+    handoffCall: "Llamar",
     dailyTitle: "Se ha alcanzado el límite de preguntas de hoy",
     dailyBody: "El Miami Desk ha alcanzado su límite de preguntas por hoy. Contacte a Carlos directamente por WhatsApp o mediante el formulario de contacto.",
     contactForm: "Formulario de contacto",

@@ -58,7 +58,7 @@ export function MiamiDeskChatDialog() {
       aria-modal="false"
       aria-labelledby="miami-desk-dialog-title"
       tabIndex={-1}
-      className="fixed inset-x-2 bottom-[calc(8px+env(safe-area-inset-bottom))] z-[60] flex max-h-[85vh] flex-col overflow-hidden border border-gold/25 bg-navy-deep text-white shadow-2xl shadow-black/60 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[420px]"
+      className="fixed inset-x-2 bottom-[calc(8px+env(safe-area-inset-bottom))] z-[60] flex max-h-[85vh] flex-col overflow-hidden border border-gold/25 bg-navy-deep text-white shadow-2xl shadow-black/60 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[450px]"
     >
       <div className="flex items-start justify-between gap-3 border-b border-white/10 bg-navy/60 px-5 py-3.5">
         <div>
@@ -80,7 +80,7 @@ export function MiamiDeskChatDialog() {
       </div>
       <div className="overflow-y-auto p-5">
         <Suspense fallback={<div className="h-40" aria-busy="true" />}>
-          <AiPanel lang={lang} pagePath={pathname} />
+          <AiPanel lang={lang} pagePath={pathname} variant="dialog" />
         </Suspense>
       </div>
     </div>

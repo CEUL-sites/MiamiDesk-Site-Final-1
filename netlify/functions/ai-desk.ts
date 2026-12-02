@@ -260,8 +260,8 @@ export const handler: Handler = async (event: HandlerEvent) => {
                 Math.max(2_000, Math.min(PER_CALL_MS, TOTAL_BUDGET_MS - (Date.now() - startedAt))),
               ),
               systemInstruction,
-              maxOutputTokens: 900,
-              temperature: 0.3,
+              maxOutputTokens: 380,
+              temperature: 0.25,
               ...(useThinkingBudget ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
             },
           });
