@@ -32,21 +32,6 @@ const NAV_ITEMS_ES: NavItem[] = [
   { name: "Contacto",    href: "/contact" },
 ];
 
-const SUNLIT_LIGHT_ROUTES = new Set([
-  "/",
-  "/sell",
-  "/buy",
-  "/markets",
-  "/global-desk",
-  "/contact",
-  "/agents",
-  "/es",
-  "/es/vender",
-  "/es/comprar",
-  "/es/agentes",
-  "/es/spain-desk",
-]);
-
 export function Navbar() {
   const [isOpen, setIsOpen]     = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -54,7 +39,6 @@ export function Navbar() {
   const location = useLocation();
   const currentPath = location.pathname.replace(/\/+$/, "") || "/";
   const isGilmarSpain = currentPath === "/gilmar-spain";
-  const isSunlitRoute = SUNLIT_LIGHT_ROUTES.has(currentPath);
   const hasInlineLanguageSelector = currentPath === "/global-desk" || isGilmarSpain;
   const hideNavbarLogo = isGilmarSpain && !pastHero;
   const es = isSpanishLangRoute(currentPath);
@@ -64,7 +48,7 @@ export function Navbar() {
 
   useEffect(() => {
     const fn = () => {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > 80);
       setPastHero(window.scrollY > 420);
     };
     fn();
@@ -74,8 +58,8 @@ export function Navbar() {
 
   useEffect(() => { setIsOpen(false); }, [location.pathname]);
 
-  const onLight  = scrolled || isSunlitRoute;
-  const navText  = onLight ? "text-ink/80 hover:text-bronze" : "text-white/75 hover:text-white";
+  const onLight  = scrolled;
+  const navText  = onLight ? "text-navy/75 hover:text-gold" : "text-white/70 hover:text-white";
 
   return (
     <>
@@ -98,46 +82,46 @@ export function Navbar() {
         {es ? "Saltar al contenido" : "Skip to content"}
       </a>
       <nav
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,padding,box-shadow] duration-200 ${
-        scrolled
-          ? "bg-white/95 backdrop-blur-xl border-b border-stone-rule shadow-xs py-3"
-          : isSunlitRoute
-            ? "bg-limestone/82 backdrop-blur-md py-4"
-            : "bg-gradient-to-b from-navy-deep/70 to-transparent py-5"
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        onLight
+          ? "bg-white/97 backdrop-blur-xl border-b border-bone/60 shadow-sm py-3"
+          : "bg-gradient-to-b from-navy-deep/70 to-transparent py-5"
       }`}
     >
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 lg:px-8">
+      <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 lg:px-8">
 
         {/* ── Logo ──────────────────────────────────────────── */}
+        {/* No aria-label: the accessible name composes from the visible
+            content (UrgLogo's own label + the visible spans), so it always
+            matches what's on screen at every breakpoint. */}
         <a
           href="/"
           aria-hidden={hideNavbarLogo ? true : undefined}
           tabIndex={hideNavbarLogo ? -1 : undefined}
-          className={`flex shrink-0 items-center gap-3 transition-opacity duration-200 ${
-            onLight ? "text-ink" : "text-white"
+          className={`flex shrink-0 items-center gap-3 transition-all duration-300 ${
+            onLight ? "text-navy" : "text-white"
           } ${hideNavbarLogo ? "pointer-events-none opacity-0" : "opacity-100"}`}
         >
           <UrgLogo className="h-8 w-auto sm:h-9" inverted={!onLight} />
-          <span className="hidden flex-col leading-none border-l border-current/20 pl-3 2xl:flex">
-            <span className="font-serif text-[1rem] font-medium leading-none tracking-tight">Carlos Uzcategui</span>
-            <span className="font-sans text-[0.75rem] leading-none opacity-75 mt-1">
-              Realtor® · FL SL705771
+          <span className="hidden flex-col leading-none border-l border-current/20 pl-3 xl:flex">
+            <span className="font-serif text-[0.88rem] leading-none tracking-wide">Carlos Uzcategui</span>
+            <span className="font-mono uppercase leading-none opacity-80 mt-1" style={{ fontSize: "0.75rem", letterSpacing: "0.08em" }}>
+              <span className="min-[1680px]:hidden">FL SL705771</span>
+              <span className="hidden min-[1680px]:inline">REALTOR® · FL SL705771 · {es ? "Desde 2001" : "Since 2001"}</span>
             </span>
           </span>
         </a>
 
         {/* ── Desktop nav ───────────────────────────────────── */}
-        <div className="hidden flex-1 items-center justify-center gap-2 xl:flex">
+        <div className="hidden flex-1 items-center justify-center gap-1 xl:flex">
           {navItems.map((item) => {
             const active = currentPath === item.href;
             return (
               <a
                 key={item.name}
                 href={item.href}
-                className={`px-2.5 py-2 font-sans text-[14px] font-medium transition-colors duration-200 whitespace-nowrap ${
-                  active
-                    ? onLight ? "text-bronze font-semibold" : "text-gold"
-                    : navText
+                className={`px-1.5 py-2.5 font-mono text-xs uppercase tracking-[0.06em] 2xl:px-2 2xl:tracking-[0.08em] transition-colors duration-200 whitespace-nowrap ${
+                  active ? "text-gold" : navText
                 }`}
               >
                 {item.name}
