@@ -43,8 +43,8 @@ const P = pack as unknown as {
   journal: Post[];
 };
 
-export const MAX_DOCS = 6;
-const MAX_TEXT = 700;
+export const MAX_DOCS = 4;
+const MAX_TEXT = 520;
 
 const STOP = new Set(
   (
