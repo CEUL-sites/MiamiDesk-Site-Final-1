@@ -1,22 +1,36 @@
 import { Helmet } from "react-helmet-async";
+import { AssociationFilms } from "../../components/AssociationFilms";
 import { JsonLd } from "../../components/SEO/JsonLd";
-import { ArrowRight } from "lucide-react";
-import { lazy, Suspense } from "react";
+import { motion, type Variants } from "motion/react";
+import { BadgeCheck } from "lucide-react";
+import { useEffect, useState, lazy, Suspense } from "react";
 import { Navbar } from "../../components/Navbar";
 import { Footer } from "../../components/Footer";
 import { MobileStickyCTA } from "../../components/MobileStickyCTA";
 import { HeroSellerForm } from "../../components/HeroSellerForm";
+import { MiamiRealtorsBadge } from "../../components/MiamiRealtorsBadge";
 import { HomeValueEntry } from "../../components/HomeValueEntry";
 import { EsProof } from "../../components/es/EsProof";
 import { EsDistribution } from "../../components/es/EsDistribution";
 import { EsCityLinks } from "../../components/es/EsCityLinks";
 import { SellerExecutionSystem } from "../../components/SellerExecutionSystem";
 import { CONTACT } from "../../constants";
-import figures from "../../data/figures.json";
-import "../../components/hero-conversion.css";
+import { HeroVideoBackdrop } from "../../components/heroes/HeroVideoBackdrop";
+import { HouseBotHero } from "../../components/housebot/HouseBotHero";
 
 const MarketingReel3D = lazy(() => import("../../components/MarketingReel3D").then((m) => ({ default: m.MarketingReel3D })));
 const SellerPathfinder = lazy(() => import("../../components/SellerPathfinder").then((m) => ({ default: m.SellerPathfinder })));
+
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+const containerVariants: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.11, delayChildren: 0.2 } },
+};
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.75, ease: EASE } },
+};
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -32,6 +46,15 @@ const breadcrumbJsonLd = {
 };
 
 export default function EsHomePage() {
+  const [hasScrolled, setHasScrolled] = useState(false);
+
+  useEffect(() => {
+    const fn = () => setHasScrolled(window.scrollY > 60);
+    fn();
+    window.addEventListener("scroll", fn);
+    return () => window.removeEventListener("scroll", fn);
+  }, []);
+
   return (
     <>
       <Helmet>
@@ -56,79 +79,168 @@ export default function EsHomePage() {
       </Helmet>
       <JsonLd id="es-home-breadcrumb" data={breadcrumbJsonLd} />
 
-      <main id="main-content" className="min-h-screen bg-limestone pb-28 lg:pb-0">
+      <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-20 lg:pb-0">
         <Navbar />
 
-        {/* ─── Sunlit Architectural Spanish Hero ────────────────── */}
-        <section className="hero-root seller-hero" aria-labelledby="es-home-heading">
-          <div className="seller-hero-scene">
-            <picture className="seller-hero-background-picture" aria-hidden="true">
-              <source media="(max-width: 767px)" srcSet="/images/sellers-architecture-mobile.webp" />
-              <img
-                src="/images/sellers-architecture.webp"
-                alt=""
-                width={1920}
-                height={1280}
-                fetchPriority="high"
-                decoding="async"
-                className="seller-hero-background"
+        {/* ─── Hero ─────────────────────────────────────────────── */}
+        <section className="relative isolate min-h-screen overflow-hidden bg-navy-deep text-white">
+          <HeroVideoBackdrop name="home" scrim="center" />
+
+          <div className="relative flex min-h-screen items-start pt-24 pb-14 px-6 sm:pt-28 sm:pb-24 sm:px-10 lg:px-20">
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+              className="mx-auto w-full max-w-4xl text-center"
+            >
+              {/* Credential badge */}
+              <motion.p
+                variants={itemVariants}
+                className="font-mono mb-4 text-gold uppercase tracking-[0.22em]"
+                style={{ fontSize: "0.75rem" }}
+              >
+                UNITED REALTY GROUP · CARLOS UZCATEGUI · FL REALTOR® SL705771
+              </motion.p>
+
+              {/* Headline */}
+              <motion.h1
+                variants={itemVariants}
+                className="font-serif text-white leading-[1.05]"
+                style={{ fontSize: "clamp(2.1rem, 6vw, 6.5rem)", fontWeight: 400 }}
+              >
+                Su propiedad, dentro de
+                <br />
+                <em className="text-gold font-serif italic">
+                  la mayor asociación local de REALTORS® del mundo.
+                </em>
+              </motion.h1>
+
+              {/* Subhead */}
+              <motion.p
+                variants={itemVariants}
+                className="mx-auto mt-6 font-sans font-light text-white/68 leading-[1.85] max-w-[520px]"
+                style={{ fontSize: "1.05rem" }}
+              >
+                Veinticinco años de experiencia en Florida. Nuestro equipo dirige su
+                estrategia de marketing y las negociaciones.
+              </motion.p>
+
+              {/* Primary seller lead capture */}
+              <motion.div
+                id="list-here"
+                variants={itemVariants}
+                className="mx-auto mt-9 w-full max-w-md scroll-mt-24"
+              >
+                <HeroSellerForm lang="es" />
+              </motion.div>
+              <HouseBotHero variant="home" lang="es" className="justify-center" />
+              <AssociationFilms lang="es" location="es_home_hero" />
+
+              {/* Trust bar — luxury glass cards */}
+              <motion.div
+                variants={itemVariants}
+                className="mx-auto mt-12 grid w-full max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
+              >
+                {[
+                  { value: "93,000", label: "Miembros de la asociación" },
+                  { value: "200+",   label: "Portales Globales" },
+                  { value: "437+",   label: "Acuerdos Internacionales" },
+                  { value: "260+",   label: "MLSs en EE. UU." },
+                ].map((s) => (
+                  <div
+                    key={s.label}
+                    className="group relative flex flex-col justify-between rounded-xl border border-gold/25 bg-white/[0.04] p-4 backdrop-blur-md transition-all duration-300 hover:border-gold/55 hover:bg-white/[0.07]"
+                  >
+                    <div className="h-0.5 w-6 bg-gold/50 transition-all duration-300 group-hover:w-full group-hover:bg-gold" />
+                    <div className="mt-3 font-serif text-2xl text-white tracking-tight sm:text-3xl">
+                      {s.value}
+                    </div>
+                    <div className="mt-2 font-mono text-xs uppercase tracking-[0.14em] text-white/75 leading-tight">
+                      {s.label}
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+              <p className="mx-auto mt-4 max-w-3xl font-sans text-xs leading-relaxed text-white/60">
+                Fuentes: anuncio de fusión de Miami and South Florida REALTORS® (abril de 2026); intercambio nacional de datos MLS de RPR; Global Council de MIAMI REALTORS®. La distribución depende de la elegibilidad de la propiedad, las normas del MLS y la participación de los socios.
+              </p>
+
+              {/* Credibility badges */}
+              <motion.div
+                variants={itemVariants}
+                className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4"
+              >
+                {[
+                  { text: "FL Licenciado REALTOR® Desde 2001 (25 Años)" },
+                  { text: "CLHMS™ · Especialista Certificado en Lujo" },
+                  { text: "United Realty Group · 3,500+ Agentes · 19 Ubicaciones de Oficinas en Florida" },
+                ].map(({ text }) => (
+                  <span
+                    key={text}
+                    className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-white/80 backdrop-blur-sm transition-colors hover:border-gold/40"
+                  >
+                    <BadgeCheck size={13} className="text-gold flex-shrink-0" />
+                    {text}
+                  </span>
+                ))}
+              </motion.div>
+
+              {/* Audience navigator */}
+              <motion.div
+                variants={itemVariants}
+                className="mt-7 flex flex-wrap items-center justify-center gap-2"
+              >
+                <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
+                  Soy:
+                </span>
+                {[
+                  {
+                    label: "Vendedor",
+                    href: "/es/vender",
+                  },
+                  {
+                    label: "Comprador",
+                    href: "/es/comprar",
+                  },
+                  {
+                    label: "Agente",
+                    href: "/es/agentes",
+                  },
+                ].map(({ label, href }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    className="border border-white/15 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-all duration-200 hover:border-gold hover:text-gold"
+                  >
+                    {label}
+                  </a>
+                ))}
+              </motion.div>
+            </motion.div>
+          </div>
+
+          {/* Scroll indicator */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: hasScrolled ? 0 : 1 }}
+            transition={{ delay: 2.8, duration: 0.5 }}
+            className="pointer-events-none absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex"
+          >
+            <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
+              Desplazar
+            </span>
+            <span className="h-10 w-px overflow-hidden bg-white/10">
+              <motion.span
+                className="block h-6 w-px bg-gold"
+                animate={{ y: [-24, 40] }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 1.7,
+                  ease: "easeInOut",
+                }}
               />
-            </picture>
-
-            <div className="seller-hero-layout">
-              <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-                <div className="lg:col-span-7">
-                  <h1 id="es-home-heading" className="seller-hero-heading">
-                    Su propiedad, dentro de la mayor asociación local de REALTORS® del mundo.
-                  </h1>
-                  <p className="seller-hero-summary">
-                    Veinticinco años de experiencia en Florida. Nuestro equipo dirige su valoración, distribución en el MLS y negociación.
-                  </p>
-                  <p className="mt-5 font-sans text-sm text-ink-muted">
-                    Licenciado en Florida desde 2001 · CLHMS · United Realty Group · 3,500+ agentes · 19 ubicaciones de oficinas en Florida
-                  </p>
-                  <div className="mt-6 flex flex-wrap items-center gap-3 font-sans text-sm">
-                    <span className="font-semibold text-ink">Rutas directas:</span>
-                    {[
-                      { label: "Vender", href: "/es/vender" },
-                      { label: "Comprar", href: "/es/comprar" },
-                      { label: "Agentes", href: "/es/agentes" },
-                      { label: "Spain Desk", href: "/es/spain-desk" },
-                    ].map(({ label, href }) => (
-                      <a
-                        key={label}
-                        href={href}
-                        className="rounded border border-stone-rule bg-white/90 px-3.5 py-2 font-medium text-ink transition-colors duration-200 hover:border-bronze hover:text-bronze"
-                      >
-                        {label}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Primary Spanish seller intake on sunlit alabaster sheet */}
-                <div id="list-here" data-surface="light" data-sticky-cta-guard className="scroll-mt-24 lg:col-span-5">
-                  <div className="rounded-lg border border-stone-rule bg-white/96 p-5 shadow-[0_20px_48px_rgba(18,27,40,0.10)] backdrop-blur-md sm:p-6">
-                    <HeroSellerForm lang="es" compact />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="seller-hero-foot">
-            <div className="seller-hero-foot-inner">
-              <p className="seller-hero-reach-line">
-                {figures.members.value} miembros de la asociación · {figures.usMls.value} MLSs en EE. UU. · {figures.globalWebsites.value} portales globales en {figures.languages.value} idiomas · {figures.internationalAgreements.value} acuerdos internacionales.{" "}
-                <a href="/es/spain-desk" className="seller-hero-global-link">
-                  ¿Propietario o agencia en España? Explorar Global Desk <ArrowRight size={13} aria-hidden="true" />
-                </a>
-              </p>
-              <p className="seller-hero-compliance">
-                Fuentes: anuncio de fusión de Miami and South Florida REALTORS® (abril de 2026); intercambio nacional de datos MLS de RPR; Global Council de MIAMI REALTORS®. Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity. La distribución depende de la elegibilidad de la propiedad, las normas del MLS y la participación de los socios.
-              </p>
-            </div>
-          </div>
+            </span>
+          </motion.div>
         </section>
 
         <EsProof />
