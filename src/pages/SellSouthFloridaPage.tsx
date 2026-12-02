@@ -203,10 +203,10 @@ export default function SellSouthFloridaPage() {
         }}
       />
 
-      <main id="main-content" className="seller-page min-h-screen bg-white-soft grain-overlay pb-28 lg:pb-0">
+      <main id="main-content" className="seller-page min-h-screen bg-limestone pb-28 lg:pb-0">
         <Navbar />
 
-        {/* Section 1: Executive Seller Hero */}
+        {/* Section 1: Sunlit Architectural Seller Hero */}
         <SellersReachHero />
 
         {/* Section 2 & 3: Interactive 4-Stage Selling System & Cooperating Market Comparator */}
@@ -218,40 +218,38 @@ export default function SellSouthFloridaPage() {
         {/* United Realty Group Corporate HQ, 19 Florida Office Locations & Affiliated Title / Mortgage Partners */}
         <UrgCorporateShowcase variant="sellers" />
 
-        {/* Section 5: Proven Client Track Record (Diego Tolotto post-occupancy & verified reviews) */}
+        {/* Section 5: Proven Client Track Record */}
         <Testimonials />
 
-        {/* Section 6: Seller FAQ, Research Library & Confidential Intake */}
+        {/* Section 6: Seller FAQ */}
         <FAQ />
 
         {/* Interactive Seller Research Library */}
-        <section className="bg-ivory py-12 md:py-20 border-t border-hairline" aria-labelledby="research-library-heading">
-          <div className="mx-auto max-w-7xl px-6">
-            <div className="flex flex-col justify-between gap-4 mb-8 md:flex-row md:items-end">
+        <section className="bg-limestone py-16 md:py-24 border-t border-stone-rule" aria-labelledby="research-library-heading">
+          <div className="mx-auto max-w-6xl px-6">
+            <div className="flex flex-col justify-between gap-6 mb-10 md:flex-row md:items-end">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold-ink font-semibold">
-                  Seller Research &amp; Advisory
-                </p>
-                <h2 id="research-library-heading" className="mt-2 font-serif text-2xl text-navy-deep sm:text-3xl md:text-4xl">
-                  Critical Financial &amp; Legal Guides Before You List
+                <h2 id="research-library-heading" className="editorial-section-title">
+                  Financial and legal briefings before you list
                 </h2>
+                <p className="mt-3 editorial-body">
+                  Practical South Florida seller analysis covering net proceeds, HOA reserves, Homestead portability, and launch timing.
+                </p>
               </div>
 
-              <div className="inline-flex rounded-lg border border-bone bg-white p-1" role="group" aria-label="Filter guides">
+              <div className="editorial-tab-rail" role="tablist" aria-label="Filter briefings">
                 {[
-                  { id: "all", label: "All 6 Briefings" },
-                  { id: "tax", label: "Proceeds & Tax" },
-                  { id: "market", label: "HOA & Timing" },
+                  { id: "all", label: "All briefings" },
+                  { id: "tax", label: "Proceeds & tax" },
+                  { id: "market", label: "HOA & timing" },
                 ].map((tab) => (
                   <button
                     key={tab.id}
                     type="button"
+                    role="tab"
+                    aria-selected={guideFilter === tab.id}
                     onClick={() => setGuideFilter(tab.id as "all" | "tax" | "market")}
-                    className={`rounded-md px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-all ${
-                      guideFilter === tab.id
-                        ? "bg-navy-deep text-gold font-bold"
-                        : "text-navy/70 hover:text-navy-deep"
-                    }`}
+                    className="editorial-tab"
                   >
                     {tab.label}
                   </button>
@@ -259,7 +257,7 @@ export default function SellSouthFloridaPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {SELLER_GUIDES.map((guide) => {
                 const visible = guideFilter === "all" || guide.category === guideFilter;
                 return (
@@ -267,24 +265,21 @@ export default function SellSouthFloridaPage() {
                     key={guide.href}
                     href={guide.href}
                     hidden={!visible}
-                    className="group flex flex-col justify-between rounded-xl border border-bone bg-white p-5 transition-all duration-300 hover:border-gold hover:shadow-md"
+                    className="editorial-surface editorial-surface-interactive group flex flex-col justify-between rounded-md p-6"
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="rounded bg-ivory px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-gold-ink font-semibold">
-                          {guide.tag}
-                        </span>
-                        <ArrowUpRight size={15} className="text-navy/40 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold-ink" />
+                      <div className="flex items-start justify-between gap-3">
+                        <h3 className="font-serif text-lg leading-snug text-ink group-hover:text-bronze transition-colors duration-200">
+                          {guide.title}
+                        </h3>
+                        <ArrowUpRight size={16} className="mt-1 shrink-0 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-bronze" />
                       </div>
-                      <h3 className="mt-3 font-serif text-lg leading-snug text-navy-deep group-hover:text-gold-ink transition-colors">
-                        {guide.title}
-                      </h3>
-                      <p className="mt-2 font-sans text-xs leading-relaxed text-navy/70">
+                      <p className="mt-3 font-sans text-sm leading-relaxed text-ink-muted">
                         {guide.takeaway}
                       </p>
                     </div>
-                    <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-navy font-semibold">
-                      Open Briefing →
+                    <p className="mt-5 font-sans text-sm font-semibold text-bronze">
+                      Read briefing →
                     </p>
                   </a>
                 );
@@ -293,26 +288,25 @@ export default function SellSouthFloridaPage() {
           </div>
         </section>
 
-        {/* Confidential Seller Strategy Intake Form */}
-        <section className="bg-navy-deep py-16 md:py-24 text-white" id="contact" aria-labelledby="seller-intake-heading">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="mb-8 text-center md:mb-12">
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold font-semibold">
-                Private Advisory Desk
-              </p>
-              <h2 id="seller-intake-heading" className="mt-2 font-serif text-3xl text-white sm:text-4xl">
-                Request Your Private Seller Strategy Review.
+        {/* Confidential Seller Strategy Intake Form — Sunlit Alabaster Stage */}
+        <section className="bg-travertine py-16 md:py-24 border-t border-stone-rule" id="contact" aria-labelledby="seller-intake-heading">
+          <div className="mx-auto max-w-4xl px-6">
+            <div className="mb-10 text-center">
+              <h2 id="seller-intake-heading" className="editorial-section-title">
+                Request your Private Seller Strategy Review
               </h2>
-              <p className="mx-auto mt-3 max-w-xl font-sans text-sm leading-relaxed text-white/70 md:text-base">
-                Our team reviews your property details, pricing comps, and next-move priorities, then contacts you to arrange a strategy conversation. No listing commitment.
+              <p className="mx-auto mt-3 editorial-body text-center">
+                Our team reviews your property details, recent comparables, and next-move priorities, then contacts you to arrange a private call. No listing commitment.
               </p>
             </div>
 
-            <SellerIntakeForm sourcePage="sell-south-florida" />
+            <div className="rounded-lg border border-stone-rule bg-white p-4 shadow-[0_18px_44px_rgba(18,27,40,0.06)] sm:p-8">
+              <SellerIntakeForm sourcePage="sell-south-florida" />
+            </div>
 
-            <div className="mt-6 flex items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/70">
-              <BadgeCheck size={14} className="text-gold" />
-              Confidential · Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity
+            <div className="mt-6 flex items-center justify-center gap-2 font-sans text-sm text-ink-muted">
+              <BadgeCheck size={15} className="text-bronze shrink-0" />
+              <span>Confidential · Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity</span>
             </div>
           </div>
         </section>

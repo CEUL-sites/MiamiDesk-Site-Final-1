@@ -1,24 +1,22 @@
 import "../components/global-desk-hero.css";
 import { CARLOS_PROFILE } from "../content/carlosProfile";
-import { AssociationFilms } from "../components/AssociationFilms";
 import { GlobalResearchLinks } from "../components/GlobalResearchLinks";
 import { DistributionMetrics } from "../components/DistributionMetrics";
 import { SpainPartnerPortal } from "../components/SpainPartnerPortal";
 import { RealtorAssociationVideoHub } from "../components/RealtorAssociationVideoHub";
+import { GlobalCorridor3D } from "../components/GlobalCorridor3D";
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { ArrowRight, Check, Handshake, Mail, MessageCircle, ShieldCheck, UserRoundCheck, UsersRound } from "lucide-react";
+import { ArrowRight, Check, Handshake, Mail, MessageCircle, UserRoundCheck, UsersRound } from "lucide-react";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { Footer } from "../components/Footer";
 import { GlobalActivationFlow, type ActivationStage } from "../components/GlobalActivationFlow";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { Navbar } from "../components/Navbar";
-import { HeroVideoBackdrop } from "../components/heroes/HeroVideoBackdrop";
 import { JsonLd } from "../components/SEO/JsonLd";
 import { GlobalDeskListingForm } from "../components/forms/GlobalDeskListingForm";
 import { AgencyPartnerForm } from "../components/forms/AgencyPartnerForm";
 import { pushEvent } from "../lib/analytics";
-import { HouseBotHero } from "../components/housebot/HouseBotHero";
 
 type Lang = "en" | "es";
 
@@ -265,16 +263,22 @@ export default function GlobalDeskPage() {
         }}
       />
 
-      <main id="main-content" className="min-h-screen overflow-x-hidden bg-white text-navy pb-28 lg:pb-0">
+      <main id="main-content" className="min-h-screen overflow-x-hidden bg-limestone text-ink pb-28 lg:pb-0">
         <Navbar />
 
         <section data-sticky-cta-guard className="global-desk-hero" aria-labelledby="global-hero-heading" lang={lang}>
           <div className="global-desk-hero-art" aria-hidden="true">
-            <HeroVideoBackdrop name="global" />
+            <img
+              src="/images/global-desk-hero-madrid-v2.webp"
+              alt=""
+              width={1920}
+              height={1080}
+              fetchPriority="high"
+              decoding="async"
+            />
           </div>
           <div className="global-desk-hero-inner">
             <div className="global-desk-hero-topline">
-              <p className="global-desk-hero-eyebrow">Miami Global Desk</p>
               <div className="global-desk-hero-language" role="group" aria-label={lang === "es" ? "Idioma de Global Desk" : "Global Desk language"}>
                 {(["en", "es"] as Lang[]).map(option => (
                   <button key={option} type="button" onClick={() => chooseLanguage(option)} aria-pressed={lang === option} aria-label={option === "en" ? "EN — View Global Desk in English" : "ES — Ver Global Desk en español"}>{option.toUpperCase()}</button>
@@ -283,62 +287,93 @@ export default function GlobalDeskPage() {
             </div>
             <div className="global-desk-hero-copy">
               <h1 id="global-hero-heading">
-                <span>{lang === "es" ? "Propiedad internacional." : "International Property."}</span>{" "}
-                <span>{lang === "es" ? "Conexiones con agentes en Miami." : "Miami Agent Connections."}</span>
+                {lang === "es" ? "Propiedad internacional, activada para agentes de Miami." : "International property, activated for Miami buyer agents."}
               </h1>
-              <p className="global-desk-hero-summary">{lang === "es" ? "Propiedades internacionales seleccionadas, presentadas a agentes de compradores del sur de Florida." : "Selected international property, introduced to relevant South Florida buyer agents."}</p>
+              <p className="global-desk-hero-summary">
+                {lang === "es" ? "Propiedades prime de España y Latinoamérica presentadas ante la red de 93,000 miembros mientras su equipo conserva el mandato local." : "Selected Spain and Latin America inventory introduced to Greater Miami's 93,000-member ecosystem while your team retains the local mandate."}
+              </p>
               <div className="global-desk-hero-actions">
-                <a href="#listing-request" className="global-desk-hero-primary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "private_discussion",cta_location: "hero",language: lang})}>{lang === "es" ? "Consultar su propiedad" : "Discuss Your Listing"}<ArrowRight size={18} aria-hidden="true" /></a>
-                <a href="#gilmar-global-desk" className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "explore_gilmar_spain",cta_location: "hero",language: lang})}>{lang === "es" ? "Portal de socios en España" : "Spain Partner Portal"}</a>
-                <a href="#how-it-works" className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "explore_activation",cta_location: "hero",language: lang})}>{lang === "es" ? "Cómo funciona" : "How It Works"}</a>
+                <a
+                  href="#listing-request"
+                  className="editorial-btn-primary"
+                  onClick={() => pushEvent("global_desk_cta_click", { cta_type: "private_discussion", cta_location: "hero", language: lang })}
+                >
+                  {lang === "es" ? "Consultar su propiedad" : "Discuss Your Listing"}
+                  <ArrowRight size={17} aria-hidden="true" />
+                </a>
               </div>
-              <p className="global-desk-hero-signature">Carlos Uzcategui <span aria-hidden="true">·</span> United Realty Group</p>
-              <HouseBotHero variant="globalDesk" lang={lang} />
-              <AssociationFilms lang={lang} location="global_desk_hero" />
+              <p className="global-desk-hero-signature">
+                Carlos Uzcategui · Florida Licensed Realtor® SL705771 · United Realty Group
+              </p>
             </div>
             <div className="global-desk-hero-footer">
-              <p className="global-desk-hero-geography">Madrid <span aria-hidden="true">·</span> {lang === "es" ? "Latinoamérica" : "Latin America"} <ArrowRight size={14} aria-hidden="true" /> Miami</p>
-              <p className="global-desk-hero-terms">{lang === "es" ? "Su equipo conserva el mandato local, la negociación y el cierre." : "Your team retains the local mandate, negotiation and closing."}<span>{lang === "es" ? "Activación sujeta a los requisitos de la correduría, MLS, licencias y cooperación." : "Activation subject to brokerage, MLS, licensing and cooperation requirements."}</span></p>
+              <p className="global-desk-hero-geography">
+                Madrid · Costa del Sol · {lang === "es" ? "Latinoamérica" : "Latin America"} <ArrowRight size={14} aria-hidden="true" /> Miami
+              </p>
+              <p className="global-desk-hero-terms">
+                {lang === "es" ? "Su equipo conserva el mandato local, la negociación y el cierre. Activación sujeta a elegibilidad y requisitos MLS." : "Your team retains the local mandate, negotiation, and closing. Activation subject to brokerage, MLS, and cooperation requirements."}
+              </p>
+              <a
+                href="#how-it-works"
+                onClick={() => pushEvent("global_desk_cta_click", { cta_type: "explore_activation", cta_location: "hero", language: lang })}
+                className="font-sans text-sm font-semibold text-bronze underline underline-offset-4 hover:text-ink"
+              >
+                {lang === "es" ? "Cómo funciona" : "How it works"}
+              </a>
             </div>
-            <p className="global-desk-hero-caption">{lang === "es" ? "Arquitectura conceptual · No es una propiedad en venta" : "Conceptual architecture · Not a property listing"}</p>
           </div>
         </section>
 
-        <section aria-label="Network proof" className="border-b border-bone bg-white px-6 py-10 md:py-12">
+        <section aria-label="Network proof" className="border-y border-stone-rule bg-alabaster px-6 py-10 md:py-12">
           <div className="mx-auto max-w-6xl">
             <DistributionMetrics lang={lang} />
             <GlobalResearchLinks lang={lang} />
           </div>
         </section>
 
-        {/* Spain Partner Portal — compact gateway; the GILMAR showcase lives on /gilmar-spain */}
+        {/* Interactive 3D Transatlantic Corridor: Madrid · Costa del Sol ↔ Miami MLS */}
+        <section className="border-b border-stone-rule bg-limestone px-6 py-16 md:py-24" aria-labelledby="corridor-3d-heading">
+          <div className="mx-auto max-w-6xl">
+            <div className="mb-10 max-w-2xl">
+              <h2 id="corridor-3d-heading" className="editorial-section-title">
+                {lang === "es" ? "El corredor bilateral Madrid, Costa del Sol y Miami" : "The bilateral Madrid, Costa del Sol, and Miami corridor"}
+              </h2>
+              <p className="mt-3 editorial-body">
+                {lang === "es"
+                  ? "Explore cada nodo del modelo de activación internacional. Su agencia dirige la operación en origen mientras Carlos coordina la exposición profesional en Florida."
+                  : "Inspect each hub of the bilateral activation model. Your agency leads on the ground while Carlos coordinates licensed South Florida exposure."}
+              </p>
+            </div>
+            <GlobalCorridor3D lang={lang} />
+          </div>
+        </section>
+
+        {/* Spain Partner Portal */}
         <SpainPartnerPortal lang={lang} />
 
-        {/* MIAMI REALTORS® + RWorld Video Hub (Only a REALTOR® · Global Ecosystem) */}
+        {/* MIAMI REALTORS® + RWorld Video Hub */}
         <RealtorAssociationVideoHub variant="global-desk" lang={lang} />
 
-        <section id="how-it-works" className="scroll-mt-20 bg-ivory px-6 py-16 md:py-24">
+        <section id="how-it-works" className="scroll-mt-20 border-t border-stone-rule bg-alabaster px-6 py-16 md:py-24">
           <div className="mx-auto max-w-6xl">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-ink">{t.workflowKicker}</p>
-              <h2 className="mt-4 text-balance font-serif text-4xl leading-tight text-navy-deep md:text-5xl">{t.workflowTitle}</h2>
-              <p className="mx-auto mt-5 max-w-2xl font-sans text-base leading-relaxed text-navy/80 md:text-lg">{t.workflowBody}</p>
+              <h2 className="editorial-section-title">{t.workflowTitle}</h2>
+              <p className="mx-auto mt-4 editorial-body text-center">{t.workflowBody}</p>
             </div>
-            <div className="mt-10 border-y border-bone bg-white px-3 py-7 md:mt-14 md:px-8 md:py-10">
+            <div className="mt-10 rounded-lg border border-stone-rule bg-limestone px-4 py-8 md:mt-12 md:px-8 md:py-10">
               <GlobalActivationFlow stages={[...t.stages]} ariaLabel={t.workflowTitle} selectedLabel={t.selectedStage} />
             </div>
 
-            <div id="local-network" className="scroll-mt-24 mt-12 lg:mt-16">
+            <div id="local-network" className="scroll-mt-24 mt-14 lg:mt-20">
               <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-                <div className="max-w-3xl">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-ink">{t.networkKicker}</p>
-                  <h3 className="mt-3 text-balance font-serif text-3xl leading-[1.08] text-navy-deep md:text-5xl">{t.networkTitle}</h3>
+                <div className="max-w-2xl">
+                  <h2 className="editorial-section-title">{t.networkTitle}</h2>
                 </div>
-                <p className="max-w-md font-sans text-sm leading-relaxed text-navy/75">{t.networkBody}</p>
+                <p className="editorial-body">{t.networkBody}</p>
               </div>
 
-              <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-[1.16fr_0.84fr] lg:gap-8">
-                <figure className="flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-bone bg-white shadow-sm">
+              <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-[1.12fr_0.88fr] lg:gap-8">
+                <figure className="flex min-w-0 flex-col justify-between overflow-hidden rounded-lg border border-stone-rule bg-limestone shadow-[0_18px_44px_rgba(18,27,40,0.06)]">
                   <div className="relative aspect-video w-full overflow-hidden bg-navy-deep">
                     <video
                       src="/videos/urg_corporate_hq.mp4"
@@ -362,15 +397,14 @@ export default function GlobalDeskPage() {
                       {t.teamVideoTitle}
                     </a>
                   </div>
-                  <figcaption className="flex min-h-14 flex-wrap items-center justify-between gap-2 bg-navy-deep px-5 py-4 font-mono text-[9px] font-semibold uppercase tracking-[0.19em] text-gold sm:px-6 sm:text-[10px]">
-                    <span>{t.teamVideoLabel} · Plantation HQ &amp; 19 FL Office Locations</span>
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="text-white/60">3,500+ FL Agents</span>
+                  <figcaption className="flex flex-wrap items-center justify-between gap-3 border-t border-stone-rule bg-alabaster px-5 py-4 font-sans text-sm text-ink-muted">
+                    <span className="font-medium text-ink">United Realty Group · 3,500+ FL Agents · 19 Florida Office Locations</span>
+                    <div className="flex flex-wrap items-center gap-4">
                       <a
                         href="https://www.urgfl.com/office-locations/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="border border-white/20 px-2.5 py-1 text-[9px] text-white/80 transition-colors hover:border-gold hover:text-gold"
+                        className="font-semibold text-bronze underline underline-offset-4 hover:text-ink"
                       >
                         {lang === "es" ? "19 Oficinas en FL ↗" : "19 FL Office Locations ↗"}
                       </a>
@@ -378,7 +412,7 @@ export default function GlobalDeskPage() {
                         href="https://www.youtube.com/watch?v=M8Hx5D5ghag"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="border border-gold/40 px-2.5 py-1 text-[9px] text-gold transition-colors hover:border-gold hover:text-white"
+                        className="font-semibold text-bronze underline underline-offset-4 hover:text-ink"
                       >
                         {lang === "es" ? "Ver en YouTube ↗" : "Watch on YouTube ↗"}
                       </a>
@@ -386,8 +420,7 @@ export default function GlobalDeskPage() {
                   </figcaption>
                 </figure>
 
-                {/* Interactive 3-Step Network Selector instead of static list */}
-                <div className="flex flex-col justify-between rounded-xl bg-navy-deep p-5 text-white sm:p-6" aria-label={t.networkTitle}>
+                <div className="flex flex-col justify-between rounded-lg border border-stone-rule bg-limestone p-6" aria-label={t.networkTitle}>
                   <div className="space-y-3" role="tablist" aria-label={t.networkTitle}>
                     {t.networkSteps.map(([title, body], index) => {
                       const StepIcon = [UsersRound, UserRoundCheck, Handshake][index];
@@ -399,41 +432,32 @@ export default function GlobalDeskPage() {
                           role="tab"
                           aria-selected={selected}
                           onClick={() => setActiveNetStep(index)}
-                          className={`flex w-full items-start gap-3.5 rounded-lg border p-4 text-left transition-all ${
+                          className={`flex w-full items-start gap-3.5 rounded-md border p-4 text-left transition-[background-color,border-color,box-shadow] duration-200 cursor-pointer ${
                             selected
-                              ? "border-gold bg-white/[0.08] shadow-md"
-                              : "border-white/10 bg-white/[0.02] hover:border-gold/40"
+                              ? "border-bronze bg-alabaster shadow-sm"
+                              : "border-stone-rule bg-travertine/55 hover:border-bronze-soft"
                           }`}
                         >
-                          <div
-                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${
-                              selected
-                                ? "border-gold bg-gold text-navy-deep"
-                                : "border-gold/40 bg-navy-deep text-gold"
-                            }`}
-                          >
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-stone-rule bg-alabaster text-bronze">
                             <StepIcon size={18} strokeWidth={1.6} aria-hidden="true" />
                           </div>
                           <div className="min-w-0">
-                            <p className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-gold">
-                              0{index + 1} · {lang === "es" ? "Paso" : "Step"}
-                            </p>
-                            <h4 className="mt-0.5 font-serif text-lg leading-tight text-white">{title}</h4>
-                            <p className="mt-1 font-sans text-xs leading-relaxed text-white/80">{body}</p>
+                            <h3 className="font-serif text-lg leading-snug text-ink">{title}</h3>
+                            <p className="mt-1 font-sans text-sm leading-relaxed text-ink-muted">{body}</p>
                           </div>
                         </button>
                       );
                     })}
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-white/10 flex justify-end">
+                  <div className="mt-5 pt-4 border-t border-stone-rule">
                     <a
                       href="#listing-request"
                       onClick={() => pushEvent("global_desk_cta_click", { cta_type: "network_activation", cta_location: "local_network", language: lang })}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded bg-gold px-5 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-navy-deep transition-colors hover:bg-white"
+                      className="editorial-btn-primary w-full"
                     >
                       {t.networkCta}
-                      <ArrowRight size={14} />
+                      <ArrowRight size={16} />
                     </a>
                   </div>
                 </div>
@@ -442,179 +466,169 @@ export default function GlobalDeskPage() {
           </div>
         </section>
 
-        {/* Interactive Bilateral Mandate Architecture */}
-        <section id="mandate" data-sticky-cta-guard data-global-partnership className="bg-white-soft px-6 py-14 text-navy-deep md:py-20">
+        {/* Interactive Bilateral Mandate Architecture — Sunlit Alabaster */}
+        <section id="mandate" data-sticky-cta-guard data-global-partnership className="border-t border-stone-rule bg-limestone px-6 py-16 md:py-24">
           <div className="mx-auto max-w-6xl">
-            <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-              {/* Left Column: Interactive Role Switcher (7 cols) */}
+            <div className="grid items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-7">
-                <p className="story-eyebrow text-gold-ink">
-                  {lang === "es" ? "Mandato local · Cooperación en EE. UU." : "Local mandate · U.S. cooperation"}
-                </p>
-                <h2 className="mt-3 font-serif text-3xl leading-[1.08] sm:text-4xl md:text-5xl">
-                  {t.mandateTitleA} <span className="text-gold-ink">{t.mandateTitleB}</span>
+                <h2 className="editorial-section-title">
+                  {t.mandateTitleA} {t.mandateTitleB}
                 </h2>
-                <p className="mt-3 font-sans text-sm leading-relaxed text-navy/80 sm:text-base">
+                <p className="mt-3 editorial-body">
                   {t.mandateBody}
                 </p>
 
-                {/* Role Switcher Tabs */}
-                <div className="mt-6 grid grid-cols-3 gap-2" role="tablist" aria-label="Bilateral mandate roles">
+                <div className="editorial-tab-rail mt-6" role="tablist" aria-label="Bilateral mandate roles">
                   {[
-                    { id: "local", icon: Handshake, label: lang === "es" ? "Socio local" : "Local partner" },
-                    { id: "florida", icon: UsersRound, label: "Carlos / URG" },
-                    { id: "protection", icon: ShieldCheck, label: lang === "es" ? "Protección" : "Protection" },
-                  ].map((tab) => {
-                    const Icon = tab.icon;
-                    const selected = activeMandateRole === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={selected}
-                        onClick={() => setActiveMandateRole(tab.id as "local" | "florida" | "protection")}
-                        className={`flex items-center gap-2 rounded-lg border px-3.5 py-3 text-left transition-all ${
-                          selected
-                            ? "border-gold bg-navy-deep text-white shadow-md"
-                            : "border-bone bg-white text-navy-deep hover:border-gold/60"
-                        }`}
-                      >
-                        <Icon size={16} className={selected ? "text-gold shrink-0" : "text-gold-ink shrink-0"} aria-hidden="true" />
-                        <span className="truncate font-mono text-[10px] font-semibold uppercase tracking-[0.12em]">
-                          {tab.label}
-                        </span>
-                      </button>
-                    );
-                  })}
+                    { id: "local", label: lang === "es" ? "Socio local" : "Local partner" },
+                    { id: "florida", label: "Carlos / URG" },
+                    { id: "protection", label: lang === "es" ? "Protección" : "Protection" },
+                  ].map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeMandateRole === tab.id}
+                      onClick={() => setActiveMandateRole(tab.id as "local" | "florida" | "protection")}
+                      className="editorial-tab"
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
                 </div>
 
-                {/* Active Role Detail Card */}
-                <article className="mt-3 rounded-xl border border-gold/35 bg-navy-deep p-6 text-white shadow-lg">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-                    <h3 className="font-serif text-xl text-white">{currentRole.title}</h3>
-                    <span className="rounded-full border border-gold/30 bg-gold/10 px-3 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-gold">
-                      {currentRole.badge}
-                    </span>
-                  </div>
-                  <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-gold">
+                <article className="mt-5 rounded-md border border-stone-rule bg-alabaster p-6 md:p-7">
+                  <h3 className="font-serif text-2xl text-ink">{currentRole.title}</h3>
+                  <p className="mt-1.5 font-sans text-sm font-semibold text-bronze">
                     {currentRole.summary}
                   </p>
-                  <ul className="mt-4 space-y-2">
+                  <ul className="mt-4 space-y-2.5 border-t border-stone-rule pt-4">
                     {currentRole.points.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2.5 font-sans text-xs leading-relaxed text-white/85 sm:text-sm">
-                        <Check size={15} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
+                      <li key={pt} className="flex items-start gap-2.5 font-sans text-base text-ink">
+                        <Check size={16} className="mt-1 shrink-0 text-bronze" aria-hidden="true" />
                         <span>{pt}</span>
                       </li>
                     ))}
                   </ul>
                 </article>
 
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+                <div className="mt-6 flex flex-wrap items-center gap-6">
                   <a
                     href="#listing-request"
                     onClick={() => {
                       setIntakeTab("cooperation");
                       pushEvent("global_desk_cta_click", { cta_type: "cooperation_review", cta_location: "mandate", language: lang });
                     }}
-                    className="story-cta"
+                    className="editorial-btn-primary"
                   >
-                    {lang === "es" ? "Conversar sobre cooperación España–sur de Florida" : "Discuss a Spain–South Florida Cooperation Opportunity"}
-                    <ArrowRight size={18} aria-hidden="true" />
+                    {lang === "es" ? "Conversar sobre cooperación España–Florida" : "Discuss Spain–South Florida Cooperation"}
+                    <ArrowRight size={17} aria-hidden="true" />
                   </a>
-                  <p className="text-xs leading-relaxed text-navy/70">
-                    {lang === "es"
-                      ? "Sujeto a elegibilidad de la propiedad, aprobación del corretaje, normas MLS y términos escritos de cooperación."
-                      : "Subject to property eligibility, brokerage approval, MLS rules and written cooperation terms."}
-                  </p>
                 </div>
+                <p className="mt-3 editorial-meta">
+                  {lang === "es"
+                    ? "Sujeto a elegibilidad de la propiedad, aprobación del corretaje, normas MLS y términos escritos de cooperación."
+                    : "Subject to property eligibility, brokerage approval, MLS rules and written cooperation terms."}
+                </p>
               </div>
 
-              {/* Right Column: Editorial Waterfront Visual (5 cols) */}
               <figure className="lg:col-span-5">
                 <img
-                  src="/images/carlos-waterfront-editorial-20261012.jpg"
-                  alt={lang === "es" ? "Carlos Uzcategui junto al waterfront de Miami" : "Carlos Uzcategui at the Miami waterfront"}
-                  width={1920}
-                  height={1080}
+                  src="/images/madrid-gran-via-editorial.webp"
+                  alt={lang === "es" ? "Arquitectura histórica en Gran Vía, Madrid" : "Historic Beaux-Arts architecture along Gran Vía in Madrid"}
+                  width={1200}
+                  height={1600}
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[4/3] w-full rounded-xl object-cover object-[62%_center] shadow-lg"
+                  className="aspect-[4/5] w-full rounded-lg border border-stone-rule object-cover shadow-[0_18px_44px_rgba(18,27,40,0.08)]"
                 />
               </figure>
             </div>
           </div>
         </section>
 
-        <section id="carlos" data-sticky-cta-guard data-global-principal className="border-y border-bone bg-white-soft px-6 py-14 text-navy-deep md:py-20">
-          <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[0.65fr_1.35fr] lg:gap-12">
+        <section id="carlos" data-sticky-cta-guard data-global-principal className="border-t border-stone-rule bg-alabaster px-6 py-16 md:py-24">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[0.58fr_1.42fr]">
             <figure className="mx-auto w-full max-w-[260px] lg:max-w-xs">
-              <img src="/images/carlos-headshot-20261112.jpg" alt={lang === "es" ? "Carlos Uzcategui, Realtor con licencia de Florida SL705771, United Realty Group" : "Carlos Uzcategui, Florida Licensed Realtor SL705771, United Realty Group"} width={596} height={608} loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-xl object-cover object-top shadow-md" />
+              <img src="/images/carlos-headshot-20261112.jpg" alt={lang === "es" ? "Carlos Uzcategui, Realtor con licencia de Florida SL705771, United Realty Group" : "Carlos Uzcategui, Florida Licensed Realtor SL705771, United Realty Group"} width={596} height={608} loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-lg border border-stone-rule object-cover object-top shadow-sm" />
             </figure>
             <div className="min-w-0">
-              <p className="story-eyebrow text-gold-ink">{t.trustKicker}</p>
-              <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">{t.trustTitle}</h2>
-              <p className="mt-5 max-w-prose text-base leading-relaxed text-navy/90">
+              <h2 className="editorial-section-title">{t.trustTitle}</h2>
+              <p className="mt-4 editorial-body">
                 {CARLOS_PROFILE[lang]}
               </p>
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <a href="#listing-request" onClick={() => pushEvent("global_desk_cta_click", { cta_type: "principal_review", cta_location: "principal", language: lang })} className="story-cta">{t.closeCta}<ArrowRight size={18} aria-hidden="true" /></a>
-                <p className="text-xs leading-relaxed text-navy/75 max-w-sm">{lang === "es" ? "Comparta los detalles de la propiedad y del mandato. Nuestro equipo revisa la elegibilidad antes de proponer una vía de cooperación." : "Share the property and mandate details. Our team reviews eligibility before proposing a cooperation route."}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-5">
+                <a href="#listing-request" onClick={() => pushEvent("global_desk_cta_click", { cta_type: "principal_review", cta_location: "principal", language: lang })} className="editorial-btn-primary">
+                  {t.closeCta}<ArrowRight size={17} aria-hidden="true" />
+                </a>
               </div>
+              <div className="mt-8 grid gap-4 border-t border-stone-rule pt-6 font-sans text-sm text-ink sm:grid-cols-3">
+                <a href={WA_US} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 underline underline-offset-4 hover:text-bronze"><MessageCircle size={18} className="text-bronze" aria-hidden="true" />USA +1 954-865-6622</a>
+                <a href={WA_ES} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 underline underline-offset-4 hover:text-bronze"><MessageCircle size={18} className="text-bronze" aria-hidden="true" />España +34 646 85 30 78</a>
+                <a href="mailto:contact@carlosre.com" className="inline-flex items-center gap-2.5 underline underline-offset-4 hover:text-bronze"><Mail size={18} className="text-bronze" aria-hidden="true" />contact@carlosre.com</a>
+              </div>
+              <p className="mt-4 editorial-meta">{t.compliance}</p>
             </div>
           </div>
-          <div className="mx-auto mt-9 grid max-w-6xl gap-4 border-y border-bone py-5 text-base text-navy sm:grid-cols-3">
-            <a href={WA_US} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-3 underline underline-offset-4"><MessageCircle size={20} aria-hidden="true" />USA +1 954-865-6622</a>
-            <a href={WA_ES} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-3 underline underline-offset-4"><MessageCircle size={20} aria-hidden="true" />España +34 646 85 30 78</a>
-            <a href="mailto:contact@carlosre.com" className="inline-flex min-h-11 items-center gap-3 underline underline-offset-4"><Mail size={20} aria-hidden="true" />contact@carlosre.com</a>
-          </div>
-          <p className="mx-auto mt-5 max-w-6xl text-sm leading-relaxed text-navy">{t.compliance}</p>
         </section>
 
-        <section className="bg-white px-6 py-14 md:py-20">
+        <section className="border-t border-stone-rule bg-limestone px-6 py-16 md:py-24">
           <div className="mx-auto max-w-4xl">
-            <h2 className="text-center font-serif text-3xl text-navy-deep md:text-4xl">{t.faqTitle}</h2>
-            <FaqAccordion
-              faqs={t.faqs.map(([q, a]) => ({ q, a }))}
-              tone="light"
-              defaultOpen={0}
-              className="mt-8"
-            />
+            <h2 className="text-center editorial-section-title">{t.faqTitle}</h2>
+            <div className="mt-8 rounded-md border border-stone-rule bg-alabaster px-6 py-2 md:px-10">
+              <FaqAccordion
+                faqs={t.faqs.map(([q, a]) => ({ q, a }))}
+                tone="light"
+                defaultOpen={0}
+              />
+            </div>
           </div>
         </section>
 
-        <section id="listing-request" className="scroll-mt-20 bg-navy-deep px-6 py-16 text-white md:py-24">
-          <div className="mx-auto max-w-6xl">
-            <div className="grid gap-10 border-b border-white/12 pb-14 lg:grid-cols-[1fr_auto] lg:items-end"><div className="max-w-3xl"><h2 className="text-balance font-serif text-4xl leading-tight text-white md:text-5xl">{t.closeTitle}</h2><p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-white/70 md:text-lg">{t.closeBody}</p></div><div className="flex flex-col gap-3 sm:flex-row lg:flex-col"><a href={`${whatsapp}?text=${encodeURIComponent(whatsappMessage)}`} target="_blank" rel="noopener noreferrer" onClick={() => pushEvent("global_desk_cta_click", { cta_type: "whatsapp_private_discussion", cta_location: "close", language: lang })} className="inline-flex min-h-12 items-center justify-center gap-3 bg-gold px-7 py-4 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-navy-deep transition-colors hover:bg-white"><MessageCircle size={15} />{t.closeCta}</a><a href="mailto:contact@carlosre.com" className="inline-flex min-h-11 items-center justify-center gap-2 border border-white/20 px-6 py-3 font-mono text-[10px] uppercase tracking-[0.15em] text-white/80 transition-colors hover:border-gold hover:text-gold"><Mail size={14} />contact@carlosre.com</a></div></div>
-            <div className="mx-auto mt-14 max-w-3xl">
-              {/* Move 7: Bifurcated Global Desk Inbound Tabs */}
+        <section id="listing-request" className="scroll-mt-20 border-t border-stone-rule bg-travertine px-6 py-16 md:py-24">
+          <div className="mx-auto max-w-5xl">
+            <div className="grid gap-8 border-b border-stone-rule pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
+              <div className="max-w-2xl">
+                <h2 className="editorial-section-title">{t.closeTitle}</h2>
+                <p className="mt-3 editorial-body">{t.closeBody}</p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={`${whatsapp}?text=${encodeURIComponent(whatsappMessage)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => pushEvent("global_desk_cta_click", { cta_type: "whatsapp_private_discussion", cta_location: "close", language: lang })}
+                  className="editorial-btn-primary"
+                >
+                  <MessageCircle size={16} />{t.closeCta}
+                </a>
+              </div>
+            </div>
+
+            <div className="mx-auto mt-10 max-w-3xl">
               <div className="mb-8 flex justify-center">
-                <div className="inline-flex rounded-lg border border-white/15 bg-white/[0.05] p-1 shadow-inner">
+                <div className="editorial-tab-rail" role="tablist">
                   <button
                     type="button"
+                    role="tab"
+                    aria-selected={intakeTab === "developer"}
                     onClick={() => {
                       setIntakeTab("developer");
                       pushEvent("global_desk_tab_switch", { tab: "developer", language: lang });
                     }}
-                    className={`rounded-md px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] transition-all sm:px-6 ${
-                      intakeTab === "developer"
-                        ? "bg-gold text-navy-deep shadow-md font-bold"
-                        : "text-white/70 hover:text-white"
-                    }`}
+                    className="editorial-tab"
                   >
                     {lang === "es" ? "Promotores y Mandatos Prime" : "Developer & Prime Mandates"}
                   </button>
                   <button
                     type="button"
+                    role="tab"
+                    aria-selected={intakeTab === "cooperation"}
                     onClick={() => {
                       setIntakeTab("cooperation");
                       pushEvent("global_desk_tab_switch", { tab: "cooperation", language: lang });
                     }}
-                    className={`rounded-md px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] transition-all sm:px-6 ${
-                      intakeTab === "cooperation"
-                        ? "bg-gold text-navy-deep shadow-md font-bold"
-                        : "text-white/70 hover:text-white"
-                    }`}
+                    className="editorial-tab"
                   >
                     {lang === "es" ? "Agencias y Brokers Colaboradores" : "Broker & Agent Cooperation"}
                   </button>
@@ -622,23 +636,29 @@ export default function GlobalDeskPage() {
               </div>
 
               <div className={intakeTab === "developer" ? "block" : "hidden"}>
-                <div className="mb-8 text-center">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-gold">{t.formIntro}</p>
-                  <p className="mx-auto mt-3 max-w-2xl font-sans text-sm leading-relaxed text-white/70">{t.formBody}</p>
+                <div className="mb-6 text-center">
+                  <p className="font-serif text-2xl text-ink">{t.formIntro}</p>
+                  <p className="mx-auto mt-2 editorial-body text-center">{t.formBody}</p>
                 </div>
-                <GlobalDeskListingForm lang={lang} />
+                <div className="rounded-lg border border-stone-rule bg-alabaster p-4 shadow-[0_18px_44px_rgba(18,27,40,0.06)] sm:p-8">
+                  <GlobalDeskListingForm lang={lang} />
+                </div>
               </div>
 
               <div className={intakeTab === "cooperation" ? "block" : "hidden"}>
-                <AgencyPartnerForm
-                  source="global-desk-cooperation"
-                  eyebrow={lang === "es" ? "Miami Global Desk · Cooperación Profesional" : "Miami Global Desk · Professional Cooperation"}
-                  heading={lang === "es" ? "Registro de Agencias y Brokers Colaboradores" : "Licensed Broker & Agent Cooperation Intake"}
-                  intro={lang === "es" ? "Para agencias, brokers y agentes inmobiliarios licenciados fuera del sur de Florida. Comparta el perfil de su cliente o cartera para estructurar un acuerdo de cooperación profesional y referido." : "For licensed agents, brokers, and cooperating agencies outside South Florida. Submit client profiles or portfolio inquiries to structure formal broker-to-broker cooperation and referral agreements."}
-                />
+                <div className="rounded-lg border border-stone-rule bg-alabaster p-4 shadow-[0_18px_44px_rgba(18,27,40,0.06)] sm:p-8">
+                  <AgencyPartnerForm
+                    source="global-desk-cooperation"
+                    eyebrow={lang === "es" ? "Miami Global Desk · Cooperación Profesional" : "Miami Global Desk · Professional Cooperation"}
+                    heading={lang === "es" ? "Registro de Agencias y Brokers Colaboradores" : "Licensed Broker & Agent Cooperation Intake"}
+                    intro={lang === "es" ? "Para agencias, brokers y agentes inmobiliarios licenciados fuera del sur de Florida. Comparta el perfil de su cliente o cartera para estructurar un acuerdo de cooperación profesional y referido." : "For licensed agents, brokers, and cooperating agencies outside South Florida. Submit client profiles or portfolio inquiries to structure formal broker-to-broker cooperation and referral agreements."}
+                  />
+                </div>
               </div>
             </div>
-            <div className="mt-12 border-t border-white/10 pt-8 text-center"><p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/80">{t.compliance}</p><div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-3 font-mono text-[10px] uppercase tracking-[0.12em] text-white/55"><a href={WA_US} target="_blank" rel="noopener noreferrer" className="hover:text-gold">WhatsApp USA +1 954-865-6622</a><a href={WA_ES} target="_blank" rel="noopener noreferrer" className="hover:text-gold">WhatsApp Spain +34 646 85 30 78</a><a href="tel:+19544502000" className="hover:text-gold">Office 1-954-450-2000</a></div></div>
+            <div className="mt-10 border-t border-stone-rule pt-8 text-center">
+              <p className="editorial-meta">{t.compliance}</p>
+            </div>
           </div>
         </section>
 
