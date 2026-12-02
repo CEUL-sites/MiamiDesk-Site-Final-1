@@ -23,7 +23,18 @@
   --color-ink-primary: #1a1a1a;
   --color-ink-deep: #0a1628;
   --color-hairline: #e8e3da;
+  /* Sunlit architectural light system (Core 7 editorial redesign) */
+  --color-limestone: #F8F6F1;
+  --color-alabaster: #FFFFFF;
+  --color-travertine: #F1EDE4;
+  --color-ink: #121B28;
+  --color-ink-muted: #3D4A5C;
+  --color-stone-rule: #DFD8CA;
+  --color-bronze: #8C6A36;
+  --color-bronze-soft: #B5925B;
   --shadow-3xl: 0 35px 80px rgba(6, 17, 31, 0.28);
+  --shadow-editorial: 0 18px 44px rgba(18, 27, 40, 0.08);
+  --shadow-editorial-hover: 0 24px 56px rgba(18, 27, 40, 0.12);
 
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Raleway", system-ui, sans-serif;
@@ -92,6 +103,102 @@
 
   .form-input-dark option {
     @apply bg-navy-deep text-white;
+  }
+
+  /* Sunlit architectural light system utilities */
+  .editorial-section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 2.7vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: var(--color-ink);
+  }
+
+  .editorial-body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--color-ink-muted);
+    max-width: 65ch;
+  }
+
+  .editorial-meta {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+  }
+
+  .editorial-surface {
+    background-color: var(--color-alabaster);
+    border: 1px solid var(--color-stone-rule);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .editorial-surface-interactive:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-bronze-soft);
+    box-shadow: var(--shadow-editorial);
+  }
+
+  .editorial-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 48px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 3px;
+    background-color: var(--color-ink);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .editorial-btn-primary:hover {
+    background-color: #1f3047;
+    transform: translateY(-1px);
+  }
+
+  .editorial-tab-rail {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 6px;
+    background-color: var(--color-travertine);
+    border: 1px solid var(--color-stone-rule);
+  }
+
+  .editorial-tab {
+    min-height: 40px;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-ink-muted);
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }
+
+  .editorial-tab:hover {
+    color: var(--color-ink);
+  }
+
+  .editorial-tab[aria-selected="true"],
+  .editorial-tab[aria-pressed="true"] {
+    background-color: var(--color-alabaster);
+    color: var(--color-ink);
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(18, 27, 40, 0.08);
   }
 }
 

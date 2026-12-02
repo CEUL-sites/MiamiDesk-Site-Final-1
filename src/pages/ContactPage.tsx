@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "../components/advisory-heroes.css";
 import { Helmet } from "react-helmet-async";
 import { JsonLd } from "../components/SEO/JsonLd";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { CheckCircle2, Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
@@ -11,7 +11,6 @@ import { AboutContact } from "../components/AboutContact";
 import { LeadForm, type ContactIntent } from "../components/LeadForm";
 import { FaqAccordion, type FaqItem } from "../components/FaqAccordion";
 import { CONTACT } from "../constants";
-import { HouseBotHero } from "../components/housebot/HouseBotHero";
 
 // Contextual framing for Global Desk arrivals. The ?desk= param carried by the
 // Global Desk CTAs is read here so the request lands pre-segmented rather than
@@ -155,112 +154,104 @@ export default function ContactPage() {
             "acceptedAnswer": { "@type": "Answer", "text": f.a },
           })),
         }} />
-      <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-28 lg:pb-0">
+      <main id="main-content" className="min-h-screen bg-limestone pb-28 lg:pb-0">
         <Navbar />
         <section className="advisory-contact">
           <div className="advisory-contact-intro">
-            <nav aria-label="Breadcrumb" className="mb-5">
-              <ol className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/60">
-                <li><Link to="/" className="hover:text-gold transition-colors">Home</Link></li>
-                <li aria-hidden="true">/</li>
-                <li className="text-gold">Contact</li>
-              </ol>
-            </nav>
-            <p className="advisory-eyebrow">{deskCtx?.eyebrow ?? "Direct access · Personal accountability"}</p>
-            <h1>{deskCtx?.heading ?? "Let’s Discuss Your Property and Your Next Move."}</h1>
-            <p className="advisory-summary">{deskCtx?.intro ?? "Selling, buying, referring a client or exploring an international partnership? Share your objectives for a private conversation with Carlos."}</p>
+            <h1>{deskCtx?.heading ?? "Discuss your property and your next move."}</h1>
+            <p className="advisory-summary">
+              {deskCtx?.intro ?? "Selling, buying, referring a client, or exploring an international partnership? Share your objectives for a private conversation with Carlos."}
+            </p>
             <div className="principal-signature">
-              <img src={CONTACT.headshot} alt="Carlos Uzcategui" width="80" height="80" />
+              <img src={CONTACT.headshot} alt="Carlos Uzcategui" width="68" height="68" />
               <p>
                 <strong>Carlos Uzcategui, REALTOR®</strong>
-                <span>Florida licensed since 2001 · SL705771<br />United Realty Group · English / Spanish</span>
+                <span>Florida licensed since 2001 · SL705771 · United Realty Group · English / Spanish</span>
               </p>
             </div>
-            <HouseBotHero variant="contact" />
 
-            {/* Dynamic Intent Briefing Card (updates live with form selection) */}
-            <div className="mt-5 border border-gold/35 bg-white/[0.04] p-4">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                {activeBrief.badge}
-              </p>
-              <p className="mt-1.5 font-serif text-lg text-white">
+            {/* Dynamic Intent Briefing Card on sunlit alabaster */}
+            <div className="mt-6 rounded-md border border-stone-rule bg-alabaster p-5">
+              <p className="font-serif text-xl text-ink">
                 {activeBrief.headline}
               </p>
-              <ul className="mt-2.5 space-y-1.5">
+              <ul className="mt-3 space-y-2">
                 {activeBrief.points.map((pt) => (
-                  <li key={pt} className="flex items-start gap-2 text-xs text-white/75">
-                    <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-gold" />
+                  <li key={pt} className="flex items-start gap-2.5 font-sans text-sm text-ink-muted">
+                    <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-bronze" />
                     <span>{pt}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Direct Advisory Channels Ledger */}
-            <div className="mt-5 space-y-3 border border-white/15 bg-white/[0.03] p-5">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                Direct Advisory Channels
-              </p>
+            {/* Direct Advisory Channels */}
+            <div className="mt-6 space-y-4 rounded-md border border-stone-rule bg-alabaster p-5">
               <div className="grid gap-3 sm:grid-cols-2">
                 <a
                   href={CONTACT.whatsappUS}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-3 border border-white/10 bg-navy-deep/60 p-3.5 transition-colors hover:border-gold/60"
+                  className="flex items-start gap-3 rounded border border-stone-rule bg-limestone p-3.5 transition-colors duration-200 hover:border-bronze"
                 >
-                  <Phone size={16} className="mt-0.5 shrink-0 text-gold" />
+                  <Phone size={16} className="mt-0.5 shrink-0 text-bronze" />
                   <div className="min-w-0">
-                    <span className="block font-mono text-xs uppercase tracking-[0.12em] text-white/55">
+                    <span className="block font-sans text-xs font-medium text-ink-muted">
                       Direct &amp; WhatsApp (U.S.)
                     </span>
-                    <span className="mt-1 block font-sans text-sm font-medium text-white">
+                    <span className="mt-0.5 block font-sans text-sm font-semibold text-ink tabular-nums">
                       {CONTACT.phoneUS}
                     </span>
                   </div>
                 </a>
                 <a
                   href={`mailto:${CONTACT.email}`}
-                  className="flex items-start gap-3 border border-white/10 bg-navy-deep/60 p-3.5 transition-colors hover:border-gold/60"
+                  className="flex items-start gap-3 rounded border border-stone-rule bg-limestone p-3.5 transition-colors duration-200 hover:border-bronze"
                 >
-                  <Mail size={16} className="mt-0.5 shrink-0 text-gold" />
+                  <Mail size={16} className="mt-0.5 shrink-0 text-bronze" />
                   <div className="min-w-0">
-                    <span className="block font-mono text-xs uppercase tracking-[0.12em] text-white/55">
+                    <span className="block font-sans text-xs font-medium text-ink-muted">
                       Direct Email
                     </span>
-                    <span className="mt-1 block break-all font-sans text-sm font-medium text-white">
+                    <span className="mt-0.5 block break-all font-sans text-sm font-semibold text-ink">
                       {CONTACT.email}
                     </span>
                   </div>
                 </a>
               </div>
-              <div className="grid gap-3 pt-1 sm:grid-cols-2">
-                <div className="flex items-start gap-2.5 text-xs text-white/75">
-                  <MapPin size={15} className="mt-0.5 shrink-0 text-gold" />
+              <div className="grid gap-3 pt-1 sm:grid-cols-2 font-sans text-sm text-ink-muted">
+                <div className="flex items-start gap-2.5">
+                  <MapPin size={15} className="mt-0.5 shrink-0 text-bronze" />
                   <div>
-                    <span className="font-medium text-white">Weston Advisory Office:</span>{" "}
+                    <span className="font-semibold text-ink">Weston Office:</span>{" "}
                     15951 SW 41 St #700, Weston, FL 33331
                   </div>
                 </div>
-                <div className="flex items-start gap-2.5 text-xs text-white/75">
-                  <Clock size={15} className="mt-0.5 shrink-0 text-gold" />
+                <div className="flex items-start gap-2.5">
+                  <Clock size={15} className="mt-0.5 shrink-0 text-bronze" />
                   <div>
-                    <span className="font-medium text-white">Consultation Hours:</span>{" "}
+                    <span className="font-semibold text-ink">Hours:</span>{" "}
                     Mon–Fri 9:00 AM – 6:00 PM EST (EN / ES)
                   </div>
                 </div>
               </div>
-              <div className="flex items-start gap-2.5 border-t border-white/10 pt-3 text-xs leading-relaxed text-white/70">
-                <ShieldCheck size={15} className="mt-0.5 shrink-0 text-gold" />
+              <div className="flex items-start gap-2.5 border-t border-stone-rule pt-3 font-sans text-sm text-ink-muted">
+                <ShieldCheck size={15} className="mt-0.5 shrink-0 text-bronze" />
                 <span>
-                  Every inquiry is reviewed by our licensed team, led by Carlos Uzcategui — never routed to an intake call center.
+                  Every inquiry is reviewed directly by our licensed team, led by Carlos Uzcategui.
                 </span>
               </div>
             </div>
           </div>
 
           <div id="listing-request" className="advisory-contact-form">
-            <fieldset className="inquiry-intents"><legend>I’d like to discuss</legend>
-              {([['seller','Selling'],['buyer','Buying'],['international','International partnership'],['referral','A referral']] as const).map(([value,label]) => <label key={value}><input type="radio" name="inquiry-intent" value={value} checked={intent === value} onChange={() => setIntent(value)} />{label}</label>)}
+            <fieldset className="inquiry-intents"><legend>I&rsquo;d like to discuss</legend>
+              {([["seller", "Selling"], ["buyer", "Buying"], ["international", "Global Desk"], ["referral", "A referral"]] as const).map(([value, label]) => (
+                <label key={value}>
+                  <input type="radio" name="inquiry-intent" value={value} checked={intent === value} onChange={() => setIntent(value)} />
+                  {label}
+                </label>
+              ))}
             </fieldset>
             <LeadForm desk={intent === "international" ? validDesk || "global" : undefined} intent={intent} compactHeading />
           </div>
@@ -268,20 +259,17 @@ export default function ContactPage() {
 
         <AboutContact showForm={false} compact />
 
-        {/* Private Consultation & Engagement FAQ */}
-        <section className="border-t border-bone bg-navy-deep px-6 py-14 md:py-20">
+        {/* Private Consultation & Engagement FAQ — Sunlit Light */}
+        <section className="border-t border-stone-rule bg-alabaster px-6 py-16 md:py-24">
           <div className="mx-auto max-w-4xl">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-              Consultation Protocol · FAQ
-            </p>
-            <h2 className="mt-3 font-serif text-3xl text-white md:text-4xl">
-              Private Consultation &amp; Engagement Questions
+            <h2 className="editorial-section-title">
+              Private consultation and engagement questions
             </h2>
-            <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-white/70">
+            <p className="mt-3 editorial-body">
               How private seller strategy reviews, buyer consultations, broker referrals, and international inquiries are handled.
             </p>
-            <div className="mt-8 border-t border-white/10">
-              <FaqAccordion faqs={CONTACT_FAQS} tone="dark" defaultOpen={0} />
+            <div className="mt-8 rounded-md border border-stone-rule bg-limestone px-6 py-2 md:px-10">
+              <FaqAccordion faqs={CONTACT_FAQS} tone="light" defaultOpen={0} />
             </div>
           </div>
         </section>

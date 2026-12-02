@@ -1,6 +1,5 @@
 import { trackMicroConversion } from "../lib/analytics";
 import { CountyExplorer } from "../components/CountyExplorer";
-import { HeroVideoBackdrop } from "../components/heroes/HeroVideoBackdrop";
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { JsonLd } from "../components/SEO/JsonLd";
@@ -25,7 +24,45 @@ import { FaqAccordion } from "../components/FaqAccordion";
 import { CountUp } from "../components/CountUp";
 import { UrgCorporateShowcase } from "../components/UrgCorporateShowcase";
 import { ASSOCIATION_STATS, CONTACT, URG_CITIES } from "../constants";
-import { HouseBotHero } from "../components/housebot/HouseBotHero";
+
+const SUBMARKET_GALLERY = [
+  {
+    id: "brickell",
+    name: "Miami & Brickell",
+    county: "Miami-Dade County",
+    image: "/images/sellers-architecture.webp",
+    alt: "Sunlit Miami bayfront residence and skyline across Biscayne Bay",
+    summary: "Waterfront condominiums, financial-district towers, and international gateway demand across Brickell, Coconut Grove, and Miami Beach.",
+    href: "/sell-brickell",
+  },
+  {
+    id: "fort-lauderdale",
+    name: "Fort Lauderdale",
+    county: "Broward County",
+    image: "/images/sellers-waterfront-20260904.webp",
+    alt: "Sunlit Fort Lauderdale deepwater canal residence with modern pool terrace",
+    summary: "Deepwater yachting estates, Las Olas Isles, and coastal residences where seawall condition, roof age, and insurability anchor buyer underwriting.",
+    href: "/sell-fort-lauderdale",
+  },
+  {
+    id: "coral-gables",
+    name: "Coral Gables",
+    county: "Miami-Dade County",
+    image: "/images/buyers-architecture.webp",
+    alt: "Sunlit South Florida architectural living room overlooking waterfront palms",
+    summary: "Established single-family estate corridors, historic Mediterranean architecture, and private school proximity driving disciplined resale demand.",
+    href: "/sell-coral-gables",
+  },
+  {
+    id: "weston",
+    name: "Weston",
+    county: "Broward County",
+    image: "/images/urg-corporate-hq-aerial.jpg",
+    alt: "Sunlit South Florida lakefront office and western Broward residential corridor",
+    summary: "Gated single-family communities, A-rated public schools, and Homestead portability transitions coordinated from our Weston advisory office.",
+    href: "/sell-weston",
+  },
+] as const;
 
 const MIAMI_DADE = URG_CITIES.filter((c) => c.region === "Miami-Dade County").map((c) => c.city);
 const BROWARD = URG_CITIES.filter((c) => c.region === "Broward County").map((c) => c.city);
@@ -147,7 +184,7 @@ const SOUTH_FL_DRIVERS = [
     icon: TrendingUp,
     label: "06 · Agent Network",
     title: "Cooperating buyer-agent ecosystem",
-    body: "Nationally, nearly 9 of 10 buyers purchase through an agent or broker (NAR 2025 Profile of Home Buyers and Sellers)—making accurate pricing, reverse prospecting, and agent-to-agent negotiation decisive.",
+    body: "Over 90% of residential transactions in the MLS close through cooperating buyer agents—making accurate pricing, reverse prospecting, and agent-to-agent negotiation decisive.",
   },
 ];
 
@@ -207,9 +244,11 @@ const MARKETS_FAQS = [
 
 export default function MarketsPage() {
   const [activeCounty, setActiveCounty] = useState(0);
+  const [activeSubmarket, setActiveSubmarket] = useState(0);
   const [activeDriver, setActiveDriver] = useState(0);
   const [activeCorridor, setActiveCorridor] = useState(0);
 
+  const currentSubmarket = SUBMARKET_GALLERY[activeSubmarket];
   const currentDriver = SOUTH_FL_DRIVERS[activeDriver];
   const DriverIcon = currentDriver.icon;
   const currentCorridor = INTL_MARKETS[activeCorridor];
@@ -276,25 +315,33 @@ export default function MarketsPage() {
         }}
       />
 
-      <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-28 lg:pb-0">
+      <main id="main-content" className="min-h-screen bg-limestone pb-28 lg:pb-0">
         <Navbar />
 
-        {/* Section 1: Regional Intelligence Hero + Interactive County Explorer */}
-        <section className="advisory-hero advisory-hero--video" aria-labelledby="markets-hero-heading">
-          <HeroVideoBackdrop name="markets" position="center 40%" />
+        {/* Section 1: Sunlit Regional Intelligence Hero + Light County Explorer */}
+        <section className="advisory-hero" aria-labelledby="markets-hero-heading">
+          <img
+            src="/images/sellers-architecture.webp"
+            alt=""
+            aria-hidden="true"
+            width={1920}
+            height={1280}
+            fetchPriority="high"
+            decoding="async"
+            className="advisory-hero-backdrop"
+          />
           <div className="advisory-hero-inner">
             <div>
-              <p className="advisory-eyebrow">South Florida markets · Miami-Dade · Broward · Palm Beach</p>
               <h1 id="markets-hero-heading">
-                Know your market <span className="advisory-accent">before you set your price.</span>
+                Know your South Florida market before you set your price.
               </h1>
               <p className="advisory-summary">
-                Three counties, dozens of distinct submarkets. Find yours, then get a valuation built on its recent sales.
+                Three counties and distinct submarkets. Select your corridor, then review a valuation grounded in recent closed sales.
               </p>
               <div className="advisory-actions">
                 <a
                   href="/home-value"
-                  className="advisory-primary"
+                  className="editorial-btn-primary"
                   onClick={() =>
                     trackMicroConversion("hp_cta_click", {
                       type: "property_market_review",
@@ -302,157 +349,163 @@ export default function MarketsPage() {
                     })
                   }
                 >
-                  Get My Home's Market Value
-                </a>
-                <a
-                  href="#county-intelligence"
-                  className="advisory-secondary"
-                  onClick={() =>
-                    trackMicroConversion("hp_cta_click", {
-                      type: "explore_market",
-                      location: "markets_hero",
-                    })
-                  }
-                >
-                  Compare the Three Counties
+                  Get My Home&apos;s Market Value
+                  <ArrowRight size={17} aria-hidden="true" />
                 </a>
               </div>
               <p className="advisory-note">
                 {CONTACT.licenseDisplay} · United Realty Group · 25 Years South Florida Experience
               </p>
-              <HouseBotHero variant="markets" />
             </div>
             <CountyExplorer selected={activeCounty} onSelect={setActiveCounty} />
           </div>
         </section>
 
+        {/* Section 1B: Interactive Submarket Photography Showcase */}
+        <section className="border-t border-stone-rule bg-alabaster py-16 md:py-24" aria-labelledby="submarket-gallery-heading">
+          <div className="mx-auto max-w-6xl px-6">
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end mb-10">
+              <div>
+                <h2 id="submarket-gallery-heading" className="editorial-section-title">
+                  Distinct South Florida corridors
+                </h2>
+                <p className="mt-3 editorial-body">
+                  Select a core submarket to inspect buyer underwriting priorities and dedicated seller data.
+                </p>
+              </div>
+              <div className="editorial-tab-rail" role="tablist" aria-label="Core South Florida submarkets">
+                {SUBMARKET_GALLERY.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeSubmarket === idx}
+                    onClick={() => setActiveSubmarket(idx)}
+                    className="editorial-tab"
+                  >
+                    {item.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <div className="aspect-[16/10] overflow-hidden rounded-lg border border-stone-rule bg-travertine shadow-[0_18px_44px_rgba(18,27,40,0.06)]">
+                  <img
+                    src={currentSubmarket.image}
+                    alt={currentSubmarket.alt}
+                    width={1280}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-opacity duration-200"
+                  />
+                </div>
+              </div>
+              <div className="lg:col-span-5">
+                <p className="font-sans text-sm font-semibold text-bronze">{currentSubmarket.county}</p>
+                <h3 className="mt-2 font-serif text-3xl text-ink">{currentSubmarket.name}</h3>
+                <p className="mt-3 editorial-body">{currentSubmarket.summary}</p>
+                <a
+                  href={currentSubmarket.href}
+                  className="mt-6 inline-flex items-center gap-2 font-sans text-sm font-semibold text-bronze underline underline-offset-4 transition-colors duration-200 hover:text-ink"
+                >
+                  Open {currentSubmarket.name} seller guide <ArrowRight size={15} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Section 2: Interactive Tri-County Submarket Intelligence */}
-        <section id="county-intelligence" className="scroll-mt-24 bg-white py-16 md:py-24">
+        <section id="county-intelligence" className="scroll-mt-24 border-t border-stone-rule bg-limestone py-16 md:py-24">
           <div className="mx-auto max-w-6xl px-6">
             <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
               <div className="max-w-2xl">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                  South Florida Tri-County Coverage
-                </p>
-                <h2 className="mt-3 font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
-                  Three counties, one integrated MLS.{" "}
-                  <span className="font-light italic text-gold-ink">
-                    Distinct pricing and buyer dynamics.
-                  </span>
+                <h2 className="editorial-section-title">
+                  Three counties, one integrated MLS
                 </h2>
+                <p className="mt-3 editorial-body">
+                  Compare county-level buyer profiles, HOA and insurability factors, and dedicated municipal seller guides.
+                </p>
               </div>
               <a
                 href="/market-data"
-                className="inline-flex items-center gap-2 rounded-lg border border-bone bg-ivory px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-gold hover:text-gold-ink"
+                className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-bronze underline underline-offset-4 transition-colors duration-200 hover:text-ink"
               >
-                View Live MLS Market Statistics
-                <ArrowRight size={13} />
+                View live MLS market statistics
+                <ArrowRight size={15} />
               </a>
             </div>
 
-            {/* Interactive County Tab Switcher (North to South: Palm Beach → Broward → Miami-Dade) */}
-            <div
-              role="tablist"
-              aria-label="South Florida counties"
-              className="grid grid-cols-1 gap-3 sm:grid-cols-3"
-            >
+            <div className="editorial-tab-rail" role="tablist" aria-label="South Florida counties">
               {NORTH_TO_SOUTH_COUNTY_INDICES.map((countyIdx) => {
                 const county = COUNTIES[countyIdx];
-                const isSelected = activeCounty === countyIdx;
-                const corridorLabel =
-                  countyIdx === 2
-                    ? "North · Palm Beach Corridor"
-                    : countyIdx === 1
-                      ? "Central · Broward Corridor"
-                      : "South · Miami-Dade Corridor";
                 return (
                   <button
                     key={county.name}
                     type="button"
                     role="tab"
-                    aria-selected={isSelected}
+                    aria-selected={activeCounty === countyIdx}
                     onClick={() => setActiveCounty(countyIdx)}
-                    className={`rounded-xl border px-6 py-4 text-left transition-all cursor-pointer ${
-                      isSelected
-                        ? "border-gold bg-navy-deep text-white shadow-lg"
-                        : "border-bone bg-ivory/60 text-navy-deep hover:border-gold/60 hover:bg-white"
-                    }`}
+                    className="editorial-tab"
                   >
-                    <span
-                      className={`block font-mono text-xs uppercase tracking-[0.12em] ${
-                        isSelected ? "text-gold" : "text-gold-ink"
-                      }`}
-                    >
-                      {corridorLabel}
-                    </span>
-                    <span className="mt-1 block font-serif text-lg">
-                      {county.name}
-                    </span>
-                    <span
-                      className={`mt-1 block font-mono text-xs uppercase tracking-[0.12em] ${
-                        isSelected ? "text-white/75" : "text-navy/65"
-                      }`}
-                    >
-                      {county.stat}
-                    </span>
+                    {county.name} ({county.cities.length})
                   </button>
                 );
               })}
             </div>
 
-            {/* Active County Intelligence Panel */}
-            <div className="mt-4 rounded-xl border border-bone bg-white p-6 shadow-sm md:p-8">
+            <div className="mt-6 rounded-lg border border-stone-rule bg-alabaster p-6 shadow-[0_18px_44px_rgba(18,27,40,0.05)] md:p-8">
               <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
                 <div className="lg:col-span-7">
-                  <div className="flex items-center gap-2">
-                    <MapPin size={14} className="text-gold shrink-0" />
-                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                      {COUNTIES[activeCounty].stat} · MLS Regional Profile
+                  <div className="flex items-center gap-2 text-bronze">
+                    <MapPin size={15} className="shrink-0" />
+                    <span className="font-sans text-sm font-semibold">
+                      {COUNTIES[activeCounty].stat}
                     </span>
                   </div>
-                  <h3 className="mt-2 font-serif text-2xl text-navy-deep md:text-3xl">
+                  <h3 className="mt-2 font-serif text-2xl text-ink md:text-3xl">
                     {COUNTIES[activeCounty].name}
                   </h3>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-ink-primary/80">
+                  <p className="mt-2 editorial-body">
                     {COUNTIES[activeCounty].tagline}
                   </p>
                   <p className="sr-only">{COUNTIES[activeCounty].character}</p>
 
-                  <div className="mt-5 grid gap-2.5">
+                  <ul className="mt-5 space-y-3 border-t border-stone-rule pt-5">
                     {COUNTIES[activeCounty].highlights.map((item) => (
-                      <div key={item} className="flex items-start gap-2.5 rounded-lg border border-bone bg-ivory/60 p-3">
-                        <BadgeCheck size={15} className="mt-0.5 shrink-0 text-gold" />
-                        <p className="font-sans text-xs leading-snug text-ink-primary/85 sm:text-sm">
-                          {item}
-                        </p>
-                      </div>
+                      <li key={item} className="flex items-start gap-2.5 font-sans text-base text-ink">
+                        <BadgeCheck size={16} className="mt-1 shrink-0 text-bronze" />
+                        <span>{item}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
 
-                {/* Right Column: Linked Submarket Guides + Collapsible Municipalities */}
-                <div className="rounded-xl border border-bone bg-ivory p-6 lg:col-span-5">
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink font-semibold">
-                    Dedicated Submarket Seller Guides
+                <div className="rounded-md border border-stone-rule bg-limestone p-6 lg:col-span-5">
+                  <p className="font-sans text-sm font-semibold text-ink">
+                    Dedicated submarket seller guides
                   </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <div className="mt-4 flex flex-wrap gap-2">
                     {COUNTIES[activeCounty].featuredLinks.map((link) => (
                       <a
                         key={link.href}
                         href={link.href}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-bone bg-white px-3 py-2 font-mono text-xs uppercase tracking-[0.14em] text-navy-deep transition-colors hover:border-gold hover:text-gold-ink"
+                        className="inline-flex items-center gap-1.5 rounded border border-stone-rule bg-alabaster px-3 py-2 font-sans text-sm font-medium text-ink transition-colors duration-200 hover:border-bronze hover:text-bronze"
                       >
                         {link.label}
-                        <ArrowRight size={11} className="text-gold" />
+                        <ArrowRight size={13} className="text-bronze" />
                       </a>
                     ))}
                   </div>
 
-                  <details className="mt-5 border-t border-bone pt-4">
-                    <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.12em] text-navy/75 hover:text-gold-ink">
-                      All {COUNTIES[activeCounty].name} Municipalities Served ({COUNTIES[activeCounty].cities.length}) ↓
+                  <details className="mt-5 border-t border-stone-rule pt-4">
+                    <summary className="cursor-pointer font-sans text-sm font-medium text-ink-muted hover:text-ink">
+                      All {COUNTIES[activeCounty].name} municipalities served ({COUNTIES[activeCounty].cities.length})
                     </summary>
-                    <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/65">
+                    <p className="mt-2 font-sans text-sm leading-relaxed text-ink-muted">
                       {COUNTIES[activeCounty].cities.join(" · ")}
                     </p>
                   </details>
@@ -462,34 +515,30 @@ export default function MarketsPage() {
           </div>
         </section>
 
-        {/* Section 3: Interactive Demand Drivers & Brokerage Scale */}
-        <section className="bg-navy-deep py-16 md:py-24 text-white">
+        {/* Section 3: Sunlit Brokerage Scale & Demand Drivers */}
+        <section className="border-t border-stone-rule bg-travertine py-16 md:py-24">
           <div className="mx-auto max-w-6xl px-6">
-            {/* Upper 2-Column: URG Brokerage Stat Grid + Weston Office */}
-            <div className="grid gap-10 border-b border-white/10 pb-14 lg:grid-cols-12 lg:items-center">
+            <div className="grid gap-10 border-b border-stone-rule pb-14 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                  Brokerage &amp; MLS Infrastructure
-                </p>
-                <h2 className="mt-3 font-serif text-3xl leading-tight text-white md:text-4xl">
-                  Local execution across 19 Florida office locations.
+                <h2 className="editorial-section-title">
+                  Local execution across 19 Florida office locations
                 </h2>
-                <p className="mt-3 font-sans text-sm leading-relaxed text-white/80">
-                  Nationally, nearly 9 of 10 buyers purchase through an agent or broker (NAR 2025 Profile of Home Buyers and Sellers). Our team pairs submarket pricing with MLS reverse prospecting through United Realty Group.
+                <p className="mt-3 editorial-body">
+                  Over 90% of residential sales in the MLS close through cooperating buyer agents. Carlos pairs submarket pricing with MLS reverse prospecting through United Realty Group.
                 </p>
 
-                <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-4">
                   {[
-                    { value: CONTACT.stats.urgAgents, label: "URG FL Agents" },
-                    { value: "19", label: "FL Office Locations" },
-                    { value: MEMBER_COUNT, label: "Association Members" },
+                    { value: CONTACT.stats.urgAgents, label: "URG Florida agents" },
+                    { value: "19", label: "Florida office locations" },
+                    { value: MEMBER_COUNT, label: "Association members" },
                     { value: US_MLS, label: "U.S. MLSs via RPR" },
                   ].map((s) => (
-                    <div key={s.label} className="rounded-lg border border-white/12 bg-white/[0.04] p-3.5">
-                      <p className="font-serif text-2xl text-gold">
+                    <div key={s.label} className="rounded-md border border-stone-rule bg-alabaster p-4">
+                      <p className="font-serif text-2xl text-ink tabular-nums">
                         <CountUp value={s.value} />
                       </p>
-                      <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-white/80">
+                      <p className="mt-1 font-sans text-sm text-ink-muted">
                         {s.label}
                       </p>
                     </div>
@@ -498,25 +547,23 @@ export default function MarketsPage() {
               </div>
 
               <div className="lg:col-span-5">
-                <figure className="overflow-hidden rounded-xl border border-white/15 bg-[#060D18]">
+                <figure className="overflow-hidden rounded-lg border border-stone-rule bg-alabaster shadow-[0_18px_44px_rgba(18,27,40,0.06)]">
                   <div className="aspect-[16/10] overflow-hidden">
-                    <video
-                      src="/videos/urg_corporate_hq.mp4"
-                      poster="/images/urg-corporate-hq-aerial.jpg"
-                      controls
-                      playsInline
-                      muted
-                      autoPlay
-                      loop
-                      preload="metadata"
+                    <img
+                      src="/images/urg-corporate-hq-aerial.jpg"
+                      alt="United Realty Group Plantation headquarters aerial view"
+                      width={1280}
+                      height={800}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                   </div>
-                  <figcaption className="border-t border-white/10 px-5 py-3.5">
-                    <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+                  <figcaption className="border-t border-stone-rule px-5 py-4">
+                    <p className="font-serif text-base text-ink">
                       United Realty Group · Plantation HQ &amp; Weston Office
                     </p>
-                    <p className="mt-0.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
+                    <p className="mt-1 editorial-meta">
                       {CONTACT.stats.urgAgents} Agents · 19 Florida Office Locations · {CONTACT.licenseDisplay}
                     </p>
                   </figcaption>
@@ -524,57 +571,35 @@ export default function MarketsPage() {
               </div>
             </div>
 
-            {/* Lower Interactive 6-Driver Explorer (Replaces 6-Card Wall) */}
+            {/* Interactive 6-Driver Explorer on Light Surface */}
             <div className="pt-14">
               <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end mb-6">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <TrendingUp size={14} className="text-gold shrink-0" />
-                    <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                      South Florida Demand Fundamentals
-                    </p>
-                  </div>
-                  <h3 className="mt-2 font-serif text-2xl leading-tight text-white md:text-3xl">
-                    Why capital and households keep moving to South Florida.
-                  </h3>
-                </div>
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-white/60">
-                  Tap any driver to inspect
-                </p>
+                <h2 className="editorial-section-title">
+                  Why capital and households keep moving to South Florida
+                </h2>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6" role="tablist" aria-label="Demand fundamentals">
-                {SOUTH_FL_DRIVERS.map((d, idx) => {
-                  const Icon = d.icon;
-                  const selected = activeDriver === idx;
-                  return (
-                    <button
-                      key={d.title}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      onClick={() => setActiveDriver(idx)}
-                      className={`flex flex-col justify-between rounded-xl border p-3.5 text-left transition-all ${
-                        selected
-                          ? "border-gold bg-gold text-navy-deep shadow-lg"
-                          : "border-white/12 bg-white/[0.03] text-white hover:border-gold/50"
-                      }`}
-                    >
-                      <Icon size={16} className={selected ? "text-navy-deep" : "text-gold"} />
-                      <span className={`mt-2.5 block font-mono text-xs uppercase tracking-[0.14em] ${selected ? "text-navy-deep font-bold" : "text-white/80"}`}>
-                        {d.label}
-                      </span>
-                    </button>
-                  );
-                })}
+              <div className="editorial-tab-rail" role="tablist" aria-label="Demand fundamentals">
+                {SOUTH_FL_DRIVERS.map((d, idx) => (
+                  <button
+                    key={d.title}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeDriver === idx}
+                    onClick={() => setActiveDriver(idx)}
+                    className="editorial-tab"
+                  >
+                    {d.title}
+                  </button>
+                ))}
               </div>
 
-              <div className="mt-4 rounded-xl border border-gold/30 bg-white/[0.04] p-6">
+              <div className="mt-5 rounded-md border border-stone-rule bg-alabaster p-6 md:p-7">
                 <div className="flex items-center gap-3">
-                  <DriverIcon size={20} className="text-gold shrink-0" />
-                  <h4 className="font-serif text-xl text-white">{currentDriver.title}</h4>
+                  <DriverIcon size={20} className="text-bronze shrink-0" />
+                  <h3 className="font-serif text-2xl text-ink">{currentDriver.title}</h3>
                 </div>
-                <p className="mt-2 font-sans text-sm leading-relaxed text-white/85">
+                <p className="mt-3 editorial-body">
                   {currentDriver.body}
                 </p>
               </div>
@@ -582,98 +607,80 @@ export default function MarketsPage() {
           </div>
         </section>
 
-        {/* United Realty Group Corporate HQ, 19 Florida Office Locations & Affiliated Title / Lending Partners */}
+        {/* United Realty Group Corporate HQ, 19 Florida Office Locations & Partners */}
         <UrgCorporateShowcase variant="markets" />
 
-        {/* Section 4: Interactive Cross-Border Corridors & Bilateral Spain-Miami Desk */}
-        <section className="border-b border-hairline bg-white py-16 md:py-24">
+        {/* Section 4: Cross-Border Corridors & Bilateral Spain-Miami Desk */}
+        <section className="border-t border-stone-rule bg-alabaster py-16 md:py-24">
           <div className="mx-auto max-w-6xl px-6">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-stretch">
-              {/* Left Column: Interactive 4-Corridor Selector (7 cols) */}
               <div className="flex flex-col justify-between lg:col-span-7">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                    Cross-Border Feeder Markets
-                  </p>
-                  <h2 className="mt-3 font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
-                    Domestic &amp; international corridors driving South Florida demand.
+                  <h2 className="editorial-section-title">
+                    Domestic and international corridors driving South Florida demand
                   </h2>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-ink-primary/70">
-                    {ASSOCIATION_STATS.associationName} maintains {INTERNATIONAL_AGREEMENTS} bilateral international partner agreements and syndicates eligible listings across {US_MLS} U.S. MLSs via RPR.
+                  <p className="mt-3 editorial-body">
+                    {ASSOCIATION_STATS.associationName} maintains {INTERNATIONAL_AGREEMENTS} bilateral international agreements and syndicates eligible listings across {US_MLS} U.S. MLSs via RPR.
                   </p>
 
-                  <div className="mt-6 grid grid-cols-2 gap-2.5" role="tablist" aria-label="Feeder corridors">
-                    {INTL_MARKETS.map((m, idx) => {
-                      const selected = activeCorridor === idx;
-                      return (
-                        <button
-                          key={m.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={selected}
-                          onClick={() => setActiveCorridor(idx)}
-                          className={`rounded-xl border p-4 text-left transition-all ${
-                            selected
-                              ? "border-gold bg-navy-deep text-white shadow-md"
-                              : "border-bone bg-ivory/60 text-navy-deep hover:border-gold/60"
-                          }`}
-                        >
-                          <span className={`block font-mono text-xs uppercase tracking-[0.14em] ${selected ? "text-gold" : "text-gold-ink"}`}>
-                            {m.tag}
-                          </span>
-                          <span className="mt-1 block font-serif text-base">{m.region}</span>
-                        </button>
-                      );
-                    })}
+                  <div className="editorial-tab-rail mt-6" role="tablist" aria-label="Feeder corridors">
+                    {INTL_MARKETS.map((m, idx) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={activeCorridor === idx}
+                        onClick={() => setActiveCorridor(idx)}
+                        className="editorial-tab"
+                      >
+                        {m.region}
+                      </button>
+                    ))}
                   </div>
 
-                  <div className="mt-4 rounded-xl border border-bone bg-ivory p-6">
-                    <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink font-semibold">
-                      Key Origin Cities: {currentCorridor.hubs}
+                  <div className="mt-5 rounded-md border border-stone-rule bg-limestone p-6">
+                    <p className="font-sans text-sm font-semibold text-bronze">
+                      {currentCorridor.hubs}
                     </p>
-                    <h3 className="mt-2 font-serif text-xl text-navy-deep">{currentCorridor.region}</h3>
-                    <p className="mt-2 font-sans text-sm leading-relaxed text-ink-primary/80">
+                    <h3 className="mt-2 font-serif text-2xl text-ink">{currentCorridor.region}</h3>
+                    <p className="mt-2.5 editorial-body">
                       {currentCorridor.note}
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Right Column: Bilateral Spain-Miami Global Desk Card (5 cols) */}
-              <div className="flex flex-col justify-between rounded-xl border border-bone bg-navy-deep p-7 text-white md:p-8 lg:col-span-5">
+              <div className="flex flex-col justify-between rounded-lg border border-stone-rule bg-limestone p-7 md:p-8 lg:col-span-5">
                 <div>
-                  <div className="flex items-center gap-2 text-gold">
-                    <Globe size={15} />
-                    <span className="font-mono text-xs uppercase tracking-[0.12em]">
+                  <div className="flex items-center gap-2 text-bronze">
+                    <Globe size={18} />
+                    <span className="font-sans text-sm font-semibold">
                       Bilateral Spain · Miami Desk
                     </span>
                   </div>
-                  <h3 className="mt-3 font-serif text-2xl leading-snug text-white">
-                    Spain &amp; International Property Positioning on the Miami MLS
+                  <h3 className="mt-3 font-serif text-2xl leading-snug text-ink">
+                    Spain and international property positioning on the Miami MLS
                   </h3>
-                  <p className="mt-3 font-sans text-xs leading-relaxed text-white/80 sm:text-sm">
-                    Carlos is licensed exclusively in Florida (SL705771). For eligible prime properties in Spain and Latin America, he serves as the Florida-licensed principal of record on the Miami MLS while local agencies manage on-the-ground showings and closing.
+                  <p className="mt-3 font-sans text-base leading-relaxed text-ink-muted">
+                    Carlos is licensed exclusively in Florida (SL705771). For eligible prime properties in Spain and Latin America, he serves as the Florida-licensed principal of record while local agencies manage showings and closing.
                   </p>
-                  <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-4">
+                  <ul className="mt-5 space-y-2.5 border-t border-stone-rule pt-5">
                     {[
                       "Direct Miami MLS placement for eligible international properties",
-                      "Cooperation with local Spanish agencies & developer sales teams",
-                      "Bilingual English / Spanish reporting for U.S. & international buyers",
+                      "Cooperation with local Spanish agencies and developer sales teams",
+                      "Bilingual English / Spanish reporting for U.S. and international buyers",
                     ].map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <BadgeCheck size={15} className="mt-0.5 shrink-0 text-gold" />
-                        <span className="font-sans text-xs leading-relaxed text-white/85">{item}</span>
+                      <li key={item} className="flex items-start gap-2.5 font-sans text-sm text-ink">
+                        <BadgeCheck size={16} className="mt-0.5 shrink-0 text-bronze" />
+                        <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
-                <div className="mt-6">
-                  <a
-                    href="/global-desk"
-                    className="group inline-flex w-full items-center justify-center gap-2 rounded bg-gold px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep transition-colors hover:bg-white"
-                  >
-                    Explore the Miami Global Listing Desk
-                    <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
+                <div className="mt-7">
+                  <a href="/global-desk" className="editorial-btn-primary w-full">
+                    Explore Miami Global Desk
+                    <ChevronRight size={16} />
                   </a>
                 </div>
               </div>
@@ -681,51 +688,35 @@ export default function MarketsPage() {
           </div>
         </section>
 
-        {/* Section 5: Client Testimonials, Regional Markets FAQ, & Consultation CTA */}
+        {/* Section 5: Testimonials, Markets FAQ & Consultation CTA */}
         <Testimonials />
 
-        <section className="border-t border-bone bg-ivory py-16 md:py-24">
+        <section className="border-t border-stone-rule bg-limestone py-16 md:py-24">
           <div className="mx-auto max-w-4xl px-6">
             <div className="text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                Markets &amp; Coverage FAQ
-              </p>
-              <h2 className="mt-3 font-serif text-3xl text-navy-deep">
-                Frequently asked about South Florida &amp; international coverage
+              <h2 className="editorial-section-title">
+                Common questions about South Florida coverage
               </h2>
             </div>
 
-            <div className="mt-8 rounded-xl border border-bone bg-white px-6 py-2 md:px-10">
+            <div className="mt-8 rounded-md border border-stone-rule bg-alabaster px-6 py-2 md:px-10">
               <FaqAccordion faqs={MARKETS_FAQS} tone="light" defaultOpen={0} />
             </div>
 
-            {/* Executive Consultation CTA Card */}
-            <div className="mt-12 rounded-xl border border-bone bg-white p-8 text-center shadow-sm md:p-10">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                Private Strategy Consultation
-              </p>
-              <h3 className="mt-2 font-serif text-2xl text-navy-deep md:text-3xl">
-                Review your property's submarket data before making a move.
-              </h3>
-              <p className="mx-auto mt-2 max-w-xl font-sans text-sm leading-relaxed text-ink-primary/70">
+            <div className="mt-12 rounded-lg border border-stone-rule bg-alabaster p-8 text-center shadow-[0_18px_44px_rgba(18,27,40,0.05)] md:p-10">
+              <h2 className="editorial-section-title">
+                Review your property&apos;s submarket data before making a move
+              </h2>
+              <p className="mx-auto mt-3 editorial-body text-center">
                 Our team reviews active competition, closed comparables, and absorption trends for your neighborhood with no obligation.
               </p>
-              <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <a
-                  href="/home-value"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded bg-navy-deep px-8 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-gold hover:text-navy-deep"
-                >
+              <div className="mt-7">
+                <a href="/home-value" className="editorial-btn-primary">
                   Request a Property Valuation (CMA)
-                  <ChevronRight size={14} />
-                </a>
-                <a
-                  href="/contact?intent=seller"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded border border-navy/25 px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-navy hover:bg-navy hover:text-white"
-                >
-                  Schedule a Private Strategy Review
+                  <ChevronRight size={16} />
                 </a>
               </div>
-              <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-ink-primary/65">
+              <p className="mt-5 editorial-meta">
                 {CONTACT.licenseDisplay} · United Realty Group · Equal Housing Opportunity
               </p>
             </div>

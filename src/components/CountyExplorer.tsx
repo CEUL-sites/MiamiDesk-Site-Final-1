@@ -135,7 +135,7 @@ export function CountyExplorer({
     <div id="market-explorer" className="county-explorer">
       {/* Left Column: Geographic SVG Map with On-Map Labels & Compass */}
       <div className="relative flex flex-col items-center">
-        <div className="mb-2 flex w-full items-center justify-between border-b border-white/15 pb-1.5 font-mono text-xs uppercase tracking-[0.12em] text-[#d7bc8b]">
+        <div className="mb-2 flex w-full items-center justify-between border-b border-stone-rule pb-1.5 font-sans text-xs font-semibold text-bronze">
           <span>↑ North · Gold Coast</span>
           <span>Tri-County MLS</span>
         </div>
@@ -173,11 +173,11 @@ export function CountyExplorer({
                   textAnchor="middle"
                   pointerEvents="none"
                   style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "12px",
+                    fontFamily: "var(--font-sans)",
+                    fontSize: "10px",
                     fontWeight: 700,
-                    letterSpacing: "0.14em",
-                    fill: isSelected ? "#071722" : "#f9f7f2",
+                    letterSpacing: "0.08em",
+                    fill: isSelected ? "#ffffff" : "#121B28",
                   }}
                 >
                   {detail.mapLabel}
@@ -187,8 +187,8 @@ export function CountyExplorer({
                   cx={detail.pinX}
                   cy={detail.pinY}
                   r={isSelected ? 4 : 2.5}
-                  fill={isSelected ? "#071722" : "#d7bc8b"}
-                  stroke={isSelected ? "#f9f7f2" : "none"}
+                  fill={isSelected ? "#ffffff" : "#8C6A36"}
+                  stroke={isSelected ? "#8C6A36" : "none"}
                   strokeWidth={1.2}
                   pointerEvents="none"
                 />
@@ -200,8 +200,8 @@ export function CountyExplorer({
 
       {/* Right Column: North-to-South Aligned County Selector Buttons */}
       <div className="county-options">
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#d7bc8b]">
-          Select County (North → South)
+        <p className="font-sans text-xs font-semibold text-bronze">
+          Select county (North → South)
         </p>
         {NORTH_TO_SOUTH_INDICES.map((countyIndex) => {
           const county = counties[countyIndex];
@@ -213,14 +213,11 @@ export function CountyExplorer({
               type="button"
               aria-pressed={isSelected}
               onClick={() => select(countyIndex)}
-              className="group transition-all"
+              className="group"
             >
-              <span className="block font-mono text-xs uppercase tracking-[0.12em] opacity-75">
-                {detail.directionLabel}
-              </span>
-              <span className="mt-0.5 flex items-center justify-between font-serif text-base">
+              <span className="flex items-center justify-between font-serif text-base font-medium">
                 <span>{county.name}</span>
-                <span className="font-mono text-xs uppercase tracking-[0.12em]">
+                <span className="font-sans text-xs font-medium opacity-80 tabular-nums">
                   {detail.citiesCount}
                 </span>
               </span>
@@ -235,36 +232,19 @@ export function CountyExplorer({
         </p>
       </div>
 
-      {/* Bottom Full-Width Detail Drawer: Submarket Pills, URG Branches & Direct Links */}
+      {/* Bottom Full-Width Detail Drawer */}
       <div className="county-detail" aria-live="polite">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#d7bc8b]">
-              {activeDetail.corridorTag}
-            </p>
-            <h2>{activeCounty.name}</h2>
-          </div>
-          <span className="border border-[#d7bc8b]/40 bg-[#d7bc8b]/10 px-2.5 py-1 font-mono text-xs uppercase tracking-[0.14em] text-[#d7bc8b]">
-            URG Offices: {activeDetail.urgBranches}
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2>{activeCounty.name}</h2>
+          <span className="font-sans text-xs font-semibold text-bronze">
+            URG offices: {activeDetail.urgBranches}
           </span>
         </div>
 
         <p>{activeDetail.text}</p>
 
-        {/* Key Submarket Pills */}
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
-          {activeDetail.submarkets.map((city) => (
-            <span
-              key={city}
-              className="border border-white/15 bg-white/[0.04] px-2 py-0.5 font-mono text-xs uppercase tracking-[0.12em] text-white/85"
-            >
-              {city}
-            </span>
-          ))}
-        </div>
-
         {/* Action Links */}
-        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 border-t border-white/15 pt-2">
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 border-t border-stone-rule pt-2">
           {activeDetail.links.map(([name, href]) => (
             <a key={href + name} href={href}>
               {name} →

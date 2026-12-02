@@ -3,7 +3,6 @@ import { trackMicroConversion } from "../lib/analytics";
 import "../components/advisory-heroes.css";
 import { Helmet } from "react-helmet-async";
 import { JsonLd } from "../components/SEO/JsonLd";
-import { AuroraBackground } from "../components/AuroraBackground";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
@@ -14,8 +13,6 @@ import { SpainPartnerPortal } from "../components/SpainPartnerPortal";
 import { RealtorAssociationVideoHub } from "../components/RealtorAssociationVideoHub";
 import { UrgCorporateShowcase } from "../components/UrgCorporateShowcase";
 import { Tilt3D } from "../components/Tilt3D";
-import { HeroVideoBackdrop } from "../components/heroes/HeroVideoBackdrop";
-import { BuyerSearchPanel } from "../components/heroes/BuyerSearchPanel";
 import {
   ArrowRight,
   BadgeCheck,
@@ -28,14 +25,12 @@ import {
   Home,
   Landmark,
   Plane,
-  Search,
   Sun,
   Trophy,
   Waves,
 } from "lucide-react";
 import { CONTACT } from "../constants";
 import { FloridaBuyerJourney } from "../components/FloridaBuyerJourney";
-import { HouseBotHero } from "../components/housebot/HouseBotHero";
 
 // Condensed from "Top 20 Reasons to Buy & Live in Miami" — Miami and South
 // Florida REALTORS® (MiamiRealtors.com). Keep claims attributed; no guarantees.
@@ -99,20 +94,20 @@ const WHY_FLORIDA = [
 const UNDERWRITING_PILLARS = [
   {
     id: "underwrite",
-    label: "01 · Property Underwriting",
-    title: "Comps, HOA Reserves & Insurability",
-    summary: "Every target residence is evaluated against closed MLS comparables, condo reserve studies, roof/wind mitigation, and flood parameters before an offer is drafted.",
+    label: "Property underwriting",
+    title: "Comps, HOA reserves, and insurability",
+    summary: "Every target residence is evaluated against closed MLS comparables, condo reserve studies, roof mitigation, and flood parameters before drafting an offer.",
     bullets: [
       "Closed-sale price-per-sq-ft verification",
-      "Condo milestone & reserve budget review",
-      "Roof age, impact glass & insurance context",
+      "Condo milestone and reserve budget review",
+      "Roof age, impact glass, and insurance context",
     ],
   },
   {
     id: "network",
-    label: "02 · 3,500+ Agent Footprint",
-    title: "Statewide Brokerage Reach",
-    summary: `Backed by ${CONTACT.stats.urgAgents} licensed agents across the ${CONTACT.stats.urgOfficeNetwork} (19 Florida office locations) for direct agent-to-agent intelligence.`,
+    label: "Brokerage reach",
+    title: "Statewide agent-to-agent coordination",
+    summary: `Backed by ${CONTACT.stats.urgAgents} licensed agents across the ${CONTACT.stats.urgOfficeNetwork} (19 Florida office locations) for direct listing-agent intelligence.`,
     bullets: [
       `${CONTACT.stats.urgAgents} agents · 19 Florida office locations`,
       "Direct listing-agent relationship coordination",
@@ -121,13 +116,13 @@ const UNDERWRITING_PILLARS = [
   },
   {
     id: "execution",
-    label: "03 · Contract & Escrow Protection",
-    title: "Bilingual Negotiation Through Closing",
-    summary: "25 years of structuring contingencies, inspection remedies, appraisal defenses, and remote international closings in English and Spanish.",
+    label: "Contract defense",
+    title: "Bilingual negotiation through closing",
+    summary: "Twenty-five years structuring contingencies, inspection remedies, appraisal defenses, and remote international closings in English and Spanish.",
     bullets: [
-      "Inspection & appraisal contingency defense",
+      "Inspection and appraisal contingency defense",
       "Bilingual English / Spanish transaction desk",
-      "Title, lender & escrow milestone tracking",
+      "Title, lender, and escrow milestone tracking",
     ],
   },
 ] as const;
@@ -247,25 +242,33 @@ export default function BuyersPage() {
         }}
       />
 
-      <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-28 lg:pb-0">
+      <main id="main-content" className="min-h-screen bg-limestone pb-28 lg:pb-0">
         <Navbar />
 
-        {/* Section 1: Executive Buyer Representation Hero */}
-        <section className="advisory-hero advisory-hero--video" aria-labelledby="buyer-hero-heading">
-          <HeroVideoBackdrop name="buyers" />
-          <div className="advisory-hero-inner">
+        {/* Section 1: Sunlit Architectural Buyer Hero */}
+        <section className="advisory-hero" aria-labelledby="buyer-hero-heading">
+          <img
+            src="/images/buyers-architecture.webp"
+            alt=""
+            aria-hidden="true"
+            width={1600}
+            height={1067}
+            fetchPriority="high"
+            decoding="async"
+            className="advisory-hero-backdrop"
+          />
+          <div className="advisory-hero-inner advisory-hero-inner--single">
             <div>
-              <p className="advisory-eyebrow">South Florida · Buyer representation</p>
               <h1 id="buyer-hero-heading">
-                Every South Florida MLS listing. One team negotiating for you.
+                Every South Florida MLS listing, with one team negotiating for you.
               </h1>
               <p className="advisory-summary">
-                Twenty-five years guiding buyers across South Florida, backed by {CONTACT.stats.urgAgents} United Realty Group agents in {CONTACT.stats.urgFloridaOfficeCount} Florida office locations.
+                Twenty-five years guiding buyers across Miami-Dade, Broward, and Palm Beach with {CONTACT.stats.urgAgents} United Realty Group agents in {CONTACT.stats.urgFloridaOfficeCount} Florida office locations.
               </p>
               <div className="advisory-actions">
                 <a
                   href="#buyer-mandate"
-                  className="advisory-primary"
+                  className="editorial-btn-primary"
                   onClick={() =>
                     trackMicroConversion("hp_cta_click", {
                       type: "buyer_consultation",
@@ -274,38 +277,13 @@ export default function BuyersPage() {
                   }
                 >
                   Request a Private Buyer Consultation
-                </a>
-                <a
-                  href="#search"
-                  className="advisory-secondary"
-                  onClick={() =>
-                    trackMicroConversion("hp_cta_click", {
-                      type: "search_mls_hero",
-                      location: "buyers_hero",
-                    })
-                  }
-                >
-                  <Search size={15} className="mr-1.5 inline" /> Search Live MLS
-                </a>
-                <a
-                  href="/markets"
-                  className="advisory-secondary"
-                  onClick={() =>
-                    trackMicroConversion("hp_cta_click", {
-                      type: "explore_markets",
-                      location: "buyers_hero",
-                    })
-                  }
-                >
-                  Explore South Florida Markets
+                  <ArrowRight size={17} aria-hidden="true" />
                 </a>
               </div>
               <p className="advisory-note">
-                Florida licensed since 2001 · United Realty Group · English / Spanish
+                Florida licensed since 2001 · SL705771 · United Realty Group · English / Spanish
               </p>
-              <HouseBotHero variant="buyers" />
             </div>
-            <BuyerSearchPanel />
           </div>
         </section>
 
@@ -313,84 +291,65 @@ export default function BuyersPage() {
         <ListingsBrowser
           compact
           heading="Search Live Miami & South Florida MLS Inventory"
-          subtitle="Filter active and pending residences across Weston, Coral Gables, Brickell, Fort Lauderdale, Aventura, and Boca Raton — or click any property card to inspect the interactive gallery."
+          subtitle="Filter active and pending residences across Weston, Coral Gables, Brickell, Fort Lauderdale, Aventura, and Boca Raton."
         />
 
         {/* Section 2: Six-Stage Acquisition Mandate */}
         <FloridaBuyerJourney />
 
-        {/* MIAMI REALTORS® + RWorld Video Hub (Only a REALTOR® · Buyer Advocacy) */}
+        {/* MIAMI REALTORS® + RWorld Video Hub */}
         <RealtorAssociationVideoHub variant="buyers" />
 
-        {/* Section 3: Interactive Buyer Underwriting & Specialized Desks */}
-        <section className="border-t border-hairline bg-white py-16 md:py-24">
+        {/* Section 3: Sunlit Interactive Buyer Underwriting & Specialized Desks */}
+        <section className="border-t border-stone-rule bg-alabaster py-16 md:py-24">
           <div className="mx-auto max-w-6xl px-6">
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-              {/* Left Column: Interactive 3-Pillar Buyer Underwriting Deck (7 cols) */}
+            <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                  The Network Behind Your Purchase
-                </p>
-                <h2 className="mt-3 font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
-                  One agent negotiates for you.{" "}
-                  <span className="font-light italic text-gold-ink">
-                    {CONTACT.stats.urgAgents} stand behind him.
-                  </span>
+                <h2 className="editorial-section-title">
+                  One advisor negotiates for you. {CONTACT.stats.urgAgents} stand behind him.
                 </h2>
+                <p className="mt-4 editorial-body">
+                  Every acquisition begins with comparable sales verification, reserve and insurance underwriting, and disciplined contract structure.
+                </p>
 
-                {/* Interactive Pillar Tabs */}
                 <div
                   role="tablist"
                   aria-label="Buyer representation pillars"
-                  className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-3"
+                  className="editorial-tab-rail mt-7"
                 >
-                  {UNDERWRITING_PILLARS.map((pillar, idx) => {
-                    const selected = activePillar === idx;
-                    return (
-                      <button
-                        key={pillar.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={selected}
-                        onClick={() => setActivePillar(idx)}
-                        className={`rounded-lg border px-3.5 py-3 text-left transition-all ${
-                          selected
-                            ? "border-gold bg-navy-deep text-white shadow-md"
-                            : "border-bone bg-ivory/70 text-navy-deep hover:border-gold/60"
-                        }`}
-                      >
-                        <span className={`block font-mono text-xs uppercase tracking-[0.12em] ${selected ? "text-gold" : "text-gold-ink"}`}>
-                          {pillar.label}
-                        </span>
-                        <span className="mt-1 block font-serif text-sm leading-snug">
-                          {pillar.title}
-                        </span>
-                      </button>
-                    );
-                  })}
+                  {UNDERWRITING_PILLARS.map((pillar, idx) => (
+                    <button
+                      key={pillar.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={activePillar === idx}
+                      onClick={() => setActivePillar(idx)}
+                      className="editorial-tab"
+                    >
+                      {pillar.label}
+                    </button>
+                  ))}
                 </div>
 
-                {/* Active Pillar Detail Card */}
-                <div className="mt-3 rounded-xl border border-gold/35 bg-navy-deep p-6 text-white shadow-lg">
-                  <p className="font-serif text-xl text-gold">{currentPillar.title}</p>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-white/85">
+                <div className="mt-5 rounded-md border border-stone-rule bg-limestone p-6 md:p-7">
+                  <h3 className="font-serif text-2xl text-ink">{currentPillar.title}</h3>
+                  <p className="mt-3 editorial-body">
                     {currentPillar.summary}
                   </p>
-                  <div className="mt-4 grid gap-2 sm:grid-cols-3">
+                  <ul className="mt-5 space-y-2.5 border-t border-stone-rule pt-5">
                     {currentPillar.bullets.map((b) => (
-                      <div key={b} className="flex items-start gap-2 rounded-lg border border-white/10 bg-white/[0.04] p-2.5">
-                        <Check size={13} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
-                        <span className="font-sans text-xs leading-snug text-white/90">{b}</span>
-                      </div>
+                      <li key={b} className="flex items-start gap-2.5 font-sans text-base text-ink">
+                        <Check size={16} className="mt-1 shrink-0 text-bronze" aria-hidden="true" />
+                        <span>{b}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               </div>
 
-              {/* Right Column: Editorial Portrait Card (5 cols) */}
               <div className="lg:col-span-5">
-                <Tilt3D maxTilt={4}>
-                  <figure className="overflow-hidden rounded-xl border border-bone bg-navy-deep shadow-[0_20px_50px_rgba(11,30,63,0.14)]">
+                <Tilt3D maxTilt={3.5}>
+                  <figure className="overflow-hidden rounded-md border border-stone-rule bg-limestone shadow-[0_18px_44px_rgba(18,27,40,0.08)]">
                     <div className="aspect-[4/3] overflow-hidden">
                       <img
                         src="/images/carlos-waterfront-editorial-20261012.jpg"
@@ -402,15 +361,12 @@ export default function BuyersPage() {
                         className="h-full w-full object-cover object-[center_42%]"
                       />
                     </div>
-                    <figcaption className="border-t border-white/10 bg-navy-deep px-6 py-5">
-                      <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                        {CONTACT.licenseDisplay}
-                      </p>
-                      <p className="mt-1 font-serif text-lg text-white">
+                    <figcaption className="border-t border-stone-rule bg-alabaster px-6 py-5">
+                      <p className="font-serif text-lg text-ink">
                         25 Years of South Florida Acquisition &amp; Contract Negotiation
                       </p>
-                      <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-white/65">
-                        United Realty Group · {CONTACT.stats.urgAgents} Agents · 19 Florida Office Locations
+                      <p className="mt-1.5 editorial-meta">
+                        {CONTACT.licenseDisplay} · United Realty Group · {CONTACT.stats.urgAgents} Agents · 19 Florida Office Locations
                       </p>
                     </figcaption>
                   </figure>
@@ -418,100 +374,74 @@ export default function BuyersPage() {
               </div>
             </div>
 
-            {/* Specialized Buyer Advisory Desks — Compact 3-Card Row */}
-            <div className="mt-14 border-t border-hairline pt-12">
-              <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                    Specialized Buyer Desks
-                  </p>
-                  <h3 className="mt-1.5 font-serif text-2xl text-navy-deep md:text-3xl">
-                    New Developments, Cross-Border &amp; Local Programs
-                  </h3>
-                </div>
+            {/* Specialized Buyer Advisory Desks */}
+            <div className="mt-16 border-t border-stone-rule pt-14">
+              <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+                <h2 className="editorial-section-title">
+                  New developments, cross-border, and local programs
+                </h2>
                 <a
                   href="/listings"
-                  className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink transition-colors hover:text-navy-deep"
+                  className="font-sans text-sm font-semibold text-bronze underline underline-offset-4 transition-colors duration-200 hover:text-ink"
                 >
-                  Browse Active MLS Opportunities →
+                  Browse active MLS opportunities →
                 </a>
               </div>
 
-              <div className="grid gap-5 md:grid-cols-3">
-                <Tilt3D maxTilt={4} className="h-full">
-                  <div className="flex h-full flex-col justify-between rounded-xl border border-bone bg-ivory p-6 transition-all duration-300 hover:border-gold hover:shadow-md">
-                    <div>
-                      <div className="flex items-center gap-2 text-gold-ink">
-                        <Building2 size={17} />
-                        <span className="font-mono text-xs uppercase tracking-[0.12em]">
-                          Pre-Construction · NEO Portal
-                        </span>
-                      </div>
-                      <h4 className="mt-3 font-serif text-xl text-navy-deep">
-                        South Florida New Developments
-                      </h4>
-                      <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/75">
-                        Independent buyer representation on developer contracts, staged deposit schedules, and delivery timelines.
-                      </p>
-                    </div>
-                    <a
-                      href="/new-construction"
-                      className="mt-5 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-navy-deep underline decoration-gold underline-offset-4 hover:text-gold-ink"
-                    >
-                      Open Pre-Construction Feed <ArrowRight size={13} />
-                    </a>
+              <div className="grid gap-6 md:grid-cols-3">
+                <div className="editorial-surface editorial-surface-interactive flex flex-col justify-between rounded-md p-6">
+                  <div>
+                    <Building2 size={20} className="text-bronze" aria-hidden="true" />
+                    <h3 className="mt-4 font-serif text-xl text-ink">
+                      South Florida New Developments
+                    </h3>
+                    <p className="mt-2.5 font-sans text-base leading-relaxed text-ink-muted">
+                      Independent buyer representation on developer contracts, staged deposit schedules, and delivery timelines.
+                    </p>
                   </div>
-                </Tilt3D>
+                  <a
+                    href="/new-construction"
+                    className="mt-6 inline-flex items-center gap-2 font-sans text-sm font-semibold text-bronze transition-colors duration-200 hover:text-ink"
+                  >
+                    Open pre-construction feed <ArrowRight size={14} />
+                  </a>
+                </div>
 
-                <Tilt3D maxTilt={4} className="h-full">
-                  <div className="flex h-full flex-col justify-between rounded-xl border border-bone bg-ivory p-6 transition-all duration-300 hover:border-gold hover:shadow-md">
-                    <div>
-                      <div className="flex items-center gap-2 text-gold-ink">
-                        <Globe2 size={17} />
-                        <span className="font-mono text-xs uppercase tracking-[0.12em]">
-                          Cross-Border &amp; Spain Desk
-                        </span>
-                      </div>
-                      <h4 className="mt-3 font-serif text-xl text-navy-deep">
-                        International &amp; Spain Introductions
-                      </h4>
-                      <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/75">
-                        Bilingual acquisition support in Florida plus formal introductions to GILMAR Consulting Inmobiliario in Spain.
-                      </p>
-                    </div>
-                    <a
-                      href="#gilmar-global-desk"
-                      className="mt-5 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-navy-deep underline decoration-gold underline-offset-4 hover:text-gold-ink"
-                    >
-                      Explore GILMAR Portfolio <ArrowRight size={13} />
-                    </a>
+                <div className="editorial-surface editorial-surface-interactive flex flex-col justify-between rounded-md p-6">
+                  <div>
+                    <Globe2 size={20} className="text-bronze" aria-hidden="true" />
+                    <h3 className="mt-4 font-serif text-xl text-ink">
+                      International &amp; Spain Introductions
+                    </h3>
+                    <p className="mt-2.5 font-sans text-base leading-relaxed text-ink-muted">
+                      Bilingual acquisition support in Florida plus formal introductions to GILMAR Consulting Inmobiliario in Spain.
+                    </p>
                   </div>
-                </Tilt3D>
+                  <a
+                    href="#gilmar-global-desk"
+                    className="mt-6 inline-flex items-center gap-2 font-sans text-sm font-semibold text-bronze transition-colors duration-200 hover:text-ink"
+                  >
+                    Explore GILMAR portfolio <ArrowRight size={14} />
+                  </a>
+                </div>
 
-                <Tilt3D maxTilt={4} className="h-full">
-                  <div className="flex h-full flex-col justify-between rounded-xl border border-bone bg-ivory p-6 transition-all duration-300 hover:border-gold hover:shadow-md">
-                    <div>
-                      <div className="flex items-center gap-2 text-gold-ink">
-                        <Home size={17} />
-                        <span className="font-mono text-xs uppercase tracking-[0.12em]">
-                          Weston Buyer Resource
-                        </span>
-                      </div>
-                      <h4 className="mt-3 font-serif text-xl text-navy-deep">
-                        Weston Purchase Assistance Guide
-                      </h4>
-                      <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/75">
-                        City of Weston program guide (up to $120,000 for eligible primary-residence buyers, subject to municipal rules).
-                      </p>
-                    </div>
-                    <a
-                      href="/journal/weston-homebuyer-purchase-assistance-2026"
-                      className="mt-5 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-navy-deep underline decoration-gold underline-offset-4 hover:text-gold-ink"
-                    >
-                      Read Weston Housing Guide <ArrowRight size={13} />
-                    </a>
+                <div className="editorial-surface editorial-surface-interactive flex flex-col justify-between rounded-md p-6">
+                  <div>
+                    <Home size={20} className="text-bronze" aria-hidden="true" />
+                    <h3 className="mt-4 font-serif text-xl text-ink">
+                      Weston Purchase Assistance Guide
+                    </h3>
+                    <p className="mt-2.5 font-sans text-base leading-relaxed text-ink-muted">
+                      City of Weston program guide (up to $120,000 for eligible primary-residence buyers, subject to municipal rules).
+                    </p>
                   </div>
-                </Tilt3D>
+                  <a
+                    href="/journal/weston-homebuyer-purchase-assistance-2026"
+                    className="mt-6 inline-flex items-center gap-2 font-sans text-sm font-semibold text-bronze transition-colors duration-200 hover:text-ink"
+                  >
+                    Read Weston housing guide <ArrowRight size={14} />
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -523,109 +453,89 @@ export default function BuyersPage() {
         {/* GILMAR × United Realty Group Spain Acquisition Desk */}
         <SpainPartnerPortal variant="buyers" />
 
-        {/* Section 4: Interactive 3-Lens Regional Fundamentals Explorer (Replaces 9-Card Wall) */}
-        <section className="relative overflow-hidden bg-navy-deep py-16 md:py-24">
-          <AuroraBackground variant="subtle" />
-          <div className="relative z-10 mx-auto max-w-6xl px-6">
+        {/* Section 4: Sunlit 3-Lens Regional Fundamentals Explorer */}
+        <section className="border-t border-stone-rule bg-travertine py-16 md:py-24">
+          <div className="mx-auto max-w-6xl px-6">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end mb-10">
               <div className="max-w-xl">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                  Market Fundamentals · Moving to Florida
-                </p>
-                <h2 className="mt-3 font-serif text-3xl leading-tight text-white md:text-4xl">
-                  Why buyers keep choosing South Florida.
+                <h2 className="editorial-section-title">
+                  Why buyers keep choosing South Florida
                 </h2>
               </div>
 
-              {/* Interactive 3-Category Filter */}
-              <div className="inline-flex flex-wrap rounded-xl border border-white/15 bg-white/[0.04] p-1" role="tablist" aria-label="South Florida demand drivers">
+              <div className="editorial-tab-rail" role="tablist" aria-label="South Florida demand drivers">
                 {[
-                  { id: "wealth", label: "Tax & Business" },
-                  { id: "connectivity", label: "Global & Coastal" },
-                  { id: "lifestyle", label: "Schools & Lifestyle" },
-                ].map((tab) => {
-                  const selected = driverCategory === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      onClick={() => setDriverCategory(tab.id as "wealth" | "connectivity" | "lifestyle")}
-                      className={`rounded-lg px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] transition-all ${
-                        selected
-                          ? "bg-gold text-navy-deep font-bold shadow"
-                          : "text-white/75 hover:text-white"
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
+                  { id: "wealth", label: "Tax & business" },
+                  { id: "connectivity", label: "Global & coastal" },
+                  { id: "lifestyle", label: "Schools & lifestyle" },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={driverCategory === tab.id}
+                    onClick={() => setDriverCategory(tab.id as "wealth" | "connectivity" | "lifestyle")}
+                    className="editorial-tab"
+                  >
+                    {tab.label}
+                  </button>
+                ))}
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-3">
               {WHY_FLORIDA.map((r) => {
                 const visible = r.category === driverCategory;
                 return (
                   <div key={r.title} hidden={!visible}>
-                    <Tilt3D maxTilt={4} className="h-full">
-                      <div className="h-full rounded-xl border border-white/12 bg-navy-deep/95 p-6 transition-colors hover:border-gold/40">
-                        <r.icon size={20} className="text-gold" />
-                        <h3 className="mt-4 font-serif text-lg leading-snug text-white">{r.title}</h3>
-                        <p className="mt-2 font-sans text-xs leading-relaxed text-white/75">
-                          {r.desc}
-                        </p>
-                      </div>
-                    </Tilt3D>
+                    <div className="editorial-surface editorial-surface-interactive h-full rounded-md p-6">
+                      <r.icon size={20} className="text-bronze" aria-hidden="true" />
+                      <h3 className="mt-4 font-serif text-xl leading-snug text-ink">{r.title}</h3>
+                      <p className="mt-2.5 font-sans text-base leading-relaxed text-ink-muted">
+                        {r.desc}
+                      </p>
+                    </div>
                   </div>
                 );
               })}
             </div>
 
-            <p className="mt-6 font-mono text-xs uppercase tracking-[0.12em] text-white/65">
-              Source: Miami and South Florida REALTORS® — "Top 20 Reasons to Buy &amp; Live in Miami" (MiamiRealtors.com)
+            <p className="mt-6 editorial-meta">
+              Source: Miami and South Florida REALTORS®, &ldquo;Top 20 Reasons to Buy &amp; Live in Miami&rdquo; (MiamiRealtors.com).
             </p>
           </div>
         </section>
 
         {/* Section 5: Confidential Buyer Mandate Form & Buyer FAQ */}
-        <section id="buyer-mandate" className="scroll-mt-24 bg-ivory py-20 md:py-28">
+        <section id="buyer-mandate" className="scroll-mt-24 border-t border-stone-rule bg-limestone py-16 md:py-24">
           <div className="mx-auto max-w-4xl px-6">
             <div className="mb-10 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                Confidential Buyer Desk
-              </p>
-              <h2 className="mt-3 font-serif text-3xl text-navy-deep md:text-4xl">
-                Define Your South Florida Acquisition Brief
+              <h2 className="editorial-section-title">
+                Define your South Florida acquisition brief
               </h2>
-              <p className="mx-auto mt-3 max-w-xl font-sans text-sm leading-relaxed text-navy/70">
+              <p className="mx-auto mt-3 editorial-body text-center">
                 Share your target neighborhoods, budget, and timeline. Our team reviews every mandate from the Weston office.
               </p>
             </div>
 
-            <div className="shadow-[0_20px_50px_rgba(11,30,63,0.08)]">
+            <div className="rounded-lg border border-stone-rule bg-white p-2 shadow-[0_18px_44px_rgba(18,27,40,0.06)]">
               <BuyerMandateForm />
             </div>
 
-            <div className="mt-5 flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
-              <BadgeCheck size={14} className="text-gold" />
-              Confidential · {CONTACT.licenseDisplay} · United Realty Group · Equal Housing Opportunity
+            <div className="mt-6 flex items-center justify-center gap-2 font-sans text-sm text-ink-muted">
+              <BadgeCheck size={15} className="text-bronze shrink-0" />
+              <span>Confidential · {CONTACT.licenseDisplay} · United Realty Group · Equal Housing Opportunity</span>
             </div>
 
-            {/* Visible Buyer FAQ Accordion (100% Parity with FAQPage JSON-LD) */}
-            <div className="mt-20 border-t border-bone pt-16">
+            {/* Visible Buyer FAQ Accordion */}
+            <div className="mt-16 border-t border-stone-rule pt-14">
               <div className="text-center">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                  Buyer Representation FAQ
-                </p>
-                <h3 className="mt-3 font-serif text-2xl text-navy-deep md:text-3xl">
+                <h2 className="editorial-section-title">
                   Common questions about buying in South Florida
-                </h3>
+                </h2>
               </div>
 
-              <div className="mt-8 border border-bone bg-white px-6 py-2 md:px-10">
+              <div className="mt-8 rounded-md border border-stone-rule bg-white px-6 py-2 md:px-10">
                 <FaqAccordion faqs={BUYER_FAQS} tone="light" defaultOpen={0} />
               </div>
             </div>
