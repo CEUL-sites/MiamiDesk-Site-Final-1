@@ -215,13 +215,13 @@ export function CountyExplorer({
               onClick={() => select(countyIndex)}
               className="group"
             >
-              <span className="flex items-center justify-between font-serif text-base font-medium">
-                <span>{county.name}</span>
-                <span className="font-sans text-xs font-medium opacity-80 tabular-nums">
+              <span className="county-btn-title flex items-center justify-between gap-2 font-serif text-base font-medium">
+                <span>{county.name.replace(" County", "")}</span>
+                <span className="county-btn-count font-sans text-xs font-medium opacity-80 tabular-nums shrink-0">
                   {detail.citiesCount}
                 </span>
               </span>
-              <span className="mt-0.5 block font-sans text-xs opacity-80">
+              <span className="county-btn-sub mt-0.5 block font-sans text-xs opacity-80">
                 {detail.mapSubLabel}
               </span>
             </button>
