@@ -40,6 +40,11 @@ const SUNLIT_LIGHT_ROUTES = new Set([
   "/global-desk",
   "/contact",
   "/agents",
+  "/es",
+  "/es/vender",
+  "/es/comprar",
+  "/es/agentes",
+  "/es/spain-desk",
 ]);
 
 export function Navbar() {

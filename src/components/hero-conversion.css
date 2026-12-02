@@ -241,17 +241,17 @@
 .seller-hero-form .seller-form-address-summary { background: #e9e7df; color: #344853; border-color: #c7cdcf; }
 .seller-hero-form .seller-form-address-summary span, .seller-hero-form .seller-form-address-summary button { color: #344853; min-height: 36px; display: inline-flex; align-items: center; }
 /* High-contrast overrides for dark consultation card (#list-here) while keeping light-card consumers intact */
-#list-here .seller-hero-form .seller-form-progress { color: #d7bc8b; }
-#list-here .seller-hero-form .seller-form-address-label,
-#list-here .seller-hero-form .seller-form-field > span { color: #e4eaee; }
-#list-here .seller-hero-form label > span,
-#list-here .seller-hero-form .seller-form-microcopy,
-#list-here .seller-hero-form .seller-form-privacy { color: #c8d2da; }
-#list-here .seller-hero-form .seller-form-whatsapp { color: #d7bc8b; }
-#list-here .seller-hero-form [role=alert] { color: #fca5a5; }
-#list-here .seller-hero-form .seller-form-address-summary { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.18); color: #f5f2eb; }
-#list-here .seller-hero-form .seller-form-address-summary span { color: #fff; }
-#list-here .seller-hero-form .seller-form-address-summary button { color: #d7bc8b; }
+#list-here:not([data-surface="light"]) .seller-hero-form .seller-form-progress { color: #d7bc8b; }
+#list-here:not([data-surface="light"]) .seller-hero-form .seller-form-address-label,
+#list-here:not([data-surface="light"]) .seller-hero-form .seller-form-field > span { color: #e4eaee; }
+#list-here:not([data-surface="light"]) .seller-hero-form label > span,
+#list-here:not([data-surface="light"]) .seller-hero-form .seller-form-microcopy,
+#list-here:not([data-surface="light"]) .seller-hero-form .seller-form-privacy { color: #c8d2da; }
+#list-here:not([data-surface="light"]) .seller-hero-form .seller-form-whatsapp { color: #d7bc8b; }
+#list-here:not([data-surface="light"]) .seller-hero-form [role=alert] { color: #fca5a5; }
+#list-here:not([data-surface="light"]) .seller-hero-form .seller-form-address-summary { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.18); color: #f5f2eb; }
+#list-here:not([data-surface="light"]) .seller-hero-form .seller-form-address-summary span { color: #fff; }
+#list-here:not([data-surface="light"]) .seller-hero-form .seller-form-address-summary button { color: #d7bc8b; }
 .seller-hero :is(a, button, input, select, [role=tabpanel]):focus-visible,
 #list-here :is(a, button, input, select):focus-visible { outline: 2px solid var(--color-bronze, #8C6A36); outline-offset: 3px; }
 @keyframes seller-panel-reveal { from { opacity: .5; transform: translateY(4px); } to { opacity: 1; transform: none; } }
