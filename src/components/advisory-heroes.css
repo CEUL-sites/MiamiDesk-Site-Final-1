@@ -330,8 +330,11 @@
 }
 
 @media (max-width: 767px) {
+  .advisory-hero {
+    padding: 88px 20px 36px;
+  }
   .advisory-hero::before {
-    background: linear-gradient(180deg, rgba(248, 246, 241, 0.92) 0%, rgba(248, 246, 241, 0.88) 62%, rgba(248, 246, 241, 0.97) 100%);
+    background: linear-gradient(180deg, rgba(248, 246, 241, 0.82) 0%, rgba(248, 246, 241, 0.90) 52%, rgba(248, 246, 241, 0.97) 100%);
   }
   .advisory-hero .editorial-btn-primary {
     width: 100%;
@@ -339,6 +342,7 @@
   .county-explorer {
     grid-template-columns: 1fr;
     padding: 16px;
+    gap: 14px;
   }
   .county-explorer > div:first-child {
     display: none;
@@ -346,11 +350,31 @@
   .county-options {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    gap: 6px;
   }
   .county-options > p:first-child,
   .county-options > .advisory-note {
     grid-column: 1 / -1;
+  }
+  .county-options button {
+    padding: 10px 6px;
+    text-align: center;
+    min-height: 44px;
+  }
+  .county-options .county-btn-title {
+    justify-content: center;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .county-options .county-btn-count,
+  .county-options .county-btn-sub {
+    display: none;
+  }
+  .advisory-contact {
+    padding: 96px 20px 44px;
+  }
+  .advisory-contact-form {
+    padding: 20px 16px;
   }
 }
 

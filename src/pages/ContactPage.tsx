@@ -169,6 +169,11 @@ export default function ContactPage() {
                 <span>Florida licensed since 2001 · SL705771 · United Realty Group · English / Spanish</span>
               </p>
             </div>
+            <div className="mt-5 lg:hidden">
+              <a href="#listing-request" className="editorial-btn-primary w-full">
+                Open Private Inquiry Form ↓
+              </a>
+            </div>
 
             {/* Dynamic Intent Briefing Card on sunlit alabaster */}
             <div className="mt-6 rounded-md border border-stone-rule bg-alabaster p-5">

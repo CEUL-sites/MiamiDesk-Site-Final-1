@@ -187,7 +187,7 @@
     padding-top: 84px;
   }
   .seller-hero-scene::before {
-    background: linear-gradient(180deg, rgba(248, 246, 241, 0.92) 0%, rgba(248, 246, 241, 0.88) 60%, rgba(248, 246, 241, 0.96) 100%);
+    background: linear-gradient(180deg, rgba(248, 246, 241, 0.82) 0%, rgba(248, 246, 241, 0.90) 55%, rgba(248, 246, 241, 0.96) 100%);
   }
   .seller-hero-layout {
     padding: 28px 20px 36px;
@@ -197,6 +197,12 @@
   }
   .seller-hero-bar-form {
     grid-template-columns: 1fr;
+  }
+  .seller-hero-address-input {
+    padding: 12px 10px 12px 36px;
+  }
+  .seller-hero-input-icon {
+    left: 11px;
   }
   .seller-hero-address-submit {
     width: 100%;

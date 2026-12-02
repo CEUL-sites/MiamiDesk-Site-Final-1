@@ -81,7 +81,7 @@
     padding: 88px 20px 36px;
   }
   .agent-partner-hero::before {
-    background: linear-gradient(180deg, rgba(248, 246, 241, 0.92) 0%, rgba(248, 246, 241, 0.88) 62%, rgba(248, 246, 241, 0.97) 100%);
+    background: linear-gradient(180deg, rgba(248, 246, 241, 0.80) 0%, rgba(248, 246, 241, 0.89) 55%, rgba(248, 246, 241, 0.97) 100%);
   }
   .agent-partner-actions .editorial-btn-primary {
     width: 100%;
