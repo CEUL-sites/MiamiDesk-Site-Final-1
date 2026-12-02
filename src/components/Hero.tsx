@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { trackMicroConversion } from "../lib/analytics";
 import { loadGooglePlaces } from "../lib/googlePlaces";
@@ -44,6 +44,17 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
       },
       () => requestAnimationFrame(() => restoreManualAddressEntry(quickAddressRef.current, HERO_ADDRESS_PLACEHOLDER)),
     );
+  }
+
+  function startInquiry(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault();
+    const target = document.getElementById("list-here");
+    target?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start",
+    });
+    target?.querySelector<HTMLInputElement>('input[name="propertyAddress"]')?.focus({ preventScroll: true });
+    trackMicroConversion("hp_cta_click", { type: "seller_strategy", location: "hero_intro" });
   }
 
   function handleQuickAddress(event: FormEvent) {
@@ -94,41 +105,46 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
 
             {/* Anchored alabaster quick-intake bar */}
             <div className="seller-hero-bar" data-sticky-cta-guard>
-              <form onSubmit={handleQuickAddress} noValidate className="seller-hero-bar-form">
-                <label htmlFor="hero-quick-address" className="sr-only">
-                  Start with your property address
-                </label>
-                <div className="seller-hero-input-wrap">
-                  <MapPin size={18} className="seller-hero-input-icon" aria-hidden="true" />
-                  <input
-                    ref={quickAddressRef}
-                    id="hero-quick-address"
-                    name="heroPropertyAddress"
-                    type="text"
-                    value={quickAddress}
-                    onFocus={initQuickPlaces}
-                    onChange={(e) => {
-                      setQuickAddress(e.target.value);
-                      if (addressError) setAddressError("");
-                    }}
-                    placeholder={HERO_ADDRESS_PLACEHOLDER}
-                    autoComplete="street-address"
-                    aria-invalid={Boolean(addressError)}
-                    aria-describedby={addressError ? "hero-quick-address-error" : "hero-quick-address-next"}
-                    className="seller-hero-address-input"
-                  />
+              <form onSubmit={handleQuickAddress} noValidate>
+                <div className="seller-hero-bar-form">
+                  <label htmlFor="hero-quick-address" className="sr-only">
+                    Start with your property address
+                  </label>
+                  <div className="seller-hero-input-wrap">
+                    <MapPin size={18} className="seller-hero-input-icon" aria-hidden="true" />
+                    <input
+                      ref={quickAddressRef}
+                      id="hero-quick-address"
+                      name="heroPropertyAddress"
+                      type="text"
+                      value={quickAddress}
+                      onFocus={initQuickPlaces}
+                      onChange={(e) => {
+                        setQuickAddress(e.target.value);
+                        if (addressError) setAddressError("");
+                      }}
+                      placeholder={HERO_ADDRESS_PLACEHOLDER}
+                      autoComplete="street-address"
+                      aria-invalid={Boolean(addressError)}
+                      aria-describedby={addressError ? "hero-quick-address-error" : "hero-quick-address-next"}
+                      className="seller-hero-address-input"
+                    />
+                  </div>
+                  <button type="submit" className="seller-hero-address-submit">
+                    Request Seller Strategy <ArrowRight size={16} aria-hidden="true" />
+                  </button>
                 </div>
-                <button type="submit" className="seller-hero-address-submit">
-                  Request Seller Strategy <ArrowRight size={16} aria-hidden="true" />
-                </button>
+                {addressError && (
+                  <p id="hero-quick-address-error" role="alert" className="seller-hero-address-error">
+                    {addressError}
+                  </p>
+                )}
               </form>
-              {addressError && (
-                <p id="hero-quick-address-error" role="alert" className="seller-hero-address-error">
-                  {addressError}
-                </p>
-              )}
               <p id="hero-quick-address-next" className="seller-hero-address-next">
-                Confidential review · Licensed since 2001 · CLHMS · United Realty Group · English / Español
+                Confidential review · Licensed since 2001 · CLHMS · United Realty Group · English / Español ·{" "}
+                <a href="#list-here" onClick={startInquiry} className="seller-hero-global-link">
+                  Request a Private Seller Strategy
+                </a>
               </p>
             </div>
           </div>

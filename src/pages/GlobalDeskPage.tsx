@@ -75,6 +75,7 @@ const COPY = {
       ["Is exposure or a buyer guaranteed?", "No. Activation is subject to brokerage approval, platform rules, property eligibility, cooperation terms, and applicable compliance requirements."],
     ],
     compliance: "Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.",
+    agentHref: "/gilmar-spain",
     pageTitle: "Miami Global Desk | International Listing Activation",
     pageDescription: "Miami Global Desk activates selected international property for professional South Florida visibility and buyer-agent cooperation while the local listing mandate remains with the originating team.",
   },
@@ -130,6 +131,7 @@ const COPY = {
       ["¿Se garantiza exposición o comprador?", "No. La activación está sujeta a aprobación de corretaje, reglas de plataforma, elegibilidad del inmueble, términos de cooperación y requisitos de cumplimiento."],
     ],
     compliance: "Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.",
+    agentHref: "/gilmar-spain?lang=es",
     pageTitle: "Miami Global Desk | Activación Internacional de Propiedades",
     pageDescription: "Miami Global Desk activa propiedades internacionales seleccionadas para visibilidad profesional y cooperación con agentes compradores del sur de Florida, preservando el mandato local.",
   },
@@ -331,7 +333,7 @@ export default function GlobalDeskPage() {
         </section>
 
         {/* Interactive 3D Transatlantic Corridor: Madrid · Costa del Sol ↔ Miami MLS */}
-        <section className="border-b border-stone-rule bg-limestone px-6 py-16 md:py-24" aria-labelledby="corridor-3d-heading">
+        <section id="international-distribution" className="scroll-mt-24 border-b border-stone-rule bg-limestone px-6 py-16 md:py-24" aria-labelledby="corridor-3d-heading">
           <div className="mx-auto max-w-6xl">
             <div className="mb-10 max-w-2xl">
               <h2 id="corridor-3d-heading" className="editorial-section-title">
@@ -466,7 +468,8 @@ export default function GlobalDeskPage() {
         </section>
 
         {/* Interactive Bilateral Mandate Architecture — Sunlit Alabaster */}
-        <section id="mandate" data-sticky-cta-guard data-global-partnership className="border-t border-stone-rule bg-limestone px-6 py-16 md:py-24">
+        <section id="brokerage-partnership" data-sticky-cta-guard data-global-partnership className="scroll-mt-24 border-t border-stone-rule bg-limestone px-6 py-16 md:py-24">
+          <span id="mandate" className="sr-only" aria-hidden="true" />
           <div className="mx-auto max-w-6xl">
             <div className="grid items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-7">
