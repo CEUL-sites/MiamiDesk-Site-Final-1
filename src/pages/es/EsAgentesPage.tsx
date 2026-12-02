@@ -1,68 +1,88 @@
+import { useState } from "react";
 import { JsonLd } from "../../components/SEO/JsonLd";
 import { ReferralIntakeForm } from "../../components/forms/ReferralIntakeForm";
 import { Helmet } from "react-helmet-async";
-import { AssociationFilms } from "../../components/AssociationFilms";
 import { RealtorAssociationVideoHub } from "../../components/RealtorAssociationVideoHub";
-import { motion, type Variants } from "motion/react";
-import { BadgeCheck, Download, ExternalLink } from "lucide-react";
+import { ArrowRight, BadgeCheck, Check, Download, ExternalLink } from "lucide-react";
 import { Navbar } from "../../components/Navbar";
 import { Footer } from "../../components/Footer";
 import { MobileStickyCTA } from "../../components/MobileStickyCTA";
 import { MiamiRealtorsBadge } from "../../components/MiamiRealtorsBadge";
+import { FaqAccordion } from "../../components/FaqAccordion";
 import { CONTACT, LEAD_MAGNETS, ASSOCIATION_STATS } from "../../constants";
-import { HouseBotHero } from "../../components/housebot/HouseBotHero";
-
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-const containerVariants: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.11, delayChildren: 0.2 } },
-};
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.75, ease: EASE } },
-};
+import "../../components/agent-partner-hero.css";
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: "https://homesprofessional.com/",
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Español",
-      item: "https://homesprofessional.com/es",
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "Agentes",
-      item: "https://homesprofessional.com/es/agentes",
-    },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://homesprofessional.com/" },
+    { "@type": "ListItem", position: 2, name: "Español", item: "https://homesprofessional.com/es" },
+    { "@type": "ListItem", position: 3, name: "Agentes", item: "https://homesprofessional.com/es/agentes" },
   ],
 };
 
+const TRACKS = [
+  {
+    id: "vendedores",
+    label: "Referencias de vendedores",
+    title: "Referencias de vendedores para Miami y Sur de Florida",
+    summary:
+      "Vendedores en España o Latinoamérica con propiedades en Florida. El acuerdo de referral se firma por escrito antes de presentar al cliente.",
+    points: [
+      "Agencias españolas con clientes propietarios de activos en Florida",
+      "Agencias latinoamericanas con propietarios en Miami que desean vender",
+      "Promotores con unidades disponibles en desarrollos del Sur de Florida",
+      "Honorarios de referral documentados por escrito y abonados al cierre vía URG",
+    ],
+  },
+  {
+    id: "compradores",
+    label: "Referencias de compradores",
+    title: "Referencias de compradores e inversores internacionales",
+    summary:
+      "Familias en reubicación, profesionales e inversores que desean adquirir en Miami-Dade, Broward o Palm Beach con representación bilingüe completa.",
+    points: [
+      "Acceso completo al MLS de Miami and South Florida REALTORS®",
+      "Análisis de comparables cerrados, reservas de condominio y seguros",
+      "Comunicación directa con el agente de origen en cada hito del proceso",
+      "Protección contractual y coordinación de cierre a distancia",
+    ],
+  },
+] as const;
+
+const ES_AGENTS_FAQS = [
+  {
+    q: "¿Puede Carlos listar propiedades en España?",
+    a: "Carlos tiene licencia exclusivamente en Florida (SL705771), no en España. Actúa como principal licenciado en Florida para propiedades internacionales elegibles que se activan hacia el ecosistema de Miami, mientras la agencia local conserva el mandato y el cierre.",
+  },
+  {
+    q: "¿Qué sucede si el comprador que refiero no cierra?",
+    a: "El honorario de referral se abona al cierre según el acuerdo escrito firmado previamente. Si la transacción no se cierra, no se genera honorario.",
+  },
+  {
+    q: "¿Acepta referencias de propiedades fuera del Sur de Florida?",
+    a: "El área principal es Miami-Dade, Broward y Palm Beach. Para otras jurisdicciones de Florida, la coordinación se respalda en la red estatal de 19 ubicaciones de oficinas de United Realty Group.",
+  },
+  {
+    q: "¿En qué idiomas opera el equipo?",
+    a: "Inglés y español con fluidez nativa, coordinando operaciones en horarios de EE. UU. (EST), Europa (CET) y Latinoamérica.",
+  },
+] as const;
+
 export default function EsAgentesPage() {
+  const [activeTrack, setActiveTrack] = useState(0);
+  const currentTrack = TRACKS[activeTrack];
+
   return (
     <>
       <Helmet>
-        {/* TODO: native Madrid editor review */}
         <title>Red de Colaboradores · Carlos Uzcategui</title>
-        {/* TODO: native Madrid editor review */}
         <meta
           name="description"
           content="Colaboraciones bilaterales para agentes en España, Florida y Latinoamérica. Red de 93.000 agentes de Miami REALTORS®. Honorarios confirmados por escrito."
         />
-        <link
-          rel="canonical"
-          href="https://homesprofessional.com/es/agentes"
-        />
+        <link rel="canonical" href="https://homesprofessional.com/es/agentes" />
         <meta property="og:title" content="Red de Colaboradores · Carlos Uzcategui, REALTOR® · Licencia de Florida SL705771" />
         <meta property="og:description" content="Colaboraciones bilaterales para agentes y agencias en España, Florida y Latinoamérica. Acceso a la red de 93.000 agentes de Miami and South Florida REALTORS®." />
         <meta property="og:url" content="https://homesprofessional.com/es/agentes" />
@@ -72,699 +92,173 @@ export default function EsAgentesPage() {
         <meta name="twitter:title" content="Red de Colaboradores · Carlos Uzcategui · FL SL705771" />
         <meta name="twitter:description" content="Colaboraciones bilaterales para agentes en España, Florida y Latinoamérica. 93.000 agentes de Miami REALTORS®. Honorarios de referral confirmados." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
-        <link
-          rel="alternate"
-          hrefLang="x-default"
-          href="https://homesprofessional.com/agents"
-        />
-        <link
-          rel="alternate"
-          hrefLang="en"
-          href="https://homesprofessional.com/agents"
-        />
-        <link
-          rel="alternate"
-          hrefLang="es"
-          href="https://homesprofessional.com/es/agentes"
-        />
+        <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/agents" />
+        <link rel="alternate" hrefLang="en" href="https://homesprofessional.com/agents" />
+        <link rel="alternate" hrefLang="es" href="https://homesprofessional.com/es/agentes" />
       </Helmet>
       <JsonLd id="es-agentes-breadcrumb" data={breadcrumbJsonLd} />
 
-      <main id="main-content" className="min-h-screen bg-white-soft pb-20 lg:pb-0">
+      <main id="main-content" className="min-h-screen bg-limestone pb-28 lg:pb-0">
         <Navbar />
 
-        {/* ─── Hero ─────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-navy-deep py-16 md:py-20 text-center">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_10%_20%,rgba(11,30,63,0.95),rgba(6,17,31,1))]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_80%,rgba(176,141,87,0.07),transparent_50%)]" />
-
-          <div className="relative mx-auto max-w-4xl px-6">
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-            >
-              <motion.p
-                variants={itemVariants}
-                className="font-mono text-xs uppercase tracking-[0.12em] text-gold"
-              >
-                {/* TODO: native Madrid editor review */}
-                CARLOS UZCATEGUI · REALTOR® LICENCIADO EN FLORIDA · SL705771
-              </motion.p>
-
-              <motion.h1
-                variants={itemVariants}
-                className="mx-auto mt-6 max-w-4xl font-serif text-4xl leading-tight text-white md:text-6xl"
-              >
-                {/* TODO: native Madrid editor review */}
-                Su cliente en Miami.
-                <br />
-                {/* TODO: native Madrid editor review */}
-                Su honorario,{" "}
-                <em className="italic text-gold">protegido por acuerdo escrito.</em>
-              </motion.h1>
-
-              <motion.p
-                variants={itemVariants}
-                className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/55"
-              >
-                {/* TODO: native Madrid editor review */}
-                Una colaboración bilateral con un profesional licenciado en
-                Florida, activo en Miami y en Madrid. Sin intermediarios. Sin
-                ambigüedades. El acuerdo de referral se firma antes de presentar
-                el cliente.
-              </motion.p>
-
-              <motion.div
-                variants={itemVariants}
-                className="mt-8 flex flex-wrap items-center justify-center gap-4"
-              >
-                <a
-                  href="#referral-form"
-                  className="group inline-flex items-center gap-2 bg-gold px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90"
-                >
-                  {/* TODO: native Madrid editor review */}
+        {/* ─── Sunlit Architectural Agents Hero ─────────────────── */}
+        <section className="agent-partner-hero" aria-labelledby="es-agentes-heading">
+          <div className="agent-partner-art" aria-hidden="true">
+            <img
+              src="/images/urg-corporate-hq-aerial.jpg"
+              alt=""
+              width={1600}
+              height={1000}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </div>
+          <div className="agent-partner-layout">
+            <div className="agent-partner-copy">
+              <h1 id="es-agentes-heading">
+                Su cliente en Miami. Su honorario, protegido por acuerdo escrito.
+              </h1>
+              <p className="agent-partner-summary">
+                Colaboración bilateral directa con un profesional licenciado en Florida desde 2001. El acuerdo de referral se firma antes de presentar al cliente.
+              </p>
+              <div className="agent-partner-actions" data-sticky-cta-guard>
+                <a href="#referral-form" className="editorial-btn-primary">
                   Enviar una referencia de colaboración
+                  <ArrowRight size={17} aria-hidden="true" />
                 </a>
-                <a
-                  href={CONTACT.whatsappUS}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-white/20 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white"
-                >
-                  <ExternalLink size={13} />
-                  {/* TODO: native Madrid editor review */}
-                  WhatsApp USA +1 954-865-6622
-                </a>
-              </motion.div>
-              <HouseBotHero variant="agents" lang="es" className="justify-center" />
-              <AssociationFilms lang="es" location="es_agents_hero" />
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ─── Section 1 — La Propuesta Bilateral ───────────────── */}
-        <section className="bg-white py-20">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                {/* TODO: native Madrid editor review */}
-                EL MODELO DE COLABORACIÓN
-              </p>
-              <h2 className="mt-3 font-serif text-3xl text-navy-deep md:text-4xl">
-                {/* TODO: native Madrid editor review */}
-                Dos mercados. Un principal licenciado.{" "}
-                <em>Flujo bilateral.</em>
-              </h2>
-            </div>
-
-            <div className="mx-auto max-w-3xl space-y-5 text-center">
-              <p className="font-sans text-base leading-relaxed text-navy-deep/70">
-                {/* TODO: native Madrid editor review */}
-                Carlos opera simultáneamente en Greater Miami — REALTOR®
-                licenciado desde 2001 — y en Madrid, con presencia profesional
-                activa junto a agencias, promotores y propietarios.
-              </p>
-              <p className="font-sans text-base leading-relaxed text-navy-deep/70">
-                {/* TODO: native Madrid editor review */}
-                Esta doble presencia permite acuerdos de colaboración
-                genuinamente bilaterales en ambas direcciones.
-              </p>
-            </div>
-
-            <div className="mt-12 grid gap-6 md:grid-cols-2">
-              {/* Track A */}
-              <div className="rounded-none border border-gold/20 bg-navy-deep p-8">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                  {/* TODO: native Madrid editor review */}
-                  TRACK A — REFERENCIAS DE VENDEDORES PARA MIAMI
-                </p>
-                <p className="mt-4 font-sans text-sm leading-relaxed text-white/70">
-                  {/* TODO: native Madrid editor review */}
-                  Vendedores en España o Latinoamérica con activos en Miami, o
-                  clientes que desean listar en Florida. El acuerdo de referral
-                  se firma antes de presentar al cliente.
-                </p>
-                <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-gold/70">
-                  {/* TODO: native Madrid editor review */}
-                  Track A está diseñado para
-                </p>
-                <ul className="mt-3 space-y-2">
-                  <li className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gold" />
-                    <span className="font-sans text-sm text-white/65">
-                      {/* TODO: native Madrid editor review */}
-                      Agencias españolas con clientes propietarios de activos en
-                      Florida
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gold" />
-                    <span className="font-sans text-sm text-white/65">
-                      {/* TODO: native Madrid editor review */}
-                      Agencias latinoamericanas con propietarios en Miami que
-                      desean vender
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gold" />
-                    <span className="font-sans text-sm text-white/65">
-                      {/* TODO: native Madrid editor review */}
-                      Promotores con unidades restantes en desarrollos de Miami
-                    </span>
-                  </li>
-                </ul>
               </div>
-
-              {/* Track B */}
-              <div className="border border-gold/10 bg-navy/80 p-8">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                  {/* TODO: native Madrid editor review */}
-                  TRACK B — REFERENCIAS DE COMPRADORES E INVERSORES
-                </p>
-                <p className="mt-4 font-sans text-sm leading-relaxed text-white/70">
-                  {/* TODO: native Madrid editor review */}
-                  Compradores internacionales que desean adquirir en Miami —
-                  familias en reubicación, profesionales e
-                  inversores. Representación completa de comprador
-                  en Florida.
-                </p>
-                <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-gold/70">
-                  {/* TODO: native Madrid editor review */}
-                  Track B está diseñado para
-                </p>
-                <ul className="mt-3 space-y-2">
-                  <li className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gold" />
-                    <span className="font-sans text-sm text-white/65">
-                      {/* TODO: native Madrid editor review */}
-                      Agencias en Venezuela, Colombia, Argentina, México, Brasil,
-                      España
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gold" />
-                    <span className="font-sans text-sm text-white/65">
-                      {/* TODO: native Madrid editor review */}
-                      Asesores de family offices con clientes con mandatos de
-                      inversión en Florida
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gold" />
-                    <span className="font-sans text-sm text-white/65">
-                      {/* TODO: native Madrid editor review */}
-                      Abogados de inmigración y relocalización con clientes en
-                      proceso de establecimiento en EE.UU.
-                    </span>
-                  </li>
-                </ul>
-              </div>
+              <p className="agent-partner-credentials">
+                Carlos Uzcategui · Florida Licensed Realtor® SL705771 · United Realty Group · 93,000 miembros de la asociación
+              </p>
             </div>
           </div>
         </section>
 
-        {/* ── MIAMI REALTORS® + RWorld Video Hub (Español) ── */}
-        <RealtorAssociationVideoHub variant="agents" lang="es" />
-
-        {/* ─── Section 2 — Infraestructura de Distribución ─────── */}
-        <section className="bg-bone/40 py-20">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                {/* TODO: native Madrid editor review */}
-                LA INFRAESTRUCTURA DE DISTRIBUCIÓN
-              </p>
-              <h2 className="mt-3 font-serif text-3xl text-navy-deep md:text-4xl">
-                {/* TODO: native Madrid editor review */}
-                Cuando su cliente lista con Carlos, entra en la asociación
-                local de REALTORS® más grande{" "}
-                <em>del mundo.</em>
-              </h2>
-            </div>
-
-            <p className="mx-auto max-w-3xl text-center font-sans text-base leading-relaxed text-navy-deep/70">
-              {/* TODO: native Madrid editor review */}
-              Carlos es miembro de Miami and South Florida REALTORS® — la asociación
-              local de REALTORS® más grande del mundo tras la fusión de MIAMI
-              REALTORS® y RWorld — con 93.000
-              agentes miembro.
-            </p>
-
-            <div className="mt-12 grid grid-cols-2 gap-px bg-bone sm:grid-cols-4">
-              <div className="bg-white p-6 text-center">
-                <div className="font-serif text-3xl text-navy-deep">
-                  {ASSOCIATION_STATS.memberCount.toLocaleString("es-ES")}
-                </div>
-                <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold/70">
-                  {/* TODO: native Madrid editor review */}
-                  Agentes miembro
-                </div>
+        {/* ─── Modelo de Colaboración Bilateral (Sunlit Alabaster) ─ */}
+        <section className="border-t border-stone-rule bg-alabaster py-16 md:py-24">
+          <div className="mx-auto max-w-6xl px-6">
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end mb-10">
+              <div className="max-w-2xl">
+                <h2 className="editorial-section-title">
+                  Dos mercados. Un principal licenciado. Flujo bilateral.
+                </h2>
+                <p className="mt-3 editorial-body">
+                  Carlos opera en Greater Miami a través de United Realty Group y coordina colaboraciones profesionales con agencias y promotores en España y Latinoamérica.
+                </p>
               </div>
-              <div className="bg-white p-6 text-center">
-                <div className="font-serif text-3xl text-navy-deep">200+</div>
-                <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold/70">
-                  {/* TODO: native Madrid editor review */}
-                  Portales globales · 19 idiomas
-                </div>
-              </div>
-              <div className="bg-white p-6 text-center">
-                <div className="font-serif text-3xl text-navy-deep">
-                  {ASSOCIATION_STATS.usMls}
-                </div>
-                <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold/70">
-                  {/* TODO: native Madrid editor review */}
-                  MLSs en EE.UU. vía RPR
-                </div>
-              </div>
-              <div className="bg-white p-6 text-center">
-                <div className="font-serif text-3xl text-navy-deep">
-                  3.500+
-                </div>
-                <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold/70">
-                  Agentes URG · 19 sedes en Florida
-                </div>
-              </div>
-              <div className="bg-white p-6 text-center">
-                <div className="font-serif text-3xl text-navy-deep">437+</div>
-                <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold/70">
-                  {/* TODO: native Madrid editor review */}
-                  Acuerdos internacionales
-                </div>
-              </div>
-              <div className="bg-white p-6 text-center">
-                <div className="font-serif text-3xl text-navy-deep">
-                  {ASSOCIATION_STATS.mlsDataExchanges}
-                </div>
-                <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold/70">
-                  {/* TODO: native Madrid editor review */}
-                  Intercambios de datos MLS
-                </div>
+              <div className="editorial-tab-rail" role="tablist" aria-label="Rutas de colaboración">
+                {TRACKS.map((tr, idx) => (
+                  <button
+                    key={tr.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTrack === idx}
+                    onClick={() => setActiveTrack(idx)}
+                    className="editorial-tab"
+                  >
+                    {tr.label}
+                  </button>
+                ))}
               </div>
             </div>
 
-            <blockquote className="mx-auto mt-12 max-w-2xl border-l-4 border-gold pl-6">
-              <p className="font-serif text-xl italic text-navy-deep/80">
-                {/* TODO: native Madrid editor review */}
-                "Las características describen una propiedad. La distribución
-                determina su precio."
-              </p>
-            </blockquote>
-            <MiamiRealtorsBadge lang="es" variant="light" className="mt-12" />
-          </div>
-        </section>
-
-        {/* ─── Section 3 — Para Agencias Españolas ─────────────── */}
-        <section className="bg-navy-deep py-20">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                {/* TODO: native Madrid editor review */}
-                TRACK ESPAÑA
-              </p>
-              <h2 className="mx-auto mt-3 max-w-3xl font-serif text-3xl text-white md:text-4xl">
-                {/* TODO: native Madrid editor review */}
-                Su inventario en España, activado{" "}
-                <em className="italic text-gold">en el MLS de Miami.</em>
-              </h2>
-            </div>
-
-            <div className="mx-auto max-w-3xl space-y-5">
-              <p className="font-sans text-base leading-relaxed text-white/70">
-                {/* TODO: native Madrid editor review */}
-                Si representa a un promotor o propietario en España con activos
-                que dependen de compradores latinoamericanos o norteamericanos
-                para obtener el precio máximo, existe un mecanismo formal de
-                acceso institucional al mercado estadounidense.
-              </p>
-              <p className="font-sans text-base leading-relaxed text-white/70">
-                {/* TODO: native Madrid editor review */}
-                Carlos actúa como principal licenciado en Florida — el
-                profesional estadounidense legalmente requerido para listar en el
-                MLS de Miami. La representación local española permanece con la
-                agencia española.
-              </p>
-            </div>
-
-            <div className="mx-auto mt-12 max-w-3xl space-y-6">
-              {[
-                {
-                  number: "01",
-                  // TODO: native Madrid editor review
-                  title: "MANDATO",
-                  // TODO: native Madrid editor review
-                  description:
-                    "Revisión conjunta de documentación, precio y estructura de propiedad. Acuerdo de colaboración firmado antes de cualquier activación.",
-                },
-                {
-                  number: "02",
-                  // TODO: native Madrid editor review
-                  title: "PREPARACIÓN DEL LISTADO",
-                  // TODO: native Madrid editor review
-                  description:
-                    "Fotografía profesional si es necesaria, descripción de la propiedad en inglés, registro de datos en BeachesMLS/MIAMI MLS.",
-                },
-                {
-                  number: "03",
-                  // TODO: native Madrid editor review
-                  title: "ACTIVACIÓN EN LA RED AMERICANA",
-                  // TODO: native Madrid editor review
-                  description:
-                    "El listado aparece en 200+ portales globales en 19 idiomas, según elegibilidad de la propiedad, reglas del MLS y participación de cada plataforma. Contacto directo con agentes de South Florida con mandatos activos.",
-                },
-                {
-                  number: "04",
-                  // TODO: native Madrid editor review
-                  title: "REPORTING Y COORDINACIÓN",
-                  // TODO: native Madrid editor review
-                  description:
-                    "Informe periódico de campaña al principal español: impresiones, consultas, visitas de agentes, actividad de ofertas.",
-                },
-              ].map((step) => (
-                <div
-                  key={step.number}
-                  className="border-l-2 border-gold/30 pl-6"
-                >
-                  <div className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                    {step.number} · {step.title}
-                  </div>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-white/60">
-                    {step.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-12 text-center">
-              <a
-                href={CONTACT.whatsappUS}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-gold px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90"
-              >
-                <ExternalLink size={13} />
-                {/* TODO: native Madrid editor review */}
-                Solicitar conversación inicial · WhatsApp USA
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* ─── Section 4 — El Acuerdo de Referral ──────────────── */}
-        <section className="bg-white py-20">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                {/* TODO: native Madrid editor review */}
-                TÉRMINOS Y TRANSPARENCIA
-              </p>
-              <h2 className="mt-3 font-serif text-3xl text-navy-deep md:text-4xl">
-                {/* TODO: native Madrid editor review */}
-                El honorario de referral se acuerda{" "}
-                <em>por escrito, antes de presentar el cliente.</em>
-              </h2>
-            </div>
-
-            <div className="mx-auto max-w-3xl space-y-6">
-              {[
-                {
-                  number: "01",
-                  // TODO: native Madrid editor review
-                  text: "El agente colaborador identifica un cliente con mandato claro.",
-                },
-                {
-                  number: "02",
-                  // TODO: native Madrid editor review
-                  text: "Se firma acuerdo bilateral antes de cualquier presentación — honorario, mecanismo de pago, plazo de exclusividad.",
-                },
-                {
-                  number: "03",
-                  // TODO: native Madrid editor review
-                  text: "Carlos gestiona la representación en Florida. El agente mantiene su relación en el mercado de origen.",
-                },
-                {
-                  number: "04",
-                  // TODO: native Madrid editor review
-                  text: "El honorario se liquida al cierre desde el settlement statement, a través de United Realty Group — en cumplimiento de la normativa de Florida.",
-                },
-              ].map((item) => (
-                <div key={item.number} className="flex gap-5">
-                  <div className="flex-shrink-0 font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                    {item.number}
-                  </div>
-                  <p className="font-sans text-base leading-relaxed text-navy-deep/70">
-                    {item.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <p className="mx-auto mt-10 max-w-3xl font-sans text-sm leading-relaxed text-navy-deep/70">
-              {/* TODO: native Madrid editor review */}
-              Honorarios a agentes no licenciados en EE.UU. están sujetos a
-              Florida Statute §475 y normas de RESPA. El acuerdo especificará la
-              estructura legal aplicable.
-            </p>
-
-            <div className="mx-auto mt-10 max-w-3xl border-l-4 border-gold bg-navy-deep p-8">
-              <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-white">
-                {/* TODO: native Madrid editor review */}
-                LO QUE ESTE DESPACHO NO HACE
-              </h3>
-              <ul className="mt-5 space-y-3">
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-1 w-3 flex-shrink-0 bg-gold/60" />
-                  <span className="font-sans text-sm text-white/70">
-                    {/* TODO: native Madrid editor review */}
-                    No acepta referencias sin acuerdo escrito previo.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-1 w-3 flex-shrink-0 bg-gold/60" />
-                  <span className="font-sans text-sm text-white/70">
-                    {/* TODO: native Madrid editor review */}
-                    No trabaja con clientes compartidos sin claridad absoluta
-                    sobre quién representa a quién.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-1 w-3 flex-shrink-0 bg-gold/60" />
-                  <span className="font-sans text-sm text-white/70">
-                    {/* TODO: native Madrid editor review */}
-                    No opera fuera del cumplimiento estricto de la normativa de
-                    Florida y del Código Ético de la NAR.
-                  </span>
-                </li>
+            <div className="rounded-lg border border-stone-rule bg-limestone p-6 md:p-8">
+              <h3 className="font-serif text-2xl text-ink">{currentTrack.title}</h3>
+              <p className="mt-3 editorial-body">{currentTrack.summary}</p>
+              <ul className="mt-6 grid gap-3 border-t border-stone-rule pt-6 sm:grid-cols-2">
+                {currentTrack.points.map((pt) => (
+                  <li key={pt} className="flex items-start gap-2.5 font-sans text-base text-ink">
+                    <Check size={16} className="mt-1 shrink-0 text-bronze" aria-hidden="true" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
               </ul>
             </div>
-          </div>
-        </section>
 
-        {/* ─── Section 5 — Quién es Carlos ─────────────────────── */}
-        <section className="bg-bone/40 py-20">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                {/* TODO: native Madrid editor review */}
-                EL PRINCIPAL
-              </p>
-              <h2 className="mt-3 font-serif text-3xl text-navy-deep md:text-4xl">
-                {/* TODO: native Madrid editor review */}
-                25 años de transacciones en South Florida. Activo en Miami{" "}
-                <em>y en Madrid.</em>
-              </h2>
-            </div>
-
-            <div className="mx-auto max-w-3xl space-y-5 text-center">
-              <p className="font-sans text-base leading-relaxed text-navy-deep/70">
-                {/* TODO: native Madrid editor review */}
-                Carlos Uzcategui, REALTOR® · Licencia de Florida SL705771 desde 2001 —
-                25 años de transacciones. CLHMS y Certified Seller
-                Representative.
-              </p>
-              <p className="font-sans text-base leading-relaxed text-navy-deep/70">
-                {/* TODO: native Madrid editor review */}
-                Afiliado a United Realty Group — empresa de mayor volumen
-                transaccional en Florida, con más de 3.500 agentes y 20
-                oficinas.
-              </p>
-              <p className="font-sans text-base leading-relaxed text-navy-deep/70">
-                {/* TODO: native Madrid editor review */}
-                Miembro de Miami and South Florida REALTORS® — 93.000 miembros
-                tras la fusión de mayo de 2026. Presencia activa en Madrid de
-                forma simultánea.
-              </p>
-            </div>
-
-            <div className="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-2">
+            {/* Verified Network Proof Strip */}
+            <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
               {[
-                "CLHMS · CERTIFIED LUXURY HOME MARKETING SPECIALIST",
-                "REALTOR® · LICENCIA DE FLORIDA SL705771 · DESDE 2001",
-                "UNITED REALTY GROUP · Nº1 TRANSACCIONAL EN FLORIDA",
-                "MIAMI AND SOUTH FLORIDA REALTORS® · 93.000 MIEMBROS",
-              ].map((badge) => (
-                <div
-                  key={badge}
-                  className="flex items-center gap-3 border border-gold/30 px-5 py-4"
-                >
-                  <BadgeCheck size={14} className="flex-shrink-0 text-gold" />
-                  <span className="font-mono text-xs uppercase tracking-[0.12em] text-navy-deep/70">
-                    {badge}
-                  </span>
+                { value: ASSOCIATION_STATS.memberCount.toLocaleString("en-US"), label: "Miembros de la asociación" },
+                { value: `${ASSOCIATION_STATS.internationalAgreements}+`, label: "Acuerdos internacionales" },
+                { value: `${ASSOCIATION_STATS.globalWebsites}+`, label: "Portales globales (19 idiomas)" },
+                { value: CONTACT.stats.urgAgents, label: "Agentes URG · 19 ubicaciones en FL" },
+              ].map((s) => (
+                <div key={s.label} className="rounded-md border border-stone-rule bg-alabaster p-5 text-center">
+                  <p className="font-serif text-3xl text-ink tabular-nums">{s.value}</p>
+                  <p className="mt-1.5 font-sans text-sm text-ink-muted">{s.label}</p>
                 </div>
               ))}
             </div>
+            <MiamiRealtorsBadge lang="es" variant="light" className="mt-8" />
           </div>
         </section>
 
-        {/* ─── Section 6 — FAQ ──────────────────────────────────── */}
-        <section className="bg-white py-20">
+        {/* ─── MIAMI REALTORS® Video Hub ────────────────────────── */}
+        <RealtorAssociationVideoHub variant="agents" lang="es" />
+
+        {/* ─── FAQ para Agentes (Sunlit) ────────────────────────── */}
+        <section className="border-t border-stone-rule bg-limestone py-16 md:py-24">
           <div className="mx-auto max-w-4xl px-6">
-            <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                {/* TODO: native Madrid editor review */}
-                PREGUNTAS FRECUENTES
-              </p>
-              <h2 className="mt-3 font-serif text-3xl text-navy-deep">
-                {/* TODO: native Madrid editor review */}
-                Respuestas directas a las preguntas habituales de agentes
-                colaboradores.
-              </h2>
-            </div>
-
-            <div className="divide-y divide-bone">
-              {[
-                {
-                  // TODO: native Madrid editor review
-                  q: "¿Necesita mi cliente estar físicamente en Florida para comprar?",
-                  // TODO: native Madrid editor review
-                  a: "No. Las transacciones se pueden cerrar a distancia mediante poder notarial debidamente apostillado. Habitual en compradores latinoamericanos y europeos.",
-                },
-                {
-                  // TODO: native Madrid editor review
-                  q: "¿Cuál es el porcentaje de referral habitual?",
-                  // TODO: native Madrid editor review
-                  a: "El porcentaje es un término negociado y pactado por escrito en cada acuerdo. No existe una tarifa general publicada.",
-                },
-                {
-                  // TODO: native Madrid editor review
-                  q: "¿Puede Carlos listar propiedades en España?",
-                  // TODO: native Madrid editor review
-                  a: "Carlos está licenciado en Florida, no en España. Actúa como principal licenciado en Florida para propiedades españolas que se activan en el MLS de Miami — figura distinta y legalmente correcta.",
-                },
-                {
-                  // TODO: native Madrid editor review
-                  q: "¿Qué sucede si el comprador que refiero no cierra?",
-                  // TODO: native Madrid editor review
-                  a: "El honorario de referral se paga al cierre. Si la transacción no se cierra, no hay honorario. Práctica estándar en acuerdos de referral en EE.UU.",
-                },
-                {
-                  // TODO: native Madrid editor review
-                  q: "¿Acepta referencias de propiedades fuera de South Florida?",
-                  // TODO: native Madrid editor review
-                  a: "El área principal es Greater Miami y South Florida. Para otras jurisdicciones, puede coordinar la referencia con un agente de confianza en esa área.",
-                },
-                {
-                  // TODO: native Madrid editor review
-                  q: "¿En qué idiomas opera?",
-                  // TODO: native Madrid editor review
-                  a: "Inglés y español. Bilingüe con presencia profesional en mercados angloparlantes e hispanoparlantes.",
-                },
-              ].map((item, i) => (
-                <div key={i} className="py-6">
-                  <p className="font-sans text-base font-semibold text-navy-deep">
-                    {item.q}
-                  </p>
-                  <p className="mt-3 font-sans text-sm leading-relaxed text-navy-deep/60">
-                    {item.a}
-                  </p>
-                </div>
-              ))}
+            <h2 className="text-center editorial-section-title">
+              Preguntas frecuentes de agentes colaboradores
+            </h2>
+            <div className="mt-8 rounded-md border border-stone-rule bg-alabaster px-6 py-2 md:px-10">
+              <FaqAccordion faqs={ES_AGENTS_FAQS} tone="light" defaultOpen={0} />
             </div>
           </div>
         </section>
 
-        {/* ─── Section 7 — Form + CTA ───────────────────────────── */}
-        <section id="referral-form" className="bg-navy-deep py-14 md:py-20">
-          <div className="mx-auto max-w-3xl px-6">
+        {/* ─── Sunlit Referral Intake Desk ──────────────────────── */}
+        <section id="referral-form" className="scroll-mt-24 border-t border-stone-rule bg-travertine py-16 md:py-24">
+          <div className="mx-auto max-w-4xl px-6">
             <div className="mb-10 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                {/* TODO: native Madrid editor review */}
-                MESA DE AGENTES · COLABORACIÓN BILATERAL
-              </p>
-              <h2 className="mt-3 font-serif text-3xl text-white md:text-4xl">
-                {/* TODO: native Madrid editor review */}
+              <h2 className="editorial-section-title">
                 Envíe su primera referencia. La conversación empieza aquí.
               </h2>
-              <p className="mx-auto mt-5 max-w-xl font-sans text-base leading-relaxed text-white/55">
-                {/* TODO: native Madrid editor review */}
-                El proceso comienza con una conversación de 20 minutos para
-                confirmar el encaje del cliente, establecer los términos del
-                acuerdo de colaboración y acordar el plan de acción.
+              <p className="mx-auto mt-3 editorial-body text-center">
+                Confirmamos el encaje del cliente, documentamos por escrito los términos del acuerdo de colaboración y definimos el plan de acción.
               </p>
             </div>
 
-            <div className="border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
+            <div className="rounded-lg border border-stone-rule bg-alabaster p-5 shadow-[0_18px_44px_rgba(18,27,40,0.06)] sm:p-8">
               <ReferralIntakeForm language="es" />
             </div>
 
-            {/* Alternative CTAs */}
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <a
-                href={CONTACT.whatsappUS}
+                href={CONTACT.whatsappSpain}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-gold/40 px-6 py-3 font-mono text-xs uppercase tracking-[0.12em] text-gold transition-colors hover:bg-gold/10"
+                className="inline-flex items-center gap-2 rounded border border-stone-rule bg-alabaster px-6 py-3 font-sans text-sm font-semibold text-ink transition-colors duration-200 hover:border-bronze hover:text-bronze"
               >
-                <ExternalLink size={13} />
-                {/* TODO: native Madrid editor review */}
-                WhatsApp USA +1 954-865-6622
+                <ExternalLink size={14} className="text-bronze" />
+                WhatsApp España +34 646 85 30 78
               </a>
               <a
                 href={CONTACT.whatsappUS}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-white/20 px-6 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white"
+                className="inline-flex items-center gap-2 rounded border border-stone-rule bg-alabaster px-6 py-3 font-sans text-sm font-semibold text-ink transition-colors duration-200 hover:border-bronze hover:text-bronze"
               >
-                <ExternalLink size={13} />
-                {/* TODO: native Madrid editor review */}
-                WhatsApp EE.UU. +1 954-865-6622
+                <ExternalLink size={14} className="text-bronze" />
+                WhatsApp EE. UU. +1 954-865-6622
               </a>
-            </div>
-
-            {/* Spain activation PDF download */}
-            <div className="mt-8 border border-gold/25 bg-gold/5 p-6">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                {/* TODO: native Madrid editor review */}
-                Documento de referencia
-              </p>
-              <p className="mt-2 font-sans text-sm leading-relaxed text-white/70">
-                {LEAD_MAGNETS.spainActivation.description}
-              </p>
               <a
                 href={LEAD_MAGNETS.spainActivation.url}
                 download
-                className="mt-4 inline-flex items-center gap-2 border border-gold/40 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-gold transition-colors hover:bg-gold/10"
+                className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-bronze underline underline-offset-4 hover:text-ink"
               >
-                <Download size={13} />
-                {/* TODO: native Madrid editor review */}
-                Descargar metodología de activación MLS — PDF
+                <Download size={15} />
+                Descargar metodología MLS (PDF)
               </a>
+            </div>
+
+            <div className="mt-8 flex items-center justify-center gap-2 text-center editorial-meta">
+              <BadgeCheck size={15} className="shrink-0 text-bronze" />
+              <span>Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity</span>
             </div>
           </div>
         </section>
-
-        {/* ─── Footer Disclaimer ────────────────────────────────── */}
-        <div className="bg-navy-deep border-t border-white/5 py-8">
-          <div className="mx-auto max-w-4xl px-6 text-center">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              {/* TODO: native Madrid editor review */}
-              Carlos Uzcategui, REALTOR® · Licencia de Florida SL705771 · Afiliado a
-              United Realty Group · Miembro de Miami and South Florida
-              REALTORS® · Equal Housing Opportunity
-            </p>
-          </div>
-        </div>
 
         <Footer />
         <MobileStickyCTA />
