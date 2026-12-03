@@ -18,7 +18,7 @@ const PILLARS = [
     step: "02",
     title: "Distribution beyond the MLS",
     body:
-      "Into the Miami MLS that 93,000 agents search daily — then syndicated to major U.S. portals and 200+ international channels in 19 languages.",
+      "Into the MLS ecosystem of Miami and South Florida REALTORS® (93,000 members) — then syndicated to major U.S. portals and 200+ international channels in 19 languages.",
   },
   {
     icon: Radar,

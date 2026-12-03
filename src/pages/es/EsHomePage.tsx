@@ -173,7 +173,7 @@ export default function EsHomePage() {
                 {[
                   { text: "FL Licenciado REALTOR® Desde 2001 (25 Años)" },
                   { text: "CLHMS™ · Especialista Certificado en Lujo" },
-                  { text: "United Realty Group · 3,500+ Agentes · 19 Ubicaciones de Oficinas en Florida" },
+                  { text: "United Realty Group · 3.500+ Agentes · 19 Ubicaciones de Oficinas en Florida" },
                 ].map(({ text }) => (
                   <span
                     key={text}

@@ -211,7 +211,7 @@ export default function SellCoralGablesPage() {
                 {[
                   { label: "Pricing", text: "CMA built on current Miami MLS data — sold comps, active competition, expired listings, days on market by price band" },
                   { label: "Presentation", text: "Professional photography guidance, MLS narrative, and documentation package for buyer agents" },
-                  { label: "Distribution", text: "Miami MLS activation → 93,000 agents → eligible syndication → 200+ global portals in 19 languages" },
+                  { label: "Distribution", text: "Miami MLS activation → Miami and South Florida REALTORS® ecosystem (93,000 members) → eligible syndication → 200+ global portals in 19 languages" },
                   { label: "Buyer pipeline", text: "International referral network and partner associations in 75+ countries, plus bilingual English and Spanish representation" },
                 ].map((step) => (
                   <div key={step.label} className="flex gap-6 bg-navy p-6">
