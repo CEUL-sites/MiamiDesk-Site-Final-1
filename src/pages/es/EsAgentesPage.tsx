@@ -57,20 +57,20 @@ export default function EsAgentesPage() {
         {/* TODO: native Madrid editor review */}
         <meta
           name="description"
-          content="Colaboraciones bilaterales para agentes en España, Florida y Latinoamérica. Red de 93.000 agentes de Miami REALTORS®. Honorarios confirmados por escrito."
+          content="Colaboraciones para agentes en España, Florida y Latinoamérica. Ecosistema MLS de Miami and South Florida REALTORS® (93.000 miembros)."
         />
         <link
           rel="canonical"
           href="https://homesprofessional.com/es/agentes"
         />
         <meta property="og:title" content="Red de Colaboradores · Carlos Uzcategui, REALTOR® SL705771" />
-        <meta property="og:description" content="Colaboraciones para agentes y agencias en España, Florida y Latinoamérica. Acceso a la red de 93.000 agentes de Miami and South Florida REALTORS®." />
+        <meta property="og:description" content="Colaboraciones para agentes y agencias en España, Florida y Latinoamérica. Ecosistema MLS de Miami and South Florida REALTORS® (93.000 miembros)." />
         <meta property="og:url" content="https://homesprofessional.com/es/agentes" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Red de Colaboradores · Carlos Uzcategui · FL SL705771" />
-        <meta name="twitter:description" content="Colaboraciones bilaterales para agentes en España, Florida y Latinoamérica. 93.000 agentes de Miami REALTORS®. Honorarios de referral confirmados." />
+        <meta name="twitter:description" content="Colaboraciones bilaterales para agentes en España, Florida y Latinoamérica. Ecosistema MLS de Miami and South Florida REALTORS® (93.000 miembros)." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
         <link
           rel="alternate"

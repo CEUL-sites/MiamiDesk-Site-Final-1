@@ -44,7 +44,7 @@ const WESTON_FAQS_ES = [
   },
   {
     q: "¿Qué incluye la revisión privada de estrategia en Weston?",
-    a: "Recibe un análisis comparativo de su comunidad, una evaluación de inventario competidor, un estimado claro de gastos y ganancias netas, y un plan de distribución ante 93.000 agentes miembros de Miami and South Florida REALTORS®. La consulta es confidencial, gratuita y sin obligación de exclusiva.",
+    a: "Recibe un análisis comparativo de su comunidad, una evaluación de inventario competidor, un estimado claro de gastos y ganancias netas, y un plan de distribución en el ecosistema MLS de Miami and South Florida REALTORS® (93.000 miembros). La consulta es confidencial, gratuita y sin obligación de exclusiva.",
   },
 ];
 
@@ -295,7 +295,7 @@ export default function EsVenderWestonPage() {
                   },
                   {
                     label: "Distribución",
-                    text: "Activación en el MLS de Miami y ecosistema diario de 93.000 agentes miembros de Miami and South Florida REALTORS®, más 200+ portales globales en 19 idiomas",
+                    text: "Activación en el MLS de Miami, dentro del ecosistema de Miami and South Florida REALTORS® (93.000 miembros), más 200+ portales globales en 19 idiomas",
                   },
                   {
                     label: "Negociación",

@@ -278,7 +278,7 @@ export default function EsVenderCoralGablesPage() {
                   // TODO: native Madrid editor review
                   { label: "Precio", text: "CMA elaborado con datos actuales del MLS de Miami — comparables vendidos, competencia activa, listados vencidos, días en el mercado por rango de precio" },
                   { label: "Presentación", text: "Orientación de fotografía profesional, narrativa del MLS y paquete de documentación para agentes compradores" },
-                  { label: "Distribución", text: "Activación en el MLS de Miami → 93.000 agentes → distribución elegible → 200+ portales globales en 19 idiomas" },
+                  { label: "Distribución", text: "Activación en el MLS de Miami → ecosistema de Miami and South Florida REALTORS® (93.000 miembros) → distribución elegible → 200+ portales globales en 19 idiomas" },
                   { label: "Canal de compradores", text: "Red de referidos internacionales y asociaciones socias en 75+ países, con representación bilingüe en inglés y español" },
                 ].map((step) => (
                   <div key={step.label} className="flex gap-6 bg-navy p-6">

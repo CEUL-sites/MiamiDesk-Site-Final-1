@@ -260,7 +260,7 @@ export default function EsVenderDoralPage() {
                 </p>
                 <ul className="mt-8 space-y-3">
                   {[
-                    "MLS de Miami y el Sur de Florida REALTORS® — 93.000 agentes miembros",
+                    "MLS de Miami and South Florida REALTORS® — 93.000 miembros de la asociación",
                     "Distribución elegible a 200+ portales globales en 19 idiomas",
                     "United Realty Group — 3.500+ agentes en 19 ubicaciones de oficinas en Florida",
                     "Representación bilingüe en inglés y español",
