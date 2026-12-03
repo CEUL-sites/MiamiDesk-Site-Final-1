@@ -12,7 +12,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'gastos-de-cierre-y-firpta-al-vender-casa-miami-broward-2026': [
     {
       q: '¿Cuánto paga el vendedor de impuesto de timbre documental en Miami-Dade frente a Broward?',
-      a: 'En Florida el vendedor suele pagar el impuesto de timbre documental sobre la escritura. Para viviendas unifamiliares la tasa es de $0.60 por cada $100 en Miami-Dade (con un recargo adicional de $0.45 por $100 en propiedades que no son vivienda unifamiliar) y de $0.70 por cada $100 en Broward y Palm Beach.',
+      a: 'En Florida el vendedor suele pagar el impuesto de timbre documental sobre la escritura. En Miami-Dade la tasa es de $0.60 por cada $100 para viviendas unifamiliares y condominios residenciales (con un recargo adicional de $0.45 por $100 en propiedades comerciales, multifamiliares o no unifamiliares) y de $0.70 por cada $100 en Broward y Palm Beach.',
     },
     {
       q: '¿Quién paga el seguro de título del propietario al vender en Miami-Dade o Broward?',

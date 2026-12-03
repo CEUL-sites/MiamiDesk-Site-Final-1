@@ -22,7 +22,7 @@ Antes de aceptar una oferta en [Doral](/es/vender-doral), [Brickell](/es/vender-
 
 | Concepto de Cierre | Miami-Dade | Broward | Costumbre Local |
 |---|---|---|---|
-| **Timbre Documental (*Doc Stamps*)** | **$0.60/$100** unifamiliar ($4,236 en $706,000); +$0.45/$100 no unifamiliar | **$0.70/$100** ($4,270 en $610,000) | Vendedor |
+| **Timbre Documental (*Doc Stamps*)** | **$0.60/$100** unifamiliar y condominio residencial ($4,236 en $706,000); +$0.45/$100 en comercial/multifamiliar | **$0.70/$100** ($4,270 en $610,000) | Vendedor |
 | **Seguro de Título del Propietario** | Escala estatal (~$5.75/$1,000 primeros $100K; $5.00/$1,000 hasta $1M) | Misma escala regulada por Florida | **Comprador** (negociable en contrato FR/BAR) |
 | **Prorrateo de Impuestos Prediales** | Pagados por año vencido en noviembre; crédito por días poseídos | Misma regla estatal hasta la fecha de cierre | Vendedor |
 | **Certificado *Estoppel* (HOA / Condo)** | Tope estatal (~$150–$300+ por asociación; doble con maestra) | Misma regla en HOA planificadas y condominios | Vendedor |
@@ -66,11 +66,11 @@ Licenciado en Florida desde 2001 (SL705771), Carlos Uzcategui suma 25 años como
 ### 2. Ventaja Estructural de Distribución
 
 - **93,000 agentes miembros** dentro del ecosistema diario de Miami and South Florida REALTORS®.
-- **200+ portales internacionales** en 19 idiomas (19 languages; la cobertura varía según la propiedad y el canal).
+- **200+ portales internacionales** en 19 idiomas (la cobertura varía según la propiedad y el canal).
 - **260+ MLS en EE. UU.** conectados vía Realtors Property Resource (RPR).
 - **437+ acuerdos bilaterales internacionales** con asociaciones socias en el exterior.
 - **11 intercambios directos de datos MLS** en mercados emisores de Norteamérica.
-- **3,500+ agentes licenciados** en **19 Florida office locations** de United Realty Group.
+- **3,500+ agentes licenciados** en **19 ubicaciones en Florida** de United Realty Group.
 
 La distribución no garantiza un precio final, consultas ni plazo de cierre; posiciona el inmueble donde compiten compradores financiados y de contado.
 

@@ -46,7 +46,7 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "2691 E Oakland Park Blvd",
+          "streetAddress": "1200 S Pine Island Rd, Suite 600",
           "addressLocality": "Plantation",
           "addressRegion": "FL",
           "postalCode": "33324",
@@ -70,7 +70,7 @@
             "name": "¿Cuánto paga el vendedor de impuesto de timbre documental en Miami-Dade frente a Broward?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "En Florida el vendedor suele pagar el impuesto de timbre documental sobre la escritura. Para viviendas unifamiliares la tasa es de $0.60 por cada $100 en Miami-Dade (con un recargo adicional de $0.45 por $100 en propiedades que no son vivienda unifamiliar) y de $0.70 por cada $100 en Broward y Palm Beach."
+              "text": "En Florida el vendedor suele pagar el impuesto de timbre documental sobre la escritura. En Miami-Dade la tasa es de $0.60 por cada $100 para viviendas unifamiliares y condominios residenciales (con un recargo adicional de $0.45 por $100 en propiedades comerciales, multifamiliares o no unifamiliares) y de $0.70 por cada $100 en Broward y Palm Beach."
             }
           },
           {
@@ -101,6 +101,7 @@
       },
       {
         "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/gastos-de-cierre-y-firpta-al-vender-casa-miami-broward-2026#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -112,7 +113,7 @@
             "@type": "ListItem",
             "position": 2,
             "name": "Journal",
-            "item": "https://homesprofessional.com/journal/"
+            "item": "https://homesprofessional.com/journal"
           },
           {
             "@type": "ListItem",
