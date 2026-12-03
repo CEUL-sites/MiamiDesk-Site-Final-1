@@ -83,7 +83,7 @@ const COPY = {
     linkedin: "LinkedIn Professional Profile →",
     consultation: "Private Consultation Request →",
     bilateralHeading: "Bilateral Desk & Prime Markets",
-    bilateralBody: "Direct Miami MLS representation for eligible international properties, coordinated with licensed on-the-ground advisory teams in Spain.",
+    bilateralBody: "Professional South Florida distribution for eligible international properties, coordinated with licensed local teams in Spain and subject to property, brokerage and compliance review.",
     spainFramework: "Spain → Miami MLS Listing Framework →",
     directoryHeading: "South Florida Seller Market Directory",
     directoryBody: "Seller representation across the Miami and South Florida REALTORS® footprint — Miami-Dade, Broward, Palm Beach, St. Lucie, and Martin counties.",

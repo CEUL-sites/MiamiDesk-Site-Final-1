@@ -147,7 +147,7 @@ export default function EsAgentesPage() {
                   Enviar una referencia de colaboración
                 </a>
                 <a
-                  href={CONTACT.whatsappUSEs}
+                  href={CONTACT.whatsappBrokerUSEs}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 border border-white/20 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white"
@@ -457,7 +457,7 @@ export default function EsAgentesPage() {
 
             <div className="mt-12 text-center">
               <a
-                href={CONTACT.whatsappUSEs}
+                href={CONTACT.whatsappBrokerUSEs}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-gold px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90"
@@ -711,7 +711,7 @@ export default function EsAgentesPage() {
             {/* Alternative CTAs */}
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <a
-                href={CONTACT.whatsappUSEs}
+                href={CONTACT.whatsappBrokerUSEs}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-gold/40 px-6 py-3 font-mono text-xs uppercase tracking-[0.12em] text-gold transition-colors hover:bg-gold/10"
@@ -721,7 +721,7 @@ export default function EsAgentesPage() {
                 WhatsApp USA +1 954-865-6622
               </a>
               <a
-                href={CONTACT.whatsappUSEs}
+                href={CONTACT.whatsappBrokerUSEs}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-white/20 px-6 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white"

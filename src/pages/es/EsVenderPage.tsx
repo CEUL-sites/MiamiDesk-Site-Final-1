@@ -134,13 +134,13 @@ export default function EsVenderPage() {
           href="https://homesprofessional.com/es/vender"
         />
         <meta property="og:title" content="Vender en Sur de Florida | Carlos Uzcategui" />
-        <meta property="og:description" content="Vendedores en Sur de Florida. Ecosistema MLS de la Asociación de REALTORS® de Miami y Sur de Florida (93.000 miembros), 200+ portales. FL SL705771." />
+        <meta property="og:description" content="Vendedores en Sur de Florida. Ecosistema MLS de Miami and South Florida REALTORS® (93.000 miembros), 200+ portales. FL SL705771." />
         <meta property="og:url" content="https://homesprofessional.com/es/vender" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Vender en Sur de Florida | Carlos Uzcategui" />
-        <meta name="twitter:description" content="Ecosistema MLS de la Asociación de REALTORS® de Miami y Sur de Florida (93.000 miembros), 200+ portales globales. United Realty Group · FL SL705771." />
+        <meta name="twitter:description" content="Ecosistema MLS de Miami and South Florida REALTORS® (93.000 miembros), 200+ portales globales. United Realty Group · FL SL705771." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
         <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/sell" />
         <link rel="alternate" hrefLang="en" href="https://homesprofessional.com/sell" />

@@ -25,6 +25,8 @@ export const CONTACT = {
   // "Hola Carlos, estoy valorando vender una propiedad en el sur de Florida y me gustaría una revisión privada de estrategia de venta."
   whatsappUSEs: "https://wa.me/19548656622?text=Hola%20Carlos%2C%20estoy%20valorando%20vender%20una%20propiedad%20en%20el%20sur%20de%20Florida%20y%20me%20gustar%C3%ADa%20una%20revisi%C3%B3n%20privada%20de%20estrategia%20de%20venta.",
   whatsappSpain: "https://wa.me/34646853078?text=Hello%20Carlos%2C%20I%20would%20like%20to%20ask%20about%20South%20Florida%20and%20Spain%20real%20estate%20opportunities.",
+  whatsappBuyerUSEs: "https://wa.me/19548656622?text=Hola%20Carlos%2C%20estoy%20valorando%20comprar%20una%20propiedad%20en%20el%20sur%20de%20Florida%20y%20me%20gustar%C3%ADa%20una%20consulta%20privada%20de%20comprador.",
+  whatsappBrokerUSEs: "https://wa.me/19548656622?text=Hola%20Carlos%2C%20soy%20un%20profesional%20inmobiliario%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20referido%20o%20una%20cooperaci%C3%B3n%20internacional.",
   whatsappBroker: "https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20am%20a%20licensed%20real%20estate%20professional%20and%20would%20like%20to%20schedule%20a%20broker-to-broker%20conversation%20about%20a%20referral%20or%20international%20cooperation%20opportunity.",
   whatsappBrokerSpain: "https://wa.me/34646853078?text=Hola%20Carlos%2C%20soy%20un%20profesional%20inmobiliario%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20referido%20o%20una%20cooperaci%C3%B3n%20internacional.",
   address: "15951 SW 41 St #700, Weston, FL 33331",

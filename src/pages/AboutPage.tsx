@@ -122,7 +122,7 @@ const ADVISORY_PILLARS = [
     title: "Transatlantic Spain & LATAM Desk",
     headline: "U.S. Dollar Exposure With Vetted Local Execution",
     description:
-      "Direct Miami MLS representation of prime Spanish and Latin American properties for American dollar exposure, with vetted local advisory teams managing on-the-ground viewings in Madrid and Costa del Sol.",
+      "Professional South Florida distribution for eligible Spanish and Latin American properties, subject to property and brokerage review, with local advisory teams managing on-the-ground viewings in Madrid and Costa del Sol.",
     badge: "Bilateral Bridge",
     metrics: [
       { value: "437+", label: "Bilateral Partners" },
