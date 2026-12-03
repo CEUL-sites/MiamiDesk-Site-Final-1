@@ -219,7 +219,7 @@ export function SellerSection() {
           <div className="flex-1 max-w-2xl">
             <p className="font-mono mb-3 text-xs uppercase tracking-[0.12em] text-gold md:mb-4">Seller Strategy</p>
             <h2 className="font-serif leading-[1.05] text-white" style={{ fontSize: "clamp(1.9rem, 4.5vw, 3.8rem)" }}>
-              One MLS. 93,000 Association Members.<br />
+              One MLS. 93,000 REALTORS® Members.<br />
               <em className="italic text-gold">Strategy Gets Your Home Shown.</em>
             </h2>
             <p className="mt-4 max-w-xl font-sans text-lg leading-relaxed text-white/70 md:mt-7">

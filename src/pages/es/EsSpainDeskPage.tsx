@@ -351,7 +351,7 @@ export default function EsSpainDeskPage() {
                 { icon: Shield,     text: "Realtor® · Licencia de Florida SL705771" },
                 { icon: FileText,   text: "Acuerdos por Escrito" },
                 { icon: BadgeCheck, text: "Usted Mantiene el Mandato" },
-                { icon: Globe,      text: "Ecosistema de 93.000 miembros de la asociación" },
+                { icon: Globe,      text: "93.000 miembros · Miami and South Florida REALTORS®" },
               ].map(({ icon: Icon, text }) => (
                 <span key={text} className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
                   <Icon size={12} className="text-gold flex-shrink-0" />
