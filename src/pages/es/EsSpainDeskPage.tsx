@@ -149,8 +149,8 @@ export default function EsSpainDeskPage() {
         <link rel="alternate" hrefLang="es" href="https://homesprofessional.com/es/spain-desk" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/es/spain-desk" />
-        <meta property="og:title" content="Global Desk — Gane Más Mandatos de Venta con Exposición hacia Sur de Florida | Carlos Uzcategui" />
-        <meta property="og:description" content="Dé a su agencia una ventaja en la presentación de captación: exposición documentada hacia Sur de Florida para sus vendedores, cuando es elegible. Representación local en España; exposición hacia Sur de Florida a través de Carlos Uzcategui, REALTOR® y titular de la licencia de Florida SL705771." />
+        <meta property="og:title" content="Global Desk | Exposición documentada en Sur de Florida" />
+        <meta property="og:description" content="Dé a su agencia una ventaja en la captación: exposición documentada hacia Sur de Florida para sus vendedores, cuando es elegible. FL SL705771." />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
@@ -273,17 +273,6 @@ export default function EsSpainDeskPage() {
               Su mercado es local — los compradores son globales.
             </motion.p>
 
-            {/* Supporting copy */}
-            <motion.p
-              variants={heroItem}
-              className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/65"
-            >
-              Ayude a su agencia a ganar más mandatos de venta. Ofrezca a los propietarios exposición
-              documentada hacia el mercado de Sur de Florida a través de Carlos Uzcategui — REALTOR® · Licencia de Florida SL705771
-              desde 2001, afiliado a United Realty Group — junto a su marketing local. Representación local en España.
-              Exposición hacia Sur de Florida a través de Carlos Uzcategui, REALTOR® y titular de la licencia de Florida SL705771. Usted mantiene la relación con el cliente.
-            </motion.p>
-
             {/* CTAs */}
             <motion.div
               variants={heroItem}
@@ -306,6 +295,17 @@ export default function EsSpainDeskPage() {
                 WhatsApp: Agencia a Agencia
               </a>
             </motion.div>
+
+            {/* Supporting copy */}
+            <motion.p
+              variants={heroItem}
+              className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/65"
+            >
+              Ayude a su agencia a ganar más mandatos de venta. Ofrezca a los propietarios exposición
+              documentada hacia el mercado de Sur de Florida a través de Carlos Uzcategui — REALTOR® · Licencia de Florida SL705771
+              desde 2001, afiliado a United Realty Group — junto a su marketing local. Representación local en España.
+              Exposición hacia Sur de Florida a través de Carlos Uzcategui, REALTOR® y titular de la licencia de Florida SL705771. Usted mantiene la relación con el cliente.
+            </motion.p>
 
             <motion.div variants={heroItem} className="mt-6">
               <a
@@ -351,7 +351,7 @@ export default function EsSpainDeskPage() {
                 { icon: Shield,     text: "Realtor® · Licencia de Florida SL705771" },
                 { icon: FileText,   text: "Acuerdos por Escrito" },
                 { icon: BadgeCheck, text: "Usted Mantiene el Mandato" },
-                { icon: Globe,      text: "Alcance a 93.000 Agentes" },
+                { icon: Globe,      text: "93.000 miembros · Miami and South Florida REALTORS®" },
               ].map(({ icon: Icon, text }) => (
                 <span key={text} className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
                   <Icon size={12} className="text-gold flex-shrink-0" />

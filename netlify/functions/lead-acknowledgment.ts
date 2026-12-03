@@ -13,7 +13,7 @@ const WHATSAPP_US = "+1 954-865-6622";
 const WHATSAPP_LINK = "https://wa.me/19548656622";
 // Spain-desk leads convert on the +34 line — routing them to the US number
 // adds an international call barrier at the exact moment they are warmest.
-const WHATSAPP_ES = "+34 646 853 078";
+const WHATSAPP_ES = "+34 646 85 30 78";
 const SITE = "https://homesprofessional.com";
 
 // Lead-magnet downloads (exit-intent modal + free-resources strip) submit the
@@ -93,7 +93,7 @@ function buildGlobalDeskEmail(useSpanish: boolean): { subject: string; html: str
   const bodyES = `
         <h1 style="font-size: 22px; font-weight: 400; line-height: 1.25; margin: 0 0 16px;">Su solicitud de listado ha sido recibida para revisión.</h1>
         <p style="${P}">Gracias. Su solicitud de listado ha sido recibida para revisión de colocación en la sección internacional del Miami MLS.</p>
-        <p style="${P}">Tras la revisión, recibirá una propuesta de cooperación y colocación a medida. La cooperación de referidos se formaliza operación por operación mediante los formularios de la Asociación de REALTORS® de Miami, vía United Realty Group. Todos los términos comerciales se tratan de forma privada.</p>
+        <p style="${P}">Tras la revisión, recibirá una propuesta de cooperación y colocación a medida. La cooperación de referidos se formaliza operación por operación mediante los formularios de Miami and South Florida REALTORS®, vía United Realty Group. Todos los términos comerciales se tratan de forma privada.</p>
         <p style="${P}">Carlos Uzcategui<br>
           REALTOR® con licencia en Florida SL705771 · United Realty Group<br>
           WhatsApp España +34 646 85 30 78 · EE. UU. +1 954-865-6622<br>

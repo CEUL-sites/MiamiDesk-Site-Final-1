@@ -400,4 +400,17 @@ assert.match(
   "SpainSellerForm forwards messagingConsent to the direct backup path",
 );
 
+// The Spanish referral form must score the same intent as the English one.
+assert.equal(
+  scoreLead({ formName: "referral-intake-es" }).signals.intent,
+  scoreLead({ formName: "referral-intake" }).signals.intent,
+  "referral-intake-es scores the same form intent as referral-intake",
+);
+// Both notifier paths write the same Sheets formType (the Netlify form-name).
+assert.match(
+  readFileSync("netlify/functions/lead-notify.ts", "utf8"),
+  /formType: lead\.formName/,
+  "lead-notify writes formName to the Sheets formType column, as submission-created does",
+);
+
 console.log("lead score model verified");

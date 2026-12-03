@@ -26,7 +26,7 @@ const STEPS = [
     label: "CAPITAL MIGRATES",
     headline: "The capital moves to Miami.",
     sub: "South Florida becomes the preferred destination. The buyer is now in the market — represented by a local agent, searching the Miami MLS.",
-    stat: "93,000 agents active in this network",
+    stat: "93,000 members · Miami and South Florida REALTORS®",
     side: "right" as const,
     color: GOLD_SOFT,
   },

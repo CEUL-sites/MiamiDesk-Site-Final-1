@@ -225,11 +225,11 @@ export default function MarketsPage() {
         <link rel="canonical" href="https://homesprofessional.com/markets" />
         <meta
           property="og:title"
-          content="Markets Served: South Florida & Bilateral Global Desk | HomesProfessional.com"
+          content="Markets Served | South Florida & Global Desk"
         />
         <meta
           property="og:description"
-          content="South Florida listing distribution and selected international activation through Carlos Uzcategui, REALTOR® and Florida real estate licensee SL705771, United Realty Group, and Miami Global Listing Desk."
+          content="South Florida listing distribution and selected international activation. Carlos Uzcategui, REALTOR® SL705771, United Realty Group, Miami Global Desk."
         />
         <meta property="og:url" content="https://homesprofessional.com/markets" />
         <meta property="og:type" content="website" />
@@ -237,7 +237,7 @@ export default function MarketsPage() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Markets Served: South Florida & Bilateral Global Desk | HomesProfessional.com"
+          content="Markets Served | South Florida & Global Desk"
         />
         <meta
           name="twitter:description"

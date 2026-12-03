@@ -328,8 +328,8 @@ for (const mod of ["MarketingReel3D", "SellerPathfinder"]) {
 // Florida seller routing follows geography, including the Spanish homepage.
 assert.match(
   esHome,
-  /<SellerPathfinder lang="es" whatsappHref=\{CONTACT\.whatsappUS\}/,
-  "the Spanish homepage pathfinder must answer on the US line for Florida sellers",
+  /<SellerPathfinder lang="es" whatsappHref=\{CONTACT\.whatsappUSEs\}/,
+  "the Spanish homepage pathfinder must answer on the US line (Spanish prefill) for Florida sellers",
 );
 assert.match(
   esHome,

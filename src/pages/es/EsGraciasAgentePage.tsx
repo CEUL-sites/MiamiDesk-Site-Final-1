@@ -10,7 +10,7 @@ export default function EsGraciasAgentePage() {
       <Helmet>
         {/* TODO: native Madrid editor review */}
         <title>
-          Consulta de colaboración recibida · Agentes · HomesProfessional.com
+          Consulta recibida · Agentes · HomesProfessional.com
         </title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
@@ -58,7 +58,7 @@ export default function EsGraciasAgentePage() {
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <a
-                href={CONTACT.whatsappUS}
+                href={CONTACT.whatsappBrokerUSEs}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-gold px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy transition-opacity hover:opacity-90"

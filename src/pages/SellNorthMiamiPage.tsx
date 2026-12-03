@@ -49,8 +49,8 @@ export default function SellNorthMiamiPage() {
         <link rel="canonical" href="https://homesprofessional.com/sell-north-miami" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/sell-north-miami" />
-        <meta property="og:title" content="Sell Your North Miami, FL Home | Professional MLS Positioning | Carlos Uzcategui" />
-        <meta property="og:description" content="Professional seller representation in North Miami, FL — MLS placement, buyer-agent outreach, and international distribution. Free confidential strategy review." />
+        <meta property="og:title" content="Sell Your North Miami, FL Home | Carlos Uzcategui" />
+        <meta property="og:description" content="Seller representation in North Miami, FL: MLS placement, buyer-agent outreach, international distribution. Free confidential strategy review." />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Sell Your North Miami, FL Home | Carlos Uzcategui, FL SL705771" />

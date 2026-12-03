@@ -2,10 +2,14 @@ import { useState } from "react";
 import { ArrowRight, Download } from "lucide-react";
 import { LEAD_MAGNETS } from "../constants";
 import { trackFunnelEvent } from "../lib/analytics";
-import { HeroVideoBackdrop } from "./heroes/HeroVideoBackdrop";
+import { HeroVideoBackdrop, type HeroPoster } from "./heroes/HeroVideoBackdrop";
 import figures from "../data/figures.json";
 import "./sellers-reach-hero.css";
 import { HouseBotHero } from "./housebot/HouseBotHero";
+
+// Phones show a centred ~w x 720 window of the 1280x720 frame (the art box is
+// capped at 720px tall), so ship just the centre 768x720 of sellers.webp.
+const SELLERS_PHONE_POSTER: HeroPoster = { src: "/images/hero/sellers-mobile-crop.webp", width: 768, height: 720 };
 
 const STAGES = [
   {
@@ -32,7 +36,7 @@ export function SellersReachHero() {
   return (
     <>
       <section className="seller-reach-hero" aria-labelledby="seller-reach-title">
-        <HeroVideoBackdrop name="sellers" position="center 45%" mobileCut={false} />
+        <HeroVideoBackdrop name="sellers" position="center 45%" mobileCut={false} mobilePoster={SELLERS_PHONE_POSTER} />
         <div className="seller-reach-layout">
           <div className="seller-reach-copy">
             <h1 id="seller-reach-title">

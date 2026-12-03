@@ -194,10 +194,10 @@ export default function AgentsPage() {
         <link rel="alternate" hrefLang="es" href="https://homesprofessional.com/es/agentes" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/agents" />
-        <meta property="og:title" content="Win More Seller Mandates With a South Florida Exposure Strategy" />
+        <meta property="og:title" content="Seller Mandates: South Florida Exposure Strategy" />
         <meta
           property="og:description"
-          content="Give your agency a listing-presentation advantage local competitors cannot match: documented South Florida-facing exposure for your sellers, where eligible. You keep the mandate."
+          content="Give your agency a listing-presentation advantage: documented South Florida-facing exposure for your sellers, where eligible. You keep the mandate."
         />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />

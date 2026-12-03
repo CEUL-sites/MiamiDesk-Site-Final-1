@@ -151,13 +151,13 @@ export default function EsComprarPage() {
           rel="canonical"
           href="https://homesprofessional.com/es/comprar"
         />
-        <meta property="og:title" content="Comprar en Sur de Florida | Representación de Compradores | Carlos Uzcategui" />
-        <meta property="og:description" content="Representación bilingüe para compradores internacionales en Sur de Florida. Compradores de España y Latinoamérica bienvenidos. Carlos Uzcategui, REALTOR® FL SL705771." />
+        <meta property="og:title" content="Comprar en Sur de Florida | Carlos Uzcategui" />
+        <meta property="og:description" content="Representación bilingüe para compradores internacionales en Sur de Florida. Compradores de España y Latinoamérica. Carlos Uzcategui, REALTOR® FL SL705771." />
         <meta property="og:url" content="https://homesprofessional.com/es/comprar" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Comprar en Sur de Florida | Representación de Compradores | Carlos Uzcategui" />
+        <meta name="twitter:title" content="Comprar en Sur de Florida | Carlos Uzcategui" />
         <meta name="twitter:description" content="Representación bilingüe para compradores de España y Latinoamérica en Sur de Florida. Búsqueda en el MLS de Miami. United Realty Group." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
         <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/buy" />
@@ -209,6 +209,33 @@ export default function EsComprarPage() {
                 de oficinas en Florida.
               </motion.p>
 
+              <motion.div
+                variants={itemVariants}
+                className="mt-8 flex flex-wrap items-center justify-center gap-4"
+              >
+                <a
+                  href="/contact"
+                  className="group inline-flex items-center gap-2 bg-gold px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90"
+                >
+                  {/* TODO: native Madrid editor review */}
+                  Solicitar una consulta de comprador privada
+                  <ChevronRight
+                    size={14}
+                    className="transition-transform group-hover:translate-x-1"
+                  />
+                </a>
+                <a
+                  href={CONTACT.whatsappBuyerUSEs}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-white/20 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white"
+                >
+                  <MessageSquare size={14} />
+                  {/* TODO: native Madrid editor review */}
+                  WhatsApp Carlos
+                </a>
+              </motion.div>
+
               {/* Escala — la fortaleza en cuatro cifras */}
               <motion.div
                 variants={itemVariants}
@@ -226,33 +253,6 @@ export default function EsComprarPage() {
                     <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-white/70">{s.label}</p>
                   </div>
                 ))}
-              </motion.div>
-
-              <motion.div
-                variants={itemVariants}
-                className="mt-8 flex flex-wrap items-center justify-center gap-4"
-              >
-                <a
-                  href="/contact"
-                  className="group inline-flex items-center gap-2 bg-gold px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90"
-                >
-                  {/* TODO: native Madrid editor review */}
-                  Solicitar una consulta de comprador privada
-                  <ChevronRight
-                    size={14}
-                    className="transition-transform group-hover:translate-x-1"
-                  />
-                </a>
-                <a
-                  href={CONTACT.whatsappUS}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-white/20 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white"
-                >
-                  <MessageSquare size={14} />
-                  {/* TODO: native Madrid editor review */}
-                  WhatsApp Carlos
-                </a>
               </motion.div>
 
               <motion.p
@@ -591,7 +591,7 @@ export default function EsComprarPage() {
                 />
               </a>
               <a
-                href={CONTACT.whatsappUS}
+                href={CONTACT.whatsappBuyerUSEs}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5"

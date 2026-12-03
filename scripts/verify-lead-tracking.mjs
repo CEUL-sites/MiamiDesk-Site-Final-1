@@ -110,6 +110,29 @@ if (!fs.existsSync(analyticsPath)) {
   }
 }
 
+// Spec event names (audit Batch 2). Additive: the legacy names must stay too,
+// because existing GTM triggers listen for them.
+{
+  const clicks = fs.readFileSync(path.join('src', 'components', 'Analytics.tsx'), 'utf8');
+  for (const name of ['whatsapp_click', 'phone_click', 'email_click', 'booking_click',
+                      'whatsapp_click_us', 'whatsapp_click_madrid', 'contact_whatsapp', 'contact_call']) {
+    if (!clicks.includes(`"${name}"`)) errors.push(`Analytics.tsx: delegated click handler no longer pushes "${name}".`);
+  }
+  if (!/"whatsapp_click", \{ region: "us"/.test(clicks) || !/"whatsapp_click", \{ region: "es"/.test(clicks)) {
+    errors.push('Analytics.tsx: whatsapp_click must carry region us|es.');
+  }
+  const analyticsSrc = fs.readFileSync(path.join('src', 'lib', 'analytics.ts'), 'utf8');
+  if (!/detail\.form_name = detail\.form/.test(analyticsSrc)) {
+    errors.push('analytics.ts: trackLead must send form_name (spec) alongside form (legacy).');
+  }
+  for (const f of [path.join('src', 'components', 'HeroSellerForm.tsx'), path.join('src', 'components', 'forms', 'SellerIntakeForm.tsx')]) {
+    const src = fs.readFileSync(f, 'utf8');
+    for (const name of ['valuation_start', 'valuation_complete']) {
+      if (!src.includes(`"${name}"`)) errors.push(`${f}: missing ${name} event.`);
+    }
+  }
+}
+
 if (errors.length) {
   console.error(`Lead tracking verification FAILED (${errors.length}):`);
   for (const e of errors) console.error(`- ${e}`);

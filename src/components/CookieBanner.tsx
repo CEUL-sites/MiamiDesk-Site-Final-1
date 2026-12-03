@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { getConsent, setConsent as storeConsent, type Consent } from "../lib/consent";
 
@@ -116,10 +116,36 @@ export function CookieBanner() {
     return () => window.clearTimeout(id);
   }, []);
 
-  if (consent !== null) return null;
   // The 12s backstop overrides both gates, so a slow or missing CTA can never
   // suppress the prompt for the whole visit.
-  if (!waitedOut && (!ctaResolved || ctaCovered)) return null;
+  const shown = consent === null && (waitedOut || (ctaResolved && !ctaCovered));
+
+  // Phones: publish the banner's height as --cookie-banner-h while it is on
+  // screen, so the bottom-anchored assistant dock and chat dialog sit above it
+  // instead of underneath it (the banner's z-index wins). Layout only — the
+  // consent state and its gating are untouched.
+  const bannerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = document.documentElement;
+    const el = bannerRef.current;
+    if (!shown || !el) return;
+    const phone = window.matchMedia("(max-width: 767px)");
+    const update = () => {
+      if (phone.matches) root.style.setProperty("--cookie-banner-h", `${Math.ceil(el.getBoundingClientRect().height)}px`);
+      else root.style.removeProperty("--cookie-banner-h");
+    };
+    update();
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(update) : null;
+    ro?.observe(el);
+    phone.addEventListener("change", update);
+    return () => {
+      ro?.disconnect();
+      phone.removeEventListener("change", update);
+      root.style.removeProperty("--cookie-banner-h");
+    };
+  }, [shown]);
+
+  if (!shown) return null;
 
   // storeConsent persists the choice and emits "hp-consent-change" so the
   // tracking layer (src/lib/analytics.ts) honors it immediately this session.
@@ -128,6 +154,7 @@ export function CookieBanner() {
 
   return (
     <div
+      ref={bannerRef}
       role="dialog"
       aria-label="Cookie preference"
       className="cookie-consent-dialog fixed bottom-0 left-0 right-0 z-[9999] flex items-center gap-3 border-t border-gold/25 bg-navy-deep/95 px-4 py-2.5 shadow-2xl backdrop-blur md:bottom-6 md:left-6 md:right-auto md:block md:max-w-xs md:rounded-lg md:border md:px-5 md:py-4"

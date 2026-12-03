@@ -3,7 +3,7 @@ title: "How to Price a Single-Family Home in Broward County in 2026: Tight Suppl
 seoTitle: "How to Price a Single-Family Home in Broward County 2026"
 date: "2026-11-18"
 slug: "how-to-price-single-family-home-broward-county-2026"
-excerpt: "How to price a single-family home in Broward County in 2026: a $610,000 median, 4.4 months of supply, 96% of list received. Price to evidence, not scarcity."
+excerpt: "How to price a single-family home in Broward County in 2026: $610,000 median, 4.4 months of supply, 96% of list received. Price to evidence, not scarcity."
 category: "Seller Strategy"
 image: "/images/journal/og/how-to-price-single-family-home-broward-county-2026.jpg"
 created_by: "claude"

@@ -795,15 +795,15 @@ export default function GilmarSpainPage() {
       <Helmet>
         <title>
           {es
-            ? "Inmuebles en España para agentes de Florida | GILMAR × United Realty Group"
-            : "Property in Spain for South Florida Agents | GILMAR × United Realty Group"}
+            ? "Inmuebles en España para agentes de Florida | GILMAR"
+            : "Property in Spain for South Florida Agents | GILMAR"}
         </title>
         <meta
           name="description"
           content={
             es
-              ? "Para agentes del sur de Florida: explore viviendas de segunda mano y obra nueva de GILMAR en España y registre referencias de clientes con condiciones por escrito vía United Realty Group."
-              : "For South Florida agents: explore GILMAR resale homes and new developments in Spain and register client referrals under written terms through United Realty Group."
+              ? "Agentes de Florida: explore viviendas de segunda mano y obra nueva de GILMAR en España y registre referencias de clientes con condiciones por escrito."
+              : "For South Florida agents: explore GILMAR resale homes and new developments in Spain and register client referrals under written terms."
           }
         />
         <link rel="canonical" href="https://homesprofessional.com/gilmar-spain" />
@@ -812,8 +812,8 @@ export default function GilmarSpainPage() {
         <meta
           property="og:title"
           content={es
-            ? "Inmuebles en España para agentes de Florida | GILMAR × United Realty Group"
-            : "Property in Spain for South Florida Agents | GILMAR × United Realty Group"}
+            ? "Inmuebles en España para agentes de Florida | GILMAR"
+            : "Property in Spain for South Florida Agents | GILMAR"}
         />
         <meta
           property="og:description"
@@ -829,8 +829,8 @@ export default function GilmarSpainPage() {
         <meta
           name="twitter:title"
           content={es
-            ? "Inmuebles en España para agentes de Florida | GILMAR × United Realty Group"
-            : "Property in Spain for South Florida Agents | GILMAR × United Realty Group"}
+            ? "Inmuebles en España para agentes de Florida | GILMAR"
+            : "Property in Spain for South Florida Agents | GILMAR"}
         />
         <meta
           name="twitter:image"

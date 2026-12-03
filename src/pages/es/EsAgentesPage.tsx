@@ -57,20 +57,20 @@ export default function EsAgentesPage() {
         {/* TODO: native Madrid editor review */}
         <meta
           name="description"
-          content="Colaboraciones bilaterales para agentes en España, Florida y Latinoamérica. Red de 93.000 agentes de Miami REALTORS®. Honorarios confirmados por escrito."
+          content="Colaboraciones para agentes en España, Florida y Latinoamérica. Ecosistema MLS de Miami and South Florida REALTORS® (93.000 miembros)."
         />
         <link
           rel="canonical"
           href="https://homesprofessional.com/es/agentes"
         />
-        <meta property="og:title" content="Red de Colaboradores · Carlos Uzcategui, REALTOR® · Licencia de Florida SL705771" />
-        <meta property="og:description" content="Colaboraciones bilaterales para agentes y agencias en España, Florida y Latinoamérica. Acceso a la red de 93.000 agentes de Miami and South Florida REALTORS®." />
+        <meta property="og:title" content="Red de Colaboradores · Carlos Uzcategui, REALTOR® SL705771" />
+        <meta property="og:description" content="Colaboraciones para agentes y agencias en España, Florida y Latinoamérica. Ecosistema MLS de Miami and South Florida REALTORS® (93.000 miembros)." />
         <meta property="og:url" content="https://homesprofessional.com/es/agentes" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Red de Colaboradores · Carlos Uzcategui · FL SL705771" />
-        <meta name="twitter:description" content="Colaboraciones bilaterales para agentes en España, Florida y Latinoamérica. 93.000 agentes de Miami REALTORS®. Honorarios de referral confirmados." />
+        <meta name="twitter:description" content="Colaboraciones bilaterales para agentes en España, Florida y Latinoamérica. Ecosistema MLS de Miami and South Florida REALTORS® (93.000 miembros)." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
         <link
           rel="alternate"
@@ -147,7 +147,7 @@ export default function EsAgentesPage() {
                   Enviar una referencia de colaboración
                 </a>
                 <a
-                  href={CONTACT.whatsappUS}
+                  href={CONTACT.whatsappBrokerUSEs}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 border border-white/20 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white"
@@ -457,7 +457,7 @@ export default function EsAgentesPage() {
 
             <div className="mt-12 text-center">
               <a
-                href={CONTACT.whatsappUS}
+                href={CONTACT.whatsappBrokerUSEs}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-gold px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90"
@@ -711,7 +711,7 @@ export default function EsAgentesPage() {
             {/* Alternative CTAs */}
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <a
-                href={CONTACT.whatsappUS}
+                href={CONTACT.whatsappBrokerUSEs}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-gold/40 px-6 py-3 font-mono text-xs uppercase tracking-[0.12em] text-gold transition-colors hover:bg-gold/10"
@@ -721,7 +721,7 @@ export default function EsAgentesPage() {
                 WhatsApp USA +1 954-865-6622
               </a>
               <a
-                href={CONTACT.whatsappUS}
+                href={CONTACT.whatsappBrokerUSEs}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-white/20 px-6 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white"

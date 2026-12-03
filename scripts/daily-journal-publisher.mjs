@@ -818,8 +818,8 @@ function assertQuality(content, meta) {
   if (/guarantee[^.?]*\?\s*\n\s*\n\s*Yes/i.test(content)) {
     throw new Error('Quality gate failed: guarantee language detected.');
   }
-  if (meta.excerpt.length > 160) {
-    throw new Error(`Quality gate failed: excerpt is ${meta.excerpt.length} characters, over the 160 limit.`);
+  if (meta.excerpt.length > 155) {
+    throw new Error(`Quality gate failed: excerpt is ${meta.excerpt.length} characters, over the 155 limit.`);
   }
 
   assertVerifiedFigures(content);

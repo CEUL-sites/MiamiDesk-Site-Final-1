@@ -169,6 +169,37 @@ export default function ContactPage() {
             <p className="advisory-eyebrow">{deskCtx?.eyebrow ?? "Direct access · Personal accountability"}</p>
             <h1>{deskCtx?.heading ?? "Let’s Discuss Your Property and Your Next Move."}</h1>
             <p className="advisory-summary">{deskCtx?.intro ?? "Selling, buying, referring a client or exploring an international partnership? Share your objectives for a private conversation with Carlos."}</p>
+            {/* Mobile fold CTA: below lg the form stacks under the intro column, so
+                the first screen needs its own first step. Desktop shows the form beside it. */}
+            <div className="mt-5 flex flex-wrap gap-2.5 lg:hidden">
+              <a
+                href="#listing-request"
+                className="inline-flex min-h-11 w-full items-center justify-center bg-gold px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-navy"
+              >
+                Request a Private Strategy Conversation
+              </a>
+              <a
+                href={CONTACT.whatsappUS}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 border border-white/25 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-white"
+              >
+                WhatsApp
+              </a>
+              <a
+                href={CONTACT.phoneUSLink}
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 border border-white/25 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-white"
+              >
+                <Phone size={14} className="text-gold" aria-hidden="true" />
+                Call {CONTACT.phoneUSDisplay}
+              </a>
+            </div>
+            <p className="mt-4 font-sans text-sm leading-relaxed text-white/80">
+              Carlos Uzcategui is a Florida licensed REALTOR® (SL705771) and sales associate with United Realty Group, a brokerage with 3,500+ agents and 19 Florida office locations. Licensed since 2001, he works with sellers, buyers and cooperating agents in English and Spanish. A listing enters the professional MLS ecosystem served by Miami and South Florida REALTORS® (93,000 members); no sale outcome, price or timeline is guaranteed.
+            </p>
+            <p className="mt-1.5 font-mono text-xs text-white/70">
+              Source: United Realty Group (urgfl.com); Miami and South Florida REALTORS®, post-merger May 11, 2026; Florida DBPR; Carlos Uzcategui, licensed since 2001.
+            </p>
             <div className="principal-signature">
               <img src={CONTACT.headshot} alt="Carlos Uzcategui" width="80" height="80" />
               <p>

@@ -117,14 +117,14 @@ for (const file of files) {
     slugs.set(meta.slug, label);
   }
 
-  // SEO length limits (commit fa877b9): keep titles <= 60 chars and excerpts <= 160 chars
+  // SEO length limits (commit fa877b9): keep titles <= 60 chars and excerpts <= 155 chars
   // so Google SERPs do not truncate them.
   const effectiveTitle = meta.seoTitle || meta.title || '';
   if (effectiveTitle.length > 60) {
     errors.push(`${label}: seoTitle/title is ${effectiveTitle.length} chars (must be <= 60).`);
   }
-  if (meta.excerpt && meta.excerpt.length > 160) {
-    errors.push(`${label}: excerpt is ${meta.excerpt.length} chars (must be <= 160).`);
+  if (meta.excerpt && meta.excerpt.length > 155) {
+    errors.push(`${label}: excerpt is ${meta.excerpt.length} chars (must be <= 155).`);
   }
 
   // Link hygiene (commit fa877b9): internal links must not carry UTM query params

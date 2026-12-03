@@ -3,7 +3,7 @@ title: "Florida Citizens 2027 Flood Insurance Mandate: South Florida Seller & Bu
 seoTitle: "Florida Citizens 2027 Flood Insurance Mandate (Guide)"
 date: "2026-11-26"
 slug: "florida-citizens-2027-flood-insurance-mandate-south-florida-sellers"
-excerpt: "Starting Jan 1, 2027, all Citizens wind policies require flood insurance—even in Zone X. Compare 2026 tri-county rate cuts, takeout rules, and seller steps."
+excerpt: "Starting Jan 1, 2027, all Citizens wind policies require flood insurance, even in Zone X. Compare 2026 tri-county rate cuts, takeout rules, seller steps."
 category: "Seller Strategy"
 image: "/images/journal/og/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers.jpg"
 created_by: "claude"

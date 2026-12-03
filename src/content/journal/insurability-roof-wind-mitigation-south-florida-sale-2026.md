@@ -3,7 +3,7 @@ title: "Insurability Before Price: How Roof Age, Wind Mitigation, and Coverage S
 seoTitle: "Insurability Before Price"
 date: "2026-07-24"
 slug: "insurability-roof-wind-mitigation-south-florida-sale-2026"
-excerpt: "In South Florida, whether a buyer can insure the property often decides the sale. What sellers should verify about roof, wind mitigation, and coverage first."
+excerpt: "In South Florida, whether a buyer can insure the property often decides the sale. What sellers should verify on roof, wind mitigation and coverage first."
 category: "Seller Strategy"
 image: "/images/journal/og/insurability-roof-wind-mitigation-south-florida-sale-2026.jpg"
 created_by: "claude"

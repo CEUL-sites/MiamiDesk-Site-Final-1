@@ -71,7 +71,7 @@ export function ReviewMarquee({
                   ))}
                 </div>
                 {r.verified && (
-                  <span className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.14em] text-gold">
+                  <span className={`inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.14em] ${dark ? "text-gold" : "text-gold-ink"}`}>
                     <BadgeCheck size={12} />
                     {es ? "Verificada" : "Verified"}
                   </span>
@@ -88,12 +88,12 @@ export function ReviewMarquee({
                 <p className={`font-sans text-xs font-semibold ${dark ? "text-white" : "text-navy-deep"}`}>
                   {r.name}
                 </p>
-                <p className={`font-mono text-xs uppercase tracking-[0.14em] ${dark ? "text-white/60" : "text-navy/60"}`}>
+                <p className={`font-mono text-xs uppercase tracking-[0.14em] ${dark ? "text-white/60" : "text-navy/70"}`}>
                   {r.location ?? "South Florida"}
                   {r.date ? ` · ${formatReviewDateShort(r.date)}` : ""}
                 </p>
               </div>
-              <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold group-hover:underline">
+              <span className={`font-mono text-xs uppercase tracking-[0.12em] group-hover:underline ${dark ? "text-gold" : "text-gold-ink"}`}>
                 {es ? "Leer más →" : "Full Story →"}
               </span>
             </div>

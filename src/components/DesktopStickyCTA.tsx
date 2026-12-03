@@ -41,14 +41,14 @@ export function DesktopStickyCTA({
   ctaHref = "/home-value",
 }: {
   lang?: Lang;
-  /** Defaults to the US line for English, the Spain line for Spanish — matches MobileStickyCTA's routing. */
+  /** Defaults to the Spain line on Spain-market routes, else the US line (Spanish prefill when lang is "es") — matches MobileStickyCTA's routing. */
   whatsappHref?: string;
   /** No Spanish /home-value equivalent exists yet, so this defaults to the English route for both langs. */
   ctaHref?: string;
 } = {}) {
   const t = COPY[lang];
   const { pathname } = useLocation();
-  const resolvedWhatsappHref = whatsappHref ?? (isSpainMarketRoute(pathname) ? CONTACT.whatsappSpain : CONTACT.whatsappUS);
+  const resolvedWhatsappHref = whatsappHref ?? (isSpainMarketRoute(pathname) ? CONTACT.whatsappSpain : lang === "es" ? CONTACT.whatsappUSEs : CONTACT.whatsappUS);
   const [scrolled, setScrolled] = useState(false);
   const [formVisible, setFormVisible] = useState(false);
   const [dismissed, setDismissed] = useState(true);

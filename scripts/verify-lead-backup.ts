@@ -63,17 +63,9 @@ function walk(dir: string): string[] {
 }
 const files = roots.flatMap((r) => walk(r));
 const POSTS_FORM = /fetch\("\/",[\s\S]{0,400}?form-name/;
-// Unrendered components, exempt ONLY while nothing imports them (scheduled for
-// deletion). Rendering one re-arms the guard.
-const UNRENDERED = ["LeadMagnetStrip"];
-const allSrc = files.map((f) => readFileSync(f, "utf8")).join("\n");
 const offenders: string[] = [];
-for (const name of UNRENDERED) {
-  if (new RegExp(`import[^;]*\\b${name}\\b`).test(allSrc)) offenders.push(`${name} is now imported: give it an independent backup path`);
-}
 for (const f of files) {
   const src = readFileSync(f, "utf8");
-  if (UNRENDERED.some((n) => f.endsWith(`/${n}.tsx`))) continue;
   if (!POSTS_FORM.test(src)) continue;
   if (/!\s*\w+\.ok[\s\S]{0,200}?notifyLeadDirect\(/.test(src)) offenders.push(`${f}: notifyLeadDirect after an ok check`);
   const independent = src.includes("submitWithBackup(") || /void fetch\("\/"[\s\S]*?notifyLeadDirect\(/.test(src);

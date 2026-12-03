@@ -193,7 +193,8 @@ export const handler: Handler = async (event: HandlerEvent) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           timestamp,
-          formType: lead.sourcePage,
+          // Same column value as submission-created, whichever path wins dedup.
+          formType: lead.formName,
           name: lead.name,
           email: lead.email,
           phone: lead.phone,

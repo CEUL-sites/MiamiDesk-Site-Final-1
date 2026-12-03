@@ -49,7 +49,7 @@ export default function SellKendallPage() {
         <link rel="canonical" href="https://homesprofessional.com/sell-kendall" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/sell-kendall" />
-        <meta property="og:title" content="Sell Your Kendall, FL Home | Professional MLS Positioning | Carlos Uzcategui" />
+        <meta property="og:title" content="Sell Your Kendall, FL Home | Carlos Uzcategui" />
         <meta property="og:description" content="Professional seller representation in Kendall, FL — MLS placement and buyer-agent outreach. Free confidential strategy review." />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />

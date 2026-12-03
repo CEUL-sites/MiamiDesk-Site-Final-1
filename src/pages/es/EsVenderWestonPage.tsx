@@ -44,7 +44,7 @@ const WESTON_FAQS_ES = [
   },
   {
     q: "¿Qué incluye la revisión privada de estrategia en Weston?",
-    a: "Recibe un análisis comparativo de su comunidad, una evaluación de inventario competidor, un estimado claro de gastos y ganancias netas, y un plan de distribución ante 93.000 agentes miembros de Miami and South Florida REALTORS®. La consulta es confidencial, gratuita y sin obligación de exclusiva.",
+    a: "Recibe un análisis comparativo de su comunidad, una evaluación de inventario competidor, un estimado claro de gastos y ganancias netas, y un plan de distribución en el ecosistema MLS de Miami and South Florida REALTORS® (93.000 miembros). La consulta es confidencial, gratuita y sin obligación de exclusiva.",
   },
 ];
 
@@ -163,7 +163,7 @@ export default function EsVenderWestonPage() {
                 <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
               </a>
               <a
-                href={CONTACT.whatsappUS}
+                href={CONTACT.whatsappUSEs}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-white/20 px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-white/75 transition-colors hover:border-white/40 hover:text-white"
@@ -295,7 +295,7 @@ export default function EsVenderWestonPage() {
                   },
                   {
                     label: "Distribución",
-                    text: "Activación en el MLS de Miami y ecosistema diario de 93.000 agentes miembros de Miami and South Florida REALTORS®, más 200+ portales globales en 19 idiomas",
+                    text: "Distribución profesional en Sur de Florida, dentro del ecosistema de Miami and South Florida REALTORS® (93.000 miembros), más 200+ portales globales en 19 idiomas",
                   },
                   {
                     label: "Negociación",
@@ -348,7 +348,7 @@ export default function EsVenderWestonPage() {
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <a
-                href={CONTACT.whatsappUS}
+                href={CONTACT.whatsappUSEs}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5"

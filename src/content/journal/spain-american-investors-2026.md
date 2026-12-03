@@ -137,7 +137,7 @@ If a South Florida sale is funding the purchase, send that property address as w
 
 - Email: contact@carlosre.com
 - WhatsApp USA: +1 954-865-6622
-- WhatsApp Spain: +34 646 853 078
+- WhatsApp Spain: +34 646 85 30 78
 - South Florida office: 15951 SW 41 Street, Suite 700, Weston, Florida 33331
 
 ---

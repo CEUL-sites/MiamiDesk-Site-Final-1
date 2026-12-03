@@ -224,6 +224,7 @@ const FORM_INTENT: Record<string, number> = {
   "buyer-mandate": 8,
   "ai-desk-registration": 8,
   "referral-intake": 7,
+  "referral-intake-es": 7,
   "agency-partner-intake": 7,
   "seller-valuation-step1": 5,
   "lead-magnet-download": 2,

@@ -3,7 +3,7 @@ title: "Selling Your Sunrise, FL Home — Pricing Strategy in a Weston-Adjacent 
 seoTitle: "Selling Your Sunrise, FL Home"
 date: "2026-05-31"
 slug: "selling-sunrise-home-2026"
-excerpt: "Sunrise sits next to one of South Florida's strongest markets. How that proximity affects your buyer pool, your pricing strategy, and the ceiling on your sale."
+excerpt: "Sunrise sits next to one of South Florida's strongest markets. How that affects your buyer pool, your pricing strategy and the ceiling on your sale."
 category: "Seller Strategy"
 image: "/images/journal/og/selling-sunrise-home-2026.jpg"
 created_by: "claude"

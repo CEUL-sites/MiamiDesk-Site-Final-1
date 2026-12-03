@@ -78,15 +78,15 @@ export default function EsVenderBrickellPage() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/es/vender-brickell" />
         {/* TODO: native Madrid editor review */}
-        <meta property="og:title" content="Vender su Condominio en Brickell | Posicionamiento Profesional en el MLS | Carlos Uzcategui" />
+        <meta property="og:title" content="Vender su Condominio en Brickell | Carlos Uzcategui" />
         {/* TODO: native Madrid editor review */}
-        <meta property="og:description" content="Representación profesional de vendedores en Brickell, Miami — activación en el MLS, alcance a inversionistas internacionales y distribución en portales globales. Revisión de estrategia gratuita y confidencial." />
+        <meta property="og:description" content="Representación de vendedores en Brickell, Miami: activación en el MLS, inversionistas internacionales y portales globales. Revisión gratuita." />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         {/* TODO: native Madrid editor review */}
         <meta name="twitter:title" content="Vender su Condominio en Brickell | Carlos Uzcategui, FL SL705771" />
         {/* TODO: native Madrid editor review */}
-        <meta name="twitter:description" content="Posicionamiento profesional en el MLS y activación de agentes compradores para vendedores de condominios en Brickell. Revisión de estrategia gratuita — sin compromiso de listado." />
+        <meta name="twitter:description" content="Posicionamiento en el MLS y activación de agentes compradores para vendedores de condominios en Brickell. Revisión gratuita, sin compromiso de listado." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
         <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/sell-brickell" />
         <link rel="alternate" hrefLang="en" href="https://homesprofessional.com/sell-brickell" />
@@ -157,7 +157,7 @@ export default function EsVenderBrickellPage() {
                 Ver el Valor de Mi Condominio en Brickell
                 <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
               </a>
-              <a href={CONTACT.whatsappUS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-white/20 px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white">
+              <a href={CONTACT.whatsappUSEs} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-white/20 px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white">
                 <MessageSquare size={14} />
                 {/* TODO: native Madrid editor review */}
                 WhatsApp a Carlos
@@ -268,7 +268,7 @@ export default function EsVenderBrickellPage() {
                 </p>
                 <ul className="mt-8 space-y-3">
                   {[
-                    "MLS de Miami y el Sur de Florida REALTORS® — 93.000 agentes miembros",
+                    "MLS de Miami and South Florida REALTORS® — 93.000 miembros de la asociación",
                     "Distribución elegible a 200+ portales globales en 19 idiomas",
                     "United Realty Group — 3.500+ agentes en 19 ubicaciones de oficinas en Florida",
                     "Representación bilingüe en inglés y español",
@@ -330,7 +330,7 @@ export default function EsVenderBrickellPage() {
               <HeroSellerForm lang="es" progressiveDesktop defaultMarket={1} sourcePage="es-vender-brickell" />
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
-              <a href={CONTACT.whatsappUS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5">
+              <a href={CONTACT.whatsappUSEs} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5">
                 <MessageSquare size={14} />
                 {/* TODO: native Madrid editor review */}
                 WhatsApp EE.UU.

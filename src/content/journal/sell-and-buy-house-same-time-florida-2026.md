@@ -3,7 +3,7 @@ title: "How to Sell and Buy a House at the Same Time in Florida: Bridge Loan, HE
 seoTitle: "Sell and Buy a House at the Same Time in Florida (2026)"
 date: "2026-11-19"
 slug: "sell-and-buy-house-same-time-florida-2026"
-excerpt: "How to sell and buy a house at the same time in Florida in 2026: bridge loan, HELOC or sell first, with the state taxes on new mortgages and the lender rules."
+excerpt: "How to sell and buy a house at the same time in Florida in 2026: bridge loan, HELOC or sell first, with state taxes on new mortgages and lender rules."
 category: "Seller Strategy"
 image: "/images/journal/og/sell-and-buy-house-same-time-florida-2026.jpg"
 created_by: "claude"

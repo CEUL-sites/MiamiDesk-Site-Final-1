@@ -39,7 +39,7 @@ export function DistributionMetrics({ lang = 'en', dark = false }: { lang?: 'en'
                   <span className={`font-mono text-xs font-bold uppercase tracking-[0.12em] ${dark ? 'text-gold' : 'text-navy-light'}`}>
                     {nodeTiers[idx]}
                   </span>
-                  <span className={`inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider ${dark ? 'text-white/60' : 'text-navy/60'}`}>
+                  <span className={`inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider ${dark ? 'text-white/60' : 'text-navy/70'}`}>
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                     {es ? 'Conectado' : 'Connected'}
                   </span>

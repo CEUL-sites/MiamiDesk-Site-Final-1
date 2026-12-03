@@ -194,6 +194,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
       }),
     }).catch(() => {});
     trackFunnelEvent("seller_intake_step1", { city, page: effectiveSourcePage });
+    pushEvent("valuation_start", { form_name: "seller-intake", page: effectiveSourcePage });
 
     setStep(2);
   };
@@ -222,6 +223,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
       },
       );
       trackLead("seller", { form: "seller-intake", form_location: effectiveSourcePage, page: effectiveSourcePage });
+      pushEvent("valuation_complete", { form_name: "seller-intake", page: effectiveSourcePage });
       navigateAfterTracking("/thanks/seller");
     } catch (e: unknown) {
       setErr(

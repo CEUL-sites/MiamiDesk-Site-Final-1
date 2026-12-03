@@ -64,13 +64,13 @@ export default function EsHomePage() {
           content="Carlos Uzcategui, REALTOR® FL SL705771 — agente inmobiliario bilingüe en Miami y Sur de Florida. Venta de casas, valoración y asesoría en español."
         />
         <link rel="canonical" href="https://homesprofessional.com/es" />
-        <meta property="og:title" content="Bienes Raíces en Sur de Florida | United Realty Group | HomesProfessional.com" />
-        <meta property="og:description" content="Carlos Uzcategui, REALTOR® FL SL705771 — 25 años en Sur de Florida. Representación de vendedores y compradores en Miami, Coral Gables, Weston y todo el Sur de Florida." />
+        <meta property="og:title" content="Bienes Raíces en Sur de Florida | United Realty Group" />
+        <meta property="og:description" content="Carlos Uzcategui, REALTOR® FL SL705771, 25 años en Sur de Florida. Vendedores y compradores en Miami, Coral Gables, Weston y todo el Sur de Florida." />
         <meta property="og:url" content="https://homesprofessional.com/es" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Bienes Raíces en Sur de Florida | Carlos Uzcategui · United Realty Group" />
+        <meta name="twitter:title" content="Bienes Raíces en Sur de Florida | Carlos Uzcategui" />
         <meta name="twitter:description" content="25 años en Sur de Florida. Representación de vendedores y compradores en Miami, Coral Gables, Weston y todo el Sur de Florida." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
         <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/" />
@@ -173,7 +173,7 @@ export default function EsHomePage() {
                 {[
                   { text: "FL Licenciado REALTOR® Desde 2001 (25 Años)" },
                   { text: "CLHMS™ · Especialista Certificado en Lujo" },
-                  { text: "United Realty Group · 3,500+ Agentes · 19 Ubicaciones de Oficinas en Florida" },
+                  { text: "United Realty Group · 3.500+ Agentes · 19 Ubicaciones de Oficinas en Florida" },
                 ].map(({ text }) => (
                   <span
                     key={text}
@@ -249,7 +249,7 @@ export default function EsHomePage() {
           <MarketingReel3D lang="es" />
         </Suspense>
         <Suspense fallback={null}>
-          <SellerPathfinder lang="es" whatsappHref={CONTACT.whatsappUS} />
+          <SellerPathfinder lang="es" whatsappHref={CONTACT.whatsappUSEs} />
         </Suspense>
 
         <EsDistribution />

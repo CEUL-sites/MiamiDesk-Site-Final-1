@@ -219,11 +219,11 @@ export function SellerSection() {
           <div className="flex-1 max-w-2xl">
             <p className="font-mono mb-3 text-xs uppercase tracking-[0.12em] text-gold md:mb-4">Seller Strategy</p>
             <h2 className="font-serif leading-[1.05] text-white" style={{ fontSize: "clamp(1.9rem, 4.5vw, 3.8rem)" }}>
-              The MLS Reaches 93,000 Agents.<br />
+              One MLS. 93,000 REALTORS® Members.<br />
               <em className="italic text-gold">Strategy Gets Your Home Shown.</em>
             </h2>
             <p className="mt-4 max-w-xl font-sans text-lg leading-relaxed text-white/70 md:mt-7">
-              Every seller enters the same MLS. Carlos pairs institutional distribution across 93,000 agents with sophisticated contract structuring—including post-occupancy leaseback outcomes and homestead equity protection.
+              Every seller enters the same MLS. Carlos pairs institutional distribution within the MLS ecosystem of Miami and South Florida REALTORS® (93,000 members) with sophisticated contract structuring—including post-occupancy leaseback outcomes and homestead equity protection.
             </p>
             <div className="mt-5 flex gap-3 flex-wrap md:mt-8 md:gap-4">
               <a href="/contact" className="inline-flex items-center bg-gold px-7 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90">

@@ -175,7 +175,7 @@ export default function JournalListPage() {
           content="South Florida real estate analysis and seller guides — HOA financials, closing costs, timing strategy, and capital flows. Carlos Uzcategui."
         />
         <link rel="canonical" href="https://homesprofessional.com/journal" />
-        <meta property="og:title" content="Market Journal | South Florida Real Estate | Carlos Uzcategui" />
+        <meta property="og:title" content="South Florida Market Journal | Carlos Uzcategui" />
         <meta
           property="og:description"
           content="Quarterly market analysis and seller insights for South Florida real estate. Absorption rates, international capital flows, and positioning strategy."
@@ -184,7 +184,7 @@ export default function JournalListPage() {
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Market Journal | South Florida Real Estate | Carlos Uzcategui" />
+        <meta name="twitter:title" content="South Florida Market Journal | Carlos Uzcategui" />
         <meta
           name="twitter:description"
           content="Quarterly market analysis and seller insights for South Florida real estate. Absorption rates, international capital flows, and positioning strategy."

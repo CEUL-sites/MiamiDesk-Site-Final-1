@@ -2,7 +2,7 @@
 title: "Selling in Coral Gables — What the 2026 Market Requires"
 date: "2026-06-01"
 slug: "selling-coral-gables-2026"
-excerpt: "The Gables is not a price-per-square-foot market. It is a positioning market. Here is what separates the listings that close from the ones that accumulate days."
+excerpt: "The Gables is not a price-per-square-foot market. It is a positioning market. What separates the listings that close from the ones that accumulate days."
 category: "Seller Strategy"
 image: "/images/journal/og/selling-coral-gables-2026.jpg"
 created_by: "claude"

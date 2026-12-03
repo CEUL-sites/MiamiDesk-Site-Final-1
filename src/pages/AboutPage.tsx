@@ -122,7 +122,7 @@ const ADVISORY_PILLARS = [
     title: "Transatlantic Spain & LATAM Desk",
     headline: "U.S. Dollar Exposure With Vetted Local Execution",
     description:
-      "Direct Miami MLS representation of prime Spanish and Latin American properties for American dollar exposure, with vetted local advisory teams managing on-the-ground viewings in Madrid and Costa del Sol.",
+      "Professional South Florida distribution for eligible Spanish and Latin American properties, subject to property and brokerage review, with local advisory teams managing on-the-ground viewings in Madrid and Costa del Sol.",
     badge: "Bilateral Bridge",
     metrics: [
       { value: "437+", label: "Bilateral Partners" },
@@ -151,16 +151,16 @@ export default function AboutPage() {
           content="Carlos Uzcategui, FL SL705771 — South Florida REALTOR® with United Realty Group. 25 years across Miami-Dade, Broward, and Palm Beach. CLHMS certified."
         />
         <link rel="canonical" href="https://homesprofessional.com/about" />
-        <meta property="og:title" content="About Carlos Uzcategui | United Realty Group | South Florida REALTOR®" />
+        <meta property="og:title" content="About Carlos Uzcategui | South Florida REALTOR®" />
         <meta
           property="og:description"
-          content="Carlos Uzcategui, REALTOR® · Florida License SL705771. 25 years in South Florida real estate. CLHMS certified. United Realty Group — Miami-Dade, Broward, and Palm Beach."
+          content="Carlos Uzcategui, REALTOR® FL SL705771. 25 years in South Florida real estate, CLHMS certified. United Realty Group: Miami-Dade, Broward, Palm Beach."
         />
         <meta property="og:url" content="https://homesprofessional.com/about" />
         <meta property="og:type" content="profile" />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="About Carlos Uzcategui | South Florida REALTOR® | United Realty Group" />
+        <meta name="twitter:title" content="About Carlos Uzcategui | South Florida REALTOR®" />
         <meta
           name="twitter:description"
           content="Carlos Uzcategui, REALTOR® · Florida License SL705771. 25 years in South Florida real estate. CLHMS certified. Bilingual English/Spanish."

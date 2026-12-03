@@ -127,20 +127,20 @@ export default function EsVenderPage() {
         {/* TODO: native Madrid editor review */}
         <meta
           name="description"
-          content="Representación de vendedores en Sur de Florida. Su listado entra en el ecosistema del MLS en el que trabajan a diario más de 90.000 agentes del Sur de Florida, con 200+ portales. Carlos Uzcategui, FL SL705771."
+          content="Vendedores en Sur de Florida: su listado entra en el ecosistema del MLS en el que trabajan a diario más de 90.000 agentes, con 200+ portales. FL SL705771."
         />
         <link
           rel="canonical"
           href="https://homesprofessional.com/es/vender"
         />
-        <meta property="og:title" content="Vender en Sur de Florida | Estrategia de Venta | Carlos Uzcategui" />
-        <meta property="og:description" content="Representación de vendedores en Sur de Florida. Ecosistema MLS de la Asociación de REALTORS® de Miami y Sur de Florida (93.000 miembros), 200+ portales globales. Carlos Uzcategui, REALTOR® FL SL705771." />
+        <meta property="og:title" content="Vender en Sur de Florida | Carlos Uzcategui" />
+        <meta property="og:description" content="Vendedores en Sur de Florida. Ecosistema MLS de Miami and South Florida REALTORS® (93.000 miembros), 200+ portales. FL SL705771." />
         <meta property="og:url" content="https://homesprofessional.com/es/vender" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Vender en Sur de Florida | Estrategia de Venta | Carlos Uzcategui" />
-        <meta name="twitter:description" content="Ecosistema MLS de la Asociación de REALTORS® de Miami y Sur de Florida (93.000 miembros), 200+ portales globales. United Realty Group · FL SL705771." />
+        <meta name="twitter:title" content="Vender en Sur de Florida | Carlos Uzcategui" />
+        <meta name="twitter:description" content="Ecosistema MLS de Miami and South Florida REALTORS® (93.000 miembros), 200+ portales globales. United Realty Group · FL SL705771." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
         <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/sell" />
         <link rel="alternate" hrefLang="en" href="https://homesprofessional.com/sell" />
@@ -207,7 +207,7 @@ export default function EsVenderPage() {
                   />
                 </a>
                 <a
-                  href={CONTACT.whatsappUS}
+                  href={CONTACT.whatsappUSEs}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 border border-white/20 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white"
@@ -357,7 +357,7 @@ export default function EsVenderPage() {
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <a
-                href={CONTACT.whatsappUS}
+                href={CONTACT.whatsappUSEs}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5"
