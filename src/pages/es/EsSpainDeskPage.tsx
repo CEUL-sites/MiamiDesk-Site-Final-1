@@ -273,17 +273,6 @@ export default function EsSpainDeskPage() {
               Su mercado es local — los compradores son globales.
             </motion.p>
 
-            {/* Supporting copy */}
-            <motion.p
-              variants={heroItem}
-              className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/65"
-            >
-              Ayude a su agencia a ganar más mandatos de venta. Ofrezca a los propietarios exposición
-              documentada hacia el mercado de Sur de Florida a través de Carlos Uzcategui — REALTOR® · Licencia de Florida SL705771
-              desde 2001, afiliado a United Realty Group — junto a su marketing local. Representación local en España.
-              Exposición hacia Sur de Florida a través de Carlos Uzcategui, REALTOR® y titular de la licencia de Florida SL705771. Usted mantiene la relación con el cliente.
-            </motion.p>
-
             {/* CTAs */}
             <motion.div
               variants={heroItem}
@@ -306,6 +295,17 @@ export default function EsSpainDeskPage() {
                 WhatsApp: Agencia a Agencia
               </a>
             </motion.div>
+
+            {/* Supporting copy */}
+            <motion.p
+              variants={heroItem}
+              className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/65"
+            >
+              Ayude a su agencia a ganar más mandatos de venta. Ofrezca a los propietarios exposición
+              documentada hacia el mercado de Sur de Florida a través de Carlos Uzcategui — REALTOR® · Licencia de Florida SL705771
+              desde 2001, afiliado a United Realty Group — junto a su marketing local. Representación local en España.
+              Exposición hacia Sur de Florida a través de Carlos Uzcategui, REALTOR® y titular de la licencia de Florida SL705771. Usted mantiene la relación con el cliente.
+            </motion.p>
 
             <motion.div variants={heroItem} className="mt-6">
               <a

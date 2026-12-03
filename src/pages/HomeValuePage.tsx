@@ -209,6 +209,15 @@ export default function HomeValuePage() {
                 Receive a private MLS-based valuation, submarket absorption analysis, and preliminary net-proceeds review prepared by our team.
               </p>
 
+              {/* Mobile fold CTA: below lg the form stacks under this column. */}
+              <a
+                href="#valuation-form"
+                className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 bg-gold px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-navy lg:hidden"
+              >
+                Request My Private Valuation
+                <ArrowDown size={14} aria-hidden="true" />
+              </a>
+
               {/* What happens after you submit — a plain list, not a second control beside the form */}
               <ol className="mt-8 space-y-4 border-t border-white/10 pt-6" aria-label="What happens after you submit">
                 {HOW_IT_WORKS.map((step) => (
@@ -248,7 +257,7 @@ export default function HomeValuePage() {
             </div>
 
             {/* Right Column: Immediate Address-First Valuation Form */}
-            <div id="valuation-form" className="mt-12 lg:col-span-6 lg:mt-0">
+            <div id="valuation-form" className="mt-12 scroll-mt-24 lg:col-span-6 lg:mt-0">
               <div id="contact" className="shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
                 <SellerIntakeForm sourcePage="home-value" />
               </div>

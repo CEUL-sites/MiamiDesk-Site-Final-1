@@ -233,12 +233,14 @@ export function trackContact(method: ContactMethod, location: string): void {
  */
 export function trackLead(type: LeadType, payload?: EventPayload): void {
   const attribution = getAttribution();
-  const detail = {
+  const detail: EventPayload = {
     ...currentRouteContext(),
     lead_type: type,
     ...attribution,
     ...payload,
   };
+  // Spec param name. `form` stays for existing GA4 reports.
+  if (detail.form !== undefined && detail.form_name === undefined) detail.form_name = detail.form;
 
   // GTM / GA4 — generic conversion + keep the legacy granular event.
   pushEvent("generate_lead", detail);

@@ -323,7 +323,7 @@ export default function GlobalDeskPage() {
               </h1>
               <p className="global-desk-hero-summary">{lang === "es" ? "Propiedades internacionales seleccionadas, presentadas a agentes de compradores del sur de Florida." : "Selected international property, introduced to relevant South Florida buyer agents."}</p>
               <div className="global-desk-hero-actions">
-                <a href="#listing-request" className="global-desk-hero-primary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "private_discussion",cta_location: "hero",language: lang})}>{lang === "es" ? "Consultar su propiedad" : "Discuss Your Listing"}<ArrowRight size={18} aria-hidden="true" /></a>
+                <a href="#listing-request" className="global-desk-hero-primary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "private_discussion",cta_location: "hero",language: lang})}>{lang === "es" ? "Solicitar una revisión de distribución en Miami" : "Request a Miami Distribution Review"}<ArrowRight size={18} aria-hidden="true" /></a>
                 <a href="#brokerage-partnership" className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "brokerage_partnership",cta_location: "hero",language: lang})}>{lang === "es" ? "Colaboración entre agencias" : "Brokerage Partnerships"}</a>
                 <a href="#how-it-works" className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "explore_activation",cta_location: "hero",language: lang})}>{lang === "es" ? "Cómo funciona" : "How It Works"}</a>
               </div>

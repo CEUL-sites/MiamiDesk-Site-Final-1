@@ -157,6 +157,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
     if (!field || placesInitialized.current) return;
     placesInitialized.current = true;
     pushEvent("address_start", { form_name: "seller-hero", page_path: window.location.pathname });
+    pushEvent("valuation_start", { form_name: "seller-hero", page_path: window.location.pathname });
     loadGooglePlaces(() => {
       if (addressRef.current !== field || !window.google?.maps?.places) return;
       try {
@@ -250,6 +251,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
         },
       );
       trackLead("seller", { form: "seller-hero", page: sourcePage });
+      pushEvent("valuation_complete", { form_name: "seller-hero", page: sourcePage });
       setStatus("success");
       setForm(initial);
       setStep(1);

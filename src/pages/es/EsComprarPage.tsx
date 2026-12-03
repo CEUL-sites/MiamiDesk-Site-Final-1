@@ -209,25 +209,6 @@ export default function EsComprarPage() {
                 de oficinas en Florida.
               </motion.p>
 
-              {/* Escala — la fortaleza en cuatro cifras */}
-              <motion.div
-                variants={itemVariants}
-                className="mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-px border border-white/10 bg-white/10 sm:grid-cols-4"
-              >
-                {[
-                  // TODO: native Madrid editor review
-                  { value: `${CONTACT.stats.experience} años`, label: "Con licencia desde 2001" },
-                  { value: CONTACT.stats.urgAgents, label: "Agentes de URG" },
-                  { value: "Florida", label: "Red de oficinas" },
-                  { value: "EN / ES", label: "Coordinación bilingüe" },
-                ].map((s) => (
-                  <div key={s.label} className="bg-navy-deep/80 px-4 py-4">
-                    <p className="font-serif text-2xl text-gold">{s.value}</p>
-                    <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-white/70">{s.label}</p>
-                  </div>
-                ))}
-              </motion.div>
-
               <motion.div
                 variants={itemVariants}
                 className="mt-8 flex flex-wrap items-center justify-center gap-4"
@@ -253,6 +234,25 @@ export default function EsComprarPage() {
                   {/* TODO: native Madrid editor review */}
                   WhatsApp Carlos
                 </a>
+              </motion.div>
+
+              {/* Escala — la fortaleza en cuatro cifras */}
+              <motion.div
+                variants={itemVariants}
+                className="mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-px border border-white/10 bg-white/10 sm:grid-cols-4"
+              >
+                {[
+                  // TODO: native Madrid editor review
+                  { value: `${CONTACT.stats.experience} años`, label: "Con licencia desde 2001" },
+                  { value: CONTACT.stats.urgAgents, label: "Agentes de URG" },
+                  { value: "Florida", label: "Red de oficinas" },
+                  { value: "EN / ES", label: "Coordinación bilingüe" },
+                ].map((s) => (
+                  <div key={s.label} className="bg-navy-deep/80 px-4 py-4">
+                    <p className="font-serif text-2xl text-gold">{s.value}</p>
+                    <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-white/70">{s.label}</p>
+                  </div>
+                ))}
               </motion.div>
 
               <motion.p
