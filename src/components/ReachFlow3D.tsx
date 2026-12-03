@@ -24,7 +24,7 @@ import { ASSOCIATION_STATS } from "../constants";
 
 /** Sources for every figure this component displays, per figures.json. */
 const FIGURE_SOURCES =
-  "Sources: Miami and South Florida REALTORS®; MIAMI International Referral Network — Partner Associations sheet; MIAMI Association of REALTORS® Global Council.";
+  "Sources: Miami and South Florida REALTORS®; MIAMI International Referral Network — Partner Associations sheet; MIAMI REALTORS® Global Council.";
 
 const STAGES = [
   {

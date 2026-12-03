@@ -3,7 +3,7 @@ import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { CONTACT, PUBLIC_COMPLIANCE } from "../constants";
 import { trackLead, pushEvent } from "../lib/analytics";
 import { getAttribution, getLeadSource } from "../lib/attribution";
-import { notifyLeadDirect } from "../lib/leadNotify";
+import { submitWithBackup } from "../lib/leadNotify";
 
 const INITIAL_FORM_DATA = {
   name: "",
@@ -59,7 +59,8 @@ export function LeadForm({ desk: suppliedDesk, intent = "seller", compactHeading
     const timeout = window.setTimeout(() => controller.abort(), 12000);
 
     try {
-      const response = await fetch("/", {
+      await submitWithBackup(
+        () => fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         signal: controller.signal,
@@ -72,19 +73,16 @@ export function LeadForm({ desk: suppliedDesk, intent = "seller", compactHeading
           sourcePage: "seller-consultation",
           ...getAttribution()
         })
-      });
-
-      if (!response.ok) {
-        throw new Error(`Form submission failed with status ${response.status}`);
-      }
-      notifyLeadDirect({
+      }),
+        {
         name: formData.name, email: formData.email, phone: formData.phone,
         propertyAddress: formData.propertyAddress, city: formData.city, timeline: formData.timeline,
         message: formData.message, sourcePage: "seller-consultation", formName: "seller-consultation", leadSource: getLeadSource(),
         botField: "", formRenderedAt: String(renderedAt.current),
         ...(desk ? { desk } : {}),
         crmFields: { inquiryIntent: formData.inquiryIntent },
-      });
+      },
+      );
       trackLead(desk ? (desk === "buyer" ? "buyer" : "agent") : formData.inquiryIntent === "seller" ? "seller" : formData.inquiryIntent === "buyer" ? "buyer" : "inquiry", { form: "seller-consultation", form_location: window.location.pathname, ...(desk ? { desk } : {}) });
       setStatus("success");
       setFormData(INITIAL_FORM_DATA);

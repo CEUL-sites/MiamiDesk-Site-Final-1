@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import { CheckCircle2, Loader2, Send, Upload } from "lucide-react";
 import { pushEvent, trackLead } from "../../lib/analytics";
-import { notifyLeadDirect } from "../../lib/leadNotify";
+import { submitWithBackup } from "../../lib/leadNotify";
 
 type Lang = "es" | "en";
 
@@ -284,10 +284,9 @@ export function GlobalDeskListingForm({ lang }: { lang: Lang }) {
     const ctrl = new AbortController();
     const timer = window.setTimeout(() => ctrl.abort(), 20000);
     try {
-      const res = await fetch("/", { method: "POST", body: fd, signal: ctrl.signal });
-      if (!res.ok) throw new Error("submission_failed");
-
-      notifyLeadDirect({
+      await submitWithBackup(
+        () => fetch("/", { method: "POST", body: fd, signal: ctrl.signal }),
+        {
         name: form.name || "",
         email: form.email || "",
         phone: form.phone || "",
@@ -301,7 +300,8 @@ export function GlobalDeskListingForm({ lang }: { lang: Lang }) {
         formName: FORM_NAME,
         crmFields: { ...form, submitterType, listPath, language: lang },
         botField: "", formRenderedAt: String(renderedAt.current),
-      });
+      },
+      );
 
       // Auto-acknowledgment email in the submitter's chosen language.
       fetch("/.netlify/functions/lead-acknowledgment", {

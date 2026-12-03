@@ -4,7 +4,7 @@ import { useState, useRef, useId, useEffect, type ChangeEvent, type FormEvent, t
 import { CONTACT, LEAD_MAGNETS } from "../constants";
 import { trackLead, trackFunnelEvent, pushEvent, trackMicroConversion } from "../lib/analytics";
 import { getAttribution, getLeadSource } from "../lib/attribution";
-import { notifyLeadDirect } from "../lib/leadNotify";
+import { submitWithBackup } from "../lib/leadNotify";
 
 import { loadGooglePlaces } from "../lib/googlePlaces";
 import { restoreManualAddressEntry } from "./heroSellerFormModel";
@@ -228,26 +228,27 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 12000);
     try {
-      const res = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        signal: controller.signal,
-        body: encodeForm({
-          "form-name": "seller-hero",
-          "bot-field": "",
-          formRenderedAt: String(renderedAt.current),
-          ...form,
-          sourcePage,
-          ...getAttribution(),
+      await submitWithBackup(
+        () => fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          signal: controller.signal,
+          body: encodeForm({
+            "form-name": "seller-hero",
+            "bot-field": "",
+            formRenderedAt: String(renderedAt.current),
+            ...form,
+            sourcePage,
+            ...getAttribution(),
+          }),
         }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      notifyLeadDirect({
-        name: form.name, email: form.email, phone: form.phone,
-        propertyAddress: form.propertyAddress, city: form.city, timeline: form.timeline,
-        sourcePage, formName: "seller-hero", leadSource: getLeadSource(),
-        botField: "", formRenderedAt: String(renderedAt.current), messagingConsent: form.messagingConsent,
-      });
+        {
+          name: form.name, email: form.email, phone: form.phone,
+          propertyAddress: form.propertyAddress, city: form.city, timeline: form.timeline,
+          sourcePage, formName: "seller-hero", leadSource: getLeadSource(),
+          botField: "", formRenderedAt: String(renderedAt.current), messagingConsent: form.messagingConsent,
+        },
+      );
       trackLead("seller", { form: "seller-hero", page: sourcePage });
       setStatus("success");
       setForm(initial);

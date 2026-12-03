@@ -2,7 +2,7 @@ import React, { useRef, useState } from "react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { CONTACT, PUBLIC_COMPLIANCE } from "../../constants";
 import { pushEvent, trackLead, navigateAfterTracking } from "../../lib/analytics";
-import { notifyLeadDirect } from "../../lib/leadNotify";
+import { submitWithBackup } from "../../lib/leadNotify";
 
 const INITIAL: Record<string, string> = {
   agentName: "",
@@ -81,7 +81,8 @@ export function AgencyPartnerForm({
     const ctrl = new AbortController();
     const t = window.setTimeout(() => ctrl.abort(), 12000);
     try {
-      const res = await fetch("/", {
+      await submitWithBackup(
+        () => fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         signal: ctrl.signal,
@@ -93,9 +94,8 @@ export function AgencyPartnerForm({
           source,
           sourcePage: window.location.pathname,
         }),
-      });
-      if (!res.ok) throw new Error("submission_failed");
-      notifyLeadDirect({
+      }),
+        {
         name: form.agentName, email: form.email, phone: form.whatsapp,
         city: form.country, propertyAddress: form.agency,
         message: `${form.role ? form.role + " · " : ""}${form.inventoryType ? form.inventoryType + " · " : ""}${form.message}`,
@@ -103,7 +103,8 @@ export function AgencyPartnerForm({
         formName: "agency-partner-intake",
         crmFields: { ...form },
         botField: "", formRenderedAt: String(renderedAt.current),
-      });
+      },
+      );
       fetch("/.netlify/functions/lead-acknowledgment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

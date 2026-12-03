@@ -3,7 +3,7 @@ import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { CONTACT, PUBLIC_COMPLIANCE } from "../../constants";
 import { trackLead, pushEvent, navigateAfterTracking } from "../../lib/analytics";
 import { getAttribution, getLeadSource } from "../../lib/attribution";
-import { notifyLeadDirect } from "../../lib/leadNotify";
+import { submitWithBackup } from "../../lib/leadNotify";
 
 const COUNTRIES = [
   "United States", "Spain", "Venezuela", "Colombia", "Argentina", "Mexico",
@@ -158,20 +158,21 @@ export function BuyerMandateForm({ variant = "miami", language = "en" }: { varia
     const ctrl = new AbortController();
     const t = window.setTimeout(() => ctrl.abort(), 12000);
     try {
-      const res = await fetch("/", {
+      await submitWithBackup(
+        () => fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         signal: ctrl.signal,
         body: encodeForm({ "form-name": "buyer-mandate", "bot-field": "", formRenderedAt: String(renderedAt.current), ...submission, sourcePage: c.sourcePage, language, ...getAttribution() }),
-      });
-      if (!res.ok) throw new Error("submission_failed");
-      notifyLeadDirect({
+      }),
+        {
         name: form.name, email: form.email, phone: form.phone,
         propertyAddress: submission.targetNeighborhoods, city: form.country, timeline: form.timeline,
         message: `Budget ${form.priceRange || "—"} · Financing ${form.financing || "—"}${form.visaStatus ? ` · Visa ${form.visaStatus}` : ""}`,
         sourcePage: c.sourcePage, formName: "buyer-mandate", leadSource: getLeadSource(),
         botField: "", formRenderedAt: String(renderedAt.current),
-      });
+      },
+      );
       fetch("/.netlify/functions/lead-acknowledgment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

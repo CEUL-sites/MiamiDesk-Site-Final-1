@@ -4,7 +4,7 @@ import { ArrowRight, CheckCircle2, Loader2, MapPin, Download } from "lucide-reac
 import { CONTACT, LEAD_MAGNETS } from "../../constants";
 import { pushEvent, trackFunnelEvent, trackLead } from "../../lib/analytics";
 import { getAttribution, getLeadSource } from "../../lib/attribution";
-import { notifyLeadDirect } from "../../lib/leadNotify";
+import { submitWithBackup } from "../../lib/leadNotify";
 
 // ──────────────────────────────────────────────────────────────────────────
 // Short-form Spain / international seller intake.
@@ -157,7 +157,8 @@ export function SpainSellerForm({
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 12000);
     try {
-      const res = await fetch("/", {
+      await submitWithBackup(
+        () => fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         signal: controller.signal,
@@ -170,10 +171,8 @@ export function SpainSellerForm({
           sourcePage,
           ...getAttribution(),
         }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-
-      notifyLeadDirect({
+      }),
+        {
         name: form.name,
         email: form.email,
         phone: form.phone,
@@ -193,7 +192,8 @@ export function SpainSellerForm({
         crmFields: { ...form, language: lang },
         botField: "",
         formRenderedAt: String(renderedAt.current),
-      });
+      },
+      );
 
       fetch("/.netlify/functions/lead-acknowledgment", {
         method: "POST",

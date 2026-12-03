@@ -2,10 +2,10 @@
 // MIAMI REALTORS® — International Partner Association Network
 //
 // Source: MIAMI REALTORS® "Partner Associations / Global Markets" reach sheet
-// (MiamiRealtors.com/GlobalPartners). The MIAMI Association of REALTORS® holds
-// the most international partner agreements of any local REALTOR® association
-// in the world — connecting MIAMI-listed property to a global professional
-// network of buyers' agents.
+// (MiamiRealtors.com/GlobalPartners), published by the MIAMI REALTORS® Global
+// Council — see docs/sources/SOURCES.md. It connects MIAMI-listed property to a
+// global professional network of buyers' agents. Do not render a "most
+// agreements in the world" superlative: it has no primary source on file.
 //
 // These figures are why a South Florida or Spain seller listing through a
 // MIAMI / South Florida REALTORS® member reaches far beyond the local market:

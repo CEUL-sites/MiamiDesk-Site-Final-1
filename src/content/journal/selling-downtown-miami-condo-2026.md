@@ -69,7 +69,7 @@ The [seller closing costs guide for South Florida](/journal/seller-closing-costs
 
 ## Starting the Process
 
-The [Downtown Miami seller page](/sell-downtown-miami) outlines the positioning approach for this market and the documentation preparation that sets a listing up correctly from day one.
+The [Downtown Miami seller page](/sell-downtown-miami) outlines the positioning approach for this market and the documentation preparation that sets a listing up correctly before it launches.
 
 For a seller considering an exit from a Downtown Miami high-rise, the appropriate starting point is a current, building-specific and unit-specific CMA built on MLS comparables for your line, floor, and view corridor — not a building average or a portal estimate. Carlos Uzcategui (FL SL705771, United Realty Group) serves the Downtown Miami condo market through the Miami and South Florida REALTORS® MLS. A confidential valuation request can be submitted at [/home-value](/home-value) with no listing commitment required.
 

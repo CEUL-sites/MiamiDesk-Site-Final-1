@@ -247,7 +247,7 @@ assert.match(about, /Your strategy is personal\. The infrastructure behind it is
 assert.match(about, /urg-weston-office\.webp/);
 assert.match(about, /urg-logo-original\.webp/);
 assert.match(about, /brightness-0 invert/);
-assert.match(form, /notifyLeadDirect\(/);
+assert.match(form, /submitWithBackup\(/, "seller hero must send the backup independently of the Netlify Forms POST");
 assert.doesNotMatch(
   form,
   /\/\.netlify\/functions\/lead-acknowledgment/,

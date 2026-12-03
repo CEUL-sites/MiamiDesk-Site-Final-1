@@ -42,9 +42,9 @@ A listing strategy that understands this dynamic can be positioned to capture bo
 
 ## Distribution for a Pembroke Pines seller
 
-An eligible listing enters the Miami and South Florida REALTORS® MLS — 93,000 association members across Miami-Dade, Broward, and Palm Beach. Through approved syndication channels, eligible listings may be distributed across 200+ global portals in 19 languages, and the association's 437+ international agreements reach partner markets in more than 75 countries — relevant for buyers evaluating South Florida communities from outside the United States.
+An eligible listing enters the Miami and South Florida REALTORS® MLS — 93,000 association members across Miami-Dade, Broward, and Palm Beach. Through approved syndication channels, eligible listings may be distributed across 200+ global portals in 19 languages, and the 437+ international agreements of the MIAMI REALTORS® Global Council reach partner markets in more than 75 countries — relevant for buyers evaluating South Florida communities from outside the United States.
 
-Sources: Miami and South Florida REALTORS®, post-merger May 11, 2026 (93,000 members); MIAMI Realtors International Referral Network (200+ portals, 75+ countries); MIAMI Realtors syndication (19 languages); MIAMI Association of REALTORS® Global Council (437+ agreements).
+Sources: Miami and South Florida REALTORS®, post-merger May 11, 2026 (93,000 members); MIAMI Realtors International Referral Network (200+ portals, 75+ countries); MIAMI Realtors syndication (19 languages); MIAMI REALTORS® Global Council (437+ agreements).
 
 ## What a Pembroke Pines listing strategy includes
 

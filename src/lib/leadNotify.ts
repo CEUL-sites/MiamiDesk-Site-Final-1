@@ -53,16 +53,48 @@ export interface DirectLead {
   formRenderedAt?: string;
 }
 
-/** Fire-and-forget backup alert. Never throws; failures are non-fatal. */
-export function notifyLeadDirect(lead: DirectLead): void {
+/**
+ * Backup alert. Never throws and never rejects: resolves `true` when
+ * lead-notify accepted the lead, `false` on any failure. Callers that only
+ * need fire-and-forget can ignore the result.
+ */
+export function notifyLeadDirect(lead: DirectLead): Promise<boolean> {
   try {
-    void fetch("/.netlify/functions/lead-notify", {
+    return fetch("/.netlify/functions/lead-notify", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(lead),
       keepalive: true,
-    }).catch(() => {});
+    }).then((res) => res.ok, () => false);
   } catch {
-    /* ignore — primary Netlify Forms path is still in flight */
+    return Promise.resolve(false);
   }
+}
+
+/**
+ * Submit a lead down BOTH paths independently.
+ *
+ * The backup is started first, before the Netlify Forms POST, so a failing,
+ * timing-out or aborted primary POST can no longer take the backup down with
+ * it — that coupling is exactly the failure the redundancy exists to survive.
+ * Resolves when either path accepted the lead; rejects with the primary error
+ * only when both failed. Server-side dedup (leadDedup + the delayed HubSpot
+ * copy keyed on form, contact and formRenderedAt) absorbs the duplicate when
+ * both succeed. `npm run verify:lead-backup` guards this contract.
+ */
+export async function submitWithBackup(
+  primary: () => Promise<Response>,
+  lead: DirectLead,
+): Promise<void> {
+  const backup = notifyLeadDirect(lead);
+  let primaryError: unknown;
+  try {
+    const res = await primary();
+    if (res.ok) return;
+    primaryError = new Error(String(res.status));
+  } catch (err) {
+    primaryError = err;
+  }
+  if (await backup) return;
+  throw primaryError;
 }

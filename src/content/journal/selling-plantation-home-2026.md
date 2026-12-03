@@ -51,7 +51,7 @@ A later price reduction in an established neighborhood market often reads as a s
 
 ## Distribution for a Plantation seller
 
-An eligible listing enters the Miami and South Florida REALTORS® MLS — 93,000 association members across the region. Through approved syndication channels, eligible listings may be distributed across 200+ global portals in 19 languages, and the association's 437+ international agreements extend reach into partner markets in more than 75 countries. United Realty Group's Broward office in Plantation provides direct local market presence.
+An eligible listing enters the Miami and South Florida REALTORS® MLS — 93,000 association members across the region. Through approved syndication channels, eligible listings may be distributed across 200+ global portals in 19 languages, and the 437+ international agreements of the MIAMI REALTORS® Global Council extend reach into partner markets in more than 75 countries. United Realty Group's Broward office in Plantation provides direct local market presence.
 
 ## What a Plantation listing strategy includes
 

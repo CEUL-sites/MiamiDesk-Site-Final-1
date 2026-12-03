@@ -48,7 +48,7 @@ The right path is a function of *your* numbers. Model what the Florida sale nets
 
 The most expensive mistake a relocating seller makes is treating the Florida home as an afterthought because their attention has already moved on. A rushed, under-positioned listing launched to "just get it sold" can give back tens of thousands of dollars — precisely the equity you are counting on to fund the move.
 
-A relocation is, in fact, an argument for *stronger* distribution, not weaker. You cannot be here to manage showings and you may be selling on a deadline, which means the property has to be positioned and exposed correctly from day one. The internet creates visibility, but agent networks create movement — *features describe a property; distribution determines its price.* That thesis is unpacked in [Listing a Home Online vs. Activating the Market](/journal/listing-online-vs-activating-the-market-south-florida-2026). With single-family inventory tightening across Miami-Dade and Broward, a well-prepared home can still launch from a position of strength — but only if it launches deliberately.
+A relocation is, in fact, an argument for *stronger* distribution, not weaker. You cannot be here to manage showings and you may be selling on a deadline, which means the property has to be positioned and exposed correctly from the moment it goes to market. The internet creates visibility, but agent networks create movement — *features describe a property; distribution determines its price.* That thesis is unpacked in [Listing a Home Online vs. Activating the Market](/journal/listing-online-vs-activating-the-market-south-florida-2026). With single-family inventory tightening across Miami-Dade and Broward, a well-prepared home can still launch from a position of strength — but only if it launches deliberately.
 
 ## Bridging the Gap: Leaseback and Post-Occupancy
 
@@ -60,7 +60,7 @@ When the sale closes before the new home is ready, a **post-closing occupancy ag
 - Decide your sequence — sell first, buy first, or concurrent — based on those numbers
 - Gather capital-improvement records for your CPA and confirm Section 121 eligibility
 - Plan the interim: short-term rental or a post-closing occupancy agreement
-- Build the listing for distribution from day one, since you may be managing it remotely
+- Build the listing for distribution before it launches, since you may be managing it remotely
 
 ## Your Next Step
 

@@ -33,6 +33,7 @@ npm run verify:review-spotlight     # review spotlight model + static render
 npm run verify:global-desk          # GlobalDeskPage language-toggle contract
 npm run verify:visitor-tracking     # index.html pixel guards + privacy page disclosure
 npm run verify:lead-score           # lead triage model + both notifier paths
+npm run verify:lead-backup          # backup path is independent of the Netlify Forms POST
 ```
 
 There is no test runner. The `verify:*` scripts are the test suite — plain
@@ -183,6 +184,12 @@ drop a lead:
 2. **Direct backup** → `src/lib/leadNotify.ts` POSTs to
    `netlify/functions/lead-notify.ts` with `keepalive` (the form redirects to a
    `/thanks/*` page immediately after submit).
+
+Forms submit through `submitWithBackup()` (`src/lib/leadNotify.ts`), which
+starts the backup **before** the Netlify Forms POST and succeeds when either
+path accepted the lead. Never gate the backup on `res.ok` — that made a failed
+or timed-out primary POST lose the lead on both paths. `npm run
+verify:lead-backup` enforces this.
 
 Both paths reach HubSpot. `submission-created` queues the full submission;
 `lead-notify` queues a copy that waits 10 minutes and is discarded if that same

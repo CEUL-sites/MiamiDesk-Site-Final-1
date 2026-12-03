@@ -33,11 +33,11 @@ Long-distance buyers almost always work through an agent, so the listing has to 
 
 - **The MLS.** An eligible listing enters the Miami and South Florida REALTORS® MLS, the daily working ecosystem of its 93,000 association members.
 - **Syndication.** Eligible listings can be distributed across 200+ global portals in 19 languages, where many long-distance buyers begin their research.
-- **The international referral network.** The association's 437+ international agreements, across partner markets in 75+ countries, connect South Florida listings with agents who represent buyers abroad. For owners who live outside the United States, the [Global Desk](/global-desk) coordinates the listing in two languages and two time zones.
+- **The international referral network.** The 437+ international agreements of the MIAMI REALTORS® Global Council, across partner markets in 75+ countries, connect South Florida listings with agents who represent buyers abroad. For owners who live outside the United States, the [Global Desk](/global-desk) coordinates the listing in two languages and two time zones.
 
 Carlos Uzcategui works in English and Spanish. Every listing is offered to all qualified buyers, in line with federal and Florida fair housing law; outreach is about reach, not about choosing a buyer.
 
-Sources: Miami and South Florida REALTORS®, post-merger May 11, 2026 (93,000 members); MIAMI Realtors International Referral Network (200+ portals, 75+ countries); MIAMI Realtors syndication (19 languages); MIAMI Association of REALTORS® Global Council (437+ agreements).
+Sources: Miami and South Florida REALTORS®, post-merger May 11, 2026 (93,000 members); MIAMI Realtors International Referral Network (200+ portals, 75+ countries); MIAMI Realtors syndication (19 languages); MIAMI REALTORS® Global Council (437+ agreements).
 
 ## A note for owners who live abroad
 
