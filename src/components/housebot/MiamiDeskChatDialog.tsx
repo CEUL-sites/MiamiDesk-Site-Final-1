@@ -58,7 +58,7 @@ export function MiamiDeskChatDialog() {
       aria-modal="false"
       aria-labelledby="miami-desk-dialog-title"
       tabIndex={-1}
-      className="fixed inset-x-2 bottom-[calc(8px+env(safe-area-inset-bottom))] z-[60] flex max-h-[85vh] flex-col overflow-hidden border border-gold/25 bg-navy-deep text-white shadow-2xl shadow-black/60 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[450px]"
+      className="fixed inset-x-2 bottom-[calc(8px+env(safe-area-inset-bottom)+var(--cookie-banner-h,0px))] z-[60] flex max-h-[calc(85vh-var(--cookie-banner-h,0px))] flex-col overflow-hidden border border-gold/25 bg-navy-deep text-white shadow-2xl shadow-black/60 sm:inset-x-auto sm:right-6 sm:bottom-[calc(24px+var(--cookie-banner-h,0px))] sm:w-[450px]"
     >
       <div className="flex items-start justify-between gap-3 border-b border-white/10 bg-navy/60 px-5 py-3.5">
         <div>

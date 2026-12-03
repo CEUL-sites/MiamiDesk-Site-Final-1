@@ -1,8 +1,7 @@
-import { ArrowLeft, BadgeCheck, Bot, ChevronRight, FileText, Globe2, History, Loader2, MapPin, MessageCircle, PhoneCall, Send, UserCheck } from "lucide-react";
-import { motion, useInView } from "motion/react";
+import { ArrowLeft, BadgeCheck, Bot, History, Loader2, MessageCircle, PhoneCall, Send } from "lucide-react";
+import { motion } from "motion/react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { CONTACT, PUBLIC_COMPLIANCE, isSpainMarketRoute } from "../constants";
-import { AiRobotMascot } from "./AiRobotMascot";
 import { ChatRegistrationPanel } from "./housebot/ChatRegistrationPanel";
 import {
   parseAssistantMessage,
@@ -13,15 +12,6 @@ import {
 } from "./housebot/chatMessageModel";
 import { CHAT_COPY, type ChatLang } from "./housebot/miamiDeskChatCopy";
 import { turnstileConfigured, useTurnstile } from "../lib/turnstile";
-
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-const CAPABILITIES = [
-  { icon: MapPin,    text: "South Florida market conditions and pricing by neighborhood" },
-  { icon: Globe2,    text: "Bilingual intake in English and Spanish" },
-  { icon: UserCheck, text: "Identifies seller, buyer, investor, or agency profile" },
-  { icon: FileText,  text: "Prepares structured context before our licensed team responds" },
-];
 
 const PROMPTS_EN = [
   "What is the median home price in Coral Gables?",
@@ -36,8 +26,6 @@ const PROMPTS_ES = [
   "¿Qué incluye la revisión privada de estrategia de venta?",
   "¿Cómo se comercializa una vivienda en Weston?",
 ];
-
-const LANGUAGES = ["English", "Español"];
 
 function renderInlineTokens(tokens: InlineToken[]) {
   return tokens.map((tok, idx) => {
@@ -606,115 +594,3 @@ export function AiPanel({
     </div>
   );
 }
-
-export const IntelligenceDesk = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.25 });
-
-  return (
-    <section id="intelligence" ref={sectionRef} className="border-t border-gold/20 bg-navy py-10 md:py-24 text-white">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="grid gap-7 lg:grid-cols-[1fr_1.1fr] lg:items-start lg:gap-16">
-
-          <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, ease: EASE }}
-          >
-            <div className="inline-flex items-center gap-2 border border-gold/25 bg-gold/8 px-3 py-1.5 backdrop-blur-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
-              </span>
-              <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                AI Intelligence Desk · Powered by Gemini
-              </span>
-            </div>
-
-            <h2 className="mt-5 font-serif text-3xl leading-tight text-white lg:mt-7 lg:text-5xl">
-              Your inquiry, qualified<br />
-              <span className="italic text-gold">before our team calls you.</span>
-            </h2>
-
-            <p className="mt-3 max-w-lg font-sans text-base leading-relaxed text-white/65 md:mt-6 md:text-lg">
-              The Miami Desk reads your situation — property, timeline, location, goals — and routes the full picture to our licensed professionals so their first response is already a strategy, not a questionnaire.
-            </p>
-
-            <div className="mt-5 space-y-3 md:mt-10 md:space-y-5">
-              {CAPABILITIES.map(({ icon: Icon, text }) => (
-                <div key={text} className="flex items-start gap-4">
-                  <div className="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center border border-gold/20 bg-gold/8">
-                    <Icon size={16} className="text-gold" />
-                  </div>
-                  <p className="font-sans text-sm leading-relaxed text-white/70 pt-2">{text}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-5 flex flex-wrap gap-3 md:mt-10">
-              {LANGUAGES.map((lang) => (
-                <span key={lang} className="border border-white/20 px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-                  {lang}
-                </span>
-              ))}
-            </div>
-
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row md:mt-10">
-              <a
-                href="/contact"
-                className="group inline-flex items-center justify-center gap-2 bg-gold px-7 py-4 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-navy transition-all hover:bg-gold-soft"
-              >
-                Schedule a 30-minute listing strategy call
-                <ChevronRight size={15} className="transition-transform group-hover:translate-x-1" />
-              </a>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 32 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.9, ease: EASE, delay: 0.15 }}
-            className="relative"
-          >
-            {/* Robot mascot — sits bottom-left of the panel */}
-            <div className="absolute -bottom-10 -left-8 z-20 hidden lg:block">
-              <AiRobotMascot />
-            </div>
-
-            <div className="overflow-hidden border border-gold/20 bg-navy-deep shadow-2xl shadow-black/40">
-              {/* Window chrome */}
-              <div className="flex items-center justify-between border-b border-white/8 bg-navy/60 px-5 py-3.5">
-                <div className="flex items-center gap-3">
-                  <div className="flex gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                  </div>
-                  <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-                    miamidesk.ai · intelligence desk
-                  </span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse" />
-                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Gemini · Live</span>
-                  </span>
-                  {/* Robot badge — mobile only (desktop robot floats outside) */}
-                  <span className="lg:hidden">
-                    <AiRobotMascot />
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-5 lg:p-6">
-                <AiPanel />
-              </div>
-            </div>
-          </motion.div>
-
-        </div>
-      </div>
-    </section>
-  );
-};

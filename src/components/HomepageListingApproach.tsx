@@ -218,7 +218,7 @@ export function HomepageListingApproach() {
                       </span>
                       <span
                         className={`font-mono text-xs uppercase tracking-[0.12em] font-semibold ${
-                          isSelected ? "text-gold" : "text-navy/60"
+                          isSelected ? "text-gold" : "text-navy/70"
                         }`}
                       >
                         {label}
@@ -254,7 +254,7 @@ export function HomepageListingApproach() {
                     className={`mt-3 flex items-center justify-between border-t pt-2.5 font-mono text-xs uppercase tracking-[0.14em] ${
                       isSelected
                         ? "border-white/15 text-gold"
-                        : "border-hairline text-navy/60"
+                        : "border-hairline text-navy/70"
                     }`}
                   >
                     <span>Outcome: {outcome}</span>

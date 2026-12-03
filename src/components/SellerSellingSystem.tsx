@@ -270,14 +270,14 @@ export function SellerSellingSystem() {
                         <Icon size={16} aria-hidden="true" />
                       </span>
                     </div>
-                    <p className={`mt-3 font-mono text-xs uppercase tracking-[0.12em] font-semibold ${selected ? "text-gold" : "text-navy/60"}`}>
+                    <p className={`mt-3 font-mono text-xs uppercase tracking-[0.12em] font-semibold ${selected ? "text-gold" : "text-navy/70"}`}>
                       {label}
                     </p>
                     <h3 className={`mt-1.5 font-serif text-lg font-normal leading-snug ${selected ? "text-white" : "text-navy-deep"}`}>
                       {title}
                     </h3>
                   </div>
-                  <div className={`mt-4 border-t pt-2.5 font-mono text-xs uppercase tracking-[0.12em] ${selected ? "border-white/15 text-gold" : "border-hairline text-navy/60"}`}>
+                  <div className={`mt-4 border-t pt-2.5 font-mono text-xs uppercase tracking-[0.12em] ${selected ? "border-white/15 text-gold" : "border-hairline text-navy/70"}`}>
                     {outcome}
                   </div>
                 </button>
@@ -503,7 +503,7 @@ export function SellerSellingSystem() {
                   <div className="mt-0.5 font-sans text-xs font-semibold uppercase tracking-wider text-white">
                     {item.label}
                   </div>
-                  <div className="font-mono text-xs uppercase tracking-wider text-gold/70">
+                  <div className="font-mono text-xs uppercase tracking-wider text-gold/90">
                     {item.sublabel}
                   </div>
                 </div>

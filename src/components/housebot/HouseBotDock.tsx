@@ -274,7 +274,7 @@ export function HouseBotDock() {
 
   return (
     <div
-      className={`fixed right-3 z-40 bottom-[calc(96px+env(safe-area-inset-bottom))] transition-opacity duration-300 lg:right-6 lg:bottom-28 ${
+      className={`fixed right-3 z-40 bottom-[max(calc(96px+env(safe-area-inset-bottom)),calc(var(--cookie-banner-h,0px)+12px))] transition-opacity duration-300 lg:right-6 lg:bottom-28 ${
         visible ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
       aria-hidden={!visible}

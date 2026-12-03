@@ -127,7 +127,6 @@ export function ChatRegistrationPanel({ lang, sessionToken, summary, onUnlocked,
       {/* Honeypot — visually hidden AND hidden from assistive tech. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label>
-          Leave empty
           <input tabIndex={-1} autoComplete="off" value={form.botField} onChange={(e) => set("botField")(e.target.value)} />
         </label>
       </div>

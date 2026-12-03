@@ -12,12 +12,17 @@ import { Footer } from "../components/Footer";
 import { GlobalActivationFlow, type ActivationStage } from "../components/GlobalActivationFlow";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { Navbar } from "../components/Navbar";
-import { HeroVideoBackdrop } from "../components/heroes/HeroVideoBackdrop";
+import { HeroVideoBackdrop, type HeroPoster } from "../components/heroes/HeroVideoBackdrop";
 import { JsonLd } from "../components/SEO/JsonLd";
 import { GlobalDeskListingForm } from "../components/forms/GlobalDeskListingForm";
 import { AgencyPartnerForm } from "../components/forms/AgencyPartnerForm";
 import { pushEvent } from "../lib/analytics";
 import { HouseBotHero } from "../components/housebot/HouseBotHero";
+
+// The phone art box is 370px tall (global-desk-hero.css), so it shows only the
+// vertical centre of the 720x1180 phone cut. This is that centre (rows
+// 174-1006), enough for every width down to 320px.
+const GLOBAL_PHONE_POSTER: HeroPoster = { src: "/images/hero/global-mobile-crop.webp", width: 720, height: 832 };
 
 type Lang = "en" | "es";
 
@@ -309,7 +314,7 @@ export default function GlobalDeskPage() {
 
         <section data-sticky-cta-guard className="global-desk-hero" aria-labelledby="global-hero-heading" lang={lang}>
           <div className="global-desk-hero-art" aria-hidden="true">
-            <HeroVideoBackdrop name="global" />
+            <HeroVideoBackdrop name="global" mobilePoster={GLOBAL_PHONE_POSTER} />
           </div>
           <div className="global-desk-hero-inner">
             <div className="global-desk-hero-topline">

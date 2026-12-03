@@ -369,7 +369,7 @@ export function Footer() {
           <div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
             {SUBMARKETS.map((group) => (
               <div key={group.headingEn}>
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/80 mb-2.5 font-medium">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/90 mb-2.5 font-medium">
                   {es ? group.headingEs : group.headingEn}
                 </p>
                 <div className="space-y-1 font-sans text-sm text-white/75">
