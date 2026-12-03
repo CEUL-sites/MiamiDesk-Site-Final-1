@@ -225,7 +225,7 @@ export default function EsComprarPage() {
                   />
                 </a>
                 <a
-                  href={CONTACT.whatsappUS}
+                  href={CONTACT.whatsappUSEs}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 border border-white/20 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white"
@@ -591,7 +591,7 @@ export default function EsComprarPage() {
                 />
               </a>
               <a
-                href={CONTACT.whatsappUS}
+                href={CONTACT.whatsappUSEs}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5"

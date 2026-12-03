@@ -254,7 +254,7 @@ export default function SpainMlsListingPage() {
               {t.ctaBrief}
             </a>
             <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              {CONTACT.licenseDisplay} · United Realty Group · Madrid Desk +34 646 853 078
+              {CONTACT.licenseDisplay} · United Realty Group · Madrid Desk +34 646 85 30 78
             </p>
           </div>
         </section>

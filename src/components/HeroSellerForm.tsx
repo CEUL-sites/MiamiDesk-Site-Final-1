@@ -293,7 +293,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
         </div>
 
         <a
-          href={CONTACT.whatsappUS}
+          href={lang === "es" ? CONTACT.whatsappUSEs : CONTACT.whatsappUS}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => {
@@ -502,7 +502,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
           {compact ? t.compactPromise : lang === "es" ? "Respuesta personal de Carlos · Sin compromiso de venta" : "Personal reply from Carlos · No listing commitment"}
         </p>
         <a
-          href={CONTACT.whatsappUS}
+          href={lang === "es" ? CONTACT.whatsappUSEs : CONTACT.whatsappUS}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackMicroConversion("hp_cta_click", { type: "whatsapp_us", location: "hero_form" })}

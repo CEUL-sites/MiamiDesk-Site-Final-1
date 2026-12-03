@@ -249,7 +249,7 @@ export default function EsHomePage() {
           <MarketingReel3D lang="es" />
         </Suspense>
         <Suspense fallback={null}>
-          <SellerPathfinder lang="es" whatsappHref={CONTACT.whatsappUS} />
+          <SellerPathfinder lang="es" whatsappHref={CONTACT.whatsappUSEs} />
         </Suspense>
 
         <EsDistribution />

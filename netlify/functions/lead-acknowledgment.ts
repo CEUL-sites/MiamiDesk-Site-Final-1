@@ -13,7 +13,7 @@ const WHATSAPP_US = "+1 954-865-6622";
 const WHATSAPP_LINK = "https://wa.me/19548656622";
 // Spain-desk leads convert on the +34 line — routing them to the US number
 // adds an international call barrier at the exact moment they are warmest.
-const WHATSAPP_ES = "+34 646 853 078";
+const WHATSAPP_ES = "+34 646 85 30 78";
 const SITE = "https://homesprofessional.com";
 
 // Lead-magnet downloads (exit-intent modal + free-resources strip) submit the

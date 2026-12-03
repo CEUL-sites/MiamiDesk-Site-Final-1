@@ -118,7 +118,9 @@ export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
 
   if (!shouldRenderMobileSticky({ formVisible: hidden, consentPending, guardVisible })) return null;
 
-  const whatsappHref = spainLine ? CONTACT.whatsappSpain : CONTACT.whatsappUS;
+  // Spain-market routes answer on +34; Spanish-language Miami pages stay on the
+  // US line (+1) with a Spanish prefill.
+  const whatsappHref = spainLine ? CONTACT.whatsappSpain : spanishLabels ? CONTACT.whatsappUSEs : CONTACT.whatsappUS;
   const actionLabel = gilmarRoute ? (spanishLabels ? "Registrarse" : "Register") : globalDeskRoute ? (spanishLabels ? "Consultar" : "Discuss property") : buyerRoute
     ? spanishLabels
       ? "Iniciar búsqueda"
