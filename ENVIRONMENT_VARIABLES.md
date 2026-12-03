@@ -2,6 +2,39 @@
 Set all values in Netlify → Site Settings → Environment Variables.
 Never commit real values to the repository.
 
+HUBSPOT_SYNC_ENABLED / HUBSPOT_PRIVATE_APP_TOKEN / HUBSPOT_OWNER_ID
+  What it does: Turns on the CRM sync worker (hubspot-inquiry-sync.ts, every
+                minute), which saves each lead to HubSpot as a note + task with
+                a reminder for HUBSPOT_OWNER_ID.
+  REQUIRED FOR THE OWNER WHATSAPP ALERT: the WhatsApp alert (CallMeBot or Cloud
+                API, below) is sent only by this worker, after the CRM save.
+                All three must be set — HUBSPOT_SYNC_ENABLED exactly "true" —
+                or the sync reports `not_configured` and NO WhatsApp alert is
+                sent. Sheets and Resend email alerts are unaffected.
+  Used by: netlify/functions/_shared/hubspotQueue.mjs (syncConfigured),
+           netlify/functions/hubspot-inquiry-sync.ts
+  How to get: HubSpot → Settings → Integrations → Private Apps → create an app
+              with CRM contacts/notes/tasks scopes → copy the access token.
+              HUBSPOT_OWNER_ID: Settings → Users & Teams → the owner's user ID.
+  IMPORTANT: server-side only. Never prefix with VITE_.
+
+GA4_MEASUREMENT_ID / GA4_API_SECRET
+  What it does: Sends the server-side `qualified_lead_server` event through the
+                GA4 Measurement Protocol for verified Netlify Forms leads.
+                Optional — without both, the server event is skipped silently.
+  Used by: netlify/functions/submission-created.ts
+           (via netlify/functions/_shared/ga4Measurement.ts)
+  How to get: GA4 → Admin → Data streams → web stream → Measurement ID
+              (G-XXXXXXXXXX) and Measurement Protocol API secrets → Create.
+  IMPORTANT: GA4_API_SECRET is server-side only. Never prefix with VITE_.
+
+SELLER_NURTURE_ENABLED
+  What it does: Set exactly "true" to enrol eligible seller leads in the Resend
+                nurture drip and let the @daily seller-nurture run send it.
+                Any other value (or unset) leaves the drip off.
+  Used by: netlify/functions/submission-created.ts,
+           netlify/functions/seller-nurture.ts
+
 CALLMEBOT_APIKEY
   What it does: Optional personal WhatsApp relay to Carlos's US number
                 for minimal "new website inquiry" alerts.

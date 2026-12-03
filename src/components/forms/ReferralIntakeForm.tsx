@@ -3,7 +3,7 @@ import { Loader2, Send } from "lucide-react";
 import { CONTACT } from "../../constants";
 import { trackLead, pushEvent, navigateAfterTracking } from "../../lib/analytics";
 import { getAttribution, getLeadSource } from "../../lib/attribution";
-import { notifyLeadDirect } from "../../lib/leadNotify";
+import { submitWithBackup } from "../../lib/leadNotify";
 
 type Purpose = "agent_registration" | "client_referral" | "listing_review" | "professional_inquiry";
 const INITIAL: Record<string, string> = {
@@ -68,19 +68,20 @@ export function ReferralIntakeForm({language = "en", initialPurpose = "agent_reg
     const submitted = Object.fromEntries(Object.entries(form).filter(([key]) =>
       clientReferral || !key.startsWith("client") || key === "clientSummary"));
     try {
-      const res = await fetch("/", {
+      await submitWithBackup(
+        () => fetch("/", {
         method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, signal: controller.signal,
         body: new URLSearchParams({"form-name": formName, "bot-field": "", ...submitted,
           source: sourcePage || (es ? "es-agentes" : formName), sourcePage: page, ...getAttribution(),
           language, registrationVersion: "2", formRenderedAt: String(renderedAt.current)}).toString(),
-      });
-      if (!res.ok) throw new Error("submission_failed");
-      notifyLeadDirect({name: form.licenseeName, email: form.email, phone: form.phone,
+      }),
+        {name: form.licenseeName, email: form.email, phone: form.phone,
         city: form.country, timeline: form.referralType,
         message: `${form.registrationPurpose} · ${form.brokerageName} · ${form.clientSummary}`,
         sourcePage: page, formName, leadSource: getLeadSource(),
         crmFields: {...submitted, language, registrationVersion: "2"},
-        botField: "", formRenderedAt: String(renderedAt.current)});
+        botField: "", formRenderedAt: String(renderedAt.current)},
+      );
       if (!es) fetch("/.netlify/functions/lead-acknowledgment", {
         method: "POST", headers: {"Content-Type": "application/json"},
         body: JSON.stringify({formName, name: form.licenseeName, email: form.email, phone: form.phone, brokerage: form.brokerageName, botField: "", formRenderedAt: String(renderedAt.current)}),

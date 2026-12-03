@@ -72,13 +72,18 @@ for (const f of ["SpainSellerForm", "GlobalDeskListingForm", "AgencyPartnerForm"
   assert.match(ack, /formRenderedAt/, `${f} must send formRenderedAt to lead-acknowledgment`);
   assert.match(ack, /phone/, `${f} must send phone to lead-acknowledgment`);
 }
-// SellerIntakeForm uses personal follow-up (no auto lead-acknowledgment), while still screening via notifyLeadDirect.
+// SellerIntakeForm uses personal follow-up (no auto lead-acknowledgment), while still screening via the
+// lead-notify backup (sent through submitWithBackup). The backup payload is the object carrying
+// `formName: "seller-intake"` — the Netlify POST body uses "form-name" instead.
 {
   const sellerIntake = readFileSync(new URL("../src/components/forms/SellerIntakeForm.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(sellerIntake, /lead-acknowledgment/, "SellerIntakeForm uses personal follow-up, not automated lead-acknowledgment");
-  const direct = sellerIntake.slice(sellerIntake.indexOf("notifyLeadDirect("), sellerIntake.indexOf("notifyLeadDirect(") + 600);
-  assert.match(direct, /formRenderedAt/, "SellerIntakeForm must send formRenderedAt to notifyLeadDirect");
-  assert.match(direct, /phone/, "SellerIntakeForm must send phone to notifyLeadDirect");
+  assert.match(sellerIntake, /submitWithBackup\(/, "SellerIntakeForm must send the backup through submitWithBackup");
+  const at = sellerIntake.indexOf('formName: "seller-intake"');
+  assert.ok(at > 0, "SellerIntakeForm backup payload must name its form");
+  const direct = sellerIntake.slice(at - 400, at + 400);
+  assert.match(direct, /formRenderedAt/, "SellerIntakeForm must send formRenderedAt to the lead-notify backup");
+  assert.match(direct, /phone/, "SellerIntakeForm must send phone to the lead-notify backup");
 }
 for (const f of ["SpainSellerForm", "GlobalDeskListingForm"]) {
   const src = readFileSync(new URL(`../src/components/forms/${f}.tsx`, import.meta.url), "utf8");

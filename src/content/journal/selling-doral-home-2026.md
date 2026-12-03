@@ -41,11 +41,11 @@ The approach that works is precision: a price anchored in current MLS comparable
 
 ## Distribution for a Doral seller
 
-A listing through a member brokerage activates the Miami and South Florida REALTORS® MLS — 93,000 association members across Miami-Dade, Broward, and Palm Beach. Through approved syndication channels, eligible listings may reach 200+ global portals in 19 languages, and the association's 437+ international agreements extend reach into partner markets in more than 75 countries — relevant for buyers evaluating Doral from outside the United States.
+A listing through a member brokerage activates the Miami and South Florida REALTORS® MLS — 93,000 association members across Miami-Dade, Broward, and Palm Beach. Through approved syndication channels, eligible listings may reach 200+ global portals in 19 languages, and the 437+ international agreements of the MIAMI REALTORS® Global Council extend reach into partner markets in more than 75 countries — relevant for buyers evaluating Doral from outside the United States.
 
 United Realty Group, through which this desk operates, provides a coordinated Florida brokerage platform with 3,500+ agents across 19 Florida office locations.
 
-Sources: Miami and South Florida REALTORS®, post-merger May 11, 2026 (93,000 members); MIAMI Realtors International Referral Network (200+ portals, 75+ countries); MIAMI Realtors syndication (19 languages); MIAMI Association of REALTORS® Global Council (437+ agreements); United Realty Group (3,500+ agents, 19 Florida office locations).
+Sources: Miami and South Florida REALTORS®, post-merger May 11, 2026 (93,000 members); MIAMI Realtors International Referral Network (200+ portals, 75+ countries); MIAMI Realtors syndication (19 languages); MIAMI REALTORS® Global Council (437+ agreements); United Realty Group (3,500+ agents, 19 Florida office locations).
 
 ## What a Doral listing strategy includes
 

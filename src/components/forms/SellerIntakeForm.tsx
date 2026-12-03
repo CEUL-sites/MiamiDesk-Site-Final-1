@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, MapPin, Send, TrendingUp 
 import { CONTACT, PUBLIC_COMPLIANCE } from "../../constants";
 import { trackLead, trackFunnelEvent, pushEvent, navigateAfterTracking } from "../../lib/analytics";
 import { getAttribution, getLeadSource } from "../../lib/attribution";
-import { notifyLeadDirect } from "../../lib/leadNotify";
+import { submitWithBackup } from "../../lib/leadNotify";
 import { loadGooglePlaces, MAPS_KEY } from "../../lib/googlePlaces";
 import { getCityMarketStats, segmentPeriod } from "../../data/cityMarketStats";
 import { restoreManualAddressEntry } from "../heroSellerFormModel";
@@ -205,21 +205,22 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
     const ctrl = new AbortController();
     const t = window.setTimeout(() => ctrl.abort(), 12000);
     try {
-      const res = await fetch("/", {
+      await submitWithBackup(
+        () => fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         signal: ctrl.signal,
         body: encodeForm({ "form-name": "seller-intake", "bot-field": "", formRenderedAt: String(renderedAt.current), ...form, sourcePage: effectiveSourcePage, ...getAttribution() }),
-      });
-      if (!res.ok) throw new Error("submission_failed");
-      notifyLeadDirect({
+      }),
+        {
         name: form.name, email: form.email, phone: form.phone,
         propertyAddress: form.propertyAddress, city: form.city, timeline: form.timeline,
         message: form.priorListing, sourcePage: effectiveSourcePage, formName: "seller-intake", leadSource: getLeadSource(),
         valueBand: form.valueBand, occupancy: form.occupancy,
         placeId: form.placeId, messagingConsent: form.messagingConsent,
         botField: "", formRenderedAt: String(renderedAt.current),
-      });
+      },
+      );
       trackLead("seller", { form: "seller-intake", form_location: effectiveSourcePage, page: effectiveSourcePage });
       navigateAfterTracking("/thanks/seller");
     } catch (e: unknown) {

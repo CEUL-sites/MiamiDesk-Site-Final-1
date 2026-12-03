@@ -47,9 +47,9 @@ A listing that ignores the comparative frame (either overpricing relative to Wes
 
 ## Distribution for a Sunrise seller
 
-An eligible listing enters the Miami and South Florida REALTORS® MLS — 93,000 association members across Miami-Dade, Broward, and Palm Beach. Through approved syndication channels, eligible listings may be distributed across 200+ global portals in 19 languages, and the association's 437+ international agreements extend reach into partner markets in more than 75 countries — relevant for buyers evaluating Sunrise from outside the United States.
+An eligible listing enters the Miami and South Florida REALTORS® MLS — 93,000 association members across Miami-Dade, Broward, and Palm Beach. Through approved syndication channels, eligible listings may be distributed across 200+ global portals in 19 languages, and the 437+ international agreements of the MIAMI REALTORS® Global Council extend reach into partner markets in more than 75 countries — relevant for buyers evaluating Sunrise from outside the United States.
 
-Sources: Miami and South Florida REALTORS®, post-merger May 11, 2026 (93,000 members); MIAMI Realtors International Referral Network (200+ portals, 75+ countries); MIAMI Realtors syndication (19 languages); MIAMI Association of REALTORS® Global Council (437+ agreements).
+Sources: Miami and South Florida REALTORS®, post-merger May 11, 2026 (93,000 members); MIAMI Realtors International Referral Network (200+ portals, 75+ countries); MIAMI Realtors syndication (19 languages); MIAMI REALTORS® Global Council (437+ agreements).
 
 ## What a Sunrise listing strategy includes
 

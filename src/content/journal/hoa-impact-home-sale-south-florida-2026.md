@@ -44,7 +44,7 @@ A well-run association with adequate reserves, no pending assessments, and clean
 
 > Knowing the HOA's financial position before listing is not optional. It is the foundation of an honest pricing conversation.
 
-A seller who learns about a pending assessment at the closing table is negotiating from the weakest possible position. A seller who documents the HOA's clean bill of health from the start — reserve report, budget, no pending assessments, current inspection status — is supporting the price from day one.
+A seller who learns about a pending assessment at the closing table is negotiating from the weakest possible position. A seller who documents the HOA's clean bill of health from the start — reserve report, budget, no pending assessments, current inspection status — is supporting the price from the outset.
 
 ## How to assess your HOA before listing
 

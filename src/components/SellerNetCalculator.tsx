@@ -3,7 +3,7 @@ import { ArrowRight, Calculator, CheckCircle2, Loader2, Lock } from "lucide-reac
 import { LEAD_MAGNETS } from "../constants";
 import { trackLead } from "../lib/analytics";
 import { getAttribution, getLeadSource } from "../lib/attribution";
-import { notifyLeadDirect } from "../lib/leadNotify";
+import { submitWithBackup } from "../lib/leadNotify";
 
 // Interactive seller net-proceeds estimator — the highest-intent artifact a
 // "considering selling" homeowner can engage with. Sliders update live; the
@@ -178,7 +178,8 @@ export function SellerNetCalculator({ sourcePage, lang = "en" }: { sourcePage: s
       `Net sheet request — est. value ${usd.format(price)}, payoff ${usd.format(payoff)}, ` +
       `commission ${commission === null ? "not entered" : `${commission}%`}, est. net ${usd.format(rows.net)}`;
     try {
-      const res = await fetch("/", {
+      await submitWithBackup(
+        () => fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: encodeForm({
@@ -192,13 +193,13 @@ export function SellerNetCalculator({ sourcePage, lang = "en" }: { sourcePage: s
           sourcePage,
           ...getAttribution(),
         }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      notifyLeadDirect({
+      }),
+        {
         name, email, phone, message: summary, sourcePage, formName: "seller-consultation", leadSource: getLeadSource(),
         botField: "", formRenderedAt: String(renderedAt.current),
         crmFields: { source: "net-proceeds-calculator" },
-      });
+      },
+      );
       trackLead("seller", { form: "net-proceeds-calculator", page: sourcePage, lang });
       setStatus("success");
     } catch {

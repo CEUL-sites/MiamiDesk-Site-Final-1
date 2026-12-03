@@ -9,7 +9,7 @@ const TOP_STATS = [
     display: "93,000",
     suffix: "",
     label: "Association Members",
-    sublabel: "Miami & South Florida REALTORS®",
+    sublabel: "Miami and South Florida REALTORS®",
     desc: "Approximately 93,000 association members reported in May 2026; relevant agent outreach is planned for your property.",
   },
   {
@@ -138,7 +138,7 @@ export const ReachAdvantage = () => {
         >
           <img
             src="/images/miami-realtors-logo.png"
-            alt="MIAMI Association of REALTORS®"
+            alt="Miami and South Florida REALTORS®"
             width="170"
             height="58"
             loading="lazy"
