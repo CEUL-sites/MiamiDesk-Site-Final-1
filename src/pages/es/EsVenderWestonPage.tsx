@@ -295,7 +295,7 @@ export default function EsVenderWestonPage() {
                   },
                   {
                     label: "Distribución",
-                    text: "Activación en el MLS de Miami, dentro del ecosistema de Miami and South Florida REALTORS® (93.000 miembros), más 200+ portales globales en 19 idiomas",
+                    text: "Distribución profesional en Sur de Florida, dentro del ecosistema de Miami and South Florida REALTORS® (93.000 miembros), más 200+ portales globales en 19 idiomas",
                   },
                   {
                     label: "Negociación",
