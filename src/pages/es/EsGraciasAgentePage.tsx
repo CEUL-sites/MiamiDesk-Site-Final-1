@@ -10,7 +10,7 @@ export default function EsGraciasAgentePage() {
       <Helmet>
         {/* TODO: native Madrid editor review */}
         <title>
-          Consulta de colaboración recibida · Agentes · HomesProfessional.com
+          Consulta recibida · Agentes · HomesProfessional.com
         </title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>

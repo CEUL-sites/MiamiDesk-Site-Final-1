@@ -79,15 +79,15 @@ export default function EsVenderCoralGablesPage() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/es/vender-coral-gables" />
         {/* TODO: native Madrid editor review */}
-        <meta property="og:title" content="Vender su Casa en Coral Gables | Posicionamiento Profesional en el MLS | Carlos Uzcategui" />
+        <meta property="og:title" content="Vender su Casa en Coral Gables | Carlos Uzcategui" />
         {/* TODO: native Madrid editor review */}
-        <meta property="og:description" content="Representación profesional de vendedores de lujo en Coral Gables, FL — activación en el MLS, red de compradores internacionales y distribución a través del MLS de Miami. Revisión de estrategia gratuita y confidencial." />
+        <meta property="og:description" content="Representación de vendedores de lujo en Coral Gables, FL: activación en el MLS, red de compradores internacionales. Revisión gratuita y confidencial." />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         {/* TODO: native Madrid editor review */}
         <meta name="twitter:title" content="Vender su Casa en Coral Gables | Carlos Uzcategui, FL SL705771" />
         {/* TODO: native Madrid editor review */}
-        <meta name="twitter:description" content="Posicionamiento profesional en el MLS y activación de compradores internacionales para vendedores en Coral Gables, FL. Revisión de estrategia gratuita — sin compromiso de listado." />
+        <meta name="twitter:description" content="Posicionamiento en el MLS y activación de compradores internacionales para vendedores en Coral Gables, FL. Revisión gratuita, sin compromiso de listado." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
         <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/sell-coral-gables" />
         <link rel="alternate" hrefLang="en" href="https://homesprofessional.com/sell-coral-gables" />

@@ -108,7 +108,7 @@ src/
   constants.ts              CONTACT, LEAD_MAGNETS, route predicates; mirrors figures.json for legacy imports
   pages/                    One file per route. SellXxxPage.tsx = per-city SEO landing pages
   pages/es/                 Spanish routes (EsHomePage, EsVenderPage, …)
-  pages/thanks/             Post-conversion pages — GA4 conversion fires here
+  pages/thanks/             Post-submit confirmation pages — conversions fire at submit, not here
   components/               Section-level components, mostly one per homepage/landing band
   components/forms/         The five lead forms
   components/listings/      IDX listing card + browser
@@ -157,11 +157,17 @@ Two separate predicates in `constants.ts` — do not conflate them:
 
 - `isSpanishLangRoute(path)` — the page is *rendered* in Spanish, so sticky-CTA
   labels must be Spanish.
-- `isSpainMarketRoute(path)` — the audience converts on the Spain WhatsApp line
-  (+34) rather than the US line (+1). Covers `/es/*` plus `/global-desk`,
-  `/spain-mls-listing`, `/la-comision-secreta`, and legacy Spain URLs.
+- `isSpainMarketRoute(path)` — Spain-market pages whose audience converts on the
+  Spain WhatsApp line (+34): `/es/spain-desk`, `/spain-desk`, `/madrid`,
+  `/spain-mls-listing`, `/gilmar-spain`, and the `/vender-<spain-market>` pages
+  (Marbella, Madrid, Costa Blanca, Ibiza, Barcelona, Valencia). Everything else
+  answers on the US line (+1), including the Spanish-language Miami pages
+  (`/es`, `/es/vender*`, `/es/comprar`, `/es/agentes`, `/la-comision-secreta`) and
+  `/global-desk` (which offers +34 in-page for Spain-based owners).
 
-A Spanish prospect must never be routed to the US number, and vice versa.
+Spanish-language is not the same as Spain-market: a Spanish-language Miami page
+routes to +1, a Spain-market page routes to +34. Keep the predicate in
+`src/constants.ts` as the single source of truth.
 
 Spanish copy is held to **identical** compliance rules as English. `src/i18n/index.ts`
 carries a standing TODO: all `es.json` copy needs native Castilian review.
@@ -249,7 +255,7 @@ First-touch attribution (`utm_*`, `landing_page`, referrer) is captured in
 Analytics (`src/lib/analytics.ts`) pushes to GTM's `dataLayer` and mirrors
 custom events to Meta Pixel / LinkedIn. Every event is gated on
 `isTrackingAllowed()` from `src/lib/consent.ts` — never fire an event that
-bypasses the cookie banner. Full lead conversions fire on the `/thanks/*` pages;
+bypasses the cookie banner. Full lead conversions (`trackLead`) fire at form submit, before the redirect to `/thanks/*` (`navigateAfterTracking` waits briefly for the tags to send);
 mid-funnel signals (`seller_intake_step1`, `exit_intent_shown`,
 `net_sheet_download`, …) are custom events used to build retargeting audiences.
 
@@ -403,7 +409,7 @@ progress (see `src/content/journal/_drafts/_WORKFLOW.md`).
 title: "Miami Market Q4 2026 — What Sellers Need to Know"
 date: "2026-10-01"
 slug: "miami-market-q4-2026"
-excerpt: "One or two sentences shown on the index card and in meta description. Under 160 chars."
+excerpt: "One or two sentences shown on the index card and in meta description. Under 155 chars."
 category: "Market Analysis"
 image: ""
 ---
@@ -414,7 +420,7 @@ image: ""
 | `title` | ✅ | On-page H1, and the `<title>` unless `seoTitle` is set |
 | `date` | ✅ | ISO 8601 `YYYY-MM-DD` — posts sort newest first |
 | `slug` | ✅ | Must match filename without `.md` |
-| `excerpt` | ✅ | Meta description + card text — hard limit 160 chars |
+| `excerpt` | ✅ | Meta description + card text — hard limit 155 chars |
 | `category` | ✅ | Badge on card. Common: `Market Analysis`, `Seller Strategy`, `International`, `New Construction`, `Buyer Guide` |
 | `seoTitle` | — | Short `<title>` (~60 chars) when `title` is longer and more descriptive |
 | `updated` | — | `YYYY-MM-DD` — drives schema `dateModified` |
@@ -514,7 +520,7 @@ Three gates run before anything is written:
 
 | Gate | Fails when |
 |------|-----------|
-| `assertQuality` | Missing compliance footer, source basis, CTA, or non-guarantee disclaimer; excerpt over 160 characters |
+| `assertQuality` | Missing compliance footer, source basis, CTA, or non-guarantee disclaimer; excerpt over 155 characters |
 | `assertVerifiedFigures` | Any number appears that is not in `VERIFIED_FIGURE_PHRASES` (mirrored from `figures.json`) |
 | `assertDistinct` | The new post exceeds `MAX_SIMILARITY` (50%) shingle overlap with any existing post |
 
@@ -583,7 +589,7 @@ Project agents in `.claude/agents/`, use them for what they own:
 | Path | Page |
 |------|------|
 | `/` | HomePage (eager) |
-| `/sell-south-florida` | SellSouthFloridaPage |
+| `/sell` | SellSouthFloridaPage (canonical seller hub; `/sell-south-florida` redirects here) |
 | `/sell-{weston,coral-gables,aventura,doral,brickell,coral-springs,pembroke-pines,fort-lauderdale,plantation,sunrise,miami,kendall,downtown-miami,north-miami,pompano-beach,hallandale-beach}` | Per-city seller landing pages |
 | `/home-value` | HomeValuePage |
 | `/buy` | BuyersPage |
@@ -599,12 +605,12 @@ Project agents in `.claude/agents/`, use them for what they own:
 | `/about`, `/contact` | AboutPage, ContactPage |
 | `/reviews`, `/leave-a-review` | ReviewsPage, LeaveReviewPage |
 | `/privacy`, `/terms` | PrivacyPage, TermsPage |
-| `/thanks/{seller,buyer,agent}` | Conversion pages — GA4 lead events fire here |
+| `/thanks/{seller,buyer,agent}` | Post-submit confirmation pages (noindex) — lead events fire at submit, not here |
 | `/es` | EsHomePage |
 | `/es/{vender,comprar,agentes,spain-desk,gracias/agente}` | Spanish core pages |
 | `/es/vender-{doral,brickell,coral-gables}` | Spanish per-city seller pages |
 | `*` | NotFoundPage (served as a real 404 by netlify.toml) |
 
-Legacy `/sell`, `/madrid`, `/madrid-miami`, `/miami-mls-international-desk`,
+Legacy `/sell-south-florida`, `/madrid`, `/madrid-miami`, `/miami-mls-international-desk`,
 `/developers-agencies`, `/market`, `/market/:city`, `/es/madrid` all redirect —
 both in `main.tsx` and `netlify.toml`.

@@ -91,7 +91,9 @@ const COPY = {
     },
     compliance: "Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.",
     pageTitle: "Miami Global Desk | International Listing Activation",
-    pageDescription: "Miami Global Desk activates selected international property for professional South Florida visibility and buyer-agent cooperation while the local listing mandate remains with the originating team.",
+    pageDescription: "Miami Global Desk activates selected international property for South Florida buyer agents while the local mandate stays with the originating team.",
+    summary: "Carlos Uzcategui is a Florida licensed REALTOR® (SL705771) and sales associate with United Realty Group, a brokerage with 3,500+ agents and 19 Florida office locations; licensed since 2001, he works in English and Spanish. Miami Global Desk introduces selected international listings to South Florida buyer agents through professional cooperation, and the local mandate stays with the originating team. Local activity sits within a market served by Miami and South Florida REALTORS® (93,000 members); activation is subject to brokerage, platform and eligibility requirements, and no exposure or buyer is guaranteed.",
+    summarySource: "Source: United Realty Group (urgfl.com); Miami and South Florida REALTORS®, post-merger May 11, 2026; Florida DBPR; Carlos Uzcategui, licensed since 2001.",
   },
   es: {
     product: "Miami Global Desk · Activación Internacional de Propiedades",
@@ -159,7 +161,9 @@ const COPY = {
     },
     compliance: "Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.",
     pageTitle: "Miami Global Desk | Activación Internacional de Propiedades",
-    pageDescription: "Miami Global Desk activa propiedades internacionales seleccionadas para visibilidad profesional y cooperación con agentes compradores del sur de Florida, preservando el mandato local.",
+    pageDescription: "Miami Global Desk activa propiedades internacionales seleccionadas para agentes compradores del sur de Florida, preservando el mandato local.",
+    summary: "Carlos Uzcategui es REALTOR® con licencia de Florida (SL705771) y sales associate de United Realty Group, una correduría con 3,500+ agentes y 19 ubicaciones de oficinas en Florida; con licencia desde 2001, trabaja en inglés y español. Miami Global Desk presenta propiedades internacionales seleccionadas a agentes compradores del sur de Florida mediante cooperación profesional, y el mandato local permanece con el equipo de origen. La actividad local se sitúa en un mercado atendido por Miami and South Florida REALTORS® (93.000 miembros); la activación está sujeta a los requisitos de la correduría, la plataforma y la elegibilidad, y no se garantiza exposición ni comprador alguno.",
+    summarySource: "Fuente: United Realty Group (urgfl.com); Miami and South Florida REALTORS®, tras la fusión del 11 de mayo de 2026; Florida DBPR; Carlos Uzcategui, con licencia desde 2001.",
   },
 } as const;
 
@@ -336,6 +340,13 @@ export default function GlobalDeskPage() {
               <p className="global-desk-hero-terms">{lang === "es" ? "Su equipo conserva el mandato local, la negociación y el cierre." : "Your team retains the local mandate, negotiation and closing."}<span>{lang === "es" ? "Activación sujeta a los requisitos de la correduría, MLS, licencias y cooperación." : "Activation subject to brokerage, MLS, licensing and cooperation requirements."}</span></p>
             </div>
             <p className="global-desk-hero-caption">{lang === "es" ? "Arquitectura conceptual · No es una propiedad en venta" : "Conceptual architecture · Not a property listing"}</p>
+          </div>
+        </section>
+
+        <section aria-label={lang === "es" ? "Resumen" : "Summary"} lang={lang} className="border-b border-bone bg-white px-6 py-8 text-navy-deep">
+          <div className="mx-auto max-w-4xl">
+            <p className="font-sans text-base leading-relaxed text-navy/85">{t.summary}</p>
+            <p className="mt-2 font-mono text-xs text-navy/65">{t.summarySource}</p>
           </div>
         </section>
 

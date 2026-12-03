@@ -78,15 +78,15 @@ export default function EsVenderBrickellPage() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/es/vender-brickell" />
         {/* TODO: native Madrid editor review */}
-        <meta property="og:title" content="Vender su Condominio en Brickell | Posicionamiento Profesional en el MLS | Carlos Uzcategui" />
+        <meta property="og:title" content="Vender su Condominio en Brickell | Carlos Uzcategui" />
         {/* TODO: native Madrid editor review */}
-        <meta property="og:description" content="Representación profesional de vendedores en Brickell, Miami — activación en el MLS, alcance a inversionistas internacionales y distribución en portales globales. Revisión de estrategia gratuita y confidencial." />
+        <meta property="og:description" content="Representación de vendedores en Brickell, Miami: activación en el MLS, inversionistas internacionales y portales globales. Revisión gratuita." />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         {/* TODO: native Madrid editor review */}
         <meta name="twitter:title" content="Vender su Condominio en Brickell | Carlos Uzcategui, FL SL705771" />
         {/* TODO: native Madrid editor review */}
-        <meta name="twitter:description" content="Posicionamiento profesional en el MLS y activación de agentes compradores para vendedores de condominios en Brickell. Revisión de estrategia gratuita — sin compromiso de listado." />
+        <meta name="twitter:description" content="Posicionamiento en el MLS y activación de agentes compradores para vendedores de condominios en Brickell. Revisión gratuita, sin compromiso de listado." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
         <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/sell-brickell" />
         <link rel="alternate" hrefLang="en" href="https://homesprofessional.com/sell-brickell" />

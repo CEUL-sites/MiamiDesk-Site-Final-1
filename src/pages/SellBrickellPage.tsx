@@ -50,8 +50,8 @@ export default function SellBrickellPage() {
         <link rel="canonical" href="https://homesprofessional.com/sell-brickell" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/sell-brickell" />
-        <meta property="og:title" content="Sell Your Brickell Condo | Professional MLS Positioning | Carlos Uzcategui" />
-        <meta property="og:description" content="Professional seller representation in Brickell, Miami — MLS activation, international investor outreach, and global portal distribution. Free confidential strategy review." />
+        <meta property="og:title" content="Sell Your Brickell Condo | Carlos Uzcategui" />
+        <meta property="og:description" content="Seller representation in Brickell, Miami: MLS activation, international investor outreach, global portal distribution. Free confidential strategy review." />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Sell Your Brickell Condo | Carlos Uzcategui, FL SL705771" />

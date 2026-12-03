@@ -171,11 +171,11 @@ export default function BuyersPage() {
         <link rel="alternate" hrefLang="es" href="https://homesprofessional.com/es/comprar" />
         <meta
           property="og:title"
-          content="Buy in South Florida | 25 Years + 3,500+ Agents Behind Every Purchase | Carlos Uzcategui"
+          content="Buy in South Florida | 3,500+ Agents | Carlos Uzcategui"
         />
         <meta
           property="og:description"
-          content="Buyer representation across Miami-Dade, Broward, and Palm Beach — backed by United Realty Group: 3,500+ agents; Florida office network. Bilingual English/Spanish. FL SL705771."
+          content="Buyer representation across Miami-Dade, Broward and Palm Beach with United Realty Group: 3,500+ agents, Florida office network. Bilingual. FL SL705771."
         />
         <meta property="og:url" content="https://homesprofessional.com/buy" />
         <meta property="og:type" content="website" />
@@ -183,7 +183,7 @@ export default function BuyersPage() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Buy in South Florida | 25 Years + 3,500+ Agents Behind Every Purchase"
+          content="Buy in South Florida | 3,500+ Agents | Carlos Uzcategui"
         />
         <meta
           name="twitter:description"

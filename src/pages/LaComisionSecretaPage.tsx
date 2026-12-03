@@ -81,10 +81,10 @@ export default function LaComisionSecretaPage() {
   return (
     <>
       <Helmet>
-        <title>La Comisión Secreta — The South Florida Real Estate Career Guide | HomesProfessional.com</title>
+        <title>La Comisión Secreta | South Florida Real Estate Career Guide</title>
         <meta
           name="description"
-          content="La Comisión Secreta — 248-page Spanish guide to a real estate career in South Florida. Licensing, MLS, the Latin American buyer market. By Carlos Uzcategui."
+          content="La Comisión Secreta: 248-page Spanish guide to a real estate career in South Florida. Licensing, MLS, Latin American buyers. By Carlos Uzcategui."
         />
         <link rel="canonical" href="https://homesprofessional.com/la-comision-secreta" />
         <meta property="og:title" content="La Comisión Secreta — South Florida Real Estate Career Guide" />

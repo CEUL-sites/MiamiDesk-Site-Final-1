@@ -8,7 +8,7 @@ export default function AgentThanksPage() {
   return (
     <>
       <Helmet>
-        <title>Referral Submitted | Agent Partner Desk | HomesProfessional.com</title>
+        <title>Referral Submitted | Agent Partner Desk</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <main id="main-content" className="min-h-screen bg-white-soft grain-overlay">

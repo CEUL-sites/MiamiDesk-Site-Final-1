@@ -63,8 +63,8 @@ export default function EsAgentesPage() {
           rel="canonical"
           href="https://homesprofessional.com/es/agentes"
         />
-        <meta property="og:title" content="Red de Colaboradores · Carlos Uzcategui, REALTOR® · Licencia de Florida SL705771" />
-        <meta property="og:description" content="Colaboraciones bilaterales para agentes y agencias en España, Florida y Latinoamérica. Acceso a la red de 93.000 agentes de Miami and South Florida REALTORS®." />
+        <meta property="og:title" content="Red de Colaboradores · Carlos Uzcategui, REALTOR® SL705771" />
+        <meta property="og:description" content="Colaboraciones para agentes y agencias en España, Florida y Latinoamérica. Acceso a la red de 93.000 agentes de Miami and South Florida REALTORS®." />
         <meta property="og:url" content="https://homesprofessional.com/es/agentes" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />

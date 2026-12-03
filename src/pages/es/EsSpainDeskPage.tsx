@@ -149,8 +149,8 @@ export default function EsSpainDeskPage() {
         <link rel="alternate" hrefLang="es" href="https://homesprofessional.com/es/spain-desk" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/es/spain-desk" />
-        <meta property="og:title" content="Global Desk — Gane Más Mandatos de Venta con Exposición hacia Sur de Florida | Carlos Uzcategui" />
-        <meta property="og:description" content="Dé a su agencia una ventaja en la presentación de captación: exposición documentada hacia Sur de Florida para sus vendedores, cuando es elegible. Representación local en España; exposición hacia Sur de Florida a través de Carlos Uzcategui, REALTOR® y titular de la licencia de Florida SL705771." />
+        <meta property="og:title" content="Global Desk | Más Mandatos con Exposición en Sur de Florida" />
+        <meta property="og:description" content="Dé a su agencia una ventaja en la captación: exposición documentada hacia Sur de Florida para sus vendedores, cuando es elegible. FL SL705771." />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />

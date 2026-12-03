@@ -50,8 +50,8 @@ export default function SellCoralGablesPage() {
         <link rel="canonical" href="https://homesprofessional.com/sell-coral-gables" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/sell-coral-gables" />
-        <meta property="og:title" content="Sell Your Coral Gables Home | Professional MLS Positioning | Carlos Uzcategui" />
-        <meta property="og:description" content="Professional luxury seller representation in Coral Gables, FL — MLS activation, international buyer network, and distribution through the Miami MLS. Free confidential strategy review." />
+        <meta property="og:title" content="Sell Your Coral Gables Home | Carlos Uzcategui" />
+        <meta property="og:description" content="Luxury seller representation in Coral Gables, FL: MLS activation, international buyer network, Miami MLS distribution. Free confidential strategy review." />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Sell Your Coral Gables Home | Carlos Uzcategui, FL SL705771" />

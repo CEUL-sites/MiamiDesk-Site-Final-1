@@ -50,8 +50,8 @@ export default function SellCoralSpringsPage() {
         <link rel="canonical" href="https://homesprofessional.com/sell-coral-springs" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/sell-coral-springs" />
-        <meta property="og:title" content="Sell Your Coral Springs, FL Home | Professional MLS Positioning | Carlos Uzcategui" />
-        <meta property="og:description" content="Professional seller representation in Coral Springs, FL — MLS activation, school-zone positioning, and buyer-agent network access. Free confidential strategy review." />
+        <meta property="og:title" content="Sell Your Coral Springs, FL Home | Carlos Uzcategui" />
+        <meta property="og:description" content="Seller representation in Coral Springs, FL: MLS activation, school-zone positioning, buyer-agent network access. Free confidential strategy review." />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Sell Your Coral Springs, FL Home | Carlos Uzcategui, FL SL705771" />

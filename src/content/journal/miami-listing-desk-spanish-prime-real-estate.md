@@ -3,7 +3,7 @@ title: "The Miami Listing Desk: Connecting Spanish Prime Real Estate With South 
 seoTitle: "The Miami Listing Desk"
 date: "2026-07-08"
 slug: "miami-listing-desk-spanish-prime-real-estate"
-excerpt: "How Spanish luxury agencies and developers can turn prime inventory into agent-ready opportunities inside the South Florida professional buyer-agent ecosystem."
+excerpt: "How Spanish luxury agencies and developers can turn prime inventory into agent-ready opportunities in the South Florida professional buyer-agent ecosystem."
 category: "International"
 image: "/images/journal/og/miami-listing-desk-spanish-prime-real-estate.jpg"
 created_by: "codex"

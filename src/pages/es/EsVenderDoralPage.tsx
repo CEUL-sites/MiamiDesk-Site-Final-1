@@ -73,20 +73,20 @@ export default function EsVenderDoralPage() {
         {/* TODO: native Madrid editor review */}
         <title>Vender su Casa en Doral, FL</title>
         {/* TODO: native Madrid editor review */}
-        <meta name="description" content="Agente listador en Doral, FL — MLS, red de agentes compradores y distribución internacional. Revisión de estrategia gratuita. Carlos Uzcategui, FL SL705771." />
+        <meta name="description" content="Agente listador en Doral, FL: MLS, red de agentes compradores y distribución internacional. Revisión gratuita. Carlos Uzcategui, FL SL705771." />
         <link rel="canonical" href="https://homesprofessional.com/es/vender-doral" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/es/vender-doral" />
         {/* TODO: native Madrid editor review */}
-        <meta property="og:title" content="Vender su Casa en Doral, FL | Posicionamiento Profesional en el MLS | Carlos Uzcategui" />
+        <meta property="og:title" content="Vender su Casa en Doral, FL | Carlos Uzcategui" />
         {/* TODO: native Madrid editor review */}
-        <meta property="og:description" content="Representación profesional de vendedores en Doral, FL — colocación en el MLS, alcance a agentes compradores y distribución internacional. Revisión de estrategia gratuita y confidencial." />
+        <meta property="og:description" content="Representación de vendedores en Doral, FL: colocación en el MLS, alcance a agentes compradores y distribución internacional. Revisión gratuita." />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         {/* TODO: native Madrid editor review */}
         <meta name="twitter:title" content="Vender su Casa en Doral, FL | Carlos Uzcategui, FL SL705771" />
         {/* TODO: native Madrid editor review */}
-        <meta name="twitter:description" content="Posicionamiento profesional en el MLS y activación de agentes compradores para vendedores en Doral, FL. Revisión de estrategia gratuita — sin compromiso de listado." />
+        <meta name="twitter:description" content="Posicionamiento en el MLS y activación de agentes compradores para vendedores en Doral, FL. Revisión gratuita, sin compromiso de listado." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
         <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/sell-doral" />
         <link rel="alternate" hrefLang="en" href="https://homesprofessional.com/sell-doral" />

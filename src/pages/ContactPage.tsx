@@ -194,6 +194,12 @@ export default function ContactPage() {
                 Call {CONTACT.phoneUSDisplay}
               </a>
             </div>
+            <p className="mt-4 font-sans text-sm leading-relaxed text-white/80">
+              Carlos Uzcategui is a Florida licensed REALTOR® (SL705771) and sales associate with United Realty Group, a brokerage with 3,500+ agents and 19 Florida office locations. Licensed since 2001, he works with sellers, buyers and cooperating agents in English and Spanish. A listing enters the professional MLS ecosystem served by Miami and South Florida REALTORS® (93,000 members); no sale outcome, price or timeline is guaranteed.
+            </p>
+            <p className="mt-1.5 font-mono text-xs text-white/70">
+              Source: United Realty Group (urgfl.com); Miami and South Florida REALTORS®, post-merger May 11, 2026; Florida DBPR; Carlos Uzcategui, licensed since 2001.
+            </p>
             <div className="principal-signature">
               <img src={CONTACT.headshot} alt="Carlos Uzcategui" width="80" height="80" />
               <p>
