@@ -1,4 +1,129 @@
 {
+  "gastos-de-cierre-y-firpta-al-vender-casa-miami-broward-2026": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/gastos-de-cierre-y-firpta-al-vender-casa-miami-broward-2026#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "inLanguage": "es-US",
+        "headline": "Gastos de Cierre e Impuestos FIRPTA al Vender Casa en Miami y Broward (2026–2027)",
+        "datePublished": "2026-12-03T07:00:00-05:00",
+        "dateModified": "2026-12-03T07:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/gastos-de-cierre-y-firpta-al-vender-casa-miami-broward-2026.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#agent",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida Licensed Realtor®",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "Desglose de gastos de cierre al vender en Miami-Dade y Broward: timbre documental ($0.60 vs. $0.70/$100), título, retención FIRPTA y cálculo neto.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/gastos-de-cierre-y-firpta-al-vender-casa-miami-broward-2026"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2691 E Oakland Park Blvd",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "Gastos de Cierre al Vender en Miami y Broward",
+          "Retención FIRPTA para Propietarios Extranjeros",
+          "Doral Brickell Coral Gables Weston Fort Lauderdale",
+          "Certified Luxury Home Marketing Specialist",
+          "Distribución Internacional en el MLS de Miami",
+          "Valoración CMA en el Sur de Florida"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/gastos-de-cierre-y-firpta-al-vender-casa-miami-broward-2026#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cuánto paga el vendedor de impuesto de timbre documental en Miami-Dade frente a Broward?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En Florida el vendedor suele pagar el impuesto de timbre documental sobre la escritura. Para viviendas unifamiliares la tasa es de $0.60 por cada $100 en Miami-Dade (con un recargo adicional de $0.45 por $100 en propiedades que no son vivienda unifamiliar) y de $0.70 por cada $100 en Broward y Palm Beach."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Quién paga el seguro de título del propietario al vender en Miami-Dade o Broward?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A diferencia de la mayoría de los condados de Florida, en Miami-Dade y Broward la costumbre local establece que el comprador paga el seguro de título del propietario y elige la compañía de cierre, aunque esta asignación puede negociarse expresamente en el contrato FR/BAR."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿La retención FIRPTA del 15% es un impuesto definitivo al vender como extranjero?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. FIRPTA es una retención anticipada sobre el precio bruto de venta (15% como regla general, 10% entre $300,001 y $1,000,000 si el comprador la ocupa como residencia principal, o 0% hasta $300,000 con uso residencial del comprador). El impuesto definitivo sobre la ganancia neta se determina al presentar el Formulario 1040-NR y puede ajustarse antes del cierre mediante el Formulario 8288-B con un CPA."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Los honorarios de corretaje inmobiliario están fijados por ley en Florida?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Los honorarios de corretaje no están establecidos por ley ni por ninguna asociación; se negocian libremente por escrito entre el propietario y la firma de corretaje en el acuerdo de listado antes de comercializar la propiedad."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Gastos de Cierre e Impuestos FIRPTA al Vender Casa en Miami y Broward (2026–2027)",
+            "item": "https://homesprofessional.com/journal/gastos-de-cierre-y-firpta-al-vender-casa-miami-broward-2026"
+          }
+        ]
+      }
+    ]
+  },
   "broward-county-real-estate-market-2026-2027-guide": {
     "@context": "https://schema.org",
     "@graph": [
