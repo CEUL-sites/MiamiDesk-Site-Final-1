@@ -7,7 +7,7 @@ const FILMS = {
   realtor: {
     id: "perfect-strangers",
     src: "/videos/only_a_realtor_perfect_strangers.mp4",
-    poster: "/images/posters/only_a_realtor_perfect_strangers.jpg",
+    poster: "/images/posters/only_a_realtor_perfect_strangers-1280.webp",
     title: "Only a REALTOR® — Perfect Strangers",
     subtitleEn: "MIAMI REALTORS® + RWorld · 93,000 Member Ecosystem",
     subtitleEs: "MIAMI REALTORS® + RWorld · Ecosistema de 93,000 Miembros",

@@ -17,6 +17,7 @@ import {
   URG_FLORIDA_OFFICE_COUNT,
   URG_FLORIDA_OFFICE_NAMES,
 } from "../data/urgOffices";
+import { InViewVideo } from "./InViewVideo";
 
 export type UrgShowcaseVariant = "sellers" | "buyers" | "markets" | "about";
 
@@ -42,7 +43,7 @@ const ALL_OFFICIAL_BRANCHES: readonly OfficialBranchCard[] = [
     state: "FL",
     address: "1200 S. Pine Island Road, Suite 600, Plantation, FL 33324",
     phone: "(954) 450-2000",
-    image: "/images/urg-corporate-hq-aerial.jpg",
+    image: "/images/urg-corporate-hq-aerial.webp",
     url: "https://www.urgfl.com/office/plantation/",
     badge: "Corporate HQ",
   },
@@ -353,7 +354,7 @@ function countBranches(predicate: (branch: OfficialBranchCard) => boolean): numb
 
           <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">
             <img
-              src="/images/urg-logo-original.webp"
+              src="/images/urg-logo-original.webp" srcSet="/images/urg-logo-800.webp 800w" sizes="256px"
               alt="United Realty Group"
               width={2176}
               height={723}
@@ -444,10 +445,10 @@ function countBranches(predicate: (branch: OfficialBranchCard) => boolean): numb
           {/* TAB 1: Corporate HQ Video Walkthrough */}
           <div hidden={activeTab !== "video"} className="grid lg:grid-cols-12">
             <div className="relative aspect-video w-full bg-black lg:col-span-8 lg:aspect-auto lg:min-h-[400px]">
-              <video
+              <InViewVideo
                 ref={videoRef}
                 src="/videos/urg_corporate_hq.mp4"
-                poster="/images/urg-corporate-hq-aerial.jpg"
+                poster="/images/urg-corporate-hq-aerial.webp"
                 controls
                 playsInline
                 autoPlay
@@ -516,7 +517,7 @@ function countBranches(predicate: (branch: OfficialBranchCard) => boolean): numb
               <figure className="overflow-hidden rounded-lg border border-white/15 bg-navy-deep">
                 <div className="aspect-[16/10] overflow-hidden">
                   <img
-                    src="/images/urg-corporate-hq-aerial.jpg"
+                    src="/images/urg-corporate-hq-aerial.webp"
                     alt="Aerial view of United Realty Group Corporate Headquarters at 1200 S. Pine Island Road, Plantation, Florida"
                     width={1280}
                     height={720}
@@ -589,7 +590,7 @@ function countBranches(predicate: (branch: OfficialBranchCard) => boolean): numb
               <figure className="overflow-hidden rounded-lg border border-white/15 bg-navy-deep">
                 <div className="aspect-[16/10] overflow-hidden">
                   <img
-                    src="/images/urg-weston-office.webp"
+                    src="/images/urg-weston-office.webp" srcSet="/images/urg-weston-office-960.webp 960w" sizes="(min-width: 1024px) 600px, 100vw"
                     alt="United Realty Group Weston office reception and client consultation lounge"
                     width={1920}
                     height={2560}

@@ -249,7 +249,7 @@ export default function SpainMlsListingPage() {
                 {t.ctaWhatsApp}
               </a>
             </div>
-            <a href={LEAD_MAGNETS.spainActivation.url} download className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold/70 underline-offset-2 hover:text-gold hover:underline">
+            <a href={LEAD_MAGNETS.spainActivation.url} download className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold underline-offset-2 hover:text-gold hover:underline">
               <Download size={11} />
               {t.ctaBrief}
             </a>
@@ -262,7 +262,7 @@ export default function SpainMlsListingPage() {
         {/* ── Two-sided value ── */}
         <section className="bg-ivory py-14 md:py-20 px-6">
           <div className="mx-auto max-w-5xl">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.twoSidedEyebrow}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{t.twoSidedEyebrow}</p>
             <h2 className="mt-4 font-serif text-3xl leading-tight text-navy-deep md:text-4xl">{t.twoSidedH2}</h2>
             <div className="mt-10 grid gap-px border border-hairline bg-hairline md:grid-cols-2">
               <div className="bg-white p-8">
@@ -301,12 +301,12 @@ export default function SpainMlsListingPage() {
         {/* ── How it works ── */}
         <section className="bg-white py-14 md:py-20 px-6">
           <div className="mx-auto max-w-5xl">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.howEyebrow}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{t.howEyebrow}</p>
             <h2 className="mt-4 font-serif text-3xl leading-tight text-navy-deep md:text-4xl">{t.howH2}</h2>
             <div className="mt-10 grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
               {t.steps.map((s, i) => (
                 <div key={s.t} className="bg-white p-7">
-                  <p className="font-serif text-3xl text-gold/40">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="font-serif text-3xl text-gold-ink">{String(i + 1).padStart(2, "0")}</p>
                   <h3 className="mt-3 font-serif text-xl text-navy-deep">{s.t}</h3>
                   <p className="mt-2 font-sans text-sm leading-relaxed text-ink-primary/60">{s.d}</p>
                 </div>
@@ -318,7 +318,7 @@ export default function SpainMlsListingPage() {
         {/* ── Who this is for ── */}
         <section className="bg-ivory py-14 md:py-20 px-6">
           <div className="mx-auto max-w-5xl">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.whoEyebrow}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{t.whoEyebrow}</p>
             <h2 className="mt-4 font-serif text-3xl leading-tight text-navy-deep md:text-4xl">{t.whoH2}</h2>
             <div className="mt-10 grid gap-px border border-hairline bg-hairline md:grid-cols-3">
               {t.who.map(({ icon: Icon, ...w }) => (
@@ -344,7 +344,7 @@ export default function SpainMlsListingPage() {
         {/* ── FAQ ── */}
         <section className="bg-white py-14 md:py-20 px-6">
           <div className="mx-auto max-w-4xl">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.faqEyebrow}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{t.faqEyebrow}</p>
             <h2 className="mt-4 font-serif text-3xl leading-tight text-navy-deep md:text-4xl">{t.faqH2}</h2>
             <div className="mt-8 divide-y divide-hairline">
               {faqs.map((f) => (

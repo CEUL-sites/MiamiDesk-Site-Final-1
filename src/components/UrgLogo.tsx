@@ -8,7 +8,7 @@ export function UrgLogo({
 }) {
   return (
     <img
-      src="/images/urg-logo-original.webp"
+      src="/images/urg-logo-original.webp" srcSet="/images/urg-logo-800.webp 800w" sizes="256px"
       alt="United Realty Group"
       width="2176"
       height="723"

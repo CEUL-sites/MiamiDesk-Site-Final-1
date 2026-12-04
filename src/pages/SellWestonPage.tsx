@@ -206,7 +206,7 @@ export default function SellWestonPage() {
         {/* Market positioning */}
         <section className="bg-ivory py-14 md:py-20">
           <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Why Weston</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Why Weston</p>
             <h2 className="mt-5 max-w-3xl font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
               One of South Florida's most consistently demanded residential markets.
             </h2>
@@ -221,9 +221,9 @@ export default function SellWestonPage() {
                 { label: "Community Types", value: "Gated & Master-Planned", sub: "20+ distinct communities - HOA-governed" },
               ].map((stat) => (
                 <div key={stat.label} className="bg-white p-7">
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{stat.label}</p>
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{stat.label}</p>
                   <p className="mt-3 font-serif text-2xl text-navy-deep">{stat.value}</p>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/50">{stat.sub}</p>
+                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/70">{stat.sub}</p>
                 </div>
               ))}
             </div>
@@ -266,7 +266,7 @@ export default function SellWestonPage() {
                   { label: "Negotiation", text: "Offer review, terms strategy, and closing coordination" },
                 ].map((step) => (
                   <div key={step.label} className="flex gap-6 bg-navy p-6">
-                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold/70 w-24 flex-shrink-0 pt-0.5">{step.label}</span>
+                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold w-24 flex-shrink-0 pt-0.5">{step.label}</span>
                     <p className="font-sans text-sm text-white/65">{step.text}</p>
                   </div>
                 ))}
@@ -291,27 +291,27 @@ export default function SellWestonPage() {
         {/* Journal crosslinks */}
         <section className="bg-ivory py-12 md:py-16">
           <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-6">Weston Guides &amp; Market Research</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-6">Weston Guides &amp; Market Research</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <a href="/journal/selling-weston-florida-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/70 mb-3">Seller Strategy</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Strategy</p>
                 <h3 className="font-serif text-lg text-navy-deep leading-snug">Selling Your Weston Home in 2026: What Actually Moves the Needle</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/55">Read the market guide →</p>
+                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the market guide →</p>
               </a>
               <a href="/journal/weston-4-bedroom-single-family-market-june-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/70 mb-3">Market Analysis</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Market Analysis</p>
                 <h3 className="font-serif text-lg text-navy-deep leading-snug">Weston 4-Bedroom Single-Family Market - June 2026 Analysis</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/55">Read the market data →</p>
+                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the market data →</p>
               </a>
               <a href="/journal/hoa-impact-home-sale-south-florida-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/70 mb-3">Seller Strategy</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Strategy</p>
                 <h3 className="font-serif text-lg text-navy-deep leading-snug">HOA Financials and Your Home's Sale Price - What Weston Sellers Need to Know</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/55">Read the HOA guide →</p>
+                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the HOA guide →</p>
               </a>
               <a href="/journal/weston-homebuyer-purchase-assistance-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/70 mb-3">Weston Housing Resource</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Weston Housing Resource</p>
                 <h3 className="font-serif text-lg text-navy-deep leading-snug">Housing Assistance for Weston Buyers and Homeowners</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/55">Purchase, repair, and accessibility options →</p>
+                <p className="mt-2 font-sans text-sm text-ink-primary/70">Purchase, repair, and accessibility options →</p>
               </a>
             </div>
           </div>

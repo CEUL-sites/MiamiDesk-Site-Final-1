@@ -270,7 +270,7 @@ export default function EsComprarPage() {
         <section className="bg-white py-20">
           <div className="mx-auto max-w-5xl px-6">
             <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                 {/* TODO: native Madrid editor review */}
                 Perfiles de Comprador
               </p>
@@ -313,7 +313,7 @@ export default function EsComprarPage() {
           <div className="mx-auto max-w-6xl px-6">
             <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   {/* TODO: native Madrid editor review */}
                   La Red Detrás de Cada Compra
                 </p>
@@ -377,7 +377,7 @@ export default function EsComprarPage() {
         <section className="bg-navy-deep/4 py-20">
           <div className="mx-auto max-w-4xl px-6">
             <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                 {/* TODO: native Madrid editor review */}
                 Proceso de Compra
               </p>
@@ -419,7 +419,7 @@ export default function EsComprarPage() {
                 },
               ].map((step) => (
                 <div key={step.number} className="flex flex-col gap-3">
-                  <div className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+                  <div className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                     {step.number}
                   </div>
                   <div className="font-serif text-lg text-navy-deep">
@@ -503,7 +503,7 @@ export default function EsComprarPage() {
         <section className="bg-white py-20">
           <div className="mx-auto max-w-5xl px-6">
             <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                 {/* TODO: native Madrid editor review */}
                 Zonas Principales
               </p>
@@ -527,7 +527,7 @@ export default function EsComprarPage() {
                     <p className="font-serif text-base text-navy-deep">
                       {n.name}
                     </p>
-                    <p className="mt-1 font-sans text-sm leading-relaxed text-navy-deep/55">
+                    <p className="mt-1 font-sans text-sm leading-relaxed text-navy-deep/80">
                       {n.description}
                     </p>
                   </div>
@@ -540,7 +540,7 @@ export default function EsComprarPage() {
         {/* ─── ¿Compra en España? — servicio aparte ─────────────── */}
         <section className="bg-navy-deep/4 py-14 border-t border-navy-deep/10">
           <div className="mx-auto max-w-4xl px-6 text-center">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
               {/* TODO: native Madrid editor review */}
               Servicio Aparte · Comprar en España
             </p>
@@ -572,7 +572,7 @@ export default function EsComprarPage() {
               {/* TODO: native Madrid editor review */}
               ¿Buscando propiedad en Sur de Florida?
             </h2>
-            <p className="mt-4 font-sans text-sm leading-relaxed text-navy-deep/70">
+            <p className="mt-4 font-sans text-sm leading-relaxed text-navy-deep">
               {/* TODO: native Madrid editor review */}
               La consulta de comprador es gratuita y sin compromiso. Cubrimos
               acceso al MLS, análisis de zonas y estrategia de oferta desde el
@@ -603,7 +603,7 @@ export default function EsComprarPage() {
             </div>
             <div className="mt-6 flex items-center justify-center gap-2">
               <BadgeCheck size={14} className="text-navy-deep/70" />
-              <span className="font-mono text-xs uppercase tracking-[0.12em] text-navy-deep/70">
+              <span className="font-mono text-xs uppercase tracking-[0.12em] text-navy-deep">
                 {/* TODO: native Madrid editor review */}
                 Confidencial · Profesionales con Licencia · Igualdad de Acceso a la Vivienda
               </span>

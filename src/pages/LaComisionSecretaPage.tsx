@@ -201,7 +201,7 @@ export default function LaComisionSecretaPage() {
                     <div className="mt-10 border-t border-white/10 pt-6">
                       <div className="flex items-center gap-3">
                         <img
-                          src="/images/carlos-headshot-20261112.jpg"
+                          src="/images/carlos-headshot-320.webp"
                           alt="Carlos Uzcategui"
                           width="36"
                           height="36"
@@ -233,7 +233,7 @@ export default function LaComisionSecretaPage() {
         {/* Who it's for */}
         <section className="bg-ivory border-t border-bone py-14 md:py-20">
           <div className="mx-auto max-w-5xl px-6">
-            <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-gold">
+            <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
               Para quién es este libro
             </p>
             <h2 className="mx-auto mt-5 max-w-3xl text-center font-serif text-2xl leading-tight text-navy-deep">
@@ -269,7 +269,7 @@ export default function LaComisionSecretaPage() {
                 <div key={item.title} className="bg-white p-7">
                   <ChevronRight size={14} className="mb-3 text-gold" />
                   <h3 className="font-serif text-base text-navy-deep">{item.title}</h3>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-navy/60">{item.body}</p>
+                  <p className="mt-2 font-sans text-sm leading-relaxed text-navy/80">{item.body}</p>
                 </div>
               ))}
             </div>
@@ -295,7 +295,7 @@ export default function LaComisionSecretaPage() {
                   className="group relative bg-navy-deep/80 px-8 py-7 transition-colors hover:bg-white/[0.04]"
                 >
                   <div className="flex items-start gap-6">
-                    <span className="flex-shrink-0 font-mono text-xs tracking-[0.1em] text-gold/40 mt-0.5">
+                    <span className="flex-shrink-0 font-mono text-xs tracking-[0.1em] text-gold mt-0.5">
                       {chapter.number}
                     </span>
                     <div className="flex-1 min-w-0">
@@ -326,19 +326,19 @@ export default function LaComisionSecretaPage() {
           <div className="mx-auto max-w-5xl px-6">
             <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   Lo que cubre el libro
                 </p>
                 <h2 className="mt-5 font-serif text-3xl leading-tight text-navy-deep">
                   A complete professional framework — not a motivational guide.
                 </h2>
-                <p className="mt-6 font-sans text-sm leading-relaxed text-navy/60">
+                <p className="mt-6 font-sans text-sm leading-relaxed text-navy/80">
                   Most real estate career books offer generic advice. This one is specific to Florida
                   licensing, the South Florida MLS, the Latin American buyer profile, and 25 years
                   of actual experience in this market. No inspirational anecdotes. No filler. A
                   professional reference you will use in your first year and return to in year five.
                 </p>
-                <p className="mt-4 font-sans text-sm leading-relaxed text-navy/60">
+                <p className="mt-4 font-sans text-sm leading-relaxed text-navy/80">
                   Written in Spanish for an audience that has often found English-language real estate
                   education to be missing the cultural and market context that actually matters for
                   building a career in South Florida.
@@ -346,7 +346,7 @@ export default function LaComisionSecretaPage() {
               </div>
 
               <div className="border border-bone bg-ivory p-8">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-6">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-6">
                   Incluye
                 </p>
                 <ul className="space-y-3.5">
@@ -371,7 +371,7 @@ export default function LaComisionSecretaPage() {
             <div className="grid gap-10 sm:grid-cols-[auto_1fr] sm:items-start">
               <div className="relative">
                 <img
-                  src="/images/carlos-headshot-20261112.jpg"
+                  src="/images/carlos-headshot-320.webp"
                   alt="Carlos Uzcategui — FL SL705771"
                   width="112"
                   height="112"
@@ -382,7 +382,7 @@ export default function LaComisionSecretaPage() {
                 </div>
               </div>
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">El Autor</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">El Autor</p>
                 <h2 className="mt-2 font-serif text-2xl text-navy-deep">Carlos Uzcategui</h2>
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-navy/70 mt-1">
                   Carlos Uzcategui, REALTOR® · Florida License SL705771 · United Realty Group · 25 Years

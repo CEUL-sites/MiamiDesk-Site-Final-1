@@ -34,6 +34,9 @@ export const CONTACT = {
   calendly: "https://calendly.com/carlosre",
   web: "HomesProfessional.com",
   headshot: "/images/carlos-headshot-20261112.jpg",
+  /** Same photo, WebP: full size for large cards, 320px for avatars (≤112px shown). The JPG stays for schema. */
+  headshotWebp: "/images/carlos-headshot-20261112.webp",
+  headshotSmall: "/images/carlos-headshot-320.webp",
   stats: {
     experience: "25",
     agents: "93,000",

@@ -274,7 +274,7 @@ export function FloridaBuyerJourney() {
           {BUYER_STAGES.map((stage, index) => {
             const selected = index === active;
             return (
-              <article
+              <div
                 key={stage.number}
                 data-sticky-cta-guard
                 role="tabpanel"
@@ -309,13 +309,13 @@ export function FloridaBuyerJourney() {
                     </div>
                   </div>
                 </div>
-              </article>
+              </div>
             );
           })}
         </div>
 
         <div className="mt-8 flex flex-col gap-5 border-t border-navy/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-2xl font-sans text-xs leading-relaxed text-ink-primary/55">
+          <p className="max-w-2xl font-sans text-xs leading-relaxed text-ink-primary/70">
             Carlos coordinates the transaction as your licensed Florida buyer representative. Legal, tax, lending, inspection, insurance, title, and other specialist advice remains with the appropriately qualified professional.
           </p>
           <a

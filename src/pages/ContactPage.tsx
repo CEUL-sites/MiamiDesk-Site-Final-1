@@ -201,7 +201,7 @@ export default function ContactPage() {
               Source: United Realty Group (urgfl.com); Miami and South Florida REALTORS®, post-merger May 11, 2026; Florida DBPR; Carlos Uzcategui, licensed since 2001.
             </p>
             <div className="principal-signature">
-              <img src={CONTACT.headshot} alt="Carlos Uzcategui" width="80" height="80" />
+              <img src={CONTACT.headshotSmall} alt="Carlos Uzcategui" width="80" height="80" />
               <p>
                 <strong>Carlos Uzcategui, REALTOR®</strong>
                 <span>Florida licensed since 2001 · SL705771<br />United Realty Group · English / Spanish</span>

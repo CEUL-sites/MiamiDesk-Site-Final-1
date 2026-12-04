@@ -36,7 +36,7 @@ function ReviewMeta({ review, lang = "en" }: { review: Review; lang?: "en" | "es
 
 function ReviewStars({ rating, lang = "en" }: { rating: number; lang?: "en" | "es" }) {
   return (
-    <div className="flex gap-0.5" aria-label={lang === "es" ? `${rating} de 5 estrellas` : `${rating} out of 5 stars`}>
+    <div className="flex gap-0.5" role="img" aria-label={lang === "es" ? `${rating} de 5 estrellas` : `${rating} out of 5 stars`}>
       {Array.from({ length: rating }, (_, index) => (
         <Star key={index} size={14} className="fill-gold text-gold" aria-hidden="true" />
       ))}

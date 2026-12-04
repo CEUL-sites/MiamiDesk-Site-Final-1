@@ -25,7 +25,7 @@ export default function TermsPage() {
       <main id="main-content" className="min-h-screen bg-white pb-20">
         <Navbar />
         <div className="mx-auto max-w-3xl px-6 py-20">
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Legal</p>
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Legal</p>
           <h1 className="mt-4 font-serif text-4xl text-navy">Terms of Use</h1>
           <p className="mt-3 font-mono text-xs uppercase tracking-[0.12em] text-navy/70">Effective: {EFFECTIVE_DATE} · HomesProfessional.com</p>
 
@@ -86,7 +86,7 @@ export default function TermsPage() {
               <h2 className="font-serif text-2xl text-navy">11. Contact</h2>
               <p className="mt-4">Carlos Uzcategui, REALTOR® · Florida License SL705771<br />
               United Realty Group · 15951 SW 41 St #700, Weston, FL 33331<br />
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-gold underline">{CONTACT_EMAIL}</a></p>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-gold-ink underline">{CONTACT_EMAIL}</a></p>
             </section>
 
           </div>

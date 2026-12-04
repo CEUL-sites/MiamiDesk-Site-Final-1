@@ -408,7 +408,7 @@ export default function EsSpainDeskPage() {
                   <span className="h-7 w-7 rounded-full bg-gold/15 flex items-center justify-center flex-shrink-0">
                     <span className="font-mono text-xs font-bold text-gold">A</span>
                   </span>
-                  <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold/70">Principal · Por Listing · Mensual</span>
+                  <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Principal · Por Listing · Mensual</span>
                 </div>
 
                 <div>
@@ -451,7 +451,7 @@ export default function EsSpainDeskPage() {
                   <span className="h-7 w-7 rounded-full bg-gold/15 flex items-center justify-center flex-shrink-0">
                     <span className="font-mono text-xs font-bold text-gold">B</span>
                   </span>
-                  <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold/70">Ventaja Secundaria · Solo en el Cierre</span>
+                  <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Ventaja Secundaria · Solo en el Cierre</span>
                 </div>
 
                 <div>
@@ -530,7 +530,7 @@ export default function EsSpainDeskPage() {
                 },
               ].map(({ step, label, body }) => (
                 <div key={step} className="bg-navy-deep p-7 flex flex-col gap-4">
-                  <span className="font-mono text-xs font-semibold text-gold/60 tracking-[0.12em]">{step}</span>
+                  <span className="font-mono text-xs font-semibold text-gold tracking-[0.12em]">{step}</span>
                   <h3 className="font-serif text-lg text-white leading-snug">{label}</h3>
                   <div className="h-px w-8 bg-gold/25" />
                   <p className="font-sans text-xs leading-relaxed text-white/55 flex-1">{body}</p>
@@ -540,7 +540,7 @@ export default function EsSpainDeskPage() {
 
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               <div className="border border-white/10 bg-white/[0.02] p-6">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/60 mb-4">Infraestructura de Red</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-4">Infraestructura de Red</p>
                 <div className="grid grid-cols-2 gap-y-5 gap-x-4">
                   {[
                     { value: "93.000", label: "Agentes miembro MLS" },
@@ -557,7 +557,7 @@ export default function EsSpainDeskPage() {
               </div>
 
               <div className="border border-white/10 bg-white/[0.02] p-6">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/60 mb-4">Notas de Compliance</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-4">Notas de Compliance</p>
                 <ul className="space-y-3">
                   {[
                     "Carlos Uzcategui tiene licencia solo en Florida (FL SL705771)",
@@ -607,7 +607,7 @@ export default function EsSpainDeskPage() {
                     </>
                   )}
 
-                  <span className="font-mono text-xs font-semibold text-gold/55 tracking-[0.12em]">{tier.tier}</span>
+                  <span className="font-mono text-xs font-semibold text-gold tracking-[0.12em]">{tier.tier}</span>
 
                   <div>
                     <h3 className="font-serif text-xl text-white">{tier.name}</h3>
@@ -627,7 +627,7 @@ export default function EsSpainDeskPage() {
 
                   <a
                     href="#enviar-listing"
-                    className="mt-2 flex items-center justify-center gap-2 border border-gold/35 py-3 font-mono text-xs uppercase tracking-[0.12em] text-gold/75 transition-colors hover:border-gold hover:text-gold"
+                    className="mt-2 flex items-center justify-center gap-2 border border-gold/35 py-3 font-mono text-xs uppercase tracking-[0.12em] text-gold transition-colors hover:border-gold hover:text-gold"
                   >
                     Solicitar Precio
                     <ChevronRight size={12} />
@@ -657,7 +657,7 @@ export default function EsSpainDeskPage() {
             <div className="grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2">
               {PROCESS_STEPS.map((step) => (
                 <div key={step.num} className="bg-navy-deep p-8 flex gap-6">
-                  <span className="flex-shrink-0 font-mono text-[13px] font-semibold text-gold/50 tracking-[0.22em] pt-0.5">{step.num}</span>
+                  <span className="flex-shrink-0 font-mono text-[13px] font-semibold text-gold tracking-[0.22em] pt-0.5">{step.num}</span>
                   <div>
                     <h3 className="font-serif text-xl text-white">{step.title}</h3>
                     <p className="mt-3 font-sans text-sm leading-relaxed text-white/60">{step.body}</p>
@@ -716,27 +716,27 @@ export default function EsSpainDeskPage() {
               ))}
             </div>
 
-            <div className="grid grid-cols-3 divide-x divide-bone rounded-none bg-bone/40">
+            <div className="grid grid-cols-3 divide-x divide-bone rounded-none bg-ivory">
               <div className="px-8 py-10 text-center">
                 <div className="font-serif text-4xl text-navy-deep">93.000</div>
-                <div className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold/65">
+                <div className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   Agentes miembro
                 </div>
               </div>
               <div className="px-8 py-10 text-center">
                 <div className="font-serif text-4xl text-navy-deep">200+</div>
-                <div className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold/65">
+                <div className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   Portales globales · 19 idiomas
                 </div>
               </div>
               <div className="px-8 py-10 text-center">
                 <div className="font-serif text-4xl text-navy-deep">260+</div>
-                <div className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold/65">
+                <div className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   MLS de EE.UU. vía RPR
                 </div>
               </div>
             </div>
-            <MiamiRealtorsBadge lang="es" variant="light" className="mt-10" />
+            <MiamiRealtorsBadge lang="es" variant="dark" className="mt-10" />
           </div>
         </section>
 
@@ -744,7 +744,7 @@ export default function EsSpainDeskPage() {
         <section className="bg-bone/40 py-20">
           <div className="mx-auto max-w-5xl px-6">
             <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                 PARA QUIÉN ES ESTA ASESORÍA
               </p>
               <h2 className="mt-3 font-serif text-3xl text-navy-deep">

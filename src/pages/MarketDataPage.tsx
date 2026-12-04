@@ -103,13 +103,13 @@ function CountyCard({ county }: { county: string }) {
   return (
     <div className="bg-white border border-hairline rounded-xl p-6 flex flex-col gap-5">
       <div>
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-1">{county} County</p>
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-1">{county} County</p>
         <h3 className="font-serif text-xl text-ink-primary">{county} County — {sfh?.period ?? condo?.period ?? stats.metadata.period}</h3>
       </div>
 
       {/* SFH row */}
       <div className="space-y-1">
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gray-400">Single Family</p>
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gray-600">Single Family</p>
         <div className="flex flex-wrap gap-3 items-center">
           <span className="text-2xl font-semibold text-ink-primary">{formatPrice(sfh?.medianPrice ?? null)}</span>
           {sfhBadge && (
@@ -127,7 +127,7 @@ function CountyCard({ county }: { county: string }) {
 
       {/* Condo row */}
       <div className="space-y-1">
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gray-400">Condo &amp; Townhouse</p>
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gray-600">Condo &amp; Townhouse</p>
         <div className="flex flex-wrap gap-3 items-center">
           <span className="text-2xl font-semibold text-ink-primary">{formatPrice(condo?.medianPrice ?? null)}</span>
           {condoBadge && (
@@ -184,7 +184,7 @@ function CityTable() {
     return sortAsc ? <ChevronUp className="inline w-3 h-3" /> : <ChevronDown className="inline w-3 h-3" />;
   }
 
-  const thCls = "text-left text-xs font-mono uppercase tracking-[0.12em] text-gray-400 py-2 pr-4 cursor-pointer select-none whitespace-nowrap hover:text-gold transition-colors";
+  const thCls = "text-left text-xs font-mono uppercase tracking-[0.12em] text-gray-600 py-2 pr-4 cursor-pointer select-none whitespace-nowrap hover:text-gold transition-colors";
 
   return (
     <div className="space-y-4">
@@ -221,7 +221,7 @@ function CityTable() {
           Include thin-market areas
         </label>
 
-        <span className="ml-auto text-xs font-mono text-gray-400">{rows.length} areas</span>
+        <span className="ml-auto text-xs font-mono text-gray-600">{rows.length} areas</span>
       </div>
 
       {/* Table */}
@@ -277,10 +277,10 @@ function CityTable() {
                       {cond.label}
                     </span>
                   </td>
-                  <td className="py-3 pr-4 text-xs text-gray-400 hidden md:table-cell whitespace-nowrap">
+                  <td className="py-3 pr-4 text-xs text-gray-600 hidden md:table-cell whitespace-nowrap">
                     {r.reportType === "Single Family Homes" ? "SFH" : "Condo/TH"}
                   </td>
-                  <td className="py-3 pr-4 text-xs text-gray-400 hidden lg:table-cell">{r.county}</td>
+                  <td className="py-3 pr-4 text-xs text-gray-600 hidden lg:table-cell">{r.county}</td>
                 </tr>
               );
             })}
@@ -385,7 +385,7 @@ export default function MarketDataPage() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-gold text-white font-semibold text-sm px-6 py-3 rounded-full hover:bg-gold/90 transition-colors"
+              className="inline-flex items-center gap-2 bg-gold text-navy-deep font-semibold text-sm px-6 py-3 rounded-full hover:bg-gold/90 transition-colors"
             >
               <MessageSquare className="w-4 h-4" />
               Schedule a property valuation based on your city's current market
@@ -398,7 +398,7 @@ export default function MarketDataPage() {
       <section className="bg-ivory py-14 px-4">
         <div className="max-w-6xl mx-auto space-y-8">
           <div className="text-center space-y-2">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">County Overview</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">County Overview</p>
             <h2 className="font-serif text-2xl md:text-3xl text-ink-primary">Three-County Snapshot — October 2026</h2>
             <p className="text-sm text-gray-500 max-w-xl mx-auto">
               Monthly figures from Miami Realtors Association. Months supply below 3 = seller's market, 3–6 = balanced, above 6 = buyer's market.
@@ -416,7 +416,7 @@ export default function MarketDataPage() {
       <section className="bg-white py-14 px-4">
         <div className="max-w-6xl mx-auto space-y-8">
           <div className="space-y-2">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">City-Level Data</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">City-Level Data</p>
             <h2 className="font-serif text-2xl md:text-3xl text-ink-primary">Market Conditions by City</h2>
             <p className="text-sm text-gray-500 max-w-2xl">
               Municipal and city-level breakdowns from Miami Realtors Association and Florida Realtors reports. Thin-volume
@@ -443,7 +443,7 @@ export default function MarketDataPage() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-gold text-white font-semibold text-sm px-8 py-3 rounded-full hover:bg-gold/90 transition-colors"
+            className="inline-flex items-center gap-2 bg-gold text-navy-deep font-semibold text-sm px-8 py-3 rounded-full hover:bg-gold/90 transition-colors"
           >
             <MessageSquare className="w-4 h-4" />
             Schedule a property valuation based on your city's current market
@@ -464,13 +464,13 @@ export default function MarketDataPage() {
               href="https://www.miamirealtors.com/news/south-florida-market-stats/south-florida-market-stats-october-2026/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gold hover:underline inline-flex items-center gap-0.5"
+              className="text-gold-ink hover:underline inline-flex items-center gap-0.5"
             >
               View source reports
               <ExternalLink className="w-3 h-3 inline ml-0.5" />
             </a>
           </p>
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-gray-600">
             Carlos Uzcategui, REALTOR® · Florida License SL705771 · United Realty Group · Equal Housing Opportunity
           </p>
         </div>

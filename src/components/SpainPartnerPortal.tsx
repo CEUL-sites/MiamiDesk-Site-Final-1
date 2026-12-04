@@ -249,7 +249,7 @@ export function SpainPartnerPortal({
               <div key={slot.en[0]} className="flex items-start gap-4 border border-dashed border-white/20 bg-white/[0.02] p-5">
                 <Lock size={16} className="mt-1 shrink-0 text-gold/70" aria-hidden="true" />
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/80">
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
                     {es ? "Admisión por acuerdo escrito" : "Admitted by written agreement"}
                   </p>
                   <p className="mt-1.5 font-serif text-lg text-white">{title}</p>

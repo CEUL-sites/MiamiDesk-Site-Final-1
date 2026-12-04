@@ -63,7 +63,7 @@ export function HomepageConsultation({
             <div className="mt-7 rounded-xl border border-white/12 bg-white/[0.03] p-5 sm:p-6">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
                 <img
-                  src={CONTACT.headshot}
+                  src={CONTACT.headshotSmall}
                   alt="Carlos Uzcategui, Florida Licensed Realtor® SL705771"
                   className="h-24 w-24 rounded-lg object-cover border-2 border-gold/40 shadow-md shrink-0"
                   width="96"

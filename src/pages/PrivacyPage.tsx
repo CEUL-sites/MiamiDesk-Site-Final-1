@@ -25,7 +25,7 @@ export default function PrivacyPage() {
       <main id="main-content" className="min-h-screen bg-white pb-20">
         <Navbar />
         <div className="mx-auto max-w-3xl px-6 py-20">
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Legal</p>
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Legal</p>
           <h1 className="mt-4 font-serif text-4xl text-navy">Privacy Policy</h1>
           <p className="mt-3 font-mono text-xs uppercase tracking-[0.12em] text-navy/70">Effective: {EFFECTIVE_DATE} · HomesProfessional.com</p>
 
@@ -33,7 +33,7 @@ export default function PrivacyPage() {
 
             <section>
               <h2 className="font-serif text-2xl text-navy">1. Who we are</h2>
-              <p className="mt-4">This website, HomesProfessional.com, is operated by Carlos Uzcategui, REALTOR® and Florida real estate licensee SL705771, an associate at United Realty Group (1200 S Pine Island Rd, Suite 600, Plantation, FL 33324). Questions about this policy may be directed to <a href={`mailto:${CONTACT_EMAIL}`} className="text-gold underline">{CONTACT_EMAIL}</a>.</p>
+              <p className="mt-4">This website, HomesProfessional.com, is operated by Carlos Uzcategui, REALTOR® and Florida real estate licensee SL705771, an associate at United Realty Group (1200 S Pine Island Rd, Suite 600, Plantation, FL 33324). Questions about this policy may be directed to <a href={`mailto:${CONTACT_EMAIL}`} className="text-gold-ink underline">{CONTACT_EMAIL}</a>.</p>
             </section>
 
             <section>
@@ -77,7 +77,7 @@ export default function PrivacyPage() {
             <section>
               <h2 className="font-serif text-2xl text-navy">7. Your rights</h2>
               <p className="mt-4">Depending on your jurisdiction, you may have the right to access, correct, delete, or restrict processing of your personal data. Residents of the European Union and Spain have additional rights under the General Data Protection Regulation (GDPR / RGPD), including the right to data portability and the right to lodge a complaint with a supervisory authority (Agencia Española de Protección de Datos — aepd.es — for Spain-based contacts).</p>
-              <p className="mt-4">To exercise any of these rights, contact us at <a href={`mailto:${CONTACT_EMAIL}`} className="text-gold underline">{CONTACT_EMAIL}</a>. We will respond within 30 days.</p>
+              <p className="mt-4">To exercise any of these rights, contact us at <a href={`mailto:${CONTACT_EMAIL}`} className="text-gold-ink underline">{CONTACT_EMAIL}</a>. We will respond within 30 days.</p>
             </section>
 
             <section>
@@ -99,7 +99,7 @@ export default function PrivacyPage() {
               <h2 className="font-serif text-2xl text-navy">11. Contact</h2>
               <p className="mt-4">Carlos Uzcategui, REALTOR® · Florida License SL705771<br />
               United Realty Group · 15951 SW 41 St #700, Weston, FL 33331<br />
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-gold underline">{CONTACT_EMAIL}</a><br />
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-gold-ink underline">{CONTACT_EMAIL}</a><br />
               +1 954-865-6622</p>
             </section>
 

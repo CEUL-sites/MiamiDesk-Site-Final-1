@@ -6,6 +6,7 @@ import {
   URG_FLORIDA_OFFICE_COUNT,
 } from "../data/urgOffices";
 import { LeadForm } from "./LeadForm";
+import { InViewVideo } from "./InViewVideo";
 
 const PRINCIPAL_LENSES = [
   {
@@ -55,7 +56,7 @@ export function AboutContact({
           <div className={compact ? "" : "grid gap-4 md:grid-cols-[280px_1fr] md:items-start md:gap-10"}>
             {!compact && (
               <div className="carlos-headshot-card">
-                <img src={CONTACT.headshot} alt="Carlos Uzcategui, REALTOR®, Florida License SL705771, with United Realty Group, serving South Florida and Madrid since 2001" className="carlos-headshot" loading="lazy" width="280" height="280" />
+                <img src={CONTACT.headshotWebp} alt="Carlos Uzcategui, REALTOR®, Florida License SL705771, with United Realty Group, serving South Florida and Madrid since 2001" className="carlos-headshot" loading="lazy" width="280" height="280" />
               </div>
             )}
             <div>
@@ -163,10 +164,10 @@ export function AboutContact({
               </div>
 
               <div className="relative flex-1 min-h-[260px] overflow-hidden">
-                <video
+                <InViewVideo
                   hidden={brokerageMediaMode !== "video"}
                   src="/videos/urg_corporate_hq.mp4"
-                  poster="/images/urg-corporate-hq-aerial.jpg"
+                  poster="/images/urg-corporate-hq-aerial.webp"
                   controls
                   playsInline
                   muted
@@ -177,7 +178,7 @@ export function AboutContact({
                 />
                 <img
                   hidden={brokerageMediaMode !== "hq"}
-                  src="/images/urg-corporate-hq-aerial.jpg"
+                  src="/images/urg-corporate-hq-aerial.webp"
                   alt="United Realty Group Corporate Headquarters waterfront campus at 1200 S. Pine Island Road, Plantation, Florida"
                   className="absolute inset-0 h-full w-full object-cover"
                   width="1280"
@@ -186,11 +187,12 @@ export function AboutContact({
                 />
                 <img
                   hidden={brokerageMediaMode !== "weston"}
-                  src="/images/urg-weston-office.webp"
+                  src="/images/urg-weston-office.webp" srcSet="/images/urg-weston-office-960.webp 960w" sizes="(min-width: 1024px) 600px, 100vw"
                   alt="United Realty Group Weston office reception and client meeting area"
                   className="absolute inset-0 h-full w-full object-cover"
                   width="1920"
                   height="2560"
+                  loading="lazy"
                 />
               </div>
 
@@ -204,7 +206,7 @@ export function AboutContact({
             </div>
             <div className="flex flex-col justify-center px-6 py-8 md:px-10 md:py-10">
               <img
-                src="/images/urg-logo-original.webp"
+                src="/images/urg-logo-original.webp" srcSet="/images/urg-logo-800.webp 800w" sizes="256px"
                 alt="United Realty Group"
                 className="h-auto w-48 max-w-full object-contain object-left brightness-0 invert md:w-64"
                 loading="lazy"
@@ -318,7 +320,7 @@ export function AboutContact({
             <div data-sticky-cta-guard className="mt-5 overflow-hidden border border-bone md:mt-12">
               <div className="grid sm:grid-cols-2 bg-navy-deep">
                 <div className="relative aspect-video w-full overflow-hidden">
-                  <img src="/images/urg-corporate-hq-aerial.jpg" alt="United Realty Group Corporate Headquarters waterfront campus in Plantation, Florida" width="1280" height="720" loading="lazy" className="h-full w-full object-cover" />
+                  <img src="/images/urg-corporate-hq-aerial.webp" alt="United Realty Group Corporate Headquarters waterfront campus in Plantation, Florida" width="1280" height="720" loading="lazy" className="h-full w-full object-cover" />
                 </div>
                 <div className="relative aspect-video w-full overflow-hidden border-t border-white/10 sm:border-l sm:border-t-0">
                   <img src="/images/urg-hq.jpg" alt="United Realty Group headquarters entrance in Plantation, Florida" width="1920" height="1080" loading="lazy" className="h-full w-full object-cover" />

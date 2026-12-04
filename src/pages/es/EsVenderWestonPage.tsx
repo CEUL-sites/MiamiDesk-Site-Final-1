@@ -227,7 +227,7 @@ export default function EsVenderWestonPage() {
         {/* Market context */}
         <section className="bg-ivory py-14 md:py-20">
           <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">El Mercado de Weston</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">El Mercado de Weston</p>
             <h2 className="mt-5 max-w-3xl font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
               Comunidades planificadas en el oeste de Broward con alta disciplina de precios.
             </h2>
@@ -256,7 +256,7 @@ export default function EsVenderWestonPage() {
                 },
               ].map((stat) => (
                 <div key={stat.label} className="bg-white p-7">
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{stat.label}</p>
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{stat.label}</p>
                   <p className="mt-3 font-serif text-2xl text-navy-deep">{stat.value}</p>
                   <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/60">{stat.sub}</p>
                 </div>
@@ -303,7 +303,7 @@ export default function EsVenderWestonPage() {
                   },
                 ].map((step) => (
                   <div key={step.label} className="flex gap-6 bg-navy p-6">
-                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold/75 w-28 flex-shrink-0 pt-0.5">
+                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold w-28 flex-shrink-0 pt-0.5">
                       {step.label}
                     </span>
                     <p className="font-sans text-sm text-white/70">{step.text}</p>
@@ -340,11 +340,11 @@ export default function EsVenderWestonPage() {
             <h2 className="font-serif text-3xl text-navy-deep">
               ¿Listo para evaluar la venta de su casa en Weston?
             </h2>
-            <p className="mt-4 font-sans text-sm leading-relaxed text-navy-deep/75">
+            <p className="mt-4 font-sans text-sm leading-relaxed text-navy-deep">
               Sin compromiso de listado. Carlos revisa personalmente cada solicitud desde nuestra oficina en Weston.
             </p>
             <div className="mx-auto mt-8 max-w-xl">
-              <HeroSellerForm lang="es" progressiveDesktop defaultMarket={0} sourcePage="es-vender-weston" />
+              <HeroSellerForm lang="es" progressiveDesktop captionOnLight defaultMarket={0} sourcePage="es-vender-weston" />
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <a
@@ -357,12 +357,12 @@ export default function EsVenderWestonPage() {
                 WhatsApp EE.UU. (+1 954-865-6622)
               </a>
             </div>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep/60">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep">
               <div className="flex items-center gap-2">
                 <BadgeCheck size={14} className="text-navy-deep/60" />
                 <span>Confidencial · Profesionales con Licencia · Igualdad de Acceso a la Vivienda</span>
               </div>
-              <a href={`mailto:${CONTACT.email}`} className="text-navy-deep/75 underline hover:text-navy-deep">
+              <a href={`mailto:${CONTACT.email}`} className="text-navy-deep underline hover:text-navy-deep">
                 {CONTACT.email}
               </a>
             </div>
