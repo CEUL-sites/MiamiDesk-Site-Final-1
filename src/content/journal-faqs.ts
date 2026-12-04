@@ -9,6 +9,42 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'selling-house-with-tenants-florida-2026': [
+    {
+      q: 'What happens to the security deposit when a rented house is sold in Florida?',
+      a: 'Under section 83.49(7) of the Florida Statutes, all security deposits and advance rents held for the tenants must be transferred to the new owner at the sale, together with any earned interest and an accurate accounting for each tenant. Once the funds and records are transferred and the new owner gives a written receipt, the seller is released from the obligation to hold that money. Showing the transfer as a credit on the settlement statement keeps the record clear.',
+    },
+    {
+      q: 'Does the lease end when a Florida rental property is sold?',
+      a: 'A sale does not, by itself, end an existing residential lease. The buyer generally takes the property subject to the lease and becomes the landlord. Whether the lease can end earlier depends on its own wording, and section 83.575 limits notice clauses in fixed-term leases to between 30 and 60 days. A Florida real estate attorney should read the lease before an owner relies on any early-termination clause.',
+    },
+    {
+      q: 'How much notice is needed to end a month-to-month tenancy in Florida before selling?',
+      a: 'Section 83.57 of the Florida Statutes requires written notice of not less than 30 days before the end of a monthly period to end a month-to-month tenancy. Year-to-year tenancies need 60 days before the end of the annual period, quarter-to-quarter 30 days, and week-to-week 7 days. The notice must be given in the manner the statute references, so owners should have the form and delivery checked.',
+    },
+    {
+      q: 'Can a Florida tenant refuse to let buyers see the house?',
+      a: 'Under section 83.53, a tenant may not unreasonably withhold consent for the landlord to enter to show the home to prospective or actual purchasers. For that purpose the landlord may enter with the tenant\'s consent, in an emergency, when consent is unreasonably withheld, or when the tenant has been absent for half a rental period. The landlord may not abuse the right of access or use it to harass the tenant, so an agreed showing schedule usually works better than relying on the statute alone.',
+    },
+  ],
+  'gastos-de-cierre-y-firpta-al-vender-casa-miami-broward-2026': [
+    {
+      q: '¿Cuánto paga el vendedor de impuesto de timbre documental en Miami-Dade frente a Broward?',
+      a: 'En Florida el vendedor suele pagar el impuesto de timbre documental sobre la escritura. En Miami-Dade la tasa es de $0.60 por cada $100 para viviendas unifamiliares (otras clases de propiedad pueden tener tasas distintas) y de $0.70 por cada $100 en Broward y Palm Beach.',
+    },
+    {
+      q: '¿Quién paga el seguro de título del propietario al vender en Miami-Dade o Broward?',
+      a: 'A diferencia de la mayoría de los condados de Florida, en Miami-Dade y Broward la costumbre local establece que el comprador paga el seguro de título del propietario y elige la compañía de cierre, aunque esta asignación puede negociarse expresamente en el contrato FR/BAR.',
+    },
+    {
+      q: '¿La retención FIRPTA del 15% es un impuesto definitivo al vender como extranjero?',
+      a: 'No. FIRPTA es una retención anticipada sobre el precio bruto de venta (15% como regla general, 10% entre $300,001 y $1,000,000 si el comprador la ocupa como residencia principal, o 0% hasta $300,000 con uso residencial del comprador). El impuesto definitivo sobre la ganancia neta se determina al presentar el Formulario 1040-NR y puede ajustarse antes del cierre mediante el Formulario 8288-B con un CPA.',
+    },
+    {
+      q: '¿Los honorarios de corretaje inmobiliario están fijados por ley en Florida?',
+      a: 'No. Los honorarios de corretaje no están establecidos por ley ni por ninguna asociación; se negocian libremente por escrito entre el propietario y la firma de corretaje en el acuerdo de listado antes de comercializar la propiedad.',
+    },
+  ],
   'broward-county-real-estate-market-2026-2027-guide': [
     {
       q: 'What are Broward County median home and condo prices entering 2027?',
@@ -411,20 +447,20 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   ],
   'home-sale-capital-gains-exclusion-500k-2026': [
     {
-      q: 'How much capital gain can I exclude when I sell my home?',
-      a: 'Under IRC Section 121, a single filer may exclude up to $250,000 of gain on the sale of a primary residence, and a married couple filing jointly may exclude up to $500,000, if the ownership and use tests are met.',
+      q: 'How much capital gain can a Florida homeowner exclude under IRC Section 121?',
+      a: 'Under IRC Section 121, a single filer may exclude up to $250,000 of capital gain on the sale of a primary residence, and a married couple filing jointly may exclude up to $500,000, provided the ownership and use tests are met. Florida charges zero state individual income tax.',
     },
     {
-      q: 'What are the requirements to qualify?',
-      a: 'Generally, during the five years ending on the sale date you must have owned the home for at least two years and lived in it as your main home for at least two years. The periods need not be continuous.',
+      q: 'What are the 2-of-5-year ownership, use, and frequency rules?',
+      a: 'During the five years ending on the closing date, you must have owned the home for at least two years and lived in it as your main residence for at least two years (both spouses must meet the use test for the $500,000 exclusion). Generally, you cannot claim the exclusion again within two years of another excluded sale.',
     },
     {
-      q: 'Does the exclusion apply to a rental or second home?',
-      a: 'No. The exclusion is for a primary residence. Property used as a rental may have depreciation that must be recaptured, and second homes are treated differently. Consult a tax professional.',
+      q: 'Does Section 121 apply to South Florida rentals, second homes, or foreign sellers?',
+      a: 'No. Section 121 covers primary residences only. Rental or home-office depreciation may require recapture, investment properties use IRC Section 1031 exchanges, and foreign-person sellers face federal FIRPTA withholding. Consult a licensed CPA or tax attorney.',
     },
     {
-      q: 'Can I use the home-sale exclusion more than once?',
-      a: 'Generally you cannot claim the exclusion if you used it on the sale of another home within the two years before the current sale.',
+      q: 'How does federal capital gains planning interact with Florida Homestead Portability and Amendment 3?',
+      a: 'Federal Section 121 excludes sale gain, while Florida Save Our Homes portability transfers up to $500,000 of accumulated homestead assessment savings to a new Florida primary residence. Establishing permanent Florida residency by December 31, 2026 may also affect eligibility for Amendment 3’s expanded non-school exemption tiers; confirm the current tiers with your county property appraiser.',
     },
   ],
   '1031-exchange-south-florida-investment-property-2026': [
@@ -447,16 +483,20 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   ],
   'post-occupancy-agreement-south-florida-2026': [
     {
-      q: 'What is a post-closing occupancy agreement?',
-      a: 'It is a written addendum to the purchase contract under which the buyer takes ownership at closing but the seller remains in the property for an agreed short period afterward, governed by terms such as duration, an occupancy fee, and a security deposit.',
+      q: 'How do FR/BAR Rider U and a Florida Chapter 83 lease work in post-closing occupancy?',
+      a: 'FR/BAR Comprehensive Rider U preserves the seller right to stay after closing as a contract contingency, requiring both parties to sign a separate written lease or occupancy agreement before closing—commonly governed by Florida Statutes Chapter 83, Part II so both sides have clear statutory remedies.',
     },
     {
-      q: 'How long can a seller stay after closing?',
-      a: 'These arrangements are meant to be short. Because owner-occupant buyers’ lenders typically expect the buyer to move in within about 60 days, longer periods must be checked against the buyer’s mortgage terms.',
+      q: 'How long can a South Florida seller stay after closing?',
+      a: 'Post-closing occupancy is structured for short bridges, typically 7 to 60 days. When the buyer finances as an owner-occupant, mortgage notes generally require the buyer to take occupancy within 60 days of closing.',
     },
     {
-      q: 'Does the seller pay to stay after closing?',
-      a: 'Usually yes — the addendum commonly sets a daily or monthly occupancy fee, often approximating the buyer’s carrying costs, plus a refundable security deposit. The terms are negotiated as part of the contract.',
+      q: 'Who pays daily rent, escrow deposits, and insurance during post-closing occupancy?',
+      a: 'Sellers typically pay a daily occupancy fee aligned with the buyer prorated PITI carrying costs, leave a refundable security deposit in escrow with the title or closing agent, and carry renter insurance for personal contents while the buyer maintains the hazard policy as the new owner.',
+    },
+    {
+      q: 'Does post-closing occupancy affect HOA approvals or Florida Homestead Portability?',
+      a: 'Condo and HOA communities may still require occupant registration or leasing approval even for a former owner, so association rules must be checked early. A short post-closing occupancy may not affect Save Our Homes portability if the seller establishes the next Florida homestead within the statutory period. Confirm with your county property appraiser.',
     },
   ],
   'listing-online-vs-activating-the-market-south-florida-2026': [

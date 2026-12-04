@@ -1,4 +1,130 @@
 {
+  "gastos-de-cierre-y-firpta-al-vender-casa-miami-broward-2026": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/gastos-de-cierre-y-firpta-al-vender-casa-miami-broward-2026#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "inLanguage": "es-US",
+        "headline": "Gastos de Cierre e Impuestos FIRPTA al Vender Casa en Miami y Broward (2026–2027)",
+        "datePublished": "2026-12-03T07:00:00-05:00",
+        "dateModified": "2026-12-03T07:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/gastos-de-cierre-y-firpta-al-vender-casa-miami-broward-2026.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#agent",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida Licensed Realtor®",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "Desglose de gastos de cierre al vender en Miami-Dade y Broward: timbre documental ($0.60 vs. $0.70/$100), título, retención FIRPTA y cálculo neto.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/gastos-de-cierre-y-firpta-al-vender-casa-miami-broward-2026"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1200 S Pine Island Rd, Suite 600",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "Gastos de Cierre al Vender en Miami y Broward",
+          "Retención FIRPTA para Propietarios Extranjeros",
+          "Doral Brickell Coral Gables Weston Fort Lauderdale",
+          "Certified Luxury Home Marketing Specialist",
+          "Distribución Internacional en el MLS de Miami",
+          "Valoración CMA en el Sur de Florida"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/gastos-de-cierre-y-firpta-al-vender-casa-miami-broward-2026#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cuánto paga el vendedor de impuesto de timbre documental en Miami-Dade frente a Broward?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En Florida el vendedor suele pagar el impuesto de timbre documental sobre la escritura. En Miami-Dade la tasa es de $0.60 por cada $100 para viviendas unifamiliares y condominios residenciales (con un recargo adicional de $0.45 por $100 en propiedades comerciales, multifamiliares o no unifamiliares) y de $0.70 por cada $100 en Broward y Palm Beach."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Quién paga el seguro de título del propietario al vender en Miami-Dade o Broward?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A diferencia de la mayoría de los condados de Florida, en Miami-Dade y Broward la costumbre local establece que el comprador paga el seguro de título del propietario y elige la compañía de cierre, aunque esta asignación puede negociarse expresamente en el contrato FR/BAR."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿La retención FIRPTA del 15% es un impuesto definitivo al vender como extranjero?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. FIRPTA es una retención anticipada sobre el precio bruto de venta (15% como regla general, 10% entre $300,001 y $1,000,000 si el comprador la ocupa como residencia principal, o 0% hasta $300,000 con uso residencial del comprador). El impuesto definitivo sobre la ganancia neta se determina al presentar el Formulario 1040-NR y puede ajustarse antes del cierre mediante el Formulario 8288-B con un CPA."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Los honorarios de corretaje inmobiliario están fijados por ley en Florida?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Los honorarios de corretaje no están establecidos por ley ni por ninguna asociación; se negocian libremente por escrito entre el propietario y la firma de corretaje en el acuerdo de listado antes de comercializar la propiedad."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/gastos-de-cierre-y-firpta-al-vender-casa-miami-broward-2026#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Gastos de Cierre e Impuestos FIRPTA al Vender Casa en Miami y Broward (2026–2027)",
+            "item": "https://homesprofessional.com/journal/gastos-de-cierre-y-firpta-al-vender-casa-miami-broward-2026"
+          }
+        ]
+      }
+    ]
+  },
   "broward-county-real-estate-market-2026-2027-guide": {
     "@context": "https://schema.org",
     "@graph": [
@@ -1345,6 +1471,252 @@
               "@type": "Answer",
               "text": "Share the property address, current use and intended timing. Our team reviews your objectives and available property information, then contacts you to arrange the strategy conversation. No listing commitment is required."
             }
+          }
+        ]
+      }
+    ]
+  },
+  "post-occupancy-agreement-south-florida-2026": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/post-occupancy-agreement-south-florida-2026#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "headline": "Post-Occupancy Agreements — How South Florida Sellers Can Stay After Closing",
+        "datePublished": "2026-06-11T08:00:00-04:00",
+        "dateModified": "2026-12-01T08:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/post-occupancy-agreement-south-florida-2026.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#agent",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida Licensed Realtor®",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "How Florida FR/BAR Rider U post-closing occupancy works: 60-day lender caps, Chapter 83 lease terms, escrow holds, and seller negotiation leverage.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/post-occupancy-agreement-south-florida-2026"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2691 E Oakland Park Blvd",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "Florida Post-Closing Occupancy & FR/BAR Rider U",
+          "South Florida Seller Representation",
+          "Sell-and-Buy Timing & Homestead Portability",
+          "Certified Luxury Home Marketing Specialist"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/post-occupancy-agreement-south-florida-2026#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do FR/BAR Rider U and a Florida Chapter 83 lease work in post-closing occupancy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FR/BAR Comprehensive Rider U preserves the seller right to stay after closing as a contract contingency, requiring both parties to sign a separate written lease or occupancy agreement before closing—commonly governed by Florida Statutes Chapter 83, Part II so both sides have clear statutory remedies."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long can a South Florida seller stay after closing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Post-closing occupancy is structured for short bridges, typically 7 to 60 days. When the buyer finances as an owner-occupant, mortgage notes generally require the buyer to take occupancy within 60 days of closing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who pays daily rent, escrow deposits, and insurance during post-closing occupancy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sellers typically pay a daily occupancy fee aligned with the buyer prorated PITI carrying costs, leave a refundable security deposit in escrow with the title or closing agent, and carry renter insurance for personal contents while the buyer maintains the hazard policy as the new owner."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does post-closing occupancy affect HOA approvals or Florida Homestead Portability?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Condo and HOA communities may still require occupant registration or leasing approval even for a former owner, so association rules must be checked early. A short post-closing occupancy does not block Save Our Homes portability as long as the seller establishes the next Florida homestead within the statutory period."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/post-occupancy-agreement-south-florida-2026#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Post-Occupancy Agreements — How South Florida Sellers Can Stay After Closing",
+            "item": "https://homesprofessional.com/journal/post-occupancy-agreement-south-florida-2026"
+          }
+        ]
+      }
+    ]
+  },
+  "home-sale-capital-gains-exclusion-500k-2026": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/home-sale-capital-gains-exclusion-500k-2026#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "headline": "The $250,000 / $500,000 Home Sale Capital Gains Exclusion — How It Works for Primary Residences",
+        "datePublished": "2026-06-13T08:00:00-04:00",
+        "dateModified": "2026-12-01T08:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/home-sale-capital-gains-exclusion-500k-2026.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#agent",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida Licensed Realtor®",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "How IRC Section 121 excludes $250K/$500K of Florida home-sale gain, plus 2-of-5-year rules, zero state income tax, and Homestead portability interplay.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/home-sale-capital-gains-exclusion-500k-2026"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2691 E Oakland Park Blvd",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "South Florida Primary Residence Net Proceeds Planning",
+          "Florida Homestead Portability & Amendment 3",
+          "FHFA Repeat-Sales HPI vs. MLS Comparative Market Analysis",
+          "Certified Luxury Home Marketing Specialist"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/home-sale-capital-gains-exclusion-500k-2026#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much capital gain can a Florida homeowner exclude under IRC Section 121?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under IRC Section 121, a single filer may exclude up to $250,000 of capital gain on the sale of a primary residence, and a married couple filing jointly may exclude up to $500,000, provided the ownership and use tests are met. Florida charges zero state individual income tax."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the 2-of-5-year ownership, use, and frequency rules?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "During the five years ending on the closing date, you must have owned the home for at least two years and lived in it as your main residence for at least two years (both spouses must meet the use test for the $500,000 exclusion). Generally, you cannot claim the exclusion again within two years of another excluded sale."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Section 121 apply to South Florida rentals, second homes, or foreign sellers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Section 121 covers primary residences only. Rental or home-office depreciation may require recapture, investment properties use IRC Section 1031 exchanges, and foreign-person sellers face federal FIRPTA withholding. Consult a licensed CPA or tax attorney."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does federal capital gains planning interact with Florida Homestead Portability and Amendment 3?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Federal Section 121 excludes sale gain, while Florida Save Our Homes portability transfers up to $500,000 of accumulated homestead assessment savings to a new Florida primary residence. Establishing permanent Florida residency by December 31, 2026 also locks Amendment 3 expanded non-school exemption tiers of $150,000 in 2027 and $250,000 in 2028."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/home-sale-capital-gains-exclusion-500k-2026#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "The $250,000 / $500,000 Home Sale Capital Gains Exclusion — How It Works for Primary Residences",
+            "item": "https://homesprofessional.com/journal/home-sale-capital-gains-exclusion-500k-2026"
           }
         ]
       }
