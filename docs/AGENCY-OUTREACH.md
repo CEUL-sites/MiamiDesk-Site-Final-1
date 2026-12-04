@@ -101,7 +101,7 @@ REALTOR® Licenciado en Florida SL705771 · United Realty Group
 
 Dear [Name],
 
-Most buyers of Spanish luxury property are LATAM and U.S. investors who already have Realtor® relationships in Miami. A formal MLS listing places your inventory inside the professional ecosystem those agents work from — not a portal, but the MLS of an association of 93,000 members with 437+ international agreements.
+Most buyers of Spanish luxury property are LATAM and U.S. investors who already have Realtor® relationships in Miami. An eligible property submitted for MLS listing, subject to MLS rules and review, sits inside the professional ecosystem those agents work from — not a portal, but the MLS of Miami and South Florida REALTORS®, an association of 93,000 members (per its April 2026 merger announcement) with 437+ international agreements (MIAMI REALTORS® Global Council).
 
 The program also gives you a concrete point for your listing presentations: an eligible property can be submitted for listing in the Miami MLS through me, as the Florida-licensed principal with United Realty Group, subject to MLS rules and review.
 
@@ -127,7 +127,7 @@ Florida Licensed REALTOR® SL705771 · United Realty Group
 
 Estimado/a [Nombre]:
 
-La mayoría de los compradores de propiedad de lujo en España son inversores latinoamericanos y estadounidenses que ya mantienen relaciones con Realtors® en Miami. Un listado formal en el MLS sitúa su inventario dentro del ecosistema profesional en el que trabajan esos agentes — no es un portal, es el MLS de una asociación de 93.000 miembros con 437+ acuerdos internacionales.
+La mayoría de los compradores de propiedad de lujo en España son inversores latinoamericanos y estadounidenses que ya mantienen relaciones con Realtors® en Miami. Una propiedad elegible presentada para su listado en el MLS, sujeta a las normas y la revisión del MLS, se sitúa dentro del ecosistema profesional en el que trabajan esos agentes — no es un portal, es el MLS de Miami and South Florida REALTORS®, una asociación de 93,000 miembros (según su anuncio de fusión de abril de 2026) con 437+ acuerdos internacionales (MIAMI REALTORS® Global Council).
 
 El programa también le aporta un argumento concreto para sus presentaciones de captación: una propiedad elegible puede presentarse para su listado en el MLS de Miami a través de mí, como principal licenciado de Florida con United Realty Group, sujeto a las normas y la revisión del MLS.
 
@@ -224,7 +224,7 @@ Carlos Uzcategui · REALTOR® Licenciado en Florida SL705771 · United Realty Gr
 
 **English**
 
-> Hello [Name], it's Carlos Uzcategui — Florida REALTOR® with United Realty Group. Following up on our conversation about the Miami MLS activation program. I've sent a brief methodology document to your email; happy to walk through the four-step structure in a short call whenever it suits you.
+> Hello [Name], it's Carlos Uzcategui — Florida REALTOR® with United Realty Group. Following up on our conversation about submitting eligible inventory for Miami MLS listing. I've sent a brief methodology document to your email; happy to walk through the four-step structure in a short call whenever it suits you.
 
 ---
 
@@ -238,13 +238,13 @@ Carlos Uzcategui · REALTOR® Licenciado en Florida SL705771 · United Realty Gr
 
 **English**
 
-> Hello [Name], I'm Carlos Uzcategui — Florida REALTOR® SL705771, United Realty Group. I work with Spanish agencies on formal activation of prime inventory in the Miami MLS international section, reaching the buyer-agent network that already represents LATAM and U.S. investors. Happy to send details or speak broker-to-broker at your convenience.
+> Hello [Name], I'm Carlos Uzcategui — Florida REALTOR® SL705771, United Realty Group. I work with Spanish agencies on submitting eligible prime inventory for Miami MLS listing, subject to MLS rules and review, within the professional ecosystem where agents who represent LATAM and U.S. investors work. Happy to send details or speak broker-to-broker at your convenience.
 
 ---
 
 **Español**
 
-> Buenos días, [Nombre], soy Carlos Uzcategui — REALTOR® Licenciado de Florida SL705771, United Realty Group. Trabajo con agencias españolas en la activación formal de inventario prime en la sección internacional del MLS de Miami, con acceso a la red de agentes que ya representa a inversores latinoamericanos y estadounidenses. Con gusto le envío los detalles o conversamos broker a broker cuando le venga bien.
+> Buenos días, [Nombre], soy Carlos Uzcategui — REALTOR® Licenciado de Florida SL705771, United Realty Group. Trabajo con agencias españolas en la presentación de inventario prime elegible para su listado en el MLS de Miami, sujeto a las normas y la revisión del MLS, dentro del ecosistema profesional en el que trabajan los agentes que representan a inversores latinoamericanos y estadounidenses. Con gusto le envío los detalles o conversamos broker a broker cuando le venga bien.
 
 ---
 
@@ -255,8 +255,8 @@ Carlos Uzcategui · REALTOR® Licenciado en Florida SL705771 · United Realty Gr
 | **"Do we lose the client?"** | No. The written cooperation agreement designates your agency as the agent of record in Spain. All client-facing work in Spain remains yours. The U.S.-side activation and buyer-agent distribution is what we add — nothing is taken away. | No. El acuerdo de cooperación por escrito designa a su agencia como agente del cliente en España. Todo el trabajo de cara al cliente en España sigue siendo suyo. Lo que añadimos es la activación en EE. UU. y la distribución entre agentes de compradores — no se le resta nada. |
 | **"What does it cost?"** | For a new non-exclusive or short-term opportunity, the standard structure is EUR 200 activation per property plus EUR 100 per month per property. Transaction compensation is separate and must be agreed in writing. Meaningful exclusive mandates expected to run approximately six months or longer receive a bespoke Strategic Mandate Review. Prior bespoke arrangements remain unchanged. | Para una oportunidad nueva, no exclusiva o de corto plazo, la estructura estándar es EUR 200 de activación por propiedad más EUR 100 mensuales por propiedad. La compensación transaccional es independiente y debe acordarse por escrito. Los mandatos exclusivos relevantes con una duración prevista de aproximadamente seis meses o más reciben una Revisión de Mandato Estratégico a medida. Los acuerdos especiales anteriores permanecen sin cambios. |
 | **"Is this exclusive?"** | No. You retain full freedom to market your inventory on any other portal, platform, or network. The MLS activation is an additional distribution channel — it does not create exclusivity or conflict with your existing arrangements. | No. Usted conserva plena libertad para comercializar su inventario en cualquier otro portal, plataforma o red. La activación en el MLS es un canal de distribución adicional — no crea exclusividad ni entra en conflicto con sus acuerdos existentes. |
-| **"How is this different from listing on a portal?"** | A portal creates visibility to consumers browsing online. The MLS is the system South Florida agents work from daily — professionals with buyer relationships and a financial reason to show a property. Most U.S. transactions are executed through an agent, not through a portal search. This is distribution through the transaction channel, not the discovery channel. | Un portal genera visibilidad para consumidores que navegan en línea. El MLS es el sistema con el que trabajan a diario los agentes del sur de Florida — profesionales con relaciones de compradores e incentivo económico para presentar una propiedad. La gran mayoría de las transacciones en EE. UU. se ejecutan a través de un agente, no mediante búsqueda en portales. Esto es distribución a través del canal de transacción, no del canal de descubrimiento. |
-| **"Who is legally responsible in the U.S.?"** | Carlos Uzcategui, Florida Licensed REALTOR® SL705771, through United Realty Group as the licensed Florida broker of record. Your agency remains the licensed party in Spain. That division of responsibility is the structural point — each side is covered by the licensed professional in their own jurisdiction. | Carlos Uzcategui, REALTOR® Licenciado de Florida SL705771, a través de United Realty Group como broker licenciado de Florida. Su agencia sigue siendo la parte licenciada en España. Esa división de responsabilidad es el sentido de la estructura — cada parte está cubierta por el profesional licenciado en su propia jurisdicción. |
+| **"How is this different from listing on a portal?"** | A portal creates visibility to consumers browsing online. The MLS is the system South Florida agents work from daily — professionals with buyer relationships and a financial reason to show a property. Nearly 9 of 10 U.S. buyers purchase through an agent or broker (NAR 2025 Profile of Home Buyers and Sellers), not through a portal search. This is distribution through the transaction channel, not the discovery channel. | Un portal genera visibilidad para consumidores que navegan en línea. El MLS es el sistema con el que trabajan a diario los agentes del sur de Florida — profesionales con relaciones de compradores e incentivo económico para presentar una propiedad. Casi 9 de cada 10 compradores en EE. UU. compran a través de un agente o broker (NAR 2025 Profile of Home Buyers and Sellers), no mediante búsqueda en portales. Esto es distribución a través del canal de transacción, no del canal de descubrimiento. |
+| **"Who is legally responsible in the U.S.?"** | Carlos Uzcategui, Florida Licensed REALTOR® SL705771, through United Realty Group, the licensed Florida brokerage. Your agency remains the licensed party in Spain. That division of responsibility is the structural point — each side is covered by the licensed professional in their own jurisdiction. | Carlos Uzcategui, REALTOR® Licenciado de Florida SL705771, a través de United Realty Group, la correduría licenciada de Florida. Su agencia sigue siendo la parte licenciada en España. Esa división de responsabilidad es el sentido de la estructura — cada parte está cubierta por el profesional licenciado en su propia jurisdicción. |
 
 ---
 

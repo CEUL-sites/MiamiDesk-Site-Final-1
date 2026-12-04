@@ -7,7 +7,7 @@ import { AuroraBackground } from "./AuroraBackground";
 const CAPABILITIES = [
   {
     title: "Distribution Readiness",
-    body: "Originating listing principals, developers, and cooperating agencies provide verified professional photography, architectural renderings, floor plans, and property documentation. The Miami Global Desk provides licensed Florida MLS activation, professional distribution through the MLS of an association of 93,000 members, bilingual property positioning, and broker-to-broker cooperation management."
+    body: "Originating listing principals, developers, and cooperating agencies provide verified professional photography, architectural renderings, floor plans, and property documentation. The Miami Global Desk provides buyer-agent activation and professional distribution within the MLS ecosystem of Miami and South Florida REALTORS® (93,000 members, per its April 2026 merger announcement), subject to property, brokerage, platform, and MLS review, plus bilingual property positioning and broker-to-broker cooperation management."
   },
   {
     title: "Buyer-Agent Activation",
