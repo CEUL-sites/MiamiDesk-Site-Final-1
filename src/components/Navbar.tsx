@@ -1,11 +1,19 @@
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, Phone, Snowflake, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { CONTACT, isSpanishLangRoute } from "../constants";
 import { trackContact, trackMicroConversion } from "../lib/analytics";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { UrgLogo } from "./UrgLogo";
+import {
+  SEASONAL_SNOW_ENABLED,
+  SEASONAL_TAG_COPY,
+  isSeasonalSnowRoute,
+  isSeasonalWindowActive,
+  seasonalLangForPath,
+  shouldShowSeasonalTag,
+} from "./seasonalSnowModel";
 
 type NavItem = { name: string; href: string };
 
@@ -36,6 +44,9 @@ export function Navbar() {
   const [isOpen, setIsOpen]     = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [pastHero, setPastHero] = useState(false);
+  const [docLang, setDocLang]   = useState(() =>
+    typeof document !== "undefined" ? document.documentElement.lang || "en" : "en",
+  );
   const location = useLocation();
   const currentPath = location.pathname.replace(/\/+$/, "") || "/";
   const isGilmarSpain = currentPath === "/gilmar-spain";
@@ -45,6 +56,13 @@ export function Navbar() {
   const navItems = es ? NAV_ITEMS_ES : NAV_ITEMS;
   const sellLabel = es ? "Vender mi casa" : "Sell My Home";
   const sellHref = es ? "/es#list-here" : "/#list-here";
+  const showSeasonalTag = shouldShowSeasonalTag({
+    enabled: SEASONAL_SNOW_ENABLED,
+    inWindow: isSeasonalWindowActive(),
+    routeActive: isSeasonalSnowRoute(currentPath),
+  });
+  const seasonalVisible = showSeasonalTag && !scrolled;
+  const seasonalCopy = SEASONAL_TAG_COPY[seasonalLangForPath(currentPath, docLang)];
 
   useEffect(() => {
     const fn = () => {
@@ -55,6 +73,20 @@ export function Navbar() {
     window.addEventListener("scroll", fn);
     return () => window.removeEventListener("scroll", fn);
   }, []);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    setDocLang(document.documentElement.lang || "en");
+    if (!hasInlineLanguageSelector || typeof MutationObserver === "undefined") return;
+    const observer = new MutationObserver(() => {
+      setDocLang(document.documentElement.lang || "en");
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
+    return () => observer.disconnect();
+  }, [currentPath, hasInlineLanguageSelector]);
 
   useEffect(() => { setIsOpen(false); }, [location.pathname]);
 
@@ -85,10 +117,30 @@ export function Navbar() {
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         onLight
           ? "bg-white/97 backdrop-blur-xl border-b border-bone/60 shadow-sm py-3"
-          : "bg-gradient-to-b from-navy-deep/70 to-transparent py-5"
+          : seasonalVisible
+            ? "bg-gradient-to-b from-navy-deep/70 to-transparent pt-0 pb-3.5"
+            : "bg-gradient-to-b from-navy-deep/70 to-transparent py-5"
       }`}
     >
-      <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 lg:px-8">
+      {seasonalVisible && (
+        <p
+          role="note"
+          aria-label={seasonalCopy.ariaLabel}
+          className="seasonal-tag-bar flex items-center justify-center gap-2.5 border-b border-gold/25 bg-gradient-to-r from-navy-deep/88 via-[#0B1E3F]/92 to-navy-deep/88 px-4 py-1.5 backdrop-blur-md"
+        >
+          <span aria-hidden="true" className="hidden sm:block h-px w-10 md:w-16 bg-gradient-to-r from-transparent to-gold/55" />
+          <Snowflake size={11} className="seasonal-flake-icon shrink-0 text-gold-soft" aria-hidden="true" />
+          <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-gold-soft">
+            {seasonalCopy.lead}
+          </span>
+          <span aria-hidden="true" className="text-gold/60">·</span>
+          <span className="font-serif italic text-[12px] sm:text-[13px] tracking-[0.02em] text-ivory/95">
+            {seasonalCopy.note}
+          </span>
+          <span aria-hidden="true" className="hidden sm:block h-px w-10 md:w-16 bg-gradient-to-l from-transparent to-gold/55" />
+        </p>
+      )}
+      <div className={`mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 lg:px-8 ${seasonalVisible ? "pt-2.5" : ""}`}>
 
         {/* ── Logo ──────────────────────────────────────────── */}
         {/* No aria-label: the accessible name composes from the visible

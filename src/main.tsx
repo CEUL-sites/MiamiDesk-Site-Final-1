@@ -11,6 +11,7 @@ import { Analytics } from './components/Analytics';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
 import { HouseBotDock } from './components/housebot/HouseBotDock';
 import { MiamiDeskChatDialog } from './components/housebot/MiamiDeskChatDialog';
+import { SeasonalSnow } from './components/SeasonalSnow';
 import './index.css';
 
 // Eager — homepage is the entry point, must be in the initial bundle
@@ -180,6 +181,7 @@ if (rootElement) {
               {routes}
             </Suspense>
             <Analytics />
+            <SeasonalSnow />
             <WhatsAppFloat />
             <HouseBotDock />
             <MiamiDeskChatDialog />
