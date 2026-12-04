@@ -18,7 +18,7 @@ const OBJECTIVES = [
     pills: [
       "Broward · Miami-Dade · Palm Beach",
       "Estimated Net Proceeds Modeling",
-      "93,000-Member Ecosystem Access",
+      "Ecosystem Access · 93,000 Members",
     ],
     primaryCta: {
       label: "Request Private Strategy Review",

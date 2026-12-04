@@ -38,7 +38,7 @@ const PILLARS = [
     tagline: "Structured syndication across South Florida, U.S. relocation corridors, and global portals.",
     copy: "Eligible listings enter the South Florida MLS ecosystem and syndicate across national RPR exchanges and international consumer portals in 19 languages.",
     highlights: [
-      "93,000-member association ecosystem",
+      "Association ecosystem of 93,000 members",
       "260+ U.S. MLSs connected via RPR",
       "200+ global portals in 19 languages",
     ],

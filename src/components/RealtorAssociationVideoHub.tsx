@@ -344,7 +344,7 @@ const HEADER_COPY: Record<
   agents: {
     eyebrowEn: "MIAMI REALTORS® + RWorld + NAR · Official Broadcast Archive",
     eyebrowEs: "MIAMI REALTORS® + RWorld + NAR · Archivo Oficial de Campaña",
-    headingEn: "Why the 93,000-Member REALTOR® Ecosystem Works for Your Clients",
+    headingEn: "Why a REALTOR® Ecosystem of 93,000 Members Works for Your Clients",
     headingEs: "Por qué el ecosistema de 93.000 miembros REALTOR® trabaja para sus clientes",
     subEn:
       "Watch the official 'Only a REALTOR® — Perfect Strangers' and 'Box of Memories' films alongside NAR's 'That's Who We R®' and MIAMI REALTORS® global broadcasts.",

@@ -57,7 +57,7 @@ const EXECUTION_STAGES = [
     tagline: "Structured activation across South Florida, U.S. relocation feeds, and global portals.",
     copy: "Eligible listings enter the Miami and South Florida REALTORS® MLS ecosystem with syndication across 260+ U.S. MLSs via RPR and 200+ international portals in 19 languages.",
     bullets: [
-      "93,000-member association ecosystem",
+      "Association ecosystem of 93,000 members",
       "260+ U.S. MLSs syndicated via RPR",
       "200+ global portals in 19 languages",
     ],
