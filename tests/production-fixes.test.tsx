@@ -30,7 +30,7 @@ test('honeypot has no instruction text or keyboard focus', () => {
 
 test('market pulse labels each segment period and provides pricing advice', () => {
  const html = renderToStaticMarkup(<MemoryRouter><MarketPulse /></MemoryRouter>);
- assert.match(html, /May 2026|Q2 2026/);
+ assert.match(html, /May 2026|Q2 2026|Q3 2026/);
  assert.match(html, /Seller strategy/);
  assert.match(html, /Source review/);
 });

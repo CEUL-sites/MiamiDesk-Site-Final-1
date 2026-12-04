@@ -306,7 +306,7 @@ export default function EsVenderDoralPage() {
           </div>
         </section>
 
-        {/* Market snapshot — MIAMI REALTORS® Q2 2026 city report (src/data/cityMarketStats.ts) */}
+        {/* Market snapshot — MIAMI REALTORS® Q3 2026 city report (src/data/cityMarketStats.ts) */}
         <NeighborhoodMarketStats city="Doral" />
 
         <SellerNetCalculator sourcePage="es-vender-doral" lang="es" />

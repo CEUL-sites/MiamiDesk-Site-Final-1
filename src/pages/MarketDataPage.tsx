@@ -325,7 +325,7 @@ export default function MarketDataPage() {
   const schemaData = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "South Florida Real Estate Market Statistics — October 2026 counties and Q2 2026 cities",
+    name: "South Florida Real Estate Market Statistics — October 2026 counties and Q3 2026 cities",
     description: metaDesc,
     url: "https://homesprofessional.com/market-data",
     creator: {
@@ -371,14 +371,14 @@ export default function MarketDataPage() {
       <section className="bg-navy-deep pt-28 pb-16 px-4">
         <div className="max-w-4xl mx-auto text-center space-y-4">
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-            MIAMI REALTORS® · October 2026 counties · Q2 2026 cities
+            MIAMI REALTORS® · October 2026 counties · Q3 2026 cities
           </p>
           <h1 className="font-serif text-3xl md:text-5xl text-white leading-tight">
             What the South Florida Market<br className="hidden md:block" /> Is Doing Right Now
           </h1>
           <p className="text-white/70 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
             Official closed-sale and inventory data for Miami-Dade, Broward and Palm Beach.
-            County figures cover October 2026; city figures cover Q2 2026. Each city row shows its report period.
+            County figures cover October 2026; city figures cover Q3 2026. Each city row shows its report period.
           </p>
           <div className="pt-2">
             <a
@@ -457,7 +457,7 @@ export default function MarketDataPage() {
           <p className="text-xs text-gray-500 leading-relaxed">
             <span className="font-semibold">Data source:</span> Miami and South Florida REALTORS® Monthly Market
             Statistics Reports, October 2026, and Florida REALTORS® Local Residential Market Metrics city reports.
-            County-level figures reflect October 2026 monthly data; city-level figures reflect Q2 2026 closed sales and each row shows its actual report period.
+            County-level figures reflect October 2026 monthly data; city-level figures reflect Q3 2026 closed sales and each row shows its actual report period.
             Days on market at the county level reflects median time to sale/contract. Months supply
             and median price data are provided directly as published; no estimates or interpolations have been made.{" "}
             <a

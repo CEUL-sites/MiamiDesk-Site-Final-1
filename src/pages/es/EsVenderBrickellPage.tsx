@@ -314,7 +314,7 @@ export default function EsVenderBrickellPage() {
           </div>
         </section>
 
-        {/* Market snapshot — MIAMI REALTORS® Q2 2026 city report (src/data/cityMarketStats.ts) */}
+        {/* Market snapshot — MIAMI REALTORS® Q3 2026 city report (src/data/cityMarketStats.ts) */}
         <NeighborhoodMarketStats city="Brickell" />
 
         <SellerNetCalculator sourcePage="es-vender-brickell" lang="es" />
