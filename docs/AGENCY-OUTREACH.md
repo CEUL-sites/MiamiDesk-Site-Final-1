@@ -69,7 +69,7 @@ Florida Licensed REALTOR® SL705771 · United Realty Group
 
 Estimado/a [Nombre]:
 
-Le agradezco la conversación del pasado [fecha]. Quiero confirmar mi comprensión de su objetivo: distribución formal en EE. UU. de su cartera prime, con acceso a la red de agentes de compradores que ya representa a inversores latinoamericanos y estadounidenses — sin modificar las relaciones de su agencia con sus clientes en España.
+Le agradezco la conversación del pasado [fecha]. Quiero confirmar mi comprensión de su objetivo: distribución formal en EE. UU. de su cartera prime, con visibilidad ante la red de agentes de compradores que ya representa a inversores latinoamericanos y estadounidenses — sin modificar las relaciones de su agencia con sus clientes en España.
 
 Precisamente para eso está diseñada esta estructura.
 
@@ -230,7 +230,7 @@ Carlos Uzcategui · REALTOR® Licenciado en Florida SL705771 · United Realty Gr
 
 **Español**
 
-> Buenos días, [Nombre], le escribe Carlos Uzcategui — REALTOR® de Florida con United Realty Group. Le hago seguimiento a nuestra conversación sobre el programa de activación en el MLS de Miami. Le he enviado el informe metodológico a su correo; con mucho gusto le presento la estructura de cuatro pasos en una breve llamada cuando le resulte oportuno.
+> Buenos días, [Nombre], le escribe Carlos Uzcategui — REALTOR® de Florida con United Realty Group. Le hago seguimiento a nuestra conversación sobre la presentación de inventario elegible para su listado en el MLS de Miami, sujeta a las normas y la revisión del MLS. Le he enviado el informe metodológico a su correo; con mucho gusto le presento la estructura de cuatro pasos en una breve llamada cuando le resulte oportuno.
 
 ---
 
