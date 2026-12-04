@@ -424,3 +424,25 @@ body[data-desktop-cta] .whatsapp-float {
 @media (prefers-reduced-motion: reduce) {
   .housebot-float, .housebot-pop, .housebot-tip-in { animation: none; }
 }
+
+/* ── Seasonal snowfall canopy (src/components/SeasonalSnow.tsx) ──────────── */
+.seasonal-snow-canvas {
+  height: min(68vh, 580px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, rgba(0, 0, 0, 0.4) 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 52%, rgba(0, 0, 0, 0.4) 78%, transparent 100%);
+}
+@keyframes seasonal-flake-glow {
+  0%, 100% { opacity: 0.78; transform: rotate(0deg); }
+  50% { opacity: 1; transform: rotate(15deg); }
+}
+.seasonal-flake-icon {
+  animation: seasonal-flake-glow 7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-snow-canvas {
+    display: none;
+  }
+  .seasonal-flake-icon {
+    animation: none;
+  }
+}
