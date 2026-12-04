@@ -13,6 +13,7 @@ import { AgencyPartnerForm } from "../../components/forms/AgencyPartnerForm";
 import { MiamiRealtorsBadge } from "../../components/MiamiRealtorsBadge";
 import { CONTACT, LEAD_MAGNETS } from "../../constants";
 import { HouseBotHero } from "../../components/housebot/HouseBotHero";
+import figures from "../../data/figures.json";
 
 // Hero stagger — mirrors the homepage / English Global Desk hero so all three
 // heros animate in identically.
@@ -736,6 +737,9 @@ export default function EsSpainDeskPage() {
                 </div>
               </div>
             </div>
+            <p className="mt-4 font-sans text-xs leading-relaxed text-white/70">
+              Fuentes: {[figures.members.source, figures.globalWebsites.source, figures.languages.source, figures.usMls.source].join(" · ")}.
+            </p>
             <MiamiRealtorsBadge lang="es" variant="dark" className="mt-10" />
           </div>
         </section>

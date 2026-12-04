@@ -365,7 +365,7 @@ export default function EsAgentesPage() {
             </div>
 
             <p className="mt-6 text-center font-sans text-xs leading-relaxed text-ink-primary/70">
-              Fuentes: {[figures.members.source, figures.globalWebsites.source, figures.usMls.source, figures.urgAgents.source, figures.internationalAgreements.source, figures.mlsDataExchanges.source].join(" · ")}.
+              Fuentes: {[figures.members.source, figures.globalWebsites.source, figures.languages.source, figures.usMls.source, figures.urgAgents.source, figures.internationalAgreements.source, figures.mlsDataExchanges.source].join(" · ")}.
             </p>
 
             <blockquote className="mx-auto mt-12 max-w-2xl border-l-4 border-gold pl-6">

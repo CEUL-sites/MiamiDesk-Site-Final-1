@@ -459,7 +459,7 @@ export default function AboutPage() {
               })}
             </div>
             <p className="mt-6 font-sans text-xs leading-relaxed text-ink-primary/70">
-              Sources: {[figures.members.source, figures.usMls.source, figures.globalWebsites.source, figures.languages.source, figures.internationalAgreements.source].join(" · ")}.
+              Sources: {[figures.members.source, figures.usMls.source, figures.globalWebsites.source, figures.languages.source, figures.internationalAgreements.source, figures.urgAgents.source, figures.yearsLicensed.source].join(" · ")}.
             </p>
           </div>
         </section>
