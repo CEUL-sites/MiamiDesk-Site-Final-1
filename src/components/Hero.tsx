@@ -147,6 +147,7 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
               Your property, placed inside{" "}
               <span className="seller-hero-heading-accent">the world's largest local REALTOR® association.</span>
             </h1>
+            <p className="seller-hero-credentials">Ranking per the Miami and South Florida REALTORS® April 2026 merger announcement.</p>
             <p className="seller-hero-summary">
               Twenty-five years of Florida practice. Our team leads your marketing strategy and negotiations.
             </p>
@@ -172,7 +173,6 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
             <p className="seller-hero-credentials">
               Licensed since 2001 · CLHMS · United Realty Group · English / Español
             </p>
-            <p className="seller-hero-credentials">Ranking per the Miami and South Florida REALTORS® April 2026 merger announcement.</p>
             <HouseBotHero variant="home" />
           </div>
 

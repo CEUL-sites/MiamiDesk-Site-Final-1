@@ -7,6 +7,7 @@ import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { AgencyPartnerForm } from "../components/forms/AgencyPartnerForm";
 import { CONTACT, LEAD_MAGNETS } from "../constants";
+import { ASSOCIATION_RANK_NOTE } from "../data/figures";
 
 type Lang = "en" | "es";
 
@@ -32,7 +33,7 @@ const COPY = {
     whyH2: "The world's largest local REALTOR® association — built on Latin American demand.",
     stats: [
       { v: "93,000", l: "Members — Miami & South Florida REALTORS®" },
-      { v: "437+", l: "International agreements — most of any local association" },
+      { v: "437+", l: "International agreements — MIAMI REALTORS® Global Council" },
       { v: "200+", l: "Global portals · 19 languages — eligible syndication" },
       { v: "LATAM", l: "The buyer pool Miami agents already represent" },
     ],
@@ -83,7 +84,7 @@ const COPY = {
     whyH2: "La asociación local de REALTORS® más grande del mundo — construida sobre demanda latinoamericana.",
     stats: [
       { v: "93.000", l: "Miembros — Miami & South Florida REALTORS®" },
-      { v: "437+", l: "Acuerdos internacionales — más que cualquier asociación local" },
+      { v: "437+", l: "Acuerdos internacionales — MIAMI REALTORS® Global Council" },
       { v: "200+", l: "Portales globales · 19 idiomas — sindicación elegible" },
       { v: "LATAM", l: "El grupo comprador que los agentes de Miami ya representan" },
     ],
@@ -284,6 +285,7 @@ export default function SpainMlsListingPage() {
           <div className="mx-auto max-w-5xl">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.whyEyebrow}</p>
             <h2 className="mt-4 max-w-3xl font-serif text-3xl leading-tight md:text-4xl">{t.whyH2}</h2>
+            <p className="mt-2 font-sans text-xs leading-relaxed text-white/60">{lang === "es" ? ASSOCIATION_RANK_NOTE.es : ASSOCIATION_RANK_NOTE.en}</p>
             <div className="mt-10 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
               {t.stats.map((s) => (
                 <div key={s.l} className="bg-navy p-7">
@@ -294,8 +296,8 @@ export default function SpainMlsListingPage() {
             </div>
             <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
               {lang === "es"
-                ? "Fuente: anuncio de fusión de Miami and South Florida REALTORS® (abril de 2026) · Sindicación elegible sujeta a las normas del MLS y a la participación de cada plataforma"
-                : "Source: Miami and South Florida REALTORS® merger announcement (April 2026) · Eligible syndication subject to MLS rules and platform participation"}
+                ? "Fuentes: anuncio de fusión de Miami and South Florida REALTORS® (abril de 2026) para la cifra de 93.000 miembros; MIAMI REALTORS® Global Council para los 437+ acuerdos · Sindicación elegible sujeta a las normas del MLS y a la participación de cada plataforma"
+                : "Sources: Miami and South Florida REALTORS® merger announcement (April 2026) for the 93,000 members figure; MIAMI REALTORS® Global Council for 437+ agreements · Eligible syndication subject to MLS rules and platform participation"}
             </p>
           </div>
         </section>

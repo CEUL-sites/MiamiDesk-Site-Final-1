@@ -1076,7 +1076,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'How does United Realty Group’s headquarters presence benefit Plantation sellers?',
-      a: 'With United Realty Group headquartered in Plantation and operating 3,500+ agents across 19 Florida office locations plus 93,000 Miami and South Florida REALTORS® members, listings reach active Broward buyer agents promptly.',
+      a: 'With United Realty Group headquartered in Plantation and operating 3,500+ agents across 19 Florida office locations plus the MLS of the 93,000-member Miami and South Florida REALTORS®, listings are positioned where active Broward buyer agents search.',
     },
   ],
   'selling-pompano-beach-home-2026': [
@@ -1132,7 +1132,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'How does MLS and brokerage distribution support a stronger listing launch?',
-      a: 'Eligible properties reach 93,000 Miami and South Florida REALTORS® members, 200+ global portals in 19 languages, 260+ U.S. MLSs via RPR, and 437+ international agreements without guaranteeing a specific price or timeline.',
+      a: 'Eligible properties enter the MLS of the 93,000-member Miami and South Florida REALTORS®, with syndication across 200+ global portals in 19 languages and 260+ U.S. MLSs via RPR, and a referral network of 437+ international agreements — without guaranteeing a specific price or timeline.',
     },
   ],
   'spain-american-investors-2026': [

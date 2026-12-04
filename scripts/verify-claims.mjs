@@ -249,7 +249,13 @@ assert.equal(violations.length, 0, message);
 // claim bare. Headlines carry it in a small source line under the heading.
 const ATTRIBUTION = /merger announcement|anuncio de fusi[oó]n|ASSOCIATION_RANK_NOTE/i;
 const unattributed = [];
-for (const file of targetFiles) {
+// Generators of public copy outside src/ are held to the same rule.
+const attributionFiles = [
+  ...targetFiles,
+  path.join(root, "scripts", "daily-journal-publisher.mjs"),
+  path.join(root, "netlify", "functions", "_shared", "aiDeskSystemPrompt.ts"),
+].filter((f) => fs.existsSync(f));
+for (const file of attributionFiles) {
   const raw = fs.readFileSync(file, "utf8");
   const hasClaim = TRIGGERS.some((t) => {
     t.lastIndex = 0;

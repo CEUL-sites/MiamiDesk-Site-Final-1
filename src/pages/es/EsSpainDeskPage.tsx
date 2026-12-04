@@ -112,7 +112,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "¿Quién proporciona la fotografía, infografías y documentación de la propiedad?",
-    a: "Los promotores, agencias colaboradoras y profesionales con mandato de origen proporcionan fotografía profesional verificada, infografías arquitectónicas, planos y documentación del inmueble. Carlos y United Realty Group aportan la activación en el MLS de Florida, distribución profesional ante la red de 93.000 miembros, posicionamiento bilingüe y gestión de cooperación broker a broker. Carlos opera como principal de registro con licencia en Florida (Realtor® SL705771 · United Realty Group) y no posee licencia de agencia ni corretaje en España.",
+    a: "Los promotores, agencias colaboradoras y profesionales con mandato de origen proporcionan fotografía profesional verificada, infografías arquitectónicas, planos y documentación del inmueble. Carlos y United Realty Group aportan la activación en el MLS de Florida, distribución profesional a través del MLS de la asociación de 93.000 miembros, posicionamiento bilingüe y gestión de cooperación broker a broker. Carlos opera como principal de registro con licencia en Florida (Realtor® SL705771 · United Realty Group) y no posee licencia de agencia ni corretaje en España.",
   },
   {
     q: "¿Cuál es la diferencia entre la tarifa mensual y la comisión de referral?",
