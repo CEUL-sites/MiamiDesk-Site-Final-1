@@ -225,7 +225,7 @@ export default function GlobalDeskPage() {
           summary: "Revisión de elegibilidad · Activación aprobada en EE. UU. · Introducciones profesionales",
           points: [
             "Opera como Realtor® con licencia en Florida (SL705771) ante el ecosistema MLS.",
-            "Posiciona el activo bilingüe ante la red de 93,000 miembros de la asociación.",
+            "Prepara el posicionamiento bilingüe para el ecosistema de 93,000 miembros del sur de Florida.",
             "Filtra y estructura introducciones con agentes de compradores cualificados.",
           ],
         },

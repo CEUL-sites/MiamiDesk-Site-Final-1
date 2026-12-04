@@ -148,6 +148,7 @@ export default function SellPembrokePinesPage() {
                 <span className="whitespace-nowrap">REALTOR<span className="not-italic" style={{ fontSize: "0.5em", verticalAlign: "0.85em", marginLeft: "0.04em", marginRight: "-0.1em" }}>®</span> association.</span>
               </em>
             </h1>
+            <p className="mx-auto mt-3 max-w-2xl font-sans text-xs leading-relaxed text-white/60">Ranking per the Miami and South Florida REALTORS® April 2026 merger announcement.</p>
             <p className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/60">
               Pembroke Pines' master-planned communities, schools and established neighborhoods call for pricing built on
               community-level evidence and wide professional exposure.

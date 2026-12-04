@@ -373,9 +373,9 @@ const HEADER_COPY: Record<
     headingEn: "Inside the World's Largest Local REALTOR® Ecosystem",
     headingEs: "Dentro de la asociación local de REALTORS® más grande del mundo",
     subEn:
-      "Explore the official RWorld 'Only a REALTOR®' films and MIAMI REALTORS® global market broadcasts from an association of 93,000 members with 437+ international agreements through the MIAMI REALTORS® Global Council.",
+      "Explore the official RWorld 'Only a REALTOR®' films and MIAMI REALTORS® global market broadcasts from an association of 93,000 members with 437+ international agreements through the MIAMI REALTORS® Global Council. Ranking per the Miami and South Florida REALTORS® April 2026 merger announcement.",
     subEs:
-      "Explore los films oficiales 'Only a REALTOR®' y las emisiones de MIAMI REALTORS®, una asociación de 93.000 miembros con más de 437 acuerdos internacionales a través del MIAMI REALTORS® Global Council.",
+      "Explore los films oficiales 'Only a REALTOR®' y las emisiones de MIAMI REALTORS®, una asociación de 93.000 miembros con más de 437 acuerdos internacionales a través del MIAMI REALTORS® Global Council. Clasificación según el anuncio de fusión de Miami and South Florida REALTORS® de abril de 2026.",
     ctaLabelEn: "Request a Private Global Desk Discussion",
     ctaLabelEs: "Solicitar Conversación Privada Global Desk",
     ctaHref: "#listing-request",

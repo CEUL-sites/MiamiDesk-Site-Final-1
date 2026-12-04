@@ -17,6 +17,7 @@ import { NearbyMarkets } from "../components/NearbyMarkets";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { CONTACT, LEAD_MAGNETS } from "../constants";
 import { HeroTitle } from "../components/HeroTitle";
+import { ASSOCIATION_RANK_NOTE } from "../data/figures";
 
 const SUNRISE_FAQS = [
   {
@@ -97,6 +98,7 @@ export default function SellSunrisePage() {
             <HeroTitle
               lead="Sell your Sunrise home with the reach"
               payoff="of the world's largest local REALTOR® association."
+              note={ASSOCIATION_RANK_NOTE.en}
               keep={["Sunrise"]}
             />
             <p className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/60">
@@ -201,7 +203,7 @@ export default function SellSunrisePage() {
                 </p>
                 <ul className="mt-8 space-y-3">
                   {[
-                    "Miami and South Florida REALTORS® MLS — 93,000 member agents",
+                    "Miami and South Florida REALTORS® MLS — 93,000 members",
                     "Eligible syndication across 200+ global portals in 19 languages",
                     "United Realty Group — 3,500+ agents across the Florida office network",
                     "Bilingual English and Spanish representation",

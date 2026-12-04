@@ -307,9 +307,9 @@ export default function EsAgentesPage() {
             <p className="mx-auto max-w-3xl text-center font-sans text-base leading-relaxed text-navy-deep/70">
               {/* TODO: native Madrid editor review */}
               Carlos es miembro de Miami and South Florida REALTORS® — la asociación
-              local de REALTORS® más grande del mundo tras la fusión de MIAMI
-              REALTORS® y RWorld — con 93.000
-              agentes miembro.
+              local de REALTORS® más grande del mundo (según su anuncio de fusión de
+              abril de 2026), formada por MIAMI REALTORS® y RWorld — con 93.000
+              miembros.
             </p>
 
             <div className="mt-12 grid grid-cols-2 gap-px bg-bone sm:grid-cols-4">
@@ -319,7 +319,7 @@ export default function EsAgentesPage() {
                 </div>
                 <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   {/* TODO: native Madrid editor review */}
-                  Agentes miembro
+                  Miembros de la asociación
                 </div>
               </div>
               <div className="bg-white p-6 text-center">

@@ -76,7 +76,7 @@ It is **not direct access to an MLS**, nor is it simply a portal subscription or
 
 South Florida represents one of the world's most internationally connected real-estate markets.
 
-Following the [2026 combination of MIAMI REALTORS® and RWorld](https://www.miamirealtors.com/2026/04/20/miami-realtors-and-rworld-announce-merger-creating-the-worlds-largest-local-realtor-association/), the unified organization encompasses approximately **93,000 members**, making it the world's largest local REALTOR® association.
+Following the [2026 combination of MIAMI REALTORS® and RWorld](https://www.miamirealtors.com/2026/04/20/miami-realtors-and-rworld-announce-merger-creating-the-worlds-largest-local-realtor-association/), the unified organization encompasses approximately **93,000 members**, making it the world's largest local REALTOR® association (per its April 2026 merger announcement).
 
 The combined organization serves professionals across Miami-Dade, Broward, Palm Beach, St. Lucie and parts of Martin County. Its international infrastructure extends considerably further: the association reported **more than 437 international agreements** with real-estate organizations worldwide, together with **11 data exchanges** with major MLS organizations in the United States and Canada and continuing development of cross-border data initiatives.
 

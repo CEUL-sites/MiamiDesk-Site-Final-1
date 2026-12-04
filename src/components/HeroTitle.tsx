@@ -15,6 +15,8 @@ import { Fragment, type ReactNode } from "react";
 interface HeroTitleProps {
   lead: string;
   payoff: string;
+  /** Small displayed source line under the headline, e.g. ASSOCIATION_RANK_NOTE.en. */
+  note?: string;
   /** Phrases that must never break across lines, e.g. the city name. */
   keep?: string[];
   /** How many trailing words of each line to lock together. */
@@ -74,8 +76,9 @@ function locked(text: string, keep: string[], tail: number): ReactNode {
   );
 }
 
-export function HeroTitle({ lead, payoff, keep = [], tailWords = {} }: HeroTitleProps) {
+export function HeroTitle({ lead, payoff, note, keep = [], tailWords = {} }: HeroTitleProps) {
   return (
+    <>
     <h1 className="mx-auto mt-6 max-w-6xl font-serif text-white" style={{ lineHeight: 1.1, letterSpacing: "-0.01em" }}>
       <span className="block text-balance" style={{ fontSize: "clamp(1.7rem, 3.7vw, 3.15rem)" }}>
         {locked(lead, keep, tailWords.lead ?? 3)}
@@ -84,5 +87,7 @@ export function HeroTitle({ lead, payoff, keep = [], tailWords = {} }: HeroTitle
         {locked(payoff, keep, tailWords.payoff ?? 2)}
       </em>
     </h1>
+    {note ? <p className="mx-auto mt-3 max-w-2xl font-sans text-xs leading-relaxed text-white/60">{note}</p> : null}
+    </>
   );
 }

@@ -60,7 +60,7 @@ Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years
 
 Whether positioning a South Florida asset or preparing eligible Spanish prime inventory for buyer-agent activation (subject to property, brokerage, platform, legal, and compliance review—never direct MLS access or guaranteed placement):
 
-- **93,000 member agents** inside the Miami and South Florida REALTORS® ecosystem (the world's largest local Realtor® association; its MLS is the third-largest in the U.S.).
+- **93,000 members** inside the Miami and South Florida REALTORS® ecosystem (the world's largest local Realtor® association, per its April 2026 merger announcement; its MLS is the third-largest in the U.S.).
 - **200+ global consumer portals** syndicating eligible listings across **19 languages**.
 - **260+ U.S. MLSs** connected via Realtors Property Resource (RPR).
 - **437+ international bilateral agreements** across partner associations.

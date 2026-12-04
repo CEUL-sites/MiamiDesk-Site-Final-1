@@ -38,7 +38,7 @@ A great market with a weak negotiator leaves money on the table. A great negotia
 
 Reaching the agent who has your highest-price buyer is a function of reach — and not all reach is equal.
 
-When a property is listed with Carlos Uzcategui, it is positioned through the distribution infrastructure of the **Miami and South Florida REALTORS®** — the **world's largest local REALTOR® association**, with roughly **93,000 member agents**. That association carries a listing far beyond a single portal:
+When a property is listed with Carlos Uzcategui, it is positioned through the distribution infrastructure of the **Miami and South Florida REALTORS®** — the **world's largest local REALTOR® association** (per its April 2026 merger announcement), with roughly **93,000 members**. That association carries a listing far beyond a single portal:
 
 - **200+ global property portals** publishing in **19 languages**
 - **437+ signed international cooperation agreements** with partner associations reaching **75+ countries**
@@ -79,7 +79,7 @@ This is what "professional negotiation" actually means: not a single dramatic co
 
 For an equity-rich South Florida owner — someone who has held property for years and is now weighing a downsizing, a relocation, or a move up — the gap between a passively listed price and an actively negotiated one is often the difference between funding the next chapter comfortably and settling for less. The equity is real, but it is not realized until the sale closes.
 
-Selling through a professional connected to the world's largest local REALTOR® association and a 3,500-agent brokerage is a decision to set **both tables** deliberately:
+Selling through a professional connected to the world's largest local REALTOR® association (per its April 2026 merger announcement) and a 3,500-agent brokerage is a decision to set **both tables** deliberately:
 
 - The **market** is activated across the association's full distribution reach, so your highest-price buyer's agent is far more likely to see the property.
 - The **negotiation** is handled as a discipline, so the leverage that exposure creates is actually captured in price and terms.

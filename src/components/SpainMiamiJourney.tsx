@@ -36,7 +36,7 @@ const STEPS = [
     flag: "🏛️",
     label: "THE SEARCH BEGINS",
     headline: "Their agent searches the MLS.",
-    sub: "A buyer's agent in the world's largest local Realtor association begins identifying properties — in Florida and internationally — across the MIAMI REALTORS® global partner network.",
+    sub: "A buyer's agent in the world's largest local Realtor association (per its April 2026 merger announcement) begins identifying properties — in Florida and internationally — across the MIAMI REALTORS® global partner network.",
     stat: "200+ global portals · 19 languages",
     side: "left" as const,
     color: GOLD,
@@ -176,7 +176,7 @@ export function SpainMiamiJourney() {
   }, []);
 
   const FOOTER_STATS = [
-    { n: "93,000", l: "Member Agents" },
+    { n: "93,000", l: "Association Members" },
     { n: "437+",   l: "International Agreements" },
     { n: "200+",   l: "Global Portals" },
     { n: "75+",    l: "Countries" },

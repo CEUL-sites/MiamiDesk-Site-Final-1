@@ -75,7 +75,7 @@ Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years
 
 Broward listings benefit from verified pricing and reserve disclosures entering full buyer-agent circulation rather than pocket marketing:
 
-- **93,000 member agents** inside the Miami and South Florida REALTORS® daily ecosystem.
+- **93,000 members** inside the Miami and South Florida REALTORS® daily ecosystem.
 - **200+ global consumer portals** syndicating eligible listings in 19 languages.
 - **260+ U.S. MLSs** connected via Realtors Property Resource (RPR).
 - **437+ international bilateral agreements** linking inventory abroad.

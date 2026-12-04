@@ -34,7 +34,7 @@ Advertising broadcasts. A professional network *routes* — it puts a listing in
 
 ## The Network: the World's Largest Local REALTOR® Association
 
-When a property is listed with Carlos Uzcategui, it is positioned through the distribution infrastructure of the **Miami and South Florida REALTORS®** — the **world's largest local REALTOR® association**, with roughly **93,000 member agents**. To put that scale in context, that is more than double the next-largest local association in the United States, larger than 47 state associations, and about a third larger than the next largest in the world.
+When a property is listed with Carlos Uzcategui, it is positioned through the distribution infrastructure of the **Miami and South Florida REALTORS®** — the **world's largest local REALTOR® association** (per its April 2026 merger announcement), with roughly **93,000 members**. To put that scale in context, that is more than double the next-largest local association in the United States, larger than 47 state associations, and about a third larger than the next largest in the world.
 
 That network carries a listing far beyond any single portal:
 
@@ -74,6 +74,6 @@ If you own a luxury residence or an investment property — in South Florida, in
 
 ## Source and Compliance Notes
 
-Network figures reflect the Miami and South Florida REALTORS® organization following the MIAMI REALTORS® / RWorld merger (announced April 20, 2026): approximately 93,000 member agents, 200+ global portals in 19 languages, 437+ international cooperation agreements across 75+ countries, 260+ U.S. MLSs via the RPR National Exchange, and 11 MLS data exchanges. United Realty Group figures (3,500+ agents; 19 Florida office locations) per urgfl.com. These figures describe network reach and are deemed reliable but not guaranteed. Access to a network does not guarantee any sale price, buyer, or timeline. This article is general information, not legal, tax, financial, or investment advice.
+Network figures reflect the Miami and South Florida REALTORS® organization following the MIAMI REALTORS® / RWorld merger (announced April 20, 2026): approximately 93,000 members, 200+ global portals in 19 languages, 437+ international cooperation agreements across 75+ countries, 260+ U.S. MLSs via the RPR National Exchange, and 11 MLS data exchanges. United Realty Group figures (3,500+ agents; 19 Florida office locations) per urgfl.com. These figures describe network reach and are deemed reliable but not guaranteed. Access to a network does not guarantee any sale price, buyer, or timeline. This article is general information, not legal, tax, financial, or investment advice.
 
 Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.

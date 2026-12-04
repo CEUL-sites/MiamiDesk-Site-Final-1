@@ -245,7 +245,7 @@ export default function SellWestonPage() {
                 </p>
                 <ul className="mt-8 space-y-3">
                   {[
-                    "Miami and South Florida REALTORS® MLS - 93,000 member agents",
+                    "Miami and South Florida REALTORS® MLS - 93,000 members",
                     "Eligible syndication across 200+ global portals in 19 languages",
                     "United Realty Group - 3,500+ agents across the Florida office network",
                     "Bilingual English and Spanish representation",

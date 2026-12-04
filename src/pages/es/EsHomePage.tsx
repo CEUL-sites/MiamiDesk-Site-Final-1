@@ -114,6 +114,9 @@ export default function EsHomePage() {
                   la mayor asociación local de REALTORS® del mundo.
                 </em>
               </motion.h1>
+              <motion.p variants={itemVariants} className="mt-3 font-sans text-xs leading-relaxed text-white/60">
+                Clasificación según el anuncio de fusión de Miami and South Florida REALTORS® de abril de 2026.
+              </motion.p>
 
               {/* Subhead */}
               <motion.p

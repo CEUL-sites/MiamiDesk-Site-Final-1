@@ -40,7 +40,7 @@ const INTENT_BRIEFINGS: Record<
 > = {
   seller: {
     badge: "01 · Private Seller Strategy Review",
-    headline: "MLS Valuation, 93,000-Agent Distribution & Net Proceeds Brief",
+    headline: "MLS Valuation, Distribution Plan & Net Proceeds Brief",
     points: [
       "Verified closed & active MLS comparables for your submarket",
       "Post-closing occupancy & synchronized next-move options",

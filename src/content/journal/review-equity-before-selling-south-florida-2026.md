@@ -49,7 +49,7 @@ Knowing your equity is half the work. The other half is knowing how that equity 
 
 An online estimate tells you a number. It does not tell you which qualified buyers are actively touring homes in your neighborhood, how your property compares against active and pending MLS inventory today, or which buyer agents will be reached when it launches. That is the difference between a passive listing and a positioned one.
 
-When an eligible listing enters the Miami and South Florida REALTORS® MLS, it enters the daily working ecosystem of **93,000 member agents**, alongside approved syndication to **200+ global consumer portals in 19 languages**, **260+ U.S. MLSs via RPR**, and **437+ international bilateral agreements**, reinforced by **United Realty Group's 3,500+ agents across 19 Florida office locations**. Broader professional visibility helps surface serious local, relocating, and international buyer representatives during the critical launch window.
+When an eligible listing enters the Miami and South Florida REALTORS® MLS, it enters the daily working ecosystem of **93,000 members**, alongside approved syndication to **200+ global consumer portals in 19 languages**, **260+ U.S. MLSs via RPR**, and **437+ international bilateral agreements**, reinforced by **United Realty Group's 3,500+ agents across 19 Florida office locations**. Broader professional visibility helps surface serious local, relocating, and international buyer representatives during the critical launch window.
 
 ## A Three-Point Check Before You List
 

@@ -31,7 +31,7 @@ import figures from "../data/figures.json";
  *  These are the ONLY numbers permitted on this page. Do not add, remove, or
  *  reword any of them without checking figures.json first. */
 const NETWORK_FIGURES: { value: string; label: string }[] = [
-  { value: "93.000", label: "agentes miembros" },
+  { value: "93.000", label: "miembros de la asociación" },
   { value: "200+", label: "portales globales" },
   { value: "19", label: "idiomas" },
   { value: "260+", label: "MLS de EE. UU. vía RPR" },

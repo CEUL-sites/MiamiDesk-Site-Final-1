@@ -69,6 +69,7 @@ const CSS = `
 @keyframes sss-blink { 0%,100%{opacity:1} 50%{opacity:0} }
 
 /* desc */
+.sss-note { font-family:'Raleway',sans-serif; font-size:12px; line-height:1.6; color:rgba(240,236,226,.6); margin-top:10px; }
 .sss-desc { font-size:clamp(14px,1.4vw,16px); font-weight:300; line-height:1.85; color:rgba(240,236,226,.52); max-width:540px; margin-top:28px; opacity:0; transform:translateY(14px); transition:opacity .8s ease,transform .8s ease; }
 .sss-desc.on { opacity:1; transform:translateY(0); }
 
@@ -421,6 +422,7 @@ export function SellerStrategySection() {
             <span id="sss-it-txt" />
             <span className="sss-cursor" id="sss-cur" />
           </span>
+          <p className="sss-note">Association ranking per the Miami and South Florida REALTORS® April 2026 merger announcement.</p>
           <p className="sss-desc">
             Selling well is not just putting a property online. It is positioning the asset
             correctly, launching it through the right professional channels, and creating
