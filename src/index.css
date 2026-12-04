@@ -376,7 +376,7 @@ video {
   margin-top: 0;
 }
 .prose-journal a {
-  color: #B08D57;
+  color: var(--color-gold-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 0.15s;

@@ -90,12 +90,12 @@ export default function LeaveReviewPage() {
                 rel="noopener noreferrer"
                 className="group flex flex-col border border-hairline bg-white p-8 transition-colors hover:border-gold"
               >
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{d.label}</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{d.label}</p>
                 <h2 className="mt-2 font-serif text-2xl text-navy-deep">{d.name}</h2>
                 <p className="mt-3 flex-1 font-sans text-sm leading-relaxed text-ink-primary/70">
                   {d.description}
                 </p>
-                <span className="mt-6 inline-flex items-center gap-2 self-start border border-gold/40 px-5 py-3 font-mono text-xs uppercase tracking-[0.12em] text-gold transition-colors group-hover:bg-gold/10">
+                <span className="mt-6 inline-flex items-center gap-2 self-start border border-gold/40 px-5 py-3 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink transition-colors group-hover:bg-gold/10">
                   {d.cta}
                   <ExternalLink size={13} />
                 </span>

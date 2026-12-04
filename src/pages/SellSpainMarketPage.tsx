@@ -10,6 +10,7 @@ import { FaqAccordion } from "../components/FaqAccordion";
 import { CONTACT } from "../constants";
 import { getSpainMarket, SPAIN_MARKETS, SPAIN_STRUCTURE } from "../data/spainMarkets";
 import { HeroTitle } from "../components/HeroTitle";
+import figures from "../data/figures.json";
 
 // ──────────────────────────────────────────────────────────────────────────
 // Spanish-language /vender-<market> landing pages — the Spain-side
@@ -179,7 +180,7 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
         {/* Why this market */}
         <section className="bg-ivory py-14 md:py-20">
           <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
               {market.name} · {market.region}
             </p>
             <h2 className="mt-5 max-w-3xl font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
@@ -189,9 +190,9 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
             <div className="mt-10 grid gap-px border border-hairline bg-hairline sm:grid-cols-3">
               {market.cards.map((card) => (
                 <div key={card.label} className="bg-white p-7">
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{card.label}</p>
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{card.label}</p>
                   <p className="mt-3 font-serif text-2xl text-navy-deep">{card.value}</p>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/50">{card.sub}</p>
+                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/70">{card.sub}</p>
                 </div>
               ))}
             </div>
@@ -201,7 +202,7 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
         {/* Submarkets */}
         <section className="bg-ivory pb-14 md:pb-20">
           <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Cobertura local</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Cobertura local</p>
             <h3 className="mt-3 font-serif text-xl text-navy-deep md:text-2xl">
               Zonas de {market.name} que preparamos
             </h3>
@@ -209,7 +210,7 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
               {market.submarkets.map((sub) => (
                 <span
                   key={sub}
-                  className="border border-hairline px-3 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-ink-primary/60"
+                  className="border border-hairline px-3 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-ink-primary/70"
                 >
                   {sub}
                 </span>
@@ -235,22 +236,25 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
                 </div>
               ))}
             </div>
+            <p className="mt-8 font-sans text-xs leading-relaxed text-white/70">
+              Fuentes: {[figures.members.source, figures.globalWebsites.source, figures.languages.source, figures.usMls.source, figures.internationalAgreements.source, figures.urgAgents.source].join(" · ")}.
+            </p>
           </div>
         </section>
 
         {/* Cómo funciona */}
         <section className="bg-white-soft py-14 md:py-20">
           <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Cómo funciona</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Cómo funciona</p>
             <h2 className="mt-5 font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
               El proceso, en cuatro pasos.
             </h2>
             <div className="mt-10 grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
               {HOW_IT_WORKS.map((step, i) => (
                 <div key={step.title} className="bg-white p-7">
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Paso {i + 1}</p>
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Paso {i + 1}</p>
                   <p className="mt-3 font-serif text-lg text-navy-deep">{step.title}</p>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/50">{step.text}</p>
+                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/70">{step.text}</p>
                 </div>
               ))}
             </div>
@@ -261,7 +265,7 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
         <section className="bg-ivory py-12 md:py-16 border-y border-hairline">
           <div className="mx-auto max-w-4xl px-6">
             <div className="border border-gold/30 bg-white p-8">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Estructura y cumplimiento</p>
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Estructura y cumplimiento</p>
               <p className="mt-4 font-sans text-sm leading-relaxed text-ink-primary/70">{SPAIN_STRUCTURE}</p>
             </div>
           </div>
@@ -301,7 +305,7 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
         {/* Cross-links */}
         <section className="bg-ivory py-10 md:py-14 border-t border-hairline">
           <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-4">Más recursos</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-4">Más recursos</p>
             <a href="/global-desk" className="inline-flex items-center gap-1.5 font-serif text-lg text-navy-deep hover:text-gold">
               Miami Global Listing Desk — el marco completo
               <ChevronRight size={16} />
@@ -312,7 +316,7 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
                   <a
                     key={m.slug}
                     href={`/${m.slug}`}
-                    className="font-mono text-xs uppercase tracking-[0.14em] text-ink-primary/60 hover:text-gold"
+                    className="font-mono text-xs uppercase tracking-[0.14em] text-ink-primary/70 hover:text-gold"
                   >
                     {m.name}
                   </a>

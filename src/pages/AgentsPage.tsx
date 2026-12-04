@@ -29,6 +29,7 @@ import { RealtorAssociationVideoHub } from "../components/RealtorAssociationVide
 import { Tilt3D } from "../components/Tilt3D";
 import { CONTACT } from "../constants";
 import { HouseBotHero } from "../components/housebot/HouseBotHero";
+import { InViewVideo } from "../components/InViewVideo";
 
 const SERVICES = [
   {
@@ -337,7 +338,7 @@ export default function AgentsPage() {
         <section className="scroll-mt-24 bg-white py-12 md:py-16" id="choose-path">
           <div className="mx-auto max-w-6xl px-6">
             <div className="mb-8 text-center md:mb-10">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">How Agents Work With Carlos</p>
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">How Agents Work With Carlos</p>
               <h2 className="mx-auto mt-3 max-w-3xl font-serif text-2xl leading-tight text-navy-deep md:text-4xl">
                 One desk. Three ways to win.
               </h2>
@@ -508,7 +509,7 @@ export default function AgentsPage() {
                     <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink font-semibold">
                       Four Steps · No Ambiguity
                     </p>
-                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-navy/60">
+                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-navy/80">
                       Step {currentStep.number} of 04
                     </span>
                   </div>
@@ -805,9 +806,9 @@ export default function AgentsPage() {
             {/* Brand Film & Interactive Career Track Panel */}
             <div className="mb-10 grid gap-6 overflow-hidden rounded-xl border border-gold/30 bg-navy-deep p-6 text-white md:grid-cols-12 md:p-8">
               <div className="relative min-h-[260px] overflow-hidden rounded-lg bg-black/40 md:col-span-6">
-                <video
+                <InViewVideo
                   src="/videos/urg_corporate_hq.mp4"
-                  poster="/images/urg-corporate-hq-aerial.jpg"
+                  poster="/images/urg-corporate-hq-aerial.webp"
                   controls
                   playsInline
                   muted

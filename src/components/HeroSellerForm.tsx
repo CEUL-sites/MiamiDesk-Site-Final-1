@@ -105,7 +105,7 @@ export interface HeroAddressTransfer {
   seq: number;
 }
 
-export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compact = false, valuation = false, consultation = false, initialAddress = "", addressTransfer = null, sourcePage = `hero-${lang}`, defaultMarket = 0 }: { lang?: Lang; progressiveDesktop?: boolean; compact?: boolean; valuation?: boolean; consultation?: boolean; initialAddress?: string; addressTransfer?: HeroAddressTransfer | null; sourcePage?: string; /** Index into the county list preselected for this page (0 Broward, 1 Miami-Dade). */ defaultMarket?: number }) {
+export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compact = false, valuation = false, consultation = false, initialAddress = "", addressTransfer = null, sourcePage = `hero-${lang}`, defaultMarket = 0, captionOnLight = false }: { lang?: Lang; progressiveDesktop?: boolean; compact?: boolean; valuation?: boolean; consultation?: boolean; initialAddress?: string; addressTransfer?: HeroAddressTransfer | null; sourcePage?: string; /** Index into the county list preselected for this page (0 Broward, 1 Miami-Dade). */ defaultMarket?: number; /** The form sits on a gold/light band: render the caption beneath it in navy, not white. */ captionOnLight?: boolean }) {
   const valuationSubmit = lang === "es" ? "Solicitar revisión del valor de mi casa" : "Request My Home Value Review";
   const t = valuation ? {
     ...COPY[lang],
@@ -515,11 +515,11 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
 
       {/* Move 1 & 3: Dedicated international bridge caption beneath hero form */}
       {!compact && <div className="mt-3 text-center px-2">
-        <p className="font-sans text-[12px] leading-relaxed text-white/70">
+        <p className={`font-sans text-[12px] leading-relaxed ${captionOnLight ? "text-navy-deep" : "text-white/70"}`}>
           {progressiveDesktop ? (lang === "es" ? "¿Propiedad en España o LATAM?" : "Spain or LATAM property?") : t.bridgeText}{" "}
           <a
             href={t.bridgeHref}
-            className="inline-flex items-center gap-1 font-medium text-gold hover:underline"
+            className={`inline-flex items-center gap-1 font-medium ${captionOnLight ? "text-navy-deep underline" : "text-gold hover:underline"}`}
           >
             {t.bridgeLink}
           </a>

@@ -431,7 +431,7 @@ export function SpainSellerForm({
           href={CONTACT.whatsappSpain}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-gold/70 underline underline-offset-2 transition-colors hover:text-gold"
+          className="text-gold underline underline-offset-2 transition-colors hover:text-gold"
         >
           {t.preferLink}
         </a>

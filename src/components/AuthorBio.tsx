@@ -16,7 +16,7 @@ export function AuthorBio() {
         {/* Headshot */}
         <div className="shrink-0">
           <img
-            src={CONTACT.headshot}
+            src={CONTACT.headshotSmall}
             alt="Carlos Uzcategui, REALTOR®, Florida license SL705771"
             width={96}
             height={96}
@@ -28,7 +28,7 @@ export function AuthorBio() {
         {/* Text block */}
         <div className="min-w-0">
           {/* Label */}
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-2">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-2">
             About the Author
           </p>
 
@@ -58,13 +58,13 @@ export function AuthorBio() {
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
             <Link
               to="/about"
-              className="font-mono text-xs uppercase tracking-[0.12em] text-gold/70 hover:text-gold transition-colors"
+              className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink hover:text-gold transition-colors"
             >
               More about Carlos →
             </Link>
             <Link
               to="/contact"
-              className="font-mono text-xs uppercase tracking-[0.12em] text-gold/70 hover:text-gold transition-colors"
+              className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink hover:text-gold transition-colors"
             >
               Request a private seller strategy review →
             </Link>

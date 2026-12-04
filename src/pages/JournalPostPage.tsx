@@ -199,7 +199,7 @@ export default function JournalPostPage() {
         <link rel="canonical" href={`https://homesprofessional.com/journal/${post.slug}`} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={`https://homesprofessional.com/journal/${post.slug}`} />
-        <meta property="og:title" content={post.title} />
+        <meta property="og:title" content={post.seoTitle || post.title} />
         <meta property="og:description" content={post.excerpt} />
         <meta property="og:image" content={ogImage} />
         <meta property="og:image:alt" content={post.title} />
@@ -211,7 +211,7 @@ export default function JournalPostPage() {
         <meta property="article:author" content="Carlos Uzcategui" />
         <meta property="article:section" content={post.category} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${post.title} | Carlos Uzcategui`} />
+        <meta name="twitter:title" content={post.seoTitle || post.title} />
         <meta name="twitter:description" content={post.excerpt} />
         <meta name="twitter:image" content={ogImage} />
         <meta name="twitter:image:alt" content={post.title} />
@@ -325,7 +325,7 @@ export default function JournalPostPage() {
         {/* Internal links — money pages */}
         <section className="mx-auto max-w-3xl px-5 pb-10 lg:px-8">
           <div className="border border-bone bg-ivory p-7">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-5">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-5">
               Continue Your Research
             </p>
             <ul className="divide-y divide-bone">
@@ -396,7 +396,7 @@ export default function JournalPostPage() {
         {relatedPosts.length > 0 && (
           <section className="bg-ivory py-14 md:py-20">
             <div className="mx-auto max-w-3xl px-5 lg:px-8">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-8">More from the Journal</p>
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-8">More from the Journal</p>
               <div className="grid gap-5 sm:grid-cols-3">
                 {relatedPosts.map((rp) => (
                   <Link
@@ -404,9 +404,9 @@ export default function JournalPostPage() {
                     to={`/journal/${rp.slug}`}
                     className="flex flex-col border border-hairline bg-white p-6 hover:border-gold/40 hover:shadow-sm transition-all"
                   >
-                    <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/70 mb-3">{rp.category}</p>
+                    <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">{rp.category}</p>
                     <h3 className="font-serif text-base text-navy-deep leading-snug">{rp.title}</h3>
-                    <p className="mt-4 font-sans text-xs uppercase tracking-[0.14em] text-gold/70">Read →</p>
+                    <p className="mt-4 font-sans text-xs uppercase tracking-[0.14em] text-gold-ink">Read →</p>
                   </Link>
                 ))}
               </div>

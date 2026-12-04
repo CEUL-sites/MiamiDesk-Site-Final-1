@@ -158,7 +158,7 @@ export default function SellNorthMiamiPage() {
         {/* Market positioning */}
         <section className="bg-ivory py-14 md:py-20">
           <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Why North Miami</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Why North Miami</p>
             <h2 className="mt-5 max-w-3xl font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
               A growing submarket with coastal adjacency and value positioning within the Aventura corridor.
             </h2>
@@ -177,9 +177,9 @@ export default function SellNorthMiamiPage() {
                 { label: "Market Type", value: "Value-Positioned / Coastal Adjacent", sub: "Accessible price points relative to Aventura, North Miami Beach, and Bal Harbour" },
               ].map((stat) => (
                 <div key={stat.label} className="bg-white p-7">
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{stat.label}</p>
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{stat.label}</p>
                   <p className="mt-3 font-serif text-2xl text-navy-deep">{stat.value}</p>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/50">{stat.sub}</p>
+                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/70">{stat.sub}</p>
                 </div>
               ))}
             </div>
@@ -222,7 +222,7 @@ export default function SellNorthMiamiPage() {
                   { label: "Negotiation", text: "Offer review, terms strategy, and closing coordination" },
                 ].map((step) => (
                   <div key={step.label} className="flex gap-6 bg-navy p-6">
-                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold/70 w-24 flex-shrink-0 pt-0.5">{step.label}</span>
+                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold w-24 flex-shrink-0 pt-0.5">{step.label}</span>
                     <p className="font-sans text-sm text-white/65">{step.text}</p>
                   </div>
                 ))}
@@ -245,17 +245,17 @@ export default function SellNorthMiamiPage() {
         {/* Journal crosslinks */}
         <section className="bg-ivory py-12 md:py-16">
           <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-6">North Miami Market Research</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-6">North Miami Market Research</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <a href="/journal/international-buyers-south-florida-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/70 mb-3">Buyer Intelligence</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Buyer Intelligence</p>
                 <h3 className="font-serif text-lg text-navy-deep leading-snug">International and Out-of-State Buyers in South Florida 2026 — What Sellers Should Know</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/55">Read the market analysis →</p>
+                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the market analysis →</p>
               </a>
               <a href="/sell" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/70 mb-3">Seller Advisory</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Advisory</p>
                 <h3 className="font-serif text-lg text-navy-deep leading-snug">South Florida Seller Strategy — How MLS Distribution Works</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/55">Read the full seller guide →</p>
+                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the full seller guide →</p>
               </a>
             </div>
           </div>

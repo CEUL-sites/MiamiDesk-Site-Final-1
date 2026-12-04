@@ -194,7 +194,7 @@ export function Footer() {
         {/* Column 1: Principal & Brokerage Governance */}
         <div>
           <img
-            src="/images/urg-logo-original.webp"
+            src="/images/urg-logo-original.webp" srcSet="/images/urg-logo-800.webp 800w" sizes="256px"
             alt="United Realty Group"
             width="150"
             height="45"

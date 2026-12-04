@@ -11,6 +11,7 @@ import { MobileStickyCTA } from "../../components/MobileStickyCTA";
 import { MiamiRealtorsBadge } from "../../components/MiamiRealtorsBadge";
 import { CONTACT, LEAD_MAGNETS, ASSOCIATION_STATS } from "../../constants";
 import { HouseBotHero } from "../../components/housebot/HouseBotHero";
+import figures from "../../data/figures.json";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -167,7 +168,7 @@ export default function EsAgentesPage() {
         <section className="bg-white py-20">
           <div className="mx-auto max-w-5xl px-6">
             <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                 {/* TODO: native Madrid editor review */}
                 EL MODELO DE COLABORACIÓN
               </p>
@@ -205,7 +206,7 @@ export default function EsAgentesPage() {
                   clientes que desean listar en Florida. El acuerdo de referral
                   se firma antes de presentar al cliente.
                 </p>
-                <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-gold/70">
+                <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-gold">
                   {/* TODO: native Madrid editor review */}
                   Track A está diseñado para
                 </p>
@@ -237,7 +238,7 @@ export default function EsAgentesPage() {
               </div>
 
               {/* Track B */}
-              <div className="border border-gold/10 bg-navy/80 p-8">
+              <div className="border border-gold/10 bg-navy p-8">
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
                   {/* TODO: native Madrid editor review */}
                   TRACK B — REFERENCIAS DE COMPRADORES E INVERSORES
@@ -249,7 +250,7 @@ export default function EsAgentesPage() {
                   inversores. Representación completa de comprador
                   en Florida.
                 </p>
-                <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-gold/70">
+                <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-gold">
                   {/* TODO: native Madrid editor review */}
                   Track B está diseñado para
                 </p>
@@ -291,7 +292,7 @@ export default function EsAgentesPage() {
         <section className="bg-bone/40 py-20">
           <div className="mx-auto max-w-5xl px-6">
             <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                 {/* TODO: native Madrid editor review */}
                 LA INFRAESTRUCTURA DE DISTRIBUCIÓN
               </p>
@@ -316,14 +317,14 @@ export default function EsAgentesPage() {
                 <div className="font-serif text-3xl text-navy-deep">
                   {ASSOCIATION_STATS.memberCount.toLocaleString("es-ES")}
                 </div>
-                <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold/70">
+                <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   {/* TODO: native Madrid editor review */}
                   Agentes miembro
                 </div>
               </div>
               <div className="bg-white p-6 text-center">
                 <div className="font-serif text-3xl text-navy-deep">200+</div>
-                <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold/70">
+                <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   {/* TODO: native Madrid editor review */}
                   Portales globales · 19 idiomas
                 </div>
@@ -332,7 +333,7 @@ export default function EsAgentesPage() {
                 <div className="font-serif text-3xl text-navy-deep">
                   {ASSOCIATION_STATS.usMls}
                 </div>
-                <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold/70">
+                <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   {/* TODO: native Madrid editor review */}
                   MLSs en EE.UU. vía RPR
                 </div>
@@ -341,13 +342,13 @@ export default function EsAgentesPage() {
                 <div className="font-serif text-3xl text-navy-deep">
                   3.500+
                 </div>
-                <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold/70">
+                <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   Agentes URG · 19 sedes en Florida
                 </div>
               </div>
               <div className="bg-white p-6 text-center">
                 <div className="font-serif text-3xl text-navy-deep">437+</div>
-                <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold/70">
+                <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   {/* TODO: native Madrid editor review */}
                   Acuerdos internacionales
                 </div>
@@ -356,12 +357,16 @@ export default function EsAgentesPage() {
                 <div className="font-serif text-3xl text-navy-deep">
                   {ASSOCIATION_STATS.mlsDataExchanges}
                 </div>
-                <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold/70">
+                <div className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   {/* TODO: native Madrid editor review */}
                   Intercambios de datos MLS
                 </div>
               </div>
             </div>
+
+            <p className="mt-6 text-center font-sans text-xs leading-relaxed text-ink-primary/70">
+              Fuentes: {[figures.members.source, figures.globalWebsites.source, figures.languages.source, figures.usMls.source, figures.urgAgents.source, figures.internationalAgreements.source, figures.mlsDataExchanges.source].join(" · ")}.
+            </p>
 
             <blockquote className="mx-auto mt-12 max-w-2xl border-l-4 border-gold pl-6">
               <p className="font-serif text-xl italic text-navy-deep/80">
@@ -474,7 +479,7 @@ export default function EsAgentesPage() {
         <section className="bg-white py-20">
           <div className="mx-auto max-w-5xl px-6">
             <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                 {/* TODO: native Madrid editor review */}
                 TÉRMINOS Y TRANSPARENCIA
               </p>
@@ -509,7 +514,7 @@ export default function EsAgentesPage() {
                 },
               ].map((item) => (
                 <div key={item.number} className="flex gap-5">
-                  <div className="flex-shrink-0 font-mono text-xs uppercase tracking-[0.12em] text-gold">
+                  <div className="flex-shrink-0 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                     {item.number}
                   </div>
                   <p className="font-sans text-base leading-relaxed text-navy-deep/70">
@@ -564,7 +569,7 @@ export default function EsAgentesPage() {
         <section className="bg-bone/40 py-20">
           <div className="mx-auto max-w-5xl px-6">
             <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                 {/* TODO: native Madrid editor review */}
                 EL PRINCIPAL
               </p>
@@ -621,7 +626,7 @@ export default function EsAgentesPage() {
         <section className="bg-white py-20">
           <div className="mx-auto max-w-4xl px-6">
             <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                 {/* TODO: native Madrid editor review */}
                 PREGUNTAS FRECUENTES
               </p>

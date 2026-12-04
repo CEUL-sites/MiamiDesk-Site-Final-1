@@ -371,7 +371,7 @@ export default function JournalListPage() {
                         {post.title}
                       </h2>
 
-                      <div className="mt-2.5 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-navy/55">
+                      <div className="mt-2.5 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-navy/80">
                         <span>{formatDate(post.date)}</span>
                         {post.readTime && (
                           <>

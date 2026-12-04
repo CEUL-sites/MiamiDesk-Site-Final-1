@@ -65,7 +65,7 @@ const CHANNELS: readonly ChannelItem[] = [
         sourceLabelEn: "RWorld · Native HD Broadcast",
         sourceLabelEs: "RWorld · Emisión HD Nativa",
         videoSrc: "/videos/only_a_realtor_perfect_strangers.mp4",
-        posterSrc: "/images/posters/only_a_realtor_perfect_strangers.jpg",
+        posterSrc: "/images/posters/only_a_realtor_perfect_strangers-1280.webp",
         externalHref: "https://onlyarealtor.com",
       },
       {

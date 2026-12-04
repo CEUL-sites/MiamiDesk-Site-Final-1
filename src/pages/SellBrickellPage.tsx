@@ -163,7 +163,7 @@ export default function SellBrickellPage() {
         {/* Market positioning */}
         <section className="bg-ivory py-14 md:py-20">
           <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Why Brickell</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Why Brickell</p>
             <h2 className="mt-5 max-w-3xl font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
               Miami's financial district — a consistent target for domestic and international capital.
             </h2>
@@ -181,9 +181,9 @@ export default function SellBrickellPage() {
                 { label: "Market Driver", value: "Capital Preservation", sub: "Global investors seeking U.S. real estate exposure" },
               ].map((stat) => (
                 <div key={stat.label} className="bg-white p-7">
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{stat.label}</p>
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{stat.label}</p>
                   <p className="mt-3 font-serif text-2xl text-navy-deep">{stat.value}</p>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/50">{stat.sub}</p>
+                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/70">{stat.sub}</p>
                 </div>
               ))}
             </div>
@@ -226,7 +226,7 @@ export default function SellBrickellPage() {
                   { label: "Negotiation", text: "Offer review, terms strategy, and closing coordination" },
                 ].map((step) => (
                   <div key={step.label} className="flex gap-6 bg-navy p-6">
-                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold/70 w-24 flex-shrink-0 pt-0.5">{step.label}</span>
+                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold w-24 flex-shrink-0 pt-0.5">{step.label}</span>
                     <p className="font-sans text-sm text-white/65">{step.text}</p>
                   </div>
                 ))}
@@ -249,17 +249,17 @@ export default function SellBrickellPage() {
         {/* Journal crosslinks */}
         <section className="bg-ivory py-12 md:py-16">
           <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-6">Brickell Market Research</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-6">Brickell Market Research</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <a href="/journal/selling-brickell-condo-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/70 mb-3">Seller Strategy</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Strategy</p>
                 <h3 className="font-serif text-lg text-navy-deep leading-snug">Selling a Brickell Condo in 2026 — Positioning, Pricing, and the International Buyer</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/55">Read the market guide →</p>
+                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the market guide →</p>
               </a>
               <a href="/journal/hoa-impact-home-sale-south-florida-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/70 mb-3">Seller Strategy</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Strategy</p>
                 <h3 className="font-serif text-lg text-navy-deep leading-snug">HOA Financials and Your Condo's Sale Price — Reserve Funds, Recertification, and Financing Eligibility</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/55">Read the HOA guide →</p>
+                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the HOA guide →</p>
               </a>
             </div>
           </div>

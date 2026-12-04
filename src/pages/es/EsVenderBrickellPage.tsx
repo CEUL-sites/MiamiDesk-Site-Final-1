@@ -219,7 +219,7 @@ export default function EsVenderBrickellPage() {
         <section className="bg-ivory py-14 md:py-20">
           <div className="mx-auto max-w-5xl px-6">
             {/* TODO: native Madrid editor review */}
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Por Qué Brickell</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Por Qué Brickell</p>
             <h2 className="mt-5 max-w-3xl font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
               {/* TODO: native Madrid editor review */}
               El distrito financiero de Miami — un destino constante para capital nacional e internacional.
@@ -240,9 +240,9 @@ export default function EsVenderBrickellPage() {
                 { label: "Motor de Mercado", value: "Preservación de Capital", sub: "Inversionistas globales que buscan exposición inmobiliaria en EE. UU." },
               ].map((stat) => (
                 <div key={stat.label} className="bg-white p-7">
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{stat.label}</p>
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{stat.label}</p>
                   <p className="mt-3 font-serif text-2xl text-navy-deep">{stat.value}</p>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/50">{stat.sub}</p>
+                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/70">{stat.sub}</p>
                 </div>
               ))}
             </div>
@@ -290,7 +290,7 @@ export default function EsVenderBrickellPage() {
                   { label: "Negociación", text: "Revisión de ofertas, estrategia de condiciones y coordinación del cierre" },
                 ].map((step) => (
                   <div key={step.label} className="flex gap-6 bg-navy p-6">
-                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold/70 w-24 flex-shrink-0 pt-0.5">{step.label}</span>
+                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold w-24 flex-shrink-0 pt-0.5">{step.label}</span>
                     <p className="font-sans text-sm text-white/65">{step.text}</p>
                   </div>
                 ))}
@@ -323,11 +323,11 @@ export default function EsVenderBrickellPage() {
             {/* TODO: native Madrid editor review */}
             <h2 className="font-serif text-3xl text-navy-deep">¿Listo para posicionar su propiedad en Brickell?</h2>
             {/* TODO: native Madrid editor review */}
-            <p className="mt-4 font-sans text-sm leading-relaxed text-navy-deep/70">
+            <p className="mt-4 font-sans text-sm leading-relaxed text-navy-deep">
               No se requiere compromiso de listado. Nuestro equipo revisa cada solicitud de Brickell antes de responder.
             </p>
             <div className="mx-auto mt-8 max-w-xl">
-              <HeroSellerForm lang="es" progressiveDesktop defaultMarket={1} sourcePage="es-vender-brickell" />
+              <HeroSellerForm lang="es" progressiveDesktop captionOnLight defaultMarket={1} sourcePage="es-vender-brickell" />
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <a href={CONTACT.whatsappUSEs} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5">
@@ -341,13 +341,13 @@ export default function EsVenderBrickellPage() {
                 WhatsApp España
               </a>
             </div>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep/70">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep">
               <div className="flex items-center gap-2">
                 <BadgeCheck size={14} className="text-navy-deep/70" />
                 {/* TODO: native Madrid editor review */}
                 <span>Confidencial · Profesionales con Licencia · Igualdad de Acceso a la Vivienda</span>
               </div>
-              <a href={`mailto:${CONTACT.email}`} className="text-navy-deep/60 underline hover:text-navy-deep">
+              <a href={`mailto:${CONTACT.email}`} className="text-navy-deep underline hover:text-navy-deep">
                 {CONTACT.email}
               </a>
             </div>

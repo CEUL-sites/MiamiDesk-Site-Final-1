@@ -123,7 +123,7 @@ export default function ReviewsPage() {
                   <span className="font-mono text-xs uppercase tracking-[0.14em] text-gold-ink">Realtor.com® Verified</span>
                 </div>
               </div>
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-navy/60">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-navy/80">
                 Click any card to open verified breakdown
               </p>
             </div>

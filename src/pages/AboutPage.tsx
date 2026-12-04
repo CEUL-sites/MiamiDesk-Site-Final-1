@@ -24,6 +24,7 @@ import { LeadForm } from "../components/LeadForm";
 import { FaqAccordion, type FaqItem } from "../components/FaqAccordion";
 import { CONTACT } from "../constants";
 import { CARLOS_CREDENTIALS, CARLOS_PROFILE } from "../content/carlosProfile";
+import figures from "../data/figures.json";
 
 const ABOUT_FAQS: readonly FaqItem[] = [
   {
@@ -301,7 +302,7 @@ export default function AboutPage() {
               <div className="flex justify-center lg:justify-end">
                 <div className="relative overflow-hidden border border-gold/40 bg-navy p-3 shadow-2xl">
                   <img
-                    src={CONTACT.headshot}
+                    src={CONTACT.headshotWebp}
                     alt="Carlos Uzcategui, REALTOR®, Florida License SL705771, with United Realty Group, serving South Florida and Madrid since 2001"
                     className="h-80 w-80 object-cover sm:h-96 sm:w-96"
                     width="384"
@@ -457,6 +458,9 @@ export default function AboutPage() {
                 );
               })}
             </div>
+            <p className="mt-6 font-sans text-xs leading-relaxed text-ink-primary/70">
+              Sources: {[figures.members.source, figures.usMls.source, figures.globalWebsites.source, figures.languages.source, figures.internationalAgreements.source, figures.urgAgents.source, figures.yearsLicensed.source].join(" · ")}.
+            </p>
           </div>
         </section>
 

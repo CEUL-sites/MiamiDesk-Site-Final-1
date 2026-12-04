@@ -60,7 +60,7 @@ export function ReviewModal({
 
         {/* Header */}
         <div className="flex flex-wrap items-center gap-3 pr-10">
-          <div className="flex gap-1" aria-label={`${review.rating} out of 5 stars`}>
+          <div className="flex gap-1" role="img" aria-label={`${review.rating} out of 5 stars`}>
             {Array.from({ length: review.rating }).map((_, i) => (
               <Star key={i} size={16} className="fill-gold text-gold" />
             ))}

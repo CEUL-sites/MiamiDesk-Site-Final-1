@@ -60,7 +60,7 @@ export function NearbyMarkets({ current }: { current: string }) {
   return (
     <section className="bg-white border-t border-hairline py-10">
       <div className="mx-auto max-w-5xl px-6">
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-5">
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-5">
           Nearby Markets
         </p>
         <div className="flex flex-wrap gap-3">
@@ -75,7 +75,7 @@ export function NearbyMarkets({ current }: { current: string }) {
           ))}
           <Link
             to="/sell"
-            className="border border-gold/40 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-gold hover:bg-gold/5 transition-colors"
+            className="border border-gold/40 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink hover:bg-gold/5 transition-colors"
           >
             All South Florida →
           </Link>

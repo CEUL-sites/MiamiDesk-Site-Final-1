@@ -222,7 +222,7 @@ export function HomepageObjectives() {
             const selected = activeTab === idx;
             const Icon = obj.icon;
             return (
-              <article
+              <div
                 key={obj.id}
                 role="tabpanel"
                 id={`obj-panel-${obj.id}`}
@@ -335,7 +335,7 @@ export function HomepageObjectives() {
                           <Link
                             key={link.to}
                             to={link.to}
-                            className="hover:text-gold transition-colors"
+                            className="inline-flex min-h-6 items-center hover:text-gold transition-colors"
                           >
                             {link.label}
                           </Link>
@@ -344,7 +344,7 @@ export function HomepageObjectives() {
                     </div>
                   </div>
                 </div>
-              </article>
+              </div>
             );
           })}
         </div>

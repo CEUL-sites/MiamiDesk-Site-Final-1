@@ -234,7 +234,7 @@ export default function EsVenderPage() {
         <section className="bg-white py-20">
           <div className="mx-auto max-w-5xl px-6">
             <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                 {/* TODO: native Madrid editor review */}
                 Proceso de Venta
               </p>
@@ -247,7 +247,7 @@ export default function EsVenderPage() {
             <div className="grid gap-8 md:grid-cols-5">
               {STEPS.map((step) => (
                 <div key={step.number} className="flex flex-col gap-3">
-                  <div className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+                  <div className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                     {step.number}
                   </div>
                   <div className="font-serif text-xl text-navy-deep">
@@ -275,7 +275,7 @@ export default function EsVenderPage() {
                   <div className="font-serif text-4xl text-white">
                     {stat.value}
                   </div>
-                  <div className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold/65">
+                  <div className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold">
                     {stat.label}
                   </div>
                 </div>
@@ -294,7 +294,7 @@ export default function EsVenderPage() {
           <div className="mx-auto max-w-4xl px-6">
             <div className="grid gap-12 md:grid-cols-2">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   {/* TODO: native Madrid editor review */}
                   Red de Distribución
                 </p>
@@ -313,7 +313,7 @@ export default function EsVenderPage() {
                 </p>
               </div>
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   {/* TODO: native Madrid editor review */}
                   Presencia Institucional
                 </p>
@@ -346,14 +346,14 @@ export default function EsVenderPage() {
               {/* TODO: native Madrid editor review */}
               ¿Listo para posicionar su propiedad en Sur de Florida?
             </h2>
-            <p className="mt-4 font-sans text-sm leading-relaxed text-navy-deep/70">
+            <p className="mt-4 font-sans text-sm leading-relaxed text-navy-deep">
               {/* TODO: native Madrid editor review */}
               La revisión privada de estrategia de venta es gratuita y sin
               compromiso de exclusiva. Cubre análisis de precio, calendario de
               lanzamiento y perfil de comprador objetivo.
             </p>
             <div className="mx-auto mt-8 max-w-xl">
-              <HeroSellerForm lang="es" progressiveDesktop sourcePage="es-vender" />
+              <HeroSellerForm lang="es" progressiveDesktop captionOnLight sourcePage="es-vender" />
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <a
@@ -377,12 +377,12 @@ export default function EsVenderPage() {
                 WhatsApp España
               </a>
             </div>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep/70">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep">
               <div className="flex items-center gap-2">
                 <BadgeCheck size={14} className="text-navy-deep/70" />
                 <span>Confidencial · Profesionales con Licencia · Igualdad de Acceso a la Vivienda</span>
               </div>
-              <a href={`mailto:${CONTACT.email}`} className="text-navy-deep/60 underline hover:text-navy-deep">
+              <a href={`mailto:${CONTACT.email}`} className="text-navy-deep underline hover:text-navy-deep">
                 {CONTACT.email}
               </a>
             </div>

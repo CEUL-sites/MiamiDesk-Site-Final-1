@@ -26,6 +26,8 @@ import { CountUp } from "../components/CountUp";
 import { UrgCorporateShowcase } from "../components/UrgCorporateShowcase";
 import { ASSOCIATION_STATS, CONTACT, URG_CITIES } from "../constants";
 import { HouseBotHero } from "../components/housebot/HouseBotHero";
+import { InViewVideo } from "../components/InViewVideo";
+import figures from "../data/figures.json";
 
 const MIAMI_DADE = URG_CITIES.filter((c) => c.region === "Miami-Dade County").map((c) => c.city);
 const BROWARD = URG_CITIES.filter((c) => c.region === "Broward County").map((c) => c.city);
@@ -495,14 +497,17 @@ export default function MarketsPage() {
                     </div>
                   ))}
                 </div>
+                <p className="mt-4 font-sans text-xs leading-relaxed text-white/70">
+                  Sources: {[figures.urgAgents.source, figures.members.source, figures.usMls.source].join(" · ")}.
+                </p>
               </div>
 
               <div className="lg:col-span-5">
                 <figure className="overflow-hidden rounded-xl border border-white/15 bg-[#060D18]">
                   <div className="aspect-[16/10] overflow-hidden">
-                    <video
+                    <InViewVideo
                       src="/videos/urg_corporate_hq.mp4"
-                      poster="/images/urg-corporate-hq-aerial.jpg"
+                      poster="/images/urg-corporate-hq-aerial.webp"
                       controls
                       playsInline
                       muted
@@ -600,6 +605,9 @@ export default function MarketsPage() {
                   </h2>
                   <p className="mt-2 font-sans text-sm leading-relaxed text-ink-primary/70">
                     {ASSOCIATION_STATS.associationName} maintains {INTERNATIONAL_AGREEMENTS} bilateral international partner agreements and syndicates eligible listings across {US_MLS} U.S. MLSs via RPR.
+                  </p>
+                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/70">
+                    Sources: {[figures.internationalAgreements.source, figures.usMls.source].join(" · ")}.
                   </p>
 
                   <div className="mt-6 grid grid-cols-2 gap-2.5" role="tablist" aria-label="Feeder corridors">
