@@ -1,4 +1,5 @@
 import { useState, useRef, type KeyboardEvent } from "react";
+import { InViewVideo } from "./InViewVideo";
 import {
   ArrowRight,
   Check,
@@ -405,7 +406,7 @@ export function SellerSellingSystem() {
                           </div>
                           <div className="mt-3 overflow-hidden rounded-lg border border-white/15 bg-black/50">
                             <div className="relative aspect-video w-full">
-                              <video
+                              <InViewVideo
                                 key={currentMedia.clip}
                                 src={currentMedia.clip}
                                 poster={currentMedia.poster}

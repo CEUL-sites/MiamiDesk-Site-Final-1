@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { InViewVideo } from "./InViewVideo";
 import { Play } from "lucide-react";
 import { pushEvent } from "../lib/analytics";
 import "./association-films.css";
@@ -158,7 +159,7 @@ export function AssociationFilms({
 
           {/* Live Inline Auto-Playing Video Stage */}
           <div className="relative aspect-video w-full bg-[#040d14]">
-            <video
+            <InViewVideo
               key={film.src}
               src={film.src}
               poster={film.poster}
@@ -231,7 +232,7 @@ export function AssociationFilms({
             </div>
           </div>
           <div className="relative aspect-video w-full bg-[#040d14]">
-            <video
+            <InViewVideo
               key={film.src}
               src={film.src}
               poster={film.poster}

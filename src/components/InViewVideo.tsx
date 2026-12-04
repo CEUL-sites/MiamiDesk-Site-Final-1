@@ -1,19 +1,24 @@
 import { useEffect, useRef, useState, type Ref, type VideoHTMLAttributes } from "react";
 
 /**
- * A muted, looping, autoplaying <video> that does not fetch its file until it
- * comes near the viewport. `autoPlay` overrides `preload`, so a plain autoplay
- * video below the fold downloads in full (several MB) during first load and
- * competes with the page's own JS for bandwidth. The poster still renders
- * immediately; only the `src` is deferred.
+ * A <video> that fetches nothing until it comes near the viewport.
+ *
+ * `autoPlay` overrides `preload`, so a plain autoplay video below the fold
+ * downloads in full (9 MB for the association films) during first load and
+ * competes with the hero image and the page's own JS for bandwidth. The
+ * `poster` is deferred as well: a poster attribute is fetched as soon as the
+ * element exists, so below-the-fold posters also delayed the hero image. The
+ * container's own background shows until the element is within `rootMargin`.
  */
 export function InViewVideo({
   src,
+  poster,
   ref,
   rootMargin = "300px",
   ...rest
 }: VideoHTMLAttributes<HTMLVideoElement> & {
   src: string;
+  poster?: string;
   ref?: Ref<HTMLVideoElement>;
   rootMargin?: string;
 }) {
@@ -46,5 +51,5 @@ export function InViewVideo({
     else if (ref) (ref as { current: HTMLVideoElement | null }).current = el;
   };
 
-  return <video ref={setRefs} {...rest} src={load ? src : undefined} preload={load ? rest.preload : "none"} />;
+  return <video ref={setRefs} {...rest} src={load ? src : undefined} poster={load ? poster : undefined} preload={load ? rest.preload : "none"} />;
 }

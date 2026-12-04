@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { InViewVideo } from "./InViewVideo";
 import {
   ArrowRight,
   BadgeCheck,
@@ -510,7 +511,7 @@ export function RealtorAssociationVideoHub({
             {/* Video Stage */}
             <div className="relative aspect-video w-full overflow-hidden border border-gold/35 bg-black shadow-xl">
               {currentSpot.videoSrc ? (
-                <video
+                <InViewVideo
                   key={currentSpot.videoSrc}
                   src={currentSpot.videoSrc}
                   poster={currentSpot.posterSrc}
