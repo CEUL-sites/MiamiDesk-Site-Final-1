@@ -101,7 +101,7 @@ REALTOR® Licenciado en Florida SL705771 · United Realty Group
 
 Dear [Name],
 
-Most buyers of Spanish luxury property are LATAM and U.S. investors who already have Realtor® relationships in Miami. A formal MLS listing puts your inventory in front of those agents directly — that is not a portal, it is a financially motivated distribution network of 93,000 member agents with 437+ international agreements.
+Most buyers of Spanish luxury property are LATAM and U.S. investors who already have Realtor® relationships in Miami. A formal MLS listing places your inventory inside the professional ecosystem those agents work from — not a portal, but the MLS of an association of 93,000 members with 437+ international agreements.
 
 The program also gives you a mandate-winning argument: "Your property will be activated on the Miami MLS international section" — a claim competing agencies cannot make.
 
@@ -127,7 +127,7 @@ Florida Licensed REALTOR® SL705771 · United Realty Group
 
 Estimado/a [Nombre]:
 
-La mayoría de los compradores de propiedad de lujo en España son inversores latinoamericanos y estadounidenses que ya mantienen relaciones con Realtors® en Miami. Un listado formal en el MLS pone su inventario directamente ante esos agentes — no es un portal, es una red de distribución con incentivo económico de 93.000 agentes miembros y 437+ acuerdos internacionales.
+La mayoría de los compradores de propiedad de lujo en España son inversores latinoamericanos y estadounidenses que ya mantienen relaciones con Realtors® en Miami. Un listado formal en el MLS sitúa su inventario dentro del ecosistema profesional en el que trabajan esos agentes — no es un portal, es el MLS de una asociación de 93.000 miembros con 437+ acuerdos internacionales.
 
 El programa también le ofrece un argumento de captación que sus competidores no pueden replicar: "Su propiedad será activada en la sección internacional del MLS de Miami."
 
