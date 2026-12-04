@@ -59,22 +59,20 @@ export function LanguageSwitcher({ onLight = false }: { onLight?: boolean }) {
     <div className="flex items-center gap-1" aria-label="Language selector">
       <a
         href={enHref}
-        aria-label="Switch to English"
         aria-current={!isEs ? "page" : undefined}
         className={`${baseClass} ${!isEs ? activeClass : inactiveClass}`}
       >
-        EN
+        EN<span className="sr-only"> — Switch to English</span>
       </a>
       <span className={dividerClass} aria-hidden="true">
         |
       </span>
       <a
         href={esHref}
-        aria-label="Cambiar a Español"
         aria-current={isEs ? "page" : undefined}
         className={`${baseClass} ${isEs ? activeClass : inactiveClass}`}
       >
-        ES
+        ES<span className="sr-only" lang="es"> — Cambiar a Español</span>
       </a>
     </div>
   );

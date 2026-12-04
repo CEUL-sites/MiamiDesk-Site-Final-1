@@ -460,7 +460,7 @@ function countBranches(predicate: (branch: OfficialBranchCard) => boolean): numb
               <button
                 type="button"
                 onClick={toggleMute}
-                aria-label={isMuted ? "Unmute corporate office video" : "Mute corporate office video"}
+                aria-label={isMuted ? "Unmute Audio — corporate office video" : "Audio On — mute corporate office video"}
                 className="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded border border-gold/50 bg-navy-deep/85 px-3 py-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold backdrop-blur-sm transition-colors hover:bg-gold hover:text-navy-deep"
               >
                 {isMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}

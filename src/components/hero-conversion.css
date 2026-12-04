@@ -58,18 +58,18 @@
 .seller-hero-form [role=alert] { color: #b42318; }
 .seller-hero-form .seller-form-address-summary { background: #e9e7df; color: #344853; border-color: #c7cdcf; }
 .seller-hero-form .seller-form-address-summary span, .seller-hero-form .seller-form-address-summary button { color: #344853; min-height: 36px; display: inline-flex; align-items: center; }
-/* High-contrast overrides for dark consultation card (#list-here) while keeping light-card consumers intact */
-#list-here .seller-hero-form .seller-form-progress { color: #d7bc8b; }
-#list-here .seller-hero-form .seller-form-address-label,
-#list-here .seller-hero-form .seller-form-field > span { color: #e4eaee; }
-#list-here .seller-hero-form label > span,
-#list-here .seller-hero-form .seller-form-microcopy,
-#list-here .seller-hero-form .seller-form-privacy { color: #c8d2da; }
-#list-here .seller-hero-form .seller-form-whatsapp { color: #d7bc8b; }
-#list-here .seller-hero-form [role=alert] { color: #fca5a5; }
-#list-here .seller-hero-form .seller-form-address-summary { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.18); color: #f5f2eb; }
-#list-here .seller-hero-form .seller-form-address-summary span { color: #fff; }
-#list-here .seller-hero-form .seller-form-address-summary button { color: #d7bc8b; }
+/* High-contrast overrides for dark cards (#list-here, the journal seller desk) while keeping light-card consumers intact */
+:is(#list-here, .seller-form-on-dark) .seller-hero-form .seller-form-progress { color: #d7bc8b; }
+:is(#list-here, .seller-form-on-dark) .seller-hero-form .seller-form-address-label,
+:is(#list-here, .seller-form-on-dark) .seller-hero-form .seller-form-field > span { color: #e4eaee; }
+:is(#list-here, .seller-form-on-dark) .seller-hero-form label > span,
+:is(#list-here, .seller-form-on-dark) .seller-hero-form .seller-form-microcopy,
+:is(#list-here, .seller-form-on-dark) .seller-hero-form .seller-form-privacy { color: #c8d2da; }
+:is(#list-here, .seller-form-on-dark) .seller-hero-form .seller-form-whatsapp { color: #d7bc8b; }
+:is(#list-here, .seller-form-on-dark) .seller-hero-form [role=alert] { color: #fca5a5; }
+:is(#list-here, .seller-form-on-dark) .seller-hero-form .seller-form-address-summary { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.18); color: #f5f2eb; }
+:is(#list-here, .seller-form-on-dark) .seller-hero-form .seller-form-address-summary span { color: #fff; }
+:is(#list-here, .seller-form-on-dark) .seller-hero-form .seller-form-address-summary button { color: #d7bc8b; }
 .seller-hero-image-caption { position: absolute; right: 20px; bottom: 10px; color: #e0e5e9; font-size: 0.75rem; }
 .seller-hero-support { border-top: 1px solid #29404c; border-bottom: 1px solid #29404c; }
 .seller-hero-proof { max-width: 1520px; margin: auto; padding: 28px; display: grid; grid-template-columns: 1fr 1.3fr 1.3fr; gap: 28px; }

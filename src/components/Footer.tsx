@@ -202,7 +202,7 @@ export function Footer() {
             className="mb-4 h-9 w-auto opacity-85"
             style={{ filter: "brightness(0) invert(1)" }}
           />
-          <h3 className="font-serif text-2xl text-white tracking-tight">Carlos Uzcategui</h3>
+          <p className="font-serif text-2xl text-white tracking-tight">Carlos Uzcategui</p>
           <p className="font-mono mt-1 text-xs uppercase tracking-[0.12em] text-gold font-medium">
             {t.license}
           </p>
@@ -236,9 +236,9 @@ export function Footer() {
 
         {/* Column 2: Client Advisory Services */}
         <div>
-          <h4 className="font-mono mb-4 text-xs uppercase tracking-[0.12em] text-gold font-semibold">
+          <h2 className="font-mono mb-4 text-xs uppercase tracking-[0.12em] text-gold font-semibold">
             {t.servicesHeading}
-          </h4>
+          </h2>
           <div className="space-y-2.5 font-sans text-sm">
             {navigation.map((item) => (
               <a
@@ -263,9 +263,9 @@ export function Footer() {
 
         {/* Column 3: Direct Advisory Channels */}
         <div>
-          <h4 className="font-mono mb-1 text-xs uppercase tracking-[0.12em] text-gold font-semibold">
+          <h2 className="font-mono mb-1 text-xs uppercase tracking-[0.12em] text-gold font-semibold">
             {t.directHeading}
-          </h4>
+          </h2>
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.12em] text-white/60">
             United Realty Group
           </p>
@@ -326,9 +326,9 @@ export function Footer() {
 
         {/* Column 4: Bilateral Reach & Prime Markets */}
         <div>
-          <h4 className="font-mono mb-4 text-xs uppercase tracking-[0.12em] text-gold font-semibold">
+          <h2 className="font-mono mb-4 text-xs uppercase tracking-[0.12em] text-gold font-semibold">
             {t.bilateralHeading}
-          </h4>
+          </h2>
           <p className="font-sans text-xs text-white/70 leading-relaxed mb-3">
             {t.bilateralBody}
           </p>

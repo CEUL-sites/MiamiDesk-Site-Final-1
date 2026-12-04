@@ -374,7 +374,7 @@ export default function JournalPostPage() {
 
         {showInlineSellerForm && (
           <section id="contact" className="mx-auto max-w-3xl px-5 pb-10 lg:px-8">
-            <div className="rounded-xl border border-gold/30 bg-navy-deep p-6 text-white shadow-lg sm:p-8">
+            <div className="seller-form-on-dark rounded-xl border border-gold/30 bg-navy-deep p-6 text-white shadow-lg sm:p-8">
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-gold">
                 Private Seller Desk · South Florida
               </p>

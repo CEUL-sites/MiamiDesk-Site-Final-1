@@ -158,7 +158,7 @@ function markdownToHtml(md: string): string {
     if (t.startsWith('> ')) {
       if (state !== 'blockquote') {
         close();
-        html.push('<blockquote class="border-l-2 border-gold/50 pl-6 italic text-lg leading-relaxed text-navy/60 my-9 space-y-2">');
+        html.push('<blockquote class="border-l-2 border-gold/50 pl-6 italic text-lg leading-relaxed text-navy/80 my-9 space-y-2">');
         state = 'blockquote';
       }
       html.push(`<p>${inline(t.slice(2))}</p>`);
