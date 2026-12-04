@@ -243,11 +243,16 @@ export default function SellDoralPage() {
         <section className="bg-ivory py-12 md:py-16">
           <div className="mx-auto max-w-5xl px-6">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-6">Doral Market Research</p>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <a href="/journal/selling-doral-home-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Strategy</p>
                 <h3 className="font-serif text-lg text-navy-deep leading-snug">Selling Your Doral Home — How Pricing, HOA Documentation and Buyer-Agent Reach Shape the Result</h3>
                 <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the market analysis →</p>
+              </a>
+              <a href="/journal/doral-home-prices-may-2026-market-report" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Market Analysis</p>
+                <h3 className="font-serif text-lg text-navy-deep leading-snug">Selling a Doral Home in 2026: Price, Buyer Profile, and Distribution Before Launch</h3>
+                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the Doral market analysis →</p>
               </a>
               <a href="/journal/hoa-impact-home-sale-south-florida-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Strategy</p>
