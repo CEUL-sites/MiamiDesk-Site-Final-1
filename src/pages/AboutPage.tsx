@@ -37,7 +37,7 @@ const ABOUT_FAQS: readonly FaqItem[] = [
   },
   {
     q: "What is Carlos Uzcategui's relationship with United Realty Group and Miami REALTORS®?",
-    a: "Carlos operates out of United Realty Group's Weston advisory branch. United Realty Group provides institutional statewide platform infrastructure with 3,500+ licensed Florida agents and 19 Florida office locations (Headquarters in Plantation, FL). He is an active member of Miami and South Florida REALTORS®, the largest local Realtor association in the world with 93,000 member agents.",
+    a: "Carlos operates out of United Realty Group's Weston advisory branch. United Realty Group provides institutional statewide platform infrastructure with 3,500+ licensed Florida agents and 19 Florida office locations (Headquarters in Plantation, FL). He is an active member of Miami and South Florida REALTORS®, the largest local Realtor association in the world (per its April 2026 merger announcement) with 93,000 members.",
   },
   {
     q: "How does Carlos structure international and transatlantic transactions?",

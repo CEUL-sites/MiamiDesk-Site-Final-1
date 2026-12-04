@@ -72,7 +72,7 @@ Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years
 
 Positioning a property near the $855,400 conforming boundary requires full institutional MLS syndication so qualified financed and all-cash buyers discover the listing:
 
-- **93,000 member agents** inside the Miami and South Florida REALTORS® daily working ecosystem.
+- **93,000 members** inside the Miami and South Florida REALTORS® daily working ecosystem.
 - **200+ global consumer portals** syndicating listings across 19 languages (portal coverage varies by property and participating channel).
 - **260+ U.S. MLSs** connected via Realtors Property Resource (RPR) for domestic corporate transfers.
 - **437+ international bilateral agreements** linking South Florida listings with partner associations abroad.

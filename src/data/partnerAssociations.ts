@@ -9,7 +9,7 @@
 //
 // These figures are why a South Florida or Spain seller listing through a
 // MIAMI / South Florida REALTORS® member reaches far beyond the local market:
-// the listing enters an MLS backed by 437+ international agreements and 93,000 member agents.
+// the listing enters an MLS backed by 437+ international agreements and 93,000 members.
 // ──────────────────────────────────────────────────────────────────────────
 
 /** Headline reach figures — verified (src/data/figures.json). */

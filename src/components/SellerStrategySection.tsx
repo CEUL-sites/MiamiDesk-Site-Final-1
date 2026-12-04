@@ -424,7 +424,7 @@ export function SellerStrategySection() {
           <p className="sss-desc">
             Selling well is not just putting a property online. It is positioning the asset
             correctly, launching it through the right professional channels, and creating
-            visibility where serious buyer activity begins.
+            visibility where serious buyer activity begins. Ranking per the Miami and South Florida REALTORS® April 2026 merger announcement.
           </p>
 
           {/* flow */}

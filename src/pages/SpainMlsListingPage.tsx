@@ -14,7 +14,7 @@ const COPY = {
   en: {
     eyebrow: "Spain → South Florida · Agency & Developer Partnerships",
     h1a: "Your Spanish listings,",
-    h1b: "in front of 93,000 Miami agents.",
+    h1b: "inside the Miami MLS ecosystem.",
     heroSub:
       "Spanish prime is overwhelmingly an international buyer market — Americans are its fastest-growing, highest-spending cohort and Latin American capital leads in Madrid. Miami Global Listing Desk helps selected inventory become easier for South Florida buyer agents to understand, share, and evaluate through a professional brokerage framework.",
     ctaPrimary: "Request a Partnership Conversation",
@@ -31,7 +31,7 @@ const COPY = {
     whyEyebrow: "Why Miami",
     whyH2: "The world's largest local REALTOR® association — built on Latin American demand.",
     stats: [
-      { v: "93,000", l: "Member agents — Miami & South Florida REALTORS®" },
+      { v: "93,000", l: "Members — Miami & South Florida REALTORS®" },
       { v: "437+", l: "International agreements — most of any local association" },
       { v: "200+", l: "Global portals · 19 languages — eligible syndication" },
       { v: "LATAM", l: "The buyer pool Miami agents already represent" },
@@ -65,7 +65,7 @@ const COPY = {
   es: {
     eyebrow: "España → MLS de Miami · Alianzas con Agencias y Promotores",
     h1a: "Sus propiedades en España,",
-    h1b: "ante 93.000 agentes de Miami.",
+    h1b: "dentro del ecosistema MLS de Miami.",
     heroSub:
       "El prime español es mayoritariamente un mercado de compradores internacionales — los americanos son la cohorte de mayor crecimiento y gasto, y el capital latinoamericano lidera en Madrid. Miami Global Listing Desk ayuda a que inventario seleccionado sea más fácil de entender, compartir y evaluar para agentes compradores del sur de Florida dentro de un marco profesional de corretaje.",
     ctaPrimary: "Solicitar una Conversación de Alianza",
@@ -82,7 +82,7 @@ const COPY = {
     whyEyebrow: "Por Qué Miami",
     whyH2: "La asociación local de REALTORS® más grande del mundo — construida sobre demanda latinoamericana.",
     stats: [
-      { v: "93.000", l: "Agentes miembros — Miami & South Florida REALTORS®" },
+      { v: "93.000", l: "Miembros — Miami & South Florida REALTORS®" },
       { v: "437+", l: "Acuerdos internacionales — más que cualquier asociación local" },
       { v: "200+", l: "Portales globales · 19 idiomas — sindicación elegible" },
       { v: "LATAM", l: "El grupo comprador que los agentes de Miami ya representan" },
@@ -175,7 +175,7 @@ export default function SpainMlsListingPage() {
         <link rel="canonical" href="https://homesprofessional.com/spain-mls-listing" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/spain-mls-listing" />
-        <meta property="og:title" content="Your Spanish Listings, in Front of 93,000 Miami Agents" />
+        <meta property="og:title" content="Your Spanish Listings, Inside the Miami MLS Ecosystem" />
         <meta property="og:description" content="Professional South Florida distribution and buyer-agent cooperation for selected Spanish prime inventory through United Realty Group." />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -293,7 +293,9 @@ export default function SpainMlsListingPage() {
               ))}
             </div>
             <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              Source: Miami and South Florida REALTORS® · Eligible syndication subject to MLS rules and platform participation
+              {lang === "es"
+                ? "Fuente: anuncio de fusión de Miami and South Florida REALTORS® (abril de 2026) · Sindicación elegible sujeta a las normas del MLS y a la participación de cada plataforma"
+                : "Source: Miami and South Florida REALTORS® merger announcement (April 2026) · Eligible syndication subject to MLS rules and platform participation"}
             </p>
           </div>
         </section>

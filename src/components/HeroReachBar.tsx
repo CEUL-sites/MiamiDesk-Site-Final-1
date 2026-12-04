@@ -7,7 +7,7 @@
 import { Tilt3D } from "./Tilt3D";
 
 const REACH_FIGURES: { value: string; label: string }[] = [
-  { value: "93,000", label: "Member agents" },
+  { value: "93,000", label: "Association members" },
   { value: "200+",   label: "Global portals" },
   { value: "19",     label: "Languages" },
   { value: "437+",   label: "Int'l agreements" },

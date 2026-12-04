@@ -81,7 +81,7 @@ Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years
 
 Transparent tax and carrying-cost preparation converts into stronger buyer competition when paired with institutional MLS syndication:
 
-- **93,000 member agents** inside the Miami and South Florida REALTORS® daily working ecosystem.
+- **93,000 members** inside the Miami and South Florida REALTORS® daily working ecosystem.
 - **200+ global consumer portals** syndicating eligible listings across 19 languages.
 - **260+ U.S. MLSs** connected via Realtors Property Resource (RPR).
 - **437+ international bilateral agreements** linking South Florida inventory abroad.

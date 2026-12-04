@@ -54,7 +54,7 @@ A seller who can answer those five questions enters the market with leverage. A 
 
 ## The Distribution Carlos Activates
 
-When a property is listed with Carlos Uzcategui, it does not simply appear online. It is positioned through the distribution infrastructure of the **Miami and South Florida REALTORS®** — the world's largest local REALTOR® association, with roughly **93,000 member agents**, **200+ global property portals** publishing in **19 languages**, **437+ international cooperation agreements**, and syndication across **260+ U.S. MLSs** through **11 MLS data exchanges**.
+When a property is listed with Carlos Uzcategui, it does not simply appear online. It is positioned through the distribution infrastructure of the **Miami and South Florida REALTORS®** — the world's largest local REALTOR® association (per its April 2026 merger announcement), with roughly **93,000 members**, **200+ global property portals** publishing in **19 languages**, **437+ international cooperation agreements**, and syndication across **260+ U.S. MLSs** through **11 MLS data exchanges**.
 
 It is also carried by **United Realty Group**, a Florida brokerage with **3,500+ agents across 19 Florida office locations**. For listings with international buyer potential, including Spain and Latin America, Carlos coordinates a bilingual cross-border referral model that reaches buyers relocating or investing into South Florida.
 

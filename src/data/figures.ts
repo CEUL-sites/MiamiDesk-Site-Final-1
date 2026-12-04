@@ -18,3 +18,6 @@ export const figLabel = (key: keyof typeof raw): string => {
   const f = raw[key] as unknown as Figure;
   return typeof f === "string" ? "" : f.label;
 };
+
+/** Displayed source for the "world's largest local REALTOR® association" claim (rule 9). */
+export const ASSOCIATION_RANK_NOTE = { en: raw.associationRank.note, es: raw.associationRank.noteEs } as const;

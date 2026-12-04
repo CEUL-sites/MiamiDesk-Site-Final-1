@@ -49,7 +49,7 @@ const COUNTIES = [
     highlights: [
       "Condominium underwriting: reserve studies, milestone inspections & floor height",
       "Single-family corridors (Coral Gables, Pinecrest, Doral): school districts & lot scale",
-      "High cooperation velocity across 93,000 association member agents",
+      "High cooperation velocity across 93,000 association members",
     ],
     featuredLinks: [
       { label: "Coral Gables", href: "/sell-coral-gables" },
@@ -203,7 +203,7 @@ const MARKETS_FAQS = [
   },
   {
     q: "How does the Miami MLS reach international buyers?",
-    a: `${ASSOCIATION_STATS.associationName} is the world's largest local REALTOR® association with ${MEMBER_COUNT} member agents. Eligible listings may be distributed to ${GLOBAL_PORTALS} global portals in ${ASSOCIATION_STATS.languages} languages, syndicated through ${US_MLS} U.S. MLSs via RPR, supported by ${INTERNATIONAL_AGREEMENTS} signed international agreements and ${MLS_DATA_EXCHANGES} MLS data exchanges. Carlos represents South Florida sellers through United Realty Group, with ${ASSOCIATION_STATS.urgAgents} agents and a ${ASSOCIATION_STATS.urgOfficeNetwork}. Any activation is subject to brokerage, platform, MLS, legal, and compliance requirements.`,
+    a: `${ASSOCIATION_STATS.associationName} is the world's largest local REALTOR® association (per its April 2026 merger announcement) with ${MEMBER_COUNT} members. Eligible listings may be distributed to ${GLOBAL_PORTALS} global portals in ${ASSOCIATION_STATS.languages} languages, syndicated through ${US_MLS} U.S. MLSs via RPR, supported by ${INTERNATIONAL_AGREEMENTS} signed international agreements and ${MLS_DATA_EXCHANGES} MLS data exchanges. Carlos represents South Florida sellers through United Realty Group, with ${ASSOCIATION_STATS.urgAgents} agents and a ${ASSOCIATION_STATS.urgOfficeNetwork}. Any activation is subject to brokerage, platform, MLS, legal, and compliance requirements.`,
   },
 ] as const;
 

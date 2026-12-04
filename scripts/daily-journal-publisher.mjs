@@ -508,7 +508,9 @@ const angles = [
 // treats this as a closed allowlist: any other number reaching a published post
 // fails the build. Change these only alongside figures.json and the source library.
 const VERIFIED_FIGURE_PHRASES = [
-  '93,000 member agents',
+  '93,000 members',
+  // figures.json → associationRank.attribution: the displayed source of the superlative.
+  'per its April 2026 merger announcement',
   '200+ global portals',
   '19 languages',
   '260+ U.S. MLSs',
@@ -529,9 +531,9 @@ const VERIFIED_FIGURE_PHRASES = [
 
 function distributionVariants(m) {
   return [
-    `A ${m.name} listing placed through Carlos enters the distribution infrastructure of the world's largest local Realtor association: 93,000 member agents, and 200+ global portals publishing in 19 languages. Where the likely buyer may not live in Florida, that reach is part of the pricing case rather than decoration. It does not guarantee price or timing.`,
+    `A ${m.name} listing placed through Carlos enters the distribution infrastructure of the world's largest local Realtor association (per its April 2026 merger announcement): 93,000 members, and 200+ global portals publishing in 19 languages. Where the likely buyer may not live in Florida, that reach is part of the pricing case rather than decoration. It does not guarantee price or timing.`,
     `Exposure for a ${m.name} ${m.type} runs well past the local portal. 260+ U.S. MLSs syndicated via RPR and 437+ international agreements put the property in front of agents whose clients are relocating or buying across borders. None of that guarantees price or timing. It determines how many qualified agents ever see the listing at all.`,
-    `Behind a ${m.name} listing sit 11 MLS data exchanges, the association's 93,000 member agents, and United Realty Group's 3,500+ agents across 19 Florida office locations. Reach is not a result and does not guarantee price or timing. It is the precondition for a competitive offer, and it only counts once pricing, preparation, and the document package hold up.`,
+    `Behind a ${m.name} listing sit 11 MLS data exchanges, the association's 93,000 members, and United Realty Group's 3,500+ agents across 19 Florida office locations. Reach is not a result and does not guarantee price or timing. It is the precondition for a competitive offer, and it only counts once pricing, preparation, and the document package hold up.`,
     `Most ${m.name} sellers overestimate what a portal listing does and underestimate what agent-to-agent reach does. The property is published into 200+ global portals in 19 languages and syndicated to 260+ U.S. MLSs via RPR, but none of that guarantees price or timing. It decides how many of the right agents ever open the file.`
   ];
 }

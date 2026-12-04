@@ -45,7 +45,7 @@ const SERVICES = [
   {
     group: "exposure",
     title: "South Florida Agent-Network Reach",
-    body: "Visibility within the 93,000-member Miami and South Florida REALTORS® ecosystem — the world's largest local REALTOR® association.",
+    body: "Visibility within the 93,000-member Miami and South Florida REALTORS® ecosystem — the world's largest local REALTOR® association (per its April 2026 merger announcement).",
   },
   {
     group: "exposure",
@@ -116,7 +116,7 @@ const BILATERAL_ROLES = [
     title: "U.S. & LATAM Exposure",
     subtitle: "Florida License SL705771",
     points: [
-      "Miami MLS & 93,000-member agent ecosystem",
+      "Miami MLS & 93,000-member association ecosystem",
       "Bilingual English / Spanish property packaging",
       "U.S. and Latin American buyer-channel reach",
       "Structured referral inquiry and tour coordination",
@@ -147,7 +147,7 @@ const AGENTS_FAQS: FaqItem[] = [
   },
   {
     q: "What is the Miami and South Florida REALTORS® network?",
-    a: "Miami and South Florida REALTORS® is the world's largest local REALTOR® association, with 93,000 member agents and listing syndication reaching 260+ U.S. MLSs via the RPR data exchange. It has over 437 signed international agreements, providing a professional referral infrastructure across 75+ countries.",
+    a: "Miami and South Florida REALTORS® is the world's largest local REALTOR® association (per its April 2026 merger announcement), with 93,000 members and listing syndication reaching 260+ U.S. MLSs via the RPR data exchange. It has over 437 signed international agreements, providing a professional referral infrastructure across 75+ countries.",
   },
 ];
 
@@ -318,7 +318,7 @@ export default function AgentsPage() {
         <div className="border-b border-hairline bg-white">
           <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-hairline border-x border-hairline md:grid-cols-4">
             {[
-              { icon: Globe2, value: "93,000", label: "MIAMI REALTORS® member agents" },
+              { icon: Globe2, value: "93,000", label: "MIAMI REALTORS® members" },
               { icon: Handshake, value: "437+", label: "International agreements · 75+ countries" },
               { icon: Languages, value: "19", label: "Languages · 200+ global portals" },
               { icon: Building2, value: "25 yrs", label: "Florida licensed · bilingual" },

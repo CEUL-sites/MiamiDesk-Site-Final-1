@@ -241,4 +241,29 @@ const message =
 
 assert.equal(violations.length, 0, message);
 
-console.log(`Claims verification passed — swept ${targetFiles.length} files, no MLS/association superlative conflation found.`);
+// ── 5. Attribution ─────────────────────────────────────────────────────────
+// The superlative itself is approved only with its source displayed (CLAUDE.md
+// rule 9; figures.json → associationRank). Any file that states it must also
+// carry the attribution — "merger announcement" in English, "anuncio de
+// fusión" in Spanish — so a new page, component or daily post cannot ship the
+// claim bare. Headlines carry it in a small source line under the heading.
+const ATTRIBUTION = /merger announcement|anuncio de fusi[oó]n|ASSOCIATION_RANK_NOTE/i;
+const unattributed = [];
+for (const file of targetFiles) {
+  const raw = fs.readFileSync(file, "utf8");
+  const hasClaim = TRIGGERS.some((t) => {
+    t.lastIndex = 0;
+    return t.test(raw.replace(/\s+/g, " "));
+  });
+  if (hasClaim && !ATTRIBUTION.test(raw)) unattributed.push(path.relative(root, file).split(path.sep).join("/"));
+}
+assert.equal(
+  unattributed.length,
+  0,
+  `"world's largest local Realtor® association" appears without its source in:\n` +
+    unattributed.map((f) => `  - ${f}`).join("\n") +
+    `\nAdd "(per its April 2026 merger announcement)" / "(según su anuncio de fusión de abril de 2026)", ` +
+    `or ASSOCIATION_RANK_NOTE from src/data/figures.ts under a headline.`,
+);
+
+console.log(`Claims verification passed — swept ${targetFiles.length} files, no MLS/association superlative conflation, every association superlative attributed.`);

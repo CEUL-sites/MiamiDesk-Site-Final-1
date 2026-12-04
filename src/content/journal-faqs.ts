@@ -340,7 +340,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'international-investor-south-florida-income-property-2026': [
     {
       q: 'How does an international investor find good South Florida investment property?',
-      a: 'The strongest opportunities are often evaluated first by professionals working the market, not surfaced by public portal alerts. A cross-border investor closes that access gap with local buyer representation inside the professional network — a buyer’s agent who can source, screen, and present opportunities in the investor’s language, then run a disciplined process. Carlos Uzcategui searches through the Miami and South Florida REALTORS® network of roughly 93,000 member agents.',
+      a: 'The strongest opportunities are often evaluated first by professionals working the market, not surfaced by public portal alerts. A cross-border investor closes that access gap with local buyer representation inside the professional network — a buyer’s agent who can source, screen, and present opportunities in the investor’s language, then run a disciplined process. Carlos Uzcategui searches through the Miami and South Florida REALTORS® network of roughly 93,000 members.',
     },
     {
       q: 'What should a disciplined acquisition process include?',
@@ -358,7 +358,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'global-luxury-investment-buyer-agent-network-2026': [
     {
       q: 'How does a luxury or investment seller reach high-net-worth buyers who already have agents?',
-      a: 'High-net-worth and investment buyers typically act through a trusted agent rather than public portals. A seller reaches them by listing inside a professional network that routes the property agent-to-agent — including international cooperation channels — so the representatives who hold qualified buyers can find, evaluate, and present it. Carlos Uzcategui positions listings through the Miami and South Florida REALTORS® network of roughly 93,000 member agents.',
+      a: 'High-net-worth and investment buyers typically act through a trusted agent rather than public portals. A seller reaches them by listing inside a professional network that routes the property agent-to-agent — including international cooperation channels — so the representatives who hold qualified buyers can find, evaluate, and present it. Carlos Uzcategui positions listings through the Miami and South Florida REALTORS® network of roughly 93,000 members.',
     },
     {
       q: 'Does the Global Desk work for a property in Spain as well as Miami?',
@@ -366,7 +366,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'What network does Carlos Uzcategui use to market luxury and investment property?',
-      a: 'Listings are positioned through the Miami and South Florida REALTORS® — the world’s largest local REALTOR® association — with roughly 93,000 member agents, 200+ global portals in 19 languages, 437+ international cooperation agreements across 75+ countries, plus United Realty Group’s 3,500+ agents across 19 Florida office locations. Network reach does not guarantee a price or timeline.',
+      a: 'Listings are positioned through the Miami and South Florida REALTORS® — the world’s largest local REALTOR® association (per its April 2026 merger announcement) — with roughly 93,000 members, 200+ global portals in 19 languages, 437+ international cooperation agreements across 75+ countries, plus United Realty Group’s 3,500+ agents across 19 Florida office locations. Network reach does not guarantee a price or timeline.',
     },
     {
       q: 'Why do luxury and investment properties benefit most from a large buyer-agent network?',
@@ -474,7 +474,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'How does MLS distribution help a South Florida seller reach more buyers?',
-      a: 'A property listed through the Miami and South Florida REALTORS® enters the infrastructure of the world’s largest local REALTOR® association — roughly 93,000 member agents, 200+ global portals in 19 languages, 437+ international agreements, and syndication across 260+ U.S. MLSs — plus United Realty Group’s 3,500+ agents across 19 Florida office locations. This widens the pool of qualified buyer agents who can present the property.',
+      a: 'A property listed through the Miami and South Florida REALTORS® enters the infrastructure of the world’s largest local REALTOR® association (per its April 2026 merger announcement) — roughly 93,000 members, 200+ global portals in 19 languages, 437+ international agreements, and syndication across 260+ U.S. MLSs — plus United Realty Group’s 3,500+ agents across 19 Florida office locations. This widens the pool of qualified buyer agents who can present the property.',
     },
   ],
   'review-equity-before-selling-south-florida-2026': [
@@ -838,7 +838,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: '¿Cómo conecta la publicación en el MLS de Miami con compradores locales e internacionales?',
-      a: 'Las propiedades elegibles en el MLS de Miami and South Florida REALTORS® entran en el entorno diario de 93,000 agentes miembros y sindican a más de 200 portales globales en 19 idiomas, 260+ MLS de EE. UU. mediante RPR y 437+ acuerdos internacionales junto a los 3,500+ agentes de United Realty Group en 19 ubicaciones en Florida.',
+      a: 'Las propiedades elegibles en el MLS de Miami and South Florida REALTORS® entran en el entorno diario de 93,000 miembros y sindican a más de 200 portales globales en 19 idiomas, 260+ MLS de EE. UU. mediante RPR y 437+ acuerdos internacionales junto a los 3,500+ agentes de United Realty Group en 19 ubicaciones en Florida.',
     },
   ],
   'valoracion-casa-miami-broward-espanol-2026': [
@@ -904,7 +904,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'What distribution channels does an eligible Miami MLS listing access?',
-      a: 'Eligible properties enter the daily working ecosystem of 93,000 Miami and South Florida REALTORS® member agents and approved syndication across 200+ global portals in 19 languages, 260+ U.S. MLSs via RPR, and 437+ international agreements.',
+      a: 'Eligible properties enter the daily working ecosystem of 93,000 Miami and South Florida REALTORS® members and approved syndication across 200+ global portals in 19 languages, 260+ U.S. MLSs via RPR, and 437+ international agreements.',
     },
     {
       q: 'Does broader MLS exposure guarantee a specific sale price or timeline?',

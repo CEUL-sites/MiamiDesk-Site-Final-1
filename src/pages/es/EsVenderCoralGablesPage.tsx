@@ -13,6 +13,7 @@ import { NeighborhoodMarketStats } from "../../components/NeighborhoodMarketStat
 import { FaqAccordion } from "../../components/FaqAccordion";
 import { CONTACT, LEAD_MAGNETS } from "../../constants";
 import { HeroTitle } from "../../components/HeroTitle";
+import { ASSOCIATION_RANK_NOTE } from "../../data/figures";
 
 // Spanish equivalent of src/pages/SellCoralGablesPage.tsx — same claims,
 // market figures (src/data/cityMarketStats.ts), and compliance ceiling,
@@ -130,6 +131,7 @@ export default function EsVenderCoralGablesPage() {
             <HeroTitle
               lead="Venda su propiedad en Coral Gables con el alcance"
               payoff="de la asociación local de REALTORS® más grande del mundo."
+              note={ASSOCIATION_RANK_NOTE.es}
               keep={["Coral Gables"]}
               tailWords={{ payoff: 5 }}
             />
@@ -205,7 +207,7 @@ export default function EsVenderCoralGablesPage() {
             <div className="mx-auto mt-8 flex max-w-md flex-wrap items-start justify-center gap-x-6 gap-y-3 border-y border-white/10 py-4 sm:max-w-3xl sm:gap-x-10" role="list" aria-label="Alcance de la red de distribución">
               {[
                 // TODO: native Madrid editor review
-                { value: "93.000", label: "Agentes miembros" },
+                { value: "93.000", label: "Miembros de la asociación" },
                 { value: "200+", label: "Portales globales" },
                 { value: "19", label: "Idiomas" },
                 { value: "437+", label: "Acuerdos internacionales" },

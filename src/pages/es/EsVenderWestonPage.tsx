@@ -207,7 +207,7 @@ export default function EsVenderWestonPage() {
               aria-label="Alcance de la red de distribución"
             >
               {[
-                { value: "93.000", label: "Agentes miembros" },
+                { value: "93.000", label: "Miembros de la asociación" },
                 { value: "200+", label: "Portales globales" },
                 { value: "19", label: "Idiomas" },
                 { value: "437+", label: "Acuerdos internacionales" },

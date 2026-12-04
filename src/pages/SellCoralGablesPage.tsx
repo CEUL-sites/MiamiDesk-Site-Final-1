@@ -17,6 +17,7 @@ import { NearbyMarkets } from "../components/NearbyMarkets";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { CONTACT, LEAD_MAGNETS } from "../constants";
 import { HeroTitle } from "../components/HeroTitle";
+import { ASSOCIATION_RANK_NOTE } from "../data/figures";
 
 const CORAL_GABLES_FAQS = [
   {
@@ -104,6 +105,7 @@ export default function SellCoralGablesPage() {
             <HeroTitle
               lead="Sell your Coral Gables property with the reach"
               payoff="of the world's largest local REALTOR® association."
+              note={ASSOCIATION_RANK_NOTE.en}
               keep={["Coral Gables"]}
             />
             <p className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/60">

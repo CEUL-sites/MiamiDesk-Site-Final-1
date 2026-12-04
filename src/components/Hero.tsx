@@ -172,6 +172,7 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
             <p className="seller-hero-credentials">
               Licensed since 2001 · CLHMS · United Realty Group · English / Español
             </p>
+            <p className="seller-hero-credentials">Ranking per the Miami and South Florida REALTORS® April 2026 merger announcement.</p>
             <HouseBotHero variant="home" />
           </div>
 

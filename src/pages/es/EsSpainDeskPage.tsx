@@ -257,9 +257,9 @@ export default function EsSpainDeskPage() {
               className="mt-6 font-serif leading-[1.05] text-white tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]"
               style={{ fontSize: "clamp(2.1rem, 5.5vw, 4.5rem)", fontWeight: 400 }}
             >
-              Dé a la Propiedad Premium el Alcance de
+              Dé a la Propiedad Premium el Alcance del
               <br className="hidden md:block" aria-hidden="true" />{" "}
-              <em className="italic text-gold font-normal">93.000 Agentes Compradores de Miami.</em>
+              <em className="italic text-gold font-normal">Ecosistema MLS de Miami.</em>
             </motion.h1>
             {/* Titulares alternativos para que Carlos elija — en la voz "...el Alcance de...":
                  A) "Propiedad Premium, con el Alcance de la Red Local de REALTOR® Más Grande del Mundo."
@@ -332,7 +332,7 @@ export default function EsSpainDeskPage() {
                 {[0, 1].map((copy) => (
                   <span key={copy} className="flex shrink-0 items-center gap-2 pl-6 pr-12 py-2.5 font-mono text-xs uppercase tracking-[0.12em] whitespace-nowrap text-white/70">
                     <span className="text-gold/75">Red</span>{" "}·{" "}
-                    <span className="text-white/85">93.000</span> Agentes Miembro{" "}·{" "}
+                    <span className="text-white/85">93.000</span> Miembros de la Asociación{" "}·{" "}
                     <span className="text-white/85">200+</span> Portales Globales{" "}·{" "}
                     <span className="text-white/85">19</span> Idiomas{" "}·{" "}
                     <span className="text-white/85">260+</span> MLSs en EE.UU.{" "}·{" "}
@@ -544,7 +544,7 @@ export default function EsSpainDeskPage() {
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-4">Infraestructura de Red</p>
                 <div className="grid grid-cols-2 gap-y-5 gap-x-4">
                   {[
-                    { value: "93.000", label: "Agentes miembro MLS" },
+                    { value: "93.000", label: "Miembros de la asociación" },
                     { value: "200+", label: "Portales · 19 idiomas" },
                     { value: "3.500+", label: "Agentes URG · 19 sedes en Florida" },
                     { value: "75+", label: "Países · red de partners" },
@@ -721,7 +721,7 @@ export default function EsSpainDeskPage() {
               <div className="px-8 py-10 text-center">
                 <div className="font-serif text-4xl text-navy-deep">93.000</div>
                 <div className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                  Agentes miembro
+                  Miembros de la asociación
                 </div>
               </div>
               <div className="px-8 py-10 text-center">
