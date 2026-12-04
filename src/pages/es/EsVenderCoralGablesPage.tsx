@@ -308,7 +308,7 @@ export default function EsVenderCoralGablesPage() {
           </div>
         </section>
 
-        {/* Market snapshot — MIAMI REALTORS® Q2 2026 city report (src/data/cityMarketStats.ts) */}
+        {/* Market snapshot — MIAMI REALTORS® Q3 2026 city report (src/data/cityMarketStats.ts) */}
         <NeighborhoodMarketStats city="Coral Gables" />
 
         <SellerNetCalculator sourcePage="es-vender-coral-gables" lang="es" />

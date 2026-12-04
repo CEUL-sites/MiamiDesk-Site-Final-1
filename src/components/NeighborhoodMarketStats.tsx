@@ -2,7 +2,7 @@ import { ArrowRight, TrendingUp } from "lucide-react";
 import { getCityMarketStats, segmentPeriod } from "../data/cityMarketStats";
 
 // City-level market snapshot for the Sell[City] pages — official closed-sales
-// figures from the MIAMI REALTORS® Q2 2026 city reports (see
+// figures from the MIAMI REALTORS® Q3 2026 city reports (see
 // src/data/cityMarketStats.ts). Rendered statically so the verified numbers
 // are baked into the prerendered HTML and can never be replaced by a bad
 // live-feed response. Renders nothing if the city has no published data.
