@@ -26,7 +26,7 @@ const verifiedFigureViolations = [
     message: 'The $69B / $69 billion network-volume figure is banned from all public copy. Use approved United Realty Group facts (3,500+ agents across 19 Florida office locations) instead.',
   },
   {
-    pattern: /Realtor\s*\(\s*[Rr]\s*\)/,
+    pattern: /Realtors?\s*\(\s*R\s*\)/i,
     message: 'Use the "®" symbol, not "(R)": write "Realtor®".',
   },
 ];
