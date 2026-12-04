@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'gastos-de-cierre-y-firpta-al-vender-casa-miami-broward-2026': [
+    {
+      q: '¿Cuánto paga el vendedor de impuesto de timbre documental en Miami-Dade frente a Broward?',
+      a: 'En Florida el vendedor suele pagar el impuesto de timbre documental sobre la escritura. En Miami-Dade la tasa es de $0.60 por cada $100 para viviendas unifamiliares (otras clases de propiedad pueden tener tasas distintas) y de $0.70 por cada $100 en Broward y Palm Beach.',
+    },
+    {
+      q: '¿Quién paga el seguro de título del propietario al vender en Miami-Dade o Broward?',
+      a: 'A diferencia de la mayoría de los condados de Florida, en Miami-Dade y Broward la costumbre local establece que el comprador paga el seguro de título del propietario y elige la compañía de cierre, aunque esta asignación puede negociarse expresamente en el contrato FR/BAR.',
+    },
+    {
+      q: '¿La retención FIRPTA del 15% es un impuesto definitivo al vender como extranjero?',
+      a: 'No. FIRPTA es una retención anticipada sobre el precio bruto de venta (15% como regla general, 10% entre $300,001 y $1,000,000 si el comprador la ocupa como residencia principal, o 0% hasta $300,000 con uso residencial del comprador). El impuesto definitivo sobre la ganancia neta se determina al presentar el Formulario 1040-NR y puede ajustarse antes del cierre mediante el Formulario 8288-B con un CPA.',
+    },
+    {
+      q: '¿Los honorarios de corretaje inmobiliario están fijados por ley en Florida?',
+      a: 'No. Los honorarios de corretaje no están establecidos por ley ni por ninguna asociación; se negocian libremente por escrito entre el propietario y la firma de corretaje en el acuerdo de listado antes de comercializar la propiedad.',
+    },
+  ],
   'broward-county-real-estate-market-2026-2027-guide': [
     {
       q: 'What are Broward County median home and condo prices entering 2027?',
