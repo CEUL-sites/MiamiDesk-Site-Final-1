@@ -224,12 +224,12 @@ export function FloridaBuyerJourney() {
                           ? "scale-110 border-gold bg-navy-deep text-gold shadow-lg shadow-navy/20"
                           : index < active
                             ? "border-gold/60 bg-gold text-navy-deep"
-                            : "border-navy/20 bg-white text-navy/55 group-hover:border-gold/60 group-hover:text-navy-deep"
+                            : "border-navy/20 bg-white text-navy/80 group-hover:border-gold/60 group-hover:text-navy-deep"
                       }`}
                     >
                       {stage.number}
                     </span>
-                    <span className={`mt-3 block font-mono text-xs font-bold uppercase tracking-[0.12em] ${selected ? "text-gold-ink" : "text-navy/55"}`}>
+                    <span className={`mt-3 block font-mono text-xs font-bold uppercase tracking-[0.12em] ${selected ? "text-gold-ink" : "text-navy/80"}`}>
                       {stage.verb}
                     </span>
                     <span className={`mt-1 block font-serif text-[15px] leading-tight ${selected ? "text-navy-deep" : "text-navy/60"}`}>

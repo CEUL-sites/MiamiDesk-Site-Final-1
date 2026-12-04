@@ -32,6 +32,7 @@ export function WhatsAppFloat() {
   }, [pathname]);
 
   return (
+    <aside aria-label={label}>
     <a
       href={href}
       target="_blank"
@@ -53,5 +54,6 @@ export function WhatsAppFloat() {
         {label}
       </span>
     </a>
+    </aside>
   );
 }
