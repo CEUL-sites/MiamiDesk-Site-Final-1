@@ -246,7 +246,12 @@ export default function SellNorthMiamiPage() {
         <section className="bg-ivory py-12 md:py-16">
           <div className="mx-auto max-w-5xl px-6">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-6">North Miami Market Research</p>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <a href="/journal/selling-north-miami-home-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Strategy</p>
+                <h3 className="font-serif text-lg text-navy-deep leading-snug">Selling Your North Miami Home in 2026</h3>
+                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the North Miami guide →</p>
+              </a>
               <a href="/journal/international-buyers-south-florida-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Buyer Intelligence</p>
                 <h3 className="font-serif text-lg text-navy-deep leading-snug">International and Out-of-State Buyers in South Florida 2026 — What Sellers Should Know</h3>

@@ -1,7 +1,8 @@
 import './i18n';
-import { StrictMode, lazy, Suspense } from 'react';
+import { StrictMode, Suspense, type ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, createRoutesFromChildren, matchRoutes } from 'react-router-dom';
+import { lazyPage as lazy, type PreloadablePage } from './lib/lazyPage';
 import { HelmetProvider } from 'react-helmet-async';
 import { SchemaOrg } from './components/SEO/SchemaOrg';
 import { HtmlLang } from './components/SEO/HtmlLang';
@@ -75,14 +76,7 @@ if ('scrollRestoration' in window.history) {
 const rootElement = document.getElementById('root');
 
 if (rootElement) {
-  const app = (
-    <StrictMode>
-      <HelmetProvider>
-        <>
-          <BrowserRouter>
-            <SchemaOrg />
-            <HtmlLang />
-            <Suspense fallback={null}>
+  const routes = (
               <Routes>
                 <Route path="/"                              element={<HomePage />} />
                 {/* Primary navigation routes */}
@@ -173,6 +167,17 @@ if (rootElement) {
                 <Route path="/es/madrid"          element={<Navigate to="/markets" replace />} />
 <Route path="*"                   element={<NotFoundPage />} />
               </Routes>
+  );
+
+  const app = (
+    <StrictMode>
+      <HelmetProvider>
+        <>
+          <BrowserRouter>
+            <SchemaOrg />
+            <HtmlLang />
+            <Suspense fallback={null}>
+              {routes}
             </Suspense>
             <Analytics />
             <WhatsAppFloat />
@@ -193,5 +198,15 @@ if (rootElement) {
   // anyway. createRoot gives the same result without the wasted hydration
   // pass or the console errors; the prerendered HTML still serves crawlers,
   // social scrapers, and the pre-JS first paint.
-  createRoot(rootElement).render(app);
+  //
+  // Load the landing route's page chunk BEFORE the first render. Rendering
+  // first would suspend, commit the null Suspense fallback and blank the
+  // prerendered page until the chunk arrived (~400 ms on a mid-range phone).
+  // A failed preload (e.g. a stale chunk after a deploy) still mounts.
+  const mount = () => createRoot(rootElement).render(app);
+  const matches = matchRoutes(createRoutesFromChildren(routes.props.children), window.location.pathname);
+  const leaf = matches?.[matches.length - 1]?.route.element as ReactElement | undefined;
+  const preload = (leaf?.type as Partial<PreloadablePage<object>> | undefined)?.preload;
+  if (preload) preload().then(mount, mount);
+  else mount();
 }
