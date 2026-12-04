@@ -2467,7 +2467,7 @@
       "yoyMedianPriceChange": 0.171,
       "yoyClosedSalesChange": 0.056,
       "flagged": true,
-      "flagNote": "Extremely thin market — small closed-sale volume makes median days to contract volatile"
+      "flagNote": "Small volume market (19 closed sales in Q3 2026) — median days to contract can swing; interpret with caution"
     }
   ]
 }
