@@ -45,7 +45,7 @@ const SERVICES = [
   {
     group: "exposure",
     title: "South Florida Agent-Network Reach",
-    body: "Visibility within the 93,000-member Miami and South Florida REALTORS® ecosystem — the world's largest local REALTOR® association (per its April 2026 merger announcement).",
+    body: "Visibility within the Miami and South Florida REALTORS® ecosystem (93,000 members) — the world's largest local REALTOR® association (per its April 2026 merger announcement).",
   },
   {
     group: "exposure",
@@ -116,7 +116,7 @@ const BILATERAL_ROLES = [
     title: "U.S. & LATAM Exposure",
     subtitle: "Florida License SL705771",
     points: [
-      "Miami MLS & 93,000-member association ecosystem",
+      "Miami MLS & association ecosystem of 93,000 members",
       "Bilingual English / Spanish property packaging",
       "U.S. and Latin American buyer-channel reach",
       "Structured referral inquiry and tour coordination",
@@ -369,7 +369,7 @@ export default function AgentsPage() {
                   body: "Add bilingual South Florida MLS and U.S./LATAM buyer-agent exposure to eligible prime inventory while keeping your local mandate.",
                   points: [
                     "You keep the mandate & client",
-                    "93,000-member association ecosystem",
+                    "Association ecosystem of 93,000 members",
                     "Bilingual U.S. and LATAM buyer channels",
                   ],
                   cta: "Submit a listing",
@@ -847,14 +847,14 @@ export default function AgentsPage() {
                   <p className="mt-2 font-sans text-sm leading-relaxed text-white/80">
                     {careerTrack === "new"
                       ? "Learn MLS pricing, listing preparation, and international buyer-agent coordination directly alongside an active producer—not a back-office manager."
-                      : "Keep your independence while plugging into United Realty Group's 19 Florida office locations and the 93,000-member association ecosystem."}
+                      : "Keep your independence while plugging into United Realty Group's 19 Florida office locations and an association ecosystem of 93,000 members."}
                   </p>
 
                   <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
                     {[
                       "Direct mentorship from an active 25-year producer",
                       "Bilingual English / Spanish international niche",
-                      "93,000-member association & 200+ global portals",
+                      "Association of 93,000 members & 200+ global portals",
                       `${CONTACT.stats.urgAgents} agents · ${CONTACT.stats.urgOfficeNetwork}`,
                     ].map((point) => (
                       <li key={point} className="flex items-start gap-2 rounded border border-white/10 bg-white/[0.04] p-2.5">

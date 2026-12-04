@@ -257,7 +257,7 @@ export default function GlobalDeskPage() {
           summary: "Eligibility review · Approved U.S. activation · Professional introductions",
           points: [
             "Operates as the Florida-licensed Realtor® of record (SL705771 · United Realty Group).",
-            "Prepares bilingual positioning for the 93,000-member South Florida ecosystem.",
+            "Prepares bilingual positioning for the South Florida association ecosystem of 93,000 members.",
             "Screens and structures introductions with cooperating buyer agents.",
           ],
         },

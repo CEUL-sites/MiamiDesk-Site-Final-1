@@ -63,7 +63,7 @@ Carlos Uzcategui has been licensed in Florida since 2001, bringing 25 years of e
 
 The distribution infrastructure has distinct layers:
 
-- **Association and cooperation:** the April 2026 merger announcement described a **93,000-member** organization, **437+ signed international association agreements** and **11 MLS data exchanges** in the U.S. and Canada. These are dated ecosystem figures, not a promise of contact with every member or automatic international placement. [Source: association announcement](https://www.miamirealtors.com/2026/04/20/miami-realtors-and-rworld-announce-merger-creating-the-worlds-largest-local-realtor-association/)
+- **Association and cooperation:** the April 2026 merger announcement described an organization of **93,000 members**, **437+ signed international association agreements** and **11 MLS data exchanges** in the U.S. and Canada. These are dated ecosystem figures, not a promise of contact with every member or automatic international placement. [Source: association announcement](https://www.miamirealtors.com/2026/04/20/miami-realtors-and-rworld-announce-merger-creating-the-worlds-largest-local-realtor-association/)
 
 - **Consumer discovery:** MIAMI’s supplied 2022 distribution materials describe **200+ websites and apps** and marketing in **19 languages**. These program descriptions require confirmation for each listing; not all properties appear on all sites, and participating sites can change.
 

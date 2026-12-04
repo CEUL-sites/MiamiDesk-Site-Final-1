@@ -96,7 +96,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'How does the Miami Global Desk distribute Spanish prime listings in South Florida?',
-      a: 'Subject to property, brokerage, platform, legal, and compliance review, the Miami Global Desk prepares eligible international inventory with English narratives, square-foot metrics, and dollar context for buyer-agent activation inside the 93,000-member Miami and South Florida REALTORS® ecosystem while the originating Spanish agency retains the client relationship and local representation.',
+      a: 'Subject to property, brokerage, platform, legal, and compliance review, the Miami Global Desk prepares eligible international inventory with English narratives, square-foot metrics, and dollar context for buyer-agent activation inside the Miami and South Florida REALTORS® ecosystem of 93,000 members while the originating Spanish agency retains the client relationship and local representation.',
     },
   ],
   'palm-beach-county-real-estate-market-2026-2027-guide': [
@@ -1074,7 +1074,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'Who are the main buyers for Hallandale Beach condominiums?',
-      a: 'Demand comes from seasonal Northeastern and Midwestern residents as well as international buyers reached through the 93,000-member Miami and South Florida REALTORS® MLS and global portal syndication.',
+      a: 'Demand comes from seasonal Northeastern and Midwestern residents as well as international buyers reached through the MLS of Miami and South Florida REALTORS® (93,000 members) and global portal syndication.',
     },
   ],
   'selling-kendall-home-2026': [
@@ -1116,7 +1116,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'How does United Realty Group’s headquarters presence benefit Plantation sellers?',
-      a: 'With United Realty Group headquartered in Plantation and operating 3,500+ agents across 19 Florida office locations plus the MLS of the 93,000-member Miami and South Florida REALTORS®, listings are positioned where active Broward buyer agents search.',
+      a: 'With United Realty Group headquartered in Plantation and operating 3,500+ agents across 19 Florida office locations plus the MLS of Miami and South Florida REALTORS® (93,000 members), listings are positioned where active Broward buyer agents search.',
     },
   ],
   'selling-pompano-beach-home-2026': [
@@ -1172,7 +1172,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'How does MLS and brokerage distribution support a stronger listing launch?',
-      a: 'Eligible properties enter the MLS of the 93,000-member Miami and South Florida REALTORS®, with syndication across 200+ global portals in 19 languages and 260+ U.S. MLSs via RPR, and a referral network of 437+ international agreements — without guaranteeing a specific price or timeline.',
+      a: 'Eligible properties enter the MLS of Miami and South Florida REALTORS® (93,000 members), with syndication across 200+ global portals in 19 languages and 260+ U.S. MLSs via RPR, and a referral network of 437+ international agreements — without guaranteeing a specific price or timeline.',
     },
   ],
   'spain-american-investors-2026': [

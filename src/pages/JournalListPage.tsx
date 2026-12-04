@@ -298,7 +298,7 @@ export default function JournalListPage() {
                   </p>
                   <p className="font-sans text-xs leading-relaxed text-white/65">
                     How foreign property owners, developers, and local listing agencies connect selected international
-                    inventory with Greater Miami’s 93,000-member REALTOR® ecosystem while retaining the local mandate.
+                    inventory with Greater Miami’s REALTOR® ecosystem of 93,000 members while retaining the local mandate.
                   </p>
                   <Link
                     to={`/journal/${featuredPost.slug}`}

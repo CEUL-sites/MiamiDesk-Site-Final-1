@@ -69,7 +69,7 @@ Florida Licensed REALTOR® SL705771 · United Realty Group
 
 Estimado/a [Nombre]:
 
-Le agradezco la conversación del pasado [fecha]. Quiero confirmar mi comprensión de su objetivo: distribución formal en EE. UU. de su cartera prime, con acceso a la red de agentes de compradores que ya representa a inversores latinoamericanos y estadounidenses — sin modificar las relaciones de su agencia con sus clientes en España.
+Le agradezco la conversación del pasado [fecha]. Quiero confirmar mi comprensión de su objetivo: distribución formal en EE. UU. de su cartera prime, con visibilidad ante la red de agentes de compradores que ya representa a inversores latinoamericanos y estadounidenses — sin modificar las relaciones de su agencia con sus clientes en España.
 
 Precisamente para eso está diseñada esta estructura.
 
@@ -101,11 +101,11 @@ REALTOR® Licenciado en Florida SL705771 · United Realty Group
 
 Dear [Name],
 
-Most buyers of Spanish luxury property are LATAM and U.S. investors who already have Realtor® relationships in Miami. A formal MLS listing places your inventory inside the professional ecosystem those agents work from — not a portal, but the MLS of an association of 93,000 members with 437+ international agreements.
+Most buyers of Spanish luxury property are LATAM and U.S. investors who already have Realtor® relationships in Miami. An eligible property submitted for MLS listing, subject to MLS rules and review, sits inside the professional ecosystem those agents work from — not a portal, but the MLS of Miami and South Florida REALTORS®, an association of 93,000 members (per its April 2026 merger announcement) with 437+ international agreements (MIAMI REALTORS® Global Council).
 
-The program also gives you a mandate-winning argument: "Your property will be activated on the Miami MLS international section" — a claim competing agencies cannot make.
+The program also gives you a concrete point for your listing presentations: an eligible property can be submitted for listing in the Miami MLS through me, as the Florida-licensed principal with United Realty Group, subject to MLS rules and review.
 
-United Realty Group is ranked #1 in Florida by closed homes. All U.S.-side activation runs through me as the licensed Florida principal of record; your agency remains the licensed party in Spain.
+United Realty Group is a full-service brokerage with 3,500+ agents across 19 Florida office locations. All U.S.-side activation runs through me as the licensed Florida principal of record; your agency remains the licensed party in Spain.
 
 Details and the four-step model:
 https://homesprofessional.com/spain-mls-listing
@@ -127,11 +127,11 @@ Florida Licensed REALTOR® SL705771 · United Realty Group
 
 Estimado/a [Nombre]:
 
-La mayoría de los compradores de propiedad de lujo en España son inversores latinoamericanos y estadounidenses que ya mantienen relaciones con Realtors® en Miami. Un listado formal en el MLS sitúa su inventario dentro del ecosistema profesional en el que trabajan esos agentes — no es un portal, es el MLS de una asociación de 93.000 miembros con 437+ acuerdos internacionales.
+La mayoría de los compradores de propiedad de lujo en España son inversores latinoamericanos y estadounidenses que ya mantienen relaciones con Realtors® en Miami. Una propiedad elegible presentada para su listado en el MLS, sujeta a las normas y la revisión del MLS, se sitúa dentro del ecosistema profesional en el que trabajan esos agentes — no es un portal, es el MLS de Miami and South Florida REALTORS®, una asociación de 93,000 miembros (según su anuncio de fusión de abril de 2026) con 437+ acuerdos internacionales (MIAMI REALTORS® Global Council).
 
-El programa también le ofrece un argumento de captación que sus competidores no pueden replicar: "Su propiedad será activada en la sección internacional del MLS de Miami."
+El programa también le aporta un argumento concreto para sus presentaciones de captación: una propiedad elegible puede presentarse para su listado en el MLS de Miami a través de mí, como principal licenciado de Florida con United Realty Group, sujeto a las normas y la revisión del MLS.
 
-United Realty Group es la número 1 en Florida por inmuebles cerrados. Toda la activación en EE. UU. se gestiona a través de mi figura como principal licenciado de Florida; su agencia sigue siendo la parte licenciada en España.
+United Realty Group es una correduría de servicio completo con 3.500+ agentes en 19 ubicaciones de oficina en Florida. Toda la activación en EE. UU. se gestiona a través de mi figura como principal licenciado de Florida; su agencia sigue siendo la parte licenciada en España.
 
 Detalles y el modelo de cuatro pasos:
 https://homesprofessional.com/spain-mls-listing
@@ -154,7 +154,7 @@ REALTOR® Licenciado en Florida SL705771 · United Realty Group
 
 Dear [Name],
 
-One thing worth emphasizing: the MLS activation adds a concrete point to your listing presentations before you ever need a buyer. "Your property will also be activated on the Miami MLS international section" is an exposure argument none of your direct competitors can make today.
+One thing worth emphasizing: the MLS listing adds a concrete point to your listing presentations before you ever need a buyer: an eligible property can also be submitted for listing in the Miami MLS, subject to MLS rules and review.
 
 If you have not had a chance to review the methodology brief, it is here:
 https://homesprofessional.com/spain-mls-activation-methodology-brief.pdf
@@ -172,7 +172,7 @@ Carlos Uzcategui · +34 646 853 078 · contact@carlosre.com
 
 Estimado/a [Nombre]:
 
-Hay un aspecto que merece énfasis: la activación en el MLS le aporta un argumento concreto en sus presentaciones de captación antes de necesitar al comprador. "Su propiedad también será activada en la sección internacional del MLS de Miami" es un argumento de exposición que ninguno de sus competidores directos puede ofrecer hoy.
+Hay un aspecto que merece énfasis: el listado en el MLS le aporta un argumento concreto en sus presentaciones de captación antes de necesitar al comprador: una propiedad elegible también puede presentarse para su listado en el MLS de Miami, sujeto a las normas y la revisión del MLS.
 
 Si aún no ha tenido ocasión de revisar el informe metodológico, está disponible aquí:
 https://homesprofessional.com/spain-mls-activation-methodology-brief.pdf
@@ -224,13 +224,13 @@ Carlos Uzcategui · REALTOR® Licenciado en Florida SL705771 · United Realty Gr
 
 **English**
 
-> Hello [Name], it's Carlos Uzcategui — Florida REALTOR® with United Realty Group. Following up on our conversation about the Miami MLS activation program. I've sent a brief methodology document to your email; happy to walk through the four-step structure in a short call whenever it suits you.
+> Hello [Name], it's Carlos Uzcategui — Florida REALTOR® with United Realty Group. Following up on our conversation about submitting eligible inventory for Miami MLS listing. I've sent a brief methodology document to your email; happy to walk through the four-step structure in a short call whenever it suits you.
 
 ---
 
 **Español**
 
-> Buenos días, [Nombre], le escribe Carlos Uzcategui — REALTOR® de Florida con United Realty Group. Le hago seguimiento a nuestra conversación sobre el programa de activación en el MLS de Miami. Le he enviado el informe metodológico a su correo; con mucho gusto le presento la estructura de cuatro pasos en una breve llamada cuando le resulte oportuno.
+> Buenos días, [Nombre], le escribe Carlos Uzcategui — REALTOR® de Florida con United Realty Group. Le hago seguimiento a nuestra conversación sobre la presentación de inventario elegible para su listado en el MLS de Miami, sujeta a las normas y la revisión del MLS. Le he enviado el informe metodológico a su correo; con mucho gusto le presento la estructura de cuatro pasos en una breve llamada cuando le resulte oportuno.
 
 ---
 
@@ -238,13 +238,13 @@ Carlos Uzcategui · REALTOR® Licenciado en Florida SL705771 · United Realty Gr
 
 **English**
 
-> Hello [Name], I'm Carlos Uzcategui — Florida REALTOR® SL705771, United Realty Group. I work with Spanish agencies on formal activation of prime inventory in the Miami MLS international section, reaching the buyer-agent network that already represents LATAM and U.S. investors. Happy to send details or speak broker-to-broker at your convenience.
+> Hello [Name], I'm Carlos Uzcategui — Florida REALTOR® SL705771, United Realty Group. I work with Spanish agencies on submitting eligible prime inventory for Miami MLS listing, subject to MLS rules and review, within the professional ecosystem where agents who represent LATAM and U.S. investors work. Happy to send details or speak broker-to-broker at your convenience.
 
 ---
 
 **Español**
 
-> Buenos días, [Nombre], soy Carlos Uzcategui — REALTOR® Licenciado de Florida SL705771, United Realty Group. Trabajo con agencias españolas en la activación formal de inventario prime en la sección internacional del MLS de Miami, con acceso a la red de agentes que ya representa a inversores latinoamericanos y estadounidenses. Con gusto le envío los detalles o conversamos broker a broker cuando le venga bien.
+> Buenos días, [Nombre], soy Carlos Uzcategui — REALTOR® Licenciado de Florida SL705771, United Realty Group. Trabajo con agencias españolas en la presentación de inventario prime elegible para su listado en el MLS de Miami, sujeto a las normas y la revisión del MLS, dentro del ecosistema profesional en el que trabajan los agentes que representan a inversores latinoamericanos y estadounidenses. Con gusto le envío los detalles o conversamos broker a broker cuando le venga bien.
 
 ---
 
@@ -255,8 +255,8 @@ Carlos Uzcategui · REALTOR® Licenciado en Florida SL705771 · United Realty Gr
 | **"Do we lose the client?"** | No. The written cooperation agreement designates your agency as the agent of record in Spain. All client-facing work in Spain remains yours. The U.S.-side activation and buyer-agent distribution is what we add — nothing is taken away. | No. El acuerdo de cooperación por escrito designa a su agencia como agente del cliente en España. Todo el trabajo de cara al cliente en España sigue siendo suyo. Lo que añadimos es la activación en EE. UU. y la distribución entre agentes de compradores — no se le resta nada. |
 | **"What does it cost?"** | For a new non-exclusive or short-term opportunity, the standard structure is EUR 200 activation per property plus EUR 100 per month per property. Transaction compensation is separate and must be agreed in writing. Meaningful exclusive mandates expected to run approximately six months or longer receive a bespoke Strategic Mandate Review. Prior bespoke arrangements remain unchanged. | Para una oportunidad nueva, no exclusiva o de corto plazo, la estructura estándar es EUR 200 de activación por propiedad más EUR 100 mensuales por propiedad. La compensación transaccional es independiente y debe acordarse por escrito. Los mandatos exclusivos relevantes con una duración prevista de aproximadamente seis meses o más reciben una Revisión de Mandato Estratégico a medida. Los acuerdos especiales anteriores permanecen sin cambios. |
 | **"Is this exclusive?"** | No. You retain full freedom to market your inventory on any other portal, platform, or network. The MLS activation is an additional distribution channel — it does not create exclusivity or conflict with your existing arrangements. | No. Usted conserva plena libertad para comercializar su inventario en cualquier otro portal, plataforma o red. La activación en el MLS es un canal de distribución adicional — no crea exclusividad ni entra en conflicto con sus acuerdos existentes. |
-| **"How is this different from listing on a portal?"** | A portal creates visibility to consumers browsing online. The MLS creates a direct line to 93,000 member agents — professionals with buyer relationships and financial motivation to show your property. Most U.S. transactions are executed through an agent, not through a portal search. This is distribution through the transaction channel, not the discovery channel. | Un portal genera visibilidad para consumidores que navegan en línea. El MLS crea una línea directa con 93.000 agentes miembros — profesionales con relaciones de compradores e incentivo económico para presentar su propiedad. La gran mayoría de las transacciones en EE. UU. se ejecutan a través de un agente, no mediante búsqueda en portales. Esto es distribución a través del canal de transacción, no del canal de descubrimiento. |
-| **"Who is legally responsible in the U.S.?"** | Carlos Uzcategui, Florida Licensed REALTOR® SL705771, through United Realty Group as the licensed Florida broker of record. Your agency remains the licensed party in Spain. That division of responsibility is the structural point — each side is covered by the licensed professional in their own jurisdiction. | Carlos Uzcategui, REALTOR® Licenciado de Florida SL705771, a través de United Realty Group como broker licenciado de Florida. Su agencia sigue siendo la parte licenciada en España. Esa división de responsabilidad es el sentido de la estructura — cada parte está cubierta por el profesional licenciado en su propia jurisdicción. |
+| **"How is this different from listing on a portal?"** | A portal creates visibility to consumers browsing online. The MLS is the system South Florida agents work from daily — professionals with buyer relationships and a financial reason to show a property. Nearly 9 of 10 U.S. buyers purchase through an agent or broker (NAR 2025 Profile of Home Buyers and Sellers), not through a portal search. This is distribution through the transaction channel, not the discovery channel. | Un portal genera visibilidad para consumidores que navegan en línea. El MLS es el sistema con el que trabajan a diario los agentes del sur de Florida — profesionales con relaciones de compradores e incentivo económico para presentar una propiedad. Casi 9 de cada 10 compradores en EE. UU. compran a través de un agente o broker (NAR 2025 Profile of Home Buyers and Sellers), no mediante búsqueda en portales. Esto es distribución a través del canal de transacción, no del canal de descubrimiento. |
+| **"Who is legally responsible in the U.S.?"** | Carlos Uzcategui, Florida Licensed REALTOR® SL705771, through United Realty Group, the licensed Florida brokerage. Your agency remains the licensed party in Spain. That division of responsibility is the structural point — each side is covered by the licensed professional in their own jurisdiction. | Carlos Uzcategui, REALTOR® Licenciado de Florida SL705771, a través de United Realty Group, la correduría licenciada de Florida. Su agencia sigue siendo la parte licenciada en España. Esa división de responsabilidad es el sentido de la estructura — cada parte está cubierta por el profesional licenciado en su propia jurisdicción. |
 
 ---
 
@@ -270,7 +270,7 @@ Carlos Uzcategui · REALTOR® Licenciado en Florida SL705771 · United Realty Gr
 - **Spanish agency remains licensed party in Spain.** The structure requires a licensed Spanish agency as co-party. Do not imply Carlos can act as an agent in Spain.
 - **Equal Housing Opportunity.** All U.S.-side activity is conducted in compliance with the Equal Housing Opportunity Act. Include "Equal Housing Opportunity" in any printed or HTML correspondence using these templates.
 - **MLS eligibility is not guaranteed.** Property-by-property MLS eligibility is subject to Miami and South Florida REALTORS® MLS rules for international listings. Do not represent any specific property as pre-approved for MLS activation.
-- **Source citations.** Agent count (93,000) and international agreements (437+) are attributed to Miami and South Florida REALTORS®. Describe United Realty Group only with defensible, attributed facts — "full-service brokerage founded in 2002, in-house title company (South Florida Title Associates), 3,500+ agents, Florida office network." Do NOT use unverifiable brokerage superlatives ("#1 Florida", "Most Closed Homes", "leading transactional brokerage").
+- **Source citations.** Membership count (93,000 members) and international agreements (437+) are attributed to Miami and South Florida REALTORS®. Describe United Realty Group only with defensible, attributed facts — "full-service brokerage founded in 2002, in-house title company (South Florida Title Associates), 3,500+ agents, Florida office network." Do NOT use unverifiable brokerage superlatives ("#1 Florida", "Most Closed Homes", "leading transactional brokerage").
 
 ---
 
