@@ -82,7 +82,7 @@ Message Carlos on [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622?text=He
 
 ## Source and Compliance Notes
 
-Sources: Internal Revenue Code § 121 & IRS Publication 523 · Fla. Stat. § 193.155 & Florida Amendment 3 · MIAMI REALTORS® October 2026 County Reports · FHFA Q3 2026 HPI (Nov 24, 2026) & FHFA HPI via FRED (`ATNHPIUS12086A`, `ATNHPIUS12099A`, `ATNHPIUS12011A`, `ATNHPIUS33124Q`, `FLSTHPI`, `USSTHPI`). · Network figures: MIAMI REALTORS® Global Council, Realtors Property Resource (RPR), United Realty Group (urgfl.com)
+Sources: Internal Revenue Code § 121 & IRS Publication 523 · Fla. Stat. § 193.155 & Florida Amendment 3 · MIAMI REALTORS® October 2026 County Reports · FHFA Q3 2026 HPI (Nov 24, 2026) & FHFA HPI via FRED (`ATNHPIUS12086A`, `ATNHPIUS12099A`, `ATNHPIUS12011A`, `ATNHPIUS33124Q`, `FLSTHPI`, `USSTHPI`) · Network figures: MIAMI REALTORS® Global Council, Realtors Property Resource (RPR), United Realty Group (urgfl.com)
 
 Information is for general informational purposes only and is not legal, tax, CPA, or appraisal advice. Carlos Uzcategui is a Florida Licensed Realtor® and is not a CPA or tax attorney; consult a qualified tax professional before acting on capital gains or cost-basis calculations.
 
