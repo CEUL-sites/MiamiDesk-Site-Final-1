@@ -129,7 +129,7 @@ const [
 ]);
 
 assert.match(hero, /Your property, placed inside/);
-assert.match(hero, /the world's largest local REALTOR® association\./);
+assert.match(hero, /Start with a plan for your home\./);
 assert.match(hero, /Start with your property address/);
 assert.match(hero, /Enter your South Florida property address/);
 assert.match(hero, /Continue With My Property/);
@@ -138,7 +138,8 @@ assert.match(hero, /Licensed since 2001 · CLHMS · United Realty Group · Engli
 assert.doesNotMatch(hero, /inputEl\.value\s*=/);
 assert.doesNotMatch(hero, /Tilt3D/);
 assert.match(hero, /Licensed Since 2001/i);
-assert.match(hero, /MLS ecosystem 90,000\+ South Florida agents work from daily/);
+assert.match(hero, /Cooperating agents can discover eligible listings/);
+assert.doesNotMatch(hero, /agents work from (?:this MLS )?daily/);
 assert.match(hero, /seller-hero-stats/, "hero figures render as a scannable stat strip, not a paragraph");
 assert.match(hero, /Twenty-five years of Florida practice\. Our team leads your marketing strategy and negotiations\./);
 assert.match(hero, /HeroVideoBackdrop name="home"/, "the homepage hero uses the deferred video backdrop");
