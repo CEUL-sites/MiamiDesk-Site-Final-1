@@ -3,7 +3,6 @@ import { ArrowRight, Download } from "lucide-react";
 import { LEAD_MAGNETS } from "../constants";
 import { trackFunnelEvent } from "../lib/analytics";
 import { HeroVideoBackdrop, type HeroPoster } from "./heroes/HeroVideoBackdrop";
-import figures from "../data/figures.json";
 import "./sellers-reach-hero.css";
 import { HouseBotHero } from "./housebot/HouseBotHero";
 
@@ -14,18 +13,18 @@ const SELLERS_PHONE_POSTER: HeroPoster = { src: "/images/hero/sellers-mobile-cro
 const STAGES = [
   {
     id: "position",
-    label: "Position",
-    text: "Pricing set from closed comparables and current competition, with the property's media and presentation prepared before the listing goes live.",
+    label: "Price",
+    text: "We compare recent sales and competing listings, then prepare your home for market.",
   },
   {
     id: "distribute",
-    label: "Distribute",
-    text: `The listing enters the MLS ecosystem 90,000+ South Florida agents work from daily, with syndication to ${figures.usMls.value} U.S. MLSs and ${figures.globalWebsites.value} global portals in ${figures.languages.value} languages.`,
+    label: "Market",
+    text: "We share eligible listings through the Miami MLS and participating networks.",
   },
   {
     id: "activate",
-    label: "Activate",
-    text: "Direct outreach to the cooperating buyer agents most likely to have a match, then disciplined negotiation and contract protection through closing.",
+    label: "Negotiate",
+    text: "We reach out to buyer agents, compare offers with you, and negotiate the terms.",
   },
 ];
 
@@ -40,10 +39,10 @@ export function SellersReachHero() {
         <div className="seller-reach-layout">
           <div className="seller-reach-copy">
             <h1 id="seller-reach-title">
-              The final price depends <span>on who sees the listing.</span>
+              Selling your <span>South Florida home?</span>
             </h1>
             <p className="seller-reach-subtitle">
-              Pricing, marketing and buyer-agent negotiation, led by a team with 25 years in South Florida.
+              See what your home could sell for, what you might keep, and how we’d market it.
             </p>
             <div className="seller-reach-actions" data-sticky-cta-guard>
               <a
@@ -58,13 +57,13 @@ export function SellersReachHero() {
                 href="#selling-system"
                 className="seller-reach-whatsapp"
                 onClick={() => trackFunnelEvent("seller_strategy_cta", { source: "sellers_hero_system" })}
-              >Explore the Selling System</a>
+              >See How We Sell</a>
             </div>
-            <p className="seller-reach-reassurance">Our team reviews your property, then contacts you to arrange the call. Confidential · No listing commitment</p>
+            <p className="seller-reach-reassurance">Private review. No listing commitment.</p>
             <HouseBotHero variant="sellers" />
           </div>
           <div className="seller-reach-panel hero-panel" data-sticky-cta-guard>
-            <p className="hero-panel-kicker">How your listing is run</p>
+            <p className="hero-panel-kicker">How we sell your home</p>
             <div className="hero-tabs" role="tablist" aria-label="Listing approach">
               {STAGES.map((item, i) => (
                 <button
@@ -102,15 +101,9 @@ export function SellersReachHero() {
         </div>
       </section>
       <section id="selling-system" className="seller-reach-authority" aria-label="Your advisor and professional network" data-sticky-cta-guard>
-        <div className="seller-reach-authority-grid">
-          <div><p>Position</p><span>Pricing analysis, preparation and property narrative</span></div>
-          <div><p>Distribute</p><span>Miami MLS ecosystem, U.S. MLS syndication and global portals</span></div>
-          <div><p>Activate</p><span>Buyer-agent outreach, contract terms and escrow defense</span></div>
-        </div>
         <p className="seller-reach-compliance">Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.</p>
       </section>
       <div className="seller-reach-review-details">
-        <p>Your review covers <strong>pricing &amp; positioning</strong>, <strong>cooperating buyer-agent demand</strong>, and <strong>estimated net proceeds</strong>.</p>
         <a href={LEAD_MAGNETS.sellerNetSheet.url} download onClick={() => trackFunnelEvent("net_sheet_download", { source: "sellers_hero" })}>
           <Download size={16} aria-hidden="true" /> Download the Seller's Net Sheet 2026
         </a>
