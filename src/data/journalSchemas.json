@@ -625,6 +625,139 @@
       }
     ]
   },
+  "florida-flood-disclosure-home-sellers-2026": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/florida-flood-disclosure-home-sellers-2026#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "headline": "Florida Flood Disclosure for Home Sellers: What the Form Asks and When It Is Due",
+        "datePublished": "2026-11-13T08:00:00-05:00",
+        "dateModified": "2026-12-05T07:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/florida-flood-disclosure-home-sellers-2026.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#agent",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida Licensed Realtor®",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "Florida § 689.302 flood disclosure for sellers: what the form asks, when it is due, and how Jan 1, 2027 Citizens flood rules affect South Florida sales.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/florida-flood-disclosure-home-sellers-2026"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1200 S Pine Island Rd, Suite 600",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "Florida Flood Disclosure § 689.302 Compliance",
+          "South Florida Seller Pre-Listing Diligence",
+          "Citizens 2027 Flood Insurance Mandate",
+          "Miami-Dade Broward and Palm Beach Real Estate",
+          "Certified Luxury Home Marketing Specialist",
+          "MLS Institutional Syndication Strategy"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/florida-flood-disclosure-home-sellers-2026#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do you have to disclose flooding when selling a house in Florida?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Section 689.302 of the Florida Statutes requires a seller of residential real property to complete and provide a flood disclosure to the purchaser at or before the time the sales contract is executed. The statutory form asks whether the seller knows of flooding that damaged the property during ownership, whether the seller filed a flood insurance claim, and whether the seller received assistance for flood damage. Questions about how the law applies to a specific property belong with a Florida real estate attorney."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the Florida flood disclosure form ask a seller?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The form opens with a statement that homeowners' insurance policies do not include coverage for damage resulting from floods. The seller then checks boxes stating whether they have knowledge of flooding that damaged the property during their ownership, whether they filed a flood damage claim with an insurance provider, including the National Flood Insurance Program, and whether they received assistance for flood damage, including from the Federal Emergency Management Agency."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When must a Florida seller give the buyer the flood disclosure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The statute requires the disclosure at or before the time the sales contract is executed. In practice, sellers prepare it with the listing file so a buyer reads it before making an offer. A buyer who reads the answers early prices them into the offer, while information that surfaces after a contract is signed tends to reopen negotiation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does homeowners insurance cover flood damage in Florida?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The statutory flood disclosure form states that homeowners' insurance policies do not include coverage for damage resulting from floods, and encourages the buyer to discuss separate flood insurance with an insurance agent. Sellers should keep the declarations page of any current flood policy and elevation certificate in the listing file, because buyers and their insurers routinely ask for them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the January 1, 2027 Citizens flood mandate interact with Florida flood disclosure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Effective January 1, 2027, under Florida Statutes § 627.351(6), all remaining Citizens personal wind policies require separate flood coverage regardless of FEMA flood zone (including Zone X; HO-6 condo and HO-4 tenant policies remain exempt). Supplying your § 689.302 flood disclosure alongside current policy declarations and elevation data helps financed South Florida buyers underwrite total escrow costs upfront."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/florida-flood-disclosure-home-sellers-2026#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Florida Flood Disclosure for Home Sellers: What the Form Asks and When It Is Due",
+            "item": "https://homesprofessional.com/journal/florida-flood-disclosure-home-sellers-2026"
+          }
+        ]
+      }
+    ]
+  },
   "florida-2027-online-listing-property-tax-estimate-law-south-florida": {
     "@context": "https://schema.org",
     "@graph": [
@@ -639,7 +772,7 @@
         },
         "headline": "Florida 2027 Online Listing Property Tax Law: South Florida Guide",
         "datePublished": "2026-11-26T11:00:00-05:00",
-        "dateModified": "2026-11-26T11:00:00-05:00",
+        "dateModified": "2026-12-05T07:00:00-05:00",
         "image": "https://homesprofessional.com/images/journal/og/florida-2027-online-listing-property-tax-estimate-law-south-florida.jpg",
         "author": {
           "@type": "Person",
@@ -658,7 +791,7 @@
             "url": "https://homesprofessional.com/images/urg-logo-original.webp"
           }
         },
-        "description": "Starting Feb 1, 2027, Florida bars portals from using sellers' capped property taxes. Compare South Florida reassessment rules, 7.21% rates, and seller steps.",
+        "description": "Feb 1, 2027 Fla. Stat. § 689.261 bars portals from using sellers' capped taxes. Compare Dec 2026 rates, FHFA Q3 HPI, Amendment 3, and seller prep.",
         "mainEntityOfPage": "https://homesprofessional.com/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida"
       },
       {
