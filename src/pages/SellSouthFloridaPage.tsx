@@ -204,10 +204,10 @@ export default function SellSouthFloridaPage() {
         {/* Section 1: Executive Seller Hero */}
         <SellersReachHero />
 
+        <SellerVideoExplainers />
+
         {/* Section 2 & 3: Listing method & Cooperating Market Comparator */}
         <SellerSellingSystem />
-
-        <SellerVideoExplainers />
 
 
         {/* Section 4: Interactive Net Proceeds Calculator */}
