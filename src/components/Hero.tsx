@@ -13,14 +13,14 @@ const HERO_ADDRESS_PLACEHOLDER = "Enter your South Florida property address";
 /** Distribution layers revealed in the hero card. Every value is read from figures.json. */
 /** Phone-width stat strip: the same figures as the reach card, readable at a glance. */
 const HERO_STATS = [
-  { value: "90,000+", label: "South Florida agents work from this MLS daily" },
+  { value: figures.members.value, label: "Association members (May 2026)" },
   { value: figures.usMls.value, label: "U.S. MLSs" },
   { value: figures.globalWebsites.value, label: "global portals" },
   { value: figures.languages.value, label: "languages" },
 ];
 
 const REACH_LAYERS = [
-  { value: "Miami MLS", label: "The MLS ecosystem 90,000+ South Florida agents work from daily" },
+  { value: "Miami MLS", label: "Cooperating agents can discover eligible listings" },
   { value: `${figures.usMls.value} U.S. MLSs`, label: `Syndicated ${figures.usMls.sublabel}` },
   { value: `${figures.globalWebsites.value} global portals`, label: `Published in ${figures.languages.value} languages` },
   { value: `${figures.internationalAgreements.value} international agreements`, label: `Plus ${figures.mlsDataExchanges.value} MLS data exchanges` },
@@ -144,14 +144,13 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
           <div className="seller-hero-primary">
             <p className="seller-hero-eyebrow">Carlos Uzcategui <span aria-hidden="true">/</span> South Florida</p>
             <h1 id="seller-hero-heading" className="seller-hero-heading">
-              Your property, placed inside{" "}
-              <span className="seller-hero-heading-accent">the world's largest local REALTOR® association.</span>
+              Selling in South Florida?{" "}
+              <span className="seller-hero-heading-accent">Start with a plan for your home.</span>
             </h1>
-            <p className="seller-hero-credentials">Ranking per the Miami and South Florida REALTORS® April 2026 merger announcement.</p>
             <p className="seller-hero-summary">
-              Twenty-five years of Florida practice. Our team leads your marketing strategy and negotiations.
+              Get a private review of comparable sales, pricing, and estimated proceeds with Carlos Uzcategui, affiliated with United Realty Group.
             </p>
-            <ul className="seller-hero-stats" aria-label="Where your listing is seen">
+            <ul className="seller-hero-stats" aria-label="Listing network context">
               {HERO_STATS.map((stat) => (
                 <li key={stat.label}>
                   <strong>{stat.value}</strong>
@@ -180,7 +179,7 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
           <div className="seller-hero-showcase" data-sticky-cta-guard>
             <div className="seller-hero-card overflow-hidden rounded-lg border border-gold/45 bg-[#071321]/95 shadow-2xl backdrop-blur-md">
               <div ref={reachRef} className="seller-hero-reach px-5 pt-5 sm:px-6 sm:pt-6">
-                <p className="hero-panel-kicker">See where your property will be seen</p>
+                <p className="hero-panel-kicker">Where eligible listings can be shared</p>
                 <ul className="hero-reach-list" aria-label="Listing distribution">
                   {REACH_LAYERS.map((layer, i) => (
                     <li key={layer.value} className="hero-reach-item" data-on={i < reachShown ? "true" : "false"}>
@@ -193,7 +192,7 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
                   ))}
                 </ul>
                 <p className="hero-video-sources mt-3">
-                  Sources: Miami and South Florida REALTORS® merger announcement (April 2026); RPR National MLS data exchange; MIAMI REALTORS® Global Council.
+                  Sources: Miami and South Florida REALTORS® (May 2026 member count); RPR National MLS data exchange; MIAMI REALTORS® Global Council.
                 </p>
               </div>
               <div className="seller-hero-intake p-5 sm:p-6">
