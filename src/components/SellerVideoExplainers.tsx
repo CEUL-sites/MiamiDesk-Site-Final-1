@@ -6,15 +6,15 @@ const explainers = [
     id: "RVP5pscWW_o",
     title: "Showings but no offers?",
     time: "24 seconds",
-    takeaway: "Before changing your price, compare recent sales, homes buyers can see today, and the feedback from your showings.",
+    takeaway: "Before you cut the price, check three things.",
     steps: ["Check recent sales", "Compare active listings", "Read buyer feedback"],
   },
   {
     id: "yz2CCCXkA-o",
     title: "Can you sell before moving out?",
     time: "38 seconds",
-    takeaway: "A buyer may agree to let you stay after closing. Discuss the move-out date, fees and deposit, and responsibility for expenses or damage before signing.",
-    steps: ["Agree on timing", "Put terms in writing", "Plan your move"],
+    takeaway: "You can stay after closing if the buyer agrees.",
+    steps: ["Agree on a move-out date", "Discuss fees and expenses", "Put it in writing"],
   },
 ] as const;
 
@@ -25,8 +25,8 @@ export function SellerVideoExplainers() {
     <section className="border-y border-hairline bg-ivory py-12 md:py-16" aria-labelledby="seller-quick-explainers">
       <div className="mx-auto max-w-6xl px-6">
         <p className="font-mono text-xs font-semibold uppercase tracking-widest text-gold-ink">Seller questions, answered</p>
-        <h2 id="seller-quick-explainers" className="mt-2 font-serif text-3xl text-navy-deep md:text-4xl">Two decisions worth getting right before you sell</h2>
-        <p className="mt-3 max-w-2xl text-navy/85">Watch with narration and English captions, or read the key points below.</p>
+        <h2 id="seller-quick-explainers" className="mt-2 font-serif text-3xl text-navy-deep md:text-4xl">Two quick videos for sellers</h2>
+        <p className="mt-3 max-w-2xl text-navy/85">Watch with sound and English captions, or scan the steps.</p>
         <div className="mt-7 grid items-start gap-5 md:grid-cols-2">
           {explainers.map((video) => {
             const expanded = active === video.id;
