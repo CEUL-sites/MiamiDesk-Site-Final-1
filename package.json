@@ -35,7 +35,8 @@
     "verify:seasonal-snow": "node --import tsx scripts/verify-seasonal-snow.ts",
     "verify:ai-desk-quota": "node --import tsx scripts/verify-ai-desk-quota.ts",
     "verify:ai-desk-knowledge": "node --import tsx scripts/verify-ai-desk-knowledge.ts",
-    "verify": "npm run verify:journal && npm run verify:banned-figures && npm run verify:homepage-conversion && npm run verify:review-spotlight && npm run verify:global-desk && npm run verify:visitor-tracking && npm run verify:lead-score && npm run verify:lead-spam && npm run verify:lead-backup && npm run verify:lead-market && npm run verify:lead-tracking && npm run verify:claims && npm run verify:fair-housing && npm run verify:interactive && npm run verify:mobile-hero && npm run verify:urg-offices && npm run verify:housebot && npm run verify:ai-desk-quota && npm run verify:ai-desk-knowledge && npm run verify:seasonal-snow",
+    "verify:ai-desk-handoff-lead": "node --import tsx scripts/verify-ai-desk-handoff-lead.ts",
+    "verify": "npm run verify:journal && npm run verify:banned-figures && npm run verify:homepage-conversion && npm run verify:review-spotlight && npm run verify:global-desk && npm run verify:visitor-tracking && npm run verify:lead-score && npm run verify:lead-spam && npm run verify:lead-backup && npm run verify:lead-market && npm run verify:lead-tracking && npm run verify:claims && npm run verify:fair-housing && npm run verify:interactive && npm run verify:mobile-hero && npm run verify:urg-offices && npm run verify:housebot && npm run verify:ai-desk-quota && npm run verify:ai-desk-knowledge && npm run verify:ai-desk-handoff-lead && npm run verify:seasonal-snow",
     "test:hubspot": "node --test tests/hubspot-sync.test.mjs"
   },
   "reactSnap": {
