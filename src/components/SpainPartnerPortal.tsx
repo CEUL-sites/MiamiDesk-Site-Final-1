@@ -84,7 +84,7 @@ export function SpainPartnerPortal({
     variant === "agents"
       ? "#south-florida-referral"
       : variant === "buyers"
-        ? "#buyer-mandate"
+        ? (es ? "/gilmar-spain?lang=es#register-desk" : "/gilmar-spain#register-desk")
         : es
           ? "/es/agentes#referral-form"
           : "/agents#south-florida-referral";
