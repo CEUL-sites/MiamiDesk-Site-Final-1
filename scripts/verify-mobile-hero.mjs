@@ -22,7 +22,7 @@ assert.match(
   "the preserved property-animation poster must remain prioritized",
 );
 assert.match(hero, /Start with your property address/);
-assert.match(hero, /Know what your home <em>could sell for\.<\/em>/);
+assert.match(hero, /What could your <em>home sell for\?<\/em>/);
 assert.match(hero, /Get My Private Seller Review/);
 assert.match(hero, /src=\{CONTACT\.headshotWebp\}/);
 assert.match(hero, /<summary>Listing network and reach<\/summary>/);
