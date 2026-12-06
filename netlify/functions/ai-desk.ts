@@ -79,7 +79,7 @@ const ACTIVE_MODELS = VERTEX_CONFIG ? vertexModels(process.env) : geminiModels(p
 const EMPTY_REPLY_EN =
   "I was unable to generate a response. Please contact Carlos directly at contact@carlosre.com or via WhatsApp at +1 954-865-6622.";
 const EMPTY_REPLY_ES =
-  "No pude generar una respuesta. Puede contactar a Carlos directamente en contact@carlosre.com o por WhatsApp al +1 954-865-6622.";
+  "No pude generar una respuesta. Puede contactar con Carlos directamente en contact@carlosre.com o por WhatsApp al +1 954-865-6622.";
 /** Time limits for the model call(s), kept well under the 30s gateway timeout. */
 const PER_CALL_MS = 9_000;
 const TOTAL_BUDGET_MS = 18_000;
