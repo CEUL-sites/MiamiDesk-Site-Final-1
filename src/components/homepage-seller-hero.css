@@ -17,13 +17,12 @@
   margin: 15px 0 0;
   color: #fff;
   font-family: var(--font-serif, Georgia, serif);
-  font-size: clamp(48px, 7vw, 94px);
+  font-size: clamp(46px, 6.2vw, 86px);
   letter-spacing: -.05em;
   font-weight: 400;
   line-height: .99;
-  max-width: 10ch;
 }
-.hp-seller-hero h1 em { color: var(--hp-gold); }
+.hp-seller-hero h1 em { display: block; color: var(--hp-gold); }
 .hp-seller-promise { margin-top: 21px; max-width: 43ch; font-size: clamp(16px, 2vw, 20px); line-height: 1.5; color: var(--hp-muted); }
 .hp-seller-cta, .hp-seller-address button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: .7rem; border: 0; border-radius: 6px; background: var(--hp-gold); color: var(--hp-ink); padding: 11px 20px; font-size: .92rem; font-weight: 750; cursor: pointer; }
 .hp-seller-cta { margin-top: 25px; }
@@ -58,7 +57,7 @@
   .hp-seller-hero { padding: 120px 0 24px; }
   .hp-seller-shell { width: min(600px, calc(100% - 36px)); }
   .hp-seller-intro { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .hp-seller-hero h1 { font-size: clamp(39px, 11vw, 61px); margin-top: 9px; line-height: 1.02; max-width: 13ch; }
+  .hp-seller-hero h1 { font-size: clamp(39px, 11vw, 61px); margin-top: 9px; line-height: 1.02; }
   .hp-seller-promise { margin-top: 13px; font-size: 1rem; line-height: 1.45; }
   .hp-seller-cta { margin-top: 16px; }
   .hp-seller-advisor { display: grid; grid-template-columns: minmax(80px, 28%) 1fr; align-items: stretch; box-shadow: none; }
