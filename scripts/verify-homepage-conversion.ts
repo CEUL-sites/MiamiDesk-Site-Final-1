@@ -198,9 +198,10 @@ assert.match(consultation, /Meet Carlos · Private Consultation/);
 const sectionOrder = [
   "<Hero",
   "<HomepageListingApproach />",
+  "<HomepageConsultation",
   "<Proof />",
   "<HomepageObjectives />",
-  "<HomepageConsultation",
+  "<ListingsBrowser compact />",
   "<Footer />",
 ];
 for (let index = 1; index < sectionOrder.length; index += 1) {
@@ -212,7 +213,7 @@ for (let index = 1; index < sectionOrder.length; index += 1) {
 assert.match(home, /<title>South Florida Listing Agent \| Carlos Uzcategui<\/title>/);
 assert.match(
   home,
-  /Sell your South Florida home with Carlos Uzcategui at United Realty Group\. Strategic MLS positioning, buyer-agent negotiation, and contract defense\./,
+  /Request a private South Florida seller review with Carlos Uzcategui\. Get a local price range, estimated sale proceeds, and a plan for when to sell\./,
 );
 assert.match(form, /Private Property Strategy/);
 assert.match(form, /Estrategia Privada de la Propiedad/);
