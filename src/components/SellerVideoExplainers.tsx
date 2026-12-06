@@ -8,7 +8,7 @@ const explainers = [
     title: "Showings but no offers?",
     time: "0:24",
     topic: "Pricing",
-    line: "Before you cut the price",
+    line: "Check three things before cutting your price",
     poster: "/images/seller-video-showings.webp",
     steps: ["Check recent sales", "Compare active listings", "Read buyer feedback"],
   },
@@ -17,7 +17,7 @@ const explainers = [
     title: "Sell before you move?",
     time: "0:38",
     topic: "Your next move",
-    line: "How a written agreement can help",
+    line: "See when staying after closing may be possible",
     poster: "/images/seller-video-moving.webp",
     steps: ["Agree on a move-out date", "Discuss fees and expenses", "Put it in writing"],
   },
@@ -30,7 +30,7 @@ export function SellerVideoExplainers() {
     <section className="seller-films" aria-labelledby="seller-quick-explainers">
       <div className="seller-films-shell">
         <p className="seller-films-kicker">South Florida seller videos</p>
-        <h2 id="seller-quick-explainers">Before you make your next move</h2>
+        <h2 id="seller-quick-explainers">Two selling decisions in under a minute each</h2>
         <div className="seller-films-grid">
           {explainers.map((video) => {
             const expanded = active === video.id;
@@ -88,7 +88,7 @@ export function SellerVideoExplainers() {
         </div>
         <p className="seller-films-meta">English captions · Playing a video loads YouTube</p>
         <a className="seller-films-cta" href="#contact">
-          Request a private seller strategy review <ArrowRight size={17} aria-hidden="true" />
+          Talk through my sale <ArrowRight size={17} aria-hidden="true" />
         </a>
       </div>
     </section>
