@@ -1,162 +1,116 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<<
-/F1 2 0 R /F2 3 0 R /F3 4 0 R /F4 6 0 R
->>
+<< /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
->>
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
 endobj
 3 0 obj
-<<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
->>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R /Annots [7 0 R 8 0 R] >>
 endobj
 4 0 obj
-<<
-/BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
 5 0 obj
-<<
-/Contents 14 0 R /MediaBox [ 0 0 612 792 ] /Parent 13 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 6 0 obj
-<<
-/BaseFont /Symbol /Name /F4 /Subtype /Type1 /Type /Font
->>
+<< /Length 5349 >>
+stream
+0.07 0.13 0.22 rg 0 657 612 135 re f
+0.83 0.68 0.40 rg 0 654 612 3 re f
+BT /F2 10 Tf 0.83 0.68 0.40 rg 1 0 0 1 43 749 Tm (HOMESPROFESSIONAL.COM  /  SOUTH FLORIDA) Tj ET
+BT /F2 34 Tf 1 1 1 rg 1 0 0 1 41 706 Tm (Seller's Net Sheet) Tj ET
+BT /F1 12 Tf 1 1 1 rg 1 0 0 1 43 678 Tm (Compare what you may keep, not just what a buyer offers.) Tj ET
+BT /F2 16 Tf 0.07 0.13 0.22 rg 1 0 0 1 43 623 Tm (1. Compare two offers on the same basis) Tj ET
+BT /F1 10 Tf 0.27 0.32 0.39 rg 1 0 0 1 43 602 Tm (Fill both columns with amounts from the contract and your closing agent.) Tj ET
+0.07 0.13 0.22 rg 43 562 526 25 re f
+BT /F2 10 Tf 1 1 1 rg 1 0 0 1 54 571 Tm (LINE ITEM) Tj ET
+BT /F2 10 Tf 1 1 1 rg 1 0 0 1 385 571 Tm (OFFER A) Tj ET
+BT /F2 10 Tf 1 1 1 rg 1 0 0 1 485 571 Tm (OFFER B) Tj ET
+0.94 0.95 0.97 rg 43 530 526 24 re f
+BT /F1 10 Tf 0.07 0.13 0.22 rg 1 0 0 1 54 538 Tm (Agreed sale price) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 385 538 Tm ($ __________) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 485 538 Tm ($ __________) Tj ET
+1 1 1 rg 43 505 526 24 re f
+BT /F1 10 Tf 0.07 0.13 0.22 rg 1 0 0 1 54 513 Tm (Less: seller credits and repair allowances) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 385 513 Tm ($ __________) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 485 513 Tm ($ __________) Tj ET
+0.94 0.95 0.97 rg 43 480 526 24 re f
+BT /F1 10 Tf 0.07 0.13 0.22 rg 1 0 0 1 54 488 Tm (Less: mortgage payoff and other liens) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 385 488 Tm ($ __________) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 485 488 Tm ($ __________) Tj ET
+1 1 1 rg 43 455 526 24 re f
+BT /F1 10 Tf 0.07 0.13 0.22 rg 1 0 0 1 54 463 Tm (Less: negotiated broker compensation) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 385 463 Tm ($ __________) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 485 463 Tm ($ __________) Tj ET
+0.94 0.95 0.97 rg 43 430 526 24 re f
+BT /F1 10 Tf 0.07 0.13 0.22 rg 1 0 0 1 54 438 Tm (Less: deed documentary stamps, if paid by seller) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 385 438 Tm ($ __________) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 485 438 Tm ($ __________) Tj ET
+1 1 1 rg 43 405 526 24 re f
+BT /F1 10 Tf 0.07 0.13 0.22 rg 1 0 0 1 54 413 Tm (Less: title and settlement costs, if paid by seller) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 385 413 Tm ($ __________) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 485 413 Tm ($ __________) Tj ET
+0.94 0.95 0.97 rg 43 380 526 24 re f
+BT /F1 10 Tf 0.07 0.13 0.22 rg 1 0 0 1 54 388 Tm (Less: tax prorations and HOA or condo charges) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 385 388 Tm ($ __________) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 485 388 Tm ($ __________) Tj ET
+0.96 0.92 0.81 rg 43 355 526 24 re f
+BT /F2 10 Tf 0.07 0.13 0.22 rg 1 0 0 1 54 363 Tm (Estimated net to seller) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 385 363 Tm ($ __________) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 485 363 Tm ($ __________) Tj ET
+BT /F2 16 Tf 0.07 0.13 0.22 rg 1 0 0 1 43 336 Tm (2. Check the deed-tax assumption) Tj ET
+BT /F1 10 Tf 0.27 0.32 0.39 rg 1 0 0 1 43 316 Tm (Illustrative deed taxes only. These figures are not total closing costs.) Tj ET
+0.07 0.13 0.22 rg 43 280 526 24 re f
+BT /F2 10 Tf 1 1 1 rg 1 0 0 1 54 289 Tm (WHERE / WHEN) Tj ET
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 340 289 Tm (PER $100) Tj ET
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 427 289 Tm ($3M SALE) Tj ET
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 505 289 Tm ($8M SALE) Tj ET
+0.94 0.95 0.97 rg 43 250 526 22 re f
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 54 258 Tm (Miami-Dade: deed transfers only a qualifying residence) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 340 258 Tm ($0.60) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 427 258 Tm ($18,000) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 505 258 Tm ($48,000) Tj ET
+1 1 1 rg 43 227 526 22 re f
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 54 235 Tm (Miami-Dade: when the surtax applies) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 340 235 Tm ($1.05) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 427 235 Tm ($31,500) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 505 235 Tm ($84,000) Tj ET
+0.94 0.95 0.97 rg 43 204 526 22 re f
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 54 212 Tm (Broward or Palm Beach: general deed rate) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 340 212 Tm ($0.70) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 427 212 Tm ($21,000) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 505 212 Tm ($56,000) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 43 177 Tm (Tax is per $100 \(or portion thereof\) of taxable consideration. For Miami-Dade, confirm) Tj ET
+BT /F1 9 Tf 0.07 0.13 0.22 rg 1 0 0 1 43 164 Tm (surtax eligibility with your Florida closing agent. Confirm negotiated costs and who pays.) Tj ET
+BT /F1 9 Tf 0.27 0.32 0.39 rg 1 0 0 1 43 145 Tm (Source: Florida Department of Revenue, Documentary Stamp Tax. Verified Dec. 6, 2026.) Tj ET
+0.07 0.13 0.22 rg 43 71 526 56 re f
+BT /F2 13 Tf 1 1 1 rg 1 0 0 1 54 106 Tm (Request a private seller review) Tj ET
+BT /F1 10 Tf 1 1 1 rg 1 0 0 1 54 84 Tm (HomesProfessional.com/sell/  |  Carlos Uzcategui  |  954-865-6622) Tj ET
+BT /F1 8 Tf 0.27 0.32 0.39 rg 1 0 0 1 43 50 Tm (United Realty Group  |  Florida Licensed Realtor - SL705771  |  Equal Housing Opportunity) Tj ET
+BT /F1 8 Tf 0.27 0.32 0.39 rg 1 0 0 1 43 36 Tm (Planning worksheet only. Not a settlement statement, valuation, or legal or tax advice.) Tj ET
+endstream
 endobj
 7 0 obj
-<<
-/Contents 15 0 R /MediaBox [ 0 0 612 792 ] /Parent 13 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
->>
+<< /Type /Annot /Subtype /Link /Rect [43 71 569 127] /Border [0 0 0] /A << /S /URI /URI (https://homesprofessional.com/sell/) >> >>
 endobj
 8 0 obj
-<<
-/Contents 16 0 R /MediaBox [ 0 0 612 792 ] /Parent 13 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
->>
-endobj
-9 0 obj
-<<
-/Contents 17 0 R /MediaBox [ 0 0 612 792 ] /Parent 13 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
->>
-endobj
-10 0 obj
-<<
-/Contents 18 0 R /MediaBox [ 0 0 612 792 ] /Parent 13 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
->>
-endobj
-11 0 obj
-<<
-/PageMode /UseNone /Pages 13 0 R /Type /Catalog
->>
-endobj
-12 0 obj
-<<
-/Author (Carlos Uzcategui, Florida Licensed Realtor\256 SL705771) /CreationDate (D:20260525061421+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20260525061421+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (South Florida Seller's Net Sheet \204 2026 Edition) /Trapped /False
->>
-endobj
-13 0 obj
-<<
-/Count 5 /Kids [ 5 0 R 7 0 R 8 0 R 9 0 R 10 0 R ] /Type /Pages
->>
-endobj
-14 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 797
->>
-stream
-Gatm7>>O!-'RoMSp`>O:T_3\hS`FXa'ZAM<BS2Bn?;0CfflAN:.b&r42^q2B!g?(d3KAOImrH]^T^HFb36?]7#iEoE(e6Cdo8&08J:?!oBX(:-:uElM^'f.cKQ85]#XXfgHk=;c<$CV0Q+M"W,RGVWMG>t8#1K=_Xj;#B:N3[qj#^Y?+oseD&@$u%hUunDfFUn'AYB0fNfM.FKZBI`2BZfddj#K&<hoNWknEDlY<*Y-NH+Qjf8]Xi2]'!a:=%VOC34IL`SdKB^DuuD1$WrfdFIH@9@ZFh#<nEecb:V"NTb'#s*>2S+UHi'6%lPsE>l^@\`ZWpK>?0OIT$jL*=]#G^`hu"M4bV</sb$-B5(e<=MN0OG[cU,O1oHb`@FWGVT+'6EG6n]kJgIC!-@jg%6SmD+[GY3k.nI*A$!s\6fN9l/$+USoV>[U1gT($0aj<gmNX7A28pCbj?O-Io,%_K&>`,2(,hSJZL.Xt79O)ekUbtglI`J9<#hL^i_eI??2s[uV\r6gT$5S4Q?ea_P.\!M<QQ2VbGFCA7^'b*g\gSR/k5#H1Jq]@^.2E4-rQ#u!ck\3p:i\`aJVUGS5,V5DD&"nB^=HD()@G+lXZHoY8<IZZEB%ikmgJ!69e5FUrYda&D@]Q;]24)kU'(Ta*2'9>-2a]Mrg\,=f9!ZnOkI'DBD*PHRRU4;@H9CD_/IUB?sU.4iXV70-/&EM1lf1I(%N\;nfHl&_s:TIZj1lO]S\I^/)+1Mp`M!.C+]f0gdA&:7u,f.F'l1_LqCn!\$D5@#+T$IA?HOaJ<so~>endstream
-endobj
-15 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1947
->>
-stream
-GauHLgN)%,&:O:SlpERO/nPCGq9\B9NnbnT`ehZ.V_`dQ.7e'nMb8S%o[7[H!I0fE=fs(ifjb=pK%RDB(YE"I1@`Q[B:KS4(=Cl07a.T?7a*S,MT.K1:B!7^m7bhb/FkCEnF-M?L)6:0oZ1uW.s)UG[_nL$;)pkW@]WqoVC9o/qg)sT/USJM+44aW)1@B+S<)poI!kI,Hld^GqXfrFD\Tl_Wk[KdJU/she=2KCCnD-4eA8WUpneuo;XZL./Rj:ZDe[*as1IBTVM1t);^KjkPf.'7o/'`M0''4^^^*%IE*F<r91qDHp`q$7^RsT`m>N%B#C_k7RVZ7Gm.Ta#E:&>$Y/X60Bt9;kK;+Z=74ef=)hRM]c1us/Kj4tI.l2H#BMg+]+J)AU]76tebOMZiKpYo*<4#>rTL@Z,S?elP<%N)f<[>C46nITBZ@'&Na3n\IbHb7DDt&-CHnKGB;,ts*U65^LG?B#l`,u8EV0l9?;+hPrU0Q)F9^>e-71R<-%S0!X<;?1s<<]L^RUVl_b/?G=CG(ki.k5-ejh!NKEkoWCP"GabAkC;>35Gl(iZ]%D@TJ^[YK#U)/0lOif^3>@^UHG_i(8FBP'L=WjDICi/;XI&.:?lo6F]_W"bETtK4UFe.kr@>+]jRIL(tAhECZ@0;'o5%pF8-NQc_Kpo"<tN4h,C&aYGHoTYD0c'tfjVP*kf$]2a;b-><h8(F%I'1i6AmauR*=h'o99Ds7/M3E:T1=)V&W/4:pg'GpR%OkM`5&Kp3>i(0N,U<KXgiROJ1;?`;<rE-+b8Ns%TaYU1Qb.e68;3;,'UmUJe&J#W.TqJ/30;P%5hgubL_s.#W?7ghdCA<"(?pH-Ts8)/B4m,i"0g+jRa,eI4d/hP%:S[.RT59P&VYQ"-[ZTEDEEZ>1l68[$[JYZ"KH55<-=d`R"3>PCn=W:AlO[O2?So.?%iM&Y#,XaWi*!dhpQJe'Ec'nI3jWWj43_*jL!X9]fEd,FZ<d-?g7bq?"])7WM(T!);kpUE_)D&;@/Bb7@"GYV#3N0R2;#a:)OS./L="XMJJ[a`^>nVFKL]?tHF%FYDsD"P[aNkYD*=nC!`J=XbJi:7&F),i]cSUOms`i5pZ@^d9;L40QV[$4b;0[(Qf0>#"!:=6.@i6CI*q1@gN`>rJHNJe"CF(O!(fB`lg:OT_9SH<ooLu@<]OE`jJ,NF/?)T/Ya`$f^^G,FFdrmiX_2P=nTNb-%%Fo7+?UQ\Oj8`\L$DRtE($5!glNBi7@M/qB-Qde;#Sc1EQg6brbEFTb2c)"L-L@LqOFZ][R_Gnl$5d/Eh['I.p+f0.\\Y%OQ>;C;g8S,[UgT][M4<Qo*#KWoa:]\oQ!(hnn`aRFugRA&*S-%UX=?ae2aO!`$GZlr'(gc-"l]A<1j4cT8h#]+:V3!=CFkfCX[7X+Wf7-D'uPRn:3dI4C1,WM63nLVmf$9-cBoZ%KR+E?0J]'rT'DZZ^lRQ9QSk3_j'QT2)mMI_b#/*nl-uhCf2f",(5ca6f?\VN:i^OHZ7QOfVH`8N^h^bZ7'iWf6;\r\>%^!g`bT9!KOH<"lH(Z;;H3?cepbeU7T0nR9LPFi+t14ZD0.!<D0+rFN`=8I<3*[X("!Aal4Hdg.3-`,uJm\D,X66$-kZ&-6aCla"V]fN=DHa[:!slK25k#`<G2c.^28987j]CB?ujl#JfVLLp\iW2k/KLd9k1les`e]jY1n*OVfp&mc\b7DdlS"g?GU!AC%jhVn4H]kOo^?8+HEOl=)Sr2kfGm-DU*UFM0au+%CmCOTSG($n&:2A%&qM)L,PWY_MKhrk=p3f*Hg*h=tT^hc)NJL8D%+\s>S0rLb(.)iCf%Dl":n;UrE=;Dma9kg3N_7_KLQGUpb3Q_M94V&4>Q34KQ0d)jWk2_ke&)+(9a@F-7,Hh^dQj#Vqf-?$WhA_UK$/2Z($Rniqb*,q4s~>endstream
-endobj
-16 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2151
->>
-stream
-Gb"/(8TWWE'YaHG]Rr"_;B*HpjjZjAVf<?iY,tHgR9XD3;OHF;OHc))IsW8.EKRYs2-T*<CFiop!q4%]JG4m$`=FK6LG?U1!PEg'J8lEbJOq%on.AD"Hf+SMr(Y3X**fY&K+kJ]3'Lof"%4U+9*RdT``rbSaW<(SRe6gmic8nF>ah+8&,nQ'r,D32:B#W`G4G+`l8]9e_;L"Zp`"Z'#^-&G.$]Aj(PiYLn]@V#Q+nToWJ#;"Srq1=m2Sti*?PKpE,_eSREfqQ"@[R1+jgGr"mh.'#a,edHY;i%Eu3-=+:aIh"=&=#S8tOI8^/Gp^j6L\e/YTki"h+*Y>s08YBri$3sOr\\4[/@>Wl1j8W]nFB%?Q80PbZ^1T5sOc61RiI^)CjT/20SqOY`]1/BBIhFnK&5!_"=E#7;':tQ?S']uTe5i&7C)^R16p6393el.1iH:hSFT*0!'&qH"nCOPI>1kJhU^D\I``K__\1L$l7lf5<tT9e>6"\os3[#@ep'_i^d\<ZB^hnuI]k>4Vi@qJGr&_AlM4rD,PELI\_>3NJVW2&eM;IjbU?n3@Q,`\+1&GtIK;JQ3i.Yr0KV>J[R']E0Ba!)5d+$`+7BW_[J_osZ[P7+DG@(s0T![?r@m$Bt*R>d+n\B)O\?CQ^C"5"1IEV/R."12sm).0Lmq^B++-p5^d^'1oOl6$/!it8(qR)X-5k@'fq1k?CXSg(m1hg;(FBb;P@;7lRGGbkFaN<'VNNWo(d_?/OW9_)=%,XW#J%as*"B0YKbSo;&g%I$&&*3U]S!rgndC;Kk[UT88$045@Jj"VYX.JhlAA=We62L,*27d1I<#3%'MJ.e24gSXs>n5HcuLif-]kA5/$S\`k1[gtbbO,&5c345FWp2UNX"%@0a(AO:1WOA7g&T;Od9H:'=-En"HoJ-HE-OU0_/hdOL=GFUa(e/3\-5.6^c,[$tac*fU<GAo0G4rU'Zr6W["lKD"jlr4`GQ,`)^$0X=,BWg%%)I$(Ku;h0dTaBALAV;2kIpN&;ZKp30amimaO8;&pjd'Kk@fE+*$*l$+>[%A>:a.a_1VBtqkYD3#fP9s=I*ZKA!uI^3#)X3J_/=2)%EiG1Zm)/_h`DPWCn#\<^`5WKP183ieW%"-Q<WdElsed+>?;<ede808"4BX[Bn\0`sXd5Ed.fQ)"LE^fu$k57ZQG\$W/F3'DAMkA3+5$6Yn[]hW+XF]p;$*4d:k#Ak3b+f+Dm[]p^m<92`a9$uK(0A+O#Ce\-\<X*RL@l#g+aMlijXG]b[JRU2lV?>S0*5+d%.U[E4$Gons053^;gYgFR.%K**,hGHp5/eOV:0t\_LlRWL=A`c?n36?Q'H9c$&_F,7CPV#fYPc3;ZSnZd,4/*PqP"Mo'Clb(8"(;Zd*R.&uI#PBgL>o8REs,9V#d2Vq%G,nCb]9fP$M/-8D1N"Ic=.G%3Z*=".*N&40Yo$`jXog1P-i"2j7!Q9mH-[>_#,7D<\)3>%NFZ;TsKJfP3_Qm>URGuH4sh__3AGd$2<[8.nSl3&.N8L:mcYJVE+[FcCtmpL0uj\FIo74I:mFA=In<<WFkrEBO7&nF)kW?3C&]c3m5_>aP&GVZAmjsXt^m!LRuTP+.rT4C%*"#c`[QJFa!<?o(;5Fdq2k?nQOn49Rdms/*QqaGNnJrA,eS_DhDkJ=DI[VLgkU7g3jZqa#\jGB_>JqH4*X4PIg7i7dT/l[CqYSj'VW\B`7r[nNIY2>LPffdWNJtMRts_jC6?>"G.$AMfTGH3&E%pj3-%iFCdN^r/N8hJ_3<Y2^h!jBh]1kfCuX1r4@i"`]'&3:FUB$(bSMY,Mge<X*qd<=N;T5;tI,XXBOqCSY=Trh^*g$pq$Z:M:jmaB1[)-kLDKEgP33CS!C"/\S]E3=bf[Ad\KSqh3!uBhP#0e<)Q^Mj39-sc)m`";0*aH3nqG[(t74N^L2@W=<H!rQesUGG:DD^O*-m*5r&a@m9pEa#sQbG=:Sl\,aatVPceZn>Q)>AOp?<kI5:dSjVpG:V0k@hd/"gt@@CX[GJD*!Cgb'EN/opa8cr"nMeCG5XEdObfY-o6Dln,9*s@JkM]W(Z'eX7k(Pb\6T7r[SrN\F:=?%5Hp\gN]qlKD_AF'`+:("TG?=nlj??d"?mmeVd@./$J]bO3~>endstream
-endobj
-17 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2570
->>
-stream
-Gatm<flGh:(4Fe9gkVjI9d7F+QTP`=d'b]oP`Sk/WQIjIBTep:!0'D[Vt0@<\$8dGBj!;CPpI9\SN_6Z(D`G6Z1RL06Zb&\G98BACmm$!EXeAt',o1m5+bsE9Kt4I$>e&XYlO5%5;K@^-c>QBaL0*.>g!J%.TRqLbj+qHBYMl@#C:0L2a4qP1n)mSj8!qGFa6-Ad=6(PV_i]a^E$&4H9D3Dc2XI4G7<CGr-SO^&$-h*krP+DOMOH!phRKmks`oaQjjClXH6lCqL5>,Wj4,(U97Ie;'AB@5,0[4.)gOuX_:q;=IrAfW-_[q;Iq'>TUftY4I.`O?bks]7d.6f"-4KWr6nO2VB8Sh]m<%`&E&]uV)19DYA"IC=tkjRn`:]Fpp]WR,68%WVI1pi(4dgk18@O#,2H+n1.h;)jLm*f<6:)2H!RQ:6^ef@&R_P:M9IFq;Q:(dPp0i&atp'KOr!^c(*nclXD2&%okI2&,j%a&QC,2&SlfDCqVAR^9fQbH74$B:IZ[LA`Tc^$/nOp;9!ueMR]iR)+aUOGW<D^8c)+qQ=-FN<O:/T7l&m\DqXZo&,#q8^'8f`-M]WWc(5o<3WGMD6(X=IlgGIe*?am#tg2FqnY(Jg3.>W=Qk6)#hZ=-PW>-6A]X;WJIb;'UYh?(Cls$+aMG[?nY2G3R7H(bI$H!0Mh^+.bDpJSVIZ`QN[R`F\"N`,Q_TS!<I2(gVffN=eGRl[Z>-=NipGK/\k@Y[1R5?=7u+_(OO1;p;rPRb0VX<&XGXPKc?5i`g\Y`PgsM\HthnQKJ'ggEfT>o\`f'!]Mt),^A>TJ)\Vp&.s]bR4rMlu!9Zg8h]gW-/:b(r,c/,rQ+eRsYf,e+%*,^R<Ar[lpA?d=p_iKX[P8JnlTemR>)2Mi55!aYqE4Hi@&[^4:u&a@3(QNloG#-l(F8L(+]?NJ0uFE'J/Ad_3MS5>V:cLCof33g,QJisN'0i"XKd'b_"BO.8#T2#Hl&EjLjEKU#8^nc?G5+o:bbenVQl>F6n(*1*DbHupTj5:([&n65]j<Rc"g(OK:mYjZ$+a&=_UMoH8.^WWk&.<#I\W8QMfq22"#=P=)+_:"Ha#,+[Ze>-.j18E3<g!ZC&K94kB6C'dT'961DG@Kj>)Gf"l]`#J]P2j9Z%_>pLZ?6=koU_@c3+7WjGs\E)/TJKhpAD'%l;],A7G[9&0gFZ((1RV9O+Ym1J@HM)?&VX=5E;r11V15rq583;aUS_8C?M9_hq_!+e"_&5_fY`lT&I*D&=VTQ33sXC&*t(OI]T(.NuUITAunEji-1]>SD7@7\D3&sAs`+oB$H3ZdVP#rc('`q5Mh"Hft\Ql\:4XemD5.HL,;*6m2QS7ilV#a0e[;B]GY??!n=J:/oHZ:d:B=c01VP;3_XMjaR5scIs_2%XGmJ'Y$lUrr6,HeK5YXPDrGDr&\'EOJ,%F1i+U$D&Hl.],PY;rHAj\uoQr?0'9DbLk^!H<I!Kd-^YVY%Y6Jn<-gr5U$30ual-c19+t5S2,.'Hse>gu*A_Q:b9q)mfaPsNBV#$q`jIJ;)l@tq5[L`GA*b_/A!S_aV:_,BYrICY92@hW?mD(B1$G4dQlfUWSPjh[BY^C=dfER?_J#U&6M&%hk#:WK^:hUMF`b6:OSd7%68LKWk8:h<9,0G%.[RppS\492Y%BL%SMN'h@jB"/GQ4';mO*:t62sgGAoPM08],pu1VqHIqo@GjdmI)(lNBuJECt#9PF3P%n$U9qL]fZJ_q!X(dj1UTd0*(Qtk4K0f0hW%lKsVg/g*`(\f4uhCH4nS=GtL`NHBmI`"p-oLZ!shb^(IGrq^tI9m%Sc1D]ms\n!CE)CTX7=FD>LH$Kc2=N;!*-es7l:1AT#>rfPa)6k`J'9]+o6[;J&hZ":s/'O.<">fggbe1o;.piWEo>P?l^B;[pjR>0s[(+6En3lP(*(St05>u0+[1DSf!mfpt1GsV?cj,C(@cm,Kpl%,LZ[84_?1d[O9<`"`K%?')\$ImSglhdp-eQkYB1eVEjC:C>G7D@,V=J#Ip-O:4Y^l7$M)U^`FKoE'SpB/"V<+\_51P"LkN(uMh_8BW%#INT+];=sJMELVqoY#>'[quP)d0`AAG;l"X^2O,-3LE5eCT+(XbT&8]h\\/3fl-."qTP$0\&eo1a5L\p(DV_rObIZ=?A?/FQ_iI:`U%BJJueZ4hh4^cKJW621khu0H(g_4f`['7J^mH-c-Tq-'6a#QaQm\!E7Hd6q=<9D4M>@Nbqa]6B+,mK\;qWIM0c:PZfSA32,;sbCCZc7Kf0nKnBB1(A@<4&_\cpYn+m`E%\`,)\d6c9RQ;crZnXmt3bWlT*I*R/"r61-.`Q;>FJp?9ENVRJh'5-0HYKTt=1<=WbrGdsf)R-Za^rq*EY>EP`<f#\6=gI91Sb)+`SB;oP(bC]6P=Q:jU/Wi`t7c3,.Z;I4@[BlGT29C?5r&R9(]eFG3D4&A]6J(h(O]@Eha:=gIPstPp=!,[+1uZH4P[Ob.2cl=u(Ijj(99fMr@`V_Ful^lN!4NbC&ZIIpR#TlBfS.E9RKjp^SaQJQf;uq')j'jDU^"^ru~>endstream
-endobj
-18 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 267
->>
-stream
-GapqCh+kjA$jGSd5/k'CBS7Z'LY[-h'hD$@$b3<#Js'^kfar't3[&%UZB"9IZ@XX(Y'oq-DfG`NTJXk$<JqdX(!icRWmop<gBij72khl/,o<uC[IOp(Xuk>'+<"AaKm9[+VZ-N!dD5OXhQCAIjbhqlA4/UM::t,[p;5aPXf'AL"!sNM(7`[&Z_RBu?-#&F*+P^:Qp\f]-#`7DB]:W?(qqFo>L5.aSX`3r1k&gSc:bT7UkCG^TV83"`<PH<k&u1C:^Y`+]YmB1~>endstream
+<< /Type /Annot /Subtype /Link /Rect [43 139 505 155] /Border [0 0 0] /A << /S /URI /URI (https://floridarevenue.com/taxes/taxesfees/Pages/doc_stamp.aspx) >> >>
 endobj
 xref
-0 19
+0 9
 0000000000 65535 f 
-0000000061 00000 n 
-0000000122 00000 n 
-0000000229 00000 n 
-0000000341 00000 n 
-0000000460 00000 n 
-0000000655 00000 n 
-0000000732 00000 n 
-0000000927 00000 n 
-0000001122 00000 n 
-0000001317 00000 n 
-0000001513 00000 n 
-0000001583 00000 n 
-0000001943 00000 n 
-0000002028 00000 n 
-0000002916 00000 n 
-0000004955 00000 n 
-0000007198 00000 n 
-0000009860 00000 n 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000273 00000 n 
+0000000343 00000 n 
+0000000418 00000 n 
+0000005818 00000 n 
+0000005965 00000 n 
 trailer
-<<
-/ID 
-[<2c5c32dc4c6456c21216be2703849b68><2c5c32dc4c6456c21216be2703849b68>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 12 0 R
-/Root 11 0 R
-/Size 19
->>
+<< /Size 9 /Root 1 0 R >>
 startxref
-10218
+6141
 %%EOF
