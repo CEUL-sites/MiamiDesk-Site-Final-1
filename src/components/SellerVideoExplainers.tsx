@@ -31,6 +31,9 @@ export function SellerVideoExplainers() {
       <div className="seller-films-shell">
         <p className="seller-films-kicker">South Florida seller videos</p>
         <h2 id="seller-quick-explainers">Two selling decisions in under a minute each</h2>
+        <a className="seller-films-cta" href="#contact">
+          Talk through my sale <ArrowRight size={17} aria-hidden="true" />
+        </a>
         <div className="seller-films-grid">
           {explainers.map((video) => {
             const expanded = active === video.id;
@@ -87,9 +90,6 @@ export function SellerVideoExplainers() {
           })}
         </div>
         <p className="seller-films-meta">English captions · Playing a video loads YouTube</p>
-        <a className="seller-films-cta" href="#contact">
-          Talk through my sale <ArrowRight size={17} aria-hidden="true" />
-        </a>
       </div>
     </section>
   );
