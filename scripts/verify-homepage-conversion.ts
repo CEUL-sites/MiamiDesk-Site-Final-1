@@ -129,9 +129,9 @@ const [
 ]);
 
 assert.match(hero, /Start with your property address/);
-assert.match(hero, /Enter your South Florida property address/);
+assert.match(hero, /HERO_ADDRESS_PLACEHOLDER = "Property address"/);
 assert.doesNotMatch(hero, /inputEl\.value\s*=/);
-assert.match(hero, /Know what your home <em>could sell for\.<\/em>/);
+assert.match(hero, /What could your <em>home sell for\?<\/em>/);
 assert.match(hero, /Get My Private Seller Review/);
 assert.match(hero, /src=\{CONTACT\.headshotWebp\}/);
 assert.match(hero, /<summary>Listing network and reach<\/summary>/);
