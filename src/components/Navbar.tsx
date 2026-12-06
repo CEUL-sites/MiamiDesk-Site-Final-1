@@ -1,6 +1,5 @@
-import { AnimatePresence, motion } from "motion/react";
 import { Menu, Phone, Snowflake, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { CONTACT, isSpanishLangRoute } from "../constants";
 import { trackContact, trackMicroConversion } from "../lib/analytics";
@@ -42,6 +41,23 @@ const NAV_ITEMS_ES: NavItem[] = [
 
 export function Navbar() {
   const [isOpen, setIsOpen]     = useState(false);
+  const drawer = useRef<HTMLDialogElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+
+  function openMenu() {
+    const menu = drawer.current;
+    if (!menu || menu.open) return;
+    menu.showModal();
+    setIsOpen(true);
+    closeButton.current?.focus();
+  }
+
+  function closeMenu(restoreFocus = false) {
+    drawer.current?.close();
+    setIsOpen(false);
+    if (restoreFocus) menuButton.current?.focus();
+  }
   const [scrolled, setScrolled] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const [docLang, setDocLang]   = useState(() =>
@@ -55,7 +71,8 @@ export function Navbar() {
   const es = isSpanishLangRoute(currentPath);
   const navItems = es ? NAV_ITEMS_ES : NAV_ITEMS;
   const sellLabel = es ? "Vender mi casa" : "Sell My Home";
-  const sellHref = es ? "/es#list-here" : "/#list-here";
+  const isSellerPage = currentPath === "/sell" || currentPath === "/es/vender";
+  const sellHref = isSellerPage ? "#contact" : es ? "/es#list-here" : "/#list-here";
   const showSeasonalTag = shouldShowSeasonalTag({
     enabled: SEASONAL_SNOW_ENABLED,
     inWindow: isSeasonalWindowActive(),
@@ -88,7 +105,29 @@ export function Navbar() {
     return () => observer.disconnect();
   }, [currentPath, hasInlineLanguageSelector]);
 
-  useEffect(() => { setIsOpen(false); }, [location.pathname]);
+  useEffect(() => {
+    drawer.current?.close();
+    setIsOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches && drawer.current?.open) {
+        drawer.current.close();
+        setIsOpen(false);
+      }
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previous; };
+  }, [isOpen]);
 
   const onLight  = scrolled;
   const navText  = onLight ? "text-navy/75 hover:text-gold" : "text-white/70 hover:text-white";
@@ -216,7 +255,10 @@ export function Navbar() {
         <button
           type="button"
           aria-label={es ? "Abrir menú de navegación" : "Open navigation menu"}
-          onClick={() => setIsOpen(true)}
+          ref={menuButton}
+          aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
+          onClick={openMenu}
           className={`-mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center transition-colors xl:hidden ${onLight ? "text-navy" : "text-white"}`}
         >
           <Menu size={24} />
@@ -224,20 +266,19 @@ export function Navbar() {
       </div>
 
       {/* ── Mobile drawer ─────────────────────────────────── */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, x: "100%" }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: "100%" }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 bg-navy-deep text-white xl:hidden"
-          >
+      <dialog
+        ref={drawer}
+        id="mobile-navigation"
+        aria-label={es ? "Menú de navegación" : "Navigation menu"}
+        onCancel={(event) => { event.preventDefault(); closeMenu(true); }}
+        onClose={() => setIsOpen(false)}
+        className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-navy-deep p-0 text-white xl:hidden"
+      >
             <div className="flex h-full flex-col overflow-y-auto px-6 py-6">
 
               {/* Drawer header */}
               <div className="flex items-start justify-between">
-                <a href="/" onClick={() => setIsOpen(false)} className="flex flex-col gap-2 text-white">
+                <a href="/" onClick={() => closeMenu()} className="flex flex-col gap-2 text-white">
                   <UrgLogo className="h-9 w-auto" inverted />
                   <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
                     Carlos Uzcategui, REALTOR® · FL SL705771 · {es ? "Desde 2001" : "Since 2001"}
@@ -245,7 +286,8 @@ export function Navbar() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => setIsOpen(false)}
+                  ref={closeButton}
+                  onClick={() => closeMenu(true)}
                   aria-label={es ? "Cerrar menú de navegación" : "Close navigation menu"}
                   className="-mr-2 -mt-2 inline-flex h-11 w-11 shrink-0 items-center justify-center text-white/60 transition-colors hover:text-gold"
                 >
@@ -268,7 +310,7 @@ export function Navbar() {
                 </a>
                 <a
                   href={sellHref}
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => closeMenu()}
                   className="flex w-full items-center justify-center bg-gold px-3 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-navy font-semibold"
                 >
                   {sellLabel}
@@ -277,22 +319,19 @@ export function Navbar() {
 
               {/* Nav links */}
               <div className="mt-6 flex flex-col gap-0.5">
-                {navItems.map((item, index) => {
+                {navItems.map((item) => {
                   const active = currentPath === item.href;
                   return (
-                    <motion.a
+                    <a
                       key={item.name}
                       href={item.href}
-                      onClick={() => setIsOpen(false)}
-                      initial={{ opacity: 0, x: 16 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.04 }}
+                      onClick={() => closeMenu()}
                       className={`border-b border-white/8 py-3 font-serif text-2xl transition-colors hover:text-gold ${
                         active ? "text-gold" : "text-white"
                       }`}
                     >
                       {item.name}
-                    </motion.a>
+                    </a>
                   );
                 })}
               </div>
@@ -305,9 +344,7 @@ export function Navbar() {
                 </p>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </dialog>
       </nav>
     </>
   );
