@@ -55,7 +55,8 @@ export function Navbar() {
   const es = isSpanishLangRoute(currentPath);
   const navItems = es ? NAV_ITEMS_ES : NAV_ITEMS;
   const sellLabel = es ? "Vender mi casa" : "Sell My Home";
-  const sellHref = es ? "/es#list-here" : "/#list-here";
+  const isSellerPage = currentPath === "/sell" || currentPath === "/es/vender";
+  const sellHref = isSellerPage ? "#contact" : es ? "/es#list-here" : "/#list-here";
   const showSeasonalTag = shouldShowSeasonalTag({
     enabled: SEASONAL_SNOW_ENABLED,
     inWindow: isSeasonalWindowActive(),
