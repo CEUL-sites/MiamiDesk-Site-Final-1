@@ -28,7 +28,7 @@ export function LocalSellerHero({ city, report, children }: {
           <p className="mt-4 max-w-md text-base leading-relaxed text-white/85 sm:text-lg">
             Get a local price range, an estimate of what you’d keep, and a plan for when to sell.
           </p>
-          <div className="mt-5 max-w-xl rounded-lg border border-white/15 bg-[#132839] p-4 sm:p-5">{children}</div>
+          <div className="mt-5 max-w-xl">{children}</div>
           <div className="mt-5 flex items-center gap-3">
             <img src={CONTACT.headshotSmall} width="52" height="52" alt="" className="h-[52px] w-[52px] shrink-0 rounded-full object-cover" />
             <p className="text-sm leading-snug text-white/80">
