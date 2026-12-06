@@ -414,3 +414,26 @@ assert.match(
 );
 
 console.log("lead score model verified");
+
+
+// The shared consultation form can carry a buyer or an unconfirmed purpose.
+// A high-urgency number and timeline must not make either a seller callback.
+const sharedConsultation: AlertLead = {
+  formName: "seller-consultation",
+  name: "Synthetic consultation",
+  email: "example@example.test",
+  phone: "+12025550123",
+  propertyAddress: "100 Example Avenue",
+  timeline: "Immediately",
+  valueBand: "$5M+",
+};
+const buyer = { ...sharedConsultation, inquiryCategory: "buyer" };
+const unknownPurpose = { ...sharedConsultation, inquiryCategory: "needs_review" };
+const seller = { ...sharedConsultation, inquiryCategory: "south_florida_seller" };
+assert.equal(scoreLead(buyer).reviewKind, "buyer");
+assert.equal(scoreLead(unknownPurpose).reviewKind, "unclear");
+assert.match(formatLeadEmailSubject(buyer, scoreLead(buyer)), /^\[Buyer review\]/);
+assert.match(formatLeadEmailSubject(unknownPurpose, scoreLead(unknownPurpose)), /^\[Purpose review\]/);
+assert.doesNotMatch(formatLeadEmail(unknownPurpose, scoreLead(unknownPurpose)), /Call today|Nurture sequence|Score breakdown/);
+assert.equal(scoreLead(seller).tier, "P1");
+assert.equal(scoreLead(seller).reviewKind, undefined);
