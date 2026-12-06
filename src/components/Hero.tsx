@@ -9,7 +9,7 @@ import "./hero-conversion.css";
 import "./homepage-seller-hero.css";
 import { HouseBotHero } from "./housebot/HouseBotHero";
 
-const HERO_ADDRESS_PLACEHOLDER = "Enter your South Florida property address";
+const HERO_ADDRESS_PLACEHOLDER = "Property address";
 
 const REACH_LAYERS = [
   { value: "Miami MLS", label: "Cooperating agents can discover eligible listings" },
@@ -93,7 +93,7 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
         <div className="hp-seller-intro">
           <div className="hp-seller-message">
             <p className="hp-seller-kicker">For South Florida homeowners</p>
-            <h1 id="seller-hero-heading">Know what your home <em>could sell for.</em></h1>
+            <h1 id="seller-hero-heading">What could your <em>home sell for?</em></h1>
             <p className="hp-seller-promise">
               See what similar homes sold for, what you could keep, and how to time your next move.
             </p>
