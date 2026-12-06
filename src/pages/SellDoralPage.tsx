@@ -46,17 +46,17 @@ export default function SellDoralPage() {
   return (
     <>
       <Helmet>
-        <title>Doral FL Listing Agent &amp; Home Selling | Carlos Uzcategui</title>
-        <meta name="description" content="Doral, FL listing agent — MLS positioning, closing prep, and bilingual representation. Free seller strategy review. Carlos Uzcategui, FL SL705771." />
+        <title>Doral Home Value &amp; Seller Review | Carlos Uzcategui</title>
+        <meta name="description" content="What could your Doral home sell for? Request a private review with Carlos Uzcategui: recent comparable sales, a price range, and estimated proceeds." />
         <link rel="canonical" href="https://homesprofessional.com/sell-doral" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/sell-doral" />
-        <meta property="og:title" content="Sell Your Doral, FL Home | Carlos Uzcategui" />
-        <meta property="og:description" content="Professional seller representation in Doral, FL — MLS placement, buyer-agent outreach, and international distribution. Free confidential strategy review." />
+        <meta property="og:title" content="Doral Home Value &amp; Seller Review | Carlos Uzcategui" />
+        <meta property="og:description" content="What could your Doral home sell for? Request a private review with Carlos Uzcategui: recent comparable sales, a price range, and estimated proceeds." />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Sell Your Doral, FL Home | Carlos Uzcategui, FL SL705771" />
-        <meta name="twitter:description" content="Professional MLS positioning and buyer-agent activation for Doral, FL home sellers. Free strategy review — no listing commitment." />
+        <meta name="twitter:title" content="Doral Home Value &amp; Seller Review | Carlos Uzcategui" />
+        <meta name="twitter:description" content="What could your Doral home sell for? Request a private review with Carlos Uzcategui: recent comparable sales, a price range, and estimated proceeds." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
         <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/sell-doral" />
         <link rel="alternate" hrefLang="en" href="https://homesprofessional.com/sell-doral" />
