@@ -95,12 +95,12 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
             <p className="hp-seller-kicker">For South Florida homeowners</p>
             <h1 id="seller-hero-heading">What could your <em>home sell for?</em></h1>
             <p className="hp-seller-promise">
-              See what similar homes sold for, what you could keep, and how to time your next move.
+              Get a local price range, an estimate of what you’d keep, and a plan for when to sell.
             </p>
             <a href="#list-here" className="hp-seller-cta" onClick={startInquiry}>
               Get My Private Seller Review <ArrowRight size={18} aria-hidden="true" />
             </a>
-            <p className="hp-seller-reassurance">Confidential · No listing commitment</p>
+            <p className="hp-seller-reassurance">Private. No listing commitment.</p>
           </div>
 
           <figure className="hp-seller-advisor">
