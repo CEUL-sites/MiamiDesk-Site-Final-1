@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowRight, Play, X } from "lucide-react";
+import { trackFunnelEvent, trackMicroConversion } from "../lib/analytics";
 import "./seller-video-covers.css";
 
 const explainers = [
@@ -31,7 +32,7 @@ export function SellerVideoExplainers() {
       <div className="seller-films-shell">
         <p className="seller-films-kicker">South Florida seller videos</p>
         <h2 id="seller-quick-explainers">Two selling decisions in under a minute each</h2>
-        <a className="seller-films-cta" href="#contact">
+        <a className="seller-films-cta" href="#contact" onClick={() => trackFunnelEvent("seller_strategy_cta", { source: "seller_video_section" })}>
           Talk through my sale <ArrowRight size={17} aria-hidden="true" />
         </a>
         <div className="seller-films-grid">
@@ -46,7 +47,10 @@ export function SellerVideoExplainers() {
                   aria-expanded={expanded}
                   aria-controls={playerId}
                   aria-label={(expanded ? "Close video: " : "Play video: ") + video.title}
-                  onClick={() => setActive(expanded ? null : video.id)}
+                  onClick={() => {
+                    if (!expanded) trackMicroConversion("seller_video_open", { video_id: video.id, placement: "seller_page" });
+                    setActive(expanded ? null : video.id);
+                  }}
                 >
                   {expanded ? (
                     <><X size={17} aria-hidden="true" /> Close video</>
