@@ -1,21 +1,20 @@
 import { Helmet } from "react-helmet-async";
 import { JsonLd } from "../components/SEO/JsonLd";
 import { AGGREGATE_RATING } from "../data/reviews";
-import { BadgeCheck, ChevronRight, Download } from "lucide-react";
+import { BadgeCheck, ChevronRight } from "lucide-react";
 import { Navbar } from "../components/Navbar";
+import { LocalSellerHero } from "../components/LocalSellerHero";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { DesktopStickyCTA } from "../components/DesktopStickyCTA";
 import { ExitIntentModal } from "../components/ExitIntentModal";
-import { LazyVideo } from "../components/LazyVideo";
-import { HeroReachBar } from "../components/HeroReachBar";
 import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
 import { HeroSellerForm } from "../components/HeroSellerForm";
 import { NeighborhoodMarketStats } from "../components/NeighborhoodMarketStats";
 import { CityListingsSample } from "../components/CityListingsSample";
 import { NearbyMarkets } from "../components/NearbyMarkets";
 import { FaqAccordion } from "../components/FaqAccordion";
-import { CONTACT, LEAD_MAGNETS } from "../constants";
+import { CONTACT } from "../constants";
 import figures from "../data/figures.json";
 import { PembrokePinesMarketReport } from "../components/PembrokePinesMarketReport";
 import { pembrokePinesReport } from "../data/pembrokePinesReport";
@@ -26,8 +25,8 @@ const ppThrough = new Intl.DateTimeFormat("en-US", { month: "short", day: "numer
 // Publication date of the November 2026 market report (videos + dataset).
 const REPORT_PUBLISHED = "2026-11-24";
 const REPORT_OG = "https://homesprofessional.com/images/reports/pembroke-pines-2026-11-og.jpg";
-const PAGE_TITLE = "Pembroke Pines FL Listing Agent | Carlos Uzcategui";
-const PAGE_DESCRIPTION = "Sell your Pembroke Pines, FL home with Carlos Uzcategui at United Realty Group. Nov 2026 4-bedroom MLS market report and a private seller review.";
+const PAGE_TITLE = "Pembroke Pines Home Value & Seller Review | Carlos Uzcategui";
+const PAGE_DESCRIPTION = "See recent Pembroke Pines home sales, including the 4-bedroom market report. Ask Carlos Uzcategui for your price range and estimated proceeds.";
 
 const PEMBROKE_PINES_FAQS = [
   {
@@ -129,83 +128,9 @@ export default function SellPembrokePinesPage() {
       <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-20 lg:pb-0">
         <Navbar />
 
-        {/* Hero */}
-        <section className="relative overflow-hidden bg-navy-deep px-6 pt-20 pb-10 md:pt-28 md:pb-12 text-center sm:px-10">
-          <LazyVideo idle src="/videos/luxury_listing_showcase.mp4" className="absolute inset-0 h-full w-full object-cover opacity-[0.14] pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-transparent to-navy-deep/80 pointer-events-none" />
-          <div className="relative">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Pembroke Pines, FL · Seller Advisory</p>
-            {/* Headline: original wording, set as two controlled lines (white statement + gold italic
-                payoff). Phrase locks keep "Pembroke Pines", "with the reach" and "REALTOR® association."
-                together, so no single word is ever orphaned on its own line. */}
-            <h1 className="mx-auto mt-6 max-w-6xl font-serif text-white" style={{ lineHeight: 1.1, letterSpacing: "-0.01em" }}>
-              <span className="block text-balance" style={{ fontSize: "clamp(1.7rem, 3.7vw, 3.15rem)" }}>
-                Sell your <span className="whitespace-nowrap">Pembroke Pines</span> home{" "}
-                <span className="whitespace-nowrap">with the reach</span>
-              </span>
-              <em className="mt-2 block text-balance italic text-gold" style={{ fontSize: "clamp(1.35rem, 3.1vw, 2.65rem)" }}>
-                of the world's largest local{" "}
-                <span className="whitespace-nowrap">REALTOR<span className="not-italic" style={{ fontSize: "0.5em", verticalAlign: "0.85em", marginLeft: "0.04em", marginRight: "-0.1em" }}>®</span> association.</span>
-              </em>
-            </h1>
-            <p className="mx-auto mt-3 max-w-2xl font-sans text-xs leading-relaxed text-white/60">Ranking per the Miami and South Florida REALTORS® April 2026 merger announcement.</p>
-            <p className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/60">
-              Pembroke Pines' master-planned communities, schools and established neighborhoods call for pricing built on
-              community-level evidence and wide professional exposure.
-              Professional MLS positioning. Buyer-agent outreach. International distribution.
-            </p>
-            <ul className="mx-auto mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2.5">
-              {[
-                "MLS-based pricing & positioning",
-                "Your most likely buyer — local & global",
-                "A clear net-proceeds estimate",
-              ].map((item) => (
-                <li key={item} className="inline-flex items-center gap-2 font-sans text-[13px] text-white/75">
-                  <BadgeCheck size={15} className="flex-shrink-0 text-gold" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            {/* Address-first seller form above the fold; the full intake remains at #contact. */}
-            <div className="mx-auto mt-8 max-w-xl">
-              <HeroSellerForm progressiveDesktop sourcePage="sell-pembroke-pines-hero" />
-            </div>
-            <p className="mt-4 font-sans text-[13px] text-white/60">
-              Want the pricing analysis first?{" "}
-              <a href="/home-value" className="text-gold underline underline-offset-4 hover:text-white">Request a home value review</a>
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
-              <span className="flex gap-0.5" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <svg key={i} width="12" height="12" viewBox="0 0 12 12" fill="#B08D57">
-                    <path d="M6 0l1.35 4.15H12L8.32 6.72 9.67 10.87 6 8.3 2.33 10.87 3.68 6.72 0 4.15h4.65z" />
-                  </svg>
-                ))}
-              </span>
-              <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-                5.0 · Free &amp; confidential · No listing commitment · Personal reply from Carlos
-              </span>
-            </div>
-
-            <blockquote className="mx-auto mt-5 max-w-md border-l-2 border-gold/30 pl-4 text-left">
-              <p className="font-sans text-sm italic leading-relaxed text-white/55">"Professional, responsive, and knowledgeable about the Pembroke Pines market. The strategy review was detailed and genuinely useful from the start."</p>
-              <footer className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold/50">— Patricia M., Pembroke Pines, FL</footer>
-            </blockquote>
-
-            <div className="mt-5 flex items-center justify-center gap-2">
-              <a href={LEAD_MAGNETS.sellerNetSheet.url} download className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold/70 underline-offset-2 hover:text-gold hover:underline">
-                <Download size={11} />
-                Or download the Seller's Net Sheet 2026
-              </a>
-            </div>
-            <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              United Realty Group · CLHMS · FL SL705771 · 25 Years Licensed in Florida · Office: Weston, FL 33331
-            </p>
-            <HeroReachBar />
-          </div>
-        </section>
+        <LocalSellerHero city="Pembroke Pines" report={{ href: "#pembroke-pines-market-report", label: "Watch the four-bedroom market report" }}>
+          <HeroSellerForm progressiveDesktop sourcePage="sell-pembroke-pines-hero" />
+        </LocalSellerHero>
 
         <PembrokePinesMarketReport />
 
@@ -313,7 +238,7 @@ export default function SellPembrokePinesPage() {
           </div>
         </section>
 
-        {/* Market snapshot — MIAMI REALTORS® April 2026 city report (src/data/cityMarketStats.ts) */}
+        {/* Full city snapshot from the period recorded in cityMarketStats.ts. */}
         <NeighborhoodMarketStats city="Pembroke Pines" />
         <CityListingsSample city="Pembroke Pines" />
         <NearbyMarkets current="sell-pembroke-pines" />
