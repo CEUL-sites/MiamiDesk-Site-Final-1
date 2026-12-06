@@ -162,7 +162,8 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
             ))}
           </ul>
           <p className="hp-seller-reach-note">
-            Distribution is subject to property eligibility, MLS rules and partner participation.
+            Distribution is subject to property eligibility, MLS rules and partner participation. Not all properties
+            appear on all websites and apps, and participating sites may change.
           </p>
           <p className="hp-seller-reach-source">
             Sources: Miami and South Florida REALTORS® (members, post-merger May 11, 2026); Realtors Property Resource
