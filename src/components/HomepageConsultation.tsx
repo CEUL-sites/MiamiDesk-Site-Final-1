@@ -7,18 +7,18 @@ import { UrgLogo } from "./UrgLogo";
 const PROCESS_STEPS = [
   {
     step: "01",
-    label: "Comp & Market Read",
+    label: "Review your home",
     summary: "Our team reviews your property address, closed comparable sales, and active competition.",
   },
   {
     step: "02",
-    label: "Private Strategy Call",
-    summary: "He contacts you by phone or WhatsApp to align pricing, net proceeds, and your next-move timeline.",
+    label: "Plan your sale",
+    summary: "Carlos follows up by phone or WhatsApp to discuss price, estimated proceeds, and when to move.",
   },
   {
     step: "03",
-    label: "Zero Obligation",
-    summary: "No automated sales sequence and no listing commitment—just a direct, data-grounded read.",
+    label: "Decide what’s next",
+    summary: "You can use the review to plan your next move without committing to list.",
   },
 ] as const;
 
@@ -56,7 +56,7 @@ export function HomepageConsultation({
               id="consultation-heading"
               className="mt-3 font-serif text-3xl text-white sm:text-4xl md:text-5xl tracking-tight leading-tight"
             >
-              Personal Representation.<br />Institutional Infrastructure.
+              Talk through your sale with Carlos.
             </h2>
 
             {/* Executive Portrait & Core Credentials Card */}
@@ -176,7 +176,7 @@ export function HomepageConsultation({
                   Let’s Start With Your Property.
                 </h3>
                 <p className="mt-1.5 font-sans text-xs text-white/70 leading-relaxed">
-                  Provide your address and preferred timing for a private, data-grounded strategy review.
+                  Start with your address. We’ll ask how to reach you on the next step.
                 </p>
               </div>
 
