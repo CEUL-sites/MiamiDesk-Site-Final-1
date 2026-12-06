@@ -56,13 +56,15 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
   }
 
   function startInquiry(event: MouseEvent<HTMLAnchorElement>) {
-    event.preventDefault();
-    const target = document.getElementById("list-here");
-    target?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      block: "start",
-    });
-    target?.querySelector<HTMLInputElement>('input[name="propertyAddress"]')?.focus({ preventScroll: true });
+    const field = quickAddressRef.current;
+    if (field) {
+      event.preventDefault();
+      field.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "nearest",
+      });
+      field.focus({ preventScroll: true });
+    }
     trackMicroConversion("hp_cta_click", { type: "seller_strategy", location: "hero_intro" });
   }
 
