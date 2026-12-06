@@ -92,7 +92,8 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
             </p>
 
             <div className="hp-seller-address" data-sticky-cta-guard>
-              <form onSubmit={handleQuickAddress} noValidate>
+              {/* action keeps a no-JavaScript visitor on course to the consultation intake. */}
+              <form action="#list-here" onSubmit={handleQuickAddress} noValidate>
                 <label htmlFor="hero-quick-address">Start with your property address</label>
                 <div className="hp-seller-address-row">
                   <div className="hp-seller-address-field">
