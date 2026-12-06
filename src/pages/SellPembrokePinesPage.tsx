@@ -26,8 +26,8 @@ const ppThrough = new Intl.DateTimeFormat("en-US", { month: "short", day: "numer
 // Publication date of the November 2026 market report (videos + dataset).
 const REPORT_PUBLISHED = "2026-11-24";
 const REPORT_OG = "https://homesprofessional.com/images/reports/pembroke-pines-2026-11-og.jpg";
-const PAGE_TITLE = "Pembroke Pines FL Listing Agent | Carlos Uzcategui";
-const PAGE_DESCRIPTION = "Sell your Pembroke Pines, FL home with Carlos Uzcategui at United Realty Group. Nov 2026 4-bedroom MLS market report and a private seller review.";
+const PAGE_TITLE = "Pembroke Pines Home Value & Seller Review | Carlos Uzcategui";
+const PAGE_DESCRIPTION = "See recent Pembroke Pines home sales, including the 4-bedroom market report. Ask Carlos Uzcategui for your price range and estimated proceeds.";
 
 const PEMBROKE_PINES_FAQS = [
   {
