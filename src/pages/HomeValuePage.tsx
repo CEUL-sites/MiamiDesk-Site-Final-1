@@ -192,9 +192,9 @@ export default function HomeValuePage() {
             aria-hidden="true"
           />
 
-          <div className="relative mx-auto max-w-7xl px-6 lg:grid lg:grid-cols-12 lg:items-start lg:gap-12">
+          <div className="relative mx-auto max-w-7xl px-6 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-12">
             {/* Left Column: Editorial Positioning & Interactive 3-Step Process */}
-            <div className="lg:col-span-6 lg:pr-4">
+            <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:pr-4">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold">
                 Confidential · MLS Comparative Analysis · South Florida
               </p>
@@ -206,10 +206,10 @@ export default function HomeValuePage() {
                 <em className="font-normal italic text-gold">Property Worth Today?</em>
               </h1>
               <p className="mt-5 max-w-xl font-sans text-base leading-relaxed text-white/75 sm:text-lg">
-                Receive a private MLS-based valuation, submarket absorption analysis, and preliminary net-proceeds review prepared by our team.
+                Get a private price range and a preliminary estimate of what you could keep after selling.
               </p>
 
-              {/* Mobile fold CTA: below lg the form stacks under this column. */}
+              {/* The form follows the main offer in the reading order. */}
               <a
                 href="#valuation-form"
                 className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 bg-gold px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-navy lg:hidden"
@@ -218,6 +218,19 @@ export default function HomeValuePage() {
                 <ArrowDown size={14} aria-hidden="true" />
               </a>
 
+            </div>
+
+            {/* Right Column: Immediate Address-First Valuation Form */}
+            <div id="valuation-form" className="mt-7 scroll-mt-24 lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:mt-0">
+              <div id="contact" className="shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+                <SellerIntakeForm sourcePage="home-value" />
+              </div>
+              <div className="mt-4 flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/65">
+                <BadgeCheck size={14} className="text-gold" />
+                Confidential Review · No Commitment Required · Equal Housing Opportunity
+              </div>
+            </div>
+            <div className="lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:pr-4">
               {/* What happens after you submit — a plain list, not a second control beside the form */}
               <ol className="mt-8 space-y-4 border-t border-white/10 pt-6" aria-label="What happens after you submit">
                 {HOW_IT_WORKS.map((step) => (
@@ -254,17 +267,6 @@ export default function HomeValuePage() {
               <p className="mt-6 font-mono text-xs uppercase tracking-[0.12em] text-white/60">
                 {CONTACT.licenseDisplay} · United Realty Group · 25 Years South Florida Experience
               </p>
-            </div>
-
-            {/* Right Column: Immediate Address-First Valuation Form */}
-            <div id="valuation-form" className="mt-12 scroll-mt-24 lg:col-span-6 lg:mt-0">
-              <div id="contact" className="shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-                <SellerIntakeForm sourcePage="home-value" />
-              </div>
-              <div className="mt-4 flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/65">
-                <BadgeCheck size={14} className="text-gold" />
-                Confidential Review · No Commitment Required · Equal Housing Opportunity
-              </div>
             </div>
           </div>
         </section>
