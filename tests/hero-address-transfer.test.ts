@@ -475,11 +475,11 @@ test("Hero -> HomepageConsultation -> HeroSellerForm interactive address transfe
   assert.equal(getConsultationInput("propertyAddress").props.value, "", "blank hero submit must not alter consultation address");
   assert.equal(env.dataLayer.length, 0, "blank hero submit must not emit microconversion events");
 
-  // Separate seller CTA ("Request a Private Seller Strategy") opens empty consultation normally
+  // Separate seller CTA ("Get My Private Seller Review") opens empty consultation normally
   const requestStrategyCta = h.findAll(
-    (n) => n.type === "a" && h.textOf(n).includes("Request a Private Seller Strategy"),
+    (n) => n.type === "a" && h.textOf(n).includes("Get My Private Seller Review"),
   )[0];
-  assert.ok(requestStrategyCta, "Request a Private Seller Strategy link must exist");
+  assert.ok(requestStrategyCta, "Get My Private Seller Review link must exist");
   h.act(() => {
     requestStrategyCta.props.onClick({ preventDefault() {} });
   });
@@ -488,7 +488,7 @@ test("Hero -> HomepageConsultation -> HeroSellerForm interactive address transfe
   assert.equal(h.domElements.get("id:list-here")?.scrolledIntoView, true, "separate CTA scrolls to #list-here");
   assert.equal(h.getActiveFocusedNode()?.name, "propertyAddress", "separate CTA focuses consultation propertyAddress");
 
-  // ── Case 1: Enter sample address in hero; activate Continue With My Property -> consultation shows exact trimmed address
+  // ── Case 1: Enter sample address in hero; activate Continue -> consultation shows exact trimmed address
   h.act(() => {
     getHeroInput().props.onChange({ target: { value: "  15951 SW 41 St, Weston, FL  " } });
   });
