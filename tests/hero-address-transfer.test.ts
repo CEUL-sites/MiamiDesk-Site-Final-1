@@ -486,7 +486,7 @@ test("Hero -> HomepageConsultation -> HeroSellerForm interactive address transfe
   });
   assert.equal(getConsultationInput("propertyAddress").props.value, "", "separate CTA keeps consultation empty");
   assert.equal(getAlerts(getConsultationForm()).length, 0, "separate CTA does not trigger consultation error");
-  assert.equal(h.domElements.get("id:hero-quick-address")?.scrolledIntoView, true, "seller CTA scrolls to the inline address");
+  assert.equal(h.domElements.get("input:name:heroPropertyAddress")?.scrolledIntoView, true, "seller CTA scrolls to the inline address");
   assert.equal(h.getActiveFocusedNode()?.name, "heroPropertyAddress", "seller CTA focuses the inline address");
 
   // ── Case 1: Enter sample address in hero; activate Continue -> consultation shows exact trimmed address
