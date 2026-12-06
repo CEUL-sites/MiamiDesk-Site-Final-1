@@ -7,6 +7,7 @@ import { HomepageListingApproach } from "../components/HomepageListingApproach";
 import { Proof } from "../components/Proof";
 import { HomepageObjectives } from "../components/HomepageObjectives";
 import { HomepageConsultation } from "../components/HomepageConsultation";
+import { HomepageFaq } from "../components/HomepageFaq";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { DesktopStickyCTA } from "../components/DesktopStickyCTA";
@@ -55,6 +56,8 @@ export default function HomePage() {
         />
         <Proof />
         <HomepageObjectives />
+        {/* Agent questions for search and AI answer engines; schema shares the array. */}
+        <HomepageFaq />
         {/* Buyers can still jump here from the Search homes shortcut. */}
         <ListingsBrowser compact />
         {/* Global Footer (Preserved untouched in Phase 1) */}
