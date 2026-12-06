@@ -47,20 +47,16 @@ export default function HomePage() {
         <Navbar />
         {/* Section A: Hero */}
         <Hero onAddressSubmit={handleHeroAddressSubmit} />
-        {/* Primary Live Bridge IDX Search Desk */}
-        <ListingsBrowser compact />
-        {/* Section B: Why Our Listing Approach */}
+        {/* Keep the seller story and intake together before the secondary journeys. */}
         <HomepageListingApproach />
-        {/* Section C: Proven Client Confidence */}
-        <Proof />
-        {/* Section D: Choose Your Property Objective */}
-        <HomepageObjectives />
-        {/* City seller guides live in the footer market directory (same links, one list). */}
-        {/* Section E: Meet Carlos / Private Consultation */}
         <HomepageConsultation
           initialAddress={addressTransfer?.address ?? ""}
           addressTransfer={addressTransfer}
         />
+        <Proof />
+        <HomepageObjectives />
+        {/* Buyers can still jump here from the Search homes shortcut. */}
+        <ListingsBrowser compact />
         {/* Global Footer (Preserved untouched in Phase 1) */}
         <Footer />
         <MobileStickyCTA />
