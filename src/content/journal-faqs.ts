@@ -27,6 +27,24 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
       a: 'Además del ITP regional en segunda mano (6% en Madrid, 7% en Andalucía o 10% en Valencia, calculado sobre el mayor valor entre escritura y valor de referencia catastral) o el 10% de IVA más AJD en obra nueva, los propietarios no UE/EEE tributan un 24% sobre renta bruta en el IRNR (Modelo 210 del 1 al 20 de abril según Orden HAC/623/2026) y quedan sujetos al ITSGF a partir de 3 millones de euros netos.',
     },
   ],
+  'fort-lauderdale-home-valuation-cma-net-proceeds-2026-2027': [
+    {
+      q: 'What are Fort Lauderdale single-family and condo median prices entering 2027?',
+      a: 'In MIAMI REALTORS® Q2 2026 official city reports, Fort Lauderdale single-family homes posted a $762,500 median sale price (+13.8% YoY) and $1,684,815 average across 6.3 months of supply and 56 median days to contract, while condominiums posted a $483,263 median (+5.9% YoY) and $740,388 average across 10.4 months of supply and 85 median days.',
+    },
+    {
+      q: 'How does the FHFA Q3 2026 Fort Lauderdale index differ from MLS median prices?',
+      a: 'Released November 24, 2026, the FHFA Q3 2026 repeat-sales index for the Fort Lauderdale–Pompano Beach–Sunrise MSAD rose +0.80% year-over-year while holding property quality constant across identical single-family homes. Monthly or quarterly MLS medians reflect the specific mix of homes sold in that period rather than constant-quality appreciation.',
+    },
+    {
+      q: 'What closing costs do Fort Lauderdale sellers pay in Broward County?',
+      a: "Broward County sellers typically pay Florida deed documentary stamps at $0.70 per $100 of sale price ($5,337.50 on a $762,500 sale), prorated property taxes through the closing date, HOA or condo estoppel fees, mortgage payoff release costs, and negotiated brokerage compensation. By Broward County custom, the buyer generally pays for the owner's title insurance policy unless negotiated otherwise in the FR/BAR contract.",
+    },
+    {
+      q: 'Which 2026–2027 Florida rules affect Fort Lauderdale home valuations and buyer budgets?',
+      a: "Key cutoffs include December 31, 2026 for condo SIRS/Milestone Inspection compliance and Amendment 3 permanent Florida residency tiers, January 1, 2027 for FHFA's $855,400 conforming loan limit and Citizens' mandatory flood coverage rule (following a 12.6% average Broward Citizens HO-3 rate cut), and February 1, 2027 for Florida Statutes § 689.261 barring portals from displaying sellers' Save Our Homes-capped tax bills.",
+    },
+  ],
   'selling-house-with-tenants-florida-2026': [
     {
       q: 'What happens to the security deposit when a rented house is sold in Florida?',
@@ -376,19 +394,23 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'florida-flood-disclosure-home-sellers-2026': [
     {
       q: 'Do you have to disclose flooding when selling a house in Florida?',
-      a: 'Yes. Section 689.302 of the Florida Statutes requires a seller of residential real property to complete and provide a flood disclosure to the purchaser at or before the time the sales contract is executed. The statutory form asks whether the seller knows of flooding that damaged the property during the seller\'s ownership, whether the seller filed a flood insurance claim, and whether the seller received assistance for flood damage. Questions about how the law applies to a specific property belong with a Florida real estate attorney.',
+      a: 'Yes. Section 689.302 of the Florida Statutes requires a seller of residential real property to complete and provide a flood disclosure to the purchaser at or before the time the sales contract is executed. The statutory form asks whether the seller knows of flooding that damaged the property during ownership, whether the seller filed a flood insurance claim, and whether the seller received assistance for flood damage. Questions about how the law applies to a specific property belong with a Florida real estate attorney.',
     },
     {
       q: 'What does the Florida flood disclosure form ask a seller?',
-      a: 'The form opens with a statement that homeowners\' insurance policies do not include coverage for damage resulting from floods. The seller then checks boxes stating whether they have knowledge of flooding that damaged the property during their ownership, whether they filed a flood damage claim with an insurance provider, including the National Flood Insurance Program, and whether they received assistance for flood damage, including from the Federal Emergency Management Agency. The form also defines flooding for the purpose of those answers.',
+      a: "The form opens with a statement that homeowners' insurance policies do not include coverage for damage resulting from floods. The seller then checks boxes stating whether they have knowledge of flooding that damaged the property during their ownership, whether they filed a flood damage claim with an insurance provider, including the National Flood Insurance Program, and whether they received assistance for flood damage, including from the Federal Emergency Management Agency.",
     },
     {
       q: 'When must a Florida seller give the buyer the flood disclosure?',
-      a: 'The statute requires the disclosure at or before the time the sales contract is executed. In practice, sellers prepare it with the listing file so a buyer reads it before making an offer. A buyer who reads the answers early prices them into the offer, while information that surfaces after a contract is signed tends to reopen the negotiation. The exact sequence for a given sale is worth confirming with the closing attorney or title agent.',
+      a: 'The statute requires the disclosure at or before the time the sales contract is executed. In practice, sellers prepare it with the listing file so a buyer reads it before making an offer. A buyer who reads the answers early prices them into the offer, while information that surfaces after a contract is signed tends to reopen negotiation.',
     },
     {
       q: 'Does homeowners insurance cover flood damage in Florida?',
-      a: 'The statutory flood disclosure form states that homeowners\' insurance policies do not include coverage for damage resulting from floods, and it encourages the buyer to discuss separate flood insurance with the buyer\'s own insurance agent. Whether a particular property has flood coverage, and what it costs, depends on the policy in force and the insurer. Sellers should keep the declarations page of any current flood policy in the listing file, because buyers and their insurers routinely ask for it.',
+      a: "The statutory flood disclosure form states that homeowners' insurance policies do not include coverage for damage resulting from floods, and encourages the buyer to discuss separate flood insurance with an insurance agent. Sellers should keep the declarations page of any current flood policy and elevation certificate in the listing file, because buyers and their insurers routinely ask for them.",
+    },
+    {
+      q: 'How does the January 1, 2027 Citizens flood mandate interact with Florida flood disclosure?',
+      a: 'Effective January 1, 2027, under Florida Statutes § 627.351(6), all remaining Citizens personal wind policies require separate flood coverage regardless of FEMA flood zone (including Zone X; HO-6 condo and HO-4 tenant policies remain exempt). Supplying your § 689.302 flood disclosure alongside current policy declarations and elevation data helps financed South Florida buyers underwrite total escrow costs upfront.',
     },
   ],
   'international-investor-south-florida-income-property-2026': [
