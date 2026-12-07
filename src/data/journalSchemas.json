@@ -1,4 +1,130 @@
 {
+  "vender-propiedad-espana-compradores-miami-eeuu-2027": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/vender-propiedad-espana-compradores-miami-eeuu-2027#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "inLanguage": "es-ES",
+        "headline": "Vender Propiedad en España a Compradores de Miami y EE. UU. (2027)",
+        "datePublished": "2026-12-06T07:00:00-05:00",
+        "dateModified": "2026-12-06T07:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/vender-propiedad-espana-compradores-miami-eeuu-2027.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#agent",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida Licensed Realtor®",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "Cómo propietarios y agencias en España activan propiedades prime ante compradores de Miami y EE. UU. en 2027: fiscalidad, cooperación y distribución.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/vender-propiedad-espana-compradores-miami-eeuu-2027"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1200 S Pine Island Rd, Suite 600",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "Cooperación Inmobiliaria España y Miami",
+          "Distribución Internacional de Propiedades Prime en España",
+          "Madrid Marbella Costa del Sol Barcelona Valencia Ibiza",
+          "Certified Luxury Home Marketing Specialist",
+          "Miami Global Desk",
+          "Florida Licensed Realtor SL705771"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/vender-propiedad-espana-compradores-miami-eeuu-2027#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Pueden seguir comprando vivienda en España los compradores de Miami y EE. UU. en 2027 sin la Golden Visa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Aunque la Ley Orgánica 1/2025 derogó la Golden Visa inmobiliaria desde el 3 de abril de 2025, ciudadanos y residentes de EE. UU. pueden adquirir propiedades en España sin restricciones de propiedad tras obtener un NIE. Quienes desean residir de forma continua utilizan vías migratorias separadas como el visado de nómada digital o la residencia no lucrativa."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿La agencia española pierde su mandato o el cierre local al activar una propiedad en el Miami Global Desk?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. La agencia o promotor originador conserva íntegramente el mandato en España, la relación directa con el propietario, las visitas en destino, la negociación y la formalización ante notario. Carlos Uzcategui actúa únicamente bajo su licencia de Florida (SL705771) y coordina las vías de visibilidad y cooperación profesional en el sur de Florida."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo funciona la compensación de cooperación entre una agencia en España y Florida?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La compensación por transacción se define caso por caso, es independiente de cualquier tarifa de activación y se acuerda siempre por escrito entre las partes profesionales o firmas de corretaje autorizadas antes de iniciar la comercialización bilateral, sin que exista compensación automática ni garantizada."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué impuestos clave evalúa un comprador estadounidense antes de presentar oferta en España?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Además del ITP regional en segunda mano (6% en Madrid, 7% en Andalucía o 10% en Valencia, calculado sobre el mayor valor entre escritura y valor de referencia catastral) o el 10% de IVA más AJD en obra nueva, los propietarios no UE/EEE tributan un 24% sobre renta bruta en el IRNR (Modelo 210 del 1 al 20 de abril según Orden HAC/623/2026) y quedan sujetos al ITSGF a partir de 3 millones de euros netos."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/vender-propiedad-espana-compradores-miami-eeuu-2027#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Vender Propiedad en España a Compradores de Miami y EE. UU. (2027)",
+            "item": "https://homesprofessional.com/journal/vender-propiedad-espana-compradores-miami-eeuu-2027"
+          }
+        ]
+      }
+    ]
+  },
   "fort-lauderdale-home-valuation-cma-net-proceeds-2026-2027": {
     "@context": "https://schema.org",
     "@graph": [
