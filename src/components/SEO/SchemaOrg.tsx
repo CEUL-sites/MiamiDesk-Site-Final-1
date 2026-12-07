@@ -192,6 +192,7 @@ const sitewideSchema: JsonLdSchema[] = [
     ],
     sameAs: [
       CONTACT.linkedin,
+      CONTACT.youtube,
       "https://www.realtor.com/realestateagents/56b2bc997e54f7010020ea51",
       "https://www.homes.com/real-estate-agents/carlos-uzcategui/tgh3j9b/",
       "https://www.loopnet.com/commercial-real-estate-brokers/profile/carlos-uzcategui/35mjrefb",

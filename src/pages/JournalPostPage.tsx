@@ -128,6 +128,7 @@ export default function JournalPostPage() {
       sameAs: [
         'https://www.realtor.com/realestateagents/56b2bc997e54f7010020ea51',
         CONTACT.linkedin,
+        CONTACT.youtube,
       ],
     },
     publisher: {
