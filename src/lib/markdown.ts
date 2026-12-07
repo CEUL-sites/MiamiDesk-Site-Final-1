@@ -191,6 +191,18 @@ function markdownToHtml(md: string): string {
     const img = t.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
     if (img) {
       close();
+      // Video: ![caption](/videos/clip.mp4) or ![caption](/videos/clip.mp4 /images/poster.jpg)
+      const [src, poster] = img[2].trim().split(/\s+/);
+      if (/\.(mp4|webm)$/i.test(src)) {
+        const caption = img[1].replace(/"/g, '&quot;');
+        const posterAttr = poster ? ` poster="${poster}"` : '';
+        html.push(
+          `<figure class="my-10"><video src="${src}"${posterAttr} controls playsinline muted preload="metadata" aria-label="${caption}" class="w-full max-h-[80vh] bg-navy border border-bone"></video>` +
+            (img[1] ? `<figcaption class="mt-3 text-sm text-navy/60">${inline(img[1])}</figcaption>` : '') +
+            '</figure>',
+        );
+        continue;
+      }
       html.push(`<img src="${img[2]}" alt="${img[1]}" loading="lazy" class="w-full my-10 border border-bone" />`);
       continue;
     }
