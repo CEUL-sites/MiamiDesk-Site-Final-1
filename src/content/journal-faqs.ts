@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'fort-lauderdale-home-valuation-cma-net-proceeds-2026-2027': [
+    {
+      q: 'What are Fort Lauderdale single-family and condo median prices entering 2027?',
+      a: 'In MIAMI REALTORS® Q2 2026 official city reports, Fort Lauderdale single-family homes posted a $762,500 median sale price (+13.8% YoY) and $1,684,815 average across 6.3 months of supply and 56 median days to contract, while condominiums posted a $483,263 median (+5.9% YoY) and $740,388 average across 10.4 months of supply and 85 median days.',
+    },
+    {
+      q: 'How does the FHFA Q3 2026 Fort Lauderdale index differ from MLS median prices?',
+      a: 'Released November 24, 2026, the FHFA Q3 2026 repeat-sales index for the Fort Lauderdale–Pompano Beach–Sunrise MSAD rose +0.80% year-over-year while holding property quality constant across identical single-family homes. Monthly or quarterly MLS medians reflect the specific mix of homes sold in that period rather than constant-quality appreciation.',
+    },
+    {
+      q: 'What closing costs do Fort Lauderdale sellers pay in Broward County?',
+      a: "Broward County sellers typically pay Florida deed documentary stamps at $0.70 per $100 of sale price ($5,337.50 on a $762,500 sale), prorated property taxes through the closing date, HOA or condo estoppel fees, mortgage payoff release costs, and negotiated brokerage compensation. By Broward County custom, the buyer generally pays for the owner's title insurance policy unless negotiated otherwise in the FR/BAR contract.",
+    },
+    {
+      q: 'Which 2026–2027 Florida rules affect Fort Lauderdale home valuations and buyer budgets?',
+      a: "Key cutoffs include December 31, 2026 for condo SIRS/Milestone Inspection compliance and Amendment 3 permanent Florida residency tiers, January 1, 2027 for FHFA's $855,400 conforming loan limit and Citizens' mandatory flood coverage rule (following a 12.6% average Broward Citizens HO-3 rate cut), and February 1, 2027 for Florida Statutes § 689.261 barring portals from displaying sellers' Save Our Homes-capped tax bills.",
+    },
+  ],
   'selling-house-with-tenants-florida-2026': [
     {
       q: 'What happens to the security deposit when a rented house is sold in Florida?',
