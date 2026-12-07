@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'vender-propiedad-espana-compradores-miami-eeuu-2027': [
+    {
+      q: '¿Pueden seguir comprando vivienda en España los compradores de Miami y EE. UU. en 2027 sin la Golden Visa?',
+      a: 'Sí. Aunque la Ley Orgánica 1/2025 derogó la Golden Visa inmobiliaria desde el 3 de abril de 2025, ciudadanos y residentes de EE. UU. pueden adquirir propiedades en España sin restricciones de propiedad tras obtener un NIE. Quienes desean residir de forma continua utilizan vías migratorias separadas como el visado de nómada digital o la residencia no lucrativa.',
+    },
+    {
+      q: '¿La agencia española pierde su mandato o el cierre local al activar una propiedad en el Miami Global Desk?',
+      a: 'No. La agencia o promotor originador conserva íntegramente el mandato en España, la relación directa con el propietario, las visitas en destino, la negociación y la formalización ante notario. Carlos Uzcategui actúa únicamente bajo su licencia de Florida (SL705771) y coordina las vías de visibilidad y cooperación profesional en el sur de Florida.',
+    },
+    {
+      q: '¿Cómo funciona la compensación de cooperación entre una agencia en España y Florida?',
+      a: 'La compensación por transacción se define caso por caso, es independiente de cualquier tarifa de activación y se acuerda siempre por escrito entre las partes profesionales o firmas de corretaje autorizadas antes de iniciar la comercialización bilateral, sin que exista compensación automática ni garantizada.',
+    },
+    {
+      q: '¿Qué impuestos clave evalúa un comprador estadounidense antes de presentar oferta en España?',
+      a: 'Además del ITP regional en segunda mano (6% en Madrid, 7% en Andalucía o 10% en Valencia, calculado sobre el mayor valor entre escritura y valor de referencia catastral) o el 10% de IVA más AJD en obra nueva, los propietarios no UE/EEE tributan un 24% sobre renta bruta en el IRNR (Modelo 210 del 1 al 20 de abril según Orden HAC/623/2026) y quedan sujetos al ITSGF a partir de 3 millones de euros netos.',
+    },
+  ],
   'selling-house-with-tenants-florida-2026': [
     {
       q: 'What happens to the security deposit when a rented house is sold in Florida?',
