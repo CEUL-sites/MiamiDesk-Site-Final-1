@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'doral-home-valuation-cma-net-proceeds-2026-2027': [
+    {
+      q: 'What are Doral median home and condo prices entering 2027?',
+      a: 'In MIAMI REALTORS® Q3 2026 city reports, Doral single-family homes recorded a $1,010,000 median sale price (+2.5% YoY) with 6.3 months of supply, 49 median days to contract, and a 95.8% list-to-sale ratio, while Doral condos and townhouses posted a $489,000 median (-2.2% YoY) with 7.8 months of supply, 74 median days, and a 95.6% list-to-sale ratio.',
+    },
+    {
+      q: 'What documentary stamp tax rate applies when selling a Doral home or condo?',
+      a: 'Under Florida Statutes § 201.02 and § 201.031, Miami-Dade deeds transferring a single-family residence or individual residential condominium unit are exempt from the $0.45 surtax and pay $0.60 per $100 of consideration ($6,060 on a $1,010,000 sale or $2,934 on $489,000). Commercial, multi-family, vacant land, and bulk transfers pay $1.05 per $100.',
+    },
+    {
+      q: 'How does the 2027 $855,400 conforming loan limit affect Doral sellers?',
+      a: "Effective January 1, 2027, FHFA's $855,400 1-unit conforming loan limit creates a $1,069,250 purchase price ceiling at 20% down. That places Doral's $1,010,000 Q3 2026 single-family median inside conforming mortgage financing rather than requiring jumbo underwriting.",
+    },
+    {
+      q: "Who pays owner's title insurance and CDD assessments in a Doral sale?",
+      a: "By local Miami-Dade closing custom, the buyer typically pays for the owner's title insurance policy and selects the closing agent unless negotiated otherwise in the FR/BAR contract. Property taxes and Community Development District (CDD) assessments are paid in arrears and prorated through the closing date as a seller credit.",
+    },
+  ],
   'fort-lauderdale-home-valuation-cma-net-proceeds-2026-2027': [
     {
       q: 'What are Fort Lauderdale single-family and condo median prices entering 2027?',
