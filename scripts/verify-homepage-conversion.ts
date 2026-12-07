@@ -128,23 +128,21 @@ const [
   readFile("src/data/figures.json", "utf8"),
 ]);
 
-assert.match(hero, /Your property, placed inside/);
-assert.match(hero, /the world's largest local REALTOR® association\./);
 assert.match(hero, /Start with your property address/);
-assert.match(hero, /Enter your South Florida property address/);
-assert.match(hero, /Continue With My Property/);
-assert.match(hero, /Next: share your contact details\. Our team reviews your property and contacts you to arrange a private strategy call\./);
-assert.match(hero, /Licensed since 2001 · CLHMS · United Realty Group · English \/ Español/);
+assert.match(hero, /HERO_ADDRESS_PLACEHOLDER = "Property address"/);
 assert.doesNotMatch(hero, /inputEl\.value\s*=/);
+assert.match(hero, /What could your <em>home sell for\?<\/em>/);
+assert.match(hero, /Get My Private Seller Review/);
+assert.match(hero, /src=\{CONTACT\.headshotWebp\}/);
+assert.match(hero, /<summary>Listing network and reach<\/summary>/);
+assert.match(hero, /<summary>Ask the Miami Desk AI assistant<\/summary>/);
+assert.doesNotMatch(hero, /HeroVideoBackdrop|seller-hero-stats/);
+assert.ok(hero.indexOf("Get My Private Seller Review") < hero.indexOf("Listing network and reach"));
 assert.doesNotMatch(hero, /Tilt3D/);
 assert.match(hero, /Licensed Since 2001/i);
-assert.match(hero, /MLS ecosystem 90,000\+ South Florida agents work from daily/);
-assert.match(hero, /seller-hero-stats/, "hero figures render as a scannable stat strip, not a paragraph");
-assert.match(hero, /Twenty-five years of Florida practice\. Our team leads your marketing strategy and negotiations\./);
-assert.match(hero, /HeroVideoBackdrop name="home"/, "the homepage hero uses the deferred video backdrop");
+assert.match(hero, /Cooperating agents can discover eligible listings/);
+assert.doesNotMatch(hero, /agents work from (?:this MLS )?daily/);
 assert.match(hero, /Sources: Miami and South Florida REALTORS®/, "hero figures carry a displayed source line");
-assert.match(hero, /Request a Private Seller Strategy/);
-assert.match(hero, /Explore Our Listing Approach/);
 assert.doesNotMatch(hero, /HeroPropertyAnimation/);
 assert.doesNotMatch(hero, /autoPlay/);
 assert.match(hero, /href="#list-here"/, "the hero CTA navigates to the consultation intake");
@@ -200,9 +198,10 @@ assert.match(consultation, /Meet Carlos · Private Consultation/);
 const sectionOrder = [
   "<Hero",
   "<HomepageListingApproach />",
+  "<HomepageConsultation",
   "<Proof />",
   "<HomepageObjectives />",
-  "<HomepageConsultation",
+  "<ListingsBrowser compact />",
   "<Footer />",
 ];
 for (let index = 1; index < sectionOrder.length; index += 1) {
@@ -214,7 +213,7 @@ for (let index = 1; index < sectionOrder.length; index += 1) {
 assert.match(home, /<title>South Florida Listing Agent \| Carlos Uzcategui<\/title>/);
 assert.match(
   home,
-  /Sell your South Florida home with Carlos Uzcategui at United Realty Group\. Strategic MLS positioning, buyer-agent negotiation, and contract defense\./,
+  /Request a private South Florida seller review with Carlos Uzcategui\. Get a local price range, estimated sale proceeds, and a plan for when to sell\./,
 );
 assert.match(form, /Private Property Strategy/);
 assert.match(form, /Estrategia Privada de la Propiedad/);

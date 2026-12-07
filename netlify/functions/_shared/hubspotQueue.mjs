@@ -100,8 +100,8 @@ function structuredFields(input) {
  if(!input||typeof input!=='object'||Array.isArray(input))return {};
  return Object.fromEntries(Object.entries(input).filter(([k,v])=>typeof v==='string'&&v&&/^[A-Za-z]{1,40}$/.test(k)&&!['botField','formName','formRenderedAt'].includes(k)).slice(0,40).map(([k,v])=>[k,v.slice(0,4000)]));
 }
-/** Delayed HubSpot copy of a lead received by lead-notify. Lambda-style callers use eventual reads. */
-export async function enqueueBackupLead(raw,store=getStore(HUBSPOT_STORE),now=Date.now()) {
+/** Normalize the backup payload identically for CRM routing and internal alerts. */
+export function backupInquiryInput(raw) {
  const {botField,formRenderedAt,crmFields,...base}=raw||{};
  const form=base.formName||'';
  // crmFields adds the structured answers the sync needs. The screened contact
@@ -111,6 +111,11 @@ export async function enqueueBackupLead(raw,store=getStore(HUBSPOT_STORE),now=Da
  if(COUNTRY_IN_CITY.has(form)){fields.country=structuredFields(crmFields).country||fields.city||'';fields.city='';}
  if(form==='agency-partner-intake')fields.propertyAddress='';
  fields.received_via='backup notifier (lead-notify)';
+ return {form,fields,formRenderedAt};
+}
+/** Delayed HubSpot copy of a lead received by lead-notify. Lambda-style callers use eventual reads. */
+export async function enqueueBackupLead(raw,store=getStore(HUBSPOT_STORE),now=Date.now()) {
+ const {form,fields,formRenderedAt}=backupInquiryInput(raw);
  const probe=makeJob(form,fields,'probe');
  if(!probe)return {status:'skipped'};
  const identity=leadIdentity(probe,formRenderedAt);

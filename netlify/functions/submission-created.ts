@@ -118,6 +118,7 @@ export default async (request: Request) => {
       name, email, phone, propertyAddress, city, timeline, message,
       formName,
       sourcePage: fields.sourcePage || formName,
+      inquiryCategory: classifyInquiry(formName, fields),
       leadSource,
       valueBand: fields.valueBand || "",
       occupancy: fields.occupancy || "",

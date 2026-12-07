@@ -6,7 +6,8 @@ import { corsHeaders as buildCorsHeaders, isForbiddenOrigin, rateLimit } from ".
 import { assessLeadSpam, storeQuarantine } from "./_shared/leadSpam";
 import { scoreLead, formatLeadEmail, formatLeadEmailSubject } from "./_shared/leadScore";
 import { getLeadMarketContext, shouldFetchMarketContext } from "./_shared/leadMarketContext";
-import { enqueueBackupLead } from "./_shared/hubspotQueue.mjs";
+import { backupInquiryInput, enqueueBackupLead } from "./_shared/hubspotQueue.mjs";
+import { classifyInquiry } from "./_shared/hubspotSync.mjs";
 
 // Synchronous backup notifier. The forms call this directly (keepalive) at the
 // same time they POST to Netlify Forms, so a lead is delivered even if Netlify
@@ -163,7 +164,11 @@ export const handler: Handler = async (event: HandlerEvent) => {
     return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ error: "Missing email and phone" }) };
   }
 
-  const scored = scoreLead(lead);
+  const inquiry = backupInquiryInput(raw);
+  const scored = scoreLead({
+    ...lead,
+    inquiryCategory: classifyInquiry(inquiry.form || lead.formName, inquiry.fields),
+  });
   // P1/P2 only — P3 is nurture-track, so it skips the Bridge lookup entirely.
   // Never blocks: getLeadMarketContext has its own hard timeout + try/catch
   // and resolves to null on anything short of a clean result.

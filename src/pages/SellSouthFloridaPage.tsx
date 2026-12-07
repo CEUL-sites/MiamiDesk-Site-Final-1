@@ -1,3 +1,4 @@
+import { SellerVideoExplainers } from "../components/SellerVideoExplainers";
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { JsonLd } from "../components/SEO/JsonLd";
@@ -203,8 +204,11 @@ export default function SellSouthFloridaPage() {
         {/* Section 1: Executive Seller Hero */}
         <SellersReachHero />
 
+        <SellerVideoExplainers />
+
         {/* Section 2 & 3: Listing method & Cooperating Market Comparator */}
         <SellerSellingSystem />
+
 
         {/* Section 4: Interactive Net Proceeds Calculator */}
         <SellerNetCalculator sourcePage="sell-south-florida" />
