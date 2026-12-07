@@ -186,6 +186,21 @@ export default function GlobalDeskPage() {
     } catch { /* Keep the English default when storage is unavailable. */ }
   }, []);
 
+  // Outreach deep links for agencies and developers, e.g.
+  // /global-desk?lang=es&desk=cooperation#listing-request. ?lang= wins over the saved
+  // choice (and is saved), so a Spanish agency lands on the Spanish page; ?desk= opens
+  // the matching intake tab. UTM tags on the same link are captured by lib/attribution.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const urlLang = params.get("lang");
+    if (urlLang === "en" || urlLang === "es") {
+      setLang(urlLang);
+      try { localStorage.setItem("gd-lang", urlLang); } catch { /* Visible selection still works. */ }
+    }
+    const desk = params.get("desk");
+    if (desk === "developer" || desk === "cooperation") setIntakeTab(desk);
+  }, []);
+
   // Inbound deep links (e.g. /global-desk#gilmar-global-desk, /gilmar-spain#spain-idx):
   // createRoot replaces the prerendered DOM and this page is lazy-loaded, so the browser's
   // native hash jump is lost. Re-apply it once the page has mounted.
