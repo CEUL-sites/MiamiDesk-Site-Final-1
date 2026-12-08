@@ -1,4 +1,130 @@
 {
+  "doral-home-valuation-cma-net-proceeds-2026-2027": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/doral-home-valuation-cma-net-proceeds-2026-2027#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "inLanguage": "en-US",
+        "headline": "Doral Home Valuation & Net Proceeds Guide (2026–2027)",
+        "datePublished": "2026-12-07T07:00:00-05:00",
+        "dateModified": "2026-12-07T07:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/doral-home-valuation-cma-net-proceeds-2026-2027.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#agent",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida Licensed Realtor®",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "Doral SFH reached $1,010,000 (6.3 mos) vs. $489,000 condos (7.8 mos) in Q3 2026. Compare CMA pricing, Miami-Dade doc stamps, and seller net proceeds.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/doral-home-valuation-cma-net-proceeds-2026-2027"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1200 S Pine Island Rd, Suite 600",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "Doral Home Valuation and CMA Pricing",
+          "Miami-Dade Seller Net Proceeds and Documentary Stamps",
+          "Doral Single-Family and Townhome Market Analysis",
+          "Certified Luxury Home Marketing Specialist",
+          "Certified Seller Representative",
+          "South Florida MLS Distribution and Bilateral Referrals"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/doral-home-valuation-cma-net-proceeds-2026-2027#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are Doral median home and condo prices entering 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In MIAMI REALTORS® Q3 2026 city reports, Doral single-family homes recorded a $1,010,000 median sale price (+2.5% YoY) with 6.3 months of supply, 49 median days to contract, and a 95.8% list-to-sale ratio, while Doral condos and townhouses posted a $489,000 median (-2.2% YoY) with 7.8 months of supply, 74 median days, and a 95.6% list-to-sale ratio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What documentary stamp tax rate applies when selling a Doral home or condo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under Florida Statutes § 201.02 and § 201.031, Miami-Dade deeds transferring a single-family residence or individual residential condominium unit are exempt from the $0.45 surtax and pay $0.60 per $100 of consideration ($6,060 on a $1,010,000 sale or $2,934 on $489,000). Commercial, multi-family, vacant land, and bulk transfers pay $1.05 per $100."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the 2027 $855,400 conforming loan limit affect Doral sellers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Effective January 1, 2027, FHFA's $855,400 1-unit conforming loan limit creates a $1,069,250 purchase price ceiling at 20% down. That places Doral's $1,010,000 Q3 2026 single-family median inside conforming mortgage financing rather than requiring jumbo underwriting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who pays owner's title insurance and CDD assessments in a Doral sale?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "By local Miami-Dade closing custom, the buyer typically pays for the owner's title insurance policy and selects the closing agent unless negotiated otherwise in the FR/BAR contract. Property taxes and Community Development District (CDD) assessments are paid in arrears and prorated through the closing date as a seller credit."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/doral-home-valuation-cma-net-proceeds-2026-2027#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Doral Home Valuation & Net Proceeds Guide (2026–2027)",
+            "item": "https://homesprofessional.com/journal/doral-home-valuation-cma-net-proceeds-2026-2027"
+          }
+        ]
+      }
+    ]
+  },
   "vender-propiedad-espana-compradores-miami-eeuu-2027": {
     "@context": "https://schema.org",
     "@graph": [
