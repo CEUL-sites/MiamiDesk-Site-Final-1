@@ -109,12 +109,12 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
       a: 'In the November 24, 2026 FHFA Q3 2026 House Price Index release, the Miami–Miami Beach–Kendall MSAD all-transactions repeat-sales index rose +3.65% year-over-year (Q3 2025 to Q3 2026), outperforming Florida statewide (+2.13%), the U.S. national index (+2.5%), and Fort Lauderdale (+0.80%). Unlike monthly MLS medians, FHFA indices hold property quality constant across repeat single-family sales.',
     },
     {
-      q: 'How do Coral Gables, Doral, Kendall, and Brickell/Miami compare in Q2 2026 city reports?',
-      a: 'In Q2 2026 MIAMI REALTORS® official city reports, single-family medians stood at $2,635,000 in Coral Gables (5.1 months supply), $2,500,000 in Pinecrest (7.3 months), $1,100,000 in Kendall (4.2 months), $1,022,500 in Doral (6.1 months), and $799,000 across the City of Miami (6.6 months), while condo medians ranged from $420,000 in Aventura (17.7 months) and $467,500 in Doral (7.5 months) to $595,000 in the City of Miami (16.0 months).',
+      q: 'How do Coral Gables, Doral, Kendall, and Brickell/Miami compare in Q3 2026 city reports?',
+      a: 'In Q3 2026 MIAMI REALTORS® official city reports, single-family medians stood at $2,150,000 in Coral Gables (4.5 months supply), $2,925,000 in Pinecrest (6.3 months), $1,200,000 in Kendall (3.6 months), $1,010,000 in Doral (6.3 months), and $815,070 across the City of Miami (6.1 months), while condo medians ranged from $445,000 in Aventura (16.8 months) and $489,000 in Doral (7.8 months) to $555,000 in the City of Miami (16.8 months).',
     },
     {
-      q: 'What year-end 2026 deadlines affect Miami-Dade buyers and sellers in 2027?',
-      a: "December 31, 2026 marks both the final statutory SIRS and Milestone Inspection cutoff for qualifying Florida condo associations under HB 913 and the permanent Florida residency deadline for Amendment 3's expanded $150,000 (2027) and $250,000 (2028) non-school homestead exemptions. On January 1, 2027, FHFA's $855,400 conforming loan limit and Citizens' mandatory flood coverage rule take effect, followed by Florida's February 1, 2027 online portal property tax display law.",
+      q: 'What year-end 2026 deadlines and closing costs affect Miami-Dade sellers in 2027?',
+      a: "December 31, 2026 marks both the statutory SIRS and Milestone Inspection cutoff for qualifying Florida condo associations under HB 913 and the permanent Florida residency deadline for Amendment 3's expanded $150,000 (2027) and $250,000 (2028) non-school homestead tiers. On January 1, 2027, FHFA's $855,400 conforming loan limit and Citizens' flood coverage rule take effect, followed by Florida's February 1, 2027 portal property tax display law, while Miami-Dade sellers pay $0.60 per $100 in residential deed documentary stamps.",
     },
   ],
   'south-florida-spain-cross-border-real-estate-2027-guide': [

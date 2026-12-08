@@ -1,9 +1,10 @@
 ---
 title: "Miami-Dade County Real Estate Market 2026–2027: Coral Gables, Brickell & Doral Guide"
-seoTitle: "Miami-Dade County Real Estate Market 2026–2027 Guide"
+seoTitle: "Miami-Dade Real Estate Market 2027: Prices & Seller Guide"
 date: "2026-11-29"
+updated: "2026-12-08"
 slug: "miami-dade-county-real-estate-market-2026-2027-guide"
-excerpt: "Miami-Dade SFH medians reached $706,000 (+3.5% YoY) at 5.4 mos supply vs. 12.7 mos for condos. Compare Coral Gables, Brickell, Doral, and 2027 rules."
+excerpt: "Miami-Dade SFH hit $706,000 (+3.5% YoY, 5.4 mos) vs. $397,500 condos (12.7 mos). Q3 2026 Coral Gables, Brickell, Doral data, 7.21% rates & 2027 laws."
 category: "Market Analysis"
 image: "/images/journal/og/miami-dade-county-real-estate-market-2026-2027-guide.jpg"
 created_by: "claude"
@@ -12,13 +13,13 @@ funnel_stage: "consideration"
 content_goal: "seller_lead"
 ---
 
-In October 2026, **Miami-Dade County** single-family homes recorded a **$706,000** median sale price (+3.5% year-over-year) with **5.4 months of supply** and **42 median days to contract**, while condominiums posted a **$397,500** median (-0.6% YoY) across **12.7 months of supply**. Entering **2027**, pricing across Coral Gables, Brickell, and Doral depends on separating repeat-sales equity from condo reserve rules.
+In Miami-Dade County entering 2027, single-family homes hold balanced pricing at **$706,000** (+3.5% YoY, **5.4 months of supply**, **42 days**), while condominiums face a **12.7-month** buyer's market at **$397,500** (-0.6% YoY). Sellers in Coral Gables, Brickell, and Doral must price to **Q3 2026** municipal supply and **December 31, 2026** statutory rules.
 
-> Research note from The Miami Desk: verified against MIAMI REALTORS® + RWorld October 2026 County Reports and Q2 2026 City Reports, FHFA Q3 2026 HPI (November 24, 2026), Freddie Mac PMMS (November 25, 2026), FHFA 2027 Loan Limits, Florida OIR Citizens filings, and FHFA 50-year indices; reviewed by Carlos Uzcategui.
+> **Above-the-Fold Seller Takeaway:** Miami-Dade sellers face a split market: tight single-family inventory in Coral Gables (4.5 mos) and Kendall (3.6 mos) vs. 16.8 months of condo supply in Miami/Brickell and Aventura, plus Dec 31 SIRS and Amendment 3 cutoffs. Request a [Private Seller Strategy Review](/home-value) via [South Florida seller representation](/sell) before setting your 2027 list price.
 
-## Miami-Dade vs. Broward and Palm Beach (October 2026)
+## Will Miami-Dade Home Prices Drop or Hold in 2027?
 
-With Freddie Mac's 30-year fixed average at **7.21%** on November 25, 2026 (down from 7.28% a week prior), Miami-Dade's **37.9% overall all-cash share** (**25.8%** single-family, **48.4%** condo) cushions pricing as financed sales slow. In October 2026, single-family closings fell 11.8% YoY (782) and condo closings fell 9.6% (907), with distressed sales at **0.4%**:
+With Freddie Mac's 30-year fixed average holding at **7.21%** and the 15-year fixed at **6.50%** on **December 3, 2026** (vs. **6.19%** a year earlier), Miami-Dade's **37.9% overall all-cash share** (**25.8%** single-family, **48.4%** condo) supports well-priced single-family values even as financed sales slow. In October 2026, single-family closings fell 11.8% YoY (782) and condo closings fell 9.6% (907), with distressed sales at **0.4%**:
 
 | County (Oct 2026) | SFH Median (YoY) | SFH Supply | SFH Days | Condo Median (YoY) | Condo Supply | Cash Share |
 |---|---|---|---|---|---|---|
@@ -28,26 +29,27 @@ With Freddie Mac's 30-year fixed average at **7.21%** on November 25, 2026 (down
 
 Miami-Dade single-family sellers achieved **95.5%** of original list price across 4,739 active listings, compared with **93.9%** across 11,989 condo listings and 70 median days to contract. Compare northern submarkets in our [Palm Beach County 2026–2027 market guide](/journal/palm-beach-county-real-estate-market-2026-2027-guide).
 
-## Miami-Dade Submarkets (Q2 2026 Official City Reports)
+## Miami-Dade Submarkets (Q3 2026 Official City Reports)
 
-Using verified **Q2 2026** MIAMI REALTORS® municipal data (retained strictly in its Q2 2026 period rather than extrapolated to October), inventory concentrates in older coastal condo towers while inland single-family corridors hold tighter supply:
+Using **Q3 2026** MIAMI REALTORS® official municipal data (kept strictly in its Q3 2026 reporting period rather than extrapolated to October), inventory concentrates in coastal condo towers while inland single-family corridors hold tighter supply:
 
-| City (Q2 2026) | SFH Median (YoY) | SFH Supply | Condo Median (YoY) | Condo Supply | L2S (SFH / Condo) |
+| City (Q3 2026) | SFH Median (YoY) | SFH Supply | Condo Median (YoY) | Condo Supply | L2S (SFH / Condo) |
 |---|---|---|---|---|---|
-| **Coral Gables** | $2,635,000 (+12.1%) | 5.1 mos | $590,000 (-11.9%) | 6.4 mos | 93.8% / 94.2% |
-| **Pinecrest** | $2,500,000 (+4.2%) | 7.3 mos | -- | -- | 92.2% / -- |
-| **Key Biscayne** | $3,000,000 (thin) | 12.9 mos | $1,525,000 (+27.1%) | 7.4 mos | -- / 93.3% |
-| **Kendall** | $1,100,000 (+17.0%) | 4.2 mos | $372,500 (+9.6%) | 6.4 mos | 94.2% / 94.6% |
-| **Doral** | $1,022,500 (+7.6%) | 6.1 mos | $467,500 (-3.4%) | 7.5 mos | 94.5% / 95.7% |
-| **City of Miami** | $799,000 (+5.1%) | 6.6 mos | $595,000 (-2.5%) | 16.0 mos | 92.8% / 92.7% |
-| **Miami Beach** | $5,275,000 (thin) | 8.5 mos | $521,688 (+4.3%) | 12.4 mos | 87.8% / 91.2% |
-| **Aventura** | -- | -- | $420,000 (-16.8%) | 17.7 mos | -- / 89.1% |
-| **Sunny Isles Beach** | -- | -- | $550,000 (-23.6%) | 19.8 mos | -- / 91.0% |
-| **Hialeah** | $600,000 (+3.4%) | 4.9 mos | $281,000 (-1.4%) | 6.6 mos | 96.5% / 96.1% |
+| **Coral Gables** | $2,150,000 (+9.5%) | 4.5 mos | $597,500 (+13.8%) | 7.0 mos | 93.3% / 93.5% |
+| **Pinecrest** | $2,925,000 (+10.9%) | 6.3 mos | -- | -- | 93.1% / -- |
+| **Key Biscayne** | $5,000,000 (thin) | 10.2 mos | $1,400,000 (+10.1%) | 7.4 mos | -- / 94.7% |
+| **Kendall** | $1,200,000 (+13.5%) | 3.6 mos | $340,000 (-12.8%) | 5.7 mos | 94.2% / 94.8% |
+| **Doral** | $1,010,000 (+2.5%) | 6.3 mos | $489,000 (-2.2%) | 7.8 mos | 95.8% / 95.6% |
+| **City of Miami** | $815,070 (+5.9%) | 6.1 mos | $555,000 (-4.3%) | 16.8 mos | 93.3% / 92.5% |
+| **Miami Beach** | $3,300,000 (thin) | 7.8 mos | $495,000 (+2.1%) | 12.7 mos | 89.2% / 92.3% |
+| **Aventura** | -- | -- | $445,000 (-6.2%) | 16.8 mos | -- / 90.0% |
+| **Sunny Isles Beach** | -- | -- | $650,000 (-6.5%) | 18.9 mos | -- / 90.6% |
+| **Hialeah** | $570,000 (-4.8%) | 5.3 mos | $269,900 (+1.8%) | 5.9 mos | 95.8% / 95.6% |
+| **North Miami** | $567,500 (+11.8%, mod) | 6.5 mos | $180,000 (-7.7%, thin) | 25.2 mos | 93.9% / 89.8% |
 
-In MLS city reports, **Brickell**, **Downtown Miami**, and **Coconut Grove** roll into the **City of Miami** total (16.0 months condo supply). Review city strategies for [Coral Gables](/sell-coral-gables), [Brickell](/sell-brickell), [Downtown Miami](/sell-downtown-miami), [Doral](/sell-doral), [Kendall](/sell-kendall), [Aventura](/sell-aventura), [North Miami](/sell-north-miami), and [Miami](/sell-miami).
+In MLS city reports, **Brickell**, **Downtown Miami**, and **Coconut Grove** roll into the **City of Miami** total (16.8 months condo supply, $555,000 condo median). Review city strategies for [Coral Gables](/sell-coral-gables), [Brickell](/sell-brickell), [Downtown Miami](/sell-downtown-miami), [Doral](/sell-doral), [Kendall](/sell-kendall), [Aventura](/sell-aventura), [North Miami](/sell-north-miami), and [Miami](/sell-miami).
 
-## FHFA Q3 2026 Repeat-Sales HPI vs. Monthly MLS Medians
+## How Does FHFA Q3 2026 Repeat-Sales HPI Differ From MLS Medians?
 
 Released **November 24, 2026**, the FHFA **Q3 2026** all-transactions House Price Index isolates underlying single-family appreciation on identical homes. Constant-quality repeat-sales indices must never be conflated with monthly MLS median sale prices:
 
@@ -57,12 +59,15 @@ Released **November 24, 2026**, the FHFA **Q3 2026** all-transactions House Pric
 
 Explore historical datasets on our [South Florida market data](/market-data) and [regional markets](/markets) pages.
 
-## Four 2026–2027 Cutoffs Shaping Miami-Dade Closings
+## Which 2026–2027 Deadlines and Closing Costs Affect Miami-Dade Sellers?
 
-1. **Dec 31, 2026 Condo SIRS Cutoff & Warrantability:** Under HB 913 ($25,000 threshold), associations coordinating Milestone Inspections and SIRS studies face a **December 31, 2026** statutory cutoff. With just **21 of 2,397 (0.9%)** tri-county condo buildings FHA-approved, Brickell, Aventura, Miami Beach, and Doral sellers need reserve studies and Form 1076 packages upfront—see our [condo warrantability guide](/journal/south-florida-condo-warrantability-fannie-mae-full-review-2026).
-2. **Dec 31, 2026 Amendment 3 Residency Cutoff:** Homeowners establishing permanent Florida residency by **December 31, 2026** qualify for expanded non-school homestead exemptions (**$150,000** in 2027, **$250,000** in 2028), while 2027 newcomers wait five years at the baseline tier. Non-homestead properties adopt a **5%** annual assessment cap in 2027.
-3. **Feb 1, 2027 Portal Property Tax Rule:** Amended Florida Statutes § 689.261 bars online portals from using sellers' capped Save Our Homes tax bills starting **February 1, 2027**—detailed in our [Florida 2027 online listing tax law guide](/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida).
-4. **Citizens Rate Cut, Flood Mandate & $855,400 Loan Limit:** Florida OIR 2026 filings reduced Miami-Dade Citizens HO-3 average renewals by **13.0%**, while **January 1, 2027** enforces flood coverage on remaining Citizens personal wind policies (HO-6 condo exempt; see our [Citizens 2027 flood guide](/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers)). FHFA's **$855,400** 2027 limit (effective Jan 1, 2027) raises the 20%-down ceiling to **$1,069,250**—covered in our [2027 conforming loan limits guide](/journal/south-florida-2027-conforming-loan-limits-855400-guide).
+| Effective Cutoff / Custom | Statutory Rule or County Practice | Impact on Miami-Dade Sellers & Buyers |
+|---|---|---|
+| **Dec 31, 2026** | Condo SIRS & Milestone Inspection Cutoff (HB 913) | Only **21 of 2,397 (0.9%)** tri-county condo buildings hold FHA approval; prepare Form 1076 & reserve studies upfront ([warrantability guide](/journal/south-florida-condo-warrantability-fannie-mae-full-review-2026)) |
+| **Dec 31, 2026** | Florida Amendment 3 Residency Cutoff | Permanent FL residents by Dec 31 qualify for **$150,000** (2027) and **$250,000** (2028) non-school homestead tiers; non-homestead cap drops to **5%** ([Amendment 3 guide](/journal/florida-amendment-3-home-sellers-homestead-portability-2026)) |
+| **Jan 1, 2027** | Citizens Flood Mandate & $855,400 Loan Limit | Flood required on Citizens personal wind policies (HO-6 exempt) after **13.0%** Miami-Dade HO-3 rate cut; **$855,400** limit lifts 20%-down ceiling to **$1,069,250** ([flood guide](/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers) · [loan limit guide](/journal/south-florida-2027-conforming-loan-limits-855400-guide)) |
+| **Feb 1, 2027** | Fla. Stat. § 689.261 Portal Tax Law (HB 7031E) | Portals cannot display sellers' Save Our Homes-capped taxes; run an official County Property Appraiser estimate ([2027 portal tax guide](/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida)) |
+| **County Closing Custom** | Miami-Dade Deed Stamps & Title Allocation | Sellers pay **$0.60 per $100** documentary stamps on single-family/residential deeds (non-SFH commercial/bulk surtax adds $0.45/$100); buyers customarily pay owner's title insurance unless negotiated |
 
 ## Institutional Representation: Three-Part Execution
 
@@ -81,7 +86,7 @@ Miami-Dade properties benefit from institutional MLS reach rather than quiet poc
 - **11 direct MLS data exchanges** across North America's feeder markets.
 - **3,500+ licensed agents** across 19 Florida office locations with United Realty Group.
 
-Distribution does not guarantee sale price, inquiries, or timing; it places verified property and reserve records before active buyer agents.
+Distribution does not guarantee sale price, inquiries, or timing; it places property and condo reserve records before active buyer agents.
 
 ### 3. Next Step: Private Seller Strategy Review
 
@@ -92,7 +97,7 @@ Message Carlos on [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622?text=He
 
 ## Source and Compliance Notes
 
-Sources: MIAMI REALTORS® + RWorld Oct 2026 & Q2 2026 Reports · FHFA Q3 2026 HPI (Nov 24, 2026) & FRED (`ATNHPIUS12086A`, `ATNHPIUS12099A`, `ATNHPIUS12011A`, `ATNHPIUS33124Q`, `FLSTHPI`, `USSTHPI`) · Freddie Mac PMMS (Nov 25, 2026: 7.21%) · FHFA 2027 Loan Limits ($855,400 1-unit) · Florida OIR Citizens Filings & Fla. Stat. § 627.351(6) / § 689.261.
+Sources: MIAMI REALTORS® + RWorld Oct 2026 County Reports & Q3 2026 Official City Reports · FHFA Q3 2026 HPI (Nov 24, 2026) & FRED (`ATNHPIUS12086A`, `ATNHPIUS12099A`, `ATNHPIUS12011A`, `ATNHPIUS33124Q`, `FLSTHPI`, `USSTHPI`) · Freddie Mac PMMS (Dec 3, 2026: 7.21% 30-yr FRM / 6.50% 15-yr FRM) · FHFA 2027 Loan Limits ($855,400 1-unit) · Florida OIR Citizens Filings & Fla. Stat. § 627.351(6) / § 689.261 · Florida Amendment 3.
 
 Information is for general informational purposes only and is not legal, tax, or appraisal advice. Consult a Florida real estate attorney, CPA, or licensed loan officer for property-specific guidance.
 
