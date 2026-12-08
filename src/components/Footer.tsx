@@ -81,6 +81,7 @@ const COPY = {
     inquiries: "Inquiries:",
     brokerageOffice: "Brokerage office:",
     linkedin: "LinkedIn Professional Profile →",
+    youtube: "YouTube Market Briefs (@homespros) →",
     consultation: "Private Consultation Request →",
     bilateralHeading: "Bilateral Desk & Prime Markets",
     bilateralBody: "Professional South Florida distribution for eligible international properties, coordinated with licensed local teams in Spain and subject to property, brokerage and compliance review.",
@@ -128,6 +129,7 @@ const COPY = {
     inquiries: "Consultas:",
     brokerageOffice: "Oficina de la correduría:",
     linkedin: "Perfil profesional en LinkedIn →",
+    youtube: "Canal de YouTube (@homespros) →",
     consultation: "Solicitar una consulta privada →",
     bilateralHeading: "Mesa bilateral y mercados principales",
     bilateralBody: "Distribución profesional en el sur de Florida para propiedades internacionales que cumplan los requisitos, coordinada con equipos locales con licencia en España y sujeta a revisión de la propiedad, de la correduría y de cumplimiento normativo.",
@@ -313,6 +315,14 @@ export function Footer() {
                 className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold hover:text-gold-soft transition-colors"
               >
                 {t.linkedin}
+              </a>
+              <a
+                href={CONTACT.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold hover:text-gold-soft transition-colors"
+              >
+                {t.youtube}
               </a>
               <a
                 href="/contact"

@@ -82,10 +82,15 @@ function HandoffPanel({ history, lang, spainRoute }: { history: ChatMessage[]; l
   const phone = spainRoute ? CONTACT.phoneSpain : CONTACT.phoneUS;
   const phoneDisplay = spainRoute ? CONTACT.phoneSpainDisplay : CONTACT.phoneUSDisplay;
   const phoneLink = spainRoute ? CONTACT.phoneSpainLink : CONTACT.phoneUSLink;
-  const summary = history
-    .slice(-6)
-    .map((m) => `${m.role === "user" ? (lang === "es" ? "Cliente" : "You") : "AI"}: ${m.content}`)
-    .join("\n");
+  // Bounded so the wa.me link stays short enough for every phone to open.
+  const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+  const summary = clip(
+    history
+      .slice(-6)
+      .map((m) => `${m.role === "user" ? (lang === "es" ? "Cliente" : "You") : "AI"}: ${clip(m.content, m.role === "user" ? 300 : 200)}`)
+      .join("\n"),
+    1200,
+  );
   const waIntro =
     lang === "es"
       ? `Hola Carlos, estuve hablando con su AI Desk. Aquí tiene el resumen de mi consulta:\n\n${summary}\n\nPor favor, revíselo y contácteme.`
@@ -348,7 +353,15 @@ export function AiPanel({
         return;
       }
 
-      const aiResponse: string = data.response;
+      const aiResponse = typeof data.response === "string" ? data.response.trim() : "";
+      if (!aiResponse) {
+        // Never store an empty assistant turn: the server rejects any history
+        // that contains one, which would end the conversation.
+        setError(t.networkError);
+        setHistory((h) => h.slice(0, -1));
+        setInput(q);
+        return;
+      }
       setHistory((h) => [...h, { role: "assistant", content: aiResponse }]);
 
       if (data.handoffReady) {

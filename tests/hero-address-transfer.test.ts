@@ -475,19 +475,13 @@ test("Hero -> HomepageConsultation -> HeroSellerForm interactive address transfe
   assert.equal(getConsultationInput("propertyAddress").props.value, "", "blank hero submit must not alter consultation address");
   assert.equal(env.dataLayer.length, 0, "blank hero submit must not emit microconversion events");
 
-  // Separate seller CTA ("Get My Private Seller Review") focuses the inline address
-  const requestStrategyCta = h.findAll(
-    (n) => n.type === "a" && h.textOf(n).includes("Get My Private Seller Review"),
+  // The seller CTA is the hero form's own submit button: one step from address to intake.
+  const sellerReviewSubmit = h.findAll(
+    (n) => n.type === "button" && n.props.type === "submit" && h.textOf(n).includes("Get My Private Seller Review"),
+    getHeroForm(),
   )[0];
-  assert.ok(requestStrategyCta, "Get My Private Seller Review link must exist");
-  assert.equal(requestStrategyCta.props.href, "#list-here", "keep the no-JavaScript consultation destination");
-  h.act(() => {
-    requestStrategyCta.props.onClick({ preventDefault() {} });
-  });
-  assert.equal(getConsultationInput("propertyAddress").props.value, "", "separate CTA keeps consultation empty");
-  assert.equal(getAlerts(getConsultationForm()).length, 0, "separate CTA does not trigger consultation error");
-  assert.equal(h.domElements.get("input:name:heroPropertyAddress")?.scrolledIntoView, true, "seller CTA scrolls to the inline address");
-  assert.equal(h.getActiveFocusedNode()?.name, "heroPropertyAddress", "seller CTA focuses the inline address");
+  assert.ok(sellerReviewSubmit, "Get My Private Seller Review must submit the hero address form");
+  assert.equal(getHeroForm().props.action, "#list-here", "keep the no-JavaScript consultation destination");
 
   // ── Case 1: Enter sample address in hero; activate Continue -> consultation shows exact trimmed address
   h.act(() => {

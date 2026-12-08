@@ -7,6 +7,8 @@ import {
   validateHeroSellerStepOne,
 } from "../src/components/heroSellerFormModel";
 import * as heroSellerFormModel from "../src/components/heroSellerFormModel";
+import { HOMEPAGE_FAQS, homepageFaqSchema } from "../src/components/HomepageFaq";
+import { SELLER_FAQS } from "../src/components/FAQ";
 
 const validStepOne = {
   propertyAddress: "15951 SW 41 St, Weston, FL",
@@ -134,10 +136,13 @@ assert.doesNotMatch(hero, /inputEl\.value\s*=/);
 assert.match(hero, /What could your <em>home sell for\?<\/em>/);
 assert.match(hero, /Get My Private Seller Review/);
 assert.match(hero, /src=\{CONTACT\.headshotWebp\}/);
-assert.match(hero, /<summary>Listing network and reach<\/summary>/);
+assert.match(hero, /aria-label="Miami and South Florida REALTORS® network figures"/, "the distribution figures stay visible in the hero, not folded away");
+assert.doesNotMatch(hero, /<summary>Listing network and reach<\/summary>/);
 assert.match(hero, /<summary>Ask the Miami Desk AI assistant<\/summary>/);
 assert.doesNotMatch(hero, /HeroVideoBackdrop|seller-hero-stats/);
-assert.ok(hero.indexOf("Get My Private Seller Review") < hero.indexOf("Listing network and reach"));
+assert.ok(hero.indexOf("Get My Private Seller Review") < hero.indexOf('aria-label="Miami and South Florida REALTORS® network figures"'));
+assert.match(hero, /<button type="submit">Get My Private Seller Review/, "the primary CTA submits the address in one step");
+assert.match(hero, /trackContact\("whatsapp", "hero"\)/, "the hero direct line is tracked as a contact");
 assert.doesNotMatch(hero, /Tilt3D/);
 assert.match(hero, /Licensed Since 2001/i);
 assert.match(hero, /Cooperating agents can discover eligible listings/);
@@ -145,7 +150,7 @@ assert.doesNotMatch(hero, /agents work from (?:this MLS )?daily/);
 assert.match(hero, /Sources: Miami and South Florida REALTORS®/, "hero figures carry a displayed source line");
 assert.doesNotMatch(hero, /HeroPropertyAnimation/);
 assert.doesNotMatch(hero, /autoPlay/);
-assert.match(hero, /href="#list-here"/, "the hero CTA navigates to the consultation intake");
+assert.match(hero, /getElementById\("list-here"\)/, "the hero CTA hands the address to the consultation intake");
 assert.match(consultation, /id="list-here"/, "the consultation section provides the stable list-here anchor");
 assert.match(consultation, /<HeroSellerForm[\s\S]*compact[\s\S]*progressiveDesktop[\s\S]*consultation/);
 assert.equal((hero.match(/<motion\.h1|<h1/g) ?? []).length, 1, "the homepage hero must render one H1");
@@ -300,5 +305,26 @@ assert.doesNotMatch(
   /rootMargin: "-\d+%/,
   "the guard band must not be expressed as a viewport percentage",
 );
+
+// Homepage FAQ: the questions answer engines quote about the agent. The schema
+// must be built from the visible array, must not repeat /sell's questions, and
+// every answer that quotes a figure must carry its source inline.
+{
+  const homeSource = await readFile("src/pages/HomePage.tsx", "utf8");
+  assert.match(homeSource, /<HomepageFaq \/>/, "HomePage must render the homepage FAQ");
+  assert.equal(homepageFaqSchema.mainEntity.length, HOMEPAGE_FAQS.length, "FAQPage schema must mirror the visible FAQ");
+  homepageFaqSchema.mainEntity.forEach((entry, i) => {
+    assert.equal(entry.name, HOMEPAGE_FAQS[i].q);
+    assert.equal(entry.acceptedAnswer.text, HOMEPAGE_FAQS[i].a);
+  });
+  const sellQuestions = new Set(SELLER_FAQS.map((f) => f.q));
+  for (const { q, a } of HOMEPAGE_FAQS) {
+    assert.ok(!sellQuestions.has(q), `Homepage FAQ duplicates a /sell question: ${q}`);
+    assert.doesNotMatch(a, /\$\s?69|69 ?billion|!|\bbest\b|\bbroker\b|within 24 hours|same day/i, `Homepage FAQ answer breaks a compliance rule: ${q}`);
+    if (/\d{2,}/.test(a.replace(/SL705771|2001|2026|2025|\d{3}[- ]\d{3}[- ]\d{4}|15951|33331|#700|41 St/g, ""))) {
+      assert.match(a, /\(sources?: /, `Homepage FAQ answer quotes a figure without a source: ${q}`);
+    }
+  }
+}
 
 console.log("homepage conversion contract verified");

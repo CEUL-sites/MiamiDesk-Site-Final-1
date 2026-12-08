@@ -1,5 +1,6 @@
 import type { AiDeskIntent } from "./aiDeskIntentRouter";
 import type { AiMlsContext } from "./bridgeMlsForAi";
+import { REGISTERED_TURNS } from "./aiDeskQuotaModel";
 
 export const AI_DESK_SYSTEM_PROMPT = `You are the professional AI Desk for The Miami Desk by Carlos Uzcategui and HomesProfessional.com.
 
@@ -74,7 +75,7 @@ export const HANDOFF_SIGNAL = "[HANDOFF_READY]";
 
 export const HANDOFF_PROTOCOL = `
 Turn-based handoff protocol:
-After 8 or more user messages in this conversation, you MUST include the exact token ${HANDOFF_SIGNAL} anywhere in your response — it will be stripped before display.
+When the current turn count reaches ${REGISTERED_TURNS} (the last question this conversation allows), you MUST include the exact token ${HANDOFF_SIGNAL} anywhere in your response — it will be stripped before display.
 Also include ${HANDOFF_SIGNAL} earlier if ALL of the following are true:
   (a) The visitor has stated a clear intent (buying, selling, investing, or referral).
   (b) A location or property type is known.

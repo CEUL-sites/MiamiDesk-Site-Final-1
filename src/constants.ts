@@ -31,6 +31,7 @@ export const CONTACT = {
   whatsappBrokerSpain: "https://wa.me/34646853078?text=Hola%20Carlos%2C%20soy%20un%20profesional%20inmobiliario%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20referido%20o%20una%20cooperaci%C3%B3n%20internacional.",
   address: "15951 SW 41 St #700, Weston, FL 33331",
   linkedin: "https://linkedin.com/in/carlosuz",
+  youtube: "https://www.youtube.com/@homespros",
   calendly: "https://calendly.com/carlosre",
   web: "HomesProfessional.com",
   headshot: "/images/carlos-headshot-20261112.jpg",

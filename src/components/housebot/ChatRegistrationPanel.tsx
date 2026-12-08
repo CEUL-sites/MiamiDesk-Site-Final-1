@@ -3,7 +3,8 @@
 // Order of operations:
 //   1. POST ai-desk-register — the server spam-screens the details and, only
 //      on a clean verdict, unlocks more questions for this session.
-//   2. On unlock, the lead goes down the standard two paths (Netlify Forms
+//   2. Unless the server rejected or quarantined the details, the lead goes
+//      down the standard two paths (Netlify Forms
 //      "ai-desk-registration" + lead-notify) so Carlos is alerted exactly as
 //      for any other form, de-duplicated server-side.
 // A quarantined submission is held server-side for Carlos's digest and the
@@ -12,7 +13,7 @@
 import { Loader2, ShieldCheck } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
 import { getAttribution, getLeadSource } from "../../lib/attribution";
-import { notifyLeadDirect } from "../../lib/leadNotify";
+import { submitWithBackup } from "../../lib/leadNotify";
 import { trackMicroConversion } from "../../lib/analytics";
 import { CHAT_COPY, type ChatLang } from "./miamiDeskChatCopy";
 
@@ -45,6 +46,14 @@ export function ChatRegistrationPanel({ lang, sessionToken, summary, onUnlocked,
     }
     setStatus("submitting");
     setError("");
+
+    // The server's answer decides only whether more questions unlock. The lead
+    // itself is delivered unless the server rejected the details (bad input or a
+    // spam drop) or already held them for review (quarantine). An expired
+    // session, a rate limit, a server error or a dropped connection must never
+    // cost a visitor who has just been told Carlos receives their details.
+    let data: Record<string, unknown> = {};
+    let rejected = false;
     try {
       const res = await fetch("/.netlify/functions/ai-desk-register", {
         method: "POST",
@@ -59,40 +68,54 @@ export function ChatRegistrationPanel({ lang, sessionToken, summary, onUnlocked,
           formRenderedAt: String(renderedAt.current),
         }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setError(typeof data.error === "string" ? data.error : t.networkError);
-        setStatus("idle");
-        return;
-      }
-      if (!data.unlocked) {
-        onHandoff();
-        return;
-      }
+      data = await res.json().catch(() => ({}));
+      rejected = res.status === 400 && data.expired !== true;
+    } catch {
+      /* network failure: deliver the lead and hand off below */
+    }
 
-      const sourcePage = `ai-desk${window.location.pathname.replace(/\/+$/, "").replace(/\//g, "-")}`;
-      const message = `Interest: ${form.interest}\n${summary}`.slice(0, 1500);
-      // Path 1: Netlify Forms (fires submission-created).
-      void fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: encodeForm({
-          "form-name": "ai-desk-registration",
-          "bot-field": "",
-          formRenderedAt: String(renderedAt.current),
-          name: form.name,
-          email: form.email,
-          phone: form.phone,
-          interest: form.interest,
-          messagingConsent: form.messagingConsent,
-          message,
-          sourcePage,
-          language: lang,
-          ...getAttribution(),
+    if (rejected) {
+      setError(typeof data.error === "string" ? data.error : t.networkError);
+      setStatus("idle");
+      return;
+    }
+    if (data.handoff === true) {
+      // Quarantined server-side for Carlos's daily digest.
+      onHandoff();
+      return;
+    }
+
+    deliverLead();
+    trackMicroConversion("ai_desk_registration", { interest: form.interest, lang });
+    if (data.unlocked === true) onUnlocked(typeof data.turnsLeft === "number" ? data.turnsLeft : 0);
+    else onHandoff();
+  }
+
+  function deliverLead() {
+    const sourcePage = `ai-desk${window.location.pathname.replace(/\/+$/, "").replace(/\//g, "-")}`;
+    const message = `Interest: ${form.interest}\n${summary}`.slice(0, 1500);
+    // Both paths, backup first (de-duplicated server-side), as every site form does.
+    void submitWithBackup(
+      () =>
+        fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: encodeForm({
+            "form-name": "ai-desk-registration",
+            "bot-field": "",
+            formRenderedAt: String(renderedAt.current),
+            name: form.name,
+            email: form.email,
+            phone: form.phone,
+            interest: form.interest,
+            messagingConsent: form.messagingConsent,
+            message,
+            sourcePage,
+            language: lang,
+            ...getAttribution(),
+          }),
         }),
-      }).catch(() => {});
-      // Path 2: direct backup alert (de-duplicated against path 1).
-      notifyLeadDirect({
+      {
         name: form.name,
         email: form.email,
         phone: form.phone,
@@ -104,13 +127,8 @@ export function ChatRegistrationPanel({ lang, sessionToken, summary, onUnlocked,
         crmFields: { interest: form.interest, language: lang },
         botField: "",
         formRenderedAt: String(renderedAt.current),
-      });
-      trackMicroConversion("ai_desk_registration", { interest: form.interest, lang });
-      onUnlocked(typeof data.turnsLeft === "number" ? data.turnsLeft : 0);
-    } catch {
-      setError(t.networkError);
-      setStatus("idle");
-    }
+      },
+    ).catch(() => {});
   }
 
   const field =

@@ -15,6 +15,8 @@ import {
   type GeminiErrorCode,
 } from "./_shared/aiDeskGemini";
 import { corsHeaders, isForbiddenOrigin, rateLimit } from "./_shared/requestGuard";
+import { deliverChatHandoffLead } from "./_shared/aiDeskHandoffLead";
+import { isSpainMarketRoute } from "../../src/constants";
 import { connectBlobs } from "./_shared/connectBlobs";
 import {
   clientIp,
@@ -40,42 +42,13 @@ import {
   type SessionRecord,
 } from "./_shared/aiDeskQuotaModel";
 
-const GOOGLE_SHEETS_WEBHOOK_URL = (process.env.GOOGLE_SHEETS_WEBHOOK_URL ?? "").trim();
-
-async function postLeadToSheets(
-  intent: ReturnType<typeof classifyAiDeskIntent>,
-  messages: DeskMessage[],
-): Promise<void> {
-  if (!GOOGLE_SHEETS_WEBHOOK_URL) return;
-  try {
-    const lastFour = messages.slice(-4).map((m) => `[${m.role}] ${m.content}`).join("\n");
-    const body = new URLSearchParams({
-      "form-name":   "ai-desk-lead",
-      source:        "ai-desk-handoff",
-      visitorType:   intent.visitorType,
-      language:      intent.language,
-      city:          intent.city ?? "",
-      budgetMin:     intent.budgetMin ? String(intent.budgetMin) : "",
-      budgetMax:     intent.budgetMax ? String(intent.budgetMax) : "",
-      propertyType:  intent.propertyType ?? "",
-      confidence:    intent.confidence,
-      conversation:  lastFour,
-      timestamp:     new Date().toISOString(),
-    });
-    await fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: body.toString(),
-    });
-    console.log("[ai-desk] Lead posted to Google Sheets");
-  } catch (err) {
-    console.error("[ai-desk] Failed to post lead to Sheets:", err);
-  }
-}
-
 const GEMINI_API_KEY = (process.env.GEMINI_API_KEY ?? process.env.Gemini_API_Key ?? "").trim();
 const VERTEX_CONFIG = resolveVertexAiConfig(process.env);
 const ACTIVE_MODELS = VERTEX_CONFIG ? vertexModels(process.env) : geminiModels(process.env);
+const EMPTY_REPLY_EN =
+  "I was unable to generate a response. Please contact Carlos directly at contact@carlosre.com or via WhatsApp at +1 954-865-6622.";
+const EMPTY_REPLY_ES =
+  "No pude generar una respuesta. Puede contactar con Carlos directamente en contact@carlosre.com o por WhatsApp al +1 954-865-6622.";
 /** Time limits for the model call(s), kept well under the 30s gateway timeout. */
 const PER_CALL_MS = 9_000;
 const TOTAL_BUDGET_MS = 18_000;
@@ -283,18 +256,20 @@ export const handler: Handler = async (event: HandlerEvent) => {
     if (!result) throw lastError ?? new Error("no model available");
     console.log("[ai-desk] Gemini response received");
 
-    const rawText =
-      result.text ??
-      result.candidates?.[0]?.content?.parts?.[0]?.text ??
-      "I was unable to generate a response. Please contact Carlos directly at contact@carlosre.com or via WhatsApp at +1 954-865-6622.";
+    const rawText = result.text ?? result.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
 
     const handoffReady = rawText.includes(HANDOFF_SIGNAL);
-    const cleanedText  = rawText.replace(HANDOFF_SIGNAL, "").trim();
-    const text         = guardAiDeskResponse(cleanedText);
+    const cleanedText  = rawText.split(HANDOFF_SIGNAL).join("").trim();
+    // An empty reply (blocked, truncated, or a bare handoff token) must never
+    // reach the browser: the next request would carry an empty assistant turn,
+    // fail validation, and lock the visitor out of the conversation.
+    const text = guardAiDeskResponse(cleanedText) || (intent.language === "spanish" ? EMPTY_REPLY_ES : EMPTY_REPLY_EN);
 
-    if (handoffReady) {
-      console.log("[ai-desk] Handoff triggered — posting lead to Sheets");
-      await postLeadToSheets(intent, messages);
+    // A registered visitor's lead was already delivered by the chat form. An
+    // unregistered one who typed contact details goes to HubSpot + email here.
+    if (handoffReady && !session.registered) {
+      const delivery = await deliverChatHandoffLead(intent, messages, pagePath, isSpainMarketRoute(pagePath ?? "/"));
+      console.log(`[ai-desk] Handoff lead: ${delivery}`);
     }
 
     return {
