@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'florida-as-is-contract-seller-disclosure-2026': [
+    {
+      q: 'Do I have to make repairs if I sell my Florida house as is?',
+      a: 'No. On the Florida Realtors/Florida Bar AS IS contract the seller has no obligation to repair what the buyer\'s inspection finds. The seller must keep the property in its Effective Date condition, ordinary wear and tear excepted, and give the buyer access for inspections. The buyer can still cancel during the inspection period or ask for a lower price, so condition still affects the final number.',
+    },
+    {
+      q: 'Does an as is clause mean I do not have to disclose defects in Florida?',
+      a: 'No. Under Johnson v. Davis (Fla. 1985), a seller who knows of facts materially affecting the value of a home that are not readily observable and not known to the buyer must disclose them, and Florida Realtors\' legal guidance notes that an as is clause does not waive that duty in a residential sale. Statutory disclosures, such as the flood disclosure and the radon notice, apply as well. Have specific questions reviewed by a Florida real estate attorney.',
+    },
+    {
+      q: 'How long is the inspection period on a Florida AS IS contract?',
+      a: 'It is whatever the parties write in the contract. If the blank is left empty, the printed default is 15 days after the Effective Date. During that period the buyer may cancel for any reason and recover the deposit by delivering written notice before the period ends. Sellers can negotiate a shorter, clearly dated period as part of the offer.',
+    },
+    {
+      q: 'What changed in the Florida seller\'s property disclosure in December 2026?',
+      a: 'Florida Realtors announced updated forms on December 3, 2026, available from December 7, 2026. The Seller\'s Property Disclosure (SPDR-5) adds questions on enhanced nutrient-reducing septic systems, basin management action plan areas, and solar systems, including whether a system is owned, leased or financed and any balance owed. The residential and AS IS contracts also clarify how deadlines are counted.',
+    },
+  ],
   'doral-home-valuation-cma-net-proceeds-2026-2027': [
     {
       q: 'What are Doral median home and condo prices entering 2027?',
