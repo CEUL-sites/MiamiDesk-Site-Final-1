@@ -343,6 +343,12 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/vender-weston"/>
   </url>
 <url>
+    <loc>https://homesprofessional.com/journal/doral-home-valuation-cma-net-proceeds-2026-2027</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+<url>
     <loc>https://homesprofessional.com/journal/vender-propiedad-espana-compradores-miami-eeuu-2027</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
@@ -805,5 +811,11 @@
     <lastmod>2026-06-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
+  </url>
+<url>
+    <loc>https://homesprofessional.com/journal/florida-as-is-contract-seller-disclosure-2026</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
   </url>
 </urlset>

@@ -9,6 +9,42 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'florida-as-is-contract-seller-disclosure-2026': [
+    {
+      q: 'Do I have to make repairs if I sell my Florida house as is?',
+      a: 'No. On the Florida Realtors/Florida Bar AS IS contract the seller has no obligation to repair what the buyer\'s inspection finds. The seller must keep the property in its Effective Date condition, ordinary wear and tear excepted, and give the buyer access for inspections. The buyer can still cancel during the inspection period or ask for a lower price, so condition still affects the final number.',
+    },
+    {
+      q: 'Does an as is clause mean I do not have to disclose defects in Florida?',
+      a: 'No. Under Johnson v. Davis (Fla. 1985), a seller who knows of facts materially affecting the value of a home that are not readily observable and not known to the buyer must disclose them, and Florida Realtors\' legal guidance notes that an as is clause does not waive that duty in a residential sale. Statutory disclosures, such as the flood disclosure and the radon notice, apply as well. Have specific questions reviewed by a Florida real estate attorney.',
+    },
+    {
+      q: 'How long is the inspection period on a Florida AS IS contract?',
+      a: 'It is whatever the parties write in the contract. If the blank is left empty, the printed default is 15 days after the Effective Date. During that period the buyer may cancel for any reason and recover the deposit by delivering written notice before the period ends. Sellers can negotiate a shorter, clearly dated period as part of the offer.',
+    },
+    {
+      q: 'What changed in the Florida seller\'s property disclosure in December 2026?',
+      a: 'Florida Realtors announced updated forms on December 3, 2026, available from December 7, 2026. The Seller\'s Property Disclosure (SPDR-5) adds questions on enhanced nutrient-reducing septic systems, basin management action plan areas, and solar systems, including whether a system is owned, leased or financed and any balance owed. The residential and AS IS contracts also clarify how deadlines are counted.',
+    },
+  ],
+  'doral-home-valuation-cma-net-proceeds-2026-2027': [
+    {
+      q: 'What are Doral median home and condo prices entering 2027?',
+      a: 'In MIAMI REALTORS® Q3 2026 city reports, Doral single-family homes recorded a $1,010,000 median sale price (+2.5% YoY) with 6.3 months of supply, 49 median days to contract, and a 95.8% list-to-sale ratio, while Doral condos and townhouses posted a $489,000 median (-2.2% YoY) with 7.8 months of supply, 74 median days, and a 95.6% list-to-sale ratio.',
+    },
+    {
+      q: 'What documentary stamp tax rate applies when selling a Doral home or condo?',
+      a: 'Under Florida Statutes § 201.02 and § 201.031, Miami-Dade deeds transferring a single-family residence or individual residential condominium unit are exempt from the $0.45 surtax and pay $0.60 per $100 of consideration ($6,060 on a $1,010,000 sale or $2,934 on $489,000). Commercial, multi-family, vacant land, and bulk transfers pay $1.05 per $100.',
+    },
+    {
+      q: 'How does the 2027 $855,400 conforming loan limit affect Doral sellers?',
+      a: "Effective January 1, 2027, FHFA's $855,400 1-unit conforming loan limit creates a $1,069,250 purchase price ceiling at 20% down. That places Doral's $1,010,000 Q3 2026 single-family median inside conforming mortgage financing rather than requiring jumbo underwriting.",
+    },
+    {
+      q: "Who pays owner's title insurance and CDD assessments in a Doral sale?",
+      a: "By local Miami-Dade closing custom, the buyer typically pays for the owner's title insurance policy and selects the closing agent unless negotiated otherwise in the FR/BAR contract. Property taxes and Community Development District (CDD) assessments are paid in arrears and prorated through the closing date as a seller credit.",
+    },
+  ],
   'vender-propiedad-espana-compradores-miami-eeuu-2027': [
     {
       q: '¿Pueden seguir comprando vivienda en España los compradores de Miami y EE. UU. en 2027 sin la Golden Visa?',
