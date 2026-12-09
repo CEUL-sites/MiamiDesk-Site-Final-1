@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'sell-florida-property-from-abroad-power-of-attorney-2026': [
+    {
+      q: 'Can I sell my Florida property without traveling to Florida for the closing?',
+      a: 'Yes. Florida law allows three routes: signing the deed and closing documents before a notary or U.S. consular officer in your country, appointing an agent in Florida under a power of attorney, or signing through a Florida online notary. Agree on the route with the closing agent and the title insurer before you list, and have the documents reviewed by a Florida real estate attorney before signing.',
+    },
+    {
+      q: 'What does Florida require for a power of attorney used to sell real estate?',
+      a: 'Under section 709.2105 of the Florida Statutes, the power of attorney must be signed by the principal and by two subscribing witnesses and acknowledged before a notary public or as otherwise provided in section 695.03. The agent must be a natural person 18 or older or a qualifying financial institution with trust powers. Send the draft to the closing agent so the title insurer can confirm it will accept the form before you sign it abroad.',
+    },
+    {
+      q: 'Can a notary in Spain or Latin America notarize a Florida deed?',
+      a: 'Section 695.03(3) of the Florida Statutes allows an acknowledgment made in a foreign country to be taken before a notary public of that country, a civil-law notary with an official seal, or a U.S. consular officer, with the certificate under the officer\'s seal. The deed still needs two subscribing witnesses, and since January 1, 2024 each witness\'s printed name and post-office address must appear on it for recording. Ask the closing agent in writing whether an apostille is also required.',
+    },
+    {
+      q: 'How much is FIRPTA withholding when a foreign owner sells Florida property?',
+      a: 'The IRS states that the buyer generally must withhold 15% of the amount realized. There is an exception when the amount realized is $300,000 or less and the buyer plans to use the property as a residence, and a buyer or seller can apply on Form 8288-B for a withholding certificate that reduces or eliminates withholding. Review your situation with a U.S. tax professional before accepting an offer.',
+    },
+  ],
   'florida-as-is-contract-seller-disclosure-2026': [
     {
       q: 'Do I have to make repairs if I sell my Florida house as is?',
