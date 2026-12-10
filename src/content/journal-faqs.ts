@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'vender-condominio-miami-derramas-sirs-hb-913-2026-2027': [
+    {
+      q: '¿Qué exige la ley HB 913 de Florida antes del 31 de diciembre de 2026 para condominios?',
+      a: 'Bajo los Estatutos de Florida § 553.899 y § 718.112 (enmendados por HB 913), los condominios de tres o más pisos habitables que coordinaron su Estudio de Reservas de Integridad Estructural (SIRS) con la inspección estructural enfrentan el 31 de diciembre de 2026 como límite final. HB 913 elevó el umbral de partidas estructurales de $10,000 a $25,000, prohíbe renunciar a reservas SIRS y permite pausar aportes hasta dos presupuestos anuales por voto mayoritario tras una inspección para atender reparaciones urgentes.',
+    },
+    {
+      q: '¿Quién paga una derrama especial aprobada al vender un apartamento en Miami?',
+      a: 'Bajo Fla. Stat. § 718.116, el comprador responde solidariamente ante la asociación por cuotas impagas hasta el traspaso del título, pero el contrato de compraventa FR/BAR define quién asume el costo entre vendedor y comprador. En la práctica local, las derramas aprobadas antes del contrato suelen liquidarse con fondos del vendedor al cierre según el certificado estoppel, o compensarse mediante crédito o ajuste de precio.',
+    },
+    {
+      q: '¿Qué cambió en el Formulario RCD-9 de Florida Realtors en diciembre de 2026?',
+      a: 'Efectivo el 7 de diciembre de 2026, Florida Realtors actualizó el Formulario RCD-9 de entrega de documentos de condominio para separar los registros obligatorios por ley bajo Fla. Stat. § 718.503 (declaración, presupuesto, estados financieros, SIRS e inspección estructural) de documentos negociados adicionales como actas de junta o pólizas maestras. El comprador conserva 7 días hábiles tras la entrega estatutaria completa para cancelar.',
+    },
+    {
+      q: '¿Cómo influyen Fannie Mae Form 1076 y los precios Q3 2026 en la venta de un condo?',
+      a: 'Solo 21 de 2,397 edificios en Miami-Dade, Broward y Palm Beach (0.9%) tienen aprobación FHA, y Fannie Mae exige Full Review (Formulario 1076) para préstamos convencionales incluso con el límite 2027 de $855,400. En Q3 2026, los condominios mostraron 16.8 meses de oferta en Ciudad de Miami/Brickell ($555,000), 7.8 meses en Doral ($489,000) y 16.8 meses en Aventura ($445,000), con 48.4% de cierres al contado en Miami-Dade en octubre de 2026.',
+    },
+  ],
   'sell-florida-property-from-abroad-power-of-attorney-2026': [
     {
       q: 'Can I sell my Florida property without traveling to Florida for the closing?',

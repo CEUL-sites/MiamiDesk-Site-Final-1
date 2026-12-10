@@ -1,4 +1,130 @@
 {
+  "vender-condominio-miami-derramas-sirs-hb-913-2026-2027": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/vender-condominio-miami-derramas-sirs-hb-913-2026-2027#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "inLanguage": "es-US",
+        "headline": "Vender Condominio en Miami con Derramas, SIRS y Ley HB 913 (2026–2027)",
+        "datePublished": "2026-12-10T07:00:00-05:00",
+        "dateModified": "2026-12-10T07:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/vender-condominio-miami-derramas-sirs-hb-913-2026-2027.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#agent",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida Licensed Realtor®",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "Vender un condominio en Miami ante el límite SIRS del 31 de diciembre (HB 913), derramas especiales, Form RCD-9 y precios Q3 2026 en Brickell y Doral.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/vender-condominio-miami-derramas-sirs-hb-913-2026-2027"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1200 S Pine Island Rd, Suite 600",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "Venta de Condominios en Miami y Broward",
+          "Reservas SIRS, Ley HB 913 y Derramas Especiales en Florida",
+          "Formulario RCD-9 y Divulgación Estatutaria de Condominios",
+          "Certified Luxury Home Marketing Specialist",
+          "Certified Seller Representative",
+          "South Florida MLS Distribution and Bilateral Referrals"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/vender-condominio-miami-derramas-sirs-hb-913-2026-2027#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué exige la ley HB 913 de Florida antes del 31 de diciembre de 2026 para condominios?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bajo los Estatutos de Florida § 553.899 y § 718.112 (enmendados por HB 913), los condominios de tres o más pisos habitables que coordinaron su Estudio de Reservas de Integridad Estructural (SIRS) con la inspección estructural enfrentan el 31 de diciembre de 2026 como límite final. HB 913 elevó el umbral de partidas estructurales de $10,000 a $25,000, prohíbe renunciar a reservas SIRS y permite pausar aportes hasta dos presupuestos anuales por voto mayoritario tras una inspección para atender reparaciones urgentes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Quién paga una derrama especial aprobada al vender un apartamento en Miami?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bajo Fla. Stat. § 718.116, el comprador responde solidariamente ante la asociación por cuotas impagas hasta el traspaso del título, pero el contrato de compraventa FR/BAR define quién asume el costo entre vendedor y comprador. En la práctica local, las derramas aprobadas antes del contrato suelen liquidarse con fondos del vendedor al cierre según el certificado estoppel, o compensarse mediante crédito o ajuste de precio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué cambió en el Formulario RCD-9 de Florida Realtors en diciembre de 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Efectivo el 7 de diciembre de 2026, Florida Realtors actualizó el Formulario RCD-9 de entrega de documentos de condominio para separar los registros obligatorios por ley bajo Fla. Stat. § 718.503 (declaración, presupuesto, estados financieros, SIRS e inspección estructural) de documentos negociados adicionales como actas de junta o pólizas maestras. El comprador conserva 7 días hábiles tras la entrega estatutaria completa para cancelar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo influyen Fannie Mae Form 1076 y los precios Q3 2026 en la venta de un condo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Solo 21 de 2,397 edificios en Miami-Dade, Broward y Palm Beach (0.9%) tienen aprobación FHA, y Fannie Mae exige Full Review (Formulario 1076) para préstamos convencionales incluso con el límite 2027 de $855,400. En Q3 2026, los condominios mostraron 16.8 meses de oferta en Ciudad de Miami/Brickell ($555,000), 7.8 meses en Doral ($489,000) y 16.8 meses en Aventura ($445,000), con 48.4% de cierres al contado en Miami-Dade en octubre de 2026."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/vender-condominio-miami-derramas-sirs-hb-913-2026-2027#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Vender Condominio en Miami con Derramas, SIRS y Ley HB 913 (2026–2027)",
+            "item": "https://homesprofessional.com/journal/vender-condominio-miami-derramas-sirs-hb-913-2026-2027"
+          }
+        ]
+      }
+    ]
+  },
   "doral-home-valuation-cma-net-proceeds-2026-2027": {
     "@context": "https://schema.org",
     "@graph": [
