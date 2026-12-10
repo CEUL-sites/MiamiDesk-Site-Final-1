@@ -136,7 +136,11 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
 
           <figure className="hp-seller-advisor">
             <picture>
-              <source srcSet="/images/carlos-miami-river.webp" type="image/webp" />
+              <source
+                type="image/webp"
+                srcSet="/images/carlos-miami-river-640.webp 640w, /images/carlos-miami-river-1120.webp 1120w, /images/carlos-miami-river.webp 1920w"
+                sizes="(max-width: 760px) 36vw, (max-width: 1240px) 42vw, 500px"
+              />
               <img src={CONTACT.headshotWebp} width="1920" height="1081" alt="Carlos Uzcategui, your South Florida listing advisor" fetchPriority="high" />
             </picture>
             <figcaption>
