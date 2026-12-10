@@ -404,6 +404,7 @@
       "name": "ranch-listing",
       "fields": [
         "bot-field",
+        "country",
         "email",
         "first_seen",
         "formRenderedAt",

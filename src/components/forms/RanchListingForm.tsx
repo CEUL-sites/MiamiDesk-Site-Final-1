@@ -34,7 +34,7 @@ const COPY = {
     intro: "Location, name and phone are enough to start. The rest helps Carlos prepare a sharper first reply.",
     location: "Ranch location (region and country)",
     name: "Full name",
-    phone: "WhatsApp / phone",
+    phone: "Phone with country code",
     email: "Email (optional)",
     land: "Total acres",
     landUnit: "acres",
@@ -72,7 +72,7 @@ const COPY = {
     intro: "Ubicación, nombre y teléfono bastan para empezar. El resto ayuda a Carlos a preparar una primera respuesta más precisa.",
     location: "Ubicación de la finca (comarca y país)",
     name: "Nombre completo",
-    phone: "WhatsApp / teléfono",
+    phone: "Teléfono con prefijo",
     email: "Email (opcional)",
     land: "Hectáreas totales",
     landUnit: "hectáreas",
@@ -104,6 +104,11 @@ const COPY = {
     trust: "Carlos Uzcategui, REALTOR® · Licencia de Florida SL705771 · United Realty Group",
   },
 } as const;
+
+/** ISO country for the phone's region — the CRM sync reads `country`, not `market`. */
+export function ranchCountry(market: string): string {
+  return ({ Spain: "ES", "España": "ES", Florida: "US", Venezuela: "VE" } as Record<string, string>)[market] ?? "";
+}
 
 /** One-line summary for the lead alert, so Carlos sees the ranch at a glance. */
 export function ranchSummary(f: Record<string, string>, unit: string): string {
@@ -165,6 +170,7 @@ export function RanchListingForm({ lang = "en", sourcePage }: { lang?: Lang; sou
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 12000);
     const message = ranchSummary(form, t.landUnit);
+    const country = ranchCountry(form.market);
     try {
       await submitWithBackup(
         () =>
@@ -178,6 +184,7 @@ export function RanchListingForm({ lang = "en", sourcePage }: { lang?: Lang; sou
               formRenderedAt: String(renderedAt.current),
               ...form,
               landUnit: t.landUnit,
+              country,
               message,
               language: lang,
               sourcePage,
@@ -199,7 +206,7 @@ export function RanchListingForm({ lang = "en", sourcePage }: { lang?: Lang; sou
           messagingConsent: form.messagingConsent,
           leadSource: getLeadSource(),
           desk: "ranch",
-          crmFields: { ...form, landUnit: t.landUnit, language: lang },
+          crmFields: { ...form, landUnit: t.landUnit, country, language: lang },
           botField: "",
           formRenderedAt: String(renderedAt.current),
         },
