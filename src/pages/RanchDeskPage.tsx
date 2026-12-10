@@ -231,7 +231,7 @@ export default function RanchDeskPage({ lang = "en" }: { lang?: Lang }) {
               </h1>
               <p className="mt-5 max-w-xl font-sans text-lg font-light leading-relaxed text-white/85">{t.sub}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#ranch-form" className="group inline-flex items-center gap-2 rounded bg-[#E6CA94] px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep hover:opacity-90">
+                <a href="#contact" className="group inline-flex items-center gap-2 rounded bg-[#E6CA94] px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep hover:opacity-90">
                   {t.ctaPrimary}
                   <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
                 </a>
@@ -314,7 +314,7 @@ export default function RanchDeskPage({ lang = "en" }: { lang?: Lang }) {
         </section>
 
         {/* ── Form + United Realty Group ── */}
-        <section id="ranch-form" className="scroll-mt-24 border-t border-hairline bg-white px-6 py-16 md:py-20">
+        <section id="contact" className="scroll-mt-24 border-t border-hairline bg-white px-6 py-16 md:py-20">
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-gold-ink">{t.formEyebrow}</p>
