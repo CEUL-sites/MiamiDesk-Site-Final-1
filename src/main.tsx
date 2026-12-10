@@ -39,6 +39,7 @@ const HomeValuePage                  = lazy(() => import('./pages/HomeValuePage'
 const GlobalDeskPage                 = lazy(() => import('./pages/GlobalDeskPage'));
 const GilmarSpainPage                = lazy(() => import('./pages/GilmarSpainPage'));
 const SpainMlsListingPage            = lazy(() => import('./pages/SpainMlsListingPage'));
+const RanchDeskPage                  = lazy(() => import('./pages/RanchDeskPage'));
 const SellSpainMarketPage            = lazy(() => import('./pages/SellSpainMarketPage'));
 const BuyersPage         = lazy(() => import('./pages/BuyersPage'));
 const AgentsPage         = lazy(() => import('./pages/AgentsPage'));
@@ -120,6 +121,7 @@ if (rootElement) {
                 <Route path="/gilmar-spain"                  element={<GilmarSpainPage />} />
                 <Route path="/madrid-miami"                  element={<Navigate to="/global-desk" replace />} />
                 <Route path="/spain-mls-listing"             element={<SpainMlsListingPage />} />
+                <Route path="/ranch-and-farmland-sales"      element={<RanchDeskPage lang="en" />} />
                 {/* Spain-side counterpart to the /sell-<city> pages */}
                 <Route path="/vender-marbella"               element={<SellSpainMarketPage slug="vender-marbella" />} />
                 <Route path="/vender-madrid"                 element={<SellSpainMarketPage slug="vender-madrid" />} />
@@ -161,6 +163,7 @@ if (rootElement) {
                 <Route path="/es/agentes"         element={<EsAgentesPage />} />
                 <Route path="/es/gracias/agente"  element={<EsGraciasAgentePage />} />
                 <Route path="/es/spain-desk"      element={<EsSpainDeskPage />} />
+                <Route path="/es/venta-de-fincas-rusticas" element={<RanchDeskPage lang="es" />} />
                 <Route path="/es/vender-doral"        element={<EsVenderDoralPage />} />
                 <Route path="/es/vender-brickell"     element={<EsVenderBrickellPage />} />
                 <Route path="/es/vender-coral-gables" element={<EsVenderCoralGablesPage />} />

@@ -148,6 +148,12 @@
     <priority>0.90</priority>
   </url>
 <url>
+    <loc>https://homesprofessional.com/ranch-and-farmland-sales</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+<url>
     <loc>https://homesprofessional.com/vender-marbella</loc>
     <lastmod>2026-07-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -307,6 +313,12 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/spain-desk"/>
   </url>
 <url>
+    <loc>https://homesprofessional.com/es/venta-de-fincas-rusticas</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+<url>
     <loc>https://homesprofessional.com/es/vender-doral</loc>
     <lastmod>2026-07-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -341,6 +353,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://homesprofessional.com/sell-weston"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://homesprofessional.com/sell-weston"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/vender-weston"/>
+  </url>
+<url>
+    <loc>https://homesprofessional.com/journal/florida-open-expired-permits-home-sellers-2026</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
   </url>
 <url>
     <loc>https://homesprofessional.com/journal/aventura-condo-valuation-sirs-net-proceeds-2027</loc>
@@ -829,11 +847,5 @@
     <lastmod>2026-06-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-  </url>
-<url>
-    <loc>https://homesprofessional.com/journal/florida-open-expired-permits-home-sellers-2026</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
   </url>
 </urlset>

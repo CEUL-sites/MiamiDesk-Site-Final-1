@@ -60,6 +60,7 @@ export const isSpainMarketRoute = (path: string): boolean => {
   const p = normalizePath(path);
   return (
     p === "/es/spain-desk" ||
+    p === "/es/venta-de-fincas-rusticas" ||
     [
       "/madrid",
       "/spain-desk",

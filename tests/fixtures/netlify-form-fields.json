@@ -399,6 +399,36 @@
         "sourcePage",
         "language"
       ]
+    },
+    {
+      "name": "ranch-listing",
+      "fields": [
+        "bot-field",
+        "email",
+        "first_seen",
+        "formRenderedAt",
+        "headOfCattle",
+        "landUnit",
+        "landing_page",
+        "language",
+        "location",
+        "mainHouse",
+        "market",
+        "message",
+        "messagingConsent",
+        "name",
+        "phone",
+        "ranchStatus",
+        "referrer",
+        "role",
+        "sourcePage",
+        "timeline",
+        "totalLand",
+        "utm_campaign",
+        "utm_medium",
+        "utm_source",
+        "water"
+      ]
     }
   ],
   "capturedDate": "2026-10-12"

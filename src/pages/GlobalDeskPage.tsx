@@ -1,4 +1,5 @@
 import "../components/global-desk-hero.css";
+import { RanchDeskBadge } from "../components/RanchDeskBadge";
 import { CARLOS_PROFILE } from "../content/carlosProfile";
 import { AssociationFilms } from "../components/AssociationFilms";
 import { GlobalResearchLinks } from "../components/GlobalResearchLinks";
@@ -357,6 +358,7 @@ export default function GlobalDeskPage() {
                 <a href="#how-it-works" className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "explore_activation",cta_location: "hero",language: lang})}>{lang === "es" ? "Cómo funciona" : "How It Works"}</a>
               </div>
               <p className="global-desk-hero-signature">Carlos Uzcategui <span aria-hidden="true">·</span> United Realty Group</p>
+              <div className="mt-4"><RanchDeskBadge lang={lang} tone="light" /></div>
               <HouseBotHero variant="globalDesk" lang={lang} />
               <AssociationFilms lang={lang} location="global_desk_hero" />
             </div>

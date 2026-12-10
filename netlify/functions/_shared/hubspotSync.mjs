@@ -58,6 +58,7 @@ export function classifyInquiry(form, f) {
  if(form==='agency-partner-intake')return 'agency_developer';
  if(form==='global-desk-listing')return /agent|agency|broker|developer|professional/i.test(text(f.submitterType))?'agency_developer':'international_owner';
  if(form==='spain-seller')return /agent|agency|broker|developer|agencia|promotor/i.test(text(f.role))?'agency_developer':'international_owner';
+ if(form==='ranch-listing')return /agent|agency|agencia|broker/i.test(text(f.role))?'agency_developer':/florida/i.test(text(f.market))?'south_florida_seller':'international_owner';
  if(form==='lead-magnet-download')return 'guide_request';
  // Miami Desk chat registration: route by the interest the visitor picked.
  if(form==='ai-desk-registration')return f.interest==='referral'?'referral_partner':['buying','investing'].includes(text(f.interest))?'buyer':'south_florida_seller';
