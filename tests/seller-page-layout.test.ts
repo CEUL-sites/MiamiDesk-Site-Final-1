@@ -166,6 +166,7 @@ test("the seller campaign has one review form directly after the personal hero a
   assert.ok(page.indexOf("<SellersReachHero />") < page.indexOf('id="contact"'));
   assert.ok(page.indexOf('id="contact"') < page.indexOf("<SellerVideoExplainers />"));
   assert.match(hero, /href="#contact"/);
+  assert.match(hero, /seller-entry__primary seller-reach-primary/, "keep CookieBanner’s desktop CTA visibility observer");
   assert.match(hero, /carlos-miami-river\.webp/);
   assert.doesNotMatch(hero, /<HeroVideoBackdrop|<HouseBotHero|role="tab"/);
   assert.match(page, /id="selling-system"><SellerSellingSystem/);

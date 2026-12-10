@@ -14,7 +14,7 @@ export function SellersReachHero() {
             See a local price range, your estimated proceeds after costs, and a timeline for your next move.
           </p>
           <div className="seller-entry__action" data-sticky-cta-guard>
-            <a className="seller-entry__primary" href="#contact"
+            <a className="seller-entry__primary seller-reach-primary" href="#contact"
               onClick={() => trackFunnelEvent("seller_strategy_cta", { source: "sellers_hero" })}>
               Get my seller review <ArrowRight size={19} aria-hidden="true" />
             </a>
