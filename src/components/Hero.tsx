@@ -84,11 +84,10 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
       <div className="hp-seller-shell">
         <div className="hp-seller-intro">
           <div className="hp-seller-message">
-            <p className="hp-seller-kicker">For South Florida property owners</p>
+            <p className="hp-seller-kicker">South Florida · Broward &amp; Miami-Dade</p>
             <h1 id="seller-hero-heading">What could your <em>home sell for?</em></h1>
             <p className="hp-seller-promise">
-              Get a local price range, an estimate of what you’d keep, and a distribution plan covering the
-              Miami MLS and international partner channels.
+              I’ll compare nearby sales, estimate what you’d keep after costs, and help you decide when to move.
             </p>
 
             <div className="hp-seller-address" data-sticky-cta-guard>
@@ -118,7 +117,7 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
                   <button type="submit">Get My Private Seller Review <ArrowRight size={16} aria-hidden="true" /></button>
                 </div>
                 {addressError && <p id="hero-quick-address-error" role="alert">{addressError}</p>}
-                <p id="hero-quick-address-next">Private. No listing commitment. Next: your contact details.</p>
+                <p id="hero-quick-address-next">Next: your contact details. No commitment to list.</p>
               </form>
             </div>
 
@@ -130,33 +129,32 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
                 rel="noopener noreferrer"
                 onClick={() => trackContact("whatsapp", "hero")}
               >
-                <MessageCircle size={14} aria-hidden="true" /> WhatsApp Carlos · {CONTACT.phoneUS}
+                <MessageCircle size={14} aria-hidden="true" /> WhatsApp Carlos
               </a>
             </p>
           </div>
 
           <figure className="hp-seller-advisor">
             <picture>
-              <source media="(max-width: 679px)" srcSet={CONTACT.headshotSmall} />
-              <img src={CONTACT.headshotWebp} width="320" height="320" alt="Carlos Uzcategui" fetchPriority="high" />
+              <source
+                type="image/webp"
+                srcSet="/images/carlos-miami-river-640.webp 640w, /images/carlos-miami-river-1120.webp 1120w, /images/carlos-miami-river.webp 1920w"
+                sizes="(max-width: 760px) 36vw, (max-width: 1240px) 42vw, 500px"
+              />
+              <img src={CONTACT.headshotWebp} width="1920" height="1081" alt="Carlos Uzcategui, your South Florida listing advisor" fetchPriority="high" />
             </picture>
             <figcaption>
               <span className="hp-seller-kicker">Your listing advisor</span>
               <strong>Carlos Uzcategui</strong>
-              <span>Licensed since 2001 · Certified Luxury Home Marketing Specialist (CLHMS)</span>
-              <span>English &amp; Spanish · International referrals through cooperating professionals</span>
+              <span>Licensed since 2001 · English &amp; Spanish</span>
               <span>Affiliated with United Realty Group</span>
             </figcaption>
           </figure>
         </div>
 
         <div className="hp-seller-reach" aria-labelledby="hero-reach-heading">
-          <p id="hero-reach-heading" className="hp-seller-reach-intro">
-            <strong>Where your listing can be seen.</strong> Eligible listings can enter the MLS of Miami and South Florida
-            REALTORS®, {figures.associationRank.phrase}, {figures.associationRank.attribution}.
-            {" "}Cooperating agents can discover eligible listings there, and eligible listings may be syndicated to
-            partner platforms nationally and internationally.
-          </p>
+          <h2 id="hero-reach-heading" className="hp-seller-reach-title">Who can find your listing?</h2>
+          <p className="hp-seller-reach-intro">Cooperating agents can discover eligible listings in the MLS of Miami and South Florida REALTORS® and share them with buyers.</p>
           <ul aria-label="Miami and South Florida REALTORS® network figures">
             {REACH_LAYERS.map((layer) => (
               <li key={layer.label}><strong>{layer.value}</strong><span>{layer.label}</span></li>
@@ -177,7 +175,7 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
           <nav aria-label="More ways to explore">
             <a href="#listing-approach">See how we market homes</a>
             <a href="#search"><Search size={14} aria-hidden="true" /> Search homes</a>
-            <a href="/global-desk">Miami Global Desk</a>
+            <a href="/global-desk">International property services</a>
           </nav>
           <details>
             <summary>Ask the Miami Desk AI assistant</summary>

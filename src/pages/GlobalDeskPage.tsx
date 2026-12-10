@@ -6,7 +6,7 @@ import { DistributionMetrics } from "../components/DistributionMetrics";
 import { RealtorAssociationVideoHub } from "../components/RealtorAssociationVideoHub";
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { ArrowRight, Check, Handshake, Mail, MessageCircle, ShieldCheck, UserRoundCheck, UsersRound } from "lucide-react";
+import { ArrowRight, Building2, Check, ChevronDown, Handshake, Mail, MessageCircle, ShieldCheck, UserRoundCheck, UsersRound } from "lucide-react";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { Footer } from "../components/Footer";
 import { GlobalActivationFlow, type ActivationStage } from "../components/GlobalActivationFlow";
@@ -83,16 +83,18 @@ const COPY = {
       ["Is exposure or a buyer guaranteed?", "No. Activation is subject to brokerage approval, platform rules, property eligibility, cooperation terms, and applicable compliance requirements."],
     ],
     distribution: {
-      eyebrow: "HOMESPROFESSIONAL.COM · MIAMI GLOBAL DESK",
-      heading: "Bring Your Properties to South Florida’s Agent Network",
-      body: "We help international owners, agencies and developers introduce eligible properties to South Florida agents working with buyers. Carlos Uzcategui and United Realty Group review your property or development for Miami MLS eligibility and coordinate distribution. The local team retains the mandate and leads the transaction in its market.",
-      primaryCta: "Submit a Property or Development",
-      secondaryCta: "Discuss a Brokerage Partnership",
-      exampleLabel: "In practice",
-      example: "A South Florida agent can discover an eligible listing, share it with a buyer through their own brokerage workflow and bring qualified interest back to your local team.",
+      eyebrow: "International listing distribution",
+      heading: "Reach South Florida agents. Keep your local mandate.",
+      body: "Carlos and United Realty Group help eligible international properties reach agents who represent buyers in South Florida.",
+      primaryCta: "Submit a property",
+      secondaryCta: "Discuss a brokerage partnership",
+      exampleLabel: "What happens when a buyer is interested?",
+      example: "An agent can share the property with their buyer through their brokerage. If there’s a fit, we introduce the interest to your local team, which handles visits, negotiation and closing.",
+      flowLabel: "The path to a buyer introduction",
+      flow: [["Your property", "You keep the mandate."], ["Florida agent network", "We review eligibility and coordinate distribution if approved."], ["Your local team", "You handle visits, negotiation and closing."]],
       partnershipHeading: "For Spanish agencies and developers",
       partnershipCopy: "If you hold an active sales mandate and work with cooperating brokers, let’s discuss your inventory, South Florida distribution and written referral terms.",
-      agentLink: "Working with a buyer interested in Spain? Explore the Florida agent referral program",
+      agentLink: "Florida agents: Refer a buyer to Spain",
       agentHref: "/gilmar-spain",
     },
     compliance: "Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.",
@@ -153,16 +155,18 @@ const COPY = {
       ["¿Se garantiza exposición o comprador?", "No. La activación está sujeta a aprobación de corretaje, reglas de plataforma, elegibilidad del inmueble, términos de cooperación y requisitos de cumplimiento."],
     ],
     distribution: {
-      eyebrow: "HOMESPROFESSIONAL.COM · MIAMI GLOBAL DESK",
-      heading: "Presente sus inmuebles a la red de agentes del sur de Florida",
-      body: "Ayudamos a propietarios, agencias y promotores internacionales a presentar inmuebles que cumplan los requisitos a agentes del sur de Florida que trabajan con compradores. Carlos Uzcategui y United Realty Group revisan si su inmueble o promoción cumple los requisitos del MLS de Miami y coordinan su difusión. El equipo local conserva el mandato de venta y dirige la operación en su mercado.",
-      primaryCta: "Presentar un inmueble o una promoción",
-      secondaryCta: "Hablar sobre una colaboración entre agencias",
-      exampleLabel: "En la práctica",
-      example: "Un agente del sur de Florida puede encontrar un inmueble que cumpla los requisitos, compartirlo con un comprador a través de las herramientas de su agencia y trasladar el interés de ese comprador a su equipo local.",
+      eyebrow: "Difusión internacional de inmuebles",
+      heading: "Llegue a agentes del sur de Florida sin ceder su mandato.",
+      body: "Carlos y United Realty Group ayudan a presentar inmuebles internacionales que cumplan los requisitos ante agentes que representan a compradores del sur de Florida.",
+      primaryCta: "Presentar un inmueble",
+      secondaryCta: "Hablar de una colaboración entre agencias",
+      exampleLabel: "¿Qué ocurre si un comprador se interesa?",
+      example: "El agente puede presentar el inmueble a su comprador a través de su agencia. Si hay interés, ponemos al agente en contacto con su equipo local, que gestiona las visitas, la negociación y el cierre.",
+      flowLabel: "Cómo llega el interés a su equipo",
+      flow: [["Su inmueble", "Usted conserva el mandato."], ["Red de agentes de Florida", "Revisamos los requisitos y coordinamos la difusión si se aprueba."], ["Su equipo local", "Usted dirige las visitas, la negociación y el cierre."]],
       partnershipHeading: "Para agencias y promotores en España",
       partnershipCopy: "Si cuenta con un mandato de venta vigente y colabora con otras agencias, hablemos de su cartera, su difusión en el sur de Florida y las condiciones de referencia que puedan acordarse por escrito.",
-      agentLink: "¿Tiene un comprador interesado en España? Consulte el programa de referencias para agentes de Florida",
+      agentLink: "Agentes de Florida: Refiera a un comprador a España",
       agentHref: "/gilmar-spain?lang=es",
     },
     compliance: "Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.",
@@ -358,16 +362,33 @@ export default function GlobalDeskPage() {
             </div>
             <div className="global-desk-hero-footer">
               <p className="global-desk-hero-geography">Madrid <span aria-hidden="true">·</span> {lang === "es" ? "Latinoamérica" : "Latin America"} <ArrowRight size={14} aria-hidden="true" /> Miami</p>
-              <p className="global-desk-hero-terms">{lang === "es" ? "Su equipo conserva el mandato local, la negociación y el cierre." : "Your team retains the local mandate, negotiation and closing."}<span>{lang === "es" ? "Activación sujeta a los requisitos de la correduría, MLS, licencias y cooperación." : "Activation subject to brokerage, MLS, licensing and cooperation requirements."}</span></p>
+              <p className="global-desk-hero-terms">{lang === "es" ? "Su equipo conserva el mandato." : "Your team keeps the mandate."}<span>{lang === "es" ? "Difusión sujeta a requisitos y aprobación." : "Distribution subject to eligibility and approval."}</span></p>
             </div>
             <p className="global-desk-hero-caption">{lang === "es" ? "Arquitectura conceptual · No es una propiedad en venta" : "Conceptual architecture · Not a property listing"}</p>
           </div>
         </section>
 
-        <section aria-label={lang === "es" ? "Resumen" : "Summary"} lang={lang} className="border-b border-bone bg-white px-6 py-8 text-navy-deep">
-          <div className="mx-auto max-w-4xl">
-            <p className="font-sans text-base leading-relaxed text-navy/85">{t.summary}</p>
-            <p className="mt-2 font-mono text-xs text-navy/65">{t.summarySource}</p>
+        <section aria-label={lang === "es" ? "Credenciales" : "Credentials"} lang={lang} className="border-b border-bone bg-white px-5 py-5 text-navy-deep sm:px-6">
+          <div className="mx-auto max-w-6xl">
+            <dl className="grid grid-cols-3 divide-x divide-bone text-center">
+              {(lang === "es"
+                ? [["Desde 2001", "Licencia en Florida"], ["3.500+", "Agentes de URG"], ["19", "Oficinas en Florida"]]
+                : [["Since 2001", "Florida license"], ["3,500+", "URG agents"], ["19", "Florida offices"]]
+              ).map(([figure, label]) => (
+                <div key={label} className="flex flex-col items-center gap-1 px-1.5 sm:px-3">
+                  <dt className="order-2 text-xs leading-snug text-navy/80 sm:text-sm">{label}</dt>
+                  <dd className="order-1 font-serif text-lg leading-tight sm:text-2xl">{figure}</dd>
+                </div>
+              ))}
+            </dl>
+            <details className="group mx-auto mt-3 max-w-3xl border-t border-bone">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-sm text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-ink [&::-webkit-details-marker]:hidden">
+                {lang === "es" ? "Licencia, requisitos y fuentes" : "Licensing, eligibility and sources"}
+                <ChevronDown size={18} aria-hidden="true" className="shrink-0 group-open:rotate-180" />
+              </summary>
+              <p className="pb-2 text-sm leading-relaxed text-navy/85">{t.summary}</p>
+              <p className="pb-2 text-xs leading-relaxed text-navy/75">{t.summarySource}</p>
+            </details>
           </div>
         </section>
 
@@ -375,20 +396,20 @@ export default function GlobalDeskPage() {
             partner-neutral. Sits directly under the hero so owners, agencies and developers
             reach the intake before the videos and association statistics. GILMAR's name,
             imagery and portfolio figures live only on /gilmar-spain. */}
-        <section id="international-distribution" data-sticky-cta-guard aria-labelledby="international-distribution-heading" className="scroll-mt-20 border-b border-bone bg-ivory px-6 py-14 text-navy-deep md:py-20">
-          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-start lg:gap-14">
+        <section id="international-distribution" data-sticky-cta-guard aria-labelledby="international-distribution-heading" lang={lang} className="scroll-mt-20 border-b border-bone bg-ivory px-5 py-9 text-navy-deep sm:px-6 md:py-16">
+          <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-x-14 lg:gap-y-8">
             <div className="min-w-0">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold-ink">{t.distribution.eyebrow}</p>
               <h2 id="international-distribution-heading" className="mt-4 text-balance font-serif text-3xl leading-tight md:text-5xl">{t.distribution.heading}</h2>
-              <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-navy/85 md:text-lg">{t.distribution.body}</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <p className="mt-3 max-w-[42ch] font-sans text-base leading-relaxed text-navy/85 md:text-lg">{t.distribution.body}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
                 <a
                   href="#listing-request"
                   onClick={() => {
                     setIntakeTab("developer");
                     pushEvent("global_desk_cta_click", { cta_type: "submit_property", cta_location: "international_distribution", language: lang });
                   }}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 bg-navy-deep px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-gold hover:text-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-navy-deep px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-gold hover:text-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink"
                 >
                   {t.distribution.primaryCta}
                   <ArrowRight size={16} aria-hidden="true" />
@@ -399,25 +420,54 @@ export default function GlobalDeskPage() {
                     setIntakeTab("cooperation");
                     pushEvent("global_desk_cta_click", { cta_type: "brokerage_partnership", cta_location: "international_distribution", language: lang });
                   }}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 border border-navy-deep/40 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-gold-ink hover:text-gold-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-navy-deep underline decoration-gold-ink/60 underline-offset-4 hover:text-gold-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink"
                 >
                   {t.distribution.secondaryCta}
                 </a>
               </div>
-              <div className="mt-10 border-l-2 border-gold pl-5">
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold-ink">{t.distribution.exampleLabel}</p>
-                <p className="mt-2 max-w-2xl font-sans text-base leading-relaxed text-navy/85">{t.distribution.example}</p>
-              </div>
             </div>
-            <aside id="brokerage-partnership" aria-labelledby="brokerage-partnership-heading" className="scroll-mt-24 rounded-xl border border-gold/35 bg-navy-deep p-6 text-white shadow-lg sm:p-8">
+
+            <div className="rounded-2xl border border-white/10 bg-navy-deep px-5 py-5 text-white sm:px-7">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-gold">{t.distribution.flowLabel}</p>
+              <ol role="list" className="divide-y divide-white/15">
+                {t.distribution.flow.map(([title, detail], index) => {
+                  const Icon = [Building2, UsersRound, Handshake][index];
+                  return (
+                    <li key={title} className="flex items-center gap-3 py-3 first:pt-1 last:pb-2">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gold/40 text-gold">
+                        <Icon size={17} aria-hidden="true" />
+                      </span>
+                      <div>
+                        <p className="text-sm font-semibold leading-snug">{title}</p>
+                        <p className="mt-0.5 text-xs leading-snug text-white/85 sm:text-sm">{detail}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+              <details className="group mt-2 border-t border-white/20">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-sm text-sm font-semibold text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
+                  {t.distribution.exampleLabel}
+                  <ChevronDown size={18} aria-hidden="true" className="shrink-0 group-open:rotate-180" />
+                </summary>
+                <p className="pb-2 text-sm leading-relaxed text-white/85">{t.distribution.example}</p>
+              </details>
+            </div>
+
+            <aside id="brokerage-partnership" aria-labelledby="brokerage-partnership-heading" className="scroll-mt-24 border-t border-bone pt-3 lg:col-span-2">
               {/* Legacy anchor: inbound links to /global-desk#gilmar-global-desk land on the partnership invitation. */}
               <span id="gilmar-global-desk" className="block scroll-mt-24" aria-hidden="true" />
-              <Handshake size={22} className="text-gold" aria-hidden="true" />
-              <h3 id="brokerage-partnership-heading" className="mt-4 font-serif text-2xl leading-snug text-white md:text-3xl">{t.distribution.partnershipHeading}</h3>
-              <p className="mt-4 font-sans text-sm leading-relaxed text-white/85 md:text-base">{t.distribution.partnershipCopy}</p>
+              <h3 id="brokerage-partnership-heading" className="sr-only">{t.distribution.partnershipHeading}</h3>
+              <details className="group">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-sm text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-ink [&::-webkit-details-marker]:hidden">
+                  {t.distribution.partnershipHeading}
+                  <ChevronDown size={18} aria-hidden="true" className="shrink-0 group-open:rotate-180" />
+                </summary>
+                <p className="max-w-[65ch] pb-2 text-sm leading-relaxed text-navy/85">{t.distribution.partnershipCopy}</p>
+              </details>
             </aside>
           </div>
-          <p className="mx-auto mt-10 max-w-6xl font-sans text-sm text-navy/75">
+          <p className="mx-auto mt-3 max-w-6xl font-sans text-sm text-navy/75">
             <a
               href={t.distribution.agentHref}
               onClick={() => pushEvent("global_desk_cta_click", { cta_type: "florida_agent_referral_program", cta_location: "international_distribution", language: lang })}

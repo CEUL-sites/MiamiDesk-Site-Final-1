@@ -1,4 +1,130 @@
 {
+  "aventura-condo-valuation-sirs-net-proceeds-2027": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/aventura-condo-valuation-sirs-net-proceeds-2027#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "inLanguage": "en-US",
+        "headline": "Aventura Condo Valuation, SIRS Reserves & Net Proceeds Guide (2027)",
+        "datePublished": "2026-12-09T07:00:00-05:00",
+        "dateModified": "2026-12-09T07:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/aventura-condo-valuation-sirs-net-proceeds-2027.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#agent",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida Licensed Realtor®",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "Aventura condos posted $445,000 (16.8 mos, 119 days) in Q3 2026. Compare CMA pricing, SIRS reserves, Dec 2026 RCD-9 rules, and Miami-Dade net proceeds.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/aventura-condo-valuation-sirs-net-proceeds-2027"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1200 S Pine Island Rd, Suite 600",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "Aventura Condo Valuation and Tower CMA Pricing",
+          "Florida Condo SIRS Reserves and Form RCD-9 Compliance",
+          "Miami-Dade Seller Net Proceeds and Documentary Stamps",
+          "Certified Luxury Home Marketing Specialist",
+          "Certified Seller Representative",
+          "South Florida MLS Distribution and Bilateral Referrals"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/aventura-condo-valuation-sirs-net-proceeds-2027#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are Aventura condo prices and inventory levels entering 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In MIAMI REALTORS® Q3 2026 city reports, Aventura condominiums and townhomes recorded a $445,000 median sale price (-6.2% YoY) and a $603,412 average price across 16.8 months of supply, 119 median days to contract, and 90.0% of original list price received. Across Miami-Dade County in October 2026, condos posted a $397,500 median with 12.7 months of supply and a 48.4% all-cash buyer share."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do SIRS reserves and Florida Realtors Form RCD-9 affect an Aventura condo sale?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under Florida Statutes § 553.899, § 718.112, and HB 913, buildings three habitable stories or higher face a December 31, 2026 compliance cutoff for Structural Integrity Reserve Studies tied to 2026 Milestone Inspections, and associations cannot waive reserves for core structural components. Starting December 7, 2026, updated Florida Realtors Form RCD-9 separates statutory condo disclosures under § 718.503 from negotiated association documents."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What documentary stamp tax and closing costs apply to an Aventura condo seller?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under Florida Statutes § 201.02 and § 201.031(1), individual residential condominium deeds in Miami-Dade County qualify for the single-family residence exemption from the $0.45 county surtax and pay $0.60 per $100 of consideration ($2,670 on a $445,000 sale or $6,000 on $1,000,000). By Miami-Dade custom, the buyer typically pays owner's title insurance unless negotiated otherwise, while the seller pays prorated taxes, condo estoppels, and negotiated brokerage compensation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Fannie Mae warrantability and the 2027 $855,400 loan limit impact Aventura sellers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "With only 21 of 2,397 tri-county condo buildings (0.9%) holding active FHA approval and Freddie Mac 30-year fixed rates at 7.21% on December 3, 2026, conventional financing relies on Fannie Mae Full Review (Form 1076) reserve compliance. Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250 for compliant buildings, while non-warrantable towers rely on South Florida's all-cash buyer pool."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/aventura-condo-valuation-sirs-net-proceeds-2027#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Aventura Condo Valuation, SIRS Reserves & Net Proceeds Guide (2027)",
+            "item": "https://homesprofessional.com/journal/aventura-condo-valuation-sirs-net-proceeds-2027"
+          }
+        ]
+      }
+    ]
+  },
   "doral-home-valuation-cma-net-proceeds-2026-2027": {
     "@context": "https://schema.org",
     "@graph": [

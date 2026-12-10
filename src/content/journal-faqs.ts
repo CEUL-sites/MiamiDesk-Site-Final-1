@@ -27,6 +27,24 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
       a: 'The City of Miami requires a Permit Completion request for an expired permit. Where the remaining work is valued at $10,000 or less the request is made in iBuild; above that it goes for approval on a paper application. An approved completion allows 180 days to finish the work and pass inspections. Confirm current requirements with the Building Department.',
     },
   ],
+  'aventura-condo-valuation-sirs-net-proceeds-2027': [
+    {
+      q: 'What are Aventura condo prices and inventory levels entering 2027?',
+      a: 'In MIAMI REALTORS® Q3 2026 city reports, Aventura condominiums and townhomes recorded a $445,000 median sale price (-6.2% YoY) and a $603,412 average price across 16.8 months of supply, 119 median days to contract, and 90.0% of original list price received. Across Miami-Dade County in October 2026, condos posted a $397,500 median with 12.7 months of supply and a 48.4% all-cash buyer share.',
+    },
+    {
+      q: 'How do SIRS reserves and Florida Realtors Form RCD-9 affect an Aventura condo sale?',
+      a: 'Under Florida Statutes § 553.899, § 718.112, and HB 913, buildings three habitable stories or higher face a December 31, 2026 compliance cutoff for Structural Integrity Reserve Studies tied to 2026 Milestone Inspections, and associations cannot waive reserves for core structural components. Starting December 7, 2026, updated Florida Realtors Form RCD-9 separates statutory condo disclosures under § 718.503 from negotiated association documents.',
+    },
+    {
+      q: 'What documentary stamp tax and closing costs apply to an Aventura condo seller?',
+      a: "Under Florida Statutes § 201.02 and § 201.031(1), individual residential condominium deeds in Miami-Dade County qualify for the single-family residence exemption from the $0.45 county surtax and pay $0.60 per $100 of consideration ($2,670 on a $445,000 sale or $6,000 on $1,000,000). By Miami-Dade custom, the buyer typically pays owner's title insurance unless negotiated otherwise, while the seller pays prorated taxes, condo estoppels, and negotiated brokerage compensation.",
+    },
+    {
+      q: 'How do Fannie Mae warrantability and the 2027 $855,400 loan limit impact Aventura sellers?',
+      a: "With only 21 of 2,397 tri-county condo buildings (0.9%) holding active FHA approval and Freddie Mac 30-year fixed rates at 7.21% on December 3, 2026, conventional financing relies on Fannie Mae Full Review (Form 1076) reserve compliance. Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250 for compliant buildings, while non-warrantable towers rely on South Florida's all-cash buyer pool.",
+    },
+  ],
   'sell-florida-property-from-abroad-power-of-attorney-2026': [
     {
       q: 'Can I sell my Florida property without traveling to Florida for the closing?',
