@@ -18,7 +18,7 @@ const CITIES = [
 ];
 
 const VALUE_BANDS = [
-  "$500K – $1M", "$1M – $2M", "$2M – $5M", "$5M – $10M", "$10M – $25M", "$25M+",
+  "Not sure yet", "Under $500K", "$500K – $1M", "$1M – $2M", "$2M – $5M", "$5M – $10M", "$10M – $25M", "$25M+",
 ];
 
 const INITIAL: Record<string, string> = {
@@ -260,15 +260,15 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
 
   return (
     <div className="border border-bone bg-white">
-      <div className="border-b border-bone bg-navy-deep px-8 py-6">
+      <div className="border-b border-bone bg-navy-deep px-5 py-5 sm:px-8">
         <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Confidential Seller Desk</p>
         <h3 className="mt-2 font-serif text-2xl text-white">
           {step === 1 ? "Where is the property?" : "How should Carlos contact you?"}
         </h3>
         <p className="mt-2 font-sans text-sm leading-relaxed text-white/75">
           {step === 1
-            ? "Start with your property address, then share your contact details. Our team reviews the property and contacts you to arrange your private seller strategy review."
-            : "Complete your request. Our team reviews your property and selling priorities, then contacts you to arrange the conversation."}
+            ? "Enter the address, then choose how you’d like Carlos to reach you."
+            : "Tell Carlos how to reach you and what you’re considering."}
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
@@ -281,7 +281,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
       </div>
 
       {step === 1 ? (
-        <form onSubmit={handleStep1} onFocus={handleFormFocus} className="space-y-6 p-8">
+        <form onSubmit={handleStep1} onFocus={handleFormFocus} className="space-y-5 p-5 text-navy sm:p-8">
           <Field label="Property Address *">
             <div className="relative">
               <MapPin size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gold/70 z-10" />
@@ -329,7 +329,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
           netlify-honeypot="bot-field"
           onSubmit={handleSubmit}
           onFocus={handleFormFocus}
-          className="space-y-6 p-8"
+          className="space-y-5 p-5 text-navy sm:p-8"
         >
           <input type="hidden" name="form-name" value="seller-intake" />
           <input type="hidden" name="source" value={effectiveSourcePage} />

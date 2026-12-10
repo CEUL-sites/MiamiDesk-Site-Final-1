@@ -1,113 +1,35 @@
-import { useState } from "react";
-import { ArrowRight, Download } from "lucide-react";
-import { LEAD_MAGNETS } from "../constants";
+import { ArrowRight } from "lucide-react";
 import { trackFunnelEvent } from "../lib/analytics";
-import { HeroVideoBackdrop, type HeroPoster } from "./heroes/HeroVideoBackdrop";
 import "./sellers-reach-hero.css";
-import { HouseBotHero } from "./housebot/HouseBotHero";
 
-// Phones show a centred ~w x 720 window of the 1280x720 frame (the art box is
-// capped at 720px tall), so ship just the centre 768x720 of sellers.webp.
-const SELLERS_PHONE_POSTER: HeroPoster = { src: "/images/hero/sellers-mobile-crop.webp", width: 768, height: 720 };
-
-const STAGES = [
-  {
-    id: "position",
-    label: "Price",
-    text: "We compare recent sales and competing listings, then prepare your home for market.",
-  },
-  {
-    id: "distribute",
-    label: "Market",
-    text: "We share eligible listings through the Miami MLS and participating networks.",
-  },
-  {
-    id: "activate",
-    label: "Negotiate",
-    text: "We reach out to buyer agents, compare offers with you, and negotiate the terms.",
-  },
-];
-
-/** Sellers-only opening. Keep shared homepage and lead-form behavior independent. */
+/** The English seller landing page. No background video or JS is needed to reach intake. */
 export function SellersReachHero() {
-  const [stage, setStage] = useState(0);
-
   return (
-    <>
-      <section className="seller-reach-hero" aria-labelledby="seller-reach-title">
-        <HeroVideoBackdrop name="sellers" position="center 45%" mobileCut={false} mobilePoster={SELLERS_PHONE_POSTER} />
-        <div className="seller-reach-layout">
-          <div className="seller-reach-copy">
-            <h1 id="seller-reach-title">
-              Selling your <span>South Florida home?</span>
-            </h1>
-            <p className="seller-reach-subtitle">
-              See what your home could sell for, what you might keep, and how we’d market it.
-            </p>
-            <div className="seller-reach-actions" data-sticky-cta-guard>
-              <a
-                href="#contact"
-                className="seller-reach-primary"
-                onClick={() => trackFunnelEvent("seller_strategy_cta", { source: "sellers_hero" })}
-              >
-                Request My Seller Strategy Review
-                <ArrowRight size={21} aria-hidden="true" />
-              </a>
-              <a
-                href="#selling-system"
-                className="seller-reach-whatsapp"
-                onClick={() => trackFunnelEvent("seller_strategy_cta", { source: "sellers_hero_system" })}
-              >See How We Sell</a>
-            </div>
-            <p className="seller-reach-reassurance">Private review. No listing commitment.</p>
-            <HouseBotHero variant="sellers" />
-          </div>
-          <div className="seller-reach-panel hero-panel" data-sticky-cta-guard>
-            <p className="hero-panel-kicker">How we sell your home</p>
-            <div className="hero-tabs" role="tablist" aria-label="Listing approach">
-              {STAGES.map((item, i) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  id={`seller-stage-tab-${item.id}`}
-                  aria-selected={stage === i}
-                  aria-controls="seller-stage-panel"
-                  tabIndex={stage === i ? 0 : -1}
-                  onClick={() => {
-                    setStage(i);
-                    trackFunnelEvent("seller_strategy_cta", { source: `sellers_hero_stage_${item.id}` });
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-                    event.preventDefault();
-                    const next = (i + (event.key === "ArrowRight" ? 1 : STAGES.length - 1)) % STAGES.length;
-                    setStage(next);
-                    document.getElementById(`seller-stage-tab-${STAGES[next].id}`)?.focus();
-                  }}
-                >
-                  <span className="hero-tab-num">0{i + 1} · </span>{item.label}
-                </button>
-              ))}
-            </div>
-            <p id="seller-stage-panel" role="tabpanel" aria-labelledby={`seller-stage-tab-${STAGES[stage].id}`} className="hero-tabpanel">
-              {STAGES[stage].text}
-            </p>
-            {STAGES[stage].id === "distribute" && (
-              <p className="hero-video-sources">Sources: Miami and South Florida REALTORS®; RPR National MLS data exchange. Distribution is subject to property eligibility, MLS rules and partner participation.</p>
-            )}
-            <p className="hero-video-sources mt-3">Conceptual AI-generated imagery · Not a property listing</p>
+    <section className="seller-entry" aria-labelledby="seller-reach-title">
+      <div className="seller-entry__inner">
+        <div className="seller-entry__copy">
+          <p className="seller-entry__eyebrow">South Florida · Broward &amp; Miami-Dade</p>
+          <h1 id="seller-reach-title">If you sold, <em>what would you keep?</em></h1>
+          <p className="seller-entry__description">
+            See a local price range, your estimated proceeds after costs, and a timeline for your next move.
+          </p>
+          <div className="seller-entry__action" data-sticky-cta-guard>
+            <a className="seller-entry__primary" href="#contact"
+              onClick={() => trackFunnelEvent("seller_strategy_cta", { source: "sellers_hero" })}>
+              Get my seller review <ArrowRight size={19} aria-hidden="true" />
+            </a>
+            <p>Private. No listing commitment.</p>
           </div>
         </div>
-      </section>
-      <section id="selling-system" className="seller-reach-authority" aria-label="Your advisor and professional network" data-sticky-cta-guard>
-        <p className="seller-reach-compliance">Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.</p>
-      </section>
-      <div className="seller-reach-review-details">
-        <a href={LEAD_MAGNETS.sellerNetSheet.url} download onClick={() => trackFunnelEvent("net_sheet_download", { source: "sellers_hero" })}>
-          <Download size={16} aria-hidden="true" /> Download the Seller's Net Sheet 2026
-        </a>
+        <figure className="seller-entry__portrait">
+          <img src="/images/carlos-miami-river.webp" width="1920" height="1081" fetchPriority="high"
+            alt="Carlos on a balcony overlooking the Miami River" />
+          <figcaption>
+            <strong>Carlos Uzcategui</strong>
+            <span>25 years in South Florida · United Realty Group</span>
+          </figcaption>
+        </figure>
       </div>
-    </>
+    </section>
   );
 }
