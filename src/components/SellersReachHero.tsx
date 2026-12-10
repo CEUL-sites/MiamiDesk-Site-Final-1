@@ -22,7 +22,9 @@ export function SellersReachHero() {
           </div>
         </div>
         <figure className="seller-entry__portrait">
-          <img src="/images/carlos-miami-river.webp" width="1920" height="1081" fetchPriority="high"
+          <img src="/images/carlos-miami-river.webp" srcSet="/images/carlos-miami-river-640.webp 640w, /images/carlos-miami-river-1120.webp 1120w, /images/carlos-miami-river.webp 1920w"
+            sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1550px) 46vw, 690px"
+            width="1920" height="1081" fetchPriority="high"
             alt="Carlos on a balcony overlooking the Miami River" />
           <figcaption>
             <strong>Carlos Uzcategui</strong>
