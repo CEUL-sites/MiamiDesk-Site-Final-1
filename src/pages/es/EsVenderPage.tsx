@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { RanchDeskBadge } from "../../components/RanchDeskBadge";
 import { AssociationFilms } from "../../components/AssociationFilms";
 import { JsonLd } from "../../components/SEO/JsonLd";
 import { motion, type Variants } from "motion/react";
@@ -224,6 +225,7 @@ export default function EsVenderPage() {
               >
                 United Realty Group · CLHMS · Certified Seller Rep · FL SL705771
               </motion.p>
+              <div className="mt-4 flex justify-center"><RanchDeskBadge lang="es" tone="light" /></div>
               <HouseBotHero variant="sellers" lang="es" className="justify-center" />
               <AssociationFilms lang="es" initialFilm="broward" location="es_sellers_hero" />
             </motion.div>

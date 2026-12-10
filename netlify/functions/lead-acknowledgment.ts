@@ -144,6 +144,8 @@ function buildEmailEN(formName: string, name: string): { subject: string; html: 
     ? "Your seller strategy review request has been received. Carlos will review your property details personally and follow up with you directly."
     : formName === "buyer-mandate"
     ? "Your Miami buyer brief request has been received. Carlos will prepare a brief tailored to your search parameters and follow up with you directly."
+    : formName === "ranch-listing"
+    ? "Your ranch review request has been received. Carlos will review your ranch personally and reply with a first read on pricing, the likely buyer profile and how the ranch would be presented."
     : formName === "spain-seller"
     ? "Your Miami Global Listing Desk enquiry has been received. Carlos will review your property personally and reply with a fit assessment — whether it has real traction with Miami-area buyer agents, and which cooperation path would apply. Your local representation in Spain is unaffected."
     : formName === "referral-intake-es"
@@ -157,6 +159,8 @@ function buildEmailEN(formName: string, name: string): { subject: string; html: 
       ? "Seller Strategy Review Request Confirmed — HomesProfessional.com"
       : formName === "buyer-mandate"
       ? "Miami Buyer Brief Request Confirmed — HomesProfessional.com"
+      : formName === "ranch-listing"
+      ? "Ranch Review Request Received — Ranch Desk"
       : formName === "spain-seller"
       ? "Enquiry Received — Miami Global Listing Desk"
       : formName === "referral-intake-es"
@@ -191,7 +195,7 @@ function buildEmailEN(formName: string, name: string): { subject: string; html: 
 function buildEmailES(formName: string, name: string): { subject: string; html: string } {
   // Spain-desk forms reach Carlos on the +34 line. A Spanish-speaking seller in
   // Miami (seller-hero / seller-intake in Spanish) still belongs on the US line.
-  const isSpainDesk = formName === "spain-seller" || formName === "global-desk-listing";
+  const isSpainDesk = formName === "spain-seller" || formName === "global-desk-listing" || formName === "ranch-listing";
   const contactNumber = isSpainDesk ? WHATSAPP_ES : WHATSAPP_US;
   const intro = formName === "seller-hero"
     ? "Su solicitud de valoración de propiedad ha sido recibida. Carlos preparará su valoración basada en el MLS personalmente y le responderá directamente."
@@ -199,6 +203,8 @@ function buildEmailES(formName: string, name: string): { subject: string; html: 
     ? "Su solicitud de revisión de estrategia de venta ha sido recibida. Carlos revisará los detalles de su propiedad personalmente y le responderá directamente."
     : formName === "buyer-mandate"
     ? "Su solicitud de informe de comprador en Miami ha sido recibida. Carlos preparará un informe adaptado a sus parámetros de búsqueda y le responderá directamente."
+    : formName === "ranch-listing"
+    ? "Su solicitud de valoración de finca ha sido recibida. Carlos revisará su finca personalmente y le responderá con una primera lectura de precio, del perfil de comprador probable y de cómo se presentaría la finca."
     : formName === "spain-seller"
     ? "Su consulta al Miami Global Listing Desk ha sido recibida. Carlos revisará su propiedad personalmente y le responderá con una valoración de encaje — si tiene recorrido con agentes compradores del área de Miami y qué vía de cooperación correspondería. Su representación local en España no se ve afectada."
     : formName === "referral-intake-es"
@@ -212,6 +218,8 @@ function buildEmailES(formName: string, name: string): { subject: string; html: 
       ? "Solicitud de Revisión de Estrategia Confirmada — HomesProfessional.com"
       : formName === "buyer-mandate"
       ? "Solicitud de Informe de Comprador Confirmada — HomesProfessional.com"
+      : formName === "ranch-listing"
+      ? "Solicitud de Valoración de Finca Recibida — Ranch Desk"
       : formName === "spain-seller"
       ? "Consulta Recibida — Miami Global Listing Desk"
       : formName === "referral-intake-es"
@@ -327,7 +335,7 @@ export const handler: Handler = async (event: HandlerEvent) => {
   const useSpanish =
     // Both Global Desk forms carry an explicit on-page language choice —
     // trust it rather than guessing from name/country heuristics.
-    formName === "global-desk-listing" || formName === "spain-seller" || gilmarBuyer
+    formName === "global-desk-listing" || formName === "spain-seller" || formName === "ranch-listing" || gilmarBuyer
       ? language === "es"
       : isSpanishContext(country, name);
   const { subject, html } = gilmarBuyer

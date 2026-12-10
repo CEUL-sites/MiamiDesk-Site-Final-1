@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { RanchDeskBadge } from "../components/RanchDeskBadge";
 import { Helmet } from "react-helmet-async";
 import { AssociationFilms } from "../components/AssociationFilms";
 import "../components/agent-partner-hero.css";
@@ -305,6 +306,7 @@ export default function AgentsPage() {
               <p className="agent-partner-credentials">
                 Carlos Uzcategui · Licensed since 2001 · United Realty Group · English / Español
               </p>
+              <div className="mt-4"><RanchDeskBadge tone="light" /></div>
               <HouseBotHero variant="agents" />
             </div>
             <div className="agent-partner-film" data-sticky-cta-guard>

@@ -1,4 +1,5 @@
 import { JsonLd } from "../../components/SEO/JsonLd";
+import { RanchDeskBadge } from "../../components/RanchDeskBadge";
 import { ReferralIntakeForm } from "../../components/forms/ReferralIntakeForm";
 import { Helmet } from "react-helmet-async";
 import { AssociationFilms } from "../../components/AssociationFilms";
@@ -158,6 +159,7 @@ export default function EsAgentesPage() {
                   WhatsApp USA +1 954-865-6622
                 </a>
               </motion.div>
+              <div className="mt-4 flex justify-center"><RanchDeskBadge lang="es" tone="light" /></div>
               <HouseBotHero variant="agents" lang="es" className="justify-center" />
               <AssociationFilms lang="es" location="es_agents_hero" />
             </motion.div>

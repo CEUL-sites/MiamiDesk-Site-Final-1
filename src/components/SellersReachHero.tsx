@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { trackFunnelEvent } from "../lib/analytics";
+import { RanchDeskBadge } from "./RanchDeskBadge";
 import "./sellers-reach-hero.css";
 
 /** The English seller landing page. No background video or JS is needed to reach intake. */
@@ -19,6 +20,9 @@ export function SellersReachHero() {
               Get my seller review <ArrowRight size={19} aria-hidden="true" />
             </a>
             <p>Private. No listing commitment.</p>
+          </div>
+          <div style={{ marginTop: 20 }}>
+            <RanchDeskBadge tone="light" />
           </div>
         </div>
         <figure className="seller-entry__portrait">

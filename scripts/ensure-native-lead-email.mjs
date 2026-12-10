@@ -5,7 +5,7 @@ const SITE_ID = 'b85e7947-5d72-4bc2-ab4c-82caad1477fb';
 const RECIPIENT = 'contact@carlosre.com';
 const INQUIRY_FORMS = new Set([
   'seller-hero', 'seller-intake', 'seller-consultation', 'buyer-mandate',
-  'global-desk-listing', 'spain-seller', 'agency-partner-intake',
+  'global-desk-listing', 'spain-seller', 'ranch-listing', 'agency-partner-intake',
   'referral-intake', 'referral-intake-es',
 ]);
 

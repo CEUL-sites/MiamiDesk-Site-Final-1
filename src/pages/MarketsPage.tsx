@@ -1,4 +1,5 @@
 import { trackMicroConversion } from "../lib/analytics";
+import { RanchDeskBadge } from "../components/RanchDeskBadge";
 import { CountyExplorer } from "../components/CountyExplorer";
 import { HeroVideoBackdrop } from "../components/heroes/HeroVideoBackdrop";
 import { useState } from "react";
@@ -322,6 +323,7 @@ export default function MarketsPage() {
               <p className="advisory-note">
                 {CONTACT.licenseDisplay} · United Realty Group · 25 Years South Florida Experience
               </p>
+              <div className="mt-4"><RanchDeskBadge tone="light" /></div>
               <HouseBotHero variant="markets" />
             </div>
             <CountyExplorer selected={activeCounty} onSelect={setActiveCounty} />
