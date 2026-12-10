@@ -1,8 +1,11 @@
+import { LEAD_MAGNETS } from "../constants";
+import { trackFunnelEvent } from "../lib/analytics";
+import { HouseBotHero } from "../components/housebot/HouseBotHero";
 import { SellerVideoExplainers } from "../components/SellerVideoExplainers";
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { JsonLd } from "../components/SEO/JsonLd";
-import { ArrowUpRight, BadgeCheck } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Download } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
@@ -204,10 +207,43 @@ export default function SellSouthFloridaPage() {
         {/* Section 1: Executive Seller Hero */}
         <SellersReachHero />
 
+        {/* Confidential Seller Strategy Intake Form */}
+        <section className="bg-navy-deep py-8 md:py-12 text-white" id="contact" aria-labelledby="seller-intake-heading">
+          <div className="mx-auto max-w-3xl px-5">
+            <div className="mb-5 text-center md:mb-7">
+              <h2 id="seller-intake-heading" className="mt-2 font-serif text-3xl text-white sm:text-4xl">
+                Start your seller review
+              </h2>
+              <p className="mx-auto mt-3 max-w-xl font-sans text-sm leading-relaxed text-white/70 md:text-base">
+                Start with the property. Carlos will follow up to discuss your numbers and timing.
+              </p>
+            </div>
+
+            <SellerIntakeForm sourcePage="sell-south-florida" />
+
+            <div className="mt-6 flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
+              <BadgeCheck size={14} className="text-gold" />
+              Confidential · Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity
+            </div>
+          </div>
+        </section>
+
         <SellerVideoExplainers />
 
+        <div className="border-b border-bone bg-ivory px-5 py-5 text-navy">
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4">
+            <a href={LEAD_MAGNETS.sellerNetSheet.url} download className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4"
+              onClick={() => trackFunnelEvent("net_sheet_download", { source: "sellers_hero" })}>
+              <Download size={16} aria-hidden="true" /> Download the Seller's Net Sheet 2026
+            </a>
+            <HouseBotHero variant="sellers" tone="light" />
+          </div>
+        </div>
+
+
+
         {/* Section 2 & 3: Listing method & Cooperating Market Comparator */}
-        <SellerSellingSystem />
+        <div id="selling-system"><SellerSellingSystem /></div>
 
 
         {/* Section 4: Interactive Net Proceeds Calculator */}
@@ -287,30 +323,6 @@ export default function SellSouthFloridaPage() {
                   </a>
                 );
               })}
-            </div>
-          </div>
-        </section>
-
-        {/* Confidential Seller Strategy Intake Form */}
-        <section className="bg-navy-deep py-16 md:py-24 text-white" id="contact" aria-labelledby="seller-intake-heading">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="mb-8 text-center md:mb-12">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold font-semibold">
-                Private Advisory Desk
-              </p>
-              <h2 id="seller-intake-heading" className="mt-2 font-serif text-3xl text-white sm:text-4xl">
-                Request Your Private Seller Strategy Review.
-              </h2>
-              <p className="mx-auto mt-3 max-w-xl font-sans text-sm leading-relaxed text-white/70 md:text-base">
-                Our team reviews your property details, pricing comps, and next-move priorities, then contacts you to arrange a strategy conversation. No listing commitment.
-              </p>
-            </div>
-
-            <SellerIntakeForm sourcePage="sell-south-florida" />
-
-            <div className="mt-6 flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              <BadgeCheck size={14} className="text-gold" />
-              Confidential · Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity
             </div>
           </div>
         </section>

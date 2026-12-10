@@ -153,3 +153,22 @@ test("phase 11 mounts primary Bridge IDX browser on Home and Buyers, interactive
   assert.doesNotMatch(agents, /GILMAR Spain \d/);
   assert.match(gilmar, /Register a client and receive the written terms/);
 });
+
+
+test("the seller campaign has one review form directly after the personal hero and before extended content", async () => {
+  const [page, hero, form] = await Promise.all([
+    readFile("src/pages/SellSouthFloridaPage.tsx", "utf8"),
+    readFile("src/components/SellersReachHero.tsx", "utf8"),
+    readFile("src/components/forms/SellerIntakeForm.tsx", "utf8"),
+  ]);
+  assert.equal((page.match(/id="contact"/g) ?? []).length, 1);
+  assert.equal((page.match(/<SellerIntakeForm\b/g) ?? []).length, 1);
+  assert.ok(page.indexOf("<SellersReachHero />") < page.indexOf('id="contact"'));
+  assert.ok(page.indexOf('id="contact"') < page.indexOf("<SellerVideoExplainers />"));
+  assert.match(hero, /href="#contact"/);
+  assert.match(hero, /seller-entry__primary seller-reach-primary/, "keep CookieBanner’s desktop CTA visibility observer");
+  assert.match(hero, /carlos-miami-river\.webp/);
+  assert.doesNotMatch(hero, /<HeroVideoBackdrop|<HouseBotHero|role="tab"/);
+  assert.match(page, /id="selling-system"><SellerSellingSystem/);
+  assert.match(form, /"Not sure yet", "Under \$500K"/);
+});
