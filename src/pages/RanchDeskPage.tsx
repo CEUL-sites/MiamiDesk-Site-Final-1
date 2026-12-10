@@ -24,7 +24,7 @@ const COPY = {
   en: {
     title: "Sell Your Ranch or Farmland to International Buyers",
     description:
-      "Ranch and farmland listings in Spain, Florida and Venezuela, presented to Latin American, U.S. and European buyers. Private ranch review with Carlos Uzcategui.",
+      "Florida ranch listings, and buyer outreach for ranches in northern Spain and Venezuela with licensed local agencies. Private ranch review with Carlos Uzcategui.",
     ogTitle: "Ranch Desk · Sell Your Ranch to International Buyers",
     eyebrow: "Ranch Desk · Spain · Florida · Venezuela",
     h1a: "Sell your ranch to",
@@ -39,28 +39,29 @@ const COPY = {
       "English and Spanish · United Realty Group, Plantation, Florida",
     ],
     statsLabels: {
-      members: "South Florida real estate agent members",
+      members: "Miami and South Florida REALTORS® members",
       usMls: "U.S. MLSs via RPR",
-      portals: "Global portals in 19 languages",
+      portals: "Global websites and apps",
       agreements: "International association agreements",
     },
     statsSource:
-      "Sources: Miami and South Florida REALTORS® (93,000 members, May 2026); Realtors Property Resource (U.S. MLS exchange); MIAMI REALTORS® Global Council (portals and agreements).",
+      "Association network figures, not United Realty Group or Carlos Uzcategui figures. They apply to eligible Florida listings. Sources: Miami and South Florida REALTORS®, post-merger May 11, 2026 (members); Realtors Property Resource National MLS data exchange (U.S. MLSs); MIAMI REALTORS® International Referral Network (websites and apps; not all properties appear on all sites); MIAMI REALTORS® Global Council (agreements).",
     marketsEyebrow: "Ranch markets",
     marketsH2a: "Three markets.",
     marketsH2b: "One listing desk.",
     markets: [
-      { img: "/images/ranch/ranch-navarra.webp", alt: "Cattle ranch with a stone farmhouse beside a river in Navarra, northern Spain", region: "Europe", name: "Ranches in northern Spain", body: "Cattle fincas and farmhouses across the north, listed together with local agencies." },
+      { img: "/images/ranch/ranch-navarra.webp", alt: "Cattle ranch with a stone farmhouse beside a river in Navarra, northern Spain", region: "Europe", name: "Ranches in northern Spain", body: "Cattle fincas and farmhouses across the north, presented with licensed local agencies." },
       { img: "/images/ranch/ranch-florida.webp", alt: "Cattle ranch with live oaks and a pond in Florida", region: "United States", name: "Ranches in Florida", body: "Cattle ranches and agricultural land, listed through United Realty Group." },
-      { img: "/images/ranch/ranch-venezuela.webp", alt: "Cattle ranch and hacienda on the Venezuelan llanos", region: "Latin America", name: "Ranches in Venezuela", body: "Cattle country Carlos knows first-hand, from years managing ranches there." },
+      { img: "/images/ranch/ranch-venezuela.webp", alt: "Cattle ranch and hacienda on the Venezuelan llanos", region: "Latin America", name: "Ranches in Venezuela", body: "Cattle country where Carlos has managed ranches, presented with licensed local agencies." },
     ],
     illustrative: "Illustrative image",
+    heroIllustrative: "Background video: illustrative images, not actual listings.",
     agentsLine:
-      "We work with real estate agents everywhere: local professionals who know your area, and international agents who bring buyers from abroad.",
-    mgmtEyebrow: "Ranch management, solved",
-    mgmtH2: "We can manage your ranch while it sells.",
+      "We cooperate with licensed local agents who know your area, and with international agents who bring buyers from abroad.",
+    mgmtEyebrow: "Ranch management, coordinated",
+    mgmtH2: "We can coordinate the management of your ranch while it sells.",
     mgmtBody:
-      "A ranch-management graduate sets the plan, and qualified local professionals carry it out. Buyers see a working, documented ranch, and you never have to run it from a distance.",
+      "A ranch-management graduate sets the plan, and independent local professionals carry out the work. The aim is a well-kept, documented ranch for buyers, without you running it from a distance.",
     mgmtItems: ["Herd, pasture and water kept in order", "Buildings, fencing and equipment maintained", "Regular reports to the owner or the family"],
     formEyebrow: "Private ranch review",
     formH2a: "Let's start with",
@@ -71,15 +72,15 @@ const COPY = {
     faqEyebrow: "Common questions",
     faqs: [
       { q: "Which ranches do you list?", a: "Cattle ranches, rural fincas and farmland with a main house in Spain, Florida and Venezuela, for owners, heirs and the agents who represent them." },
-      { q: "Do I have to stop running the ranch to sell it?", a: "No. If you prefer, we coordinate ranch management while it is on the market, so the operation stays productive and documented for buyers." },
-      { q: "Who will see my ranch?", a: "Local agents in your area and international agents with buyers in Latin America, the United States and Europe, including the agents of Miami and South Florida REALTORS®." },
+      { q: "Do I have to stop running the ranch to sell it?", a: "No. If you prefer, we coordinate ranch management while it is on the market, to help keep the operation documented for buyers." },
+      { q: "Who will see my ranch?", a: "Licensed local agents in your area and international agents with buyers in Latin America, the United States and Europe. Florida ranches are marketed through United Realty Group and the MLS. No sale result is guaranteed." },
     ],
     breadcrumb: "Ranch & Farmland Sales",
   },
   es: {
     title: "Venta de fincas rústicas y ganaderas | Ranch Desk",
     description:
-      "Venta de fincas rústicas y ganaderas en el norte de España, Florida y Venezuela, presentadas a compradores latinoamericanos, estadounidenses y europeos.",
+      "Fincas rústicas y ganaderas en el norte de España, Florida y Venezuela, presentadas a compradores internacionales junto a agencias locales con licencia.",
     ogTitle: "Ranch Desk · Venda su finca a compradores internacionales",
     eyebrow: "Ranch Desk · España · Florida · Venezuela",
     h1a: "Venda su finca a",
@@ -94,28 +95,29 @@ const COPY = {
       "Español e inglés · United Realty Group, Plantation, Florida",
     ],
     statsLabels: {
-      members: "Agentes inmobiliarios miembros en el sur de Florida",
+      members: "Miembros de Miami and South Florida REALTORS®",
       usMls: "MLS de EE. UU. vía RPR",
-      portals: "Portales globales en 19 idiomas",
+      portals: "Sitios web y aplicaciones globales",
       agreements: "Acuerdos con asociaciones internacionales",
     },
     statsSource:
-      "Fuentes: Miami and South Florida REALTORS® (93.000 miembros, mayo de 2026); Realtors Property Resource (intercambio MLS de EE. UU.); MIAMI REALTORS® Global Council (portales y acuerdos).",
+      "Cifras de la red de la asociación, no de United Realty Group ni de Carlos Uzcategui. Se aplican a propiedades elegibles en Florida. Fuentes: Miami and South Florida REALTORS®, tras la fusión del 11 de mayo de 2026 (miembros); intercambio nacional de datos MLS de Realtors Property Resource (MLS de EE. UU.); MIAMI REALTORS® International Referral Network (sitios y aplicaciones; no todas las propiedades aparecen en todos); MIAMI REALTORS® Global Council (acuerdos).",
     marketsEyebrow: "Mercados de fincas",
     marketsH2a: "Tres mercados.",
     marketsH2b: "Un solo desk.",
     markets: [
-      { img: "/images/ranch/ranch-navarra.webp", alt: "Finca ganadera con caserío de piedra junto a un río en Navarra, norte de España", region: "Europa", name: "Fincas ganaderas en el norte de España", body: "Fincas ganaderas y caseríos del norte, comercializados junto a agencias de la zona." },
+      { img: "/images/ranch/ranch-navarra.webp", alt: "Finca ganadera con caserío de piedra junto a un río en Navarra, norte de España", region: "Europa", name: "Fincas ganaderas en el norte de España", body: "Fincas ganaderas y caseríos del norte, presentados junto a agencias locales con licencia." },
       { img: "/images/ranch/ranch-florida.webp", alt: "Rancho ganadero con robles y estanque en Florida", region: "Estados Unidos", name: "Ranchos ganaderos en Florida", body: "Ranchos ganaderos y tierra agrícola, comercializados a través de United Realty Group." },
-      { img: "/images/ranch/ranch-venezuela.webp", alt: "Hacienda y ganado en los llanos venezolanos", region: "Latinoamérica", name: "Fincas ganaderas en Venezuela", body: "Tierra ganadera que Carlos conoce de primera mano, tras años gestionando fincas allí." },
+      { img: "/images/ranch/ranch-venezuela.webp", alt: "Hacienda y ganado en los llanos venezolanos", region: "Latinoamérica", name: "Fincas ganaderas en Venezuela", body: "Tierra ganadera donde Carlos ha gestionado fincas, presentada junto a agencias locales con licencia." },
     ],
     illustrative: "Imagen ilustrativa",
+    heroIllustrative: "Vídeo de fondo: imágenes ilustrativas, no propiedades en venta.",
     agentsLine:
-      "Trabajamos con agentes inmobiliarios de todas partes: profesionales locales que conocen su zona y agentes internacionales que traen compradores del exterior.",
-    mgmtEyebrow: "Gestión de la finca, resuelta",
-    mgmtH2: "Podemos gestionar su finca mientras se vende.",
+      "Cooperamos con agentes locales con licencia que conocen su zona y con agentes internacionales que traen compradores del exterior.",
+    mgmtEyebrow: "Gestión de la finca, coordinada",
+    mgmtH2: "Podemos coordinar la gestión de su finca mientras se vende.",
     mgmtBody:
-      "Un titulado en Ranch Management fija el plan, y profesionales locales cualificados lo ejecutan. El comprador ve una finca activa y documentada, y usted no tiene que gestionarla a distancia.",
+      "Un titulado en Ranch Management fija el plan, y profesionales locales independientes realizan el trabajo. El objetivo es una finca cuidada y documentada para los compradores, sin que usted la gestione a distancia.",
     mgmtItems: ["Ganado, pastos y agua en orden", "Edificios, cercados y maquinaria mantenidos", "Informes periódicos al propietario o a la familia"],
     formEyebrow: "Valoración privada de su finca",
     formH2a: "Empecemos por",
@@ -126,8 +128,8 @@ const COPY = {
     faqEyebrow: "Preguntas frecuentes",
     faqs: [
       { q: "¿Qué fincas comercializan?", a: "Fincas ganaderas, fincas rústicas y tierra agrícola con vivienda en el norte de España, Florida y Venezuela, para propietarios, herederos y los agentes que los representan." },
-      { q: "¿Tengo que dejar de explotar la finca para venderla?", a: "No. Si lo prefiere, coordinamos la gestión de la finca mientras está en venta, para que siga productiva y documentada ante los compradores." },
-      { q: "¿Quién verá mi finca?", a: "Agentes locales de su zona y agentes internacionales con compradores en Latinoamérica, Estados Unidos y Europa, incluidos los agentes de Miami and South Florida REALTORS®." },
+      { q: "¿Tengo que dejar de explotar la finca para venderla?", a: "No. Si lo prefiere, coordinamos la gestión de la finca mientras está en venta, para ayudar a mantener la explotación documentada ante los compradores." },
+      { q: "¿Quién verá mi finca?", a: "Agentes locales con licencia de su zona y agentes internacionales con compradores en Latinoamérica, Estados Unidos y Europa. Los ranchos de Florida se comercializan a través de United Realty Group y el MLS. No se garantiza ningún resultado de venta." },
     ],
     breadcrumb: "Venta de fincas rústicas",
   },
@@ -138,7 +140,7 @@ export default function RanchDeskPage({ lang = "en" }: { lang?: Lang }) {
   const url = `${SITE}${RANCH_PATHS[lang]}`;
   const other = lang === "en" ? "es" : "en";
   const stats = [
-    { v: lang === "es" ? "93.000" : FIGURES.members.value, l: t.statsLabels.members },
+    { v: lang === "es" ? FIGURES.members.value.replace(",", ".") : FIGURES.members.value, l: t.statsLabels.members },
     { v: FIGURES.usMls.value, l: t.statsLabels.usMls },
     { v: FIGURES.globalWebsites.value, l: t.statsLabels.portals },
     { v: FIGURES.internationalAgreements.value, l: t.statsLabels.agreements },
@@ -270,6 +272,7 @@ export default function RanchDeskPage({ lang = "en" }: { lang?: Lang }) {
               ))}
             </div>
             <p className="mt-3 font-sans text-[11px] leading-relaxed text-white/60">{t.statsSource}</p>
+            <p className="mt-1 font-sans text-[11px] text-white/50">{t.heroIllustrative}</p>
           </div>
         </section>
 
