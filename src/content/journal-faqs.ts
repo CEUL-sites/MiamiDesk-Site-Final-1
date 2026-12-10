@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'florida-open-expired-permits-home-sellers-2026': [
+    {
+      q: 'Can I sell my Florida house with an open or expired permit?',
+      a: 'Yes, but the permit stays attached to the property and is likely to surface in the buyer\'s title or permit search. Sellers can close or complete the permit before listing, disclose it and reflect it in the price, or negotiate a credit or holdback. Searching the record before listing gives the owner time to choose.',
+    },
+    {
+      q: 'Does Florida automatically close old building permits after six years?',
+      a: 'No. Section 553.79(17)(c) of the Florida Statutes says a local enforcement agency may close a building permit 6 years after it was issued, even without a final inspection, if it determines that no apparent safety hazards exist. It is permission, not an automatic closure, and owners usually need to ask the building department.',
+    },
+    {
+      q: 'Is a buyer responsible for the previous owner\'s open permit in Florida?',
+      a: 'Under section 553.79(18)(a), a local enforcement agency may not deny a building permit to, issue a notice of violation to, or fine an arm\'s-length purchaser for value solely because a permit applied for by a previous owner was not closed. The agency keeps its rights against the owner and contractor on the permit, and buyers, lenders and title companies may still ask for it to be resolved.',
+    },
+    {
+      q: 'How do I close an expired permit in the City of Miami?',
+      a: 'The City of Miami requires a Permit Completion request for an expired permit. Where the remaining work is valued at $10,000 or less the request is made in iBuild; above that it goes for approval on a paper application. An approved completion allows 180 days to finish the work and pass inspections. Confirm current requirements with the Building Department.',
+    },
+  ],
   'sell-florida-property-from-abroad-power-of-attorney-2026': [
     {
       q: 'Can I sell my Florida property without traveling to Florida for the closing?',
