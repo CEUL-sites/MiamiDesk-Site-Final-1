@@ -17,6 +17,8 @@ import { HeroVideoBackdrop, type HeroPoster } from "../components/heroes/HeroVid
 import { JsonLd } from "../components/SEO/JsonLd";
 import { GlobalDeskListingForm } from "../components/forms/GlobalDeskListingForm";
 import { AgencyPartnerForm } from "../components/forms/AgencyPartnerForm";
+import { GlobalInventoryBrowser } from "../components/listings/GlobalInventoryBrowser";
+import { type GlobalCountry } from "../lib/globalInventory";
 import { pushEvent } from "../lib/analytics";
 import { HouseBotHero } from "../components/housebot/HouseBotHero";
 import { InViewVideo } from "../components/InViewVideo";
@@ -183,6 +185,10 @@ export default function GlobalDeskPage() {
   const [intakeTab, setIntakeTab] = useState<"developer" | "cooperation">("developer");
   const [activeNetStep, setActiveNetStep] = useState(0);
   const [activeMandateRole, setActiveMandateRole] = useState<"local" | "florida" | "protection">("local");
+  const [selectedMarket, setSelectedMarket] = useState<{ country: GlobalCountry | ""; region: string }>({
+    country: "",
+    region: "",
+  });
 
   useEffect(() => {
     try {
@@ -204,6 +210,15 @@ export default function GlobalDeskPage() {
     }
     const desk = params.get("desk");
     if (desk === "developer" || desk === "cooperation") setIntakeTab(desk);
+    const urlCountry = params.get("country") as GlobalCountry | null;
+    const urlRegion = params.get("region") || "";
+    const validCountries: GlobalCountry[] = ["Spain", "Venezuela", "Caribbean", "Latin America", "Europe", "Other"];
+    if ((urlCountry && validCountries.includes(urlCountry)) || urlRegion) {
+      setSelectedMarket({
+        country: urlCountry && validCountries.includes(urlCountry) ? urlCountry : "",
+        region: urlRegion,
+      });
+    }
   }, []);
 
   // Inbound deep links (e.g. /global-desk#gilmar-global-desk, /gilmar-spain#spain-idx):
@@ -426,6 +441,20 @@ export default function GlobalDeskPage() {
                 >
                   {t.distribution.secondaryCta}
                 </a>
+                <a
+                  href="#global-inventory"
+                  onClick={() =>
+                    pushEvent("global_desk_cta_click", {
+                      cta_type: "browse_global_inventory",
+                      cta_location: "international_distribution",
+                      language: lang,
+                    })
+                  }
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-gold-ink underline decoration-gold-ink/60 underline-offset-4 hover:text-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink"
+                >
+                  {lang === "es" ? "Buscar propiedades aprobadas" : "Search approved international inventory"}
+                  <ArrowRight size={14} aria-hidden="true" />
+                </a>
               </div>
             </div>
 
@@ -479,6 +508,15 @@ export default function GlobalDeskPage() {
             </a>
           </p>
         </section>
+
+        {/* Approval-Gated International Inventory Search & Corridor Showcase */}
+        <GlobalInventoryBrowser
+          lang={lang}
+          onSelectMarketForRegistration={(country, region) => {
+            setSelectedMarket({ country, region });
+            setIntakeTab("developer");
+          }}
+        />
 
         <section aria-label="Network proof" className="border-b border-bone bg-white px-6 py-10 md:py-12">
           <div className="mx-auto max-w-6xl">
@@ -799,7 +837,11 @@ export default function GlobalDeskPage() {
                   <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.formIntro}</p>
                   <p className="mx-auto mt-3 max-w-2xl font-sans text-sm leading-relaxed text-white/70">{t.formBody}</p>
                 </div>
-                <GlobalDeskListingForm lang={lang} />
+                <GlobalDeskListingForm
+                  lang={lang}
+                  initialCountry={selectedMarket.country}
+                  initialRegion={selectedMarket.region}
+                />
               </div>
 
               <div className={intakeTab === "cooperation" ? "block" : "hidden"}>

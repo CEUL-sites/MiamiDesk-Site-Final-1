@@ -14,6 +14,7 @@ for (const route of routes) {
     !route.startsWith('/thanks/') &&
     route !== '/es/gracias/agente' &&
     route !== '/la-comision-secreta' &&
+    route !== '/global-desk-admin' &&
     route !== '/privacy' &&
     route !== '/terms';
   if (indexable) {

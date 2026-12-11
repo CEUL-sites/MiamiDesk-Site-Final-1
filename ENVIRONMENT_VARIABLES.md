@@ -159,3 +159,18 @@ BRIDGE_DATASET_ID
              in your API endpoint URLs. Common values: "miamire", "mar"
   Note: If this is wrong the API returns 403. Set it explicitly in Netlify
         env vars if "miamire" does not match your Bridge account dataset.
+
+GLOBAL_DESK_ADMIN_TOKEN
+  What it does: Bearer secret protecting the private /global-desk-admin
+                approval-gate workspace for reviewing, editing, approving,
+                holding, or deleting submitted international properties, as
+                well as previewing unapproved property photos before publication.
+                Must be at least 16 characters; verified server-side with
+                crypto.timingSafeEqual. If unset or shorter than 16 characters,
+                admin endpoints fail closed with HTTP 503.
+  Used by: netlify/functions/_shared/globalInventory.ts (verifyAdminRequest),
+           netlify/functions/global-inventory-admin.ts,
+           netlify/functions/global-inventory-media.ts
+  How to get: Generate a high-entropy secret, e.g. `openssl rand -hex 32`,
+              and store it in Netlify → Site Settings → Environment Variables.
+  IMPORTANT: server-side only. Never prefix with VITE_.
