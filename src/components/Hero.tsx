@@ -81,6 +81,19 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
 
   return (
     <section className="hero-root hp-seller-hero" aria-labelledby="seller-hero-heading">
+      <div className="hp-seller-backdrop" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/images/hero/home-mobile.webp" width={720} height={1180} />
+          <img
+            src="/images/hero/home.webp"
+            width={1600}
+            height={900}
+            alt=""
+            decoding="async"
+          />
+        </picture>
+        <div className="hp-seller-backdrop-scrim" />
+      </div>
       <div className="hp-seller-shell">
         <div className="hp-seller-intro">
           <div className="hp-seller-message">

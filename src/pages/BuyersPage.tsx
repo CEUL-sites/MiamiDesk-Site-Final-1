@@ -252,12 +252,13 @@ export default function BuyersPage() {
 
         {/* Section 1: Executive Buyer Representation Hero */}
         <section className="advisory-hero advisory-hero--video" aria-labelledby="buyer-hero-heading">
-          <HeroVideoBackdrop name="buyers" />
+          <HeroVideoBackdrop name="buyers" position="center 42%" />
           <div className="advisory-hero-inner">
             <div>
               <p className="advisory-eyebrow">South Florida · Buyer representation</p>
               <h1 id="buyer-hero-heading">
-                Every South Florida MLS listing. One team negotiating for you.
+                Every South Florida MLS listing.{" "}
+                <span className="advisory-accent">One team negotiating for you.</span>
               </h1>
               <p className="advisory-summary">
                 Twenty-five years guiding buyers across South Florida, backed by {CONTACT.stats.urgAgents} United Realty Group agents in {CONTACT.stats.urgFloridaOfficeCount} Florida office locations.
@@ -353,7 +354,7 @@ export default function BuyersPage() {
                         role="tab"
                         aria-selected={selected}
                         onClick={() => setActivePillar(idx)}
-                        className={`rounded-lg border px-3.5 py-3 text-left transition-all ${
+                        className={`rounded-lg border px-3.5 py-3 text-left transition-[border-color,background-color,color,box-shadow] duration-200 ${
                           selected
                             ? "border-gold bg-navy-deep text-white shadow-md"
                             : "border-bone bg-ivory/70 text-navy-deep hover:border-gold/60"
@@ -439,7 +440,7 @@ export default function BuyersPage() {
 
               <div className="grid gap-5 md:grid-cols-3">
                 <Tilt3D maxTilt={4} className="h-full">
-                  <div className="flex h-full flex-col justify-between rounded-xl border border-bone bg-ivory p-6 transition-all duration-300 hover:border-gold hover:shadow-md">
+                  <div className="flex h-full flex-col justify-between rounded-xl border border-bone bg-ivory p-6 transition-[border-color,box-shadow] duration-200 hover:border-gold hover:shadow-md">
                     <div>
                       <div className="flex items-center gap-2 text-gold-ink">
                         <Building2 size={17} />
@@ -464,7 +465,7 @@ export default function BuyersPage() {
                 </Tilt3D>
 
                 <Tilt3D maxTilt={4} className="h-full">
-                  <div className="flex h-full flex-col justify-between rounded-xl border border-bone bg-ivory p-6 transition-all duration-300 hover:border-gold hover:shadow-md">
+                  <div className="flex h-full flex-col justify-between rounded-xl border border-bone bg-ivory p-6 transition-[border-color,box-shadow] duration-200 hover:border-gold hover:shadow-md">
                     <div>
                       <div className="flex items-center gap-2 text-gold-ink">
                         <Globe2 size={17} />
@@ -489,7 +490,7 @@ export default function BuyersPage() {
                 </Tilt3D>
 
                 <Tilt3D maxTilt={4} className="h-full">
-                  <div className="flex h-full flex-col justify-between rounded-xl border border-bone bg-ivory p-6 transition-all duration-300 hover:border-gold hover:shadow-md">
+                  <div className="flex h-full flex-col justify-between rounded-xl border border-bone bg-ivory p-6 transition-[border-color,box-shadow] duration-200 hover:border-gold hover:shadow-md">
                     <div>
                       <div className="flex items-center gap-2 text-gold-ink">
                         <Home size={17} />
@@ -552,7 +553,7 @@ export default function BuyersPage() {
                       role="tab"
                       aria-selected={selected}
                       onClick={() => setDriverCategory(tab.id as "wealth" | "connectivity" | "lifestyle")}
-                      className={`rounded-lg px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] transition-all ${
+                      className={`rounded-lg px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] transition-[background-color,color,box-shadow] duration-200 ${
                         selected
                           ? "bg-gold text-navy-deep font-bold shadow"
                           : "text-white/75 hover:text-white"
