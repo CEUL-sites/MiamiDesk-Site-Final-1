@@ -226,7 +226,7 @@ export default function EsSpainDeskPage() {
             }
           `}</style>
 
-          <HeroVideoBackdrop name="global" position="center 40%" scrim="none" />
+          <HeroVideoBackdrop name="global" position="center 40%" scrim="none" posterOnly />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#06111F]/80 via-[#06111F]/54 to-[#06111F]/96" />
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_66%_56%_at_50%_46%,rgba(6,17,31,0.58),transparent_80%)]" />
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_80%_70%,rgba(176,141,87,0.10),transparent_70%)]" />

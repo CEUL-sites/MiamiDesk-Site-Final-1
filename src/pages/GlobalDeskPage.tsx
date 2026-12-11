@@ -335,7 +335,7 @@ export default function GlobalDeskPage() {
 
         <section data-sticky-cta-guard className="global-desk-hero" aria-labelledby="global-hero-heading" lang={lang}>
           <div className="global-desk-hero-art" aria-hidden="true">
-            <HeroVideoBackdrop name="global" position="60% center" mobilePoster={GLOBAL_PHONE_POSTER} scrim="none" />
+            <HeroVideoBackdrop name="global" position="60% center" mobilePoster={GLOBAL_PHONE_POSTER} scrim="none" posterOnly />
           </div>
           <div className="global-desk-hero-inner">
             <div className="global-desk-hero-topline">

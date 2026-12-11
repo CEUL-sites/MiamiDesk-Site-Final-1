@@ -287,7 +287,7 @@ export default function MarketsPage() {
           className="advisory-hero advisory-hero--video flex-col justify-between !pb-7"
           aria-labelledby="markets-hero-heading"
         >
-          <HeroVideoBackdrop name="markets" position="center 38%" scrim="side" />
+          <HeroVideoBackdrop name="markets" position="center 38%" scrim="side" posterOnly />
           <div className="advisory-hero-inner my-auto">
             <div>
               <p className="advisory-eyebrow">South Florida markets · Miami-Dade · Broward · Palm Beach</p>
