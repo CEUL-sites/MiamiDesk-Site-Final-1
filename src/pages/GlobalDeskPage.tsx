@@ -502,10 +502,10 @@ export default function GlobalDeskPage() {
               aria-label={lang === "es" ? "Vídeo explicativo: de España a los agentes de Miami" : "Video explainer: from Spain to Miami agents (Spanish audio)"}
               onPlay={() => pushEvent("global_desk_video_play", { video_id: "international_distribution_explainer", language: lang })}
             >
-              <source src="/videos/global-desk-matrix-cooperation-es.mp4" type="video/mp4" />
+              <source src="/videos/global-desk-branded-explainer-es.mp4" type="video/mp4" />
               <track kind="captions" src="/videos/global-desk-cooperation-es.vtt" srcLang="es" label="Español" default={lang === "es"} />
               <track kind="subtitles" src="/videos/global-desk-cooperation-en.vtt" srcLang="en" label="English" default={lang !== "es"} />
-              <a href="/videos/global-desk-matrix-cooperation-es.mp4">{lang === "es" ? "Abrir el vídeo" : "Open the video"}</a>
+              <a href="/videos/global-desk-branded-explainer-es.mp4">{lang === "es" ? "Abrir el vídeo" : "Open the video"}</a>
             </video>
 
             <div className="min-w-0">
@@ -564,6 +564,8 @@ export default function GlobalDeskPage() {
                     : "United Realty Group coordinates cooperation in Florida and provides limited representation through transaction brokerage where applicable. If the owner authorizes compensation in writing, the brokerages agree on cooperation terms off the MLS. If the sale closes and the agreed conditions are met, United Realty Group can route payment to the brokerage of the agent who introduced the buyer. Compensation is negotiable and not guaranteed."}{" "}
                   <a className="underline" href="https://www.nar.realtor/the-facts/broker-to-broker-agreements-101">{lang === "es" ? "Guía de NAR" : "NAR guidance"}</a>.
                 </p>
+                <p className="mt-2">Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.</p>
+                <p>REALTORS® are members of the National Association of REALTORS®.</p>
                 <p className="mt-2">{lang === "es"
                   ? "Revisamos tres fichas para un piloto de noventa días. Los agentes pueden encontrar las fichas aprobadas en Matrix y compartirlas desde OneHome. Desde un enlace autorizado o mediante prospección directa, llegan a una página bilingüe. Un asistente de IA responde con información aprobada y, con permiso, deriva la consulta a ambos equipos. El equipo local confirma precios, disponibilidad y visitas."
                   : "We review three listings for a 90-day pilot. Agents can find approved listings in Matrix and share them through OneHome. An approved link or direct outreach leads to a bilingual project page. An AI assistant uses approved information for initial answers and, with permission, routes the inquiry to both teams. The local team confirms price, availability and visits."}</p>
