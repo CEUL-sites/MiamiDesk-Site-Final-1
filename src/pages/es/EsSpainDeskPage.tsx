@@ -152,9 +152,9 @@ export default function EsSpainDeskPage() {
         <meta property="og:url" content="https://homesprofessional.com/es/spain-desk" />
         <meta property="og:title" content="Global Desk | Exposición documentada en Sur de Florida" />
         <meta property="og:description" content="Dé a su agencia una ventaja en la captación: exposición documentada hacia Sur de Florida para sus vendedores, cuando es elegible. FL SL705771." />
-        <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
+        <meta property="og:image" content="https://homesprofessional.com/images/global-desk-hero-madrid-v2.webp" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
+        <meta name="twitter:image" content="https://homesprofessional.com/images/global-desk-hero-madrid-v2.webp" />
       </Helmet>
       <JsonLd id="es-spain-desk-breadcrumb" data={{
           "@context": "https://schema.org",
@@ -192,7 +192,7 @@ export default function EsSpainDeskPage() {
             column, layered grain/grid/vignette texture, pill eyebrow, gold-italic
             serif headline, italic subtitle, scrolling network ticker, and an icon
             trust row. Copy, CTAs, PDF download and compliance line preserved. */}
-        <section className="hero-root relative isolate overflow-hidden bg-[#060D18] px-6 pt-24 pb-16 md:pt-32 md:pb-24 text-center sm:px-10 text-white">
+        <section className="hero-root relative isolate overflow-hidden bg-[#06111F] px-6 pt-28 pb-14 md:pt-36 md:pb-20 text-center sm:px-10 text-white">
           <style>{`
             .gd-hero-grain {
               position:absolute; inset:0; pointer-events:none; opacity:0.025;
@@ -209,7 +209,7 @@ export default function EsSpainDeskPage() {
             }
             .gd-hero-vignette {
               position:absolute; bottom:0; left:0; right:0; height:220px; pointer-events:none;
-              background:linear-gradient(to top, rgba(6,13,24,0.95) 0%, transparent 100%);
+              background:linear-gradient(to top, rgba(6,17,31,0.96) 0%, transparent 100%);
             }
             @keyframes gd-exposure-scroll {
               from { transform: translateX(0); }
@@ -226,9 +226,9 @@ export default function EsSpainDeskPage() {
             }
           `}</style>
 
-          <HeroVideoBackdrop name="global" scrim="none" />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#060D18]/80 via-[#060D18]/50 to-[#060D18]/95" />
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(22,68,158,0.25),transparent_75%)]" />
+          <HeroVideoBackdrop name="global" position="center 40%" scrim="none" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#06111F]/80 via-[#06111F]/54 to-[#06111F]/96" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_66%_56%_at_50%_46%,rgba(6,17,31,0.58),transparent_80%)]" />
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_80%_70%,rgba(176,141,87,0.10),transparent_70%)]" />
           <div className="gd-hero-grain"    aria-hidden="true" />
           <div className="gd-hero-grid"     aria-hidden="true" />
@@ -242,9 +242,9 @@ export default function EsSpainDeskPage() {
           >
             {/* Eyebrow pill */}
             <motion.div variants={heroItem}>
-              <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-gold/40 bg-[#06111F]/80 px-3 py-1.5 sm:px-4 backdrop-blur-md shadow-md">
+              <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-gold/40 bg-[#06111F]/82 px-3.5 py-1.5 sm:px-4 backdrop-blur-md shadow-md">
                 <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gold" />
-                <span className="font-mono text-xs uppercase tracking-[0.12em] sm:tracking-[0.12em] text-gold font-semibold">
+                <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold font-semibold">
                   <span className="sm:hidden">Global Desk · United Realty Group</span>
                   <span className="hidden sm:inline">Global Desk · Partnership de Agencias · United Realty Group</span>
                 </span>
@@ -254,12 +254,12 @@ export default function EsSpainDeskPage() {
             {/* Headline with drop shadow */}
             <motion.h1
               variants={heroItem}
-              className="mt-6 font-serif leading-[1.05] text-white tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]"
-              style={{ fontSize: "clamp(2.1rem, 5.5vw, 4.5rem)", fontWeight: 400 }}
+              className="mt-6 font-serif leading-[1.05] text-white tracking-tight drop-shadow-[0_4px_24px_rgba(4,11,22,0.8)]"
+              style={{ fontSize: "clamp(2.15rem, 5.4vw, 4.4rem)", fontWeight: 400 }}
             >
               Dé a la Propiedad Premium el Alcance del
               <br className="hidden md:block" aria-hidden="true" />{" "}
-              <em className="italic text-gold font-normal">Ecosistema MLS de Miami.</em>
+              <em className="italic text-[#E0C28D] font-normal">Ecosistema MLS de Miami.</em>
             </motion.h1>
             {/* Titulares alternativos para que Carlos elija — en la voz "...el Alcance de...":
                  A) "Propiedad Premium, con el Alcance de la Red Local de REALTOR® Más Grande del Mundo."
@@ -268,8 +268,8 @@ export default function EsSpainDeskPage() {
             {/* Italic serif subtitle */}
             <motion.p
               variants={heroItem}
-              className="mt-6 font-serif italic text-white/70"
-              style={{ fontSize: "clamp(1rem, 2.2vw, 1.35rem)" }}
+              className="mt-5 font-serif italic text-white/85"
+              style={{ fontSize: "clamp(1.05rem, 2.2vw, 1.35rem)" }}
             >
               Su mercado es local — los compradores son globales.
             </motion.p>
@@ -277,20 +277,20 @@ export default function EsSpainDeskPage() {
             {/* CTAs */}
             <motion.div
               variants={heroItem}
-              className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-center"
+              className="mt-7 flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-center"
             >
               <a
                 href="#enviar-listing"
-                className="group inline-flex items-center gap-2 bg-gold px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep shadow-lg shadow-gold/25 transition-opacity hover:opacity-90"
+                className="group inline-flex min-h-[50px] items-center gap-2 rounded-[3px] bg-[#D7BC8B] px-8 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#06111F] shadow-lg shadow-black/30 transition-colors duration-200 hover:bg-[#E8CE9F]"
               >
                 Solicitar Términos de Partnership
-                <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
+                <ChevronRight size={14} className="transition-transform duration-200 group-hover:translate-x-1" />
               </a>
               <a
                 href={CONTACT.whatsappSpain}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-white/20 px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white"
+                className="inline-flex min-h-[50px] items-center gap-2 rounded-[3px] border border-white/30 bg-[#06111F]/55 px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-white/90 backdrop-blur-sm transition-colors duration-200 hover:border-[#D7BC8B] hover:text-[#E8CE9F]"
               >
                 <MessageSquare size={14} />
                 WhatsApp: Agencia a Agencia
@@ -300,7 +300,7 @@ export default function EsSpainDeskPage() {
             {/* Supporting copy */}
             <motion.p
               variants={heroItem}
-              className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/65"
+              className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-[#E4EAF1]"
             >
               Ayude a su agencia a ganar más mandatos de venta. Ofrezca a los propietarios exposición
               documentada hacia el mercado de Sur de Florida a través de Carlos Uzcategui — REALTOR® · Licencia de Florida SL705771
@@ -308,13 +308,13 @@ export default function EsSpainDeskPage() {
               Exposición hacia Sur de Florida a través de Carlos Uzcategui, REALTOR® y titular de la licencia de Florida SL705771. Usted mantiene la relación con el cliente.
             </motion.p>
 
-            <motion.div variants={heroItem} className="mt-6">
+            <motion.div variants={heroItem} className="mt-5">
               <a
                 href={LEAD_MAGNETS.spainActivation.url}
                 download
-                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold/70 underline-offset-2 hover:text-gold hover:underline"
+                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-[#E0C28D] underline-offset-4 hover:text-[#F0DBB4] hover:underline"
               >
-                <Download size={11} />
+                <Download size={12} />
                 Descargar: Metodología de Activación MLS — PDF
               </a>
             </motion.div>
@@ -324,20 +324,20 @@ export default function EsSpainDeskPage() {
             {/* Network ticker — same scrolling marquee as the homepage hero */}
             <motion.div
               variants={heroItem}
-              className="relative mt-9 w-full max-w-xl overflow-hidden border border-gold/20 bg-white/[0.03]"
+              className="relative mt-8 w-full max-w-xl overflow-hidden border border-gold/25 bg-[#06111F]/70 backdrop-blur-sm"
             >
-              <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 z-10 bg-gradient-to-r from-[#060D18] to-transparent" />
-              <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 z-10 bg-gradient-to-l from-[#060D18] to-transparent" />
+              <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 z-10 bg-gradient-to-r from-[#06111F] to-transparent" />
+              <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 z-10 bg-gradient-to-l from-[#06111F] to-transparent" />
               <div className="gd-exposure-track">
                 {[0, 1].map((copy) => (
-                  <span key={copy} className="flex shrink-0 items-center gap-2 pl-6 pr-12 py-2.5 font-mono text-xs uppercase tracking-[0.12em] whitespace-nowrap text-white/70">
-                    <span className="text-gold/75">Red</span>{" "}·{" "}
-                    <span className="text-white/85">93.000</span> Miembros de la Asociación{" "}·{" "}
-                    <span className="text-white/85">200+</span> Portales Globales{" "}·{" "}
-                    <span className="text-white/85">19</span> Idiomas{" "}·{" "}
-                    <span className="text-white/85">260+</span> MLSs en EE.UU.{" "}·{" "}
-                    <span className="text-white/85">3.500+</span> Agentes URG{" "}·{" "}
-                    <span className="text-white/85">75+</span> Países
+                  <span key={copy} className="flex shrink-0 items-center gap-2 pl-6 pr-12 py-2.5 font-mono text-xs uppercase tracking-[0.12em] whitespace-nowrap text-white/80">
+                    <span className="text-gold">Red</span>{" "}·{" "}
+                    <span className="text-white">93.000</span> Miembros de la Asociación{" "}·{" "}
+                    <span className="text-white">200+</span> Portales Globales{" "}·{" "}
+                    <span className="text-white">19</span> Idiomas{" "}·{" "}
+                    <span className="text-white">260+</span> MLSs en EE.UU.{" "}·{" "}
+                    <span className="text-white">3.500+</span> Agentes URG{" "}·{" "}
+                    <span className="text-white">75+</span> Países
                   </span>
                 ))}
               </div>
@@ -346,7 +346,7 @@ export default function EsSpainDeskPage() {
             {/* Trust row — reflects this page's referral/partnership model */}
             <motion.div
               variants={heroItem}
-              className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
+              className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
             >
               {[
                 { icon: Shield,     text: "Realtor® · Licencia de Florida SL705771" },
@@ -354,7 +354,7 @@ export default function EsSpainDeskPage() {
                 { icon: BadgeCheck, text: "Usted Mantiene el Mandato" },
                 { icon: Globe,      text: "93.000 miembros · Miami and South Florida REALTORS®" },
               ].map(({ icon: Icon, text }) => (
-                <span key={text} className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
+                <span key={text} className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-white/85">
                   <Icon size={12} className="text-gold flex-shrink-0" />
                   {text}
                 </span>
@@ -364,7 +364,7 @@ export default function EsSpainDeskPage() {
             {/* Tira de credibilidad institucional — solo afiliaciones verificadas (§9). */}
             <motion.div
               variants={heroItem}
-              className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70"
+              className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 font-mono text-xs uppercase tracking-[0.12em] text-white/80"
             >
               <span className="text-gold">CLHMS</span>
               <span className="text-gold/40">·</span>
@@ -377,9 +377,15 @@ export default function EsSpainDeskPage() {
 
             <motion.p
               variants={heroItem}
-              className="mt-6 font-mono text-xs uppercase tracking-[0.12em] text-white/70"
+              className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-white/75"
             >
               Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+            </motion.p>
+            <motion.p
+              variants={heroItem}
+              className="mt-3 font-sans text-xs text-white/65"
+            >
+              Arquitectura conceptual · No es una propiedad en venta
             </motion.p>
           </motion.div>
         </section>

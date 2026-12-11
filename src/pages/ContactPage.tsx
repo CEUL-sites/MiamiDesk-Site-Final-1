@@ -3,13 +3,14 @@ import "../components/advisory-heroes.css";
 import { Helmet } from "react-helmet-async";
 import { JsonLd } from "../components/SEO/JsonLd";
 import { Link, useSearchParams } from "react-router-dom";
-import { CheckCircle2, Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Clock, Mail, MapPin, MessageSquare, Phone, ShieldCheck } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { AboutContact } from "../components/AboutContact";
 import { LeadForm, type ContactIntent } from "../components/LeadForm";
 import { FaqAccordion, type FaqItem } from "../components/FaqAccordion";
+import { HeroVideoBackdrop } from "../components/heroes/HeroVideoBackdrop";
 import { CONTACT } from "../constants";
 import { HouseBotHero } from "../components/housebot/HouseBotHero";
 
@@ -112,11 +113,11 @@ export default function ContactPage() {
         <meta property="og:description" content="Discuss selling, buying, a professional referral or an international partnership with Carlos Uzcategui, Florida licensed REALTOR® SL705771." />
         <meta property="og:url" content="https://homesprofessional.com/contact" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
+        <meta property="og:image" content="https://homesprofessional.com/images/hero/contact.webp" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Contact Carlos Uzcategui | Private Real Estate Consultation" />
         <meta name="twitter:description" content="Discuss your real estate objectives privately with Carlos Uzcategui, Florida licensed REALTOR® SL705771." />
-        <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
+        <meta name="twitter:image" content="https://homesprofessional.com/images/hero/contact.webp" />
       </Helmet>
       <JsonLd id="contact-contactpage" data={{
           "@context": "https://schema.org",
@@ -158,23 +159,26 @@ export default function ContactPage() {
       <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-28 lg:pb-0">
         <Navbar />
         <section className="advisory-contact">
+          <HeroVideoBackdrop name="contact" position="center 38%" scrim="side" />
           <div className="advisory-contact-intro">
             <nav aria-label="Breadcrumb" className="mb-5">
-              <ol className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/60">
+              <ol className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/75">
                 <li><Link to="/" className="hover:text-gold transition-colors">Home</Link></li>
                 <li aria-hidden="true">/</li>
                 <li className="text-gold">Contact</li>
               </ol>
             </nav>
             <p className="advisory-eyebrow">{deskCtx?.eyebrow ?? "Direct access · Personal accountability"}</p>
-            <h1>{deskCtx?.heading ?? "Let’s Discuss Your Property and Your Next Move."}</h1>
+            <h1 className="drop-shadow-[0_4px_24px_rgba(4,11,22,0.5)]">
+              {deskCtx?.heading ?? "Let’s Discuss Your Property and Your Next Move."}
+            </h1>
             <p className="advisory-summary">{deskCtx?.intro ?? "Selling, buying, referring a client or exploring an international partnership? Share your objectives for a private conversation with Carlos."}</p>
             {/* Mobile fold CTA: below lg the form stacks under the intro column, so
                 the first screen needs its own first step. Desktop shows the form beside it. */}
             <div className="mt-5 flex flex-wrap gap-2.5 lg:hidden">
               <a
                 href="#listing-request"
-                className="inline-flex min-h-11 w-full items-center justify-center bg-gold px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-navy"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-[3px] bg-gold px-5 py-3 font-sans text-sm font-semibold text-navy-deep"
               >
                 Request a Private Strategy Conversation
               </a>
@@ -182,24 +186,21 @@ export default function ContactPage() {
                 href={CONTACT.whatsappUS}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 border border-white/25 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-white"
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-[3px] border border-white/25 bg-[#06111F]/65 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-white backdrop-blur-sm"
               >
-                WhatsApp
+                <MessageSquare size={14} className="text-gold" aria-hidden="true" />
+                U.S. WhatsApp
               </a>
               <a
-                href={CONTACT.phoneUSLink}
-                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 border border-white/25 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-white"
+                href={CONTACT.whatsappSpain}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-[3px] border border-white/25 bg-[#06111F]/65 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-white backdrop-blur-sm"
               >
-                <Phone size={14} className="text-gold" aria-hidden="true" />
-                Call {CONTACT.phoneUSDisplay}
+                <MessageSquare size={14} className="text-gold" aria-hidden="true" />
+                Spain WhatsApp
               </a>
             </div>
-            <p className="mt-4 font-sans text-sm leading-relaxed text-white/80">
-              Carlos Uzcategui is a Florida licensed REALTOR® (SL705771) and sales associate with United Realty Group, a brokerage with 3,500+ agents and 19 Florida office locations. Licensed since 2001, he works with sellers, buyers and cooperating agents in English and Spanish. A listing enters the professional MLS ecosystem served by Miami and South Florida REALTORS® (93,000 members); no sale outcome, price or timeline is guaranteed.
-            </p>
-            <p className="mt-1.5 font-mono text-xs text-white/70">
-              Source: United Realty Group (urgfl.com); Miami and South Florida REALTORS®, post-merger May 11, 2026; Florida DBPR; Carlos Uzcategui, licensed since 2001.
-            </p>
             <div className="principal-signature">
               <img src={CONTACT.headshotSmall} alt="Carlos Uzcategui" width="80" height="80" />
               <p>
@@ -210,7 +211,7 @@ export default function ContactPage() {
             <HouseBotHero variant="contact" />
 
             {/* Dynamic Intent Briefing Card (updates live with form selection) */}
-            <div className="mt-5 border border-gold/35 bg-white/[0.04] p-4">
+            <div className="mt-5 rounded border border-gold/35 bg-[#06111F]/76 p-4 backdrop-blur-md">
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
                 {activeBrief.badge}
               </p>
@@ -219,8 +220,8 @@ export default function ContactPage() {
               </p>
               <ul className="mt-2.5 space-y-1.5">
                 {activeBrief.points.map((pt) => (
-                  <li key={pt} className="flex items-start gap-2 text-xs text-white/75">
-                    <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-gold" />
+                  <li key={pt} className="flex items-start gap-2 text-xs leading-relaxed text-white/85">
+                    <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
                     <span>{pt}</span>
                   </li>
                 ))}
@@ -228,7 +229,7 @@ export default function ContactPage() {
             </div>
 
             {/* Direct Advisory Channels Ledger */}
-            <div className="mt-5 space-y-3 border border-white/15 bg-white/[0.03] p-5">
+            <div className="mt-5 space-y-3 rounded border border-white/15 bg-[#06111F]/78 p-5 backdrop-blur-md">
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
                 Direct Advisory Channels
               </p>
@@ -237,12 +238,12 @@ export default function ContactPage() {
                   href={CONTACT.whatsappUS}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-3 border border-white/10 bg-navy-deep/60 p-3.5 transition-colors hover:border-gold/60"
+                  className="flex items-start gap-3 rounded border border-white/15 bg-[#081B30]/80 p-3.5 transition-colors hover:border-gold/70"
                 >
-                  <Phone size={16} className="mt-0.5 shrink-0 text-gold" />
+                  <Phone size={16} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
                   <div className="min-w-0">
-                    <span className="block font-mono text-xs uppercase tracking-[0.12em] text-white/55">
-                      Direct &amp; WhatsApp (U.S.)
+                    <span className="block font-mono text-xs uppercase tracking-[0.12em] text-white/65">
+                      U.S. Direct &amp; WhatsApp
                     </span>
                     <span className="mt-1 block font-sans text-sm font-medium text-white">
                       {CONTACT.phoneUS}
@@ -250,12 +251,28 @@ export default function ContactPage() {
                   </div>
                 </a>
                 <a
-                  href={`mailto:${CONTACT.email}`}
-                  className="flex items-start gap-3 border border-white/10 bg-navy-deep/60 p-3.5 transition-colors hover:border-gold/60"
+                  href={CONTACT.whatsappSpain}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 rounded border border-white/15 bg-[#081B30]/80 p-3.5 transition-colors hover:border-gold/70"
                 >
-                  <Mail size={16} className="mt-0.5 shrink-0 text-gold" />
+                  <MessageSquare size={16} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
                   <div className="min-w-0">
-                    <span className="block font-mono text-xs uppercase tracking-[0.12em] text-white/55">
+                    <span className="block font-mono text-xs uppercase tracking-[0.12em] text-white/65">
+                      Spain / Europe WhatsApp
+                    </span>
+                    <span className="mt-1 block font-sans text-sm font-medium text-white">
+                      {CONTACT.phoneSpain}
+                    </span>
+                  </div>
+                </a>
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  className="flex items-start gap-3 rounded border border-white/15 bg-[#081B30]/80 p-3.5 transition-colors hover:border-gold/70 sm:col-span-2"
+                >
+                  <Mail size={16} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <span className="block font-mono text-xs uppercase tracking-[0.12em] text-white/65">
                       Direct Email
                     </span>
                     <span className="mt-1 block break-all font-sans text-sm font-medium text-white">
@@ -265,28 +282,35 @@ export default function ContactPage() {
                 </a>
               </div>
               <div className="grid gap-3 pt-1 sm:grid-cols-2">
-                <div className="flex items-start gap-2.5 text-xs text-white/75">
-                  <MapPin size={15} className="mt-0.5 shrink-0 text-gold" />
+                <div className="flex items-start gap-2.5 text-xs text-white/80">
+                  <MapPin size={15} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
                   <div>
                     <span className="font-medium text-white">Weston Advisory Office:</span>{" "}
                     15951 SW 41 St #700, Weston, FL 33331
                   </div>
                 </div>
-                <div className="flex items-start gap-2.5 text-xs text-white/75">
-                  <Clock size={15} className="mt-0.5 shrink-0 text-gold" />
+                <div className="flex items-start gap-2.5 text-xs text-white/80">
+                  <Clock size={15} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
                   <div>
                     <span className="font-medium text-white">Consultation Hours:</span>{" "}
                     Mon–Fri 9:00 AM – 6:00 PM EST (EN / ES)
                   </div>
                 </div>
               </div>
-              <div className="flex items-start gap-2.5 border-t border-white/10 pt-3 text-xs leading-relaxed text-white/70">
-                <ShieldCheck size={15} className="mt-0.5 shrink-0 text-gold" />
+              <div className="flex items-start gap-2.5 border-t border-white/15 pt-3 text-xs leading-relaxed text-white/80">
+                <ShieldCheck size={15} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
                 <span>
                   Every inquiry is reviewed by our licensed team, led by Carlos Uzcategui — never routed to an intake call center.
                 </span>
               </div>
             </div>
+
+            <p className="mt-5 font-sans text-xs leading-relaxed text-white/75">
+              Carlos Uzcategui is a Florida licensed REALTOR® (SL705771) and sales associate with United Realty Group, a brokerage with 3,500+ agents and 19 Florida office locations. Licensed since 2001, he works with sellers, buyers and cooperating agents in English and Spanish. A listing enters the professional MLS ecosystem served by Miami and South Florida REALTORS® (93,000 members); no sale outcome, price or timeline is guaranteed.
+            </p>
+            <p className="mt-1.5 font-mono text-xs text-white/65">
+              Source: United Realty Group (urgfl.com); Miami and South Florida REALTORS®, post-merger May 11, 2026; Florida DBPR; Carlos Uzcategui, licensed since 2001.
+            </p>
           </div>
 
           <div id="listing-request" className="advisory-contact-form">
@@ -295,6 +319,10 @@ export default function ContactPage() {
             </fieldset>
             <LeadForm desk={intent === "international" ? validDesk || "global" : undefined} intent={intent} compactHeading />
           </div>
+
+          <p className="col-span-full mt-2 text-left font-sans text-xs text-white/70 lg:text-right">
+            Conceptual architecture · Not a property listing
+          </p>
         </section>
 
         <AboutContact showForm={false} compact />

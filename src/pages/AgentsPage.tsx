@@ -266,13 +266,14 @@ export default function AgentsPage() {
         {/* ── SECTION 1: Agent Partner Hero ────────────────────────── */}
         <section className="agent-partner-hero" aria-labelledby="agent-partner-heading">
           <picture className="agent-partner-art" aria-hidden="true">
-            <source media="(max-width: 767px)" srcSet="/images/global-desk-panorama-mobile.webp" />
+            <source media="(max-width: 767px)" srcSet="/images/hero/agents-mobile.webp" width="960" height="597" />
             <img
-              src="/images/global-desk-panorama-desktop.webp"
+              src="/images/hero/agents-desktop.webp"
               alt=""
               width="1920"
               height="800"
               fetchPriority="high"
+              decoding="async"
             />
           </picture>
           <div className="agent-partner-layout">

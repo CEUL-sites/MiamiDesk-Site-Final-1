@@ -5,6 +5,7 @@ import { Footer } from "../components/Footer";
 import { SellerCtaBand } from "../components/SellerCtaBand";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { NeoEmbed } from "../components/NeoEmbed";
+import { HeroVideoBackdrop } from "../components/heroes/HeroVideoBackdrop";
 import { CONTACT } from "../constants";
 
 export default function NewConstructionPage() {
@@ -17,7 +18,7 @@ export default function NewConstructionPage() {
           content="Florida pre-construction inventory, professionally accessed. Advisory for international buyers and developers. Carlos Uzcategui, United Realty Group."
         />
         <link rel="canonical" href="https://homesprofessional.com/new-construction" />
-        <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
+        <meta property="og:image" content="https://homesprofessional.com/images/hero/new-construction.webp" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/new-construction" />
         <meta property="og:title" content="New Construction | Florida Pre-Construction Inventory" />
@@ -26,31 +27,67 @@ export default function NewConstructionPage() {
           content="Florida pre-construction inventory, professionally accessed. Advisory for international buyers and developers. Carlos Uzcategui, United Realty Group."
         />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
+        <meta name="twitter:image" content="https://homesprofessional.com/images/hero/new-construction.webp" />
       </Helmet>
 
       <main id="main-content" className="min-h-screen bg-white-soft pb-20 lg:pb-0">
         <Navbar />
 
         {/* ── Positioning hero ─────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-navy-deep py-20 md:py-28 text-center">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_15%_20%,rgba(11,30,63,0.95),rgba(6,17,31,1))]" />
-          <div className="relative mx-auto max-w-4xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Pre-Construction · South Florida</p>
-            <h1 className="mx-auto mt-6 max-w-3xl font-serif leading-[1.1] text-white" style={{ fontSize: "clamp(2.1rem, 5vw, 3.4rem)" }}>
-              Florida pre-construction inventory,<br />
-              <em className="italic text-gold">professionally accessed.</em>
-            </h1>
-            <p className="mx-auto mt-7 max-w-2xl font-sans text-base leading-[1.85] text-white/60">
-              New-development inventory across South Florida, accessed through United Realty Group and the Miami and
-              South Florida REALTORS® network. Advisory representation for international buyers and for Spanish and
-              Latin American developers entering the U.S. market.
+        <section
+          className="relative isolate flex min-h-[540px] flex-col justify-between overflow-hidden bg-[#06111F] pt-28 pb-6 text-white md:min-h-[620px] md:pt-36 md:pb-8"
+          aria-labelledby="new-construction-hero-heading"
+        >
+          <HeroVideoBackdrop name="new-construction" position="68% center" scrim="side" />
+
+          <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-center px-6 py-8 md:py-12">
+            <div className="max-w-2xl">
+              <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-[#E0C28D]">
+                Pre-Construction · South Florida
+              </p>
+              <h1
+                id="new-construction-hero-heading"
+                className="mt-5 font-serif font-normal leading-[1.06] tracking-[-0.03em] text-white drop-shadow-[0_4px_24px_rgba(4,11,22,0.55)]"
+                style={{ fontSize: "clamp(2.25rem, 4.8vw, 4.1rem)" }}
+              >
+                Florida pre-construction inventory,{" "}
+                <span className="block text-[#E0C28D]">professionally accessed.</span>
+              </h1>
+              <p className="mt-6 max-w-xl font-sans text-base leading-[1.72] text-[#E4EAF1] md:text-[17px]">
+                New-development inventory across South Florida, accessed through United Realty Group and the Miami and
+                South Florida REALTORS® network. Advisory representation for international buyers and for Spanish and
+                Latin American developers entering the U.S. market.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <a
+                  href="#pre-construction-inventory"
+                  className="group inline-flex min-h-[50px] items-center gap-2.5 bg-[#D7BC8B] px-6 py-3.5 font-sans text-sm font-semibold text-[#06111F] transition-colors duration-200 hover:bg-[#E8CE9F]"
+                >
+                  Browse Pre-Construction Inventory
+                  <ChevronRight size={16} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                </a>
+                <a
+                  href="/contact?intent=buyer"
+                  className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#F9F7F2] underline decoration-[#E0C28D]/65 underline-offset-4 transition-colors duration-200 hover:text-[#E8CE9F]"
+                >
+                  Request Private Advisory
+                </a>
+              </div>
+              <p className="mt-6 border-t border-white/15 pt-4 font-sans text-[13px] leading-relaxed text-[#D7E0EA]">
+                {CONTACT.licenseDisplay} · United Realty Group · English / Español
+              </p>
+            </div>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-7xl px-6">
+            <p className="text-left font-sans text-xs text-[#D7E0EA]/80 md:text-right">
+              Conceptual architecture · Not a property listing
             </p>
           </div>
         </section>
 
         {/* ── NEO embed ────────────────────────────────────────── */}
-        <section className="bg-white py-12 md:py-16">
+        <section id="pre-construction-inventory" className="scroll-mt-24 bg-white py-12 md:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="w-full overflow-hidden">
               <NeoEmbed lang="en" />
