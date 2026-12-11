@@ -32,7 +32,7 @@ export default async (request: Request) => {
   }
 
   const auth = verifyAdminRequest(request);
-  if (!auth.ok) {
+  if ("error" in auth) {
     return new Response(JSON.stringify({ error: auth.error }), {
       status: auth.status,
       headers: JSON_HEADERS,
