@@ -502,23 +502,23 @@ export default function GlobalDeskPage() {
               aria-label={lang === "es" ? "Vídeo explicativo: de España a los agentes de Miami" : "Video explainer: from Spain to Miami agents (Spanish audio)"}
               onPlay={() => pushEvent("global_desk_video_play", { video_id: "international_distribution_explainer", language: lang })}
             >
-              <source src="/videos/global-desk-matrix-licensing-es.mp4" type="video/mp4" />
-              <track kind="captions" src="/videos/global-desk-licensing-es.vtt" srcLang="es" label="Español" default={lang === "es"} />
-              <track kind="subtitles" src="/videos/global-desk-licensing-en.vtt" srcLang="en" label="English" default={lang !== "es"} />
-              <a href="/videos/global-desk-matrix-licensing-es.mp4">{lang === "es" ? "Abrir el vídeo" : "Open the video"}</a>
+              <source src="/videos/global-desk-matrix-cooperation-es.mp4" type="video/mp4" />
+              <track kind="captions" src="/videos/global-desk-cooperation-es.vtt" srcLang="es" label="Español" default={lang === "es"} />
+              <track kind="subtitles" src="/videos/global-desk-cooperation-en.vtt" srcLang="en" label="English" default={lang !== "es"} />
+              <a href="/videos/global-desk-matrix-cooperation-es.mp4">{lang === "es" ? "Abrir el vídeo" : "Open the video"}</a>
             </video>
 
             <div className="min-w-0">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold-ink">
-                {lang === "es" ? "Vídeo de 1 minuto" : "One-minute explainer · Spanish with English subtitles"}
+                {lang === "es" ? "Vídeo de 78 segundos" : "78-second explainer · Spanish with English subtitles"}
               </p>
               <h2 id="global-desk-video-title" className="mt-3 text-balance font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
                 {lang === "es" ? "De vuestra promoción a los agentes de Miami" : "From your development to Miami agents"}
               </h2>
               <p className="mt-3 max-w-[48ch] text-base leading-relaxed text-navy/85">
                 {lang === "es"
-                  ? "United Realty Group ayuda a presentar inmuebles elegibles en Matrix, el MLS de MIAMI REALTORS®. La página bilingüe responde a las primeras consultas con IA, y vuestro equipo mantiene la gestión comercial local."
-                  : "United Realty Group helps present eligible properties in Matrix, the MIAMI REALTORS® MLS. A bilingual project page uses AI to handle initial questions while your team stays in charge of the local sale."}
+                  ? "Matrix es el sistema de trabajo que los agentes del Miami MLS usan para buscar y compartir inventario con sus clientes. United Realty Group ayuda a presentar allí inmuebles internacionales elegibles; vuestro equipo conserva la gestión local."
+                  : "Matrix is where Miami MLS participants search for inventory and share it with clients. United Realty Group helps present eligible international properties there while your team stays in charge of the local sale."}
               </p>
               <a
                 href="#listing-request"
@@ -550,6 +550,19 @@ export default function GlobalDeskPage() {
                     : "In Florida, brokering real estate for others for a commission requires a real estate license. Agents with Matrix access search for and share listings, and report closings as required by MLS rules. The MLS does not conduct the closing."}{" "}
                   <a className="underline" href="https://www.leg.state.fl.us/STATUTES/index.cfm?App_mode=Display_Statute&amp;StatuteYear=2026&amp;URL=0400-0499%2F0475%2F0475PartIContentsIndex.html">{lang === "es" ? "Normativa de Florida" : "Florida statutes"}</a>{" · "}
                   <a className="underline" href="https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2025/09/MLS-Status-Options.pdf">{lang === "es" ? "Reglas de estado del MLS" : "MLS status rules"}</a>.
+                </p>
+                <p className="mt-2">
+                  {lang === "es"
+                    ? "Para los listados sujetos a la regla Clear Cooperation, el plazo es de un día hábil desde el inicio de la promoción pública. Miami MLS exige registrar ciertos listados, como activos y Coming Soon, dentro de dos días hábiles desde la entrada en vigor del encargo. Se cumple el plazo aplicable más corto. Son reglas para participantes del MLS, no una obligación general de la ley de Florida ni una garantía de difusión pública."
+                    : "For listings covered by Clear Cooperation, the filing deadline is one business day from the start of public marketing. Miami MLS requires certain listings, including active and Coming Soon listings, to be filed within two business days from the listing agreement’s effective date. The earlier applicable deadline controls. These are MLS participation rules, not a blanket Florida law or a guarantee of public distribution."}{" "}
+                  <a className="underline" href="https://www.nar.realtor/about-nar/policies/mls-clear-cooperation-policy">Clear Cooperation</a>{" · "}
+                  <a className="underline" href="https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2025/09/MLS-Status-Options.pdf">{lang === "es" ? "Reglas de Miami MLS" : "Miami MLS rules"}</a>.
+                </p>
+                <p className="mt-2">
+                  {lang === "es"
+                    ? "United Realty Group coordina la cooperación en Florida y, cuando corresponda, presta servicios de intermediación con representación limitada (transaction brokerage). Si el propietario autoriza los honorarios por escrito, las firmas acuerdan fuera del MLS los términos de la colaboración. Si la venta se cierra y se cumplen las condiciones, United Realty Group puede canalizar el pago a la firma del agente que presentó al comprador. Los honorarios son negociables y no se garantizan."
+                    : "United Realty Group coordinates cooperation in Florida and provides limited representation through transaction brokerage where applicable. If the owner authorizes compensation in writing, the brokerages agree on cooperation terms off the MLS. If the sale closes and the agreed conditions are met, United Realty Group can route payment to the brokerage of the agent who introduced the buyer. Compensation is negotiable and not guaranteed."}{" "}
+                  <a className="underline" href="https://www.nar.realtor/the-facts/broker-to-broker-agreements-101">{lang === "es" ? "Guía de NAR" : "NAR guidance"}</a>.
                 </p>
                 <p className="mt-2">{lang === "es"
                   ? "Revisamos tres fichas para un piloto de noventa días. Los agentes pueden encontrar las fichas aprobadas en Matrix y compartirlas desde OneHome. Desde un enlace autorizado o mediante prospección directa, llegan a una página bilingüe. Un asistente de IA responde con información aprobada y, con permiso, deriva la consulta a ambos equipos. El equipo local confirma precios, disponibilidad y visitas."
