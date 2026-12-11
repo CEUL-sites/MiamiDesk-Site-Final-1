@@ -34,7 +34,7 @@ Notice the compositional gap inside Fort Lauderdale's **Q2 2026** city report (s
 Released **November 24, 2026**, the FHFA **Q3 2026** all-transactions House Price Index measures constant-quality repeat sales on identical single-family properties and must never be conflated with monthly MLS medians:
 
 - **Fort Lauderdale–Pompano Beach–Sunrise MSAD (Q3 2026):** **+0.80%** YoY (Q3 2025–Q3 2026), trailing **Miami (+3.65%)**, **West Palm Beach (+5.34%)**, **Florida (+2.13%)**, and **U.S. (+2.52%)**.
-- **Broward Annual Series (1975–2025):** Broward (`ATNHPIUS12011A`) compounded **9.77x (+877.32%)** over 50 years, compared with **10.48x** in Palm Beach (`ATNHPIUS12099A`) and **16.76x** in Miami-Dade (`ATNHPIUS12086A`).
+- **Broward Annual Series (1975–2025):** Broward (`ATNHPIUS12011A`) compounded **9.77x (+877.32%)** over 50 years, compared with **10.48x** in [Palm Beach](/journal/palm-beach-county-real-estate-market-2026-2027-guide) (`ATNHPIUS12099A`) and **16.76x** in Miami-Dade (`ATNHPIUS12086A`).
 - **Regional 50-Year Baseline (1975 Q4–2026 Q2):** Greater Miami (`ATNHPIUS33124Q`) compounded **18.07x (+1,706.92%, 5.90% CAGR)** vs. Florida (`FLSTHPI`, **12.12x**) and U.S. (`USSTHPI`, **11.55x**).
 
 A property-specific **Comparative Market Analysis (CMA)** bridges this gap by adjusting active competition, pending contracts, expired listings, roof age, flood zone, and HOA reserves against current neighborhood comparables. Owners can explore [South Florida market data](/market-data) or request an address-specific [home value review](/home-value).
