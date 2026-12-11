@@ -426,7 +426,9 @@ export default function GlobalDeskAdminPage() {
                         {rec.photoCount > 0 && (
                           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
                             {Array.from({ length: rec.photoCount }).map((_, idx) => (
-                              <AdminPhoto key={idx} id={rec.id} idx={idx} token={token} />
+                              <div key={idx}>
+                                <AdminPhoto id={rec.id} idx={idx} token={token} />
+                              </div>
                             ))}
                           </div>
                         )}
