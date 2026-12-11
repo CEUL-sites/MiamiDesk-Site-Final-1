@@ -486,8 +486,14 @@ export default function GlobalDeskPage() {
               className="aspect-video w-full min-w-0 overflow-hidden rounded-xl bg-navy-deep"
               controls
               playsInline
+              key={lang}
               preload="none"
               poster="/images/global-desk-explainer-poster.webp"
+              onLoadedMetadata={({ currentTarget }) => {
+                for (const track of Array.from(currentTarget.textTracks)) {
+                  track.mode = track.language === lang ? "showing" : "disabled";
+                }
+              }}
               width={1280}
               height={720}
               lang="es"
