@@ -39,7 +39,7 @@ const COPY = {
     body: "Your team retains the mandate, client relationship, local negotiation, and closing.",
     explore: "Explore U.S. Activation",
     discuss: "Request a Private Discussion",
-    proof: [["93,000", "Association members"], ["World’s largest", "Local Realtor® association"], ["437+", "Signed international agreements"]],
+    proof: [["≈94,000", "Association members"], ["World’s largest", "Local Realtor® association"], ["437+", "Signed international agreements"]],
     proofNote: "Source: Miami and South Florida REALTORS® merger announcement (April 20, 2026).",
     workflowKicker: "A direct professional route",
     workflowTitle: "How Miami Global Desk works",
@@ -101,8 +101,8 @@ const COPY = {
     compliance: "Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.",
     pageTitle: "Miami Global Desk | International Listing Activation",
     pageDescription: "Miami Global Desk activates selected international property for South Florida buyer agents while the local mandate stays with the originating team.",
-    summary: "Carlos Uzcategui is a Florida licensed REALTOR® (SL705771) and sales associate with United Realty Group, a brokerage with 3,500+ agents and 19 Florida office locations; licensed since 2001, he works in English and Spanish. Miami Global Desk introduces selected international listings to South Florida buyer agents through professional cooperation, and the local mandate stays with the originating team. Local activity sits within a market served by Miami and South Florida REALTORS® (93,000 members); activation is subject to brokerage, platform and eligibility requirements, and no exposure or buyer is guaranteed.",
-    summarySource: "Source: United Realty Group (urgfl.com); Miami and South Florida REALTORS®, post-merger May 11, 2026; Florida DBPR; Carlos Uzcategui, licensed since 2001.",
+    summary: "Carlos Uzcategui is a Florida licensed REALTOR® (SL705771) and sales associate with United Realty Group, a brokerage with 3,500+ agents and 19 Florida office locations; licensed since 2001, he works in English and Spanish. Miami Global Desk introduces selected international listings to South Florida buyer agents through professional cooperation, and the local mandate stays with the originating team. Local activity sits within a market served by MIAMI REALTORS® + RWorld (approximately 94,000 association members); activation is subject to brokerage, platform and eligibility requirements, and no exposure or buyer is guaranteed.",
+    summarySource: "Source: United Realty Group (urgfl.com); MIAMI REALTORS® + RWorld, July 2026 regional expansion; Florida DBPR; Carlos Uzcategui, licensed since 2001.",
   },
   es: {
     product: "Miami Global Desk · Activación Internacional de Propiedades",
@@ -111,7 +111,7 @@ const COPY = {
     body: "Cree visibilidad y oportunidades de cooperación con agentes locales que representan compradores cualificados, mientras el mandato, la relación con el cliente y la operación permanecen con su equipo.",
     explore: "Explorar la activación en EE. UU.",
     discuss: "Solicitar conversación privada",
-    proof: [["93,000", "Miembros de la asociación"], ["La más grande del mundo", "Asociación local de Realtors®"], ["437+", "Acuerdos internacionales firmados"]],
+    proof: [["≈94.000", "Miembros de la asociación"], ["La más grande del mundo", "Asociación local de Realtors®"], ["437+", "Acuerdos internacionales firmados"]],
     proofNote: "Fuente: anuncio de fusión de Miami and South Florida REALTORS® (20 de abril de 2026).",
     workflowKicker: "Una ruta profesional directa",
     workflowTitle: "Cómo funciona Miami Global Desk",
@@ -173,8 +173,8 @@ const COPY = {
     compliance: "Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.",
     pageTitle: "Miami Global Desk | Activación Internacional de Propiedades",
     pageDescription: "Miami Global Desk activa propiedades internacionales seleccionadas para agentes compradores del sur de Florida, preservando el mandato local.",
-    summary: "Carlos Uzcategui es REALTOR® con licencia de Florida (SL705771) y sales associate de United Realty Group, una correduría con 3.500+ agentes y 19 ubicaciones de oficinas en Florida; con licencia desde 2001, trabaja en inglés y español. Miami Global Desk presenta propiedades internacionales seleccionadas a agentes compradores del sur de Florida mediante cooperación profesional, y el mandato local permanece con el equipo de origen. La actividad local se sitúa en un mercado atendido por Miami and South Florida REALTORS® (93.000 miembros); la activación está sujeta a los requisitos de la correduría, la plataforma y la elegibilidad, y no se garantiza exposición ni comprador alguno.",
-    summarySource: "Fuente: United Realty Group (urgfl.com); Miami and South Florida REALTORS®, tras la fusión del 11 de mayo de 2026; Florida DBPR; Carlos Uzcategui, con licencia desde 2001.",
+    summary: "Carlos Uzcategui es REALTOR® con licencia de Florida (SL705771) y sales associate de United Realty Group, una correduría con 3.500+ agentes y 19 ubicaciones de oficinas en Florida; con licencia desde 2001, trabaja en inglés y español. Miami Global Desk presenta propiedades internacionales seleccionadas a agentes compradores del sur de Florida mediante cooperación profesional, y el mandato local permanece con el equipo de origen. La actividad local se sitúa en un mercado atendido por MIAMI REALTORS® + RWorld (unos 94.000 miembros de la asociación); la activación está sujeta a los requisitos de la correduría, la plataforma y la elegibilidad, y no se garantiza exposición ni comprador alguno.",
+    summarySource: "Fuente: United Realty Group (urgfl.com); MIAMI REALTORS® + RWorld, ampliación regional de julio de 2026; Florida DBPR; Carlos Uzcategui, con licencia desde 2001.",
   },
 } as const;
 
@@ -245,7 +245,7 @@ export default function GlobalDeskPage() {
           summary: "Revisión de elegibilidad · Activación aprobada en EE. UU. · Introducciones profesionales",
           points: [
             "Opera como Realtor® con licencia en Florida (SL705771) ante el ecosistema MLS.",
-            "Prepara el posicionamiento bilingüe para el ecosistema de 93,000 miembros del sur de Florida.",
+            "Prepara el posicionamiento bilingüe para el ecosistema profesional del sur de Florida.",
             "Filtra y estructura introducciones con agentes de compradores cualificados.",
           ],
         },
@@ -277,7 +277,7 @@ export default function GlobalDeskPage() {
           summary: "Eligibility review · Approved U.S. activation · Professional introductions",
           points: [
             "Operates as the Florida-licensed Realtor® of record (SL705771 · United Realty Group).",
-            "Prepares bilingual positioning for the South Florida association ecosystem of 93,000 members.",
+            "Prepares bilingual positioning for the South Florida real estate network.",
             "Screens and structures introductions with cooperating buyer agents.",
           ],
         },
@@ -502,15 +502,15 @@ export default function GlobalDeskPage() {
               aria-label={lang === "es" ? "Vídeo explicativo: de España a los agentes de Miami" : "Video explainer: from Spain to Miami agents (Spanish audio)"}
               onPlay={() => pushEvent("global_desk_video_play", { video_id: "international_distribution_explainer", language: lang })}
             >
-              <source src="/videos/global-desk-explainer-es.mp4" type="video/mp4" />
-              <track kind="captions" src="/videos/global-desk-explainer-es.vtt" srcLang="es" label="Español" default={lang === "es"} />
-              <track kind="subtitles" src="/videos/global-desk-explainer-en.vtt" srcLang="en" label="English" default={lang !== "es"} />
-              <a href="/videos/global-desk-explainer-es.mp4">{lang === "es" ? "Abrir el vídeo" : "Open the video"}</a>
+              <source src="/videos/global-desk-matrix-licensing-es.mp4" type="video/mp4" />
+              <track kind="captions" src="/videos/global-desk-licensing-es.vtt" srcLang="es" label="Español" default={lang === "es"} />
+              <track kind="subtitles" src="/videos/global-desk-licensing-en.vtt" srcLang="en" label="English" default={lang !== "es"} />
+              <a href="/videos/global-desk-matrix-licensing-es.mp4">{lang === "es" ? "Abrir el vídeo" : "Open the video"}</a>
             </video>
 
             <div className="min-w-0">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold-ink">
-                {lang === "es" ? "Vídeo de 51 segundos" : "51-second explainer · Spanish with English subtitles"}
+                {lang === "es" ? "Vídeo de 1 minuto" : "One-minute explainer · Spanish with English subtitles"}
               </p>
               <h2 id="global-desk-video-title" className="mt-3 text-balance font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
                 {lang === "es" ? "De vuestra promoción a los agentes de Miami" : "From your development to Miami agents"}
@@ -537,6 +537,19 @@ export default function GlobalDeskPage() {
                   <a className="underline" href="https://commons.wikimedia.org/wiki/File:Madrid_(Spain).jpg">Madrid: Jose A.</a>{" "}
                   (<a className="underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; {lang === "es" ? "recorte" : "cropped"}).{" "}
                   <a className="underline" href="https://commons.wikimedia.org/wiki/File:View_of_the_Miami_River_from_the_South_Miami_Avenue_bridge_2026-04-06.jpg">Miami River (CC0)</a>.
+                </p>
+                <p className="mt-2">
+                  {lang === "es"
+                    ? "El mapa muestra los cinco condados de la asociación: Miami-Dade, Broward, Palm Beach, Martin y St. Lucie. Los aproximadamente 94.000 miembros no representan el alcance de una ficha."
+                    : "The map shows the association's five counties: Miami-Dade, Broward, Palm Beach, Martin and St. Lucie. The approximately 94,000 members do not represent the reach of a listing."}{" "}
+                  <a className="underline" href="https://www.miamirealtors.com/2026/07/23/worlds-largest-local-realtor-association-solidifies-southeast-florida-marketplace-with-martin-county-realtors-merger/">{lang === "es" ? "Fuente oficial" : "Official source"}</a>.
+                </p>
+                <p className="mt-2">
+                  {lang === "es"
+                    ? "En Florida, intermediar para terceros a cambio de una comisión requiere licencia inmobiliaria. Los agentes con acceso a Matrix buscan y comparten inmuebles y notifican los cierres cuando lo exigen las reglas del MLS. El MLS no formaliza la compraventa."
+                    : "In Florida, brokering real estate for others for a commission requires a real estate license. Agents with Matrix access search for and share listings, and report closings as required by MLS rules. The MLS does not conduct the closing."}{" "}
+                  <a className="underline" href="https://www.leg.state.fl.us/STATUTES/index.cfm?App_mode=Display_Statute&amp;StatuteYear=2026&amp;URL=0400-0499%2F0475%2F0475PartIContentsIndex.html">{lang === "es" ? "Normativa de Florida" : "Florida statutes"}</a>{" · "}
+                  <a className="underline" href="https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2025/09/MLS-Status-Options.pdf">{lang === "es" ? "Reglas de estado del MLS" : "MLS status rules"}</a>.
                 </p>
                 <p className="mt-2">{lang === "es"
                   ? "Revisamos tres fichas para un piloto de noventa días. Los agentes pueden encontrar las fichas aprobadas en Matrix y compartirlas desde OneHome. Desde un enlace autorizado o mediante prospección directa, llegan a una página bilingüe. Un asistente de IA responde con información aprobada y, con permiso, deriva la consulta a ambos equipos. El equipo local confirma precios, disponibilidad y visitas."
