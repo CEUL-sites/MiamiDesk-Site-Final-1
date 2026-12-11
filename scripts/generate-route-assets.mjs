@@ -10,6 +10,7 @@ const noindex = route =>
   route.startsWith('/thanks/') ||
   route === '/es/gracias/agente' ||
   route === '/la-comision-secreta' ||
+  route === '/global-desk-admin' ||
   route === '/privacy' ||
   route === '/terms';
 const postLastmod = new Map(posts.map(post => [`/journal/${post.slug}`, post.updated || post.date || '']));
