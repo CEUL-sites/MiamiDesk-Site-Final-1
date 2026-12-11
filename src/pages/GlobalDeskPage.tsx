@@ -480,6 +480,64 @@ export default function GlobalDeskPage() {
           </p>
         </section>
 
+        <section id="global-desk-video" aria-labelledby="global-desk-video-title" lang={lang} data-sticky-cta-guard className="scroll-mt-24 border-b border-bone bg-white px-5 py-10 sm:px-6 md:py-14">
+          <div className="mx-auto grid max-w-6xl items-center gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
+            <video
+              className="aspect-video w-full min-w-0 overflow-hidden rounded-xl bg-navy-deep"
+              controls
+              playsInline
+              preload="none"
+              poster="/images/global-desk-explainer-poster.webp"
+              width={1280}
+              height={720}
+              lang="es"
+              aria-label={lang === "es" ? "Vídeo explicativo: de España a los agentes de Miami" : "Video explainer: from Spain to Miami agents (Spanish audio)"}
+              onPlay={() => pushEvent("global_desk_video_play", { video_id: "international_distribution_explainer", language: lang })}
+            >
+              <source src="/videos/global-desk-explainer-es.mp4" type="video/mp4" />
+              <track kind="captions" src="/videos/global-desk-explainer-es.vtt" srcLang="es" label="Español" default={lang === "es"} />
+              <track kind="subtitles" src="/videos/global-desk-explainer-en.vtt" srcLang="en" label="English" default={lang !== "es"} />
+              <a href="/videos/global-desk-explainer-es.mp4">{lang === "es" ? "Abrir el vídeo" : "Open the video"}</a>
+            </video>
+
+            <div className="min-w-0">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold-ink">
+                {lang === "es" ? "Vídeo de 51 segundos" : "51-second explainer · Spanish with English subtitles"}
+              </p>
+              <h2 id="global-desk-video-title" className="mt-3 text-balance font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
+                {lang === "es" ? "De vuestra promoción a los agentes de Miami" : "From your development to Miami agents"}
+              </h2>
+              <p className="mt-3 max-w-[48ch] text-base leading-relaxed text-navy/85">
+                {lang === "es"
+                  ? "United Realty Group ayuda a presentar inmuebles elegibles en Matrix, el MLS de MIAMI REALTORS®. La página bilingüe responde a las primeras consultas con IA, y vuestro equipo mantiene la gestión comercial local."
+                  : "United Realty Group helps present eligible properties in Matrix, the MIAMI REALTORS® MLS. A bilingual project page uses AI to handle initial questions while your team stays in charge of the local sale."}
+              </p>
+              <a
+                href="#listing-request"
+                onClick={() => {
+                  setIntakeTab("developer");
+                  pushEvent("global_desk_cta_click", { cta_type: "submit_property", cta_location: "video_explainer", language: lang });
+                }}
+                className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-navy-deep px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-gold hover:text-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink"
+              >
+                {lang === "es" ? "Presentar una promoción" : "Submit a development"}
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+              <details className="mt-4 text-xs leading-relaxed text-navy/75">
+                <summary className="min-h-8 cursor-pointer py-2">{lang === "es" ? "Créditos y resumen" : "Credits and summary"}</summary>
+                <p>{lang === "es" ? "Narración generada con IA." : "AI-generated narration."}{" "}
+                  <a className="underline" href="https://commons.wikimedia.org/wiki/File:Madrid_(Spain).jpg">Madrid: Jose A.</a>{" "}
+                  (<a className="underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; {lang === "es" ? "recorte" : "cropped"}).{" "}
+                  <a className="underline" href="https://commons.wikimedia.org/wiki/File:View_of_the_Miami_River_from_the_South_Miami_Avenue_bridge_2026-04-06.jpg">Miami River (CC0)</a>.
+                </p>
+                <p className="mt-2">{lang === "es"
+                  ? "Revisamos tres fichas para un piloto de noventa días. Los agentes pueden encontrar las fichas aprobadas en Matrix y compartirlas desde OneHome. Desde un enlace autorizado o mediante prospección directa, llegan a una página bilingüe. Un asistente de IA responde con información aprobada y, con permiso, deriva la consulta a ambos equipos. El equipo local confirma precios, disponibilidad y visitas."
+                  : "We review three listings for a 90-day pilot. Agents can find approved listings in Matrix and share them through OneHome. An approved link or direct outreach leads to a bilingual project page. An AI assistant uses approved information for initial answers and, with permission, routes the inquiry to both teams. The local team confirms price, availability and visits."}</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
         <section aria-label="Network proof" className="border-b border-bone bg-white px-6 py-10 md:py-12">
           <div className="mx-auto max-w-6xl">
             <DistributionMetrics lang={lang} />
