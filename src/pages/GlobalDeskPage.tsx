@@ -572,6 +572,17 @@ export default function GlobalDeskPage() {
               </details>
             </div>
           </div>
+          <figure id="global-desk-infografia" className="mx-auto mt-8 max-w-3xl scroll-mt-24">
+            <img src="/images/global-desk-distribucion-miami.png" width={1200} height={680} loading="lazy" decoding="async" lang="es"
+              alt={lang === "es" ? "Cuatro pasos: preparar fichas elegibles, presentarlas en Matrix, atender consultas y coordinar la operación fuera del MLS." : "Four steps: prepare eligible listings, present them in Matrix, handle inquiries, and coordinate the transaction off the MLS."}
+              className="h-auto w-full rounded-xl border border-bone" />
+            <figcaption className="mt-2 text-sm text-navy/75">
+              {lang === "es"
+                ? "Podéis compartir esta guía con vuestro equipo. El mandato y la gestión comercial siguen con vosotros."
+                : "Share this Spanish overview with your team. The local mandate and sales process stay with you."}{" "}
+              <a href="/images/global-desk-distribucion-miami.png" className="underline underline-offset-2">{lang === "es" ? "Abrir imagen" : "Open image"}</a>.
+            </figcaption>
+          </figure>
         </section>
 
         <section aria-label="Network proof" className="border-b border-bone bg-white px-6 py-10 md:py-12">
