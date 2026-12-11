@@ -517,8 +517,8 @@ export default function GlobalDeskPage() {
               </h2>
               <p className="mt-3 max-w-[48ch] text-base leading-relaxed text-navy/85">
                 {lang === "es"
-                  ? "United Realty Group ayuda a presentar inmuebles elegibles en Matrix, el MLS de MIAMI REALTORS®. La página bilingüe responde a las primeras consultas con IA, y vuestro equipo mantiene la gestión comercial local."
-                  : "United Realty Group helps present eligible properties in Matrix, the MIAMI REALTORS® MLS. A bilingual project page uses AI to handle initial questions while your team stays in charge of the local sale."}
+                  ? "Matrix es el sistema de trabajo que los agentes del Miami MLS usan para buscar y compartir inventario con sus clientes. United Realty Group ayuda a presentar allí inmuebles internacionales elegibles; vuestro equipo conserva la gestión local."
+                  : "Matrix is where Miami MLS participants search for inventory and share it with clients. United Realty Group helps present eligible international properties there while your team stays in charge of the local sale."}
               </p>
               <a
                 href="#listing-request"
@@ -550,6 +550,13 @@ export default function GlobalDeskPage() {
                     : "In Florida, brokering real estate for others for a commission requires a real estate license. Agents with Matrix access search for and share listings, and report closings as required by MLS rules. The MLS does not conduct the closing."}{" "}
                   <a className="underline" href="https://www.leg.state.fl.us/STATUTES/index.cfm?App_mode=Display_Statute&amp;StatuteYear=2026&amp;URL=0400-0499%2F0475%2F0475PartIContentsIndex.html">{lang === "es" ? "Normativa de Florida" : "Florida statutes"}</a>{" · "}
                   <a className="underline" href="https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2025/09/MLS-Status-Options.pdf">{lang === "es" ? "Reglas de estado del MLS" : "MLS status rules"}</a>.
+                </p>
+                <p className="mt-2">
+                  {lang === "es"
+                    ? "Para los listados sujetos a la regla Clear Cooperation, el plazo es de un día hábil desde el inicio de la promoción pública. Miami MLS exige registrar ciertos listados, como activos y Coming Soon, dentro de dos días hábiles desde la entrada en vigor del encargo. Se cumple el plazo aplicable más corto. Son reglas para participantes del MLS, no una obligación general de la ley de Florida ni una garantía de difusión pública."
+                    : "For listings covered by Clear Cooperation, the filing deadline is one business day from the start of public marketing. Miami MLS requires certain listings, including active and Coming Soon listings, to be filed within two business days from the listing agreement’s effective date. The earlier applicable deadline controls. These are MLS participation rules, not a blanket Florida law or a guarantee of public distribution."}{" "}
+                  <a className="underline" href="https://www.nar.realtor/about-nar/policies/mls-clear-cooperation-policy">Clear Cooperation</a>{" · "}
+                  <a className="underline" href="https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2025/09/MLS-Status-Options.pdf">{lang === "es" ? "Reglas de Miami MLS" : "Miami MLS rules"}</a>.
                 </p>
                 <p className="mt-2">
                   {lang === "es"
