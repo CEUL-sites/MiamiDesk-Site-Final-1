@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'coral-springs-home-valuation-cma-net-proceeds-2027': [
+    {
+      q: 'What Are Coral Springs Home and Condo Prices Entering 2027?',
+      a: 'In MIAMI REALTORS® Q3 2026 official city reports, Coral Springs single-family homes recorded a $705,000 median sale price (+3.5% YoY) and a $741,237 average across 2.4 months of supply, 23 median days to contract, and a 96.9% list-to-sale ratio. Condominiums and townhouses posted a $236,250 median (+7.4% YoY) across 10.8 months of supply, 56 median days, and a 94.0% list-to-sale ratio, compared with Broward County October 2026 medians of $610,000 for single-family homes (4.4 months) and $240,300 for condos (10.6 months).',
+    },
+    {
+      q: 'Why Do Automated Valuation Models Misprice Coral Springs Properties?',
+      a: 'Automated valuation algorithms blend gated master-planned enclaves such as Heron Bay and Eagle Trace with non-HOA single-family tracts and older condo associations into a broad price-per-square-foot average. In a market with 2.4 months of single-family supply versus 10.8 months for condos, an accurate Comparative Market Analysis (CMA) isolates school-zone boundaries, 4-Point and OIR-B1-1802 wind-mitigation credits, solar lease or financing terms disclosed on December 7 Form SPDR-5, and building-level condo reserve compliance.',
+    },
+    {
+      q: 'What Closing Costs and Documentary Stamps Do Coral Springs Sellers Pay in Broward County?',
+      a: "Under Florida Statutes § 201.02, Broward County sellers pay state deed documentary stamps at $0.70 per $100 of the sale price ($4,935 on a $705,000 single-family sale or $7,000 on $1,000,000). By Broward County closing custom, the buyer customarily pays for the owner's title insurance policy ($3,600 base on $705,000 under Florida Rule 69O-186.003) and chooses the closing agent unless negotiated otherwise in the FR/BAR contract, while sellers pay prorated property taxes, HOA or condo estoppel fees, and negotiated brokerage compensation.",
+    },
+    {
+      q: 'How Do 2027 Loan Limits, Citizens Insurance, and Florida Tax Laws Affect Net Proceeds?',
+      a: "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Coral Springs' $705,000 single-family median inside conforming underwriting at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026). Sellers also navigate Citizens' 2026 Broward HO-3 rate relief (-12.6% average) alongside the January 1, 2027 flood coverage mandate, the December 31, 2026 Amendment 3 and condo SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and March 1, 2027 Form DR-501 homestead portability filing.",
+    },
+  ],
   'florida-open-expired-permits-home-sellers-2026': [
     {
       q: 'Can I sell my Florida house with an open or expired permit?',
