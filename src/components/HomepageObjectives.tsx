@@ -12,7 +12,10 @@ const OBJECTIVES = [
     title: "Sell in South Florida",
     icon: Home,
     image: "/images/sellers-waterfront-20260904.webp",
-    imageAlt: "South Florida waterfront property",
+    imageWidth: 1600,
+    imageHeight: 900,
+    imagePosition: "object-center",
+    imageAlt: "Sunlit South Florida waterfront living pavilion opening to a travertine pool terrace and private dock",
     headline: "Private pricing read, net-proceeds math, and cooperating agent strategy.",
     copy: "Request a private review of your property's price position, competing inventory, estimated net proceeds, and cooperating buyer-agent strategy across Broward, Miami-Dade, and Palm Beach.",
     pills: [
@@ -38,8 +41,11 @@ const OBJECTIVES = [
     tabLabel: "Buy or Relocate",
     title: "Buy or Relocate",
     icon: Compass,
-    image: "/images/carlos-media-team-editorial-20261012.jpg",
-    imageAlt: "Carlos Uzcategui with clients",
+    image: "/images/objectives-buy-relocate.webp",
+    imageWidth: 1600,
+    imageHeight: 900,
+    imagePosition: "object-center",
+    imageAlt: "Sunlit South Florida residential enclave framed by manicured palms and coastal architecture",
     headline: "Curated MLS search, insurability review, and disciplined offer negotiation.",
     copy: "Curated MLS search, neighborhood and school analysis, and disciplined contract negotiation for local and relocating buyers.",
     pills: [
@@ -65,8 +71,11 @@ const OBJECTIVES = [
     tabLabel: "International Property",
     title: "International Property",
     icon: Globe2,
-    image: "/images/madrid-gran-via-editorial.webp",
-    imageAlt: "Madrid Gran Via architecture",
+    image: "/images/global-desk-hero-madrid-v2.webp",
+    imageWidth: 1672,
+    imageHeight: 941,
+    imagePosition: "object-center",
+    imageAlt: "Prime Madrid architectural skyline and limestone buildings at golden hour",
     headline: "Position eligible Spanish and international prime inventory on the Miami MLS.",
     copy: "For international owners and agencies: position eligible Spanish and European prime inventory on the Miami MLS for South Florida cooperating agents and cross-border buyers.",
     pills: [
@@ -93,6 +102,9 @@ const OBJECTIVES = [
     title: "Licensed Agent Referrals",
     icon: Handshake,
     image: "/images/carlos-waterfront-editorial-20261012.jpg",
+    imageWidth: 1920,
+    imageHeight: 1081,
+    imagePosition: "object-[center_35%]",
     imageAlt: "Carlos Uzcategui at the Miami waterfront",
     headline: "Written referral protection and bilateral co-listing for domestic and global agents.",
     copy: "Refer a South Florida buyer or seller with documented referral terms agreed in writing before any client introduction.",
@@ -184,7 +196,7 @@ export function HomepageObjectives() {
                 aria-selected={selected}
                 aria-controls={`obj-panel-${obj.id}`}
                 onClick={() => selectObjective(idx)}
-                className={`flex items-center gap-3 rounded-xl border p-4 text-left transition-all ${
+                className={`flex items-center gap-3 rounded-xl border p-4 text-left transition-[border-color,background-color,color,box-shadow] duration-200 ${
                   selected
                     ? "border-gold bg-navy-deep text-white shadow-lg"
                     : "border-bone bg-white text-navy-deep hover:border-gold/60"
@@ -233,17 +245,18 @@ export function HomepageObjectives() {
               >
                 <div className="grid lg:grid-cols-12">
                   {/* Visual Column (5 cols) */}
-                  <div className="relative min-h-[240px] overflow-hidden bg-black/40 lg:col-span-5">
+                  <div className="relative aspect-video overflow-hidden bg-[#06111f] lg:col-span-5 lg:aspect-auto lg:min-h-[340px]">
                     <img
                       src={obj.image}
                       alt={obj.imageAlt}
-                      className="h-full w-full object-cover"
-                      width="1200"
-                      height="675"
+                      className={`h-full w-full object-cover ${obj.imagePosition}`}
+                      width={obj.imageWidth}
+                      height={obj.imageHeight}
                       loading="lazy"
+                      decoding="async"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-navy-deep/90" />
-                    <span className="absolute left-4 top-4 rounded bg-gold px-3 py-1 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep font-bold">
+                    <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/15 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-navy-deep/15 lg:to-navy-deep/90" />
+                    <span className="absolute left-4 top-4 rounded bg-gold px-3 py-1 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep font-bold shadow-sm">
                       {obj.badge}
                     </span>
                   </div>

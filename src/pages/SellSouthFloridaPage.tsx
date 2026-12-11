@@ -281,7 +281,7 @@ export default function SellSouthFloridaPage() {
                     key={tab.id}
                     type="button"
                     onClick={() => setGuideFilter(tab.id as "all" | "tax" | "market")}
-                    className={`rounded-md px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.14em] transition-all ${
+                    className={`rounded-md px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.14em] transition-[background-color,color] duration-200 ${
                       guideFilter === tab.id
                         ? "bg-navy-deep text-gold font-bold"
                         : "text-navy/70 hover:text-navy-deep"
@@ -301,7 +301,7 @@ export default function SellSouthFloridaPage() {
                     key={guide.href}
                     href={guide.href}
                     hidden={!visible}
-                    className="group flex flex-col justify-between rounded-xl border border-bone bg-white p-5 transition-all duration-300 hover:border-gold hover:shadow-md"
+                    className="group flex flex-col justify-between rounded-xl border border-bone bg-white p-5 transition-[border-color,box-shadow] duration-200 hover:border-gold hover:shadow-md"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">

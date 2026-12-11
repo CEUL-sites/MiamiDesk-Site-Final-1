@@ -47,6 +47,7 @@ export function GlobalPartnerNetwork({ lang = "en" }: { lang?: Lang }) {
       <AuroraBackground variant="subtle" />
       <LazyVideo
         src="/videos/split_foto_miami_spain_mls.mp4"
+        poster="/images/global-desk-hero-madrid-v2.webp"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.11]"
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-deep/90 via-navy-deep/75 to-navy-deep/90" />

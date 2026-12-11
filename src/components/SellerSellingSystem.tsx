@@ -250,7 +250,7 @@ export function SellerSellingSystem() {
                   aria-controls={`sell-stage-panel-${index}`}
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActiveStage(index)}
-                  className={`group flex flex-col justify-between rounded-xl border p-5 text-left transition-all duration-300 ${
+                  className={`group flex flex-col justify-between rounded-xl border p-5 text-left transition-[border-color,background-color,color,box-shadow] duration-200 ${
                     selected
                       ? "border-gold bg-navy-deep text-white shadow-xl"
                       : "border-bone bg-ivory/60 text-navy-deep hover:border-gold/60 hover:bg-white"
@@ -391,11 +391,12 @@ export function SellerSellingSystem() {
                                 <button
                                   key={m.id}
                                   type="button"
+                                  aria-pressed={isCurrent}
                                   onClick={() => setActiveMedia(mIdx)}
-                                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs uppercase tracking-[0.14em] transition-all ${
+                                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs uppercase tracking-[0.14em] transition-[border-color,background-color,color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
                                     isCurrent
-                                      ? "border-gold bg-gold text-navy-deep font-bold"
-                                      : "border-white/15 bg-white/[0.04] text-white/80 hover:border-gold/50"
+                                      ? "border-gold bg-gold text-navy-deep font-bold shadow-sm"
+                                      : "border-white/15 bg-white/[0.04] text-white/85 hover:border-gold/55 hover:text-white"
                                   }`}
                                 >
                                   <MIcon size={13} aria-hidden="true" />
@@ -404,20 +405,23 @@ export function SellerSellingSystem() {
                               );
                             })}
                           </div>
-                          <div className="mt-3 overflow-hidden rounded-lg border border-white/15 bg-black/50">
-                            <div className="relative aspect-video w-full">
+                          <div className="mt-3 overflow-hidden rounded-lg border border-white/15 bg-[#06111f] transition-[border-color,box-shadow] duration-200 hover:border-gold/45 focus-within:border-gold/70 focus-within:ring-2 focus-within:ring-gold/40">
+                            <div className="relative aspect-video w-full overflow-hidden bg-[#06111f]">
                               <InViewVideo
                                 key={currentMedia.clip}
                                 src={currentMedia.clip}
                                 poster={currentMedia.poster}
+                                width={1280}
+                                height={720}
+                                aria-label={`${currentMedia.label}: ${currentMedia.caption}`}
                                 controls
                                 preload="none"
                                 playsInline
                                 className="h-full w-full object-cover"
                               />
                             </div>
-                            <div className="bg-[#071321] px-4 py-2.5">
-                              <p className="font-sans text-sm text-white/85">{currentMedia.caption}</p>
+                            <div className="border-t border-white/10 bg-[#071321] px-4 py-3">
+                              <p className="font-sans text-sm text-white/90">{currentMedia.caption}</p>
                               <p className="mt-1 font-sans text-xs text-white/70">
                                 Conceptual AI-generated imagery · Not a property listing
                               </p>
@@ -564,7 +568,7 @@ export function SellerSellingSystem() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveLever(idx)}
-                  className={`rounded-xl border p-4 text-left transition-all ${
+                  className={`rounded-xl border p-4 text-left transition-[border-color,background-color,color,box-shadow] duration-200 ${
                     selected
                       ? "border-gold bg-gold text-navy-deep shadow-lg"
                       : "border-white/12 bg-white/[0.04] text-white hover:border-gold/50"

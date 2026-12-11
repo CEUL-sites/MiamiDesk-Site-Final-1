@@ -236,7 +236,7 @@ export default function MarketsPage() {
         />
         <meta property="og:url" content="https://homesprofessional.com/markets" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
+        <meta property="og:image" content="https://homesprofessional.com/images/hero/markets.webp" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
@@ -246,7 +246,7 @@ export default function MarketsPage() {
           name="twitter:description"
           content="Seller distribution positioning across South Florida, Spain, and international referral channels through Miami Global Listing Desk."
         />
-        <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
+        <meta name="twitter:image" content="https://homesprofessional.com/images/hero/markets.webp" />
       </Helmet>
 
       <JsonLd
@@ -283,12 +283,15 @@ export default function MarketsPage() {
         <Navbar />
 
         {/* Section 1: Regional Intelligence Hero + Interactive County Explorer */}
-        <section className="advisory-hero advisory-hero--video" aria-labelledby="markets-hero-heading">
-          <HeroVideoBackdrop name="markets" position="center 40%" />
-          <div className="advisory-hero-inner">
+        <section
+          className="advisory-hero advisory-hero--video flex-col justify-between !pb-7"
+          aria-labelledby="markets-hero-heading"
+        >
+          <HeroVideoBackdrop name="markets" position="center 38%" scrim="side" posterOnly />
+          <div className="advisory-hero-inner my-auto">
             <div>
               <p className="advisory-eyebrow">South Florida markets · Miami-Dade · Broward · Palm Beach</p>
-              <h1 id="markets-hero-heading">
+              <h1 id="markets-hero-heading" className="drop-shadow-[0_4px_24px_rgba(4,11,22,0.5)]">
                 Know your market <span className="advisory-accent">before you set your price.</span>
               </h1>
               <p className="advisory-summary">
@@ -320,13 +323,18 @@ export default function MarketsPage() {
                   Compare the Three Counties
                 </a>
               </div>
-              <p className="advisory-note">
+              <p className="advisory-note border-t border-white/15 pt-4">
                 {CONTACT.licenseDisplay} · United Realty Group · 25 Years South Florida Experience
               </p>
               <div className="mt-4"><RanchDeskBadge tone="light" /></div>
               <HouseBotHero variant="markets" />
             </div>
             <CountyExplorer selected={activeCounty} onSelect={setActiveCounty} />
+          </div>
+          <div className="mx-auto mt-6 w-full max-w-[1320px]">
+            <p className="text-left font-sans text-xs text-white/75 lg:text-right">
+              Conceptual coastal overview · Not a property listing
+            </p>
           </div>
         </section>
 
