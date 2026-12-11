@@ -227,15 +227,19 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   ],
   'palm-beach-county-real-estate-market-2026-2027-guide': [
     {
+      q: 'Is Palm Beach County a buyer\'s or seller\'s market in 2026?',
+      a: 'It depends on the property type. In October 2026, Palm Beach County single-family homes had 3.9 months of supply and a median 37 days to contract, which favors sellers, while condos and townhouses had 7.1 months of supply, which gives buyers more choice. Source: Florida REALTORS® October 2026 Palm Beach County reports.',
+    },
+    {
       q: 'What are Palm Beach County median home and condo prices entering 2027?',
-      a: 'In MIAMI REALTORS® October 2026 county reports, Palm Beach County single-family homes posted a $682,500 median sale price (+6.1% year-over-year) with 3.9 months of supply and 37 median days to contract, while condos and townhouses posted a $300,000 median (-4.8% YoY) with 7.1 months of supply.',
+      a: 'In Florida REALTORS® October 2026 county reports, Palm Beach County single-family homes posted a $682,500 median sale price (+6.1% year-over-year) with 3.9 months of supply and 37 median days to contract, while condos and townhouses posted a $300,000 median (-4.8% YoY) with 7.1 months of supply.',
     },
     {
       q: 'How do Boca Raton, Delray Beach, Jupiter, and West Palm Beach compare?',
-      a: 'In Q2 2026 official city reports, single-family medians stood at $1,300,000 in Boca Raton (3.9 months supply), $1,099,900 in Jupiter (3.0 months), $800,000 in Delray Beach (4.1 months), and $651,000 in West Palm Beach (4.8 months), while condo medians ranged from $364,500 in West Palm Beach to $578,000 in Boca Raton.',
+      a: 'In Florida REALTORS® Q3 2026 city reports, single-family medians stood at $1,410,000 in Boca Raton (3.4 months supply), $925,000 in Jupiter (2.8 months), $760,000 in Delray Beach (4.7 months), and $599,500 in West Palm Beach (4.1 months), while condo medians ranged from $316,000 in West Palm Beach to $569,000 in Boca Raton.',
     },
     {
-      q: 'Why is Palm Beach County more insulated from 7.21% mortgage rates than other markets?',
+      q: 'Why is Palm Beach County more insulated from 7%-plus mortgage rates than other markets?',
       a: 'In October 2026, all-cash buyers accounted for 45.9% of Palm Beach County single-family closings and 59.7% of condo closings. Combined with the 2027 conforming loan limit increasing to $855,400 on January 1, 2027, high cash liquidity supports well-priced single-family homes and reserve-compliant condos.',
     },
     {
