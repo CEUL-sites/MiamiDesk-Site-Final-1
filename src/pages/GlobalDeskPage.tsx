@@ -489,8 +489,10 @@ export default function GlobalDeskPage() {
               key={lang}
               preload="none"
               poster="/images/global-desk-explainer-poster.webp"
-              onLoadedMetadata={({ currentTarget }) => {
-                for (const track of Array.from(currentTarget.textTracks)) {
+              onLoadedMetadata={({ currentTarget }: { currentTarget: HTMLVideoElement }) => {
+                const tracks = currentTarget.textTracks;
+                for (let index = 0; index < tracks.length; index += 1) {
+                  const track = tracks[index];
                   track.mode = track.language === lang ? "showing" : "disabled";
                 }
               }}
