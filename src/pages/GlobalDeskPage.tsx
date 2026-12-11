@@ -502,15 +502,15 @@ export default function GlobalDeskPage() {
               aria-label={lang === "es" ? "Vídeo explicativo: de España a los agentes de Miami" : "Video explainer: from Spain to Miami agents (Spanish audio)"}
               onPlay={() => pushEvent("global_desk_video_play", { video_id: "international_distribution_explainer", language: lang })}
             >
-              <source src="/videos/global-desk-explainer-matrix-es.mp4" type="video/mp4" />
-              <track kind="captions" src="/videos/global-desk-explainer-es.vtt" srcLang="es" label="Español" default={lang === "es"} />
-              <track kind="subtitles" src="/videos/global-desk-explainer-en.vtt" srcLang="en" label="English" default={lang !== "es"} />
-              <a href="/videos/global-desk-explainer-matrix-es.mp4">{lang === "es" ? "Abrir el vídeo" : "Open the video"}</a>
+              <source src="/videos/global-desk-matrix-licensing-es.mp4" type="video/mp4" />
+              <track kind="captions" src="/videos/global-desk-licensing-es.vtt" srcLang="es" label="Español" default={lang === "es"} />
+              <track kind="subtitles" src="/videos/global-desk-licensing-en.vtt" srcLang="en" label="English" default={lang !== "es"} />
+              <a href="/videos/global-desk-matrix-licensing-es.mp4">{lang === "es" ? "Abrir el vídeo" : "Open the video"}</a>
             </video>
 
             <div className="min-w-0">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold-ink">
-                {lang === "es" ? "Vídeo de 51 segundos" : "51-second explainer · Spanish with English subtitles"}
+                {lang === "es" ? "Vídeo de 1 minuto" : "One-minute explainer · Spanish with English subtitles"}
               </p>
               <h2 id="global-desk-video-title" className="mt-3 text-balance font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
                 {lang === "es" ? "De vuestra promoción a los agentes de Miami" : "From your development to Miami agents"}
@@ -543,6 +543,13 @@ export default function GlobalDeskPage() {
                     ? "El mapa muestra los cinco condados de la asociación: Miami-Dade, Broward, Palm Beach, Martin y St. Lucie. Los aproximadamente 94.000 miembros no representan el alcance de una ficha."
                     : "The map shows the association's five counties: Miami-Dade, Broward, Palm Beach, Martin and St. Lucie. The approximately 94,000 members do not represent the reach of a listing."}{" "}
                   <a className="underline" href="https://www.miamirealtors.com/2026/07/23/worlds-largest-local-realtor-association-solidifies-southeast-florida-marketplace-with-martin-county-realtors-merger/">{lang === "es" ? "Fuente oficial" : "Official source"}</a>.
+                </p>
+                <p className="mt-2">
+                  {lang === "es"
+                    ? "En Florida, intermediar para terceros a cambio de una comisión requiere licencia inmobiliaria. Los agentes con acceso a Matrix buscan y comparten inmuebles y notifican los cierres cuando lo exigen las reglas del MLS. El MLS no formaliza la compraventa."
+                    : "In Florida, brokering real estate for others for a commission requires a real estate license. Agents with Matrix access search for and share listings, and report closings as required by MLS rules. The MLS does not conduct the closing."}{" "}
+                  <a className="underline" href="https://www.leg.state.fl.us/STATUTES/index.cfm?App_mode=Display_Statute&amp;StatuteYear=2026&amp;URL=0400-0499%2F0475%2F0475PartIContentsIndex.html">{lang === "es" ? "Normativa de Florida" : "Florida statutes"}</a>{" · "}
+                  <a className="underline" href="https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2025/09/MLS-Status-Options.pdf">{lang === "es" ? "Reglas de estado del MLS" : "MLS status rules"}</a>.
                 </p>
                 <p className="mt-2">{lang === "es"
                   ? "Revisamos tres fichas para un piloto de noventa días. Los agentes pueden encontrar las fichas aprobadas en Matrix y compartirlas desde OneHome. Desde un enlace autorizado o mediante prospección directa, llegan a una página bilingüe. Un asistente de IA responde con información aprobada y, con permiso, deriva la consulta a ambos equipos. El equipo local confirma precios, disponibilidad y visitas."
