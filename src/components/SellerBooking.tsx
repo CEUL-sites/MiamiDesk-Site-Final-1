@@ -2,8 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { pushEvent } from "../lib/analytics";
 
 function meetingUrl(value?: string) {
-  if (!value || !URL.canParse(value)) return null;
-  const url = new URL(value);
+  if (!value) return null;
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return null;
+  }
   const origins = ["https://meetings.hubspot.com", "https://meetings-eu1.hubspot.com"];
   if (!origins.includes(url.origin) || url.pathname === "/") return null;
   return url;
