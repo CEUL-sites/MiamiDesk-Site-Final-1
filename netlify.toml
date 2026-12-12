@@ -24,6 +24,7 @@
 
 [context.production.environment]
   NODE_VERSION = "22"
+  VITE_SELLER_MEETING_URL = "https://meetings-eu1.hubspot.com/cuzcategui/seller-review"
 
 [context.deploy-preview.environment]
   VITE_SELLER_MEETING_URL = "https://meetings-eu1.hubspot.com/cuzcategui/seller-review"
