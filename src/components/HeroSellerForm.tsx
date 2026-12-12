@@ -1,3 +1,4 @@
+import { SellerBooking, sellerMeetingUrl } from "./SellerBooking";
 import { motion } from "motion/react";
 import { ArrowRight, MapPin, Loader2, CheckCircle2, Download } from "lucide-react";
 import { useState, useRef, useId, useEffect, type ChangeEvent, type FormEvent, type MouseEvent } from "react";
@@ -121,6 +122,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
     compactSubmit: "Request My Seller Consultation",
     compactPromise: "Our team reviews your property and contacts you to discuss next steps. No listing commitment.",
   } : COPY[lang];
+  const bookingUrl = sourcePage === "homepage-consultation-en" ? sellerMeetingUrl : null;
   const addressId = useId();
   const initial = {
     name: "", phone: "", email: "",
@@ -249,9 +251,11 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
           sourcePage, formName: "seller-hero", leadSource: getLeadSource(),
           botField: "", formRenderedAt: String(renderedAt.current), messagingConsent: form.messagingConsent,
         },
+        () => {
+          trackLead("seller", { form: "seller-hero", page: sourcePage });
+          pushEvent("valuation_complete", { form_name: "seller-hero", page: sourcePage });
+        },
       );
-      trackLead("seller", { form: "seller-hero", page: sourcePage });
-      pushEvent("valuation_complete", { form_name: "seller-hero", page: sourcePage });
       setStatus("success");
       setForm(initial);
       setStep(1);
@@ -275,8 +279,12 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
           <CheckCircle2 size={26} />
         </div>
         <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-2">{t.successTag}</p>
-        <h3 className="font-serif text-2xl text-white">{t.successTitle}</h3>
-        <p className="mx-auto mt-3 max-w-sm font-sans text-sm leading-relaxed text-white/70">{t.successBody}</p>
+        <h3 className="font-serif text-2xl text-white">{bookingUrl ? "We received your request." : t.successTitle}</h3>
+        {bookingUrl ? (
+          <SellerBooking url={bookingUrl} />
+        ) : (
+          <p className="mx-auto mt-3 max-w-sm font-sans text-sm leading-relaxed text-white/70">{t.successBody}</p>
+        )}
 
         {/* Instant value at peak intent — deliver the Net Sheet now, not just "we'll get back to you" */}
         <div className="mt-6 border-t border-white/10 pt-5">
