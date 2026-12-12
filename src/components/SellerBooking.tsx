@@ -4,7 +4,8 @@ import { pushEvent } from "../lib/analytics";
 function meetingUrl(value?: string) {
   if (!value || !URL.canParse(value)) return null;
   const url = new URL(value);
-  if (url.origin !== "https://meetings.hubspot.com" || url.pathname === "/") return null;
+  const origins = ["https://meetings.hubspot.com", "https://meetings-eu1.hubspot.com"];
+  if (!origins.includes(url.origin) || url.pathname === "/") return null;
   return url;
 }
 
