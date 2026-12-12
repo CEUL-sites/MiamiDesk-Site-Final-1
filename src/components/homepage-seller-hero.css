@@ -84,3 +84,46 @@
   .hp-seller-shell { width: calc(100% - 20px); }
   .hp-seller-message { padding-inline: 15px; }
 }
+
+.hp-seller-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 24px 0 0;
+  list-style: none;
+  padding: 0;
+  color: #204e4c;
+  font-size: .92rem;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+}
+.hp-seller-benefits li { padding: 0 6px; text-wrap: balance; }
+.hp-seller-benefits li + li { border-left: 1px solid #c8caba; }
+.hp-seller-benefits svg { margin: 0 auto 6px; stroke-width: 1.6; }
+.hp-seller-address input::placeholder { color: #56696f; opacity: 1; }
+.hp-seller-advisor picture { overflow: hidden; }
+.hp-seller-advisor img { transform: scale(1.38); transform-origin: 54% 60%; }
+@media (max-width: 760px) {
+  .hp-seller-benefits { margin-top: 16px; font-size: .84rem; }
+  .hp-seller-benefits li { max-width: 100%; padding-inline: 12%; }
+  .hp-seller-benefits svg { width: 21px; height: 21px; margin-bottom: 4px; }
+  .hp-seller-advisor img { transform: scale(2); }
+  .hp-seller-kicker { font-size: .68rem; }
+}
+@media (max-width: 370px), (max-width: 760px) and (max-height: 650px) {
+  .hp-seller-hero { padding-top: 120px; }
+  .hp-seller-message { padding-top: 14px; }
+  .hp-seller-promise { font-size: .9rem; line-height: 1.3; }
+  .hp-seller-benefits { margin-top: 10px; }
+  .hp-seller-benefits svg { display: none; }
+}
+@media (max-width: 760px) and (max-height: 610px) {
+  .hp-seller-promise { display: none; }
+}
+@media (min-width: 761px) and (max-height: 820px) {
+  .hp-seller-hero { padding-top: 116px; }
+  .hp-seller-message { padding-block: 24px; }
+  .hp-seller-benefits svg { display: none; }
+  .hp-seller-hero h1 { font-size: clamp(42px, 4.7vw, 64px); }
+  .hp-seller-benefits, .hp-seller-address, .hp-seller-promise { margin-top: 14px; }
+}
