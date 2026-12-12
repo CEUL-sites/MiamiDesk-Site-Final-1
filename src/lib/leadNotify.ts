@@ -58,14 +58,27 @@ export interface DirectLead {
  * lead-notify accepted the lead, `false` on any failure. Callers that only
  * need fire-and-forget can ignore the result.
  */
-export function notifyLeadDirect(lead: DirectLead): Promise<boolean> {
+export function notifyLeadDirect(lead: DirectLead, onAccepted?: () => void): Promise<boolean> {
   try {
     return fetch("/.netlify/functions/lead-notify", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(lead),
       keepalive: true,
-    }).then((res) => res.ok, () => false);
+    }).then(async (res) => {
+      if (!res.ok) return false;
+      // Spam handling deliberately returns a generic 200. Only a positive
+      // receipt can count as a conversion. Keep delivery independent of analytics.
+      if (onAccepted) {
+        try {
+          const receipt = await res.json();
+          if (receipt.accepted === true) onAccepted();
+        } catch {
+          // A missing receipt or analytics error must not prompt a duplicate POST.
+        }
+      }
+      return true;
+    }, () => false);
   } catch {
     return Promise.resolve(false);
   }
@@ -85,8 +98,9 @@ export function notifyLeadDirect(lead: DirectLead): Promise<boolean> {
 export async function submitWithBackup(
   primary: () => Promise<Response>,
   lead: DirectLead,
+  onAccepted?: () => void,
 ): Promise<void> {
-  const backup = notifyLeadDirect(lead);
+  const backup = notifyLeadDirect(lead, onAccepted);
   let primaryError: unknown;
   try {
     const res = await primary();

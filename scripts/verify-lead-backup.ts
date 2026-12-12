@@ -55,6 +55,14 @@ const both = await outcome("throw", "fail");
 assert.ok(both instanceof DOMException && both.name === "AbortError", "both failed: primary error re-thrown");
 assert.ok((await outcome("fail", "throw")) instanceof Error);
 
+// Generic success includes spam drops and quarantine. Only count an explicit receipt.
+for (const accepted of [undefined, false, true]) {
+  let conversions = 0;
+  globalThis.fetch = async () => Response.json({ success: true, accepted });
+  await submitWithBackup(primary("fail"), lead, () => { conversions++; });
+  assert.equal(conversions, accepted === true ? 1 : 0);
+}
+
 // Static guard: no form may gate the backup on the primary response again.
 const roots = ["src/components", "src/pages"];
 function walk(dir: string): string[] {
