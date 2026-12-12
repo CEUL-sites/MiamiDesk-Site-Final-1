@@ -25,6 +25,9 @@
 [context.production.environment]
   NODE_VERSION = "22"
 
+[context.deploy-preview.environment]
+  VITE_SELLER_MEETING_URL = "https://meetings-eu1.hubspot.com/cuzcategui/seller-review"
+
 # Routing lives in generated public/_redirects; explicit route rewrites precede a 404 fallback.
 # Source: scripts/route-redirects.json. Unknown URLs (journal included) return a real 404.
 
