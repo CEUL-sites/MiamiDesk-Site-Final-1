@@ -22,15 +22,15 @@ assert.match(
   "the preserved property-animation poster must remain prioritized",
 );
 assert.match(hero, /Start with your property address/);
-assert.match(hero, /What could your <em>home sell for\?<\/em>/);
-assert.match(hero, /Get My Private Seller Review/);
+assert.match(hero, /What could you <em>keep if you sold\?<\/em>/);
+assert.match(hero, /Start My Seller Review/);
 assert.match(hero, /src=\{CONTACT\.headshotWebp\}/);
 assert.match(hero, /aria-label="Miami and South Florida REALTORS® network figures"/, "the distribution figures stay visible in the hero, not folded away");
 assert.doesNotMatch(hero, /<summary>Listing network and reach<\/summary>/);
 assert.match(hero, /<summary>Ask the Miami Desk AI assistant<\/summary>/);
 assert.doesNotMatch(hero, /HeroVideoBackdrop|seller-hero-stats/);
-assert.ok(hero.indexOf("Get My Private Seller Review") < hero.indexOf('aria-label="Miami and South Florida REALTORS® network figures"'));
-assert.match(hero, /<button type="submit">Get My Private Seller Review/, "the primary CTA submits the address in one step");
+assert.ok(hero.indexOf("Start My Seller Review") < hero.indexOf('aria-label="Miami and South Florida REALTORS® network figures"'));
+assert.match(hero, /<button type="submit">Start My Seller Review/, "the primary CTA submits the address in one step");
 assert.match(hero, /trackContact\("whatsapp", "hero"\)/, "the hero direct line is tracked as a contact");
 assert.doesNotMatch(hero, /Tilt3D/);
 assert.match(hero, /Licensed Since 2001/i);

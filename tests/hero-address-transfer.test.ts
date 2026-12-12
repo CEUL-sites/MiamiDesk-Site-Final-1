@@ -477,10 +477,10 @@ test("Hero -> HomepageConsultation -> HeroSellerForm interactive address transfe
 
   // The seller CTA is the hero form's own submit button: one step from address to intake.
   const sellerReviewSubmit = h.findAll(
-    (n) => n.type === "button" && n.props.type === "submit" && h.textOf(n).includes("Get My Private Seller Review"),
+    (n) => n.type === "button" && n.props.type === "submit" && h.textOf(n).includes("Start My Seller Review"),
     getHeroForm(),
   )[0];
-  assert.ok(sellerReviewSubmit, "Get My Private Seller Review must submit the hero address form");
+  assert.ok(sellerReviewSubmit, "Start My Seller Review must submit the hero address form");
   assert.equal(getHeroForm().props.action, "#list-here", "keep the no-JavaScript consultation destination");
 
   // ── Case 1: Enter sample address in hero; activate Continue -> consultation shows exact trimmed address
