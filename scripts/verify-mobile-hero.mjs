@@ -67,5 +67,8 @@ assert.doesNotMatch(film, /autoPlay|<dialog/);
 assert.match(film, /preload="none"/, "inline film does not preload the video stream");
 assert.ok(hero.indexOf("<HomeFlagshipFilm />") < hero.indexOf('className="hp-seller-address"'), "mobile shows the film before the form");
 assert.match(film, /kind="captions"/);
+assert.match(film, /<img className="hp-flagship-house" src=\{HOUSEBOT_ASSETS.poster\} alt=""/);
+const heroCss = await readFile("src/components/homepage-seller-hero.css", "utf8");
+assert.match(heroCss, /prefers-reduced-motion: no-preference[\s\S]*animation: hp-flagship-house-greet/);
 assert.match(film, /openMiamiDeskChat\(\)/, "film chat button opens the existing Miami Desk");
 console.log("Mobile hero regression checks passed.");

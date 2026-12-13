@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
-import { MessageCircle, Play } from "lucide-react";
+import { Play } from "lucide-react";
 import { openMiamiDeskChat } from "../lib/miamiDeskChat";
+import { HOUSEBOT_ASSETS } from "./housebot/houseBotModel";
 
 const FILM = "/videos/homesprofessional-flagship-en-v1.mp4";
 const CAPTIONS = "/videos/homesprofessional-flagship-en-v1.vtt";
@@ -11,6 +12,7 @@ export function HomeFlagshipFilm() {
   const player = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [finished, setFinished] = useState(false);
 
   function playFilm() {
     const video = player.current;
@@ -27,7 +29,8 @@ export function HomeFlagshipFilm() {
       <div className="hp-flagship-screen">
         <video ref={player} className="hp-flagship-player" src={FILM} poster={POSTER} controls playsInline
           aria-labelledby="homepage-flagship-title" preload="none"
-          onPlaying={() => { setStarted(true); setFailed(false); }} onError={() => setFailed(true)}>
+          onPlaying={() => { setStarted(true); setFailed(false); setFinished(false); }}
+          onEnded={() => setFinished(true)} onError={() => setFailed(true)}>
           <track kind="captions" src={CAPTIONS} srcLang="en" label="English" />
         </video>
         {!started && !failed && (
@@ -39,8 +42,10 @@ export function HomeFlagshipFilm() {
       {failed && <p className="hp-flagship-fallback" role="status">Trouble playing the film? <a href={FILM}>Open the video directly</a>.</p>}
       <div className="hp-flagship-footer">
         <span>Illustrative scenes · Not a property listing</span>
-        <button type="button" className="hp-flagship-chat" onClick={() => openMiamiDeskChat()}>
-          <MessageCircle size={15} aria-hidden="true" /> Chat with Miami Desk
+        <button type="button" className="hp-flagship-chat" data-film-finished={finished || undefined}
+          onClick={() => { player.current?.pause(); openMiamiDeskChat(); }}>
+          <img className="hp-flagship-house" src={HOUSEBOT_ASSETS.poster} alt="" width="34" height="34" />
+          <span>Chat with Miami Desk</span>
         </button>
       </div>
     </figure>
