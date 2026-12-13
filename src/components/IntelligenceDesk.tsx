@@ -555,7 +555,7 @@ export function AiPanel({
           )}
 
           {/* Input bar */}
-          <div className="flex items-center gap-2 rounded-xl bg-white/5 px-4 py-3 ring-1 ring-white/10 focus-within:ring-gold/40 transition-all">
+          <div className="flex items-center gap-1.5 rounded-xl bg-white/5 px-2.5 py-3 ring-1 ring-white/10 focus-within:ring-gold/40 transition-all sm:gap-2 sm:px-4">
             <input
               ref={inputRef}
               type="text"
