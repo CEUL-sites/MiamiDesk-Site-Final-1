@@ -135,7 +135,7 @@ assert.match(hero, /HERO_ADDRESS_PLACEHOLDER = "Property address"/);
 assert.doesNotMatch(hero, /inputEl\.value\s*=/);
 assert.match(hero, /Know what you could <em>keep when you sell\.<\/em>/);
 assert.match(hero, /Start My Seller Review/);
-assert.match(hero, /<HomeHeroMotion \/>/);
+assert.doesNotMatch(hero, /<HomeHeroMotion \/>/);
 assert.match(hero, /aria-label="Miami and South Florida REALTORS® network figures"/, "the distribution figures stay visible in the hero, not folded away");
 assert.doesNotMatch(hero, /<summary>Listing network and reach<\/summary>/);
 assert.match(hero, /<summary>Ask the Miami Desk AI assistant<\/summary>/);

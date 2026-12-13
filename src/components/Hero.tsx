@@ -8,7 +8,7 @@ import figures from "../data/figures.json";
 import "./hero-conversion.css";
 import "./homepage-seller-hero.css";
 import { HouseBotHero } from "./housebot/HouseBotHero";
-import { HomeFlagshipFilm, HomeHeroMotion } from "./HomeFlagshipFilm";
+import { HomeFlagshipFilm } from "./HomeFlagshipFilm";
 
 const HERO_ADDRESS_PLACEHOLDER = "Property address";
 
@@ -87,6 +87,11 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
             See your estimated sale price, what you could keep after costs and mortgage payoff, and how to plan your next move.
           </p>
 
+        </div>
+
+        <HomeFlagshipFilm />
+
+        <div className="hp-seller-actions">
           <div className="hp-seller-address" data-sticky-cta-guard>
             {/* action keeps a no-JavaScript visitor on course to the consultation intake. */}
             <form action="#list-here" onSubmit={handleQuickAddress} noValidate>
@@ -118,8 +123,6 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
             </form>
           </div>
 
-          <HomeFlagshipFilm />
-
           <p className="hp-seller-direct">
             Prefer to speak first?{" "}
             <a
@@ -131,17 +134,12 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
               <MessageCircle size={14} aria-hidden="true" /> WhatsApp Carlos
             </a>
           </p>
+          <p className="hp-seller-credentials">
+            Carlos Uzcategui <span>·</span> {figures.yearsLicensed.value} years in South Florida
+            <br />Affiliated with United Realty Group <span>·</span> Licensed since 2001 <span>·</span> English &amp; Spanish
+          </p>
         </div>
 
-        <figure className="hp-seller-advisor">
-          <HomeHeroMotion />
-          <figcaption>
-            <span className="hp-seller-kicker">{figures.yearsLicensed.value} years in South Florida</span>
-            <strong>Carlos Uzcategui</strong>
-            <span>Affiliated with United Realty Group</span>
-            <span>Licensed since 2001 · English &amp; Spanish</span>
-          </figcaption>
-        </figure>
         <ul className="hp-seller-benefits" aria-label="Your review includes">
           <li><ChartNoAxesCombined aria-hidden="true" /> Sale price range</li>
           <li><Wallet aria-hidden="true" /> Net after costs</li>

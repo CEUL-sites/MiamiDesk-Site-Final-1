@@ -24,7 +24,7 @@ assert.match(
 assert.match(hero, /Start with your property address/);
 assert.match(hero, /Know what you could <em>keep when you sell\.<\/em>/);
 assert.match(hero, /Start My Seller Review/);
-assert.match(hero, /<HomeHeroMotion \/>/);
+assert.doesNotMatch(hero, /<HomeHeroMotion \/>/);
 assert.match(hero, /aria-label="Miami and South Florida REALTORS® network figures"/, "the distribution figures stay visible in the hero, not folded away");
 assert.doesNotMatch(hero, /<summary>Listing network and reach<\/summary>/);
 assert.match(hero, /<summary>Ask the Miami Desk AI assistant<\/summary>/);
@@ -63,10 +63,9 @@ assert.match(animation, /role="note"/);
 assert.match(animation, /aria-describedby=\{captionId\}/);
 
 const film = await readFile("src/components/HomeFlagshipFilm.tsx", "utf8");
-assert.match(film, /prefers-reduced-motion: reduce/);
-assert.match(film, /connection\?\.saveData/);
-assert.match(film, /autoPlay muted loop playsInline/);
-assert.match(film, /\{showVideo && \(/, "full film stays out of the DOM until requested");
+assert.doesNotMatch(film, /autoPlay|<dialog/);
+assert.match(film, /preload="none"/, "inline film does not preload the video stream");
+assert.ok(hero.indexOf("<HomeFlagshipFilm />") < hero.indexOf('className="hp-seller-address"'), "mobile shows the film before the form");
 assert.match(film, /kind="captions"/);
 assert.match(film, /openMiamiDeskChat\(\)/, "film chat button opens the existing Miami Desk");
 console.log("Mobile hero regression checks passed.");
