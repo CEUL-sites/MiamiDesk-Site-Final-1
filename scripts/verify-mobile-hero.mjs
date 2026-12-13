@@ -22,9 +22,9 @@ assert.match(
   "the preserved property-animation poster must remain prioritized",
 );
 assert.match(hero, /Start with your property address/);
-assert.match(hero, /What could you <em>keep if you sold\?<\/em>/);
+assert.match(hero, /Know what you could <em>keep when you sell\.<\/em>/);
 assert.match(hero, /Start My Seller Review/);
-assert.match(hero, /src=\{CONTACT\.headshotWebp\}/);
+assert.match(hero, /<HomeHeroMotion \/>/);
 assert.match(hero, /aria-label="Miami and South Florida REALTORS® network figures"/, "the distribution figures stay visible in the hero, not folded away");
 assert.doesNotMatch(hero, /<summary>Listing network and reach<\/summary>/);
 assert.match(hero, /<summary>Ask the Miami Desk AI assistant<\/summary>/);
@@ -38,7 +38,8 @@ assert.match(hero, /Cooperating agents can discover eligible listings/);
 assert.doesNotMatch(hero, /agents work from (?:this MLS )?daily/);
 assert.match(hero, /Sources: Miami and South Florida REALTORS®/, "hero figures carry a displayed source line");
 assert.doesNotMatch(hero, /HeroPropertyAnimation/);
-assert.doesNotMatch(hero, /autoPlay/);
+assert.doesNotMatch(hero, /autoPlay/, "motion stays isolated in the homepage media component");
+assert.match(hero, /<HomeFlagshipFilm \/>/);
 assert.equal((hero.match(/<motion\.h1|<h1/g) ?? []).length, 1, "the hero must render one H1");
 assert.match(hero, /getElementById\("list-here"\)/, "the primary hero cta hands the address to the private consultation intake");
 assert.match(hero, /United Realty Group/);
@@ -61,4 +62,11 @@ assert.match(animation, /size-11/);
 assert.match(animation, /role="note"/);
 assert.match(animation, /aria-describedby=\{captionId\}/);
 
+const film = await readFile("src/components/HomeFlagshipFilm.tsx", "utf8");
+assert.match(film, /prefers-reduced-motion: reduce/);
+assert.match(film, /connection\?\.saveData/);
+assert.match(film, /autoPlay muted loop playsInline/);
+assert.match(film, /\{showVideo && \(/, "full film stays out of the DOM until requested");
+assert.match(film, /kind="captions"/);
+assert.match(film, /openMiamiDeskChat\(\)/, "film chat button opens the existing Miami Desk");
 console.log("Mobile hero regression checks passed.");
