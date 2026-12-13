@@ -78,83 +78,82 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
 
   return (
     <section className="hero-root hp-seller-hero" aria-labelledby="seller-hero-heading">
-      <div className="hp-seller-shell">
-        <div className="hp-seller-intro">
-          <div className="hp-seller-message">
-            <p className="hp-seller-kicker">South Florida · Private seller review</p>
-            <h1 id="seller-hero-heading">What could you <em>keep if you sold?</em></h1>
-            <p className="hp-seller-promise">
-              I’ll factor in selling costs and your mortgage payoff so you can plan your next move.
-            </p>
+      <div className="hp-seller-intro">
+        <div className="hp-seller-message">
+          <p className="hp-seller-kicker">South Florida · Private seller review</p>
+          <h1 id="seller-hero-heading">What could you <em>keep if you sold?</em></h1>
+          <p className="hp-seller-promise">
+            I’ll factor in selling costs and your mortgage payoff so you can plan your next move.
+          </p>
 
-            <ul className="hp-seller-benefits" aria-label="Your review includes">
-              <li><ChartNoAxesCombined aria-hidden="true" /> Sale price range</li>
-              <li><Wallet aria-hidden="true" /> Net after costs</li>
-              <li><CalendarDays aria-hidden="true" /> Move timing</li>
-            </ul>
-
-            <div className="hp-seller-address" data-sticky-cta-guard>
-              {/* action keeps a no-JavaScript visitor on course to the consultation intake. */}
-              <form action="#list-here" onSubmit={handleQuickAddress} noValidate>
-                <label htmlFor="hero-quick-address">Start with your property address</label>
-                <div className="hp-seller-address-row">
-                  <div className="hp-seller-address-field">
-                    <MapPin size={17} aria-hidden="true" />
-                    <input
-                      ref={quickAddressRef}
-                      id="hero-quick-address"
-                      name="heroPropertyAddress"
-                      type="text"
-                      value={quickAddress}
-                      onFocus={initQuickPlaces}
-                      onChange={(e) => {
-                        setQuickAddress(e.target.value);
-                        if (addressError) setAddressError("");
-                      }}
-                      placeholder={HERO_ADDRESS_PLACEHOLDER}
-                      autoComplete="street-address"
-                      aria-invalid={Boolean(addressError)}
-                      aria-describedby={addressError ? "hero-quick-address-error" : "hero-quick-address-next"}
-                    />
-                  </div>
-                  <button type="submit">Start My Seller Review <ArrowRight size={16} aria-hidden="true" /></button>
+          <div className="hp-seller-address" data-sticky-cta-guard>
+            {/* action keeps a no-JavaScript visitor on course to the consultation intake. */}
+            <form action="#list-here" onSubmit={handleQuickAddress} noValidate>
+              <label htmlFor="hero-quick-address">Start with your property address</label>
+              <div className="hp-seller-address-row">
+                <div className="hp-seller-address-field">
+                  <MapPin size={17} aria-hidden="true" />
+                  <input
+                    ref={quickAddressRef}
+                    id="hero-quick-address"
+                    name="heroPropertyAddress"
+                    type="text"
+                    value={quickAddress}
+                    onFocus={initQuickPlaces}
+                    onChange={(e) => {
+                      setQuickAddress(e.target.value);
+                      if (addressError) setAddressError("");
+                    }}
+                    placeholder={HERO_ADDRESS_PLACEHOLDER}
+                    autoComplete="street-address"
+                    aria-invalid={Boolean(addressError)}
+                    aria-describedby={addressError ? "hero-quick-address-error" : "hero-quick-address-next"}
+                  />
                 </div>
-                {addressError && <p id="hero-quick-address-error" role="alert">{addressError}</p>}
-                <p id="hero-quick-address-next">Contact details next. No commitment to list.</p>
-              </form>
-            </div>
-
-            <p className="hp-seller-direct">
-              Prefer to speak first?{" "}
-              <a
-                href={CONTACT.whatsappUS}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackContact("whatsapp", "hero")}
-              >
-                <MessageCircle size={14} aria-hidden="true" /> WhatsApp Carlos
-              </a>
-            </p>
+                <button type="submit">Start My Seller Review <ArrowRight size={16} aria-hidden="true" /></button>
+              </div>
+              {addressError && <p id="hero-quick-address-error" role="alert">{addressError}</p>}
+              <p id="hero-quick-address-next">Contact details next. No commitment to list.</p>
+            </form>
           </div>
 
-          <figure className="hp-seller-advisor">
-            <picture>
-              <source
-                type="image/webp"
-                srcSet="/images/carlos-miami-river-640.webp 640w, /images/carlos-miami-river-1120.webp 1120w, /images/carlos-miami-river.webp 1920w"
-                sizes="(max-width: 760px) 90vw, (max-width: 1240px) 70vw, 850px"
-              />
-              <img src={CONTACT.headshotWebp} width="1920" height="1081" alt="Carlos Uzcategui, your South Florida listing advisor" fetchPriority="high" />
-            </picture>
-            <figcaption>
-              <span className="hp-seller-kicker">{figures.yearsLicensed.value} years in South Florida</span>
-              <strong>Carlos Uzcategui</strong>
-              <span>Affiliated with United Realty Group</span>
-              <span>Licensed since 2001 · English &amp; Spanish</span>
-            </figcaption>
-          </figure>
+          <p className="hp-seller-direct">
+            Prefer to speak first?{" "}
+            <a
+              href={CONTACT.whatsappUS}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackContact("whatsapp", "hero")}
+            >
+              <MessageCircle size={14} aria-hidden="true" /> WhatsApp Carlos
+            </a>
+          </p>
         </div>
 
+        <figure className="hp-seller-advisor">
+          <picture>
+            <source
+              type="image/webp"
+              srcSet="/images/carlos-miami-river-640.webp 640w, /images/carlos-miami-river-1120.webp 1120w, /images/carlos-miami-river.webp 1920w"
+              sizes="(max-width: 760px) 100vw, 65vw"
+            />
+            <img src={CONTACT.headshotWebp} width="1920" height="1081" alt="Carlos Uzcategui, your South Florida listing advisor" fetchPriority="high" />
+          </picture>
+          <figcaption>
+            <span className="hp-seller-kicker">{figures.yearsLicensed.value} years in South Florida</span>
+            <strong>Carlos Uzcategui</strong>
+            <span>Affiliated with United Realty Group</span>
+            <span>Licensed since 2001 · English &amp; Spanish</span>
+          </figcaption>
+        </figure>
+        <ul className="hp-seller-benefits" aria-label="Your review includes">
+          <li><ChartNoAxesCombined aria-hidden="true" /> Sale price range</li>
+          <li><Wallet aria-hidden="true" /> Net after costs</li>
+          <li><CalendarDays aria-hidden="true" /> Move timing</li>
+        </ul>
+      </div>
+
+      <div className="hp-seller-shell">
         <div className="hp-seller-reach" aria-labelledby="hero-reach-heading">
           <h2 id="hero-reach-heading" className="hp-seller-reach-title">Who can find your listing?</h2>
           <p className="hp-seller-reach-intro">Cooperating agents can discover eligible listings in the MLS of Miami and South Florida REALTORS® and share them with buyers.</p>
