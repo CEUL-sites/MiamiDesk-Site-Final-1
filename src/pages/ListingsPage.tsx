@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { BadgeCheck } from "lucide-react";
+import { ArrowRight, BadgeCheck, Globe2 } from "lucide-react";
 import { JsonLd } from "../components/SEO/JsonLd";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
@@ -122,6 +122,36 @@ export default function ListingsPage() {
 
         {/* ── Searchable live MLS browser (Bridge IDX proxy) ─────── */}
         <ListingsBrowser />
+
+        {/* ── International inventory bridge -> Miami Global Desk ── */}
+        <section
+          aria-label="Approved International Properties"
+          className="border-y border-gold/25 bg-navy px-6 py-8 text-white"
+        >
+          <div className="mx-auto flex max-w-6xl flex-col justify-between gap-5 md:flex-row md:items-center">
+            <div className="max-w-3xl">
+              <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+                <Globe2 size={14} aria-hidden="true" />
+                Miami Global Desk · Approved International Inventory
+              </p>
+              <h2 className="mt-2 font-serif text-2xl text-white md:text-3xl">
+                Explore approved properties in Spain, Venezuela, the Caribbean, and Latin America.
+              </h2>
+              <p className="mt-2 font-sans text-sm leading-relaxed text-white/75">
+                Miami agents and international buyers can search approved international inventory submitted for South Florida buyer-agent cooperation, reviewed individually by Carlos Uzcategui (Florida Licensed Realtor® SL705771 · United Realty Group).
+              </p>
+            </div>
+            <div className="shrink-0">
+              <a
+                href="/global-desk#global-inventory"
+                className="inline-flex min-h-11 items-center gap-2 bg-gold px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep transition-colors hover:bg-white"
+              >
+                Browse International Inventory
+                <ArrowRight size={14} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </section>
 
         {/* ── Weston market feed (weekly-cached Bridge API data) ── */}
         <PropertyMarketFeed />

@@ -10,6 +10,7 @@ import { MobileStickyCTA } from "../../components/MobileStickyCTA";
 import { HeroVideoBackdrop } from "../../components/heroes/HeroVideoBackdrop";
 import { GlobalPartnerNetwork } from "../../components/GlobalPartnerNetwork";
 import { AgencyPartnerForm } from "../../components/forms/AgencyPartnerForm";
+import { GlobalInventoryBrowser } from "../../components/listings/GlobalInventoryBrowser";
 import { MiamiRealtorsBadge } from "../../components/MiamiRealtorsBadge";
 import { CONTACT, LEAD_MAGNETS } from "../../constants";
 import { HouseBotHero } from "../../components/housebot/HouseBotHero";
@@ -152,9 +153,9 @@ export default function EsSpainDeskPage() {
         <meta property="og:url" content="https://homesprofessional.com/es/spain-desk" />
         <meta property="og:title" content="Global Desk | Exposición documentada en Sur de Florida" />
         <meta property="og:description" content="Dé a su agencia una ventaja en la captación: exposición documentada hacia Sur de Florida para sus vendedores, cuando es elegible. FL SL705771." />
-        <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
+        <meta property="og:image" content="https://homesprofessional.com/images/global-desk-hero-madrid-v2.webp" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
+        <meta name="twitter:image" content="https://homesprofessional.com/images/global-desk-hero-madrid-v2.webp" />
       </Helmet>
       <JsonLd id="es-spain-desk-breadcrumb" data={{
           "@context": "https://schema.org",
@@ -383,6 +384,18 @@ export default function EsSpainDeskPage() {
             </motion.p>
           </motion.div>
         </section>
+
+        {/* ── Buscador Autorizado de Inventario Internacional (España & Global) ── */}
+        <GlobalInventoryBrowser
+          lang="es"
+          defaultCountry="Spain"
+          onSelectMarketForRegistration={(country, region) => {
+            const qs = new URLSearchParams({ lang: "es" });
+            if (country) qs.set("country", country);
+            if (region) qs.set("region", region);
+            window.location.href = `/global-desk?${qs.toString()}#listing-request`;
+          }}
+        />
 
         {/* ── MIAMI REALTORS® + RWorld Video Hub (Español) ── */}
         <RealtorAssociationVideoHub variant="global-desk" lang="es" />
@@ -873,6 +886,12 @@ export default function EsSpainDeskPage() {
               <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/60">
                 Para agencias españolas, promotores y profesionales del listing. Todas las solicitudes son confidenciales.
                 Nuestro equipo revisa cada consulta antes de responder.
+              </p>
+              <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-white/75">
+                ¿Desea registrar una propiedad concreta con fotografías para el buscador autorizado?{" "}
+                <a href="/global-desk?lang=es#listing-request" className="text-gold underline underline-offset-4 hover:text-white">
+                  Ir al registro completo de propiedades →
+                </a>
               </p>
             </div>
             <AgencyPartnerForm />

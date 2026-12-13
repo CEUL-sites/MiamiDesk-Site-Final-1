@@ -78,7 +78,7 @@ test("global desk page preserves 2-tab intake desk, uses FaqAccordion with singl
   const page = await readFile("src/pages/GlobalDeskPage.tsx", "utf8");
   assert.match(page, /pb-28 lg:pb-0/);
   assert.match(page, /<FaqAccordion/);
-  assert.match(page, /<GlobalDeskListingForm lang=\{lang\} \/>/);
+  assert.match(page, /<GlobalDeskListingForm\b[\s\S]*?lang=\{lang\}/);
   assert.match(page, /<AgencyPartnerForm/);
   assert.equal((page.match(/id="global-desk-faq"/g) ?? []).length, 1);
   assert.doesNotMatch(page, /initial="hidden"/);

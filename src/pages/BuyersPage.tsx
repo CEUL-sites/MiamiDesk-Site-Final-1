@@ -316,6 +316,36 @@ export default function BuyersPage() {
           subtitle="Filter active and pending residences across Weston, Coral Gables, Brickell, Fort Lauderdale, Aventura, and Boca Raton — or click any property card to inspect the interactive gallery."
         />
 
+        {/* International Inventory Bridge Banner -> Miami Global Desk */}
+        <section
+          aria-label="Approved International Properties"
+          className="border-y border-gold/25 bg-navy-deep px-6 py-8 text-white"
+        >
+          <div className="mx-auto flex max-w-6xl flex-col justify-between gap-5 md:flex-row md:items-center">
+            <div className="max-w-3xl">
+              <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+                <Globe2 size={14} aria-hidden="true" />
+                Miami Global Desk · Approved International Inventory
+              </p>
+              <h2 className="mt-2 font-serif text-2xl text-white md:text-3xl">
+                Looking beyond South Florida in Spain, Venezuela, the Caribbean, or Latin America?
+              </h2>
+              <p className="mt-2 font-sans text-sm leading-relaxed text-white/75">
+                Miami buyer agents and international purchasers can browse approved international inventory and coordinate private bilateral introductions through Carlos Uzcategui (Florida Licensed Realtor® SL705771 · United Realty Group).
+              </p>
+            </div>
+            <div className="shrink-0">
+              <a
+                href="/global-desk#global-inventory"
+                className="inline-flex min-h-11 items-center gap-2 bg-gold px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep transition-colors hover:bg-white"
+              >
+                Browse International Inventory
+                <ArrowRight size={14} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </section>
+
         {/* Section 2: Six-Stage Acquisition Mandate */}
         <FloridaBuyerJourney />
 

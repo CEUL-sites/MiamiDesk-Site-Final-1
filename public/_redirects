@@ -229,6 +229,8 @@ https://www.homesprofessional.com/* https://homesprofessional.com/:splat 301!
 /sell-hallandale-beach/ /sell-hallandale-beach 301!
 /global-desk /global-desk/index.html 200!
 /global-desk/ /global-desk 301!
+/global-desk-admin /global-desk-admin/index.html 200!
+/global-desk-admin/ /global-desk-admin 301!
 /gilmar-spain /gilmar-spain/index.html 200!
 /gilmar-spain/ /gilmar-spain 301!
 /spain-mls-listing /spain-mls-listing/index.html 200!
