@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'vender-villa-marbella-costa-del-sol-compradores-eeuu-2027': [
+    {
+      q: '¿Qué peso tienen los compradores extranjeros y de EE. UU. en Marbella y Málaga?',
+      a: 'Según la Estadística Registral Inmobiliaria del Colegio de Registradores, los compradores extranjeros concentran el 38.83% de las compraventas registradas en la provincia de Málaga (segunda cuota provincial de España), frente a alrededor del 16% nacional. Tras la derogación de la Golden Visa inmobiliaria mediante la Ley Orgánica 1/2025, los compradores de Estados Unidos continúan adquiriendo en Marbella, Benahavís y Sotogrande mediante NIE y visados independientes cuando buscan residencia.',
+    },
+    {
+      q: '¿Cómo afecta la propuesta de ITP de Andalucía para 2027 y el ITSGF a una venta en Marbella?',
+      a: 'En segunda mano rige en Andalucía el tipo general del 7% de ITP en 2026, mientras el Proyecto de Ley del Presupuesto de la Junta de Andalucía para 2027 contempla reducir el tipo general del 7% al 6.75% desde el 1 de enero de 2027 (sujeto a aprobación parlamentaria definitiva y devengado en la fecha de escritura), frente al 10% de IVA más AJD en obra nueva. Aunque Andalucía mantiene una bonificación del 100% en el Impuesto sobre el Patrimonio, los bienes brutos superiores a €2,000,000 obligan a presentar el Modelo 714 y el ITSGF estatal aplica a patrimonios netos desde €3,000,000 (umbral efectivo de €3.7M con el mínimo de €700,000).',
+    },
+    {
+      q: '¿Qué documentación técnica y de alquiler turístico revisa un comprador estadounidense en Marbella?',
+      a: 'Antes de presentar oferta, los compradores asesorados revisan la Nota Simple actualizada, el recibo de IBI, la Licencia de Primera Ocupación (LPO) y el cumplimiento del Decreto 31/2024 para Viviendas de Uso Turístico (registro RTA, mínimos de 14 m² por plaza con 25 m² mínimos y exclusión de viviendas AFO), además de la aprobación por mayoría cualificada de 3/5 en la comunidad de propietarios conforme a la Ley de Propiedad Horizontal.',
+    },
+    {
+      q: '¿La agencia o el propietario en Marbella pierde su mandato al cooperar con el Miami Global Desk?',
+      a: 'No. Carlos Uzcategui opera exclusivamente bajo su licencia de Florida (SL705771) con United Realty Group y no posee licencia en España. La agencia originadora o el propietario en la Costa del Sol conserva el mandato local, las visitas, la negociación y el cierre ante notario, mientras cualquier activación internacional y compensación por transacción se acuerda por escrito caso por caso sin implicar colocación automática en plataformas ni garantías de aceptación o venta.',
+    },
+  ],
   'florida-open-expired-permits-home-sellers-2026': [
     {
       q: 'Can I sell my Florida house with an open or expired permit?',
