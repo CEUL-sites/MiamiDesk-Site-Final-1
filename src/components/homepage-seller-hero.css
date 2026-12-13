@@ -24,7 +24,7 @@
   margin: 13px 0 0;
   color: var(--hp-white);
   font-family: var(--font-serif, Georgia, serif);
-  font-size: clamp(44px, 5.15vw, 76px);
+  font-size: clamp(41px, 4.65vw, 66px);
   letter-spacing: -.047em;
   font-weight: 400;
   line-height: 1.02;
@@ -135,4 +135,66 @@
 @media (max-width: 370px) {
   .hp-seller-hero { padding-top: 115px; }
   .hp-seller-kicker { font-size: .66rem; }
+}
+
+/* The silent preview is decorative; the full captioned film loads on demand. */
+.hp-seller-advisor { z-index: 0; pointer-events: none; }
+.hp-seller-message { position: relative; z-index: 2; }
+.hp-seller-benefits { position: relative; z-index: 1; }
+.hp-seller-advisor .hp-flagship-poster,
+.hp-seller-advisor .hp-flagship-loop {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%;
+}
+.hp-seller-advisor .hp-flagship-loop { opacity: 0; }
+.hp-seller-advisor .hp-flagship-loop.is-visible { opacity: 1; }
+.hp-flagship-disclosure {
+  position: absolute; z-index: 2; bottom: 18px; right: 154px; border-radius: 3px;
+  padding: 5px 8px; background: #091829eb; color: var(--hp-white); font-size: .65rem;
+}
+.hp-flagship-motion {
+  position: absolute; z-index: 3; right: 22px; bottom: 12px; pointer-events: auto;
+  display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+  min-height: 34px; padding: 4px 8px; border: 1px solid #dfc18d8a; border-radius: 4px;
+  background: #091829ec; color: var(--hp-gold); font-size: .71rem; cursor: pointer;
+}
+.hp-flagship-trigger {
+  display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; margin: 15px 0 2px;
+  padding: 7px 12px; border: 1px solid #dfc18d81; border-radius: 4px; background: #091829cc;
+  color: var(--hp-gold); text-align: left; font-size: .88rem; font-weight: 700; cursor: pointer;
+}
+.hp-flagship-trigger:hover, .hp-flagship-motion:hover { background: #20394c; }
+.hp-flagship-trigger svg { flex: 0 0 auto; }
+.hp-flagship-dialog {
+  box-sizing: border-box; position: fixed; inset: 0; margin: auto;
+  width: min(94vw, 910px); max-width: 910px; max-height: 90dvh; overflow: auto;
+  padding: 14px; border: 1px solid #dfc18d88; border-radius: 10px;
+  background: #0a1a2a; color: #f9f7f2;
+}
+.hp-flagship-dialog:not([open]) { display: none; }
+.hp-flagship-dialog::backdrop { background: #071524e8; }
+.hp-flagship-dialog-heading {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 12px;
+}
+.hp-flagship-dialog-heading h2 {
+  margin: 0; color: #f9f7f2; font-family: var(--font-serif,Georgia,serif); font-size: clamp(20px,4vw,31px);
+}
+.hp-flagship-dialog-heading button {
+  display: grid; flex: 0 0 44px; min-height: 44px; place-items: center;
+  border: 1px solid #dfc18d6b; border-radius: 4px; background: #142b40;
+  color: #f9f7f2; cursor: pointer;
+}
+.hp-flagship-player { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 62dvh; background: #071524; }
+.hp-flagship-chat-row { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin-top: 12px; }
+.hp-flagship-chat-row span { color: #cbd7e0; font-size: .78rem; }
+.hp-flagship-chat {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; border: 0;
+  border-radius: 4px; padding: 7px 13px; background: #dfc18d; color: #091829; font-weight: 700; cursor: pointer;
+}
+.hp-flagship-chat:hover { background: #efd6ab; }
+@media (max-width: 760px) {
+  .hp-seller-advisor figcaption { bottom: 66px; }
+  .hp-flagship-disclosure { right: auto; left: var(--hp-gutter); bottom: auto; top: 17px; font-size: .6rem; }
+  .hp-flagship-motion { right: var(--hp-gutter); bottom: auto; top: 9px; min-height: 35px; }
+  .hp-flagship-trigger { margin-top: 12px; max-width: 100%; }
+  .hp-flagship-dialog { padding: 10px; }
 }

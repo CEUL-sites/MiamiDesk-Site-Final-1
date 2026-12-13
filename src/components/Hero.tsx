@@ -8,6 +8,7 @@ import figures from "../data/figures.json";
 import "./hero-conversion.css";
 import "./homepage-seller-hero.css";
 import { HouseBotHero } from "./housebot/HouseBotHero";
+import { HomeFlagshipFilm, HomeHeroMotion } from "./HomeFlagshipFilm";
 
 const HERO_ADDRESS_PLACEHOLDER = "Property address";
 
@@ -81,9 +82,9 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
       <div className="hp-seller-intro">
         <div className="hp-seller-message">
           <p className="hp-seller-kicker">South Florida · Private seller review</p>
-          <h1 id="seller-hero-heading">What could you <em>keep if you sold?</em></h1>
+          <h1 id="seller-hero-heading">Know what you could <em>keep when you sell.</em></h1>
           <p className="hp-seller-promise">
-            I’ll factor in selling costs and your mortgage payoff so you can plan your next move.
+            See your estimated sale price, what you could keep after costs and mortgage payoff, and how to plan your next move.
           </p>
 
           <div className="hp-seller-address" data-sticky-cta-guard>
@@ -117,6 +118,8 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
             </form>
           </div>
 
+          <HomeFlagshipFilm />
+
           <p className="hp-seller-direct">
             Prefer to speak first?{" "}
             <a
@@ -131,14 +134,7 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
         </div>
 
         <figure className="hp-seller-advisor">
-          <picture>
-            <source
-              type="image/webp"
-              srcSet="/images/carlos-miami-river-640.webp 640w, /images/carlos-miami-river-1120.webp 1120w, /images/carlos-miami-river.webp 1920w"
-              sizes="(max-width: 760px) 100vw, 65vw"
-            />
-            <img src={CONTACT.headshotWebp} width="1920" height="1081" alt="Carlos Uzcategui, your South Florida listing advisor" fetchPriority="high" />
-          </picture>
+          <HomeHeroMotion />
           <figcaption>
             <span className="hp-seller-kicker">{figures.yearsLicensed.value} years in South Florida</span>
             <strong>Carlos Uzcategui</strong>
