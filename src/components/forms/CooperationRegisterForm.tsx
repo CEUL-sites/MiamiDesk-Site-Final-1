@@ -132,7 +132,7 @@ const L = {
       "Real estate brokerage services in Florida are provided through United Realty Group. HomesProfessional.com does not imply licensure in any jurisdiction other than the State of Florida.",
     ],
     privacy: [
-      "Controller: [to be confirmed before launch], contact@carlosre.com.",
+      "Controller: United Realty Group, 1200 S Pine Island Rd, Suite 600, Plantation, FL 33324, United States. Privacy contact for this register: contact@carlosre.com.",
       "Purpose: keep the register, match properties with Florida agents and buyers, and contact you about your registration.",
       "Legal basis: your request to register (steps before a possible contract) and the legitimate interest in arranging cooperation. Marketing updates only with the separate optional tick box.",
       "Who receives it: licensed Florida agents and prospective buyers, only the property details and your business contact, and only when an introduction is arranged. HubSpot and Google store the data as service providers, including in the United States.",
@@ -249,7 +249,7 @@ const L = {
       "Los servicios de intermediación inmobiliaria en Florida se prestan a través de United Realty Group. HomesProfessional.com no implica habilitación profesional en ninguna jurisdicción distinta del Estado de Florida.",
     ],
     privacy: [
-      "Responsable: [por confirmar antes del lanzamiento], contact@carlosre.com.",
+      "Responsable: United Realty Group, 1200 S Pine Island Rd, Suite 600, Plantation, FL 33324, Estados Unidos. Contacto de privacidad para este registro: contact@carlosre.com.",
       "Finalidad: mantener el registro, relacionar inmuebles con agentes y compradores de Florida, y contactarle sobre su registro.",
       "Legitimación: su solicitud de registro (medidas precontractuales) y el interés legítimo en organizar la colaboración. Comunicaciones comerciales solo con la casilla opcional.",
       "Destinatarios: agentes con licencia en Florida y compradores potenciales, solo los datos del inmueble y su contacto profesional, y solo cuando se organiza una presentación. HubSpot y Google almacenan los datos como proveedores, también en Estados Unidos.",
