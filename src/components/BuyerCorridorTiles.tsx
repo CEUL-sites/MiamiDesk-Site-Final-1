@@ -69,6 +69,7 @@ const CORRIDORS: readonly Corridor[] = [
 export function BuyerCorridorTiles() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const lastTileRef = useRef<HTMLButtonElement | null>(null);
 
   const close = useCallback(() => {
@@ -86,6 +87,21 @@ export function BuyerCorridorTiles() {
       if (e.key === "Escape") close();
       else if (e.key === "ArrowRight") step(1);
       else if (e.key === "ArrowLeft") step(-1);
+      else if (e.key === "Tab" && dialogRef.current) {
+        // Keep keyboard focus inside the open sheet.
+        const focusable = dialogRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const current = document.activeElement;
+        if (e.shiftKey && (current === first || !dialogRef.current.contains(current))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (current === last || !dialogRef.current.contains(current))) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -153,6 +169,7 @@ export function BuyerCorridorTiles() {
           onClick={close}
         >
           <div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="corridor-sheet-title"
