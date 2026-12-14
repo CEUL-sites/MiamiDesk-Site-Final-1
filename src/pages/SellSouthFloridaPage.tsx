@@ -1,3 +1,4 @@
+import { RanchDeskBadge } from "../components/RanchDeskBadge";
 import { LEAD_MAGNETS } from "../constants";
 import { trackFunnelEvent } from "../lib/analytics";
 import { HouseBotHero } from "../components/housebot/HouseBotHero";
@@ -236,6 +237,7 @@ export default function SellSouthFloridaPage() {
               onClick={() => trackFunnelEvent("net_sheet_download", { source: "sellers_hero" })}>
               <Download size={16} aria-hidden="true" /> Download the Seller's Net Sheet 2026
             </a>
+            <RanchDeskBadge tone="light" />
             <HouseBotHero variant="sellers" tone="light" />
           </div>
         </div>
