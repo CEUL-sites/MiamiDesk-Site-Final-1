@@ -595,7 +595,6 @@ Project agents in `.claude/agents/`, use them for what they own:
 | `/buy` | BuyersPage |
 | `/new-construction` | NewConstructionPage |
 | `/listings` | ListingsPage |
-| `/markets` | MarketsPage |
 | `/market-data` | MarketDataPage |
 | `/journal`, `/journal/:slug` | JournalListPage, JournalPostPage |
 | `/global-desk` | GlobalDeskPage (nav label: "Global Desk"; `/spain-desk` 301s here) |
@@ -612,5 +611,5 @@ Project agents in `.claude/agents/`, use them for what they own:
 | `*` | NotFoundPage (served as a real 404 by netlify.toml) |
 
 Legacy `/sell-south-florida`, `/madrid`, `/madrid-miami`, `/miami-mls-international-desk`,
-`/developers-agencies`, `/market`, `/market/:city`, `/es/madrid` all redirect —
+`/developers-agencies`, `/markets` (retired 2026-12; now `/market-data`), `/market`, `/market/:city`, `/es/madrid` all redirect —
 both in `main.tsx` and `netlify.toml`.

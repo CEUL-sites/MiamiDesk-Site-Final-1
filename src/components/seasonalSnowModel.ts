@@ -33,7 +33,6 @@ const SEASONAL_EXACT_ROUTES = new Set<string>([
   "/agents",
   "/es/agentes",
   "/la-comision-secreta",
-  "/markets",
 ]);
 
 /**

@@ -112,8 +112,8 @@ const ADVISORY_PILLARS = [
       "Statewide internal broker & relocation network",
       "Institutional compliance & transaction governance",
     ],
-    ctaLabel: "Explore Tri-County Markets",
-    ctaHref: "/markets",
+    ctaLabel: "See South Florida Market Data",
+    ctaHref: "/market-data",
   },
   {
     id: "global-desk",

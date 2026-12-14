@@ -23,7 +23,7 @@ const pages = path.join(root, 'src/pages');
 for (const name of fs.readdirSync(pages)) if (/^Sell.*Page\.tsx$/.test(name)) files.push(path.join(pages, name));
 const es = path.join(pages, 'es');
 for (const name of fs.readdirSync(es)) if (/^EsVender.*Page\.tsx$/.test(name) || name === 'EsComprarPage.tsx') files.push(path.join(es, name));
-files.push(path.join(pages, 'MarketsPage.tsx'), path.join(root, 'src/components/CountyExplorer.tsx'));
+files.push(path.join(root, 'src/components/CountyExplorer.tsx'));
 const journal = path.join(root, 'src/content/journal');
 for (const e of fs.readdirSync(journal, { withFileTypes: true })) {
   if (e.isFile() && e.name.endsWith('.md') && !e.name.startsWith('_') && !SERVICE_POSTS.has(e.name)) files.push(path.join(journal, e.name));

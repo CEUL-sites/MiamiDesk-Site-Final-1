@@ -31,7 +31,7 @@
   },
   {
     "from": "/es/madrid",
-    "to": "/markets",
+    "to": "/es/spain-desk",
     "status": 301,
     "force": true
   },
@@ -49,19 +49,31 @@
   },
   {
     "from": "/madrid",
-    "to": "/markets",
+    "to": "/global-desk",
     "status": 301,
     "force": true
   },
   {
     "from": "/market/*",
-    "to": "/markets",
+    "to": "/market-data",
     "status": 301,
     "force": true
   },
   {
     "from": "/market",
-    "to": "/markets",
+    "to": "/market-data",
+    "status": 301,
+    "force": true
+  },
+  {
+    "from": "/markets",
+    "to": "/market-data",
+    "status": 301,
+    "force": true
+  },
+  {
+    "from": "/markets/*",
+    "to": "/market-data",
     "status": 301,
     "force": true
   },
