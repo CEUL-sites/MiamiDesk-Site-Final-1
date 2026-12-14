@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import { CheckCircle2, Loader2, Send, Upload } from "lucide-react";
 import { pushEvent, trackLead } from "../../lib/analytics";
 import { submitWithBackup } from "../../lib/leadNotify";
+import { CONTACT } from "../../constants";
 
 // Global Cooperation Register: one property per submission. Free, no call,
 // no payment and no signed agreement. The submission itself records the fee
@@ -109,6 +110,11 @@ const L = {
     submitting: "Registering...",
     success:
       "Registered. Your property and fee offer are on file with the Miami Global Desk. We review each entry for completeness and authority, and you will receive a copy of the terms you accepted by email.",
+    planTitle: "Miami MLS three-month plan",
+    planBody:
+      "If you would also like Miami MLS placement through United Realty Group, where the property is eligible, plus an AI landing page per property: a minimum of three listings for three months, EUR 1,200 in total, renewable monthly for up to a year.",
+    planBreakdown: "[Breakdown per listing to be confirmed before launch]",
+    planCta: "Ask about the plan on WhatsApp",
     errAuth: "Please confirm your authority and accept the registration terms and privacy notice.",
     errMedia: "Please add a listing link, a photo folder link or at least one photo.",
     errTooMany: "Please choose up to 10 images.",
@@ -221,6 +227,11 @@ const L = {
     submitting: "Registrando...",
     success:
       "Registrado. Su inmueble y su oferta de honorarios constan en el Miami Global Desk. Revisamos cada ficha para comprobar que está completa y que existe autorización, y recibirá por correo una copia de las condiciones que ha aceptado.",
+    planTitle: "Plan MLS de Miami de tres meses",
+    planBody:
+      "Si además desea el alta en el MLS de Miami a través de United Realty Group, cuando el inmueble es elegible, y una página de aterrizaje con IA por inmueble: un mínimo de tres inmuebles durante tres meses, 1.200 EUR en total, renovable mes a mes hasta un año.",
+    planBreakdown: "[Desglose por inmueble por confirmar antes del lanzamiento]",
+    planCta: "Consultar el plan por WhatsApp",
     errAuth: "Confirme su autorización y acepte las condiciones del registro y la información sobre protección de datos.",
     errMedia: "Añada un enlace al anuncio, un enlace a una carpeta de fotos o al menos una fotografía.",
     errTooMany: "Elija un máximo de 10 imágenes.",
@@ -395,6 +406,19 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
       <div className="border border-gold/30 bg-white/[0.04] p-10 text-center" role="status">
         <CheckCircle2 size={40} className="mx-auto text-gold" />
         <p className="mx-auto mt-5 max-w-xl font-serif text-xl leading-relaxed text-white">{t.success}</p>
+        <div className="mx-auto mt-8 max-w-xl border-t border-white/10 pt-6 text-left">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.planTitle}</p>
+          <p className="mt-3 font-sans text-sm leading-relaxed text-white/75">{t.planBody}</p>
+          <p className="mt-2 font-sans text-xs leading-relaxed text-white/50">{t.planBreakdown}</p>
+          <a
+            href={CONTACT.whatsappBrokerSpain}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-block font-sans text-sm text-gold underline underline-offset-4"
+          >
+            {t.planCta}
+          </a>
+        </div>
       </div>
     );
   }
