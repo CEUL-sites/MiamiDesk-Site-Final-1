@@ -150,6 +150,7 @@ export function SellerResearchLibrary() {
   const [inView, setInView] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
   const lastTileRef = useRef<HTMLElement | null>(null);
 
   // Staggered entrance when the grid scrolls into view. Skipped during
@@ -189,6 +190,28 @@ export function SellerResearchLibrary() {
       if (e.key === "Escape") close();
       else if (e.key === "ArrowRight") step(1);
       else if (e.key === "ArrowLeft") step(-1);
+      else if (e.key === "Tab") {
+        // Keep keyboard focus inside the open sheet.
+        const sheet = sheetRef.current;
+        if (!sheet) return;
+        const items = Array.from(
+          sheet.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+        );
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const active = document.activeElement;
+        if (!sheet.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        } else if (e.shiftKey && active === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && active === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -270,11 +293,12 @@ export function SellerResearchLibrary() {
           onClick={close}
         >
           <div
+            ref={sheetRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="guide-sheet-title"
             onClick={(e) => e.stopPropagation()}
-            className="guide-sheet-in relative w-full max-w-lg rounded-t-2xl border border-gold/30 bg-white pb-[calc(20px+env(safe-area-inset-bottom))] shadow-2xl shadow-black/50 sm:rounded-2xl sm:pb-6"
+            className="guide-sheet-in relative max-h-[calc(100dvh-1.5rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-2xl border border-gold/30 bg-white pb-[calc(20px+env(safe-area-inset-bottom))] shadow-2xl shadow-black/50 sm:max-h-[calc(100dvh-2rem)] sm:rounded-2xl sm:pb-6"
           >
             <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-bone sm:hidden" aria-hidden="true" />
             <button
