@@ -116,6 +116,8 @@ test('every contactable form has a category; address-only stage is excluded', ()
   assert.equal(classifyInquiry('agency-partner-intake',{}),'agency_developer');
   assert.equal(classifyInquiry('global-desk-listing',{submitterType:'agency'}),'agency_developer');
   assert.equal(classifyInquiry('spain-seller',{}),'international_owner');
+  assert.equal(classifyInquiry('cooperation-register',{role:'owner'}),'international_owner');
+  assert.equal(classifyInquiry('cooperation-register',{role:'agency'}),'agency_developer');
   assert.equal(classifyInquiry('lead-magnet-download',{}),'guide_request');
   assert.equal(makeJob('seller-valuation-step1',{propertyAddress:'123 Main'},'stage'),null);
   assert.equal(makeJob('unknown',{email:'a@example.com'},'unknown'),null);

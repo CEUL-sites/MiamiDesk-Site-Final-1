@@ -126,6 +126,48 @@ function buildGlobalDeskEmail(useSpanish: boolean): { subject: string; html: str
   };
 }
 
+// Cooperation Register: confirms the entry and restates, in the registrant's
+// language, the terms the form recorded (free, no listing agreement, standing
+// fee offer paid broker to broker, written confirmation before any introduction).
+function buildCooperationRegisterEmail(useSpanish: boolean): { subject: string; html: string } {
+  const P = `font-family: Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.7; color: rgba(11,30,63,0.72);`;
+  const subject = useSpanish
+    ? "Su inmueble consta en el Registro Global de Cooperación"
+    : "Your property is on the Global Cooperation Register";
+  const bodyES = `
+        <h1 style="font-size: 22px; font-weight: 400; line-height: 1.25; margin: 0 0 16px;">Su inmueble consta en el Registro Global de Cooperación.</h1>
+        <p style="${P}">Gracias. Revisamos cada ficha para comprobar que está completa y que existe autorización. Cuando un agente o un comprador de Florida encaje con su inmueble, la presentación y los honorarios se confirmarán por escrito entre agencias antes de presentar a ningún cliente.</p>
+        <p style="${P}">Condiciones que ha aceptado: el registro es gratuito y no crea un contrato de encargo ni una exclusiva. Su oferta de honorarios se paga entre agencias, contra factura, al cierre de la venta, y solo a una agencia con licencia. El registro no incorpora el inmueble al MLS de Miami ni garantiza exposición, consultas ni venta. Puede actualizarlo o retirarlo en cualquier momento escribiendo a <a href="mailto:${CARLOS_EMAIL}" style="color:#B08D57;">${CARLOS_EMAIL}</a>.</p>
+        <p style="${P}">Carlos Uzcategui<br>
+          Florida Licensed Realtor® SL705771 · United Realty Group<br>
+          WhatsApp España +34 646 85 30 78 · EE. UU. +1 954-865-6622<br>
+          Equal Housing Opportunity</p>`;
+  const bodyEN = `
+        <h1 style="font-size: 22px; font-weight: 400; line-height: 1.25; margin: 0 0 16px;">Your property is on the Global Cooperation Register.</h1>
+        <p style="${P}">Thank you. We review each entry for completeness and authority. When a Florida agent or buyer fits your property, the introduction and the fee will be confirmed in writing between brokerages before any client is presented.</p>
+        <p style="${P}">Terms you accepted: registration is free and creates no listing agreement or exclusive. Your fee offer is paid broker to broker, by invoice, at completion of the sale, and only to a licensed brokerage. Registration does not place the property on the Miami MLS and does not guarantee exposure, enquiries or a sale. You can update or withdraw it at any time by writing to <a href="mailto:${CARLOS_EMAIL}" style="color:#B08D57;">${CARLOS_EMAIL}</a>.</p>
+        <p style="${P}">Carlos Uzcategui<br>
+          Florida Licensed Realtor® SL705771 · United Realty Group<br>
+          WhatsApp Spain +34 646 85 30 78 · USA +1 954-865-6622<br>
+          Equal Housing Opportunity</p>`;
+  return {
+    subject,
+    html: `
+      <div style="font-family: Georgia, serif; max-width: 560px; margin: 0 auto; color: #0B1E3F;">
+        <div style="border-bottom: 2px solid #B08D57; padding-bottom: 16px; margin-bottom: 24px;">
+          <p style="font-family: monospace; font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: #B08D57; margin: 0;">Miami Global Desk · HomesProfessional.com</p>
+        </div>
+        ${useSpanish ? bodyES : bodyEN}
+        <div style="border-top: 1px solid #e8e3da; margin-top: 32px; padding-top: 16px;">
+          <p style="font-family: monospace; font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(11,30,63,0.25); margin: 0;">
+            15951 SW 41 St #700, Weston, FL 33331 · ${WHATSAPP_US} · ${CARLOS_EMAIL}
+          </p>
+        </div>
+      </div>
+    `,
+  };
+}
+
 const SPANISH_COUNTRIES = new Set([
   "spain", "venezuela", "colombia", "argentina", "mexico", "peru", "chile",
   "ecuador", "panama", "dominican republic", "cuba", "bolivia", "uruguay",
@@ -335,13 +377,15 @@ export const handler: Handler = async (event: HandlerEvent) => {
   const useSpanish =
     // Both Global Desk forms carry an explicit on-page language choice —
     // trust it rather than guessing from name/country heuristics.
-    formName === "global-desk-listing" || formName === "spain-seller" || formName === "ranch-listing" || gilmarBuyer
+    formName === "global-desk-listing" || formName === "cooperation-register" || formName === "spain-seller" || formName === "ranch-listing" || gilmarBuyer
       ? language === "es"
       : isSpanishContext(country, name);
   const { subject, html } = gilmarBuyer
     ? buildGilmarBuyerEmail(useSpanish, name)
     : formName === "global-desk-listing"
     ? buildGlobalDeskEmail(useSpanish)
+    : formName === "cooperation-register"
+    ? buildCooperationRegisterEmail(useSpanish)
     : formName === "lead-magnet-download"
     ? buildLeadMagnetEmail(guide, name, useSpanish)
     : useSpanish

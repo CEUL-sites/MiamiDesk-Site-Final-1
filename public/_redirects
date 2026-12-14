@@ -233,6 +233,8 @@ https://www.homesprofessional.com/* https://homesprofessional.com/:splat 301!
 /gilmar-spain/ /gilmar-spain 301!
 /spain-mls-listing /spain-mls-listing/index.html 200!
 /spain-mls-listing/ /spain-mls-listing 301!
+/global-desk/cooperation-register /global-desk/cooperation-register/index.html 200!
+/global-desk/cooperation-register/ /global-desk/cooperation-register 301!
 /ranch-and-farmland-sales /ranch-and-farmland-sales/index.html 200!
 /ranch-and-farmland-sales/ /ranch-and-farmland-sales 301!
 /vender-marbella /vender-marbella/index.html 200!
@@ -287,6 +289,8 @@ https://www.homesprofessional.com/* https://homesprofessional.com/:splat 301!
 /es/ /es 301!
 /es/vender /es/vender/index.html 200!
 /es/vender/ /es/vender 301!
+/es/registro-cooperacion /es/registro-cooperacion/index.html 200!
+/es/registro-cooperacion/ /es/registro-cooperacion 301!
 /es/comprar /es/comprar/index.html 200!
 /es/comprar/ /es/comprar 301!
 /es/agentes /es/agentes/index.html 200!

@@ -225,6 +225,7 @@ const FORM_INTENT: Record<string, number> = {
   "spain-seller": 11,
   "ranch-listing": 11,
   "global-desk-listing": 10,
+  "cooperation-register": 9,
   "buyer-mandate": 8,
   "ai-desk-registration": 8,
   "referral-intake": 7,

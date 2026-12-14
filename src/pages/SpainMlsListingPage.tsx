@@ -6,6 +6,7 @@ import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { AgencyPartnerForm } from "../components/forms/AgencyPartnerForm";
+import { CooperationRoutes } from "../components/CooperationRoutes";
 import { CONTACT, LEAD_MAGNETS } from "../constants";
 import { ASSOCIATION_RANK_NOTE } from "../data/figures";
 
@@ -250,6 +251,12 @@ export default function SpainMlsListingPage() {
                 {t.ctaWhatsApp}
               </a>
             </div>
+            <p className="mt-6 font-sans text-sm leading-relaxed text-white/70">
+              {lang === "es" ? "¿Prefiere no llamar? " : "Prefer not to call? "}
+              <a href={lang === "es" ? "/es/registro-cooperacion" : "/global-desk/cooperation-register"} className="text-gold underline-offset-4 hover:underline">
+                {lang === "es" ? "Registre un inmueble gratis en el Registro Global de Cooperación." : "Register a property free on the Global Cooperation Register."}
+              </a>
+            </p>
             <a href={LEAD_MAGNETS.spainActivation.url} download className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold underline-offset-2 hover:text-gold hover:underline">
               <Download size={11} />
               {t.ctaBrief}
@@ -344,6 +351,9 @@ export default function SpainMlsListingPage() {
             <p className="mx-auto mt-5 max-w-2xl font-sans text-sm leading-relaxed text-white/60">{t.commercialBody}</p>
           </div>
         </section>
+
+        {/* ── Three routes ── */}
+        <CooperationRoutes lang={lang} />
 
         {/* ── FAQ ── */}
         <section className="bg-white py-14 md:py-20 px-6">

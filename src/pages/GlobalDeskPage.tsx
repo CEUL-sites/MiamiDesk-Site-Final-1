@@ -16,6 +16,7 @@ import { Navbar } from "../components/Navbar";
 import { HeroVideoBackdrop, type HeroPoster } from "../components/heroes/HeroVideoBackdrop";
 import { JsonLd } from "../components/SEO/JsonLd";
 import { GlobalDeskListingForm } from "../components/forms/GlobalDeskListingForm";
+import { CooperationRoutes, COOPERATION_REGISTER_PATH } from "../components/CooperationRoutes";
 import { AgencyPartnerForm } from "../components/forms/AgencyPartnerForm";
 import { pushEvent } from "../lib/analytics";
 import { HouseBotHero } from "../components/housebot/HouseBotHero";
@@ -357,6 +358,12 @@ export default function GlobalDeskPage() {
                 <a href={lang === "es" ? "/gilmar-spain?lang=es#client-referral" : "/gilmar-spain#client-referral"} className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "florida_agent_spain_referral",cta_location: "hero",language: lang})}>{lang === "es" ? "Soy agente de Florida y mi cliente busca en España" : "Florida agents: Refer a buyer to Spain"}</a>
                 <a href="#how-it-works" className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "explore_activation",cta_location: "hero",language: lang})}>{lang === "es" ? "Cómo funciona" : "How It Works"}</a>
               </div>
+              <p className="mt-4 text-sm leading-relaxed text-white/75">
+                {lang === "es" ? "¿Prefiere no llamar? " : "Prefer not to call? "}
+                <a href={COOPERATION_REGISTER_PATH[lang]} className="text-gold underline-offset-4 hover:underline" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "cooperation_register",cta_location: "hero",language: lang})}>
+                  {lang === "es" ? "Registre un inmueble gratis en el Registro Global de Cooperación." : "Register a property free on the Global Cooperation Register."}
+                </a>
+              </p>
               <p className="global-desk-hero-signature">Carlos Uzcategui <span aria-hidden="true">·</span> United Realty Group</p>
               <div className="mt-4"><RanchDeskBadge lang={lang} tone="light" /></div>
               <HouseBotHero variant="globalDesk" lang={lang} />
@@ -860,6 +867,8 @@ export default function GlobalDeskPage() {
             />
           </div>
         </section>
+
+        <CooperationRoutes lang={lang} />
 
         <section id="listing-request" className="scroll-mt-20 bg-navy-deep px-6 py-16 text-white md:py-24">
           <div className="mx-auto max-w-6xl">
