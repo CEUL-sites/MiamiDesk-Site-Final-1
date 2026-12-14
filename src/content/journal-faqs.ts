@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'weston-home-valuation-cma-net-proceeds-2027': [
+    {
+      q: 'What is the median home price in Weston, FL entering 2027?',
+      a: 'In the MIAMI REALTORS® Q3 2026 Broward city report, Weston single-family homes recorded a $900,000 median sale price (-0.6% year over year), a $1,104,237 average, 4.1 months of supply, 46 median days to contract and 94.0% of original list price received. Weston townhouses and condos recorded a $444,500 median (+20.1%) with 8.3 months of supply and 43 median days to contract.',
+    },
+    {
+      q: 'Why is an online estimate often wrong for a Weston home?',
+      a: 'Automated estimates average price per square foot across Weston neighborhoods that buyers treat as separate markets. They rarely capture lake, golf or preserve exposure, guard-gated versus non-gated communities and HOA terms, public school assignment, or roof age and wind mitigation, which change the buyer\'s insurance cost. A Comparative Market Analysis prices the individual home from adjusted closed sales.',
+    },
+    {
+      q: 'What closing costs does a Weston seller pay?',
+      a: "Weston is in Broward County, where the seller customarily pays Florida deed documentary stamps at $0.70 per $100 under Fla. Stat. § 201.02, which is $6,300 on a $900,000 sale. By Broward custom the buyer usually pays the owner's title insurance policy. The seller also pays the mortgage payoff, prorated property taxes, HOA or condo estoppel fees and brokerage compensation as agreed in writing.",
+    },
+    {
+      q: 'Can I keep my homestead savings if I sell in Weston and buy again in Florida?',
+      a: 'Through Florida homestead portability, an owner who establishes a new Florida homestead may carry the lesser of $500,000 or the difference between the prior home\'s just value and assessed value, scaled down when the new home is worth less. County property appraisers state that Amendment 3 does not change portability. Confirm eligibility and filing with the property appraiser and a tax professional.',
+    },
+  ],
   'coral-springs-home-valuation-cma-net-proceeds-2027': [
     {
       q: 'What Are Coral Springs Home and Condo Prices Entering 2027?',
