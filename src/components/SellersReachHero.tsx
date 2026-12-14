@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { trackFunnelEvent } from "../lib/analytics";
 import { RanchDeskBadge } from "./RanchDeskBadge";
 import "./sellers-reach-hero.css";
@@ -20,6 +20,9 @@ export function SellersReachHero() {
               Get my seller review <ArrowRight size={19} aria-hidden="true" />
             </a>
             <p>Private. No listing commitment.</p>
+            <a className="seller-films-cta" href="#post-occupancy-video">
+              <Play size={15} aria-hidden="true" /> See how selling before you move works
+            </a>
           </div>
           <div style={{ marginTop: 20 }}>
             <RanchDeskBadge tone="light" />
