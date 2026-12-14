@@ -196,7 +196,7 @@ export function SellerResearchLibrary() {
         if (!sheet) return;
         const items = Array.from(
           sheet.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
-        );
+        ) as HTMLElement[];
         if (items.length === 0) return;
         const first = items[0];
         const last = items[items.length - 1];
