@@ -407,6 +407,10 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   ],
   'sell-and-buy-house-same-time-florida-2026': [
     {
+      q: 'How do I sell my house and buy a new one at the same time in Florida?',
+      a: 'Start by getting pre-approved for the next purchase both with the current home still owned and with it sold, and estimate the net proceeds the sale will release. Then choose a structure: sell first and negotiate an extended closing or a post-closing occupancy, buy first with a bridge loan or a HELOC, or make the purchase contingent on the sale. List the current home with the closing terms you need already decided, write the purchase contract to the same timeline, and close in sequence so the sale proceeds fund the purchase or repay the bridge financing.',
+    },
+    {
       q: 'What Florida taxes apply to a bridge loan or a HELOC?',
       a: 'Two state taxes apply when a mortgage is recorded in Florida. Documentary stamp tax under section 201.08 is 35 cents on each $100 of the debt, and the nonrecurring intangible tax under section 199.133 is 2 mills per dollar. On a $500,000 closed-end bridge loan that is $1,750 plus $1,000, or $2,750, before lender fees. A line of credit is handled differently: intangible tax is paid on the maximum line at recording, while documentary stamp tax is paid on the initial debt and then on each advance. Your lender\'s closing disclosure shows the exact charges.',
     },
