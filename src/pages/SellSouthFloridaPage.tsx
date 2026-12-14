@@ -3,10 +3,9 @@ import { LEAD_MAGNETS } from "../constants";
 import { trackFunnelEvent } from "../lib/analytics";
 import { HouseBotHero } from "../components/housebot/HouseBotHero";
 import { SellerVideoExplainers } from "../components/SellerVideoExplainers";
-import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { JsonLd } from "../components/SEO/JsonLd";
-import { ArrowUpRight, BadgeCheck, Download } from "lucide-react";
+import { BadgeCheck, Download } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
@@ -19,97 +18,10 @@ import { UrgCorporateShowcase } from "../components/UrgCorporateShowcase";
 import { Testimonials } from "../components/Testimonials";
 import { FAQ } from "../components/FAQ";
 import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
+import { SellerResearchLibrary } from "../components/SellerResearchLibrary";
 
-const SELLER_GUIDES = [
-  {
-    href: "/journal/seller-closing-costs-south-florida-2026",
-    category: "tax",
-    tag: "Net Proceeds Strategy",
-    title: "What Does It Cost to Sell a Home in South Florida — A Guide to Net Proceeds",
-    takeaway: "Documentary stamp taxes, title fees, and settlement prorations explained.",
-  },
-  {
-    href: "/journal/hoa-impact-home-sale-south-florida-2026",
-    category: "market",
-    tag: "Condo & HOA Advisory",
-    title: "HOA Financials and Your Home's Sale Price — What South Florida Sellers Need to Know",
-    takeaway: "How reserve studies, milestone inspections, and estoppels impact buyer lending.",
-  },
-  {
-    href: "/journal/when-to-list-south-florida-home-2026",
-    category: "market",
-    tag: "Market Analysis",
-    title: "When to List Your South Florida Home — Timing, Pricing, and the Cost of Waiting",
-    takeaway: "Seasonal inventory shifts, winter migration windows, and launch timing.",
-  },
-  {
-    href: "/journal/florida-homestead-portability-benefits-2026",
-    category: "tax",
-    tag: "Tax Strategy",
-    title: "Florida Homestead & Save Our Homes Portability — What Owners Must Understand",
-    takeaway: "Transferring accumulated tax assessment savings when upgrading or downsizing.",
-  },
-  {
-    href: "/journal/home-sale-capital-gains-exclusion-500k-2026",
-    category: "tax",
-    tag: "Capital Gains",
-    title: "The $250,000 / $500,000 Capital Gains Exclusion for Primary Residences",
-    takeaway: "IRS Section 121 rules, ownership timelines, and documentation standards.",
-  },
-  {
-    href: "/journal/1031-exchange-south-florida-investment-property-2026",
-    category: "tax",
-    tag: "Portfolio Exit",
-    title: "The 1031 Exchange — Deferring Capital Gains on South Florida Investment Sales",
-    takeaway: "45-day identification and 180-day closing rules for replacement assets.",
-  },
-  {
-    href: "/journal/sell-and-buy-house-same-time-florida-2026",
-    category: "market",
-    tag: "Transition Strategy",
-    title: "How to Sell and Buy a House at the Same Time in Florida",
-    takeaway: "Sequencing contingencies, post-occupancy terms, and Homestead portability without double-moving.",
-  },
-  {
-    href: "/journal/private-listing-vs-mls-south-florida-sellers-2026",
-    category: "market",
-    tag: "MLS Distribution",
-    title: "Private Listing vs. Full MLS Exposure in South Florida",
-    takeaway: "Why cooperating buyer-agent discovery drives competitive offers and verified pricing.",
-  },
-  {
-    href: "/journal/selling-florida-condo-special-assessment-2026",
-    category: "market",
-    tag: "Condo & HOA Advisory",
-    title: "Selling a Florida Condo With a Special Assessment",
-    takeaway: "Structuring payoff credits, reserve disclosures, and lender-ready association documents.",
-  },
-  {
-    href: "/journal/firpta-withholding-foreign-seller-south-florida-2026",
-    category: "tax",
-    tag: "International Sellers",
-    title: "FIRPTA Withholding for Foreign Sellers in South Florida",
-    takeaway: "15% withholding rules, ITIN preparation, and Form 8288-B certificate timelines.",
-  },
-  {
-    href: "/journal/florida-flood-disclosure-home-sellers-2026",
-    category: "tax",
-    tag: "Disclosure & Compliance",
-    title: "Florida Flood Disclosure Requirements for Home Sellers",
-    takeaway: "Statutory flood-history forms, insurance claims verification, and contract risk control.",
-  },
-  {
-    href: "/journal/how-to-price-single-family-home-broward-county-2026",
-    category: "market",
-    tag: "Pricing Strategy",
-    title: "How to Price a Single-Family Home in Broward County",
-    takeaway: "Reading closed comparables, active competition bands, and insurability before launch.",
-  },
-] as const;
 
 export default function SellSouthFloridaPage() {
-  const [guideFilter, setGuideFilter] = useState<"all" | "tax" | "market">("all");
-
   return (
     <>
       <Helmet>
@@ -260,74 +172,8 @@ export default function SellSouthFloridaPage() {
         {/* Section 6: Seller FAQ, Research Library & Confidential Intake */}
         <FAQ />
 
-        {/* Interactive Seller Research Library */}
-        <section className="bg-ivory py-12 md:py-20 border-t border-hairline" aria-labelledby="research-library-heading">
-          <div className="mx-auto max-w-7xl px-6">
-            <div className="flex flex-col justify-between gap-4 mb-8 md:flex-row md:items-end">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink font-semibold">
-                  Seller Research &amp; Advisory
-                </p>
-                <h2 id="research-library-heading" className="mt-2 font-serif text-2xl text-navy-deep sm:text-3xl md:text-4xl">
-                  Critical Financial &amp; Legal Guides Before You List
-                </h2>
-              </div>
-
-              <div className="inline-flex rounded-lg border border-bone bg-white p-1" role="group" aria-label="Filter guides">
-                {[
-                  { id: "all", label: "All Briefings" },
-                  { id: "tax", label: "Proceeds & Tax" },
-                  { id: "market", label: "HOA & Timing" },
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setGuideFilter(tab.id as "all" | "tax" | "market")}
-                    className={`rounded-md px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.14em] transition-all ${
-                      guideFilter === tab.id
-                        ? "bg-navy-deep text-gold font-bold"
-                        : "text-navy/70 hover:text-navy-deep"
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {SELLER_GUIDES.map((guide) => {
-                const visible = guideFilter === "all" || guide.category === guideFilter;
-                return (
-                  <a
-                    key={guide.href}
-                    href={guide.href}
-                    hidden={!visible}
-                    className="group flex flex-col justify-between rounded-xl border border-bone bg-white p-5 transition-all duration-300 hover:border-gold hover:shadow-md"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="rounded bg-ivory px-2.5 py-1 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink font-semibold">
-                          {guide.tag}
-                        </span>
-                        <ArrowUpRight size={15} className="text-navy/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold-ink" />
-                      </div>
-                      <h3 className="mt-3 font-serif text-lg leading-snug text-navy-deep group-hover:text-gold-ink transition-colors">
-                        {guide.title}
-                      </h3>
-                      <p className="mt-2 font-sans text-xs leading-relaxed text-navy/70">
-                        {guide.takeaway}
-                      </p>
-                    </div>
-                    <p className="mt-4 font-mono text-xs uppercase tracking-[0.14em] text-navy font-semibold">
-                      Open Briefing →
-                    </p>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+        {/* Seller Research Library — compact topic tiles that open a briefing sheet */}
+        <SellerResearchLibrary />
 
         <Footer />
         <MobileStickyCTA />
