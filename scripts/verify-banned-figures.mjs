@@ -35,15 +35,31 @@ async function walk(path) {
   return out;
 }
 
+// The association volume figure is allowed in one place only: the paid access
+// card that presents the Miami and South Florida REALTORS® network, once per
+// language, attributed to the association's members (Carlos's decision, Dec 14 2026).
+const VOLUME_RULE = BANNED[0];
+const VOLUME_ALLOW = { file: join("src", "components", "CooperationRoutes.tsx"), max: 2, mustMatch: /association members|miembros de la asociaci/i };
+const volumeHits = [];
+
 const files = (await Promise.all(ROOTS.map(walk))).flat();
 const failures = [];
 for (const file of files) {
   const lines = (await readFile(file, "utf8")).split("\n");
   lines.forEach((line, i) => {
-    for (const { re, why } of BANNED) {
-      if (re.test(line)) failures.push(`${file}:${i + 1} — ${why}\n    ${line.trim().slice(0, 140)}`);
+    for (const rule of BANNED) {
+      if (!rule.re.test(line)) continue;
+      if (rule === VOLUME_RULE && file === VOLUME_ALLOW.file && VOLUME_ALLOW.mustMatch.test(line)) {
+        volumeHits.push(`${file}:${i + 1}`);
+        continue;
+      }
+      failures.push(`${file}:${i + 1} — ${rule.why}\n    ${line.trim().slice(0, 140)}`);
     }
   });
+}
+
+if (volumeHits.length > VOLUME_ALLOW.max) {
+  failures.push(`association volume figure appears ${volumeHits.length} times in ${VOLUME_ALLOW.file}; at most ${VOLUME_ALLOW.max} (once per language)`);
 }
 
 if (failures.length) {
