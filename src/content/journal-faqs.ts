@@ -27,6 +27,24 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
       a: "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Coral Springs' $705,000 single-family median inside conforming underwriting at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026). Sellers also navigate Citizens' 2026 Broward HO-3 rate relief (-12.6% average) alongside the January 1, 2027 flood coverage mandate, the December 31, 2026 Amendment 3 and condo SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and March 1, 2027 Form DR-501 homestead portability filing.",
     },
   ],
+  'sell-vacant-house-weston-south-florida-2026': [
+    {
+      q: 'Can I sell a vacant house in Weston, FL?',
+      a: 'Yes. A vacant house sells like any other, but the owner should settle four things before listing: whether the insurance policy still covers an empty home, what the move does to the homestead exemption, the monthly carrying cost, and how the empty rooms will be presented. In Q3 2026, Weston single-family homes took a median of 46 days to go under contract, according to Florida REALTORS®.',
+    },
+    {
+      q: 'Does homeowners insurance cover a vacant house in Florida?',
+      a: 'It depends on the policy. Many homeowner policies contain a vacancy or unoccupancy clause that limits coverage for certain losses once a home has been empty for a period the policy sets. Read the clause in your own policy and ask your insurer or licensed agent, in writing, whether a vacancy endorsement or a separate policy is needed while the home is for sale.',
+    },
+    {
+      q: 'Do I lose my Florida homestead exemption if I move out before selling?',
+      a: 'Homestead status is set on January 1. Under section 196.031 of the Florida Statutes, an owner who held title and made the home a permanent residence on January 1 is entitled to that year\'s exemption, so moving out during the year generally does not remove it. If the home is no longer the permanent residence on the next January 1, the exemption does not continue, and the owner should notify the property appraiser.',
+    },
+    {
+      q: 'Is it better to sell a house vacant or furnished in South Florida?',
+      a: 'Furnished or staged rooms usually photograph larger and help buyers judge scale; virtual staging, clearly labelled, is an alternative. An empty home in good condition suits renovation buyers and investors. Whichever you choose, keep power and air conditioning on, the pool clean and the yard maintained so the home shows as cared for.',
+    },
+  ],
   'florida-open-expired-permits-home-sellers-2026': [
     {
       q: 'Can I sell my Florida house with an open or expired permit?',
@@ -245,15 +263,19 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   ],
   'palm-beach-county-real-estate-market-2026-2027-guide': [
     {
+      q: 'Is Palm Beach County a buyer\'s or seller\'s market in 2026?',
+      a: 'It depends on the property type. In October 2026, Palm Beach County single-family homes had 3.9 months of supply and a median 37 days to contract, which favors sellers, while condos and townhouses had 7.1 months of supply, which gives buyers more choice. Source: Florida REALTORS® October 2026 Palm Beach County reports.',
+    },
+    {
       q: 'What are Palm Beach County median home and condo prices entering 2027?',
-      a: 'In MIAMI REALTORS® October 2026 county reports, Palm Beach County single-family homes posted a $682,500 median sale price (+6.1% year-over-year) with 3.9 months of supply and 37 median days to contract, while condos and townhouses posted a $300,000 median (-4.8% YoY) with 7.1 months of supply.',
+      a: 'In Florida REALTORS® October 2026 county reports, Palm Beach County single-family homes posted a $682,500 median sale price (+6.1% year-over-year) with 3.9 months of supply and 37 median days to contract, while condos and townhouses posted a $300,000 median (-4.8% YoY) with 7.1 months of supply.',
     },
     {
       q: 'How do Boca Raton, Delray Beach, Jupiter, and West Palm Beach compare?',
-      a: 'In Q2 2026 official city reports, single-family medians stood at $1,300,000 in Boca Raton (3.9 months supply), $1,099,900 in Jupiter (3.0 months), $800,000 in Delray Beach (4.1 months), and $651,000 in West Palm Beach (4.8 months), while condo medians ranged from $364,500 in West Palm Beach to $578,000 in Boca Raton.',
+      a: 'In Florida REALTORS® Q3 2026 city reports, single-family medians stood at $1,410,000 in Boca Raton (3.4 months supply), $925,000 in Jupiter (2.8 months), $760,000 in Delray Beach (4.7 months), and $599,500 in West Palm Beach (4.1 months), while condo medians ranged from $316,000 in West Palm Beach to $569,000 in Boca Raton.',
     },
     {
-      q: 'Why is Palm Beach County more insulated from 7.21% mortgage rates than other markets?',
+      q: 'Why is Palm Beach County more insulated from 7%-plus mortgage rates than other markets?',
       a: 'In October 2026, all-cash buyers accounted for 45.9% of Palm Beach County single-family closings and 59.7% of condo closings. Combined with the 2027 conforming loan limit increasing to $855,400 on January 1, 2027, high cash liquidity supports well-priced single-family homes and reserve-compliant condos.',
     },
     {

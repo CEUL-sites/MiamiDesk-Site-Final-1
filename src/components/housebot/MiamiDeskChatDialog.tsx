@@ -6,7 +6,7 @@ import { X } from "lucide-react";
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { closeMiamiDeskChat, subscribeMiamiDeskChat } from "../../lib/miamiDeskChat";
-import { COMPLIANCE_FOOTER, UI_COPY, langForPath } from "./houseBotModel";
+import { COMPLIANCE_FOOTER, HOUSEBOT_ASSETS, UI_COPY, langForPath } from "./houseBotModel";
 
 const AiPanel = lazy(() => import("../IntelligenceDesk").then((m) => ({ default: m.AiPanel })));
 
@@ -61,13 +61,16 @@ export function MiamiDeskChatDialog() {
       className="fixed inset-x-2 bottom-[calc(8px+env(safe-area-inset-bottom)+var(--cookie-banner-h,0px))] z-[60] flex max-h-[calc(85vh-var(--cookie-banner-h,0px))] flex-col overflow-hidden border border-gold/25 bg-navy-deep text-white shadow-2xl shadow-black/60 sm:inset-x-auto sm:right-6 sm:bottom-[calc(24px+var(--cookie-banner-h,0px))] sm:w-[450px]"
     >
       <div className="flex items-start justify-between gap-3 border-b border-white/10 bg-navy/60 px-5 py-3.5">
-        <div>
-          <p id="miami-desk-dialog-title" className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-            {ui.chatTitle}
-          </p>
-          <p className="mt-1 font-mono text-xs uppercase leading-snug tracking-[0.08em] text-white/65">
-            {ui.aiDisclosure} {COMPLIANCE_FOOTER}
-          </p>
+        <div className="flex min-w-0 items-center gap-2.5">
+          <img src={HOUSEBOT_ASSETS.poster} alt="" width="42" height="42" className="h-[42px] w-[42px] shrink-0 object-contain" />
+          <div className="min-w-0">
+            <p id="miami-desk-dialog-title" className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+              {ui.chatTitle}
+            </p>
+            <p className="mt-1 font-mono text-xs uppercase leading-snug tracking-[0.08em] text-white/65">
+              {ui.aiDisclosure} {COMPLIANCE_FOOTER}
+            </p>
+          </div>
         </div>
         <button
           type="button"

@@ -29,7 +29,7 @@ If probate is required, the timeline depends on the estate's complexity and the 
 
 ## Step Two: Stabilize the Property
 
-A vacant South Florida home is not a neutral asset — it is an exposed one. While ownership is being resolved:
+A vacant South Florida home is not a neutral asset — it is an exposed one. Our [guide to selling a vacant house in South Florida](/journal/sell-vacant-house-weston-south-florida-2026) covers insurance, homestead and carrying costs in more detail. While ownership is being resolved:
 
 - **Keep insurance active and disclose the vacancy.** Many homeowner policies restrict coverage on homes vacant beyond a set period. An insurance agent can advise whether a vacant-property endorsement is needed — especially during hurricane season.
 - **Maintain the exterior.** Overgrown landscaping invites code enforcement attention and signals an unattended property.

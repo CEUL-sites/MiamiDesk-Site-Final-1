@@ -268,7 +268,11 @@ export const handler: Handler = async (event: HandlerEvent) => {
   return {
     statusCode: 200,
     headers: corsHeaders,
-    body: JSON.stringify({ success: true, alerted, tier: scored.tier, score: scored.score, results }),
+    body: JSON.stringify({
+      success: true,
+      accepted: alerted || results.sheets === "ok" || ["queued", "synced"].includes(results.hubspot),
+      alerted, tier: scored.tier, score: scored.score, results,
+    }),
   };
 };
 

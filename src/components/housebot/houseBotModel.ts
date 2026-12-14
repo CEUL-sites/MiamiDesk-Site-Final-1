@@ -21,12 +21,12 @@ export type HouseBotVariant =
 export type HouseBotLang = "en" | "es";
 
 export const HOUSEBOT_ASSETS = {
-  glb: "/3d/housebot.glb",
-  poster: "/3d/housebot-poster.webp",
-  /** Idle loop rendered from the GLB (144px, ~80 KB) — phones / no-WebGL. */
-  idle2D: "/3d/housebot-idle.webp",
-  /** Greet wave rendered from the GLB (~40 KB, plays once). */
-  greet2D: "/3d/housebot-greet.webp",
+  glb: "/3d/housebot-wood-v1.glb",
+  poster: "/3d/housebot-wood-poster-v1.webp",
+  /** Idle loop rendered from the GLB — phones / no-WebGL. */
+  idle2D: "/3d/housebot-wood-idle-v1.webp",
+  /** Greet wave rendered from the GLB (plays once). */
+  greet2D: "/3d/housebot-wood-greet-v1.webp",
   /** Self-hosted Draco decoder (copied from three/examples/jsm/libs/draco/gltf). */
   draco: "/draco/gltf/",
 } as const;

@@ -8,7 +8,7 @@ export const CHAT_COPY = {
   en: {
     opening:
       "Welcome. Tell me what brings you here — a South Florida sale, a purchase, a cross-border inquiry, or an agent referral — and I'll gather the right details so Carlos can respond with strategy, not a questionnaire.",
-    placeholderFirst: "Ask anything about South Florida…",
+    placeholderFirst: "What are you looking to do?",
     placeholderNext: "Continue the conversation…",
     inputLabel: "Ask the Miami Desk a question",
     send: "Send question",
