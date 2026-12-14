@@ -69,7 +69,7 @@ export function classifyRouteContext(pathname: string): {
     clean === "/es/gracias/agente"
   ) {
     business_division = "agents_recruiting";
-  } else if (clean === "/listings" || clean === "/markets" || clean === "/market-data") {
+  } else if (clean === "/listings" || clean === "/market-data") {
     business_division = "listings_markets";
   }
 

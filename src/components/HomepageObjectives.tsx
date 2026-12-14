@@ -55,7 +55,7 @@ const OBJECTIVES = [
     quickLinks: [
       { label: "Search Live MLS →", to: "/listings" },
       { label: "New Construction →", to: "/new-construction" },
-      { label: "South Florida Markets →", to: "/markets" },
+      { label: "South Florida Market Data →", to: "/market-data" },
     ],
   },
   {

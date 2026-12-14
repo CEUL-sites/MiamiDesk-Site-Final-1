@@ -48,7 +48,6 @@ const NewConstructionPage = lazy(() => import('./pages/NewConstructionPage'));
 const ContactPage        = lazy(() => import('./pages/ContactPage'));
 const ListingsPage       = lazy(() => import('./pages/ListingsPage'));
 const AboutPage          = lazy(() => import('./pages/AboutPage'));
-const MarketsPage        = lazy(() => import('./pages/MarketsPage'));
 const PrivacyPage        = lazy(() => import('./pages/PrivacyPage'));
 const TermsPage          = lazy(() => import('./pages/TermsPage'));
 const SellerThanksPage   = lazy(() => import('./pages/thanks/SellerThanksPage'));
@@ -134,7 +133,7 @@ if (rootElement) {
                 <Route path="/miami-mls-international-desk"  element={<Navigate to="/global-desk" replace />} />
                 <Route path="/developers-agencies"           element={<Navigate to="/global-desk" replace />} />
                 {/* Legacy routes — redirect to new canonical URLs */}
-                <Route path="/madrid"             element={<Navigate to="/markets" replace />} />
+                <Route path="/madrid"             element={<Navigate to="/global-desk" replace />} />
                 {/* Active routes */}
                 <Route path="/spain-desk"         element={<Navigate to="/global-desk" replace />} />
                 <Route path="/home-value"         element={<HomeValuePage />} />
@@ -148,10 +147,10 @@ if (rootElement) {
                 <Route path="/reviews"                   element={<ReviewsPage />} />
                 <Route path="/leave-a-review"            element={<LeaveReviewPage />} />
                 <Route path="/la-comision-secreta"       element={<LaComisionSecretaPage />} />
-                <Route path="/markets"            element={<MarketsPage />} />
+                <Route path="/markets"            element={<Navigate to="/market-data" replace />} />
                 <Route path="/market-data"       element={<MarketDataPage />} />
-                <Route path="/market"             element={<Navigate to="/markets" replace />} />
-                <Route path="/market/:city"       element={<Navigate to="/markets" replace />} />
+                <Route path="/market"             element={<Navigate to="/market-data" replace />} />
+                <Route path="/market/:city"       element={<Navigate to="/market-data" replace />} />
                 <Route path="/privacy"            element={<PrivacyPage />} />
                 <Route path="/terms"              element={<TermsPage />} />
                 <Route path="/thanks/seller"      element={<SellerThanksPage />} />
@@ -171,7 +170,7 @@ if (rootElement) {
                 <Route path="/es/vender-brickell"     element={<EsVenderBrickellPage />} />
                 <Route path="/es/vender-coral-gables" element={<EsVenderCoralGablesPage />} />
                 <Route path="/es/vender-weston"       element={<EsVenderWestonPage />} />
-                <Route path="/es/madrid"          element={<Navigate to="/markets" replace />} />
+                <Route path="/es/madrid"          element={<Navigate to="/es/spain-desk" replace />} />
 <Route path="*"                   element={<NotFoundPage />} />
               </Routes>
   );

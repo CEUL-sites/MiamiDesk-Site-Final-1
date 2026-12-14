@@ -10,7 +10,6 @@ const NAVIGATION_ES: FooterLink[] = [
   { name: "Vender",      href: "/es/vender" },
   { name: "Valoración",  href: "/home-value" },
   { name: "Comprar",     href: "/es/comprar" },
-  { name: "Mercados",    href: "/markets" },
   { name: "Agentes",     href: "/es/agentes" },
   { name: "Global Desk", href: "/global-desk" },
   { name: "Journal",     href: "/journal" },
@@ -88,7 +87,7 @@ const COPY = {
     spainFramework: "Spain → Miami MLS Listing Framework →",
     directoryHeading: "South Florida Seller Market Directory",
     directoryBody: "Seller representation across the Miami and South Florida REALTORS® footprint — Miami-Dade, Broward, Palm Beach, St. Lucie, and Martin counties.",
-    allMarkets: "All Regional Market Intelligence →",
+    allMarkets: "South Florida Market Data →",
     sellIn: "Sell in",
     disclaimerAffiliation: "Carlos Uzcategui is a REALTOR® and a Florida real estate licensee (SL705771) affiliated with United Realty Group. International and Spain-related services are provided through referral relationships, local professional partners, and applicable written agreements where available. Listing exposure, syndication, referral compensation, and platform distribution are subject to MLS rules, brokerage approval, property eligibility, and partner availability.",
     disclaimerMark: "REALTOR® is a registered collective membership mark identifying a real estate professional who is a member of the National Association of REALTORS® and subscribes to its Code of Ethics. Live MLS data is deemed reliable but not guaranteed and is subject to change without notice.",
@@ -136,7 +135,7 @@ const COPY = {
     spainFramework: "Marco de distribución España → Miami →",
     directoryHeading: "Directorio de mercados para vendedores en el sur de Florida",
     directoryBody: "Representación de vendedores en el ámbito de Miami and South Florida REALTORS®: condados de Miami-Dade, Broward, Palm Beach, St. Lucie y Martin.",
-    allMarkets: "Todos los análisis de mercados regionales →",
+    allMarkets: "Datos del mercado del sur de Florida →",
     sellIn: "Vender en",
     disclaimerAffiliation: "Carlos Uzcategui es REALTOR® y titular de la licencia inmobiliaria de Florida SL705771, afiliado a United Realty Group. Los servicios internacionales y los relacionados con España se prestan mediante relaciones de referido, colaboradores profesionales locales y los acuerdos escritos aplicables, cuando existan. La exposición del listado, la sindicación, la compensación por referido y la distribución en plataformas están sujetas a las normas del MLS, la aprobación de la correduría, la elegibilidad del inmueble y la disponibilidad de los colaboradores.",
     disclaimerMark: "REALTOR® es una marca colectiva de afiliación registrada que identifica a un profesional inmobiliario miembro de la National Association of REALTORS® que suscribe su Código Ético. Los datos del MLS en directo se consideran fiables, pero no están garantizados y pueden cambiar sin previo aviso.",
@@ -369,7 +368,7 @@ export function Footer() {
               </p>
             </div>
             <a
-              href="/markets"
+              href="/market-data"
               className="inline-flex items-center font-mono text-xs uppercase tracking-[0.12em] text-gold hover:text-gold-soft transition-colors whitespace-nowrap"
             >
               {t.allMarkets}

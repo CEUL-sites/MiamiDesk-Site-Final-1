@@ -123,7 +123,6 @@ export const NAVIGATION = [
   { name: "Sellers",      href: "/sell" },
   { name: "Home Value",   href: "/home-value" },
   { name: "Buyers",       href: "/buy" },
-  { name: "Markets",      href: "/markets" },
   { name: "Agents",       href: "/agents" },
   { name: "Global Desk",  href: "/global-desk" },
   { name: "Journal",      href: "/journal" },

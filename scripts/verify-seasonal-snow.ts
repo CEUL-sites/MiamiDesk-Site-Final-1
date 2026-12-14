@@ -33,7 +33,6 @@ for (const activeRoute of [
   "/agents",
   "/es/agentes",
   "/la-comision-secreta",
-  "/markets",
 ]) {
   assert.equal(
     isSeasonalSnowRoute(activeRoute),

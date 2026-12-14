@@ -56,7 +56,7 @@ Released **November 24, 2026**, the FHFA **Q3 2026** all-transactions House Pric
 - **Annual County Series (1975–2025):** Broward (`ATNHPIUS12011A`) compounded **9.77x (+877.32%)** vs. Palm Beach (`ATNHPIUS12099A`, **10.48x**) and Miami-Dade (`ATNHPIUS12086A`, **16.76x**).
 - **Regional 50-Year Baseline (1975 Q4–2026 Q2):** Greater Miami (`ATNHPIUS33124Q`) compounded **18.07x (+1,706.92%, 5.90% CAGR)** vs. Florida (`FLSTHPI`, **12.12x**) and U.S. (`USSTHPI`, **11.55x**).
 
-Explore historical series on [South Florida market data](/market-data) and [regional markets](/markets).
+Explore historical series on our [South Florida market data](/market-data) page.
 
 ## Four 2026–2027 Cutoffs Governing Broward Closings
 

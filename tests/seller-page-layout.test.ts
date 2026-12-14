@@ -7,7 +7,6 @@ const pagePaths = [
   "src/pages/SellSouthFloridaPage.tsx",
   "src/pages/HomeValuePage.tsx",
   "src/pages/BuyersPage.tsx",
-  "src/pages/MarketsPage.tsx",
 ] as const;
 
 test("seller entry pages omit the retired three-pillar module", async () => {
@@ -53,14 +52,6 @@ test("buyers page renders visible FaqAccordion matching FAQPage schema and omits
   assert.doesNotMatch(page, /WhatsApp · Spain Line/);
   const schemaOrg = await readFile("src/components/SEO/SchemaOrg.tsx", "utf8");
   assert.doesNotMatch(schemaOrg, /buyer-agent outreach/i);
-});
-
-test("markets page renders CountyExplorer, visible FaqAccordion matching FAQPage schema, and omits raw YouTube iframe", async () => {
-  const page = await readFile("src/pages/MarketsPage.tsx", "utf8");
-  assert.match(page, /<CountyExplorer/);
-  assert.match(page, /<FaqAccordion faqs=\{MARKETS_FAQS\}/);
-  assert.doesNotMatch(page, /youtube\.com\/embed/);
-  assert.doesNotMatch(page, /const PILLARS =/);
 });
 
 test("agents page renders visible FaqAccordion matching FAQPage schema, 2-tab intake desk, and omits RevealText truncation", async () => {
@@ -167,8 +158,12 @@ test("the seller campaign has one review form directly after the personal hero a
   assert.ok(page.indexOf('id="contact"') < page.indexOf("<SellerVideoExplainers />"));
   assert.match(hero, /href="#contact"/);
   assert.match(hero, /seller-entry__primary seller-reach-primary/, "keep CookieBanner’s desktop CTA visibility observer");
-  assert.match(hero, /carlos-miami-river\.webp/);
-  assert.doesNotMatch(hero, /<HeroVideoBackdrop|<HouseBotHero|role="tab"/);
+  assert.match(hero, /carlos-headshot-320\.webp/);
+  assert.match(hero, /<LazyVideo src=\{media.src\} poster=\{media.poster\} idle/);
+  assert.match(hero, /prefers-reduced-motion/);
+  assert.match(hero, /Pause background video/);
+  assert.match(hero, /href="#post-occupancy-video"/);
+  assert.doesNotMatch(hero, /<HouseBotHero|role="tab"/);
   assert.match(page, /id="selling-system"><SellerSellingSystem/);
   assert.match(form, /"Not sure yet", "Under \$500K"/);
 });

@@ -17,10 +17,10 @@ import {
 type NavItem = { name: string; href: string };
 
 const NAV_ITEMS: NavItem[] = [
+  { name: "Home",        href: "/" },
   { name: "Sellers",     href: "/sell" },
   { name: "Home Value",  href: "/home-value" },
   { name: "Buyers",      href: "/buy" },
-  { name: "Markets",     href: "/markets" },
   { name: "Agents",      href: "/agents" },
   { name: "Global Desk", href: "/global-desk" },
   { name: "Journal",     href: "/journal" },
@@ -29,10 +29,10 @@ const NAV_ITEMS: NavItem[] = [
 
 // Spanish chrome for /es routes. Links go to the Spanish page where one exists.
 const NAV_ITEMS_ES: NavItem[] = [
+  { name: "Inicio",      href: "/es" },
   { name: "Vender",      href: "/es/vender" },
   { name: "Valoración",  href: "/home-value" },
   { name: "Comprar",     href: "/es/comprar" },
-  { name: "Mercados",    href: "/markets" },
   { name: "Agentes",     href: "/es/agentes" },
   { name: "Global Desk", href: "/global-desk" },
   { name: "Journal",     href: "/journal" },
