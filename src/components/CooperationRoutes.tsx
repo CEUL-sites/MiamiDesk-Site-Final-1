@@ -41,7 +41,7 @@ const COPY = {
         body: "List eligible properties on the Miami MLS through United Realty Group, in front of the agents of Miami and South Florida REALTORS®, with an AI landing page per property that presents it to Florida agents and follows up with those who bring a buyer. Minimum three listings for three months, renewable monthly for up to a year. Pricing is sent with your registration confirmation.",
         facts: [
           `${fig("members")} association members`,
-          "The third-largest MLS in the United States",
+          `${fig("internationalAgreements")} international agreements with associations abroad`,
           `${fig("usMls")} U.S. MLSs through RPR and ${fig("mlsDataExchanges")} MLS data exchanges`,
           `${fig("globalWebsites")} global portals in ${fig("languages")} languages`,
         ],
@@ -80,7 +80,7 @@ const COPY = {
         body: "Alta de los inmuebles elegibles en el MLS de Miami a través de United Realty Group, ante los agentes de Miami and South Florida REALTORS®, con una página de aterrizaje con IA por inmueble que lo presenta a agentes de Florida y hace seguimiento con quienes aportan un comprador. Mínimo tres inmuebles durante tres meses, renovable mes a mes hasta un año. Las tarifas se envían con la confirmación del registro.",
         facts: [
           `${fig("members").replace(",", ".")} miembros de la asociación`,
-          "El tercer MLS más grande de Estados Unidos",
+          `Más de 437 acuerdos internacionales con asociaciones en el extranjero`,
           `Más de 260 MLS de EE. UU. a través de RPR y ${fig("mlsDataExchanges")} intercambios de datos MLS`,
           `Más de 200 portales internacionales en ${fig("languages")} idiomas`,
         ],
