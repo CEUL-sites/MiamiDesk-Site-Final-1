@@ -14,7 +14,7 @@ const explainers = [
     steps: ["Check recent sales", "Compare active listings", "Read buyer feedback"],
   },
   {
-    id: "E1Bc4nU30Ac",
+    id: "-9kc8ebz2hI",
     anchor: "post-occupancy-video",
     title: "Sell first. Move once?",
     time: "1:07",
