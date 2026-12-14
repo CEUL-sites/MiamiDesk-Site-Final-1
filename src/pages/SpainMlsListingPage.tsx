@@ -251,12 +251,15 @@ export default function SpainMlsListingPage() {
                 {t.ctaWhatsApp}
               </a>
             </div>
-            <p className="mt-6 font-sans text-sm leading-relaxed text-white/70">
-              {lang === "es" ? "¿Prefiere no llamar? " : "Prefer not to call? "}
-              <a href={lang === "es" ? "/es/registro-cooperacion" : "/global-desk/cooperation-register"} className="text-gold underline-offset-4 hover:underline">
-                {lang === "es" ? "Registre un inmueble gratis en el Registro Global de Cooperación." : "Register a property free on the Global Cooperation Register."}
-              </a>
-            </p>
+            <a href={lang === "es" ? "/es/registro-cooperacion" : "/global-desk/cooperation-register"} className="group mt-6 block max-w-xl border border-gold/60 px-5 py-4 transition-colors hover:border-gold hover:bg-white/[0.04]">
+              <span className="flex items-center gap-2 font-serif text-xl text-gold md:text-2xl">
+                {lang === "es" ? "Registre un inmueble gratis" : "Register a property free"}
+                <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+              </span>
+              <span className="mt-1 block font-sans text-sm leading-relaxed text-white/70">
+                {lang === "es" ? "en el Registro Global de Cooperación entre Agentes Inmobiliarios y ofrezca honorarios de cooperación a los agentes compradores de Florida." : "on the Global Real Estate Agent Cooperation Registry, and offer Florida buyer agents a cooperation fee."}
+              </span>
+            </a>
             <a href={LEAD_MAGNETS.spainActivation.url} download className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold underline-offset-2 hover:text-gold hover:underline">
               <Download size={11} />
               {t.ctaBrief}

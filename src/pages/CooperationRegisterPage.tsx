@@ -16,10 +16,10 @@ const ORIGIN = "https://homesprofessional.com";
 
 const COPY = {
   en: {
-    title: "Global Cooperation Register · Miami Global Desk",
+    title: "Global Real Estate Agent Cooperation Registry · Miami Global Desk",
     description:
       "Register a property and the fee you offer a Florida buyer's brokerage. Free, with no call, no payment and no agreement to sign.",
-    eyebrow: "Miami Global Desk · Cooperation Register",
+    eyebrow: "Miami Global Desk · Global Real Estate Agent Cooperation Registry",
     h1a: "Register your property",
     h1b: "for cooperation with Florida buyer agents.",
     sub: "Owners, agents and agencies anywhere can record a property and the fee they offer a Florida buyer's brokerage. No call, no payment, no agreement to sign. When a Florida agent or buyer fits your property, the introduction is confirmed in writing between brokerages.",
@@ -58,13 +58,13 @@ const COPY = {
     disclaimer:
       "Registration does not create a listing agreement or guarantee MLS placement, exposure or a sale. Compensation between brokerages is negotiable and confirmed in writing per transaction. HomesProfessional.com does not imply licensure in any jurisdiction other than the State of Florida.",
     toggle: "ES",
-    breadcrumb: "Cooperation Register",
+    breadcrumb: "Agent Cooperation Registry",
   },
   es: {
-    title: "Registro Global de Cooperación · Miami Global Desk",
+    title: "Registro Global de Cooperación entre Agentes Inmobiliarios · Miami Global Desk",
     description:
       "Registre un inmueble y los honorarios que ofrece a la agencia del comprador de Florida. Gratis, sin llamadas, sin pagos y sin contrato que firmar.",
-    eyebrow: "Miami Global Desk · Registro de Cooperación",
+    eyebrow: "Miami Global Desk · Registro Global de Cooperación entre Agentes Inmobiliarios",
     h1a: "Registre su inmueble",
     h1b: "para colaborar con agentes compradores de Florida.",
     sub: "Propietarios, agentes y agencias de cualquier país pueden registrar un inmueble y los honorarios que ofrecen a la agencia del agente comprador de Florida. Sin llamadas, sin pagos y sin contrato que firmar. Cuando un agente o un comprador de Florida encaja con su inmueble, la presentación se confirma por escrito entre agencias.",
@@ -103,20 +103,20 @@ const COPY = {
     disclaimer:
       "El registro no crea un contrato de encargo ni garantiza el alta en el MLS, la exposición ni la venta. La remuneración entre agencias es negociable y se confirma por escrito en cada operación. HomesProfessional.com no implica habilitación profesional en ninguna jurisdicción distinta del Estado de Florida.",
     toggle: "EN",
-    breadcrumb: "Registro de Cooperación",
+    breadcrumb: "Registro de Cooperación entre Agentes",
   },
 } as const;
 
 const FAQS: Record<Lang, { q: string; a: string }[]> = {
   en: [
-    { q: "Does registering put my property on the MLS?", a: "No. MLS placement is part of the exclusive route or the three-month plan, where the property is eligible." },
+    { q: "Does registering put my property on the MLS?", a: "No. MLS placement is part of the exclusive route or paid access to the Miami MLS Realtor network, where the property is eligible." },
     { q: "Do I sign anything?", a: "Not to register. The form records your fee offer and your authority. A written confirmation between brokerages follows only when a buyer is introduced." },
     { q: "Who receives the fee?", a: "Only the licensed brokerage of the Florida buyer's agent, broker to broker, at completion." },
     { q: "Is my property published?", a: "Not publicly. Details are shared privately with licensed agents and prospective buyers when an introduction is arranged." },
     { q: "Can I withdraw?", a: "Yes, at any time, by writing to contact@carlosre.com." },
   ],
   es: [
-    { q: "¿Registrarme incluye el inmueble en el MLS?", a: "No. El alta en el MLS forma parte de la exclusiva o del plan de tres meses, cuando el inmueble es elegible." },
+    { q: "¿Registrarme incluye el inmueble en el MLS?", a: "No. El alta en el MLS forma parte de la exclusiva o del acceso de pago a la red de REALTORS® del MLS de Miami, cuando el inmueble es elegible." },
     { q: "¿Tengo que firmar algo?", a: "No para registrarse. El formulario recoge su oferta de honorarios y su autorización. La confirmación escrita entre agencias llega solo cuando se presenta un comprador." },
     { q: "¿Quién cobra los honorarios?", a: "Solo la agencia con licencia del agente comprador de Florida, entre agencias, al cierre." },
     { q: "¿Se publica mi inmueble?", a: "No de forma pública. Los datos se comparten en privado con agentes con licencia y compradores potenciales cuando se organiza una presentación." },

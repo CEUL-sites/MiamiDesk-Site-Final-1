@@ -358,12 +358,15 @@ export default function GlobalDeskPage() {
                 <a href={lang === "es" ? "/gilmar-spain?lang=es#client-referral" : "/gilmar-spain#client-referral"} className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "florida_agent_spain_referral",cta_location: "hero",language: lang})}>{lang === "es" ? "Soy agente de Florida y mi cliente busca en España" : "Florida agents: Refer a buyer to Spain"}</a>
                 <a href="#how-it-works" className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "explore_activation",cta_location: "hero",language: lang})}>{lang === "es" ? "Cómo funciona" : "How It Works"}</a>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-white/75">
-                {lang === "es" ? "¿Prefiere no llamar? " : "Prefer not to call? "}
-                <a href={COOPERATION_REGISTER_PATH[lang]} className="text-gold underline-offset-4 hover:underline" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "cooperation_register",cta_location: "hero",language: lang})}>
-                  {lang === "es" ? "Registre un inmueble gratis en el Registro Global de Cooperación." : "Register a property free on the Global Cooperation Register."}
-                </a>
-              </p>
+              <a href={COOPERATION_REGISTER_PATH[lang]} className="group mt-6 block max-w-xl border border-gold/60 px-5 py-4 transition-colors hover:border-gold hover:bg-white/[0.04]" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "cooperation_register",cta_location: "hero",language: lang})}>
+                <span className="flex items-center gap-2 font-serif text-xl text-gold md:text-2xl">
+                  {lang === "es" ? "Registre un inmueble gratis" : "Register a property free"}
+                  <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+                </span>
+                <span className="mt-1 block font-sans text-sm leading-relaxed text-white/75">
+                  {lang === "es" ? "en el Registro Global de Cooperación entre Agentes Inmobiliarios y ofrezca honorarios de cooperación a los agentes compradores de Florida." : "on the Global Real Estate Agent Cooperation Registry, and offer Florida buyer agents a cooperation fee."}
+                </span>
+              </a>
               <p className="global-desk-hero-signature">Carlos Uzcategui <span aria-hidden="true">·</span> United Realty Group</p>
               <div className="mt-4"><RanchDeskBadge lang={lang} tone="light" /></div>
               <HouseBotHero variant="globalDesk" lang={lang} />

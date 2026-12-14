@@ -4,7 +4,7 @@ import { pushEvent, trackLead } from "../../lib/analytics";
 import { submitWithBackup } from "../../lib/leadNotify";
 import { CONTACT } from "../../constants";
 
-// Global Cooperation Register: one property per submission. Free, no call,
+// Global Real Estate Agent Cooperation Registry: one property per submission. Free, no call,
 // no payment and no signed agreement. The submission itself records the fee
 // the registrant offers a Florida buyer's brokerage and the registrant's
 // authority. Written confirmation between brokerages comes only when a buyer
@@ -24,7 +24,7 @@ const defaultValidUntil = () => {
 
 const L = {
   en: {
-    kicker: "Global Cooperation Register · Miami Global Desk",
+    kicker: "Global Real Estate Agent Cooperation Registry · Miami Global Desk",
     title: "Register a property for cooperation",
     intro:
       "One form per property, in about four minutes. No call, no payment and no agreement to sign. Registering with several properties? Submit once for each.",
@@ -110,11 +110,11 @@ const L = {
     submitting: "Registering...",
     success:
       "Registered. Your property and fee offer are on file with the Miami Global Desk. We review each entry for completeness and authority, and you will receive a copy of the terms you accepted by email.",
-    planTitle: "Miami MLS three-month plan",
+    planTitle: "Paid access to the Miami MLS Realtor network",
     planBody:
       "If you would also like Miami MLS placement through United Realty Group, where the property is eligible, plus an AI landing page per property: a minimum of three listings for three months, EUR 1,200 in total, renewable monthly for up to a year.",
     planBreakdown: "EUR 200 per listing to activate, including the first month on the Miami MLS, then EUR 100 per listing for each further month. Three listings for three months come to EUR 1,200; after that, EUR 100 per listing per month, for up to a year.",
-    planCta: "Ask about the plan on WhatsApp",
+    planCta: "Ask about paid access on WhatsApp",
     errAuth: "Please confirm your authority and accept the registration terms and privacy notice.",
     errMedia: "Please add a listing link, a photo folder link or at least one photo.",
     errTooMany: "Please choose up to 10 images.",
@@ -141,7 +141,7 @@ const L = {
     ],
   },
   es: {
-    kicker: "Registro Global de Cooperación · Miami Global Desk",
+    kicker: "Registro Global de Cooperación entre Agentes Inmobiliarios · Miami Global Desk",
     title: "Registre un inmueble para colaborar",
     intro:
       "Un formulario por inmueble, en unos cuatro minutos. Sin llamadas, sin pagos y sin contrato que firmar. ¿Tiene varios inmuebles? Envíe un formulario por cada uno.",
@@ -227,11 +227,11 @@ const L = {
     submitting: "Registrando...",
     success:
       "Registrado. Su inmueble y su oferta de honorarios constan en el Miami Global Desk. Revisamos cada ficha para comprobar que está completa y que existe autorización, y recibirá por correo una copia de las condiciones que ha aceptado.",
-    planTitle: "Plan MLS de Miami de tres meses",
+    planTitle: "Acceso de pago a la red de REALTORS® del MLS de Miami",
     planBody:
       "Si además desea el alta en el MLS de Miami a través de United Realty Group, cuando el inmueble es elegible, y una página de aterrizaje con IA por inmueble: un mínimo de tres inmuebles durante tres meses, 1.200 EUR en total, renovable mes a mes hasta un año.",
     planBreakdown: "200 EUR por inmueble de activación, que incluye el primer mes en el MLS de Miami, y después 100 EUR por inmueble por cada mes adicional. Tres inmuebles durante tres meses suman 1.200 EUR; después, 100 EUR por inmueble al mes, hasta un año.",
-    planCta: "Consultar el plan por WhatsApp",
+    planCta: "Consultar el acceso de pago por WhatsApp",
     errAuth: "Confirme su autorización y acepte las condiciones del registro y la información sobre protección de datos.",
     errMedia: "Añada un enlace al anuncio, un enlace a una carpeta de fotos o al menos una fotografía.",
     errTooMany: "Elija un máximo de 10 imágenes.",
