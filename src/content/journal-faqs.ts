@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'sell-vacant-house-weston-south-florida-2026': [
+    {
+      q: 'Can I sell a vacant house in Weston, FL?',
+      a: 'Yes. A vacant house sells like any other, but the owner should settle four things before listing: whether the insurance policy still covers an empty home, what the move does to the homestead exemption, the monthly carrying cost, and how the empty rooms will be presented. In Q3 2026, Weston single-family homes took a median of 46 days to go under contract, according to Florida REALTORS®.',
+    },
+    {
+      q: 'Does homeowners insurance cover a vacant house in Florida?',
+      a: 'It depends on the policy. Many homeowner policies contain a vacancy or unoccupancy clause that limits coverage for certain losses once a home has been empty for a period the policy sets. Read the clause in your own policy and ask your insurer or licensed agent, in writing, whether a vacancy endorsement or a separate policy is needed while the home is for sale.',
+    },
+    {
+      q: 'Do I lose my Florida homestead exemption if I move out before selling?',
+      a: 'Homestead status is set on January 1. Under section 196.031 of the Florida Statutes, an owner who held title and made the home a permanent residence on January 1 is entitled to that year\'s exemption, so moving out during the year generally does not remove it. If the home is no longer the permanent residence on the next January 1, the exemption does not continue, and the owner should notify the property appraiser.',
+    },
+    {
+      q: 'Is it better to sell a house vacant or furnished in South Florida?',
+      a: 'Furnished or staged rooms usually photograph larger and help buyers judge scale; virtual staging, clearly labelled, is an alternative. An empty home in good condition suits renovation buyers and investors. Whichever you choose, keep power and air conditioning on, the pool clean and the yard maintained so the home shows as cared for.',
+    },
+  ],
   'florida-open-expired-permits-home-sellers-2026': [
     {
       q: 'Can I sell my Florida house with an open or expired permit?',
