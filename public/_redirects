@@ -4,12 +4,14 @@ https://www.homesprofessional.com/* https://homesprofessional.com/:splat 301!
 /spain-desk/* /global-desk 301!
 /miami-mls-international-desk /global-desk 301!
 /madrid-miami /global-desk 301!
-/es/madrid /markets 301!
+/es/madrid /es/spain-desk 301!
 /developers-agencies /global-desk 301!
 /sell-south-florida /sell 301!
-/madrid /markets 301!
-/market/* /markets 301!
-/market /markets 301!
+/madrid /global-desk 301!
+/market/* /market-data 301!
+/market /market-data 301!
+/markets /market-data 301!
+/markets/* /market-data 301!
 /404.html / 301!
 /contact-us /contact 301!
 /contact-us/ /contact 301!
@@ -267,8 +269,6 @@ https://www.homesprofessional.com/* https://homesprofessional.com/:splat 301!
 /leave-a-review/ /leave-a-review 301!
 /la-comision-secreta /la-comision-secreta/index.html 200!
 /la-comision-secreta/ /la-comision-secreta 301!
-/markets /markets/index.html 200!
-/markets/ /markets 301!
 /market-data /market-data/index.html 200!
 /market-data/ /market-data 301!
 /privacy /privacy/index.html 200!

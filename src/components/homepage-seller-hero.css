@@ -6,6 +6,7 @@
   --hp-muted: #cbd7e0;
   --hp-gutter: max(32px, calc((100% - 1176px) / 2));
   position: relative;
+  isolation: isolate;
   padding: clamp(105px, 8.5vw, 140px) 0 32px;
   background: var(--hp-ink);
   color: var(--hp-white);
@@ -163,4 +164,15 @@
   .hp-flagship-heading { gap: 2px 8px; }
   .hp-flagship-footer { min-height: 44px; row-gap: 5px; padding-top: 3px; }
   .hp-seller-actions .hp-seller-address { margin-top: 7px; }
+}
+
+/* Background clip: keep it behind the headline, film and address step, then fade into navy
+   before the "Who can find your listing?" figures so they stay easy to read. */
+@media (min-width: 768px) {
+  .hp-seller-hero > .hero-video-backdrop {
+    bottom: auto;
+    height: min(100%, 940px);
+    -webkit-mask-image: linear-gradient(180deg, #000 68%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 68%, transparent 100%);
+  }
 }

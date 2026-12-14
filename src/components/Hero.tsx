@@ -9,6 +9,7 @@ import "./hero-conversion.css";
 import "./homepage-seller-hero.css";
 import { HouseBotHero } from "./housebot/HouseBotHero";
 import { HomeFlagshipFilm } from "./HomeFlagshipFilm";
+import { HeroVideoBackdrop } from "./heroes/HeroVideoBackdrop";
 
 const HERO_ADDRESS_PLACEHOLDER = "Property address";
 
@@ -79,6 +80,9 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
 
   return (
     <section className="hero-root hp-seller-hero" aria-labelledby="seller-hero-heading">
+      {/* Background clip (house to aerial, Florida map, globe network), moved here from the retired /markets hero.
+          Poster paints first; the clip loads only after page load, and never on data-saver, 2g or reduced motion. */}
+      <HeroVideoBackdrop name="markets" position="center 40%" />
       <div className="hp-seller-intro">
         <div className="hp-seller-message">
           <p className="hp-seller-kicker">South Florida · Private seller review</p>
