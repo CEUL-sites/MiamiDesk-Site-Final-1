@@ -137,10 +137,10 @@ export function BuyerCorridorTiles() {
                     <Plus size={16} aria-hidden="true" className="text-gold-ink transition-transform duration-300 group-hover:rotate-90" />
                   </span>
                   <span className="mt-3 font-serif text-base leading-tight text-navy-deep sm:text-lg">{c.region}</span>
-                  <span className="sr-only">
-                    {c.tag}. {c.hubs}. {c.note}
-                  </span>
                 </button>
+                <p className="sr-only">
+                  {c.tag}. {c.hubs}. {c.note}
+                </p>
               </li>
             );
           })}
