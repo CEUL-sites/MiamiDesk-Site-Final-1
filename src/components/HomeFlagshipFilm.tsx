@@ -48,7 +48,7 @@ export function HomeFlagshipFilm() {
           <span>Chat with Miami Desk</span>
         </button>
       </div>
-      <a href="/sell/#post-occupancy-video"
+      <a href="/sell#post-occupancy-video"
         className="inline-flex min-h-11 items-center px-3 text-xs font-medium text-gold underline underline-offset-4">
         See how selling before you move works
       </a>
