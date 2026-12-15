@@ -4,6 +4,8 @@ import { CONTACT, PUBLIC_COMPLIANCE } from "../constants";
 import { trackLead, pushEvent } from "../lib/analytics";
 import { getAttribution, getLeadSource } from "../lib/attribution";
 import { submitWithBackup } from "../lib/leadNotify";
+import { usePropertyPhotos } from "../lib/leadPhotos";
+import { PropertyPhotosField } from "./forms/PropertyPhotosField";
 
 const INITIAL_FORM_DATA = {
   name: "",
@@ -35,6 +37,7 @@ export function LeadForm({ desk: suppliedDesk, intent = "seller", compactHeading
   const [formData, setFormData] = useState(INITIAL_FORM_DATA);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const photos = usePropertyPhotos();
   const formStartFired = useRef(false);
   const renderedAt = useRef(Date.now());
   const uid = useId();
@@ -54,6 +57,8 @@ export function LeadForm({ desk: suppliedDesk, intent = "seller", compactHeading
     e.preventDefault();
     setStatus("submitting");
     setErrorMessage("");
+    // Optional photos upload as they are picked; wait briefly for any still sending.
+    const photoFields = await photos.finalize(20000);
 
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 12000);
@@ -69,6 +74,7 @@ export function LeadForm({ desk: suppliedDesk, intent = "seller", compactHeading
           "bot-field": "",
           formRenderedAt: String(renderedAt.current),
           ...formData,
+          ...photoFields,
           ...(desk ? { desk } : {}),
           sourcePage: "seller-consultation",
           ...getAttribution()
@@ -80,12 +86,13 @@ export function LeadForm({ desk: suppliedDesk, intent = "seller", compactHeading
         message: formData.message, sourcePage: "seller-consultation", formName: "seller-consultation", leadSource: getLeadSource(),
         botField: "", formRenderedAt: String(renderedAt.current),
         ...(desk ? { desk } : {}),
-        crmFields: { inquiryIntent: formData.inquiryIntent },
+        crmFields: { inquiryIntent: formData.inquiryIntent, ...(photoFields.photoBatch ? photoFields : {}) },
       },
       );
       trackLead(desk ? (desk === "buyer" ? "buyer" : "agent") : formData.inquiryIntent === "seller" ? "seller" : formData.inquiryIntent === "buyer" ? "buyer" : "inquiry", { form: "seller-consultation", form_location: window.location.pathname, ...(desk ? { desk } : {}) });
       setStatus("success");
       setFormData(INITIAL_FORM_DATA);
+      photos.reset();
     } catch (error) {
       const message =
         error instanceof DOMException && error.name === "AbortError"
@@ -186,6 +193,8 @@ export function LeadForm({ desk: suppliedDesk, intent = "seller", compactHeading
               <input required={!contactMode} id={fid("city")} name="city" type="text" autoComplete="address-level2" placeholder="Weston, Coral Gables, Brickell" className="form-input" value={formData.city} onChange={(e) => setFormData({ ...formData, city: e.target.value })} />
             </div>
           </div>
+
+          <PropertyPhotosField photos={photos} tone="light" />
 
           <div className="flex flex-col gap-2">
             <label className="input-label" htmlFor={fid("message")}>Message</label>

@@ -4,6 +4,8 @@ import { CONTACT, PUBLIC_COMPLIANCE } from "../../constants";
 import { trackLead, trackFunnelEvent, pushEvent, navigateAfterTracking } from "../../lib/analytics";
 import { getAttribution, getLeadSource } from "../../lib/attribution";
 import { submitWithBackup } from "../../lib/leadNotify";
+import { usePropertyPhotos } from "../../lib/leadPhotos";
+import { PropertyPhotosField } from "./PropertyPhotosField";
 import { loadGooglePlaces, MAPS_KEY } from "../../lib/googlePlaces";
 import { getCityMarketStats, segmentPeriod } from "../../data/cityMarketStats";
 import { restoreManualAddressEntry } from "../heroSellerFormModel";
@@ -63,6 +65,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [err, setErr] = useState("");
   const [stepErr, setStepErr] = useState("");
+  const photos = usePropertyPhotos();
   const addressRef = useRef<HTMLInputElement>(null);
   const formStartFired = useRef(false);
   const renderedAt = useRef(Date.now());
@@ -203,6 +206,8 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
     e.preventDefault();
     setStatus("submitting");
     setErr("");
+    // Optional photos upload as they are picked; wait briefly for any still sending.
+    const photoFields = await photos.finalize(20000);
     const ctrl = new AbortController();
     const t = window.setTimeout(() => ctrl.abort(), 12000);
     try {
@@ -211,7 +216,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         signal: ctrl.signal,
-        body: encodeForm({ "form-name": "seller-intake", "bot-field": "", formRenderedAt: String(renderedAt.current), ...form, sourcePage: effectiveSourcePage, ...getAttribution() }),
+        body: encodeForm({ "form-name": "seller-intake", "bot-field": "", formRenderedAt: String(renderedAt.current), ...form, ...photoFields, sourcePage: effectiveSourcePage, ...getAttribution() }),
       }),
         {
         name: form.name, email: form.email, phone: form.phone,
@@ -220,6 +225,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
         valueBand: form.valueBand, occupancy: form.occupancy,
         placeId: form.placeId, messagingConsent: form.messagingConsent,
         botField: "", formRenderedAt: String(renderedAt.current),
+        ...(photoFields.photoBatch ? { crmFields: { ...photoFields } } : {}),
       },
       );
       trackLead("seller", { form: "seller-intake", form_location: effectiveSourcePage, page: effectiveSourcePage });
@@ -436,6 +442,8 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
           <Field label="Prior Listing History (optional)">
             <textarea name="priorListing" rows={3} placeholder="Has this property been listed before? Any relevant context about prior attempts, pricing history, or condition." className="form-input" value={form.priorListing} onChange={set("priorListing")} />
           </Field>
+
+          <PropertyPhotosField photos={photos} tone="light" />
 
           <label className="flex cursor-pointer items-start gap-3">
             <input

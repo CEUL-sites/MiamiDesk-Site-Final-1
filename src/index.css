@@ -489,3 +489,32 @@ body[data-desktop-cta] .whatsapp-float {
   .guide-tile-in, .guide-tile-sheen, .guide-backdrop-in, .guide-sheet-in, .guide-content-in { animation: none; }
   .guide-tile-wait { opacity: 1; }
 }
+
+/* Closed-sales ticker (/home-value hero). Pauses on hover, keyboard focus and
+   its own Pause button; static and swipeable under reduced motion. */
+.closed-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left var(--closed-ticker-duration, 150s) linear infinite;
+}
+
+.closed-ticker:hover .closed-ticker-track,
+.closed-ticker:focus-within .closed-ticker-track,
+.closed-ticker[data-paused="true"] .closed-ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closed-ticker .closed-ticker-track {
+    animation: none;
+  }
+  .closed-ticker .closed-ticker-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .closed-ticker .closed-ticker-dup,
+  .closed-ticker .closed-ticker-toggle {
+    display: none;
+  }
+}

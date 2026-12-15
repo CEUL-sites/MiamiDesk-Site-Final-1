@@ -54,6 +54,11 @@
     Cache-Control = "public, max-age=2592000"
 
 [[headers]]
+  for = "/audio/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
   for = "/images/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"

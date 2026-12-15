@@ -193,6 +193,17 @@ function markdownToHtml(md: string): string {
       close();
       // Video: ![caption](/videos/clip.mp4) or ![caption](/videos/clip.mp4 /images/poster.jpg)
       const [src, poster] = img[2].trim().split(/\s+/);
+      // Audio: ![caption](/audio/journal/clip.m4a) renders a native audio player
+      if (/\.(m4a|mp3|aac|ogg)$/i.test(src)) {
+        const caption = img[1].replace(/"/g, '&quot;');
+        html.push(
+          `<figure class="my-8 border border-bone bg-ivory px-5 py-4">` +
+            (img[1] ? `<figcaption class="mb-3 text-sm text-navy/70">${inline(img[1])}</figcaption>` : '') +
+            `<audio src="${src}" controls preload="none" aria-label="${caption}" class="w-full"></audio>` +
+            '</figure>',
+        );
+        continue;
+      }
       if (/\.(mp4|webm)$/i.test(src)) {
         const caption = img[1].replace(/"/g, '&quot;');
         const posterAttr = poster ? ` poster="${poster}"` : '';
