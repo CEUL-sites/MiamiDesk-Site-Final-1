@@ -45,6 +45,24 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
       a: 'Through Florida homestead portability, an owner who establishes a new Florida homestead may carry the lesser of $500,000 or the difference between the prior home\'s just value and assessed value, scaled down when the new home is worth less. County property appraisers state that Amendment 3 does not change portability. Confirm eligibility and filing with the property appraiser and a tax professional.',
     },
   ],
+  'coral-gables-home-valuation-cma-net-proceeds-2027': [
+    {
+      q: 'What Are Coral Gables Home and Condo Prices Entering 2027?',
+      a: 'In MIAMI REALTORS® Q3 2026 official city reports, Coral Gables single-family homes recorded a $2,150,000 median sale price (+9.5% YoY) and a $3,112,403 average across 4.5 months of supply, 42 median days to contract, and a 93.3% list-to-sale ratio. Condominiums and townhouses posted a $597,500 median (+13.8% YoY) across 7.0 months of supply, 85 median days, and a 93.5% list-to-sale ratio, compared with Miami-Dade County October 2026 medians of $706,000 for single-family homes (5.4 months) and $397,500 for condos (12.7 months).',
+    },
+    {
+      q: 'Why Do Automated Valuation Models Misprice Coral Gables Homes?',
+      a: 'Automated valuation algorithms blend waterfront enclaves such as Gables Estates and Cocoplum with historic Merrick-era residences, mid-century ranch homes, and downtown Gables condominiums into a flat price-per-square-foot estimate. An accurate Comparative Market Analysis (CMA) isolates Board of Architects and historic constraints, open municipal permits, wind-mitigation credits, solar terms disclosed on December 7 Form SPDR-5, and condo SIRS compliance under Form RCD-9.',
+    },
+    {
+      q: 'What Closing Costs and Documentary Stamps Do Coral Gables Sellers Pay in Miami-Dade?',
+      a: "Under Florida Statutes § 201.02 and § 201.031(1), individual single-family and residential condo deeds in Miami-Dade County are exempt from the $0.45 county surtax and pay $0.60 per $100 of consideration ($12,900 on a $2,150,000 single-family sale or $3,585 on a $597,500 condo). By Miami-Dade FR/BAR closing custom, the buyer customarily selects the closing agent and pays owner's title insurance ($7,950 base on $2,150,000 under Florida Rule 69O-186.003) unless negotiated otherwise, while sellers pay prorated taxes, municipal lien searches, HOA or condo estoppels, and negotiated brokerage compensation.",
+    },
+    {
+      q: 'How Do Jumbo Loan Limits, Citizens Insurance, and Florida Tax Laws Affect Net Proceeds?',
+      a: "Starting January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Coral Gables' $597,500 condo median inside conforming underwriting for warrantable buildings while $2,150,000 single-family sales rely on jumbo financing or all-cash buyers (37.9% of Miami-Dade sales in October 2026) at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026). Sellers also navigate Citizens' 2026 Miami-Dade personal-lines cut (-8.6% average) alongside the January 1, 2027 flood mandate, December 31, 2026 Amendment 3 and SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and March 1, 2027 Form DR-501 homestead portability filing.",
+    },
+  ],
   'coral-springs-home-valuation-cma-net-proceeds-2027': [
     {
       q: 'What Are Coral Springs Home and Condo Prices Entering 2027?',
