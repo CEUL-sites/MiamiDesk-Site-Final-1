@@ -18,7 +18,7 @@ Selling a vacant house in Weston or anywhere in South Florida in 2026 comes down
 
 ![Selling a vacant house in South Florida: four decisions before you list, seller brief, December 2026, Carlos Uzcategui](/videos/journal/sell-vacant-house-weston-south-florida-2026.mp4 /images/journal/video/sell-vacant-house-weston-south-florida-2026.jpg)
 
-Homes become vacant for ordinary reasons: the owner has already bought the next home, relocated for work, moved abroad, inherited the property or ended a tenancy. *The empty house is not the problem; the unplanned months it sits empty are.*
+Homes become vacant for ordinary reasons: the owner has already bought the next home, relocated for work, moved abroad, inherited the property or ended a tenancy. *The empty house is not the problem; the unplanned months it sits empty are.* Owners who have not yet bought the next home can often avoid the vacancy by sequencing the two transactions, as our [guide to selling and buying a house at the same time in Florida](/journal/sell-and-buy-house-same-time-florida-2026) explains.
 
 ## Why a Vacant House Sells Differently
 

@@ -57,7 +57,7 @@ Released **November 24, 2026**, the FHFA **Q3 2026** all-transactions House Pric
 - **50-Year Baseline (1975 Q4–2026 Q2):** Greater Miami (`ATNHPIUS33124Q`) compounded **18.07x (+1,706.92%, 5.90% CAGR)** vs. Florida (`FLSTHPI`, **12.12x**, 5.06% CAGR) and the U.S. (`USSTHPI`, **11.55x**, 4.96% CAGR).
 - **Annual County Series (1975–2025):** Miami-Dade (`ATNHPIUS12086A`) reached **16.76x (+1,576.06%)**, ahead of Palm Beach (`ATNHPIUS12099A`, **10.48x**) and Broward (`ATNHPIUS12011A`, **9.77x**).
 
-Explore historical datasets on our [South Florida market data](/market-data) and [regional markets](/markets) pages.
+Explore historical datasets on our [South Florida market data](/market-data) page.
 
 ## Which 2026–2027 Deadlines and Closing Costs Affect Miami-Dade Sellers?
 

@@ -430,6 +430,33 @@
         "utm_source",
         "water"
       ]
+    },
+    {
+      "name": "cooperation-register",
+      "fields": [
+        "authorization",
+        "bot-field",
+        "country",
+        "description",
+        "email",
+        "feeBasis",
+        "feePayer",
+        "feePercent",
+        "formRenderedAt",
+        "images",
+        "language",
+        "listingLink",
+        "name",
+        "offerValidUntil",
+        "phone",
+        "privacyRead",
+        "propertyType",
+        "role",
+        "sourcePage",
+        "termsAccepted",
+        "termsAcceptedAt",
+        "termsVersion"
+      ]
     }
   ],
   "capturedDate": "2026-10-12"

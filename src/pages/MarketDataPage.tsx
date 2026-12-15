@@ -1,12 +1,16 @@
 import { useState, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
-import { ChevronDown, ChevronUp, ExternalLink, MessageSquare } from "lucide-react";
+import { ArrowRight, BadgeCheck, ChevronDown, ChevronUp, ExternalLink, MessageSquare } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { SellerCtaBand } from "../components/SellerCtaBand";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { JsonLd } from "../components/SEO/JsonLd";
+import { FaqAccordion } from "../components/FaqAccordion";
+import { BuyerCorridorTiles } from "../components/BuyerCorridorTiles";
+import { ASSOCIATION_STATS, URG_CITIES } from "../constants";
 import stats from "../data/marketStats.json";
+import "../components/market-data-extras.css";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 interface MarketRecord {
@@ -148,6 +152,178 @@ function CountyCard({ county }: { county: string }) {
     </div>
   );
 }
+
+
+// ── County Tabs ────────────────────────────────────────────────────────────
+// One county at a time: its figures, what sets it apart, and its seller guides.
+// The county character, highlights and guide links moved here from the retired
+// /markets page (Dec 2026). Inactive panels stay in the DOM with `hidden`, so
+// the prerendered HTML and crawlers still carry all three counties.
+const COUNTY_PROFILES = [
+  {
+    county: "Miami-Dade",
+    tagline: "Urban core, international gateway, waterfront condominiums and single-family estates.",
+    highlights: [
+      "Condominium underwriting: reserve studies, milestone inspections and floor height",
+      "Single-family corridors (Coral Gables, Pinecrest, Doral): school districts and lot scale",
+      "High cooperation velocity across 93,000 association members",
+    ],
+    links: [
+      { label: "Coral Gables", href: "/sell-coral-gables" },
+      { label: "Brickell", href: "/sell-brickell" },
+      { label: "Doral", href: "/sell-doral" },
+      { label: "Aventura", href: "/sell-aventura" },
+      { label: "Miami", href: "/sell-miami" },
+      { label: "Kendall", href: "/sell-kendall" },
+    ],
+    region: "Miami-Dade County",
+  },
+  {
+    county: "Broward",
+    tagline: "Gated family communities, homestead portability and deepwater yachting estates.",
+    highlights: [
+      "Master-planned communities (Weston, Plantation) for relocating families and executives",
+      "Homestead portability and post-occupancy options for move-up sellers",
+      "Deepwater dockage, ocean access and roof and seawall insurability in Fort Lauderdale",
+    ],
+    links: [
+      { label: "Weston", href: "/sell-weston" },
+      { label: "Fort Lauderdale", href: "/sell-fort-lauderdale" },
+      { label: "Plantation", href: "/sell-plantation" },
+      { label: "Coral Springs", href: "/sell-coral-springs" },
+      { label: "Pembroke Pines", href: "/sell-pembroke-pines" },
+      { label: "Hallandale Beach", href: "/sell-hallandale-beach" },
+    ],
+    region: "Broward County",
+  },
+  {
+    county: "Palm Beach",
+    tagline: "Northeast wealth migration, private golf-club communities and coastal luxury.",
+    highlights: [
+      "Northeast and West Coast tax-migration demand across Boca Raton and Delray Beach",
+      "Club equity rules, HOA capital contributions and impact-glass underwriting",
+      "Tri-county MLS exposure connecting Broward and Miami-Dade buyer agents",
+    ],
+    links: [
+      { label: "Boca Raton guide", href: "/journal/selling-boca-raton-home-2026" },
+      { label: "Net proceeds guide", href: "/journal/seller-closing-costs-south-florida-2026" },
+      { label: "Palm Beach valuation", href: "/home-value" },
+    ],
+    region: "Palm Beach County",
+  },
+] as const;
+
+function CountyTabs() {
+  const [active, setActive] = useState(0);
+  return (
+    <div>
+      <div role="tablist" aria-label="South Florida counties" className="grid grid-cols-3 gap-2 sm:gap-3">
+        {COUNTY_PROFILES.map((p, i) => {
+          const selected = active === i;
+          return (
+            <button
+              key={p.county}
+              id={`county-tab-${i}`}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              aria-controls={`county-panel-${i}`}
+              onClick={() => setActive(i)}
+              className={`rounded-xl border px-3 py-3 text-center font-serif text-sm transition-all sm:text-lg ${
+                selected
+                  ? "border-gold bg-navy-deep text-white shadow-md"
+                  : "border-hairline bg-white text-ink-primary hover:border-gold/60"
+              }`}
+            >
+              {p.county}
+            </button>
+          );
+        })}
+      </div>
+
+      {COUNTY_PROFILES.map((p, i) => {
+        const cities = URG_CITIES.filter((c) => c.region === p.region).map((c) => c.city);
+        return (
+          <div
+            key={p.county}
+            id={`county-panel-${i}`}
+            role="tabpanel"
+            aria-labelledby={`county-tab-${i}`}
+            hidden={active !== i}
+            className="md-content-in mt-4 grid gap-4 lg:grid-cols-12"
+          >
+            <div className="lg:col-span-7">
+              <CountyCard county={p.county} />
+            </div>
+            <div className="rounded-xl border border-hairline bg-white p-6 lg:col-span-5">
+              <p className="text-sm leading-relaxed text-ink-primary">{p.tagline}</p>
+              <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Seller guides</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {p.links.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    className="inline-flex items-center gap-1 rounded-lg border border-hairline bg-ivory px-3 py-2 font-mono text-xs uppercase tracking-[0.1em] text-ink-primary transition-colors hover:border-gold hover:text-gold-ink"
+                  >
+                    {l.label}
+                    <ArrowRight className="h-3 w-3 text-gold" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+              <details className="mt-4 border-t border-hairline pt-3">
+                <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.12em] text-gray-600 hover:text-gold-ink">
+                  What buyers here look at
+                </summary>
+                <ul className="mt-3 space-y-2">
+                  {p.highlights.map((h) => (
+                    <li key={h} className="flex items-start gap-2 text-sm text-gray-600">
+                      <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+              {cities.length > 0 && (
+                <details className="mt-3 border-t border-hairline pt-3">
+                  <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.12em] text-gray-600 hover:text-gold-ink">
+                    Cities served ({cities.length})
+                  </summary>
+                  <p className="mt-2 text-xs leading-relaxed text-gray-500">{cities.join(" · ")}</p>
+                </details>
+              )}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// ── FAQ ────────────────────────────────────────────────────────────────────
+// Moved from the retired /markets page (Dec 2026). Questions only on first
+// paint; each answer opens on tap. The same array feeds the FAQPage schema.
+const MARKET_FAQS = [
+  {
+    q: "Which counties does Carlos Uzcategui serve in South Florida?",
+    a: `Miami-Dade, Broward and Palm Beach, under Florida License SL705771 with United Realty Group and the ${ASSOCIATION_STATS.associationName} listing-distribution network.`,
+  },
+  {
+    q: "Does Carlos sell real estate in Spain?",
+    a: "Carlos is licensed only in Florida (SL705771). For Spanish owners he acts as the Florida-licensed principal of record for Miami MLS exposure, while affiliated local Spanish agencies handle buyer qualification, showings and local negotiation.",
+  },
+  {
+    q: "Which South Florida cities does United Realty Group cover?",
+    a: `${URG_CITIES.length} cities across three counties, including Miami, Coral Gables, Aventura, Miami Beach and Doral in Miami-Dade; Weston, Plantation, Fort Lauderdale, Coral Springs and Pembroke Pines in Broward; and Boca Raton, Delray Beach and West Palm Beach in Palm Beach.`,
+  },
+  {
+    q: "What is United Realty Group's South Florida footprint?",
+    a: `United Realty Group has ${ASSOCIATION_STATS.urgAgents} agents and a ${ASSOCIATION_STATS.urgOfficeNetwork}. Carlos works from the Weston office.`,
+  },
+  {
+    q: "How does the Miami MLS reach international buyers?",
+    a: `${ASSOCIATION_STATS.associationName} has ${ASSOCIATION_STATS.memberCount.toLocaleString("en-US")} members. Eligible listings can reach ${ASSOCIATION_STATS.globalWebsites}+ global portals in ${ASSOCIATION_STATS.languages} languages, ${ASSOCIATION_STATS.usMls}+ U.S. MLSs via RPR, ${ASSOCIATION_STATS.internationalAgreements}+ international agreements and ${ASSOCIATION_STATS.mlsDataExchanges} MLS data exchanges. Any activation is subject to brokerage, platform, MLS and compliance requirements.`,
+  },
+] as const;
 
 // ── City Table ─────────────────────────────────────────────────────────────
 type SortKey = "area" | "medianPrice" | "monthsSupply" | "medianDaysOnMarket" | "yoyMedianPriceChange";
@@ -363,6 +539,18 @@ export default function MarketDataPage() {
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
       </Helmet>
       <JsonLd id="market-data-dataset" data={schemaData} />
+      <JsonLd
+        id="market-data-faq"
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: MARKET_FAQS.map(({ q, a }) => ({
+            "@type": "Question",
+            name: q,
+            acceptedAnswer: { "@type": "Answer", text: a },
+          })),
+        }}
+      />
 
       <Navbar />
 
@@ -401,14 +589,10 @@ export default function MarketDataPage() {
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">County Overview</p>
             <h2 className="font-serif text-2xl md:text-3xl text-ink-primary">Three-County Snapshot — October 2026</h2>
             <p className="text-sm text-gray-500 max-w-xl mx-auto">
-              Monthly figures from Miami Realtors Association. Months supply below 3 = seller's market, 3–6 = balanced, above 6 = buyer's market.
+              Pick a county. Monthly figures from Miami Realtors Association. Months supply below 3 = seller's market, 3–6 = balanced, above 6 = buyer's market.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            <CountyCard county="Miami-Dade" />
-            <CountyCard county="Broward" />
-            <CountyCard county="Palm Beach" />
-          </div>
+          <CountyTabs />
         </div>
       </section>
 
@@ -424,6 +608,19 @@ export default function MarketDataPage() {
             </p>
           </div>
           <CityTable />
+        </div>
+      </section>
+
+      <BuyerCorridorTiles />
+
+      {/* FAQ: questions only, each answer opens on tap */}
+      <section className="bg-white py-12 md:py-16 px-4" aria-labelledby="market-faq-heading">
+        <div className="max-w-3xl mx-auto">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Questions</p>
+          <h2 id="market-faq-heading" className="mt-2 mb-6 font-serif text-2xl md:text-3xl text-ink-primary">
+            Markets and coverage
+          </h2>
+          <FaqAccordion faqs={MARKET_FAQS} tone="light" defaultOpen={-1} />
         </div>
       </section>
 

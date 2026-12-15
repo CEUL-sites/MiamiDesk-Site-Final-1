@@ -352,8 +352,11 @@ These apply to **all** public-facing copy — English, Spanish, journal posts, A
 desk responses, meta descriptions, and alt text alike. `.claude/agents/compliance-reviewer.md`
 is the enforcing agent; these are its hard rules.
 
-1. **No `$69B` / `$69 billion` anywhere.** That figure belongs to the
-   association, not to Carlos or URG. Approved network facts: 3,500+ URG agents,
+1. **No `$69B` / `$69 billion` anywhere, with one exception.** That figure belongs to the
+   association, not to Carlos or URG. The one allowed place is the paid access
+   card in `src/components/CooperationRoutes.tsx`, once per language, worded as
+   volume sold by association members in 2025 (source: April 2026 merger
+   announcement). `scripts/verify-banned-figures.mjs` enforces this. Approved network facts: 3,500+ URG agents,
    Florida office network (or "19 Florida office locations"), 25+ years South Florida presence, full-service brokerage
    with in-house title company.
 2. **No time-based promises** — no "Day 1 MLS activation," "within 24 hours,"
@@ -595,7 +598,6 @@ Project agents in `.claude/agents/`, use them for what they own:
 | `/buy` | BuyersPage |
 | `/new-construction` | NewConstructionPage |
 | `/listings` | ListingsPage |
-| `/markets` | MarketsPage |
 | `/market-data` | MarketDataPage |
 | `/journal`, `/journal/:slug` | JournalListPage, JournalPostPage |
 | `/global-desk` | GlobalDeskPage (nav label: "Global Desk"; `/spain-desk` 301s here) |
@@ -612,5 +614,5 @@ Project agents in `.claude/agents/`, use them for what they own:
 | `*` | NotFoundPage (served as a real 404 by netlify.toml) |
 
 Legacy `/sell-south-florida`, `/madrid`, `/madrid-miami`, `/miami-mls-international-desk`,
-`/developers-agencies`, `/market`, `/market/:city`, `/es/madrid` all redirect —
+`/developers-agencies`, `/markets` (retired 2026-12; now `/market-data`), `/market`, `/market/:city`, `/es/madrid` all redirect —
 both in `main.tsx` and `netlify.toml`.

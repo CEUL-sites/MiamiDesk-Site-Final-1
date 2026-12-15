@@ -288,7 +288,7 @@ export default function BuyersPage() {
                   <Search size={15} className="mr-1.5 inline" /> Search Live MLS
                 </a>
                 <a
-                  href="/markets"
+                  href="/market-data"
                   className="advisory-secondary"
                   onClick={() =>
                     trackMicroConversion("hp_cta_click", {
@@ -297,7 +297,7 @@ export default function BuyersPage() {
                     })
                   }
                 >
-                  Explore South Florida Markets
+                  See South Florida Market Data
                 </a>
               </div>
               <p className="advisory-note">

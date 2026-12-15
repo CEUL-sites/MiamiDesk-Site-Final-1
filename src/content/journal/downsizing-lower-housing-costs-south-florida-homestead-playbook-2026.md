@@ -22,7 +22,7 @@ Two homes of identical square footage can carry wildly different monthly costs d
 
 ## The Recurring Costs a Right-Sized Home Can Cut
 
-- **Mortgage principal & interest.** Usually the largest single line. If your net sale proceeds exceed the price of the replacement home, you may be able to buy the next one outright and remove this cost entirely.
+- **Mortgage principal & interest.** Usually the largest single line. If your net sale proceeds exceed the price of the replacement home, you may be able to buy the next one outright and remove this cost entirely. Timing the sale and the purchase is its own decision; our [guide to selling and buying a house at the same time in Florida](/journal/sell-and-buy-house-same-time-florida-2026) compares selling first with a bridge loan or a HELOC.
 - **Property taxes.** A lower-value home generally carries a lower tax bill — and in Florida you can carry part of your accumulated Save Our Homes benefit with you (more below) so the new home is taxed on a reduced value.
 - **Homeowner's, windstorm & flood insurance.** In South Florida this is one of the fastest-growing line items. A smaller, newer, or inland home — or a condo where the master policy covers the structure — can materially change your premium. Newer roofs and impact windows also affect what insurers charge.
 - **HOA, condo, and CDD fees.** These vary enormously. Some communities trade high dues for low individual maintenance; others are the reverse. The point is to choose the structure deliberately, not inherit it.

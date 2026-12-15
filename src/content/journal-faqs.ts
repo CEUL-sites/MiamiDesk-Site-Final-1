@@ -27,6 +27,24 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
       a: 'Across all prices, Miami-Dade condos and townhouses had 12.7 months of supply in October 2026, which gives buyers more choice than in a balanced market. Luxury inventory at $1,000,000 or more was 2,477 active listings, 8.7% fewer than a year earlier.',
     },
   ],
+  'weston-home-valuation-cma-net-proceeds-2027': [
+    {
+      q: 'What is the median home price in Weston, FL entering 2027?',
+      a: 'In the MIAMI REALTORS® Q3 2026 Broward city report, Weston single-family homes recorded a $900,000 median sale price (-0.6% year over year), a $1,104,237 average, 4.1 months of supply, 46 median days to contract and 94.0% of original list price received. Weston townhouses and condos recorded a $444,500 median (+20.1%) with 8.3 months of supply and 43 median days to contract.',
+    },
+    {
+      q: 'Why is an online estimate often wrong for a Weston home?',
+      a: 'Automated estimates average price per square foot across Weston neighborhoods that buyers treat as separate markets. They rarely capture lake, golf or preserve exposure, guard-gated versus non-gated communities and HOA terms, public school assignment, or roof age and wind mitigation, which change the buyer\'s insurance cost. A Comparative Market Analysis prices the individual home from adjusted closed sales.',
+    },
+    {
+      q: 'What closing costs does a Weston seller pay?',
+      a: "Weston is in Broward County, where the seller customarily pays Florida deed documentary stamps at $0.70 per $100 under Fla. Stat. § 201.02, which is $6,300 on a $900,000 sale. By Broward custom the buyer usually pays the owner's title insurance policy. The seller also pays the mortgage payoff, prorated property taxes, HOA or condo estoppel fees and brokerage compensation as agreed in writing.",
+    },
+    {
+      q: 'Can I keep my homestead savings if I sell in Weston and buy again in Florida?',
+      a: 'Through Florida homestead portability, an owner who establishes a new Florida homestead may carry the lesser of $500,000 or the difference between the prior home\'s just value and assessed value, scaled down when the new home is worth less. County property appraisers state that Amendment 3 does not change portability. Confirm eligibility and filing with the property appraiser and a tax professional.',
+    },
+  ],
   'coral-springs-home-valuation-cma-net-proceeds-2027': [
     {
       q: 'What Are Coral Springs Home and Condo Prices Entering 2027?',
@@ -424,6 +442,10 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
   ],
   'sell-and-buy-house-same-time-florida-2026': [
+    {
+      q: 'How do I sell my house and buy a new one at the same time in Florida?',
+      a: 'Start by getting pre-approved for the next purchase both with the current home still owned and with it sold, and estimate the net proceeds the sale will release. Then choose a structure: sell first and negotiate an extended closing or a post-closing occupancy, buy first with a bridge loan or a HELOC, or make the purchase contingent on the sale. List the current home with the closing terms you need already decided, write the purchase contract to the same timeline, and close in sequence so the sale proceeds fund the purchase or repay the bridge financing.',
+    },
     {
       q: 'What Florida taxes apply to a bridge loan or a HELOC?',
       a: 'Two state taxes apply when a mortgage is recorded in Florida. Documentary stamp tax under section 201.08 is 35 cents on each $100 of the debt, and the nonrecurring intangible tax under section 199.133 is 2 mills per dollar. On a $500,000 closed-end bridge loan that is $1,750 plus $1,000, or $2,750, before lender fees. A line of credit is handled differently: intangible tax is paid on the maximum line at recording, while documentary stamp tax is paid on the initial debt and then on each advance. Your lender\'s closing disclosure shows the exact charges.',
