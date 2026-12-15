@@ -124,6 +124,7 @@ netlify/functions/          Serverless handlers
 netlify/functions/_shared/  Cross-function helpers (whatsapp, leadDedup, leadScore, nurture, requestGuard, AI desk)
 scripts/                    Build helpers, OG renderers, verify:* scripts, daily journal publisher
 docs/sources/               Primary documents backing every verified figure
+docs/MEDIA-ASSET-INDEX.md   Current approved videos (flagship film) and superseded exports — check before using any video
 .claude/agents/             Project subagents (see Subagents)
 ```
 
