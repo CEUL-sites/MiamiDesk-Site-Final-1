@@ -5,6 +5,8 @@ import { CONTACT, LEAD_MAGNETS } from "../../constants";
 import { pushEvent, trackFunnelEvent, trackLead } from "../../lib/analytics";
 import { getAttribution, getLeadSource } from "../../lib/attribution";
 import { submitWithBackup } from "../../lib/leadNotify";
+import { usePropertyPhotos } from "../../lib/leadPhotos";
+import { PropertyPhotosField } from "./PropertyPhotosField";
 
 // ──────────────────────────────────────────────────────────────────────────
 // Short-form Spain / international seller intake.
@@ -133,6 +135,7 @@ export function SpainSellerForm({
   const [form, setForm] = useState(initial);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [error, setError] = useState("");
+  const photos = usePropertyPhotos();
   const startFired = useRef(false);
   const renderedAt = useRef(Date.now());
 
@@ -154,6 +157,8 @@ export function SpainSellerForm({
     if (status === "submitting") return;
     setStatus("submitting");
     setError("");
+    // Optional photos upload as they are picked; wait briefly for any still sending.
+    const photoFields = await photos.finalize(20000);
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 12000);
     try {
@@ -167,6 +172,7 @@ export function SpainSellerForm({
           "bot-field": "",
           formRenderedAt: String(renderedAt.current),
           ...form,
+          ...photoFields,
           language: lang,
           sourcePage,
           ...getAttribution(),
@@ -189,7 +195,7 @@ export function SpainSellerForm({
         messagingConsent: form.messagingConsent,
         leadSource: getLeadSource(),
         desk: "spain",
-        crmFields: { ...form, language: lang },
+        crmFields: { ...form, ...photoFields, language: lang },
         botField: "",
         formRenderedAt: String(renderedAt.current),
       },
@@ -213,6 +219,7 @@ export function SpainSellerForm({
       trackLead("seller", { form: FORM_NAME, page: sourcePage, language: lang });
       setStatus("success");
       setForm(initial);
+      photos.reset();
     } catch (err) {
       setError(err instanceof DOMException && err.name === "AbortError" ? t.timeout : t.failed);
       setStatus("error");
@@ -389,6 +396,8 @@ export function SpainSellerForm({
           ))}
         </Select>
       </div>
+
+      <PropertyPhotosField photos={photos} lang={lang} tone="dark" className="mt-4" />
 
       <label className="mt-3 flex cursor-pointer items-start gap-2.5">
         <input

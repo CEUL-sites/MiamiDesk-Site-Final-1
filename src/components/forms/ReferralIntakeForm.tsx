@@ -4,6 +4,8 @@ import { CONTACT } from "../../constants";
 import { trackLead, pushEvent, navigateAfterTracking } from "../../lib/analytics";
 import { getAttribution, getLeadSource } from "../../lib/attribution";
 import { submitWithBackup } from "../../lib/leadNotify";
+import { usePropertyPhotos } from "../../lib/leadPhotos";
+import { PropertyPhotosField } from "./PropertyPhotosField";
 
 type Purpose = "agent_registration" | "client_referral" | "listing_review" | "professional_inquiry";
 const INITIAL: Record<string, string> = {
@@ -38,6 +40,9 @@ export function ReferralIntakeForm({language = "en", initialPurpose = "agent_reg
   const renderedAt = useRef(Date.now());
   const formStartFired = useRef(false);
   const clientReferral = form.registrationPurpose === "client_referral";
+  // Optional property photos: only where a property is being presented.
+  const photosShown = clientReferral || form.registrationPurpose === "listing_review";
+  const photos = usePropertyPhotos();
   const set = (key: string) => (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm(old => ({...old, [key]: event.target.value}));
   const id = (name: string) => `${formName}-${name}`;
@@ -62,6 +67,8 @@ export function ReferralIntakeForm({language = "en", initialPurpose = "agent_reg
       setStatus("error"); return;
     }
     setStatus("submitting"); setErr("");
+    // Optional photos upload as they are picked; wait briefly for any still sending.
+    const photoFields = photosShown ? await photos.finalize(20000) : {photoBatch: "", photoCount: ""};
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 12000);
     // Switching to agent-only registration must not send client identity left in hidden controls.
@@ -71,7 +78,7 @@ export function ReferralIntakeForm({language = "en", initialPurpose = "agent_reg
       await submitWithBackup(
         () => fetch("/", {
         method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, signal: controller.signal,
-        body: new URLSearchParams({"form-name": formName, "bot-field": "", ...submitted,
+        body: new URLSearchParams({"form-name": formName, "bot-field": "", ...submitted, ...photoFields,
           source: sourcePage || (es ? "es-agentes" : formName), sourcePage: page, ...getAttribution(),
           language, registrationVersion: "2", formRenderedAt: String(renderedAt.current)}).toString(),
       }),
@@ -79,7 +86,7 @@ export function ReferralIntakeForm({language = "en", initialPurpose = "agent_reg
         city: form.country, timeline: form.referralType,
         message: `${form.registrationPurpose} · ${form.brokerageName} · ${form.clientSummary}`,
         sourcePage: page, formName, leadSource: getLeadSource(),
-        crmFields: {...submitted, language, registrationVersion: "2"},
+        crmFields: {...submitted, ...photoFields, language, registrationVersion: "2"},
         botField: "", formRenderedAt: String(renderedAt.current)},
       );
       if (!es) fetch("/.netlify/functions/lead-acknowledgment", {
@@ -175,6 +182,7 @@ export function ReferralIntakeForm({language = "en", initialPurpose = "agent_reg
         <Field id={id("clientSummary")} label={clientReferral ? t("Client requirements / context *", "Necesidades / contexto del cliente *") : t("Cooperation interests / message", "Interés de colaboración / mensaje")}>
           <textarea id={id("clientSummary")} name="clientSummary" required={clientReferral} rows={4} className="form-input" value={form.clientSummary} onChange={set("clientSummary")} />
         </Field>
+        {photosShown && <PropertyPhotosField photos={photos} lang={language} tone="light" />}
         {status === "error" && <p role="alert" className="font-sans text-sm text-red-600">{err}</p>}
         <button type="submit" disabled={status === "submitting"} className="group flex w-full items-center justify-center gap-3 bg-navy py-4 font-mono text-xs uppercase tracking-[0.12em] text-white transition-all hover:bg-gold disabled:opacity-60">
           {status === "submitting" ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}

@@ -6,6 +6,8 @@ import { CONTACT, LEAD_MAGNETS } from "../constants";
 import { trackLead, trackFunnelEvent, pushEvent, trackMicroConversion } from "../lib/analytics";
 import { getAttribution, getLeadSource } from "../lib/attribution";
 import { submitWithBackup } from "../lib/leadNotify";
+import { usePropertyPhotos } from "../lib/leadPhotos";
+import { PropertyPhotosField } from "./forms/PropertyPhotosField";
 
 import { loadGooglePlaces } from "../lib/googlePlaces";
 import { restoreManualAddressEntry } from "./heroSellerFormModel";
@@ -133,6 +135,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
   };
   const [form, setForm]       = useState(initial);
   const [step, setStep]       = useState<1 | 2>(valuation && initialAddress ? 2 : 1);
+  const photos = usePropertyPhotos();
   const [status, setStatus]   = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [error, setError]     = useState("");
   const addressRef            = useRef<HTMLInputElement>(null);
@@ -228,6 +231,8 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
     setStatus("submitting");
     setError("");
     setForm((f) => ({ ...f, propertyAddress: f.propertyAddress.trim() }));
+    // Optional photos upload as they are picked; wait briefly for any still sending.
+    const photoFields = valuation ? { photoBatch: "", photoCount: "" } : await photos.finalize(20000);
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 12000);
     try {
@@ -241,6 +246,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
             "bot-field": "",
             formRenderedAt: String(renderedAt.current),
             ...form,
+            ...photoFields,
             sourcePage,
             ...getAttribution(),
           }),
@@ -250,6 +256,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
           propertyAddress: form.propertyAddress, city: form.city, timeline: form.timeline,
           sourcePage, formName: "seller-hero", leadSource: getLeadSource(),
           botField: "", formRenderedAt: String(renderedAt.current), messagingConsent: form.messagingConsent,
+          ...(photoFields.photoBatch ? { crmFields: { ...photoFields } } : {}),
         },
         () => {
           trackLead("seller", { form: "seller-hero", page: sourcePage });
@@ -258,6 +265,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
       );
       setStatus("success");
       setForm(initial);
+      photos.reset();
       setStep(1);
     } catch (err) {
       setError(err instanceof DOMException && err.name === "AbortError" ? t.timeout : t.failed);
@@ -477,6 +485,8 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
             </select>
             <span aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-gold/60 text-xs">▾</span>
           </div>
+
+          {!valuation && <PropertyPhotosField photos={photos} lang={lang} tone="dark" className="mt-2.5" />}
 
           {/* WhatsApp/SMS consent — optional opt-in */}
           <label className="mt-2 flex cursor-pointer items-start gap-2.5">
