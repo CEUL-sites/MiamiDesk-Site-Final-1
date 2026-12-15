@@ -7,7 +7,7 @@ import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { MLSTicker } from "../components/MLSTicker";
 import { NeoListingsEmbed } from "../components/NeoListingsEmbed";
 import { PropertyMarketFeed } from "../components/PropertyMarketFeed";
-import { ListingsBrowser } from "../components/listings/ListingsBrowser";
+import { PropertySearchTabs } from "../components/listings/PropertySearchTabs";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { CONTACT } from "../constants";
 
@@ -100,6 +100,8 @@ export default function ListingsPage() {
           <p className="mx-auto mt-5 max-w-2xl font-sans text-base leading-relaxed text-white/65">
             Search the live Miami and South Florida REALTORS® MLS, plus new
             pre-construction developments — Miami-Dade, Broward, and Palm Beach.
+            International properties registered with the Miami Global Desk have
+            their own tab.
           </p>
           <div className="mt-8">
             <a
@@ -120,8 +122,8 @@ export default function ListingsPage() {
         {/* ── Live MLS ticker strip ─────────────────────────────── */}
         <MLSTicker />
 
-        {/* ── Searchable live MLS browser (Bridge IDX proxy) ─────── */}
-        <ListingsBrowser />
+        {/* ── Search: live MLS (Bridge IDX) or the International Portal, never mixed ── */}
+        <PropertySearchTabs />
 
         {/* ── Weston market feed (weekly-cached Bridge API data) ── */}
         <PropertyMarketFeed />

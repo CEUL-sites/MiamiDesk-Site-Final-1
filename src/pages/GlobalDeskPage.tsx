@@ -17,6 +17,7 @@ import { HeroVideoBackdrop, type HeroPoster } from "../components/heroes/HeroVid
 import { JsonLd } from "../components/SEO/JsonLd";
 import { GlobalDeskListingForm } from "../components/forms/GlobalDeskListingForm";
 import { CooperationRoutes, COOPERATION_REGISTER_PATH } from "../components/CooperationRoutes";
+import { PORTAL_PAGE_PATH } from "../components/portal/PortalBrowser";
 import { AgencyPartnerForm } from "../components/forms/AgencyPartnerForm";
 import { pushEvent } from "../lib/analytics";
 import { HouseBotHero } from "../components/housebot/HouseBotHero";
@@ -366,6 +367,10 @@ export default function GlobalDeskPage() {
                 <span className="mt-1 block font-sans text-sm leading-relaxed text-white/75">
                   {lang === "es" ? "en el Registro Global de Cooperación entre Agentes Inmobiliarios y ofrezca honorarios de cooperación a los agentes compradores de Florida." : "on the Global Real Estate Agent Cooperation Registry, and offer Florida buyer agents a cooperation fee."}
                 </span>
+              </a>
+              <a href={PORTAL_PAGE_PATH[lang]} className="mt-3 inline-flex items-center gap-2 font-sans text-sm text-white/80 underline decoration-gold/60 underline-offset-4 hover:text-gold" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "international_portal",cta_location: "hero",language: lang})}>
+                {lang === "es" ? "Ver el Portal Internacional de Propiedades" : "Browse the International Property Portal"}
+                <ArrowRight size={14} aria-hidden="true" />
               </a>
               <p className="global-desk-hero-signature">Carlos Uzcategui <span aria-hidden="true">·</span> United Realty Group</p>
               <div className="mt-4"><RanchDeskBadge lang={lang} tone="light" /></div>

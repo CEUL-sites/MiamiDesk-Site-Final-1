@@ -157,6 +157,15 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/registro-cooperacion"/>
   </url>
 <url>
+    <loc>https://homesprofessional.com/global-desk/properties</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homesprofessional.com/global-desk/properties"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://homesprofessional.com/global-desk/properties"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/propiedades-internacionales"/>
+  </url>
+<url>
     <loc>https://homesprofessional.com/ranch-and-farmland-sales</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -296,6 +305,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://homesprofessional.com/global-desk/cooperation-register"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://homesprofessional.com/global-desk/cooperation-register"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/registro-cooperacion"/>
+  </url>
+<url>
+    <loc>https://homesprofessional.com/es/propiedades-internacionales</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homesprofessional.com/global-desk/properties"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://homesprofessional.com/global-desk/properties"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/propiedades-internacionales"/>
   </url>
 <url>
     <loc>https://homesprofessional.com/es/comprar</loc>
