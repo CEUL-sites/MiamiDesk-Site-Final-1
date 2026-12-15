@@ -20,7 +20,6 @@ const HREFLANG_PAIRS = [
   { en: '/agents', es: '/es/agentes' },
   { en: '/global-desk', es: '/es/spain-desk' },
   { en: '/global-desk/cooperation-register', es: '/es/registro-cooperacion' },
-  { en: '/global-desk/properties', es: '/es/propiedades-internacionales' },
   { en: '/sell-doral', es: '/es/vender-doral' },
   { en: '/sell-brickell', es: '/es/vender-brickell' },
   { en: '/sell-coral-gables', es: '/es/vender-coral-gables' },

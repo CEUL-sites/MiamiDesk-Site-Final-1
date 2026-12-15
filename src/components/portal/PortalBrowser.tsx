@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
-import { PortalHeroVideo } from "./PortalHeroVideo";
+import { CooperationRegisterForm } from "../forms/CooperationRegisterForm";
 import { CONTACT } from "../../constants";
 import { PORTAL_LISTINGS, type PortalLang, type PortalListing } from "../../data/portalListings";
 import { pushEvent } from "../../lib/analytics";
@@ -15,19 +15,27 @@ import {
   formatPortalPrice,
   formatSqm,
   portalCountries,
-  portalFiltersFromSearch,
-  portalFiltersToSearch,
 } from "./portalModel";
 
-export const PORTAL_PAGE_PATH = { en: "/global-desk/properties", es: "/es/propiedades-internacionales" } as const;
-const REGISTER_PATH = { en: "/global-desk/cooperation-register", es: "/es/registro-cooperacion" } as const;
+/** Where the portal block lives: a section of the Global Desk page. */
+export const PORTAL_ANCHOR = "international-portal";
+export const PORTAL_SUBMIT_HASH = "#international-portal-submit";
 
 const COPY = {
   en: {
-    eyebrow: "International Property Portal · Miami Global Desk",
-    heading: "Search International Properties",
+    eyebrow: "International Property Portal",
+    heading: "Search or submit an international listing",
     subtitle:
-      "Properties outside Florida registered by owners, agents and agencies who offer cooperation to Florida buyer agents. Reviewed by the Miami Global Desk before they appear. These are not MLS listings.",
+      "Properties outside Florida whose owners, agents or agencies offer cooperation to Florida buyer agents. Search what the desk has approved, or submit a property in about four minutes.",
+    tabSearch: "Search listings",
+    tabSearchSub: (n: number) => `${n} approved · not MLS`,
+    tabSubmit: "Submit a listing",
+    tabSubmitSub: "Free · reviewed by the desk",
+    submitPoints: [
+      "Free to submit. No call, no payment and nothing to sign.",
+      "The desk reviews each property and keeps it on file to match it with buyers and Florida buyer agents.",
+      "Tick the portal box in the form to have it shown in this search after review. Placement on the Miami MLS is a separate service, explained after you submit.",
+    ],
     searchPlaceholder: "Search by city, region, country or property name…",
     searchAria: "Search international properties by city, region, country or name",
     country: "Country", allCountries: "All countries",
@@ -61,10 +69,19 @@ const COPY = {
     agentText: (l: PortalListing) => `Hello Carlos, I am a licensed real estate agent with a buyer who may fit ${l.title.en} (portal ref. ${l.id}). Please send the cooperation terms.`,
   },
   es: {
-    eyebrow: "Portal Inmobiliario Internacional · Miami Global Desk",
-    heading: "Buscar Propiedades Internacionales",
+    eyebrow: "Portal Inmobiliario Internacional",
+    heading: "Busque o envíe un inmueble internacional",
     subtitle:
-      "Inmuebles fuera de Florida registrados por propietarios, agentes y agencias que ofrecen colaboración a agentes compradores de Florida. El Miami Global Desk los revisa antes de publicarlos. No son listados del MLS.",
+      "Inmuebles fuera de Florida cuyos propietarios, agentes o agencias ofrecen colaboración a los agentes compradores de Florida. Busque lo que el desk ha aprobado o envíe un inmueble en unos cuatro minutos.",
+    tabSearch: "Buscar inmuebles",
+    tabSearchSub: (n: number) => `${n} aprobado${n === 1 ? "" : "s"} · no es MLS`,
+    tabSubmit: "Enviar un inmueble",
+    tabSubmitSub: "Gratis · revisado por el desk",
+    submitPoints: [
+      "Envío gratuito. Sin llamada, sin pago y sin nada que firmar.",
+      "El desk revisa cada inmueble y lo guarda para cruzarlo con compradores y agentes compradores de Florida.",
+      "Marque la casilla del portal en el formulario para que aparezca en esta búsqueda tras la revisión. La colocación en el MLS de Miami es un servicio aparte, que se explica después del envío.",
+    ],
     searchPlaceholder: "Buscar por ciudad, región, país o nombre del inmueble…",
     searchAria: "Buscar propiedades internacionales por ciudad, región, país o nombre",
     country: "País", allCountries: "Todos los países",
@@ -108,7 +125,7 @@ function waLink(text: string): string {
 }
 
 function selectClass() {
-  return "w-full appearance-none border border-white/15 bg-navy/60 px-3 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-white/80 focus:border-gold focus:outline-none";
+  return "w-full appearance-none border border-white/15 bg-navy/60 px-3 py-2.5 font-sans text-sm text-white/85 focus:border-gold focus:outline-none";
 }
 
 function shortPrice(v: string, lang: PortalLang): string {
@@ -256,7 +273,7 @@ function PortalDetail({ listing, lang, onClose }: { listing: PortalListing; lang
   );
 }
 
-function PortalCard({ listing, lang, onSelect }: { listing: PortalListing; lang: PortalLang; onSelect: (l: PortalListing) => void }) {
+function PortalRow({ listing, lang, onSelect }: { listing: PortalListing; lang: PortalLang; onSelect: (l: PortalListing) => void }) {
   const t = COPY[lang];
   const photo = listing.photos[0];
   const facts = [
@@ -269,199 +286,165 @@ function PortalCard({ listing, lang, onSelect }: { listing: PortalListing; lang:
     <button
       type="button"
       onClick={() => onSelect(listing)}
-      className="group flex h-full w-full flex-col overflow-hidden border border-gold/20 bg-navy/75 text-left shadow-[0_14px_34px_rgba(0,0,0,0.28)] transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 focus:outline-none focus:ring-2 focus:ring-gold"
+      className="group grid w-full grid-cols-[6.5rem_1fr] gap-4 border-b border-white/10 py-4 text-left transition-colors hover:bg-white/[0.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:grid-cols-[9rem_1fr_auto] sm:items-center sm:px-2"
     >
-      <div className="relative h-52 w-full overflow-hidden bg-navy/40">
-        {photo ? (
-          <img src={photo.src} alt={photo.alt[lang]} loading="lazy" width="400" height="208" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-        ) : (
-          <div className="flex h-full items-center justify-center font-mono text-xs uppercase tracking-[0.12em] text-white/70">—</div>
-        )}
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-navy-deep via-navy-deep/40 to-transparent" />
-        <div className="absolute left-3 top-3 bg-gold px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-navy-deep shadow">
-          {PORTAL_TYPE_LABELS[lang][listing.type]}
-        </div>
-        <div className="absolute right-3 top-3 border border-white/25 bg-navy-deep/85 px-2.5 py-1 font-mono text-xs uppercase tracking-[0.12em] text-white/85 backdrop-blur-sm">
-          {countryLabel(listing.country, lang)}
-        </div>
+      <div className="h-20 w-full overflow-hidden bg-navy/50 sm:h-24">
+        {photo && <img src={photo.src} alt={photo.alt[lang]} loading="lazy" width="144" height="96" className="h-full w-full object-cover" />}
       </div>
-      <div className="flex flex-1 flex-col gap-2.5 p-5">
-        <p className="font-serif text-2xl font-semibold leading-none text-white">{formatPortalPrice(listing, lang)}</p>
-        <p className="font-sans text-sm leading-snug text-white/85">{listing.title[lang]}</p>
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{listing.city} · {listing.region[lang]}</p>
-        {facts.length > 0 && <p className="font-sans text-xs text-white/70">{facts.join(" · ")}</p>}
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
-          <span className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-white/60">{t.cardSource}</span>
-          {listing.cooperationOffered && (
-            <span className="border border-emerald-500/30 bg-emerald-500/15 px-2 py-0.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-emerald-300">
-              {t.cooperation}
-            </span>
-          )}
-        </div>
-        <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold opacity-80 group-hover:opacity-100">{t.view}</span>
+      <div className="min-w-0">
+        <p className="font-serif text-xl font-semibold leading-none text-white">{formatPortalPrice(listing, lang)}</p>
+        <p className="mt-1.5 truncate font-sans text-sm text-white/85">{listing.title[lang]}</p>
+        <p className="mt-1 font-sans text-xs text-white/60">
+          {listing.city} · {listing.region[lang]} · {countryLabel(listing.country, lang)}
+          {facts.length > 0 && <span className="text-white/50"> · {facts.join(" · ")}</span>}
+        </p>
+      </div>
+      <div className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-1 sm:col-span-1 sm:flex-col sm:items-end">
+        <span className="font-sans text-xs text-white/55">{PORTAL_TYPE_LABELS[lang][listing.type]} · {t.cardSource}</span>
+        <span className="font-sans text-sm text-gold group-hover:underline">{t.view}</span>
       </div>
     </button>
   );
 }
 
 /**
- * Search for approved International Property Portal entries. Same look as the
- * MLS search, but a separate result set: portal entries are never mixed with
- * IDX listings (see src/data/portalListings.ts).
+ * The International Property Portal: one compact block on the Global Desk page
+ * with two tabs. Search shows approved entries only, never mixed with MLS (IDX)
+ * data. Submit is the Cooperation Register form, so every submission lands in
+ * the same Netlify Forms, Google Sheets and HubSpot records as the register.
  */
-export function PortalBrowser({
-  lang = "en",
-  syncUrl = true,
-  showHeader = true,
-  sectionId = "portal-search",
-}: {
-  lang?: PortalLang;
-  syncUrl?: boolean;
-  showHeader?: boolean;
-  sectionId?: string;
-}) {
+export function PortalBrowser({ lang = "en" }: { lang?: PortalLang }) {
   const t = COPY[lang];
-  const [filters, setFilters] = useState<PortalFilters>(() =>
-    typeof window === "undefined" ? { ...PORTAL_DEFAULTS } : portalFiltersFromSearch(window.location.search),
+  const [tab, setTab] = useState<"search" | "submit">(() =>
+    typeof window !== "undefined" && window.location.hash === PORTAL_SUBMIT_HASH ? "submit" : "search",
   );
+  const [filters, setFilters] = useState<PortalFilters>({ ...PORTAL_DEFAULTS });
   const [selected, setSelected] = useState<PortalListing | null>(null);
   const countries = useMemo(() => portalCountries(PORTAL_LISTINGS), []);
+  const approved = useMemo(() => filterPortalListings(PORTAL_LISTINGS, PORTAL_DEFAULTS), []);
   const results = useMemo(() => filterPortalListings(PORTAL_LISTINGS, filters), [filters]);
   const hasActiveFilters = (Object.keys(PORTAL_DEFAULTS) as (keyof PortalFilters)[]).some((k) => filters[k] !== PORTAL_DEFAULTS[k]);
 
   useEffect(() => {
-    if (!syncUrl || typeof window === "undefined") return;
-    const qs = portalFiltersToSearch(window.location.search, filters);
-    window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`);
-  }, [filters, syncUrl]);
+    if (typeof window === "undefined") return;
+    const onHash = () => {
+      if (window.location.hash === PORTAL_SUBMIT_HASH) setTab("submit");
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  const choose = (next: "search" | "submit") => {
+    if (next === tab) return;
+    setTab(next);
+    pushEvent("portal_tab_switch", { portal_tab: next, language: lang });
+  };
 
   const set = (k: keyof PortalFilters) => (e: ChangeEvent<HTMLSelectElement | HTMLInputElement>) =>
     setFilters((f) => ({ ...f, [k]: e.target.value }));
 
+  const tabClass = (active: boolean) =>
+    `flex-1 border-b-2 px-4 py-3 text-left transition-colors sm:flex-none sm:px-6 ${
+      active ? "border-gold text-white" : "border-transparent text-white/60 hover:text-white"
+    }`;
+
   return (
-    <section className="scroll-mt-20 border-y border-gold/20 bg-navy-deep py-14 md:py-20" id={sectionId} lang={lang}>
-      <div className="mx-auto max-w-7xl px-6">
-        {showHeader && (
-          <div className="relative isolate -mx-6 mb-8 overflow-hidden px-6 pb-10 pt-24 md:mx-0 md:px-10 md:pt-40">
-            <PortalHeroVideo />
-            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep via-navy-deep/50 to-transparent" />
-            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep/80 to-transparent" />
-            <p className="font-sans text-sm text-white/70">{t.eyebrow}</p>
-            <h2 className="mt-4 font-serif leading-tight text-white" style={{ fontSize: "clamp(1.85rem, 3.5vw, 2.8rem)" }}>
-              {t.heading}
-            </h2>
-            <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-white/65">{t.subtitle}</p>
-            <p className="mt-8 font-sans text-xs text-white/40">{lang === "es" ? "Recreación conceptual. No es un inmueble en venta." : "Conceptual rendering. Not a property for sale."}</p>
-          </div>
-        )}
-
-        <div className="border border-white/12 bg-white/[0.03] p-4 shadow-xl backdrop-blur-sm sm:p-6">
-          <div className="relative mb-4">
-            <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-gold" />
-            <input
-              type="search"
-              value={filters.q}
-              onChange={set("q")}
-              placeholder={t.searchPlaceholder}
-              aria-label={t.searchAria}
-              className="w-full border border-white/15 bg-navy/70 py-3 pl-10 pr-4 font-sans text-sm text-white placeholder-white/55 focus:border-gold focus:outline-none"
-            />
-          </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            <label className="block">
-              <span className="mb-1 block font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.country}</span>
-              <select value={filters.country} onChange={set("country")} className={selectClass()}>
-                <option value="">{t.allCountries}</option>
-                {countries.map((c) => <option key={c} value={c}>{countryLabel(c, lang)}</option>)}
-              </select>
-            </label>
-            <label className="block">
-              <span className="mb-1 block font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.type}</span>
-              <select value={filters.type} onChange={set("type")} className={selectClass()}>
-                <option value="">{t.allTypes}</option>
-                {PORTAL_TYPES.map((ty) => <option key={ty} value={ty}>{PORTAL_TYPE_LABELS[lang][ty]}</option>)}
-              </select>
-            </label>
-            <label className="block">
-              <span className="mb-1 block font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.offer}</span>
-              <select value={filters.offer} onChange={set("offer")} className={selectClass()}>
-                <option value="">{t.allOffers}</option>
-                <option value="sale">{PORTAL_OFFER_LABELS[lang].sale}</option>
-                <option value="rent">{PORTAL_OFFER_LABELS[lang].rent}</option>
-              </select>
-            </label>
-            <label className="block">
-              <span className="mb-1 block font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.minPrice}</span>
-              <select value={filters.minPrice} onChange={set("minPrice")} className={selectClass()}>
-                {MIN_PRICES.map((p) => <option key={p} value={p}>{p ? shortPrice(p, lang) : t.noMin}</option>)}
-              </select>
-            </label>
-            <label className="block">
-              <span className="mb-1 block font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.beds}</span>
-              <select value={filters.beds} onChange={set("beds")} className={selectClass()}>
-                <option value="">{t.anyBeds}</option>
-                {[1, 2, 3, 4, 5].map((b) => <option key={b} value={String(b)}>{b}+</option>)}
-              </select>
-            </label>
-            <label className="block">
-              <span className="mb-1 block font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.sort}</span>
-              <select value={filters.sort} onChange={set("sort")} className={selectClass()}>
-                <option value="newest">{t.newest}</option>
-                <option value="price-desc">{t.priceDesc}</option>
-                <option value="price-asc">{t.priceAsc}</option>
-              </select>
-            </label>
-          </div>
+    <section id={PORTAL_ANCHOR} lang={lang} aria-labelledby="international-portal-heading" className="scroll-mt-20 border-b border-bone bg-ivory px-5 py-12 text-navy-deep sm:px-6 md:py-16">
+      <span id="international-portal-submit" className="block scroll-mt-20" aria-hidden="true" />
+      <div className="mx-auto max-w-6xl">
+        <div className="max-w-3xl">
+          <p className="font-sans text-sm text-navy/70">{t.eyebrow}</p>
+          <h2 id="international-portal-heading" className="mt-2 text-balance font-serif text-3xl leading-tight md:text-4xl">{t.heading}</h2>
+          <p className="mt-3 font-sans text-base leading-relaxed text-navy/80">{t.subtitle}</p>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-white/75" aria-live="polite">{t.matched(results.length)}</p>
-          {hasActiveFilters && (
-            <button type="button" onClick={() => setFilters({ ...PORTAL_DEFAULTS })} className="font-mono text-xs uppercase tracking-[0.12em] text-gold transition-opacity hover:opacity-75">
-              {t.reset}
+        <div className="mt-8 border border-navy/15 bg-navy-deep text-white shadow-[0_18px_40px_rgba(8,18,34,0.18)]">
+          <div className="flex border-b border-white/10 px-2 sm:px-4" role="tablist" aria-label={t.eyebrow}>
+            <button type="button" role="tab" id="portal-tab-search" aria-selected={tab === "search"} aria-controls="portal-panel" onClick={() => choose("search")} className={tabClass(tab === "search")}>
+              <span className="block font-sans text-sm font-semibold">{t.tabSearch}</span>
+              <span className="mt-0.5 block font-sans text-xs text-white/55">{t.tabSearchSub(approved.length)}</span>
             </button>
-          )}
+            <button type="button" role="tab" id="portal-tab-submit" aria-selected={tab === "submit"} aria-controls="portal-panel" onClick={() => choose("submit")} className={tabClass(tab === "submit")}>
+              <span className="block font-sans text-sm font-semibold">{t.tabSubmit}</span>
+              <span className="mt-0.5 block font-sans text-xs text-white/55">{t.tabSubmitSub}</span>
+            </button>
+          </div>
+
+          <div id="portal-panel" role="tabpanel" aria-labelledby={tab === "search" ? "portal-tab-search" : "portal-tab-submit"} className="p-4 sm:p-6">
+            {tab === "search" ? (
+              <>
+                <div className="grid grid-cols-2 gap-3 md:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
+                  <div className="relative col-span-2 md:col-span-1">
+                    <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-gold" />
+                    <input
+                      type="search"
+                      value={filters.q}
+                      onChange={set("q")}
+                      placeholder={t.searchPlaceholder}
+                      aria-label={t.searchAria}
+                      className="w-full border border-white/15 bg-navy/70 py-2.5 pl-10 pr-4 font-sans text-sm text-white placeholder-white/50 focus:border-gold focus:outline-none"
+                    />
+                  </div>
+                  <select aria-label={t.country} value={filters.country} onChange={set("country")} className={selectClass()}>
+                    <option value="">{t.allCountries}</option>
+                    {countries.map((c) => <option key={c} value={c}>{countryLabel(c, lang)}</option>)}
+                  </select>
+                  <select aria-label={t.type} value={filters.type} onChange={set("type")} className={selectClass()}>
+                    <option value="">{t.allTypes}</option>
+                    {PORTAL_TYPES.map((ty) => <option key={ty} value={ty}>{PORTAL_TYPE_LABELS[lang][ty]}</option>)}
+                  </select>
+                  <select aria-label={t.minPrice} value={filters.minPrice} onChange={set("minPrice")} className={selectClass()}>
+                    {MIN_PRICES.map((p) => <option key={p} value={p}>{p ? `${t.minPrice} ${shortPrice(p, lang)}` : t.noMin}</option>)}
+                  </select>
+                  <select aria-label={t.beds} value={filters.beds} onChange={set("beds")} className={selectClass()}>
+                    <option value="">{t.anyBeds}</option>
+                    {[1, 2, 3, 4, 5].map((b) => <option key={b} value={String(b)}>{b}+ {t.bedsShort}</option>)}
+                  </select>
+                </div>
+
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
+                  <p className="font-sans text-xs text-white/60" aria-live="polite">{t.matched(results.length)}</p>
+                  {hasActiveFilters && (
+                    <button type="button" onClick={() => setFilters({ ...PORTAL_DEFAULTS })} className="font-sans text-xs text-gold hover:underline">
+                      {t.reset}
+                    </button>
+                  )}
+                </div>
+
+                {results.length > 0 ? (
+                  <div>
+                    {results.map((l) => (
+                      <Fragment key={l.id}>
+                        <PortalRow listing={l} lang={lang} onSelect={setSelected} />
+                      </Fragment>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="py-8 text-center font-sans text-sm text-white/65">{t.empty}</p>
+                )}
+
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                  <p className="font-sans text-sm text-white/70">{t.registerLead}</p>
+                  <button type="button" onClick={() => choose("submit")} className="bg-gold px-5 py-2.5 font-sans text-sm font-semibold text-navy-deep transition-opacity hover:opacity-90">
+                    {t.tabSubmit} →
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <ul className="mb-6 grid gap-3 md:grid-cols-3">
+                  {t.submitPoints.map((point) => (
+                    <li key={point} className="border-l-2 border-gold/70 pl-3 font-sans text-sm leading-relaxed text-white/75">{point}</li>
+                  ))}
+                </ul>
+                <CooperationRegisterForm lang={lang} />
+              </>
+            )}
+          </div>
         </div>
 
-        {results.length > 0 ? (
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {results.map((l) => (
-              <Fragment key={l.id}>
-                <PortalCard listing={l} lang={lang} onSelect={setSelected} />
-              </Fragment>
-            ))}
-          </div>
-        ) : (
-          <div className="mt-6 border border-white/10 bg-navy/40 p-10 text-center">
-            <p className="font-sans text-sm text-white/70">{t.empty}</p>
-            <div className="mt-5 flex flex-wrap justify-center gap-3">
-              {hasActiveFilters && (
-                <button type="button" onClick={() => setFilters({ ...PORTAL_DEFAULTS })} className="border border-gold/40 px-6 py-3 font-mono text-xs uppercase tracking-[0.12em] text-gold transition-colors hover:border-gold">
-                  {t.clear}
-                </button>
-              )}
-              <a href="/buy#buyer-mandate" className="bg-gold px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep transition-colors hover:bg-gold-soft">
-                {t.briefCta}
-              </a>
-            </div>
-          </div>
-        )}
-
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border border-gold/25 bg-gold/[0.06] px-5 py-4">
-          <p className="font-sans text-sm text-white/80">{t.registerLead}</p>
-          <a
-            href={REGISTER_PATH[lang]}
-            onClick={() => pushEvent("portal_register_click", { language: lang })}
-            className="inline-flex items-center bg-gold px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90"
-          >
-            {t.registerCta} →
-          </a>
-        </div>
-
-        <p className="mt-8 font-mono text-xs uppercase tracking-[0.14em] leading-relaxed text-white/70">{t.sourceNote}</p>
-        <p className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-          Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
-        </p>
+        <p className="mt-4 font-sans text-xs leading-relaxed text-navy/70">{t.sourceNote}</p>
+        <p className="mt-1 font-sans text-xs text-navy/70">Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.</p>
       </div>
 
       {selected && <PortalDetail listing={selected} lang={lang} onClose={() => setSelected(null)} />}

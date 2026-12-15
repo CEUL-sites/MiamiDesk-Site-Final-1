@@ -40,7 +40,6 @@ const GlobalDeskPage                 = lazy(() => import('./pages/GlobalDeskPage
 const GilmarSpainPage                = lazy(() => import('./pages/GilmarSpainPage'));
 const SpainMlsListingPage            = lazy(() => import('./pages/SpainMlsListingPage'));
 const CooperationRegisterPage        = lazy(() => import('./pages/CooperationRegisterPage'));
-const InternationalPortalPage        = lazy(() => import('./pages/InternationalPortalPage'));
 const RanchDeskPage                  = lazy(() => import('./pages/RanchDeskPage'));
 const SellSpainMarketPage            = lazy(() => import('./pages/SellSpainMarketPage'));
 const BuyersPage         = lazy(() => import('./pages/BuyersPage'));
@@ -123,7 +122,6 @@ if (rootElement) {
                 <Route path="/madrid-miami"                  element={<Navigate to="/global-desk" replace />} />
                 <Route path="/spain-mls-listing"             element={<SpainMlsListingPage />} />
                 <Route path="/global-desk/cooperation-register" element={<CooperationRegisterPage lang="en" />} />
-                <Route path="/global-desk/properties"        element={<InternationalPortalPage lang="en" />} />
                 <Route path="/ranch-and-farmland-sales"      element={<RanchDeskPage lang="en" />} />
                 {/* Spain-side counterpart to the /sell-<city> pages */}
                 <Route path="/vender-marbella"               element={<SellSpainMarketPage slug="vender-marbella" />} />
@@ -163,7 +161,6 @@ if (rootElement) {
                 <Route path="/es"                 element={<EsHomePage />} />
                 <Route path="/es/vender"          element={<EsVenderPage />} />
                 <Route path="/es/registro-cooperacion" element={<CooperationRegisterPage lang="es" />} />
-                <Route path="/es/propiedades-internacionales" element={<InternationalPortalPage lang="es" />} />
                 <Route path="/es/comprar"         element={<EsComprarPage />} />
                 <Route path="/es/agentes"         element={<EsAgentesPage />} />
                 <Route path="/es/gracias/agente"  element={<EsGraciasAgentePage />} />

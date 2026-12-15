@@ -3,7 +3,7 @@
 //   Florida listings to the MLS)
 // - no fee percentages, paid-tier prices, owner contact details or banned words
 // - every photo exists in public/
-// - the portal and the MLS search stay in separate tabs (NAR IDX model rules)
+// - the portal is a block on the Global Desk page, never mixed with MLS (IDX) data
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { PORTAL_LISTINGS } from "../src/data/portalListings";
@@ -25,9 +25,11 @@ for (const l of PORTAL_LISTINGS) {
 const visible = filterPortalListings(PORTAL_LISTINGS, PORTAL_DEFAULTS);
 assert.ok(visible.every((l) => l.approved), "only approved entries are shown");
 
-const tabs = readFileSync("src/components/listings/PropertySearchTabs.tsx", "utf8");
-assert.match(tabs, /role="tablist"/, "portal and MLS must be separate tabs");
 const browser = readFileSync("src/components/portal/PortalBrowser.tsx", "utf8");
+assert.match(browser, /role="tablist"/, "portal search and submit are tabs of one block");
+assert.match(browser, /CooperationRegisterForm/, "submissions go through the Cooperation Register (Sheets + HubSpot)");
+const desk = readFileSync("src/pages/GlobalDeskPage.tsx", "utf8");
+assert.match(desk, /<PortalBrowser lang=\{lang\} \/>/, "the portal block lives on the Global Desk page");
 assert.ok(!/ListingsBrowser|fetchListings|bridge/i.test(browser), "PortalBrowser must not mix MLS (IDX) data");
 assert.match(browser, /Not MLS/, "portal cards must label their source");
 
