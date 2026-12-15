@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'sell-house-in-foreclosure-south-florida-2026': [
+    {
+      q: 'Can I sell my house if it is in foreclosure in Florida?',
+      a: 'Yes. Under section 45.0315 of the Florida Statutes, the owner can redeem the property by paying the amount owed until the clerk files the certificate of sale after the auction, or a later time if the judgment sets one. A sale to a buyer that closes and pays off the lender before that point ends the foreclosure. A signed contract alone does not stop the auction, so the closing date has to come before the sale date unless the lender agrees in writing to postpone it.',
+    },
+    {
+      q: 'How long does the foreclosure process take in Florida?',
+      a: 'Florida forecloses through the courts, so the length depends on the court calendar, the lender and whether the owner responds. Federal servicing rules in 12 CFR 1024.41 bar the first foreclosure filing until the loan is more than 120 days delinquent. Once the court enters a final judgment, section 45.031 sets the clerk\'s sale not less than 20 days or more than 35 days later, unless the lender consents to a later date. The case docket shows where a specific case stands.',
+    },
+    {
+      q: 'Is a short sale better than foreclosure in Florida?',
+      a: 'A short sale lets the owner sell for less than the payoff with the lender\'s written approval, instead of losing the property at auction. Under section 702.06, a deficiency judgment is at the court\'s discretion, and for owner-occupied homes it is limited to the gap between the debt and fair market value on the sale date. Section 95.11 gives the lender one year to sue for a residential deficiency. The approval letter should state in writing how the shortfall is treated, and a tax adviser should review any forgiven debt.',
+    },
+    {
+      q: 'What happens to my equity if my house is sold at a foreclosure auction?',
+      a: 'The auction pays the judgment and costs first. Any amount bid above that becomes surplus, which the owner or other lienholders must claim from the clerk before the clerk reports the funds as unclaimed, as the final judgment must state under section 45.031. A market sale before the auction usually returns more, because buyers compete on price and the owner receives the equity at closing. In October 2026, distressed sales were only 0.4% of Miami-Dade closings and 1.2% of Broward closings, according to MIAMI REALTORS® + RWorld.',
+    },
+  ],
   'sell-luxury-condo-miami-2026-market-report': [
     {
       q: 'How do I sell a luxury condo in Miami in 2026?',
