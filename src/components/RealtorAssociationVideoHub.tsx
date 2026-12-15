@@ -609,11 +609,16 @@ export function RealtorAssociationVideoHub({
               </p>
 
               {/* 3 Metric Chips */}
-              <div className="mt-5 grid grid-cols-3 gap-2 border-y border-white/15 py-4">
+              {/* Phones and the narrow desktop side column: one row per figure (value beside label).
+                  Tablet width, where the column spans the card: three tiles side by side. */}
+              <div className="mt-5 grid grid-cols-1 gap-2 border-y border-white/15 py-4 sm:grid-cols-3 lg:grid-cols-1">
                 {currentChannel.metrics.map((m) => (
-                  <div key={m.labelEn} className="bg-white/[0.03] px-2.5 py-2 text-center">
-                    <p className="font-serif text-xl text-gold">{m.value}</p>
-                    <p className="mt-0.5 font-mono text-xs uppercase tracking-[0.14em] text-white/65">
+                  <div
+                    key={m.labelEn}
+                    className="flex min-w-0 items-baseline gap-3 bg-white/[0.03] px-3 py-2 text-left sm:block sm:px-2.5 sm:text-center lg:flex lg:px-3 lg:text-left"
+                  >
+                    <p className="w-14 shrink-0 font-serif text-xl text-gold sm:w-auto lg:w-14">{m.value}</p>
+                    <p className="min-w-0 font-mono text-xs uppercase tracking-[0.12em] text-white/65 [overflow-wrap:anywhere] sm:mt-0.5 lg:mt-0">
                       {es ? m.labelEs : m.labelEn}
                     </p>
                   </div>
