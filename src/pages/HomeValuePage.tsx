@@ -8,6 +8,7 @@ import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
 import { SellerNetCalculator } from "../components/SellerNetCalculator";
 import { FaqAccordion } from "../components/FaqAccordion";
+import { ClosedSalesTicker } from "../components/ClosedSalesTicker";
 import { CONTACT } from "../constants";
 
 const HOW_IT_WORKS = [
@@ -191,6 +192,11 @@ export default function HomeValuePage() {
             className="pointer-events-none absolute left-0 bottom-0 h-[380px] w-[380px] rounded-full bg-[#16449E]/[0.08] blur-[100px]"
             aria-hidden="true"
           />
+
+          {/* This week's closed sales, Broward + Miami-Dade (live Bridge IDX). Renders nothing if the feed is unavailable. */}
+          <div className="relative -mt-4 mb-10 md:-mt-6 md:mb-12">
+            <ClosedSalesTicker />
+          </div>
 
           <div className="relative mx-auto max-w-7xl px-6 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-12">
             {/* Left Column: Editorial Positioning & Interactive 3-Step Process */}
