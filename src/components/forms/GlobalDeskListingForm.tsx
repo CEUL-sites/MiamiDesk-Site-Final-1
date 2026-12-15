@@ -70,6 +70,8 @@ const L = {
     ],
     // Property block
     propertyBlock: "Datos de la propiedad",
+    optionalPropertyBlock: "Propiedad (opcional)",
+    optionalLocation: "Dirección o ubicación de la propiedad",
     location: "Ubicación (ciudad, zona, país)",
     type: "Tipo",
     typeOpts: [
@@ -168,6 +170,8 @@ const L = {
       ["developer_desk", "Developer Desk"],
     ],
     propertyBlock: "Property details",
+    optionalPropertyBlock: "Property (optional)",
+    optionalLocation: "Property address or location",
     location: "Location (city, area, country)",
     type: "Type",
     typeOpts: [
@@ -239,6 +243,9 @@ export function GlobalDeskListingForm({ lang }: { lang: Lang }) {
   const isOwner = submitterType === "owner";
   const pathOptions = isOwner ? [["owner_intro", t.ownerPath] as const] : t.q2opts;
   const needsPropertyDetails = listPath === "activation";
+  // An owner introduction or a materials request may concern one property:
+  // its address and up to 5 photos can come along, both optional.
+  const offersOptionalProperty = listPath === "owner_intro" || listPath === "materials";
   const showPlanInterest = listPath === "partner";
 
   const set = (k: string) => (
@@ -269,7 +276,7 @@ export function GlobalDeskListingForm({ lang }: { lang: Lang }) {
     }
     setStatus("submitting");
     setErr("");
-    const photoFields = needsPropertyDetails ? await photos.finalize(20000) : { photoBatch: "", photoCount: "" };
+    const photoFields = needsPropertyDetails || offersOptionalProperty ? await photos.finalize(20000) : { photoBatch: "", photoCount: "" };
 
     const fd = new FormData();
     fd.append("form-name", FORM_NAME);
@@ -500,6 +507,25 @@ export function GlobalDeskListingForm({ lang }: { lang: Lang }) {
                 </select>
               </Field>
             )}
+          </div>
+          </div>
+        )}
+
+        {offersOptionalProperty && (
+          <div className="border-t border-white/10 pt-7">
+          <p className="mb-5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
+            {t.optionalPropertyBlock}
+          </p>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label={t.optionalLocation} full>
+              <input name="location" type="text" className="form-input-dark" value={form.location || ""} onChange={set("location")} />
+            </Field>
+            <PropertyPhotosField
+              photos={photos}
+              lang={lang}
+              tone="dark"
+              className="sm:col-span-2"
+            />
           </div>
           </div>
         )}
