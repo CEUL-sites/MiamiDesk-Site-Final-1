@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { ChevronLeft, ChevronRight, Globe2, Search, X } from "lucide-react";
 import { CONTACT } from "../../constants";
 import { PORTAL_LISTINGS, type PortalLang, type PortalListing } from "../../data/portalListings";
@@ -423,7 +423,11 @@ export function PortalBrowser({
 
         {results.length > 0 ? (
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {results.map((l) => <PortalCard key={l.id} listing={l} lang={lang} onSelect={setSelected} />)}
+            {results.map((l) => (
+              <Fragment key={l.id}>
+                <PortalCard listing={l} lang={lang} onSelect={setSelected} />
+              </Fragment>
+            ))}
           </div>
         ) : (
           <div className="mt-6 border border-white/10 bg-navy/40 p-10 text-center">
