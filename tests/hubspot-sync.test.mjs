@@ -610,7 +610,7 @@ test('review inquiries are listed for the daily digest',async()=>{
  const held=await listReviewInquiries(store);assert.equal(held.length,1);assert.equal(held[0].lastError,'Ambiguous phone identity');
 });
 
-test('lead photos attach after the lead is synced, and a photo failure never blocks or repeats the lead',async()=>{
+test('lead photos go to Drive after the lead is synced, and a photo failure never blocks or repeats the lead',async()=>{
  const {drainInquiries,enqueueSubmission}=await import('../netlify/functions/_shared/hubspotQueue.mjs');
  const batch=`${Date.now()}-3f2b8c1e-7a4d-4b9e-9c2f-1a2b3c4d5e6f`;
  const jpeg=new Uint8Array([0xff,0xd8,0xff,0xe0,0,0x10,0x4a,0x46,0x49,0x46,0,1,1,0,0,1]);
@@ -620,14 +620,14 @@ test('lead photos attach after the lead is synced, and a photo failure never blo
  await enqueueSubmission({id:'with-photos',form_name:'seller-hero',data:{email:'a@example.com',propertyAddress:'1 Test Way',photoBatch:batch,photoCount:'2'}},store);
  let contacts=0,uploads=0,fail=true;const notes=[];
  const api={findContact:async()=>null,createContact:async()=>({id:String(++contacts)}),updateContact:async()=>{},
-  createNote:async p=>{notes.push(p);return {id:'n'+notes.length}},createTask:async()=>({id:'task'}),
-  uploadFile:async()=>{if(fail){fail=false;throw Object.assign(new Error('HubSpot file HTTP 503'),{status:503});}return {id:'f'+(++uploads)}}};
- await drainInquiries(store,api,'owner',undefined,photoStore);
+  createNote:async p=>{notes.push(p);return {id:'n'+notes.length}},createTask:async()=>({id:'task'})};
+ const drive={configured:true,ready:async()=>true,savePhoto:async()=>{if(fail){fail=false;throw new Error('Drive script HTTP 503');}return {success:true,folderUrl:'https://drive.google.com/drive/folders/lead1',fileId:'f'+(++uploads)}}};
+ await drainInquiries(store,api,'owner',undefined,photoStore,drive);
  const pending=[...store.data.entries()].find(([k])=>k.startsWith('pending/'));
  assert.ok(pending,'job waits for a photo retry');assert.equal(pending[1].status,'synced');assert.equal(contacts,1);assert.equal(notes.length,1);
  await store.setJSON(pending[0],{...pending[1],nextAttemptAt:0});
- await drainInquiries(store,api,'owner',undefined,photoStore);
+ await drainInquiries(store,api,'owner',undefined,photoStore,drive);
  assert.equal(contacts,1,'the lead is not created twice');assert.equal(notes.length,2,'one lead note, one photo note');
- assert.equal(notes[1].hs_attachment_ids,'f1;f2');assert.equal(photos.size,0);
- const done=[...store.data.entries()].find(([k])=>k.startsWith('done/'))[1];assert.equal(done.photos,'attached');
+ assert.equal(uploads,2);assert.match(notes[1].hs_note_body,/drive\.google\.com\/drive\/folders\/lead1/);assert.equal(photos.size,0);
+ const done=[...store.data.entries()].find(([k])=>k.startsWith('done/'))[1];assert.equal(done.photos,'saved_to_drive');
 });

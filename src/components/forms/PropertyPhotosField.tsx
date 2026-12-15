@@ -8,8 +8,8 @@ const COPY = {
   en: {
     label: "Property photos",
     optional: "optional",
-    hint: `Up to ${MAX_PHOTOS} photos (JPG, PNG, WebP or HEIC). They go privately to our CRM with your request.`,
-    hintRequired: `Add 1 to ${MAX_PHOTOS} photos (JPG, PNG, WebP or HEIC). They go privately to our CRM with your request.`,
+    hint: `Up to ${MAX_PHOTOS} photos (JPG, PNG, WebP or HEIC). They are stored privately with your request.`,
+    hintRequired: `Add 1 to ${MAX_PHOTOS} photos (JPG, PNG, WebP or HEIC). They are stored privately with your request.`,
     add: "Add photos",
     addMore: "Add more",
     remove: "Remove photo",
@@ -22,8 +22,8 @@ const COPY = {
   es: {
     label: "Fotos de la propiedad",
     optional: "opcional",
-    hint: `Hasta ${MAX_PHOTOS} fotos (JPG, PNG, WebP o HEIC). Llegan de forma privada a nuestro CRM junto con su solicitud.`,
-    hintRequired: `Agregue de 1 a ${MAX_PHOTOS} fotos (JPG, PNG, WebP o HEIC). Llegan de forma privada a nuestro CRM junto con su solicitud.`,
+    hint: `Hasta ${MAX_PHOTOS} fotos (JPG, PNG, WebP o HEIC). Se guardan de forma privada junto con su solicitud.`,
+    hintRequired: `Agregue de 1 a ${MAX_PHOTOS} fotos (JPG, PNG, WebP o HEIC). Se guardan de forma privada junto con su solicitud.`,
     add: "Agregar fotos",
     addMore: "Agregar más",
     remove: "Quitar foto",
