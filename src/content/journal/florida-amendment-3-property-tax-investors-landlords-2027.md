@@ -84,7 +84,7 @@ A sound listing strategy starts with understanding the asset: its operating prof
 
 Carlos Uzcategui has been licensed in Florida since 2001 and is affiliated with United Realty Group. We help South Florida owners evaluate positioning and plan buyer-agent outreach, with bilingual coordination for clients and referral partners in Spain and Latin America.
 
-**[Request a Private Property Strategy Call on WhatsApp](https://wa.me/19548656622?text=I%20would%20like%20a%20private%20property%20strategy%20review.)** or email [contact@carlosre.com](mailto:contact@carlosre.com). Share the property address, current use and anticipated timing. We will clarify your objectives, identify the information needed and outline the next step for a property-specific review, coordinating with your tax and legal advisers where appropriate.
+**[Request a Private Property Strategy Call on WhatsApp](https://wa.me/19548656622?text=I%20would%20like%20a%20private%20property%20strategy%20review.)**, email [contact@carlosre.com](mailto:contact@carlosre.com), or request a [confidential valuation](/home-value) and [Private Seller Strategy Review](/sell) to evaluate your exit timing. Share the property address, current use and anticipated timing. We will clarify your objectives, identify the information needed and outline the next step for a property-specific review, coordinating with your tax and legal advisers where appropriate.
 
 **Carlos Uzcategui**  
 Certified Luxury Home Marketing Specialist · Certified Seller Representative  

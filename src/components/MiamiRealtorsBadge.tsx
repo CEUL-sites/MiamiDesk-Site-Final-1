@@ -1,7 +1,7 @@
 /**
  * MIAMI REALTORS® membership/affiliation mark.
  *
- * United Realty Group is a member of the MIAMI Association of REALTORS®; this is
+ * United Realty Group is a member of Miami and South Florida REALTORS®; this is
  * a membership badge, not an endorsement. The official logo is navy on transparent,
  * so `variant="dark"` renders it white (for dark sections) and `variant="light"`
  * keeps the original navy (for light sections).
@@ -17,8 +17,8 @@ export function MiamiRealtorsBadge({
 }) {
   const text =
     lang === "es"
-      ? "Miembro de la Asociación de REALTORS® de Miami"
-      : "Member of the MIAMI Association of REALTORS®";
+      ? "Miembro de Miami and South Florida REALTORS®"
+      : "Member of Miami and South Florida REALTORS®";
   const dark = variant === "dark";
   return (
     <div className={`flex flex-col items-center gap-2 ${className}`}>
@@ -31,7 +31,7 @@ export function MiamiRealtorsBadge({
         className="h-8 w-auto opacity-85"
         style={dark ? { filter: "brightness(0) invert(1)" } : undefined}
       />
-      <p className={`font-mono text-[10px] uppercase tracking-[0.22em] ${dark ? "text-white/70" : "text-navy/70"}`}>
+      <p className={`font-mono text-xs uppercase tracking-[0.12em] ${dark ? "text-white/70" : "text-navy/70"}`}>
         {text}
       </p>
     </div>

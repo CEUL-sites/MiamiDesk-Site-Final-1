@@ -56,7 +56,7 @@ export function FaqAccordion({
   const divide = dark ? "divide-white/10" : "divide-hairline";
   const question = dark ? "text-white" : "text-navy-deep";
   const answer = dark ? "text-white/70" : "text-ink-primary/70";
-  const index = dark ? "text-gold/55" : "text-gold-ink/60";
+  const index = dark ? "text-gold" : "text-gold-ink";
   const hoverRow = dark ? "hover:bg-white/[0.03]" : "hover:bg-navy/[0.02]";
 
   return (
@@ -95,7 +95,7 @@ export function FaqAccordion({
               >
                 <span
                   aria-hidden="true"
-                  className={`mt-1 shrink-0 font-mono text-[10px] tabular-nums tracking-[0.18em] ${index}`}
+                  className={`mt-1 shrink-0 font-mono text-xs tabular-nums tracking-[0.12em] ${index}`}
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>

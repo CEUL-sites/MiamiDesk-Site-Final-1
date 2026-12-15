@@ -16,6 +16,8 @@ import { CityListingsSample } from "../components/CityListingsSample";
 import { NearbyMarkets } from "../components/NearbyMarkets";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { CONTACT, LEAD_MAGNETS } from "../constants";
+import { HeroTitle } from "../components/HeroTitle";
+import { ASSOCIATION_RANK_NOTE } from "../data/figures";
 
 const FORT_LAUDERDALE_FAQS = [
   {
@@ -24,7 +26,7 @@ const FORT_LAUDERDALE_FAQS = [
   },
   {
     q: "Do international buyers purchase property in Fort Lauderdale?",
-    a: "Yes — Fort Lauderdale attracts meaningful international demand, particularly European buyers (British, French, and German) who value the direct transatlantic flight access and waterfront lifestyle, alongside Latin American buyers drawn by the city's proximity to Miami and established infrastructure. Carlos's international network and global portal distribution directly activates these buyer profiles.",
+    a: "Yes. Fort Lauderdale draws buyers from other states and abroad, attracted by its waterways, the Las Olas corridor and direct international flight access through Fort Lauderdale-Hollywood International Airport. Carlos's international referral network and global portal syndication extend each listing's reach to agents representing those buyers.",
   },
   {
     q: "What is the difference between Las Olas Isles and other Fort Lauderdale waterfront areas?",
@@ -49,8 +51,8 @@ export default function SellFortLauderdalePage() {
         <link rel="canonical" href="https://homesprofessional.com/sell-fort-lauderdale" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/sell-fort-lauderdale" />
-        <meta property="og:title" content="Sell Your Fort Lauderdale, FL Home | Professional MLS Positioning | Carlos Uzcategui" />
-        <meta property="og:description" content="Professional seller representation in Fort Lauderdale, FL — waterfront MLS activation, international buyer-agent network access, and global portal distribution. Free confidential strategy review." />
+        <meta property="og:title" content="Sell Your Fort Lauderdale, FL Home | Carlos Uzcategui" />
+        <meta property="og:description" content="Seller representation in Fort Lauderdale, FL: waterfront MLS activation, buyer-agent network access, global distribution. Free strategy review." />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Sell Your Fort Lauderdale, FL Home | Carlos Uzcategui, FL SL705771" />
@@ -92,11 +94,13 @@ export default function SellFortLauderdalePage() {
           <LazyVideo idle src="/videos/luxury_waterfront_drone.mp4" className="absolute inset-0 h-full w-full object-cover opacity-[0.18] pointer-events-none" />
           <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-transparent to-navy-deep/80 pointer-events-none" />
           <div className="relative">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">Fort Lauderdale, FL · Seller Advisory</p>
-            <h1 className="mx-auto mt-6 max-w-4xl font-serif leading-tight text-white" style={{ fontSize: "clamp(1.9rem, 5.5vw, 3.2rem)" }}>
-              Sell your Fort Lauderdale property with the reach<br />
-              <em className="italic text-gold">of the world's largest local REALTOR® association.</em>
-            </h1>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Fort Lauderdale, FL · Seller Advisory</p>
+            <HeroTitle
+              lead="Sell your Fort Lauderdale property with the reach"
+              payoff="of the world's largest local REALTOR® association."
+              note={ASSOCIATION_RANK_NOTE.en}
+              keep={["Fort Lauderdale"]}
+            />
             <p className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/60">
               Fort Lauderdale's waterfront market, diverse neighborhoods, and international buyer profile demand
               a listing agent who activates both local buyer-agent networks and the global investor pipeline.
@@ -132,23 +136,23 @@ export default function SellFortLauderdalePage() {
                   </svg>
                 ))}
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/70">
+              <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
                 5.0 · Free &amp; confidential · No listing commitment · Personal reply from Carlos
               </span>
             </div>
 
             <blockquote className="mx-auto mt-5 max-w-md border-l-2 border-gold/30 pl-4 text-left">
               <p className="font-sans text-sm italic leading-relaxed text-white/55">"The waterfront market has unique positioning requirements. Carlos's analysis was property-specific, not generic. That mattered for attracting the right buyer."</p>
-              <footer className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gold/50">— David H., Fort Lauderdale, FL</footer>
+              <footer className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold/50">— David H., Fort Lauderdale, FL</footer>
             </blockquote>
 
             <div className="mt-5 flex items-center justify-center gap-2">
-              <a href={LEAD_MAGNETS.sellerNetSheet.url} download className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-gold/70 underline-offset-2 hover:text-gold hover:underline">
+              <a href={LEAD_MAGNETS.sellerNetSheet.url} download className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold/70 underline-offset-2 hover:text-gold hover:underline">
                 <Download size={11} />
                 Or download the Seller's Net Sheet 2026
               </a>
             </div>
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-white/70">
+            <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
               United Realty Group · CLHMS · FL SL705771 · 25 Years Licensed in Florida · Office: Weston, FL 33331
             </p>
             <HeroReachBar />
@@ -158,27 +162,26 @@ export default function SellFortLauderdalePage() {
         {/* Market positioning */}
         <section className="bg-ivory py-14 md:py-20">
           <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">Why Fort Lauderdale</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Why Fort Lauderdale</p>
             <h2 className="mt-5 max-w-3xl font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
               South Florida's waterfront capital — 165+ miles of navigable waterways and an international buyer pipeline.
             </h2>
             <p className="mt-6 max-w-3xl font-sans text-base leading-relaxed text-ink-primary/65">
               Fort Lauderdale's waterway infrastructure, Las Olas corridor, and international airport access create
-              a layered real estate market with genuine global demand. European buyers — attracted by direct
-              transatlantic access — combine with Latin American and North American buyers to sustain waterfront
-              pricing across economic cycles. The city's diverse inventory from urban condos to deep-water estate
+              a layered real estate market with local, out-of-state and international demand. Direct international flight
+              access and the waterfront lifestyle draw buyers to waterfront and Las Olas inventory alike. The city's diverse inventory from urban condos to deep-water estate
               homes serves a buyer pool few other Broward markets can match.
             </p>
             <div className="mt-10 grid gap-px border border-hairline bg-hairline sm:grid-cols-3">
               {[
                 { label: "Market Character", value: "Waterfront Premium", sub: "165+ miles of navigable waterways — dock type drives valuation" },
-                { label: "Buyer Profile", value: "International + Local", sub: "European, LATAM, and North American demand across segments" },
+                { label: "Buyer Profile", value: "International + Local", sub: "Local, out-of-state and international demand across segments" },
                 { label: "Key Corridors", value: "Las Olas + Intracoastal", sub: "Distinct neighborhoods serve distinct buyer pools" },
               ].map((stat) => (
                 <div key={stat.label} className="bg-white p-7">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">{stat.label}</p>
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{stat.label}</p>
                   <p className="mt-3 font-serif text-2xl text-navy-deep">{stat.value}</p>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/50">{stat.sub}</p>
+                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/70">{stat.sub}</p>
                 </div>
               ))}
             </div>
@@ -190,7 +193,7 @@ export default function SellFortLauderdalePage() {
           <div className="mx-auto max-w-5xl px-6">
             <div className="grid gap-12 md:grid-cols-2 md:items-center">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">The Network Advantage</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">The Network Advantage</p>
                 <h2 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">
                   Your Fort Lauderdale listing reaches every buyer,<br />
                   <em className="italic text-gold">everywhere they're looking.</em>
@@ -200,10 +203,10 @@ export default function SellFortLauderdalePage() {
                 </p>
                 <ul className="mt-8 space-y-3">
                   {[
-                    "Miami and South Florida REALTORS® MLS — 93,000 member agents",
+                    "Miami and South Florida REALTORS® MLS — 93,000 members",
                     "Eligible syndication across 200+ global portals in 19 languages",
                     "United Realty Group — 3,500+ agents across the Florida office network",
-                    "Direct LATAM and European buyer pipeline",
+                    "Bilingual English and Spanish representation",
                     "437+ international agreements across 75+ countries",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3 font-sans text-sm text-white/70">
@@ -221,7 +224,7 @@ export default function SellFortLauderdalePage() {
                   { label: "Negotiation", text: "Offer review, terms strategy, and closing coordination" },
                 ].map((step) => (
                   <div key={step.label} className="flex gap-6 bg-navy p-6">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold/70 w-24 flex-shrink-0 pt-0.5">{step.label}</span>
+                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold w-24 flex-shrink-0 pt-0.5">{step.label}</span>
                     <p className="font-sans text-sm text-white/65">{step.text}</p>
                   </div>
                 ))}
@@ -234,7 +237,7 @@ export default function SellFortLauderdalePage() {
         <section className="border-t border-gold/20 bg-navy py-12 md:py-20 text-white">
           <div className="mx-auto max-w-4xl px-6">
             <div className="mb-12 text-center">
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">Fort Lauderdale Sellers Ask</p>
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Fort Lauderdale Sellers Ask</p>
               <h2 className="mt-4 font-serif text-4xl leading-tight text-white lg:text-5xl">Common questions.</h2>
             </div>
             <FaqAccordion faqs={FORT_LAUDERDALE_FAQS} />
@@ -244,17 +247,17 @@ export default function SellFortLauderdalePage() {
         {/* Journal crosslinks */}
         <section className="bg-ivory py-12 md:py-16">
           <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold mb-6">Fort Lauderdale Market Research</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-6">Fort Lauderdale Market Research</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <a href="/journal/selling-fort-lauderdale-waterfront-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold/70 mb-3">Seller Strategy</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Strategy</p>
                 <h3 className="font-serif text-lg text-navy-deep leading-snug">Selling Waterfront in Fort Lauderdale — What 2026 Buyers Are Actually Evaluating</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/55">Read the market guide →</p>
+                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the market guide →</p>
               </a>
               <a href="/journal/seller-closing-costs-south-florida-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold/70 mb-3">Seller Strategy</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Strategy</p>
                 <h3 className="font-serif text-lg text-navy-deep leading-snug">What Does It Cost to Sell a Home in South Florida — A Guide to Net Proceeds</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/55">Read the cost guide →</p>
+                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the cost guide →</p>
               </a>
             </div>
           </div>
@@ -269,14 +272,14 @@ export default function SellFortLauderdalePage() {
         <section className="bg-navy-deep py-16 md:py-24" id="contact">
           <div className="mx-auto max-w-5xl px-6">
             <div className="mb-10 text-center">
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">Fort Lauderdale Seller Review</p>
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Fort Lauderdale Seller Review</p>
               <h2 className="mt-3 font-serif text-3xl text-white">Request a private property positioning review.</h2>
-              <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/50">
+              <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/60">
                 No listing commitment required. Our team reviews every Fort Lauderdale submission before responding.
               </p>
             </div>
             <SellerIntakeForm sourcePage="sell-fort-lauderdale" />
-            <div className="mt-6 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/70">
+            <div className="mt-6 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
               <BadgeCheck size={14} className="text-gold" />
               Confidential · Licensed Professional · Equal Housing Opportunity
             </div>

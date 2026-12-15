@@ -9,6 +9,420 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'sell-luxury-condo-miami-2026-market-report': [
+    {
+      q: 'How do I sell a luxury condo in Miami in 2026?',
+      a: 'Price it against closed and active sales in the same building and its direct competitors, have the association records ready (milestone inspection, structural integrity reserve study, budgets, assessments, insurance), and list it where buyer agents work. In October 2026, Miami-Dade had 125 condo sales at $1,000,000 or more against 2,477 active listings in that range (Florida REALTORS®).',
+    },
+    {
+      q: 'How many luxury condos sell in Miami each month?',
+      a: 'In October 2026, Miami-Dade County recorded 125 condo and townhouse sales at $1,000,000 or more, down 1.6% from October 2025, according to the Florida REALTORS® Monthly Market Detail released November 16, 2026.',
+    },
+    {
+      q: 'What is the median condo price in Bal Harbour and Key Biscayne?',
+      a: 'In Q3 2026, the median condo and townhouse sale price was $2,087,500 in Bal Harbour (46 median days to contract) and $1,400,000 in Key Biscayne (60 days), according to Florida REALTORS® Q3 2026 Local Residential Market Metrics.',
+    },
+    {
+      q: 'Is it a buyer\'s market for Miami condos in 2026?',
+      a: 'Across all prices, Miami-Dade condos and townhouses had 12.7 months of supply in October 2026, which gives buyers more choice than in a balanced market. Luxury inventory at $1,000,000 or more was 2,477 active listings, 8.7% fewer than a year earlier.',
+    },
+  ],
+  'weston-home-valuation-cma-net-proceeds-2027': [
+    {
+      q: 'What is the median home price in Weston, FL entering 2027?',
+      a: 'In the MIAMI REALTORS® Q3 2026 Broward city report, Weston single-family homes recorded a $900,000 median sale price (-0.6% year over year), a $1,104,237 average, 4.1 months of supply, 46 median days to contract and 94.0% of original list price received. Weston townhouses and condos recorded a $444,500 median (+20.1%) with 8.3 months of supply and 43 median days to contract.',
+    },
+    {
+      q: 'Why is an online estimate often wrong for a Weston home?',
+      a: 'Automated estimates average price per square foot across Weston neighborhoods that buyers treat as separate markets. They rarely capture lake, golf or preserve exposure, guard-gated versus non-gated communities and HOA terms, public school assignment, or roof age and wind mitigation, which change the buyer\'s insurance cost. A Comparative Market Analysis prices the individual home from adjusted closed sales.',
+    },
+    {
+      q: 'What closing costs does a Weston seller pay?',
+      a: "Weston is in Broward County, where the seller customarily pays Florida deed documentary stamps at $0.70 per $100 under Fla. Stat. § 201.02, which is $6,300 on a $900,000 sale. By Broward custom the buyer usually pays the owner's title insurance policy. The seller also pays the mortgage payoff, prorated property taxes, HOA or condo estoppel fees and brokerage compensation as agreed in writing.",
+    },
+    {
+      q: 'Can I keep my homestead savings if I sell in Weston and buy again in Florida?',
+      a: 'Through Florida homestead portability, an owner who establishes a new Florida homestead may carry the lesser of $500,000 or the difference between the prior home\'s just value and assessed value, scaled down when the new home is worth less. County property appraisers state that Amendment 3 does not change portability. Confirm eligibility and filing with the property appraiser and a tax professional.',
+    },
+  ],
+  'coral-springs-home-valuation-cma-net-proceeds-2027': [
+    {
+      q: 'What Are Coral Springs Home and Condo Prices Entering 2027?',
+      a: 'In MIAMI REALTORS® Q3 2026 official city reports, Coral Springs single-family homes recorded a $705,000 median sale price (+3.5% YoY) and a $741,237 average across 2.4 months of supply, 23 median days to contract, and a 96.9% list-to-sale ratio. Condominiums and townhouses posted a $236,250 median (+7.4% YoY) across 10.8 months of supply, 56 median days, and a 94.0% list-to-sale ratio, compared with Broward County October 2026 medians of $610,000 for single-family homes (4.4 months) and $240,300 for condos (10.6 months).',
+    },
+    {
+      q: 'Why Do Automated Valuation Models Misprice Coral Springs Properties?',
+      a: 'Automated valuation algorithms blend gated master-planned enclaves such as Heron Bay and Eagle Trace with non-HOA single-family tracts and older condo associations into a broad price-per-square-foot average. In a market with 2.4 months of single-family supply versus 10.8 months for condos, an accurate Comparative Market Analysis (CMA) isolates school-zone boundaries, 4-Point and OIR-B1-1802 wind-mitigation credits, solar lease or financing terms disclosed on December 7 Form SPDR-5, and building-level condo reserve compliance.',
+    },
+    {
+      q: 'What Closing Costs and Documentary Stamps Do Coral Springs Sellers Pay in Broward County?',
+      a: "Under Florida Statutes § 201.02, Broward County sellers pay state deed documentary stamps at $0.70 per $100 of the sale price ($4,935 on a $705,000 single-family sale or $7,000 on $1,000,000). By Broward County closing custom, the buyer customarily pays for the owner's title insurance policy ($3,600 base on $705,000 under Florida Rule 69O-186.003) and chooses the closing agent unless negotiated otherwise in the FR/BAR contract, while sellers pay prorated property taxes, HOA or condo estoppel fees, and negotiated brokerage compensation.",
+    },
+    {
+      q: 'How Do 2027 Loan Limits, Citizens Insurance, and Florida Tax Laws Affect Net Proceeds?',
+      a: "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Coral Springs' $705,000 single-family median inside conforming underwriting at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026). Sellers also navigate Citizens' 2026 Broward HO-3 rate relief (-12.6% average) alongside the January 1, 2027 flood coverage mandate, the December 31, 2026 Amendment 3 and condo SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and March 1, 2027 Form DR-501 homestead portability filing.",
+    },
+  ],
+  'sell-vacant-house-weston-south-florida-2026': [
+    {
+      q: 'Can I sell a vacant house in Weston, FL?',
+      a: 'Yes. A vacant house sells like any other, but the owner should settle four things before listing: whether the insurance policy still covers an empty home, what the move does to the homestead exemption, the monthly carrying cost, and how the empty rooms will be presented. In Q3 2026, Weston single-family homes took a median of 46 days to go under contract, according to Florida REALTORS®.',
+    },
+    {
+      q: 'Does homeowners insurance cover a vacant house in Florida?',
+      a: 'It depends on the policy. Many homeowner policies contain a vacancy or unoccupancy clause that limits coverage for certain losses once a home has been empty for a period the policy sets. Read the clause in your own policy and ask your insurer or licensed agent, in writing, whether a vacancy endorsement or a separate policy is needed while the home is for sale.',
+    },
+    {
+      q: 'Do I lose my Florida homestead exemption if I move out before selling?',
+      a: 'Homestead status is set on January 1. Under section 196.031 of the Florida Statutes, an owner who held title and made the home a permanent residence on January 1 is entitled to that year\'s exemption, so moving out during the year generally does not remove it. If the home is no longer the permanent residence on the next January 1, the exemption does not continue, and the owner should notify the property appraiser.',
+    },
+    {
+      q: 'Is it better to sell a house vacant or furnished in South Florida?',
+      a: 'Furnished or staged rooms usually photograph larger and help buyers judge scale; virtual staging, clearly labelled, is an alternative. An empty home in good condition suits renovation buyers and investors. Whichever you choose, keep power and air conditioning on, the pool clean and the yard maintained so the home shows as cared for.',
+    },
+  ],
+  'florida-open-expired-permits-home-sellers-2026': [
+    {
+      q: 'Can I sell my Florida house with an open or expired permit?',
+      a: 'Yes, but the permit stays attached to the property and is likely to surface in the buyer\'s title or permit search. Sellers can close or complete the permit before listing, disclose it and reflect it in the price, or negotiate a credit or holdback. Searching the record before listing gives the owner time to choose.',
+    },
+    {
+      q: 'Does Florida automatically close old building permits after six years?',
+      a: 'No. Section 553.79(17)(c) of the Florida Statutes says a local enforcement agency may close a building permit 6 years after it was issued, even without a final inspection, if it determines that no apparent safety hazards exist. It is permission, not an automatic closure, and owners usually need to ask the building department.',
+    },
+    {
+      q: 'Is a buyer responsible for the previous owner\'s open permit in Florida?',
+      a: 'Under section 553.79(18)(a), a local enforcement agency may not deny a building permit to, issue a notice of violation to, or fine an arm\'s-length purchaser for value solely because a permit applied for by a previous owner was not closed. The agency keeps its rights against the owner and contractor on the permit, and buyers, lenders and title companies may still ask for it to be resolved.',
+    },
+    {
+      q: 'How do I close an expired permit in the City of Miami?',
+      a: 'The City of Miami requires a Permit Completion request for an expired permit. Where the remaining work is valued at $10,000 or less the request is made in iBuild; above that it goes for approval on a paper application. An approved completion allows 180 days to finish the work and pass inspections. Confirm current requirements with the Building Department.',
+    },
+  ],
+  'aventura-condo-valuation-sirs-net-proceeds-2027': [
+    {
+      q: 'What are Aventura condo prices and inventory levels entering 2027?',
+      a: 'In MIAMI REALTORS® Q3 2026 city reports, Aventura condominiums and townhomes recorded a $445,000 median sale price (-6.2% YoY) and a $603,412 average price across 16.8 months of supply, 119 median days to contract, and 90.0% of original list price received. Across Miami-Dade County in October 2026, condos posted a $397,500 median with 12.7 months of supply and a 48.4% all-cash buyer share.',
+    },
+    {
+      q: 'How do SIRS reserves and Florida Realtors Form RCD-9 affect an Aventura condo sale?',
+      a: 'Under Florida Statutes § 553.899, § 718.112, and HB 913, buildings three habitable stories or higher face a December 31, 2026 compliance cutoff for Structural Integrity Reserve Studies tied to 2026 Milestone Inspections, and associations cannot waive reserves for core structural components. Starting December 7, 2026, updated Florida Realtors Form RCD-9 separates statutory condo disclosures under § 718.503 from negotiated association documents.',
+    },
+    {
+      q: 'What documentary stamp tax and closing costs apply to an Aventura condo seller?',
+      a: "Under Florida Statutes § 201.02 and § 201.031(1), individual residential condominium deeds in Miami-Dade County qualify for the single-family residence exemption from the $0.45 county surtax and pay $0.60 per $100 of consideration ($2,670 on a $445,000 sale or $6,000 on $1,000,000). By Miami-Dade custom, the buyer typically pays owner's title insurance unless negotiated otherwise, while the seller pays prorated taxes, condo estoppels, and negotiated brokerage compensation.",
+    },
+    {
+      q: 'How do Fannie Mae warrantability and the 2027 $855,400 loan limit impact Aventura sellers?',
+      a: "With only 21 of 2,397 tri-county condo buildings (0.9%) holding active FHA approval and Freddie Mac 30-year fixed rates at 7.21% on December 3, 2026, conventional financing relies on Fannie Mae Full Review (Form 1076) reserve compliance. Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250 for compliant buildings, while non-warrantable towers rely on South Florida's all-cash buyer pool.",
+    },
+  ],
+  'sell-florida-property-from-abroad-power-of-attorney-2026': [
+    {
+      q: 'Can I sell my Florida property without traveling to Florida for the closing?',
+      a: 'Yes. Florida law allows three routes: signing the deed and closing documents before a notary or U.S. consular officer in your country, appointing an agent in Florida under a power of attorney, or signing through a Florida online notary. Agree on the route with the closing agent and the title insurer before you list, and have the documents reviewed by a Florida real estate attorney before signing.',
+    },
+    {
+      q: 'What does Florida require for a power of attorney used to sell real estate?',
+      a: 'Under section 709.2105 of the Florida Statutes, the power of attorney must be signed by the principal and by two subscribing witnesses and acknowledged before a notary public or as otherwise provided in section 695.03. The agent must be a natural person 18 or older or a qualifying financial institution with trust powers. Send the draft to the closing agent so the title insurer can confirm it will accept the form before you sign it abroad.',
+    },
+    {
+      q: 'Can a notary in Spain or Latin America notarize a Florida deed?',
+      a: 'Section 695.03(3) of the Florida Statutes allows an acknowledgment made in a foreign country to be taken before a notary public of that country, a civil-law notary with an official seal, or a U.S. consular officer, with the certificate under the officer\'s seal. The deed still needs two subscribing witnesses, and since January 1, 2024 each witness\'s printed name and post-office address must appear on it for recording. Ask the closing agent in writing whether an apostille is also required.',
+    },
+    {
+      q: 'How much is FIRPTA withholding when a foreign owner sells Florida property?',
+      a: 'The IRS states that the buyer generally must withhold 15% of the amount realized. There is an exception when the amount realized is $300,000 or less and the buyer plans to use the property as a residence, and a buyer or seller can apply on Form 8288-B for a withholding certificate that reduces or eliminates withholding. Review your situation with a U.S. tax professional before accepting an offer.',
+    },
+  ],
+  'florida-as-is-contract-seller-disclosure-2026': [
+    {
+      q: 'Do I have to make repairs if I sell my Florida house as is?',
+      a: 'No. On the Florida Realtors/Florida Bar AS IS contract the seller has no obligation to repair what the buyer\'s inspection finds. The seller must keep the property in its Effective Date condition, ordinary wear and tear excepted, and give the buyer access for inspections. The buyer can still cancel during the inspection period or ask for a lower price, so condition still affects the final number.',
+    },
+    {
+      q: 'Does an as is clause mean I do not have to disclose defects in Florida?',
+      a: 'No. Under Johnson v. Davis (Fla. 1985), a seller who knows of facts materially affecting the value of a home that are not readily observable and not known to the buyer must disclose them, and Florida Realtors\' legal guidance notes that an as is clause does not waive that duty in a residential sale. Statutory disclosures, such as the flood disclosure and the radon notice, apply as well. Have specific questions reviewed by a Florida real estate attorney.',
+    },
+    {
+      q: 'How long is the inspection period on a Florida AS IS contract?',
+      a: 'It is whatever the parties write in the contract. If the blank is left empty, the printed default is 15 days after the Effective Date. During that period the buyer may cancel for any reason and recover the deposit by delivering written notice before the period ends. Sellers can negotiate a shorter, clearly dated period as part of the offer.',
+    },
+    {
+      q: 'What changed in the Florida seller\'s property disclosure in December 2026?',
+      a: 'Florida Realtors announced updated forms on December 3, 2026, available from December 7, 2026. The Seller\'s Property Disclosure (SPDR-5) adds questions on enhanced nutrient-reducing septic systems, basin management action plan areas, and solar systems, including whether a system is owned, leased or financed and any balance owed. The residential and AS IS contracts also clarify how deadlines are counted.',
+    },
+  ],
+  'doral-home-valuation-cma-net-proceeds-2026-2027': [
+    {
+      q: 'What are Doral median home and condo prices entering 2027?',
+      a: 'In MIAMI REALTORS® Q3 2026 city reports, Doral single-family homes recorded a $1,010,000 median sale price (+2.5% YoY) with 6.3 months of supply, 49 median days to contract, and a 95.8% list-to-sale ratio, while Doral condos and townhouses posted a $489,000 median (-2.2% YoY) with 7.8 months of supply, 74 median days, and a 95.6% list-to-sale ratio.',
+    },
+    {
+      q: 'What documentary stamp tax rate applies when selling a Doral home or condo?',
+      a: 'Under Florida Statutes § 201.02 and § 201.031, Miami-Dade deeds transferring a single-family residence or individual residential condominium unit are exempt from the $0.45 surtax and pay $0.60 per $100 of consideration ($6,060 on a $1,010,000 sale or $2,934 on $489,000). Commercial, multi-family, vacant land, and bulk transfers pay $1.05 per $100.',
+    },
+    {
+      q: 'How does the 2027 $855,400 conforming loan limit affect Doral sellers?',
+      a: "Effective January 1, 2027, FHFA's $855,400 1-unit conforming loan limit creates a $1,069,250 purchase price ceiling at 20% down. That places Doral's $1,010,000 Q3 2026 single-family median inside conforming mortgage financing rather than requiring jumbo underwriting.",
+    },
+    {
+      q: "Who pays owner's title insurance and CDD assessments in a Doral sale?",
+      a: "By local Miami-Dade closing custom, the buyer typically pays for the owner's title insurance policy and selects the closing agent unless negotiated otherwise in the FR/BAR contract. Property taxes and Community Development District (CDD) assessments are paid in arrears and prorated through the closing date as a seller credit.",
+    },
+  ],
+  'vender-propiedad-espana-compradores-miami-eeuu-2027': [
+    {
+      q: '¿Pueden seguir comprando vivienda en España los compradores de Miami y EE. UU. en 2027 sin la Golden Visa?',
+      a: 'Sí. Aunque la Ley Orgánica 1/2025 derogó la Golden Visa inmobiliaria desde el 3 de abril de 2025, ciudadanos y residentes de EE. UU. pueden adquirir propiedades en España sin restricciones de propiedad tras obtener un NIE. Quienes desean residir de forma continua utilizan vías migratorias separadas como el visado de nómada digital o la residencia no lucrativa.',
+    },
+    {
+      q: '¿La agencia española pierde su mandato o el cierre local al activar una propiedad en el Miami Global Desk?',
+      a: 'No. La agencia o promotor originador conserva íntegramente el mandato en España, la relación directa con el propietario, las visitas en destino, la negociación y la formalización ante notario. Carlos Uzcategui actúa únicamente bajo su licencia de Florida (SL705771) y coordina las vías de visibilidad y cooperación profesional en el sur de Florida.',
+    },
+    {
+      q: '¿Cómo funciona la compensación de cooperación entre una agencia en España y Florida?',
+      a: 'La compensación por transacción se define caso por caso, es independiente de cualquier tarifa de activación y se acuerda siempre por escrito entre las partes profesionales o firmas de corretaje autorizadas antes de iniciar la comercialización bilateral, sin que exista compensación automática ni garantizada.',
+    },
+    {
+      q: '¿Qué impuestos clave evalúa un comprador estadounidense antes de presentar oferta en España?',
+      a: 'Además del ITP regional en segunda mano (6% en Madrid, 7% en Andalucía o 10% en Valencia, calculado sobre el mayor valor entre escritura y valor de referencia catastral) o el 10% de IVA más AJD en obra nueva, los propietarios no UE/EEE tributan un 24% sobre renta bruta en el IRNR (Modelo 210 del 1 al 20 de abril según Orden HAC/623/2026) y quedan sujetos al ITSGF a partir de 3 millones de euros netos.',
+    },
+  ],
+  'fort-lauderdale-home-valuation-cma-net-proceeds-2026-2027': [
+    {
+      q: 'What are Fort Lauderdale single-family and condo median prices entering 2027?',
+      a: 'In MIAMI REALTORS® Q2 2026 official city reports, Fort Lauderdale single-family homes posted a $762,500 median sale price (+13.8% YoY) and $1,684,815 average across 6.3 months of supply and 56 median days to contract, while condominiums posted a $483,263 median (+5.9% YoY) and $740,388 average across 10.4 months of supply and 85 median days.',
+    },
+    {
+      q: 'How does the FHFA Q3 2026 Fort Lauderdale index differ from MLS median prices?',
+      a: 'Released November 24, 2026, the FHFA Q3 2026 repeat-sales index for the Fort Lauderdale–Pompano Beach–Sunrise MSAD rose +0.80% year-over-year while holding property quality constant across identical single-family homes. Monthly or quarterly MLS medians reflect the specific mix of homes sold in that period rather than constant-quality appreciation.',
+    },
+    {
+      q: 'What closing costs do Fort Lauderdale sellers pay in Broward County?',
+      a: "Broward County sellers typically pay Florida deed documentary stamps at $0.70 per $100 of sale price ($5,337.50 on a $762,500 sale), prorated property taxes through the closing date, HOA or condo estoppel fees, mortgage payoff release costs, and negotiated brokerage compensation. By Broward County custom, the buyer generally pays for the owner's title insurance policy unless negotiated otherwise in the FR/BAR contract.",
+    },
+    {
+      q: 'Which 2026–2027 Florida rules affect Fort Lauderdale home valuations and buyer budgets?',
+      a: "Key cutoffs include December 31, 2026 for condo SIRS/Milestone Inspection compliance and Amendment 3 permanent Florida residency tiers, January 1, 2027 for FHFA's $855,400 conforming loan limit and Citizens' mandatory flood coverage rule (following a 12.6% average Broward Citizens HO-3 rate cut), and February 1, 2027 for Florida Statutes § 689.261 barring portals from displaying sellers' Save Our Homes-capped tax bills.",
+    },
+  ],
+  'selling-house-with-tenants-florida-2026': [
+    {
+      q: 'What happens to the security deposit when a rented house is sold in Florida?',
+      a: 'Under section 83.49(7) of the Florida Statutes, all security deposits and advance rents held for the tenants must be transferred to the new owner at the sale, together with any earned interest and an accurate accounting for each tenant. Once the funds and records are transferred and the new owner gives a written receipt, the seller is released from the obligation to hold that money. Showing the transfer as a credit on the settlement statement keeps the record clear.',
+    },
+    {
+      q: 'Does the lease end when a Florida rental property is sold?',
+      a: 'A sale does not, by itself, end an existing residential lease. The buyer generally takes the property subject to the lease and becomes the landlord. Whether the lease can end earlier depends on its own wording, and section 83.575 limits notice clauses in fixed-term leases to between 30 and 60 days. A Florida real estate attorney should read the lease before an owner relies on any early-termination clause.',
+    },
+    {
+      q: 'How much notice is needed to end a month-to-month tenancy in Florida before selling?',
+      a: 'Section 83.57 of the Florida Statutes requires written notice of not less than 30 days before the end of a monthly period to end a month-to-month tenancy. Year-to-year tenancies need 60 days before the end of the annual period, quarter-to-quarter 30 days, and week-to-week 7 days. The notice must be given in the manner the statute references, so owners should have the form and delivery checked.',
+    },
+    {
+      q: 'Can a Florida tenant refuse to let buyers see the house?',
+      a: 'Under section 83.53, a tenant may not unreasonably withhold consent for the landlord to enter to show the home to prospective or actual purchasers. For that purpose the landlord may enter with the tenant\'s consent, in an emergency, when consent is unreasonably withheld, or when the tenant has been absent for half a rental period. The landlord may not abuse the right of access or use it to harass the tenant, so an agreed showing schedule usually works better than relying on the statute alone.',
+    },
+  ],
+  'gastos-de-cierre-y-firpta-al-vender-casa-miami-broward-2026': [
+    {
+      q: '¿Cuánto paga el vendedor de impuesto de timbre documental en Miami-Dade frente a Broward?',
+      a: 'En Florida el vendedor suele pagar el impuesto de timbre documental sobre la escritura. En Miami-Dade la tasa es de $0.60 por cada $100 para viviendas unifamiliares (otras clases de propiedad pueden tener tasas distintas) y de $0.70 por cada $100 en Broward y Palm Beach.',
+    },
+    {
+      q: '¿Quién paga el seguro de título del propietario al vender en Miami-Dade o Broward?',
+      a: 'A diferencia de la mayoría de los condados de Florida, en Miami-Dade y Broward la costumbre local establece que el comprador paga el seguro de título del propietario y elige la compañía de cierre, aunque esta asignación puede negociarse expresamente en el contrato FR/BAR.',
+    },
+    {
+      q: '¿La retención FIRPTA del 15% es un impuesto definitivo al vender como extranjero?',
+      a: 'No. FIRPTA es una retención anticipada sobre el precio bruto de venta (15% como regla general, 10% entre $300,001 y $1,000,000 si el comprador la ocupa como residencia principal, o 0% hasta $300,000 con uso residencial del comprador). El impuesto definitivo sobre la ganancia neta se determina al presentar el Formulario 1040-NR y puede ajustarse antes del cierre mediante el Formulario 8288-B con un CPA.',
+    },
+    {
+      q: '¿Los honorarios de corretaje inmobiliario están fijados por ley en Florida?',
+      a: 'No. Los honorarios de corretaje no están establecidos por ley ni por ninguna asociación; se negocian libremente por escrito entre el propietario y la firma de corretaje en el acuerdo de listado antes de comercializar la propiedad.',
+    },
+  ],
+  'broward-county-real-estate-market-2026-2027-guide': [
+    {
+      q: 'What are Broward County median home and condo prices entering 2027?',
+      a: 'In MIAMI REALTORS® October 2026 county reports, Broward County single-family homes posted a $610,000 median sale price (-0.2% year-over-year) with 4.4 months of supply and 41 median days to contract, while condominiums and townhouses posted a $240,300 median (-7.2% YoY) across 10.6 months of supply, 65 median days, and a 52.7% all-cash share.',
+    },
+    {
+      q: 'How did Broward County perform in the FHFA Q3 2026 House Price Index?',
+      a: 'In the November 24, 2026 FHFA Q3 2026 House Price Index release, the Fort Lauderdale–Pompano Beach–Sunrise MSAD all-transactions repeat-sales index rose +0.80% year-over-year (Q3 2025 to Q3 2026), trailing Miami (+3.65%), West Palm Beach (+5.34%), Florida (+2.13%), and the U.S. national index (+2.52%). Unlike monthly MLS medians, FHFA indices hold property quality constant across repeat single-family sales.',
+    },
+    {
+      q: 'How do Fort Lauderdale, Weston, Plantation, and Coral Springs compare in Q2 2026 city reports?',
+      a: 'In Q2 2026 MIAMI REALTORS® official city reports, single-family medians stood at $1,200,000 in Parkland (4.1 months supply), $920,275 in Weston (4.9 months), $850,000 in Davie (3.8 months), $762,500 in Fort Lauderdale (6.3 months), $725,000 in Plantation (3.7 months), $700,000 in Coral Springs (2.6 months, 17 days), and $660,000 in Pembroke Pines (2.9 months), while condo supply reached 10.4 months in Fort Lauderdale ($483,263), 14.2 months in Hollywood ($318,500), and 19.6 months in Hallandale Beach ($240,000).',
+    },
+    {
+      q: 'What 2026–2027 regulatory deadlines affect Broward County sellers and buyers?',
+      a: "December 31, 2026 marks both the coordinated SIRS cutoff for Broward condo associations with year-end Milestone Inspections under Fla. Stat. § 553.899 and HB 913 and the permanent Florida residency cutoff for Amendment 3's $150,000 (2027) and $250,000 (2028) non-school homestead tiers. On January 1, 2027, FHFA's $855,400 conforming loan limit and Citizens' flood insurance mandate take effect (after a 12.6% average Broward HO-3 rate cut), followed by Florida's February 1, 2027 online portal property tax display rule.",
+    },
+  ],
+  'miami-dade-county-real-estate-market-2026-2027-guide': [
+    {
+      q: 'What are Miami-Dade County median home and condo prices entering 2027?',
+      a: 'In MIAMI REALTORS® October 2026 county reports, Miami-Dade County single-family homes posted a $706,000 median sale price (+3.5% year-over-year) with 5.4 months of supply and 42 median days to contract, while condominiums and townhouses posted a $397,500 median (-0.6% YoY) across 12.7 months of supply and 70 median days to contract.',
+    },
+    {
+      q: 'How did Miami-Dade perform in the FHFA Q3 2026 House Price Index?',
+      a: 'In the November 24, 2026 FHFA Q3 2026 House Price Index release, the Miami–Miami Beach–Kendall MSAD all-transactions repeat-sales index rose +3.65% year-over-year (Q3 2025 to Q3 2026), outperforming Florida statewide (+2.13%), the U.S. national index (+2.5%), and Fort Lauderdale (+0.80%). Unlike monthly MLS medians, FHFA indices hold property quality constant across repeat single-family sales.',
+    },
+    {
+      q: 'How do Coral Gables, Doral, Kendall, and Brickell/Miami compare in Q3 2026 city reports?',
+      a: 'In Q3 2026 MIAMI REALTORS® official city reports, single-family medians stood at $2,150,000 in Coral Gables (4.5 months supply), $2,925,000 in Pinecrest (6.3 months), $1,200,000 in Kendall (3.6 months), $1,010,000 in Doral (6.3 months), and $815,070 across the City of Miami (6.1 months), while condo medians ranged from $445,000 in Aventura (16.8 months) and $489,000 in Doral (7.8 months) to $555,000 in the City of Miami (16.8 months).',
+    },
+    {
+      q: 'What year-end 2026 deadlines and closing costs affect Miami-Dade sellers in 2027?',
+      a: "December 31, 2026 marks both the statutory SIRS and Milestone Inspection cutoff for qualifying Florida condo associations under HB 913 and the permanent Florida residency deadline for Amendment 3's expanded $150,000 (2027) and $250,000 (2028) non-school homestead tiers. On January 1, 2027, FHFA's $855,400 conforming loan limit and Citizens' flood coverage rule take effect, followed by Florida's February 1, 2027 portal property tax display law, while Miami-Dade sellers pay $0.60 per $100 in residential deed documentary stamps.",
+    },
+  ],
+  'south-florida-spain-cross-border-real-estate-2027-guide': [
+    {
+      q: 'How much of South Florida real estate closes all-cash entering 2027?',
+      a: 'In MIAMI REALTORS® October 2026 county reports, all-cash buyers accounted for 37.9% of Miami-Dade closings, 38.8% in Broward, and 51.7% in Palm Beach. Across international residential transactions in South Florida, MIAMI REALTORS® International Report benchmarks show 51% close all-cash and 51% target condominiums.',
+    },
+    {
+      q: 'How do FIRPTA and Florida Amendment 3 affect non-resident owners in 2027?',
+      a: 'Under FIRPTA (IRC § 1445), foreign sellers generally face 15% withholding on the gross sale price (or 10% between $300,001 and $1,000,000 if a buyer signs a residential-use affidavit), though IRS Form 8288-B can reduce withholding to estimated tax liability. Separately, Florida Amendment 3 lowers the annual non-homestead assessment cap from 10% to 5% starting in 2027 for second homes and rental properties.',
+    },
+    {
+      q: 'What changed for U.S. buyers in Spain after the Golden Visa repeal?',
+      a: "Spain's Ley Orgánica 1/2025 repealed the €500,000 real estate Golden Visa pathway effective April 3, 2025, so property purchases no longer confer residency. Non-EU buyers such as U.S. residents also budget 6% ITP resale transfer tax in Madrid or 7% in Andalucía (10% IVA plus stamp duty on new builds) and a 24% non-resident tax on gross rental income with no expense deductions.",
+    },
+    {
+      q: 'How does the Miami Global Desk distribute Spanish prime listings in South Florida?',
+      a: 'Subject to property, brokerage, platform, legal, and compliance review, the Miami Global Desk prepares eligible international inventory with English narratives, square-foot metrics, and dollar context for buyer-agent activation inside the Miami and South Florida REALTORS® ecosystem of 93,000 members while the originating Spanish agency retains the client relationship and local representation.',
+    },
+  ],
+  'palm-beach-county-real-estate-market-2026-2027-guide': [
+    {
+      q: 'Is Palm Beach County a buyer\'s or seller\'s market in 2026?',
+      a: 'It depends on the property type. In October 2026, Palm Beach County single-family homes had 3.9 months of supply and a median 37 days to contract, which favors sellers, while condos and townhouses had 7.1 months of supply, which gives buyers more choice. Source: Florida REALTORS® October 2026 Palm Beach County reports.',
+    },
+    {
+      q: 'What are Palm Beach County median home and condo prices entering 2027?',
+      a: 'In Florida REALTORS® October 2026 county reports, Palm Beach County single-family homes posted a $682,500 median sale price (+6.1% year-over-year) with 3.9 months of supply and 37 median days to contract, while condos and townhouses posted a $300,000 median (-4.8% YoY) with 7.1 months of supply.',
+    },
+    {
+      q: 'How do Boca Raton, Delray Beach, Jupiter, and West Palm Beach compare?',
+      a: 'In Florida REALTORS® Q3 2026 city reports, single-family medians stood at $1,410,000 in Boca Raton (3.4 months supply), $925,000 in Jupiter (2.8 months), $760,000 in Delray Beach (4.7 months), and $599,500 in West Palm Beach (4.1 months), while condo medians ranged from $316,000 in West Palm Beach to $569,000 in Boca Raton.',
+    },
+    {
+      q: 'Why is Palm Beach County more insulated from 7%-plus mortgage rates than other markets?',
+      a: 'In October 2026, all-cash buyers accounted for 45.9% of Palm Beach County single-family closings and 59.7% of condo closings. Combined with the 2027 conforming loan limit increasing to $855,400 on January 1, 2027, high cash liquidity supports well-priced single-family homes and reserve-compliant condos.',
+    },
+    {
+      q: 'What must Palm Beach County home and condo sellers prepare before listing in 2027?',
+      a: 'Single-family sellers should prepare an official County Property Appraiser tax estimate for the February 1, 2027 portal rule alongside current 4-Point and wind-mitigation records, while condo sellers should assemble Phase 1 and Phase 2 Milestone Inspection reports, SIRS reserve studies, and association financials upfront.',
+    },
+  ],
+  'florida-2027-online-listing-property-tax-estimate-law-south-florida': [
+    {
+      q: "What does Florida's February 1, 2027 online listing property tax law require?",
+      a: "Effective February 1, 2027, under amended Florida Statutes § 689.261 (HB 7031E), online residential listing platforms that display estimated property taxes or payment calculators cannot use the current seller's historical, Save Our Homes-capped tax bill. Platforms must estimate prospective taxes from the listing price and Florida Department of Revenue or county aggregate millage data, or omit the estimate and link to the County Property Appraiser's estimator.",
+    },
+    {
+      q: 'Why do Florida property taxes often jump after a South Florida home purchase?',
+      a: "Florida's Save Our Homes cap restricts annual homestead assessment increases to 3% or CPI for existing owners. When a property changes ownership, the County Property Appraiser removes the prior owner's cap and reassesses the home at market value on the next January 1, which can substantially raise the buyer's subsequent tax bill.",
+    },
+    {
+      q: 'How does Florida Amendment 3 interact with 2027 buyer property tax estimates?',
+      a: 'Under Florida Amendment 3, homeowners who establish permanent Florida residency by December 31, 2026 qualify for the expanded up to $150,000 non-school homestead exemption in 2027 (rising to $250,000 in 2028). Buyers establishing residency on or after January 1, 2027 receive the baseline $50,000 non-school exemption during their first four years, while school taxes retain the $25,000 exemption.',
+    },
+    {
+      q: 'How should South Florida sellers prepare for higher portal tax estimates in 2027?',
+      a: 'Sellers should run an official County Property Appraiser tax estimate before launch, pair it with current 4-Point and wind-mitigation insurance documentation, and price accurately against local single-family or condo inventory so financed buyers underwrite true monthly carrying costs upfront without mid-contract renegotiation.',
+    },
+  ],
+  'florida-citizens-2027-flood-insurance-mandate-south-florida-sellers': [
+    {
+      q: 'Who is affected by the January 1, 2027 Florida Citizens flood insurance requirement?',
+      a: 'Effective January 1, 2027, under Florida Statutes § 627.351(6), all remaining Citizens Property Insurance personal residential policyholders with wind coverage must carry separate flood insurance, regardless of FEMA flood zone (including Zone X) or Coverage A dwelling value.',
+    },
+    {
+      q: 'Are Florida condominium unit owners exempt from the Citizens 2027 flood mandate?',
+      a: 'Yes. Personal HO-6 condominium unit-owner policies, HO-4 tenant contents policies, and policies excluding windstorm coverage are exempt from the personal Citizens flood mandate, though condo associations remain subject to master insurance and lender warrantability standards.',
+    },
+    {
+      q: 'How much did Citizens HO-3 insurance rates drop in South Florida in 2026?',
+      a: 'Under Florida OIR-approved 2026 filings effective on renewals on or after July 1, 2026, Citizens HO-3 average renewal rates declined roughly 13.0% in Miami-Dade, 12.6% in Broward, and 11.7% in Palm Beach, though individual premiums vary by roof age, wind mitigation, and territory.',
+    },
+    {
+      q: 'How does the 20% Citizens takeout rule affect South Florida home sellers and buyers?',
+      a: 'If an approved private insurer offers comparable coverage within 20% of the Citizens premium, the homeowner or buyer is generally ineligible for Citizens. Because private carriers do not require flood insurance in low-risk Zone X, a private policy with strong wind-mitigation credits can sometimes lower a buyer\'s total monthly escrow.',
+    },
+  ],
+  'south-florida-2027-conforming-loan-limits-855400-guide': [
+    {
+      q: 'What is the 2027 conforming loan limit in Miami-Dade, Broward, and Palm Beach?',
+      a: 'On November 24, 2026, FHFA set the 2027 baseline conforming loan limit for Miami-Dade, Broward, and Palm Beach counties at $855,400 for 1-unit properties, $1,095,250 for 2-unit duplexes, $1,323,900 for 3-unit triplexes, and $1,645,350 for 4-unit fourplexes, effective January 1, 2027.',
+    },
+    {
+      q: 'How expensive a home can you buy in South Florida before needing a jumbo loan in 2027?',
+      a: 'Because the $855,400 limit applies to the loan balance rather than the sale price, a 1-unit buyer can purchase up to $900,421 with 5% down, $950,444 with 10% down, $1,006,353 with 15% down, $1,069,250 with 20% down, or $1,140,533 with 25% down before crossing into jumbo territory.',
+    },
+    {
+      q: 'Do South Florida condominiums qualify for the $855,400 2027 conforming loan limit?',
+      a: 'Yes, eligible warrantable condominiums and townhomes share the $855,400 1-unit limit, provided the association clears Fannie Mae Full Review or Freddie Mac project standards covering insurance, reserves, and Florida Milestone Inspection and SIRS compliance. Non-warrantable buildings still require cash or portfolio loans.',
+    },
+    {
+      q: 'How should South Florida sellers priced between $900,000 and $1,140,000 use the 2027 loan limit?',
+      a: 'Sellers in Weston, Doral, Fort Lauderdale, Miami, Plantation, and Boca Raton can align asking prices or targeted closing-cost credits so 10% to 20% down buyers keep their loan at or below $855,400, avoiding jumbo reserve requirements and expanding qualified financed demand.',
+    },
+  ],
+  'south-florida-new-construction-vs-resale-rate-buydowns-2026': [
+    {
+      q: 'Is a seller-funded 2-1 mortgage rate buydown more effective than a price cut in South Florida?',
+      a: 'On an illustrative $700,000 home with 20% down ($560,000 loan at 7.28%), a $20,000 asking price cut lowers monthly principal and interest by $109. A seller-funded 2-1 buydown costing roughly $13,218 (1.89%) lowers Year 1 payments by $729 per month and Year 2 by $373 per month while costing the seller $6,782 less and preserving comparable sales.',
+    },
+    {
+      q: 'How much can a Florida home seller contribute toward a rate buydown under Fannie Mae and FHA rules?',
+      a: 'Under Fannie Mae Selling Guide B3-4.1-02 for primary residences and second homes, seller concessions (including temporary buydowns) are capped at 3% above 90% LTV, 6% from 75.01% to 90% LTV, and 9% at 75% LTV or less, with a 2% cap on investment properties. FHA loans allow a flat 6% seller or builder concession cap. Concessions cannot fund down payments.',
+    },
+    {
+      q: 'What should South Florida buyers verify before accepting a builder rate buydown?',
+      a: 'Buyers should compare the builder\'s captive-lender Loan Estimate against an independent lender quote to check origination fees and base pricing, confirm ongoing CDD and HOA fees, budget for full improved-value property tax reassessment, and verify whether closing occurs before December 31, 2026 for Florida Amendment 3 homestead residency timing.',
+    },
+    {
+      q: 'Do buyers still need to qualify at the full mortgage note rate on a 2-1 buydown?',
+      a: 'Yes. Conventional and FHA underwriting requires borrowers to qualify at the full permanent note rate rather than the reduced Year 1 promotional payment. Consult a licensed mortgage loan officer to verify exact program eligibility and payment schedules.',
+    },
+  ],
+  'south-florida-condo-warrantability-fannie-mae-full-review-2026': [
+    {
+      q: 'Why do so few South Florida condos qualify for FHA or conventional loans in 2026?',
+      a: 'According to MIAMI REALTORS® and HUD data, only 21 of 2,397 condo buildings (0.9%) across Miami-Dade, Broward, and Palm Beach hold active FHA approval. For conventional loans, Fannie Mae retired Limited Review on most projects over 10 units, requiring a Full Review of reserves, master insurance, HOA delinquencies, litigation, and critical repairs.',
+    },
+    {
+      q: 'What is the December 31, 2026 Florida condo SIRS deadline under HB 913?',
+      a: 'Associations with three or more habitable stories that coordinate their Structural Integrity Reserve Study (SIRS) with a required Milestone Inspection must complete the SIRS no later than December 31, 2026. HB 913 raised the structural reserve-item cost threshold to $25,000 and allows a temporary reserve-contribution pause of up to two consecutive annual budgets by majority owner vote following a milestone inspection to prioritize urgent repairs.',
+    },
+    {
+      q: 'How can a condo seller close cleanly if a building is non-warrantable?',
+      a: 'Sellers in non-warrantable buildings should disclose Milestone Inspection, SIRS, and assessment status upfront, price accurately against competing cash-closing inventory, and leverage global MLS syndication to reach all-cash domestic and international buyers—who already account for nearly half of Miami-Dade condo closings and 82% at $1 million and above.',
+    },
+    {
+      q: 'What documents should a South Florida condo buyer review before waiving contingencies?',
+      a: 'Buyers should obtain the completed Phase 1 and Phase 2 Milestone Inspection reports, the current SIRS study, adopted annual budget, reserve balances, master insurance declaration page, recent board meeting minutes, and a pre-offer lender check against Fannie Mae Form 1076 requirements. Legal review of association documents belongs with a Florida real estate attorney.',
+    },
+  ],
+  'sell-south-florida-home-now-or-wait-until-2027': [
+    {
+      q: 'Should a South Florida homeowner sell in late 2026 or wait until spring 2027?',
+      a: 'If your property is single-family or a reserve-compliant condo, listing during the late-2026 winter arrival window captures cash and relocation buyers before spring inventory rises further and while 7.28% mortgage rates sideline competing leveraged listings.',
+    },
+    {
+      q: 'Why are condo prices softening while single-family medians hold firm?',
+      a: 'Miami-Dade condo supply sits at 12.7 months versus 5.4 months for single-family homes, driven by stricter agency lending reviews and December 31, 2026 SIRS reserve deadlines that shift leverage toward cash buyers.',
+    },
+    {
+      q: 'Do lower Citizens insurance rates help home sellers right now?',
+      a: 'Yes. Approved 2026 Citizens rate reductions (-8.7% HO-3 and -10.4% HO-6) alongside private-market depopulation reduce buyer carrying-cost friction when paired with current wind-mitigation documentation.',
+    },
+  ],
   'florida-listing-agreement-what-sellers-sign-2026': [
     {
       q: 'What must a Florida listing agreement include?',
@@ -28,6 +442,10 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
   ],
   'sell-and-buy-house-same-time-florida-2026': [
+    {
+      q: 'How do I sell my house and buy a new one at the same time in Florida?',
+      a: 'Start by getting pre-approved for the next purchase both with the current home still owned and with it sold, and estimate the net proceeds the sale will release. Then choose a structure: sell first and negotiate an extended closing or a post-closing occupancy, buy first with a bridge loan or a HELOC, or make the purchase contingent on the sale. List the current home with the closing terms you need already decided, write the purchase contract to the same timeline, and close in sequence so the sale proceeds fund the purchase or repay the bridge financing.',
+    },
     {
       q: 'What Florida taxes apply to a bridge loan or a HELOC?',
       a: 'Two state taxes apply when a mortgage is recorded in Florida. Documentary stamp tax under section 201.08 is 35 cents on each $100 of the debt, and the nonrecurring intangible tax under section 199.133 is 2 mills per dollar. On a $500,000 closed-end bridge loan that is $1,750 plus $1,000, or $2,750, before lender fees. A line of credit is handled differently: intangible tax is paid on the maximum line at recording, while documentary stamp tax is paid on the initial debt and then on each advance. Your lender\'s closing disclosure shows the exact charges.',
@@ -146,25 +564,29 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'florida-flood-disclosure-home-sellers-2026': [
     {
       q: 'Do you have to disclose flooding when selling a house in Florida?',
-      a: 'Yes. Section 689.302 of the Florida Statutes requires a seller of residential real property to complete and provide a flood disclosure to the purchaser at or before the time the sales contract is executed. The statutory form asks whether the seller knows of flooding that damaged the property during the seller\'s ownership, whether the seller filed a flood insurance claim, and whether the seller received assistance for flood damage. Questions about how the law applies to a specific property belong with a Florida real estate attorney.',
+      a: 'Yes. Section 689.302 of the Florida Statutes requires a seller of residential real property to complete and provide a flood disclosure to the purchaser at or before the time the sales contract is executed. The statutory form asks whether the seller knows of flooding that damaged the property during ownership, whether the seller filed a flood insurance claim, and whether the seller received assistance for flood damage. Questions about how the law applies to a specific property belong with a Florida real estate attorney.',
     },
     {
       q: 'What does the Florida flood disclosure form ask a seller?',
-      a: 'The form opens with a statement that homeowners\' insurance policies do not include coverage for damage resulting from floods. The seller then checks boxes stating whether they have knowledge of flooding that damaged the property during their ownership, whether they filed a flood damage claim with an insurance provider, including the National Flood Insurance Program, and whether they received assistance for flood damage, including from the Federal Emergency Management Agency. The form also defines flooding for the purpose of those answers.',
+      a: "The form opens with a statement that homeowners' insurance policies do not include coverage for damage resulting from floods. The seller then checks boxes stating whether they have knowledge of flooding that damaged the property during their ownership, whether they filed a flood damage claim with an insurance provider, including the National Flood Insurance Program, and whether they received assistance for flood damage, including from the Federal Emergency Management Agency.",
     },
     {
       q: 'When must a Florida seller give the buyer the flood disclosure?',
-      a: 'The statute requires the disclosure at or before the time the sales contract is executed. In practice, sellers prepare it with the listing file so a buyer reads it before making an offer. A buyer who reads the answers early prices them into the offer, while information that surfaces after a contract is signed tends to reopen the negotiation. The exact sequence for a given sale is worth confirming with the closing attorney or title agent.',
+      a: 'The statute requires the disclosure at or before the time the sales contract is executed. In practice, sellers prepare it with the listing file so a buyer reads it before making an offer. A buyer who reads the answers early prices them into the offer, while information that surfaces after a contract is signed tends to reopen negotiation.',
     },
     {
       q: 'Does homeowners insurance cover flood damage in Florida?',
-      a: 'The statutory flood disclosure form states that homeowners\' insurance policies do not include coverage for damage resulting from floods, and it encourages the buyer to discuss separate flood insurance with the buyer\'s own insurance agent. Whether a particular property has flood coverage, and what it costs, depends on the policy in force and the insurer. Sellers should keep the declarations page of any current flood policy in the listing file, because buyers and their insurers routinely ask for it.',
+      a: "The statutory flood disclosure form states that homeowners' insurance policies do not include coverage for damage resulting from floods, and encourages the buyer to discuss separate flood insurance with an insurance agent. Sellers should keep the declarations page of any current flood policy and elevation certificate in the listing file, because buyers and their insurers routinely ask for them.",
+    },
+    {
+      q: 'How does the January 1, 2027 Citizens flood mandate interact with Florida flood disclosure?',
+      a: 'Effective January 1, 2027, under Florida Statutes § 627.351(6), all remaining Citizens personal wind policies require separate flood coverage regardless of FEMA flood zone (including Zone X; HO-6 condo and HO-4 tenant policies remain exempt). Supplying your § 689.302 flood disclosure alongside current policy declarations and elevation data helps financed South Florida buyers underwrite total escrow costs upfront.',
     },
   ],
   'international-investor-south-florida-income-property-2026': [
     {
       q: 'How does an international investor find good South Florida investment property?',
-      a: 'The strongest opportunities are often evaluated first by professionals working the market, not surfaced by public portal alerts. A cross-border investor closes that access gap with local buyer representation inside the professional network — a buyer’s agent who can source, screen, and present opportunities in the investor’s language, then run a disciplined process. Carlos Uzcategui searches through the Miami and South Florida REALTORS® network of roughly 93,000 member agents.',
+      a: 'The strongest opportunities are often evaluated first by professionals working the market, not surfaced by public portal alerts. A cross-border investor closes that access gap with local buyer representation inside the professional network — a buyer’s agent who can source, screen, and present opportunities in the investor’s language, then run a disciplined process. Carlos Uzcategui searches through the Miami and South Florida REALTORS® network of roughly 93,000 members.',
     },
     {
       q: 'What should a disciplined acquisition process include?',
@@ -182,7 +604,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'global-luxury-investment-buyer-agent-network-2026': [
     {
       q: 'How does a luxury or investment seller reach high-net-worth buyers who already have agents?',
-      a: 'High-net-worth and investment buyers typically act through a trusted agent rather than public portals. A seller reaches them by listing inside a professional network that routes the property agent-to-agent — including international cooperation channels — so the representatives who hold qualified buyers can find, evaluate, and present it. Carlos Uzcategui positions listings through the Miami and South Florida REALTORS® network of roughly 93,000 member agents.',
+      a: 'High-net-worth and investment buyers typically act through a trusted agent rather than public portals. A seller reaches them by listing inside a professional network that routes the property agent-to-agent — including international cooperation channels — so the representatives who hold qualified buyers can find, evaluate, and present it. Carlos Uzcategui positions listings through the Miami and South Florida REALTORS® network of roughly 93,000 members.',
     },
     {
       q: 'Does the Global Desk work for a property in Spain as well as Miami?',
@@ -190,7 +612,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'What network does Carlos Uzcategui use to market luxury and investment property?',
-      a: 'Listings are positioned through the Miami and South Florida REALTORS® — the world’s largest local REALTOR® association — with roughly 93,000 member agents, 200+ global portals in 19 languages, 437+ international cooperation agreements across 75+ countries, plus United Realty Group’s 3,500+ agents across 19 Florida office locations. Network reach does not guarantee a price or timeline.',
+      a: 'Listings are positioned through the Miami and South Florida REALTORS® — the world’s largest local REALTOR® association (per its April 2026 merger announcement) — with roughly 93,000 members, 200+ global portals in 19 languages, 437+ international cooperation agreements across 75+ countries, plus United Realty Group’s 3,500+ agents across 19 Florida office locations. Network reach does not guarantee a price or timeline.',
     },
     {
       q: 'Why do luxury and investment properties benefit most from a large buyer-agent network?',
@@ -235,20 +657,20 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   ],
   'home-sale-capital-gains-exclusion-500k-2026': [
     {
-      q: 'How much capital gain can I exclude when I sell my home?',
-      a: 'Under IRC Section 121, a single filer may exclude up to $250,000 of gain on the sale of a primary residence, and a married couple filing jointly may exclude up to $500,000, if the ownership and use tests are met.',
+      q: 'How much capital gain can a Florida homeowner exclude under IRC Section 121?',
+      a: 'Under IRC Section 121, a single filer may exclude up to $250,000 of capital gain on the sale of a primary residence, and a married couple filing jointly may exclude up to $500,000, provided the ownership and use tests are met. Florida charges zero state individual income tax.',
     },
     {
-      q: 'What are the requirements to qualify?',
-      a: 'Generally, during the five years ending on the sale date you must have owned the home for at least two years and lived in it as your main home for at least two years. The periods need not be continuous.',
+      q: 'What are the 2-of-5-year ownership, use, and frequency rules?',
+      a: 'During the five years ending on the closing date, you must have owned the home for at least two years and lived in it as your main residence for at least two years (both spouses must meet the use test for the $500,000 exclusion). Generally, you cannot claim the exclusion again within two years of another excluded sale.',
     },
     {
-      q: 'Does the exclusion apply to a rental or second home?',
-      a: 'No. The exclusion is for a primary residence. Property used as a rental may have depreciation that must be recaptured, and second homes are treated differently. Consult a tax professional.',
+      q: 'Does Section 121 apply to South Florida rentals, second homes, or foreign sellers?',
+      a: 'No. Section 121 covers primary residences only. Rental or home-office depreciation may require recapture, investment properties use IRC Section 1031 exchanges, and foreign-person sellers face federal FIRPTA withholding. Consult a licensed CPA or tax attorney.',
     },
     {
-      q: 'Can I use the home-sale exclusion more than once?',
-      a: 'Generally you cannot claim the exclusion if you used it on the sale of another home within the two years before the current sale.',
+      q: 'How does federal capital gains planning interact with Florida Homestead Portability and Amendment 3?',
+      a: 'Federal Section 121 excludes sale gain, while Florida Save Our Homes portability transfers up to $500,000 of accumulated homestead assessment savings to a new Florida primary residence. Establishing permanent Florida residency by December 31, 2026 may also affect eligibility for Amendment 3’s expanded non-school exemption tiers; confirm the current tiers with your county property appraiser.',
     },
   ],
   '1031-exchange-south-florida-investment-property-2026': [
@@ -271,16 +693,20 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   ],
   'post-occupancy-agreement-south-florida-2026': [
     {
-      q: 'What is a post-closing occupancy agreement?',
-      a: 'It is a written addendum to the purchase contract under which the buyer takes ownership at closing but the seller remains in the property for an agreed short period afterward, governed by terms such as duration, an occupancy fee, and a security deposit.',
+      q: 'How do FR/BAR Rider U and a Florida Chapter 83 lease work in post-closing occupancy?',
+      a: 'FR/BAR Comprehensive Rider U preserves the seller right to stay after closing as a contract contingency, requiring both parties to sign a separate written lease or occupancy agreement before closing—commonly governed by Florida Statutes Chapter 83, Part II so both sides have clear statutory remedies.',
     },
     {
-      q: 'How long can a seller stay after closing?',
-      a: 'These arrangements are meant to be short. Because owner-occupant buyers’ lenders typically expect the buyer to move in within about 60 days, longer periods must be checked against the buyer’s mortgage terms.',
+      q: 'How long can a South Florida seller stay after closing?',
+      a: 'Post-closing occupancy is structured for short bridges, typically 7 to 60 days. When the buyer finances as an owner-occupant, mortgage notes generally require the buyer to take occupancy within 60 days of closing.',
     },
     {
-      q: 'Does the seller pay to stay after closing?',
-      a: 'Usually yes — the addendum commonly sets a daily or monthly occupancy fee, often approximating the buyer’s carrying costs, plus a refundable security deposit. The terms are negotiated as part of the contract.',
+      q: 'Who pays daily rent, escrow deposits, and insurance during post-closing occupancy?',
+      a: 'Sellers typically pay a daily occupancy fee aligned with the buyer prorated PITI carrying costs, leave a refundable security deposit in escrow with the title or closing agent, and carry renter insurance for personal contents while the buyer maintains the hazard policy as the new owner.',
+    },
+    {
+      q: 'Does post-closing occupancy affect HOA approvals or Florida Homestead Portability?',
+      a: 'Condo and HOA communities may still require occupant registration or leasing approval even for a former owner, so association rules must be checked early. A short post-closing occupancy may not affect Save Our Homes portability if the seller establishes the next Florida homestead within the statutory period. Confirm with your county property appraiser.',
     },
   ],
   'listing-online-vs-activating-the-market-south-florida-2026': [
@@ -298,7 +724,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'How does MLS distribution help a South Florida seller reach more buyers?',
-      a: 'A property listed through the Miami and South Florida REALTORS® enters the infrastructure of the world’s largest local REALTOR® association — roughly 93,000 member agents, 200+ global portals in 19 languages, 437+ international agreements, and syndication across 260+ U.S. MLSs — plus United Realty Group’s 3,500+ agents across 19 Florida office locations. This widens the pool of qualified buyer agents who can present the property.',
+      a: 'A property listed through the Miami and South Florida REALTORS® enters the infrastructure of the world’s largest local REALTOR® association (per its April 2026 merger announcement) — roughly 93,000 members, 200+ global portals in 19 languages, 437+ international agreements, and syndication across 260+ U.S. MLSs — plus United Realty Group’s 3,500+ agents across 19 Florida office locations. This widens the pool of qualified buyer agents who can present the property.',
     },
   ],
   'review-equity-before-selling-south-florida-2026': [
@@ -412,7 +838,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'How much is the Florida documentary stamp tax when I sell?',
-      a: 'Florida charges documentary stamp tax on the deed at $0.70 per $100 of the sale price in most of the state. Miami-Dade County is different: the base rate is $0.60 per $100, plus a $0.45 per $100 surtax that applies to every property type except a single-family residence. So in Miami-Dade a $1,000,000 single-family home is about $6,000, while a $1,000,000 condo, multifamily, land, or commercial transfer is about $10,500. Confirm your figure with the closing agent (source: Florida Department of Revenue).',
+      a: 'Florida generally charges deed documentary stamp tax at $0.70 per $100 (or portion thereof) of consideration. In Miami-Dade, the base rate is $0.60 per $100, with an additional $0.45 per $100 when the surtax applies. The surtax does not apply to a deed conveying only a qualifying single-family residence, which can include a single condominium unit. On $1,000,000 of taxable consideration, that is $6,000 without the surtax or $10,500 with it. Ask your closing agent to confirm how the deed will be treated.',
     },
     {
       q: 'Is the real estate commission a fixed rate in Florida?',
@@ -525,10 +951,10 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
       a: 'Not necessarily. Many international sellers close remotely using powers of attorney, mail-away packages, and wire transfers coordinated by the title company. Requirements depend on your situation and should be arranged early in the process.',
     },
   ],
-  'latin-american-buyers-south-florida-2026': [
+  'international-buyers-south-florida-2026': [
     {
-      q: 'Why are Latin American buyers active in South Florida real estate?',
-      a: 'South Florida has long attracted Latin American buyers for its location, connectivity, established communities, and the depth of the Miami and South Florida REALTORS® MLS, which distributes listings across a large network of agents and international portals.',
+      q: 'Why do buyers from other states and abroad shop in South Florida?',
+      a: 'South Florida draws relocating, second-home and international buyers for its location, connectivity, established communities, and the depth of the Miami and South Florida REALTORS® MLS, which distributes listings across a large network of agents and international portals.',
     },
     {
       q: 'How do I market my home to international buyers?',
@@ -551,6 +977,468 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     {
       q: 'How are condos marketed to international buyers in Miami Beach?',
       a: 'Eligible condos are entered into the Miami and South Florida REALTORS® MLS and syndicated to international portals, reaching both local buyer agents and overseas buyers. Pricing and positioning are set against current comparable activity in the building and submarket.',
+    },
+  ],
+  'south-florida-market-by-market-what-buyers-verify-2026': [
+    {
+      q: 'My city is not listed. Does the same approach apply?',
+      a: 'Yes. The method is the same in every South Florida market: identify the likely buyer, assemble the documents that buyer will ask for, and price against the specific neighborhood or building. The strategy review covers markets beyond the eleven described here.',
+    },
+    {
+      q: 'Should I fix every item on my market’s diligence list before listing?',
+      a: 'Not necessarily. Some items are better repaired, some are better documented and disclosed, and some are more sensibly priced in. That decision depends on the property and the likely buyer, and it is part of the strategy review.',
+    },
+    {
+      q: 'Should legal, tax, or association questions be handled separately?',
+      a: 'Yes. Legal, tax, financing, insurance, association, and homestead questions belong with the appropriate licensed professionals before any binding decision is made.',
+    },
+  ],
+  'selling-pembroke-pines-home-2026': [
+    {
+      q: 'How should I price a home in Pembroke Pines before listing?',
+      a: 'Pricing in Pembroke Pines should be anchored to recent 90-day comparable sales within your specific community section and HOA amenity tier rather than a citywide average. Comparable homes in Silver Lakes, Pembroke Falls, and Chapel Trail trade on different amenity and governance profiles.',
+    },
+    {
+      q: 'Why do HOA documents matter when selling in Pembroke Pines?',
+      a: 'Buyers and their agents examine reserve balances, budgets, and deferred maintenance exposure during diligence. Having HOA governing documents organized before going live reduces late-contract renegotiation.',
+    },
+    {
+      q: 'Does a Pembroke Pines listing reach buyers outside Broward County?',
+      a: 'Yes. An eligible listing enters the Miami and South Florida REALTORS® MLS across 93,000 association members and approved syndication portals, reaching local, out-of-state, and international buyer agents.',
+    },
+  ],
+  'selling-doral-home-2026': [
+    {
+      q: 'What affects home values most within Doral communities?',
+      a: 'Buyers in Doral compare gated access, HOA financial health, build year, community amenities, school proximity, and expressway or airport access. A property-specific CMA compares recent sales inside the same community and model tier.',
+    },
+    {
+      q: 'Can you handle a Doral home sale in English and Spanish?',
+      a: 'Yes. Carlos Uzcategui and the team work in both English and Spanish for local Doral owners and out-of-country sellers, coordinating documentation, buyer-agent communication, and closing logistics.',
+    },
+    {
+      q: 'When should HOA and permit records be gathered in Doral?',
+      a: 'Before the property goes live on the MLS. Complete community financials, warranty status, and permit history let buyer agents underwrite the home cleanly and avoid delays after a contract is signed.',
+    },
+  ],
+  'selling-weston-florida-2026': [
+    {
+      q: 'Why does Weston pricing depend on the specific community and lot?',
+      a: 'Weston is organized around distinct master-planned communities where golf, lake, or preserve frontage and HOA governance create wide spreads between similar floor plans. Community-level comparables over the past 90 to 120 days are the reliable benchmark.',
+    },
+    {
+      q: 'What HOA items should Weston sellers assemble before listing?',
+      a: 'Current financial statements, reserve balances, recent annual meeting minutes, any special assessment history, CC&Rs, and architectural review rules help buyers complete diligence without delaying closing.',
+    },
+    {
+      q: 'Is an online estimate reliable for a Weston estate home?',
+      a: 'Online estimates cannot inspect interior updates, roof and impact-window age, lot orientation, or HOA health. A property-specific comparative market analysis using current MLS data provides a more grounded range.',
+    },
+  ],
+  'selling-fort-lauderdale-waterfront-2026': [
+    {
+      q: 'What separates waterfront home values in Fort Lauderdale?',
+      a: 'Usable ocean access, fixed-bridge clearance, dock length, mean-low-tide depth, turning-basin width, and seawall condition create major price differences even along the same canal.',
+    },
+    {
+      q: 'What waterfront documents should a Fort Lauderdale seller prepare early?',
+      a: 'A current survey, seawall repair history, dock and lift permits and capacity specifications, and flood elevation documentation give boating buyers and their agents verified answers before inspection.',
+    },
+    {
+      q: 'How are Fort Lauderdale waterfront homes marketed to out-of-state yachting buyers?',
+      a: 'Eligible listings enter the Miami and South Florida REALTORS® MLS with precise access and dockage remarks and syndicate across 200+ global portals in 19 languages, reaching national and international buyer agents.',
+    },
+  ],
+  'selling-brickell-condo-2026': [
+    {
+      q: 'What drives the price of a Brickell condominium?',
+      a: 'In Brickell, buyers underwrite both the building and the unit: structural reserve funding, insurance and assessment status, leasing policies, unit line, floor height, view corridor, and interior finish level.',
+    },
+    {
+      q: 'Why do building financials matter so much in Brickell?',
+      a: 'Lenders and cash buyers review association budgets, structural inspection milestones, and reserve balances before committing. Having the building package ready supports underwriting and reduces financing surprises.',
+    },
+    {
+      q: 'Can Brickell condo owners work with your team in Spanish?',
+      a: 'Yes. Carlos Uzcategui handles seller positioning, buyer-agent coordination, and closing preparation in both English and Spanish for local and international Brickell owners.',
+    },
+  ],
+  'selling-coral-gables-2026': [
+    {
+      q: 'How are Coral Gables homes evaluated compared to neighboring areas?',
+      a: 'Coral Gables pricing depends heavily on the specific block, lot dimensions, architectural provenance, closed municipal permits for past additions, and any historic or board-of-architects review requirements.',
+    },
+    {
+      q: 'Why is permit history critical before listing a Coral Gables property?',
+      a: 'Older architectural homes often carry decades of updates. Unpermitted additions discovered during municipal and title searches routinely stall or re-price contracts late in escrow.',
+    },
+    {
+      q: 'How do you market Coral Gables properties to international buyers?',
+      a: 'Through the Miami and South Florida REALTORS® MLS and United Realty Group’s 3,500+ agent network, eligible Coral Gables listings syndicate to 200+ global portals in 19 languages and 437+ international cooperation channels.',
+    },
+  ],
+  'vender-casa-miami-sur-florida-guia-2026': [
+    {
+      q: '¿Cómo se determina el precio inicial al vender una casa en Miami o el Sur de Florida en 2026?',
+      a: 'Se calibra mediante un análisis comparativo de mercado (CMA) basado en ventas cerradas de los últimos 90 a 120 días, inventario activo competidor y contratos pendientes en su misma comunidad o línea de edificio en el MLS de Miami and South Florida REALTORS®.',
+    },
+    {
+      q: '¿Qué documentos conviene preparar antes de publicar una propiedad en el Sur de Florida?',
+      a: 'Conviene reunir historial de permisos municipales, edad de techo y sistemas, certificaciones de viento y documentación financiera o reservas de la HOA o asociación de condominio para evitar renegociaciones tardías durante la inspección.',
+    },
+    {
+      q: '¿Cómo conecta la publicación en el MLS de Miami con compradores locales e internacionales?',
+      a: 'Las propiedades elegibles en el MLS de Miami and South Florida REALTORS® entran en el entorno diario de 93,000 miembros y sindican a más de 200 portales globales en 19 idiomas, 260+ MLS de EE. UU. mediante RPR y 437+ acuerdos internacionales junto a los 3,500+ agentes de United Realty Group en 19 ubicaciones en Florida.',
+    },
+  ],
+  'valoracion-casa-miami-broward-espanol-2026': [
+    {
+      q: '¿Por qué un estimador automático en línea difiere del valor real de venta en Miami o Broward?',
+      a: 'Los portales públicos promedian datos por código postal y no inspeccionan factores locales clave como frente de agua sin puentes fijos, vista, permisos cerrados, edad del techo, ventanas de impacto o reservas del condominio.',
+    },
+    {
+      q: '¿Qué datos incluye un Análisis Comparativo de Mercado (CMA) en el MLS?',
+      a: 'Evalúa cierres recientes comparables de 90 a 180 días, inventario activo que compite hoy, contratos pendientes y listados expirados o cancelados dentro de la misma comunidad o radio inmediato en el MLS de Miami and South Florida REALTORS®.',
+    },
+    {
+      q: '¿La revisión confidencial del valor de la propiedad tiene costo o compromiso de listado?',
+      a: 'No. Carlos Uzcategui (Florida Licensed Realtor® SL705771, licenciado desde 2001) prepara cada revisión en español e inglés de forma confidencial y sin obligación de firmar contrato de listado ni garantía de precio o plazo.',
+    },
+  ],
+  'beyond-offer-price-south-florida-representation-2026': [
+    {
+      q: 'Why is the highest offer not always the strongest executable offer for a South Florida seller?',
+      a: 'Contract structure around price — financing reliability, escrow deposit size, inspection timelines, credits, and closing flexibility — often determines whether a contract actually closes cleanly and protects the seller’s net proceeds.',
+    },
+    {
+      q: 'What negotiations commonly happen after a South Florida contract is signed?',
+      a: 'Post-contract discussions frequently arise around inspection findings, insurance and insurability reviews, appraisal outcomes, association approvals, and closing possession schedules.',
+    },
+    {
+      q: 'How do Homestead, Section 121, and Section 1031 timelines affect real estate planning?',
+      a: 'Residency timing, occupancy windows, and exchange rules must be coordinated with a qualified CPA or real estate attorney before closing so the transaction sequence supports eligibility requirements.',
+    },
+  ],
+  'firpta-withholding-foreign-seller-south-florida-2026': [
+    {
+      q: 'Is FIRPTA withholding an extra tax on a non-resident seller’s profit?',
+      a: 'No. FIRPTA withholding is a federal advance collection calculated on the amount realized — typically the gross sale price — rather than the gain, with the final tax determined separately when a U.S. return is filed.',
+    },
+    {
+      q: 'What is the standard FIRPTA withholding rate and when can it be reduced?',
+      a: 'The default IRS rate is 15 percent of the amount realized, with narrower residential-use exceptions or a pre-closing Withholding Certificate process when expected actual tax is materially lower.',
+    },
+    {
+      q: 'What should a foreign owner prepare before listing a South Florida property?',
+      a: 'Confirm tax classification with a CPA early, prepare ITIN and closing documentation well ahead of contract deadlines, and align buyer timelines before going live on the MLS.',
+    },
+  ],
+  'florida-amendment-3-property-tax-investors-landlords-2027': [
+    {
+      q: 'What does Florida Amendment 3 change for non-homestead property owners starting in 2027?',
+      a: 'Approved by voters on November 3, 2026 and effective January 1, 2027, Amendment 3 lowers the annual assessment-growth limit for qualifying non-homestead property such as rentals and second homes from 10% to 5%.',
+    },
+    {
+      q: 'Does a seller’s existing 5% or 10% assessment cap transfer to a buyer on acquisition?',
+      a: 'No. Under Florida reassessment rules, a qualifying change of ownership or control generally resets the property’s assessed value to just value on the following tax roll, so buyers should underwrite on post-sale tax assumptions.',
+    },
+    {
+      q: 'How can renovations affect non-homestead property tax assessments in South Florida?',
+      a: 'Depending on property category and local rules, qualifying additions and improvements can enter the tax roll at just value on the next assessment cycle, making parcel-specific confirmation with the county property appraiser important.',
+    },
+  ],
+  'highest-price-buyer-agent-network-south-florida-2026': [
+    {
+      q: 'Why do buyer agents play a decisive role in achieving top sale price in South Florida?',
+      a: 'Many relocation, move-up, and international buyers who pay strong prices rely on a trusted buyer agent to identify and validate properties rather than browsing portals alone.',
+    },
+    {
+      q: 'What distribution channels does an eligible Miami MLS listing access?',
+      a: 'Eligible properties enter the daily working ecosystem of 93,000 Miami and South Florida REALTORS® members and approved syndication across 200+ global portals in 19 languages, 260+ U.S. MLSs via RPR, and 437+ international agreements.',
+    },
+    {
+      q: 'Does broader MLS exposure guarantee a specific sale price or timeline?',
+      a: 'No. Broad MLS and brokerage reach increases qualified buyer-agent discovery and competitive leverage, while final outcome always depends on pricing discipline, property condition, terms, and negotiation.',
+    },
+  ],
+  'insurability-roof-wind-mitigation-south-florida-sale-2026': [
+    {
+      q: 'Why do insurance issues frequently reprice South Florida sales late in escrow?',
+      a: 'Buyers often apply for homeowners insurance after inspections and appraisals are complete; undocumented roof age or missing wind-mitigation credits can trigger unexpected carrier quotes and late credit requests.',
+    },
+    {
+      q: 'What property documentation should sellers assemble before listing for underwriting clarity?',
+      a: 'Collect closed municipal roof permits, final inspection records, four-point electrical/plumbing/HVAC details, and a uniform wind mitigation inspection where applicable.',
+    },
+    {
+      q: 'How does insurability work differently when selling a South Florida condominium?',
+      a: 'For condos, underwriting focuses heavily on the association’s master policy, deductible structure, structural inspection compliance, and reserve funding status alongside unit-level systems.',
+    },
+  ],
+  'international-luxury-properties-miami-buyer-agents-global-desk': [
+    {
+      q: 'What does the Miami Global Desk do for international property owners and agencies?',
+      a: 'Directed by Carlos Uzcategui (Florida Licensed Realtor® SL705771) within United Realty Group, the Global Desk provides a structured U.S. brokerage activation and buyer-agent cooperation layer while the local international agency retains its local mandate.',
+    },
+    {
+      q: 'Does the Global Desk replace the local agency or provide foreign brokerage licensing?',
+      a: 'No. Carlos Uzcategui holds a Florida real estate license only and does not replace local Spanish or international brokerage mandates; each jurisdiction’s licensed professionals handle local showings and local closing execution.',
+    },
+    {
+      q: 'Are acceptance, MLS placement, buyers, or pricing guaranteed through the Global Desk?',
+      a: 'No. Inventory is reviewed selectively, compensation and cooperation terms are documented property by property in writing, and no buyers, placement, price, or closing timeline are guaranteed.',
+    },
+  ],
+  'miami-listing-desk-spanish-prime-real-estate': [
+    {
+      q: 'Why should Spanish luxury agencies and developers position prime inventory in Miami’s brokerage ecosystem?',
+      a: 'Affluent U.S. and Latin American buyers evaluating Madrid, Marbella, or Mallorca frequently make decisions alongside an established Florida real estate advisor rather than contacting an overseas portal unassisted.',
+    },
+    {
+      q: 'How does the Miami Listing Desk make Spanish properties agent-ready for South Florida buyer agents?',
+      a: 'The Desk prepares agent-facing presentation materials, verified brokerage cooperation terms, and clear buyer-registration protection so Florida agents within United Realty Group and Miami and South Florida REALTORS® can introduce qualified inventory professionally.',
+    },
+    {
+      q: 'How are compensation and regulatory boundaries handled between Spain and Florida?',
+      a: 'Compensation and referral structures are property-specific and agreed in writing subject to applicable laws, brokerage approval, and MLS policies, with Carlos Uzcategui operating strictly under Florida license SL705771.',
+    },
+  ],
+  'mortgage-rate-lock-in-south-florida-sellers-2026': [
+    {
+      q: 'Does a 7.18% national mortgage rate determine what a South Florida home is worth?',
+      a: 'No. National mortgage rates provide financing context, while an individual property’s value is set by current competing inventory, recent closed comparables, condition, insurability, and buyer demand in its submarket.',
+    },
+    {
+      q: 'Why should locked-in homeowners calculate both net proceeds and replacement monthly cost before listing?',
+      a: 'Selling at a favorable price can still squeeze household cash flow if a replacement mortgage creates a large payment jump; modeling net equity alongside replacement PITI, taxes, insurance, and HOA fees clarifies the full move.',
+    },
+    {
+      q: 'What three decisions should a move-up seller review before choosing a listing date?',
+      a: 'Establish usable net cash after closing expenses, model replacement-property financing or cash scenarios, and evaluate submarket inventory competition and days-to-contract before launching on the MLS.',
+    },
+  ],
+  'selling-aventura-florida-2026': [
+    {
+      q: 'What variables drive condo pricing differences across Aventura buildings?',
+      a: 'In Aventura, pricing varies materially by building financial health, structural certification status, floor height, stack orientation, exposure, and whether a tower sits along the Williams Island or Turnberry waterfront corridor.',
+    },
+    {
+      q: 'Why do the first 30 days on market carry added weight for Aventura condominiums?',
+      a: 'Because towers often feature multiple similar floor plans, overpricing on launch invites buyers to compare competing units in the same line and weakens leverage as days on market climb.',
+    },
+    {
+      q: 'How does Miami MLS distribution support Aventura luxury condo sellers?',
+      a: 'Eligible Aventura listings enter the daily workflow of 93,000 Miami and South Florida REALTORS® members with approved syndication to 200+ global portals in 19 languages and 437+ international agreements to reach domestic and international buyers.',
+    },
+  ],
+  'selling-boca-raton-home-2026': [
+    {
+      q: 'How do gated and country club memberships affect selling a home in Boca Raton?',
+      a: 'Many Boca Raton communities carry mandatory equity contributions, annual dues, transfer fees, or waitlist rules that directly influence buyer qualification and net-cost comparisons, so early disclosure is essential.',
+    },
+    {
+      q: 'Who comprises the primary buyer pool for Boca Raton homes?',
+      a: 'Domestic relocation buyers from the Northeast, Midwest, and California make up a major share of demand, and they typically conduct thorough inspection, wind-mitigation, four-point insurance, and pool reviews.',
+    },
+    {
+      q: 'Why does comparable analysis in Boca Raton need to stay hyperlocal?',
+      a: 'With prices spanning townhomes around $400,000 to $10M+ coastal estates, lot orientation, school zone, renovation quality, and community amenities prevent citywide averages from pricing a home accurately.',
+    },
+  ],
+  'selling-coral-springs-home-2026': [
+    {
+      q: 'How do Broward County school boundaries influence Coral Springs home demand?',
+      a: 'In Coral Springs, assigned A-rated school zones act as a primary filter for move-up and relocating families, creating measurable demand and pricing differences between adjacent subdivisions.',
+    },
+    {
+      q: 'What community documentation matters most to Coral Springs buyers and lenders?',
+      a: 'Clearly presenting HOA rules, monthly fees, reserve status, and rental or architectural restrictions in communities like Heron Bay or Eagle Trace helps buyer agents qualify clients early.',
+    },
+    {
+      q: 'How should a Coral Springs seller price for the initial launch window?',
+      a: 'Calibrate asking price against recent closed comparables in the exact school zone and community tier rather than citywide averages so buyer-agent traffic concentrates during the first weeks.',
+    },
+  ],
+  'selling-downtown-miami-condo-2026': [
+    {
+      q: 'Why does building financial health weigh so heavily on Downtown Miami condo sales?',
+      a: 'Florida milestone inspections and structural reserve mandates make HOA budgets, reserve balances, special assessments, and investor-vs-owner ratios decisive for buyer financing and underwriting.',
+    },
+    {
+      q: 'How does transit proximity such as Brightline affect Downtown Miami condo demand?',
+      a: 'Walkability to MiamiCentral Brightline, Brickell, and the arts corridor adds distinct utility for urban professionals commuting regionally, separating transit-accessible towers from car-dependent stock.',
+    },
+    {
+      q: 'What closing costs should a Downtown Miami condo seller review before pricing?',
+      a: 'Factor in prorated monthly HOA dues, association transfer or estoppel fees, documentary stamp taxes, mortgage payoffs, and negotiated credits before anchoring a target net figure.',
+    },
+  ],
+  'selling-hallandale-beach-condo-2026': [
+    {
+      q: 'How do oceanfront, Intracoastal, and inland Hallandale Beach condos differ in pricing?',
+      a: 'Values step sharply from direct oceanfront towers with beach access, to Intracoastal water-view residences, to inland buildings, requiring building- and view-specific MLS comparables.',
+    },
+    {
+      q: 'What building safety documents do Hallandale Beach condo buyers inspect early?',
+      a: 'With older coastal towers, buyers and lenders routinely scrutinize structural integrity studies, milestone inspection reports, reserve funding compliance, and any pending special assessments.',
+    },
+    {
+      q: 'Who are the main buyers for Hallandale Beach condominiums?',
+      a: 'Demand comes from seasonal Northeastern and Midwestern residents as well as international buyers reached through the MLS of Miami and South Florida REALTORS® (93,000 members) and global portal syndication.',
+    },
+  ],
+  'selling-kendall-home-2026': [
+    {
+      q: 'What features matter most to single-family homebuyers in Kendall?',
+      a: 'Kendall buyers prioritize school zone assignment, lot size, roof and HVAC age, impact windows, and practical commuting access without hidden deferred maintenance.',
+    },
+    {
+      q: 'Why does pre-listing preparation reduce inspection renegotiations in Kendall?',
+      a: 'Mid-market single-family buyers frequently rely on financed offers and detailed inspections, so resolving minor repairs, open permits, and four-point items beforehand protects contract stability.',
+    },
+    {
+      q: 'How critical are the first 30 days on market for a Kendall home?',
+      a: 'With buyers comparing multiple suburban choices across western Miami-Dade, launching aligned with recent 90-day closed comparables captures peak buyer-agent tour volume early.',
+    },
+  ],
+  'selling-north-miami-home-2026': [
+    {
+      q: 'What attracts buyers to North Miami residential neighborhoods?',
+      a: 'Relative entry value in Miami-Dade combined with proximity to the Biscayne Boulevard corridor, Midtown, the Design District, and coastal employment centers draws steady first-time and move-up demand.',
+    },
+    {
+      q: 'What due-diligence issues surface most often in older North Miami homes?',
+      a: 'Because much of the housing stock dates from the 1950s and 1960s CBS era, buyers focus closely on roof age, cast-iron or updated plumbing, electrical panels, and closed municipal permits.',
+    },
+    {
+      q: 'How can a North Miami seller position a renovated or vintage home effectively?',
+      a: 'Verify accurate square footage, document upgrades and permits clearly for buyer agents, and pair professional photography with MLS comps matched by construction era and condition.',
+    },
+  ],
+  'selling-plantation-home-2026': [
+    {
+      q: 'What property traits command premiums in Plantation single-family neighborhoods?',
+      a: 'Generous lot sizes, mature tree-canopied streets, usable yard or pool space, build quality, and documented roof and window updates strongly separate Plantation listings from denser subdivisions.',
+    },
+    {
+      q: 'Who is actively buying homes in Plantation in 2026?',
+      a: 'Plantation draws South Florida move-up families and relocating professionals seeking central Broward access between Fort Lauderdale and western corridors.',
+    },
+    {
+      q: 'How does United Realty Group’s headquarters presence benefit Plantation sellers?',
+      a: 'With United Realty Group headquartered in Plantation and operating 3,500+ agents across 19 Florida office locations plus the MLS of Miami and South Florida REALTORS® (93,000 members), listings are positioned where active Broward buyer agents search.',
+    },
+  ],
+  'selling-pompano-beach-home-2026': [
+    {
+      q: 'How does water-access classification drive pricing in Pompano Beach?',
+      a: 'Direct oceanfront residences, deep-water canals with no fixed bridges to the inlet, and canals with fixed bridges trade in completely separate tiers that cannot be priced from broad city averages.',
+    },
+    {
+      q: 'How has beachfront redevelopment influenced Pompano Beach residential interest?',
+      a: 'Ongoing municipal investment in Pompano Beach’s beachfront district, public walkways, and hospitality venues has broadened appeal among boating and coastal relocation buyers from the Northeast and Midwest.',
+    },
+    {
+      q: 'What should waterfront and condo sellers prepare before listing in Pompano Beach?',
+      a: 'Confirm seawall condition, dockage dimensions, bridge clearance if applicable, flood-zone documentation, and HOA or condo reserve details before buyer-agent showings begin.',
+    },
+  ],
+  'selling-sunny-isles-beach-condo-2026': [
+    {
+      q: 'Why does Sunny Isles Beach behave as a building-by-building condo market?',
+      a: 'Each Sunny Isles Beach tower carries distinct reserve levels, monthly assessments, amenity profiles, and exposure lines, meaning one building can turn inventory quickly while an adjacent tower holds higher supply.',
+    },
+    {
+      q: 'How does Florida Senate Bill 4-D affect Sunny Isles Beach condominium sellers?',
+      a: 'Condominium buildings of three stories or more must comply with structural integrity reserve studies and milestone inspection rules, making clean association financials central to buyer confidence.',
+    },
+    {
+      q: 'How should luxury oceanfront units above $2M or $5M be marketed in Sunny Isles Beach?',
+      a: 'Upper-tier residences require tailored presentation and Miami and South Florida REALTORS® global syndication across 200+ portals in 19 languages and 437+ international bilateral channels alongside domestic buyer-agent outreach.',
+    },
+  ],
+  'selling-sunrise-home-2026': [
+    {
+      q: 'How does proximity to Weston shape the buyer pool for Sunrise homes?',
+      a: 'Many buyers who start searching in Weston expand into adjacent Sunrise communities to balance square footage, commute access, and monthly HOA or purchase budgets.',
+    },
+    {
+      q: 'Which factors separate pricing across Sunrise residential subdivisions?',
+      a: 'Gated vs. non-gated entry, HOA amenities, proximity to western Broward corridors, lot configuration, and roof/impact-window age drive wide spreads across comparable Sunrise floor plans.',
+    },
+    {
+      q: 'What should Sunrise sellers highlight in MLS remarks and buyer-agent packets?',
+      a: 'Document community amenities, HOA fee coverage, school assignments, and mechanical or wind-mitigation updates alongside cross-market comparisons against neighboring western Broward sales.',
+    },
+  ],
+  'south-florida-april-2026-market-signal-home-sellers': [
+    {
+      q: 'Does lower inventory mean every South Florida seller can raise their asking price?',
+      a: 'No. While April 2026 MIAMI REALTORS® data showed tighter single-family supply and higher closed sales across Miami-Dade, Broward, and Palm Beach, final price still depends on neighborhood comps, condition, and terms.',
+    },
+    {
+      q: 'Why should sellers review strategy before launching onto the MLS?',
+      a: 'The opening launch window sets market perception; pricing calibration, condition preparation, photography, and buyer-agent terms should be aligned before the listing becomes public.',
+    },
+    {
+      q: 'How does MLS and brokerage distribution support a stronger listing launch?',
+      a: 'Eligible properties enter the MLS of Miami and South Florida REALTORS® (93,000 members), with syndication across 200+ global portals in 19 languages and 260+ U.S. MLSs via RPR, and a referral network of 437+ international agreements — without guaranteeing a specific price or timeline.',
+    },
+  ],
+  'spain-american-investors-2026': [
+    {
+      q: 'Was Spain’s proposed 100% tax on non-EU property purchases enacted into law?',
+      a: 'No. While a draft bill proposing higher taxation on non-resident, non-EU purchases was announced and submitted to parliament, it had not passed into law as reviewed in 2026; purchase taxes remain governed by regional ITP for resales or VAT plus AJD for new builds.',
+    },
+    {
+      q: 'How does Spanish rental income and capital gains tax affect U.S. investors differently?',
+      a: 'Non-EU/EEA non-residents generally face a 24% tax on gross rental income without expense deductions, while capital gains on sale are taxed at 19% under article 25.1.f, and U.S. taxpayers still report worldwide income subject to foreign tax credit rules.',
+    },
+    {
+      q: 'Can buying real estate in Spain still qualify for a Spanish Golden Visa in 2026?',
+      a: 'No. Spain abolished its real estate Golden Visa under Organic Law 1/2025, ceasing new applications on April 3, 2025, so acquisitions should be underwritten on fundamentals rather than residency-by-investment.',
+    },
+  ],
+  'weston-4-bedroom-single-family-market-june-2026': [
+    {
+      q: 'What did the June 2026 MLS snapshot show for 4-bedroom single-family homes in Weston?',
+      a: 'Bridge / Miami MLS data from May 3 through June 2, 2026 showed newly listed 4-bedroom active inventory spanning $689,999 to $2,749,000, a median closed sale price of $877,500, 32 median days on market, and 10 pending sales.',
+    },
+    {
+      q: 'Why is there a gap between active asking prices and closed medians in Weston 4-bedroom homes?',
+      a: 'Weston buyers remain selective across updated versus original-condition homes and subdivision tiers, rewarding properties priced in line with recent closed $392/sq ft benchmarks rather than ambitious asking anchors.',
+    },
+    {
+      q: 'How should a Weston 4-bedroom homeowner use segment data before listing?',
+      a: 'Benchmark against active, pending, and closed 4-bedroom homes in the same community tier and launch with Miami and South Florida REALTORS® MLS distribution to capture qualified family and relocation buyers early.',
+    },
+  ],
+  'weston-downsizing-equity-post-occupancy-homestead-portability': [
+    {
+      q: 'How does a post-closing occupancy agreement help South Florida downsizers buy cash?',
+      a: 'It allows a seller to close, receive net sale proceeds, and remain in the residence temporarily under agreed written terms so they can purchase the replacement home in cash without contingency financing risk.',
+    },
+    {
+      q: 'What is Florida Homestead Portability and why does timing matter?',
+      a: 'Portability allows eligible homeowners to transfer accumulated Save Our Homes tax-assessment savings to a new Florida primary residence within statutory timelines, making occupancy dates and January 1 residency status critical to verify with a tax advisor or property appraiser.',
+    },
+    {
+      q: 'Why compare total monthly carrying cost even when buying the next home in cash?',
+      a: 'Eliminating a mortgage still leaves property taxes, homeowners insurance, association dues, maintenance, and reserves to budget alongside invested net proceeds.',
+    },
+  ],
+  'weston-homebuyer-purchase-assistance-2026': [
+    {
+      q: 'What housing assistance programs are listed on the City of Weston resource page?',
+      a: 'Depending on current county funding and eligibility, Weston’s page outlines up to $120,000 in Broward County purchase assistance, plus historically described homestead repair/hardening loans up to $60,000 and barrier-free upgrades up to $100,000.',
+    },
+    {
+      q: 'Are the June 30, 2026 Weston home repair and barrier-free pre-application windows still open?',
+      a: 'Those listed June 30, 2026 pre-application deadlines have passed; homeowners must contact Broward County at 954-357-4900 to confirm whether a new funding cycle is open before relying on assistance.',
+    },
+    {
+      q: 'Why should Weston owners review existing assistance loans or PACE assessments before selling?',
+      a: 'Subordinate assistance loans and PACE property assessments carry payoff, subordination, or transfer obligations that should be reviewed with the title company, lender, and program administrator before setting contract terms.',
     },
   ],
 };

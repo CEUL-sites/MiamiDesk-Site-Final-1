@@ -1,10 +1,11 @@
+import { SellerBooking, sellerMeetingUrl } from "./SellerBooking";
 import { motion } from "motion/react";
 import { ArrowRight, MapPin, Loader2, CheckCircle2, Download } from "lucide-react";
 import { useState, useRef, useId, useEffect, type ChangeEvent, type FormEvent, type MouseEvent } from "react";
 import { CONTACT, LEAD_MAGNETS } from "../constants";
 import { trackLead, trackFunnelEvent, pushEvent, trackMicroConversion } from "../lib/analytics";
 import { getAttribution, getLeadSource } from "../lib/attribution";
-import { notifyLeadDirect } from "../lib/leadNotify";
+import { submitWithBackup } from "../lib/leadNotify";
 
 import { loadGooglePlaces } from "../lib/googlePlaces";
 import { restoreManualAddressEntry } from "./heroSellerFormModel";
@@ -105,7 +106,7 @@ export interface HeroAddressTransfer {
   seq: number;
 }
 
-export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compact = false, valuation = false, consultation = false, initialAddress = "", addressTransfer = null, sourcePage = `hero-${lang}`, defaultMarket = 0 }: { lang?: Lang; progressiveDesktop?: boolean; compact?: boolean; valuation?: boolean; consultation?: boolean; initialAddress?: string; addressTransfer?: HeroAddressTransfer | null; sourcePage?: string; /** Index into the county list preselected for this page (0 Broward, 1 Miami-Dade). */ defaultMarket?: number }) {
+export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compact = false, valuation = false, consultation = false, initialAddress = "", addressTransfer = null, sourcePage = `hero-${lang}`, defaultMarket = 0, captionOnLight = false }: { lang?: Lang; progressiveDesktop?: boolean; compact?: boolean; valuation?: boolean; consultation?: boolean; initialAddress?: string; addressTransfer?: HeroAddressTransfer | null; sourcePage?: string; /** Index into the county list preselected for this page (0 Broward, 1 Miami-Dade). */ defaultMarket?: number; /** The form sits on a gold/light band: render the caption beneath it in navy, not white. */ captionOnLight?: boolean }) {
   const valuationSubmit = lang === "es" ? "Solicitar revisión del valor de mi casa" : "Request My Home Value Review";
   const t = valuation ? {
     ...COPY[lang],
@@ -121,6 +122,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
     compactSubmit: "Request My Seller Consultation",
     compactPromise: "Our team reviews your property and contacts you to discuss next steps. No listing commitment.",
   } : COPY[lang];
+  const bookingUrl = sourcePage === "homepage-consultation-en" ? sellerMeetingUrl : null;
   const addressId = useId();
   const initial = {
     name: "", phone: "", email: "",
@@ -157,6 +159,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
     if (!field || placesInitialized.current) return;
     placesInitialized.current = true;
     pushEvent("address_start", { form_name: "seller-hero", page_path: window.location.pathname });
+    pushEvent("valuation_start", { form_name: "seller-hero", page_path: window.location.pathname });
     loadGooglePlaces(() => {
       if (addressRef.current !== field || !window.google?.maps?.places) return;
       try {
@@ -228,33 +231,31 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 12000);
     try {
-      const res = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        signal: controller.signal,
-        body: encodeForm({
-          "form-name": "seller-hero",
-          "bot-field": "",
-          formRenderedAt: String(renderedAt.current),
-          ...form,
-          sourcePage,
-          ...getAttribution(),
+      await submitWithBackup(
+        () => fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          signal: controller.signal,
+          body: encodeForm({
+            "form-name": "seller-hero",
+            "bot-field": "",
+            formRenderedAt: String(renderedAt.current),
+            ...form,
+            sourcePage,
+            ...getAttribution(),
+          }),
         }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      notifyLeadDirect({
-        name: form.name, email: form.email, phone: form.phone,
-        propertyAddress: form.propertyAddress, city: form.city, timeline: form.timeline,
-        sourcePage, formName: "seller-hero", leadSource: getLeadSource(),
-        botField: "", formRenderedAt: String(renderedAt.current), messagingConsent: form.messagingConsent,
-      });
-      trackLead("seller", { form: "seller-hero", page: sourcePage });
-      // Auto-acknowledgment (email/WhatsApp confirmation) — best-effort
-      fetch("/.netlify/functions/lead-acknowledgment", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ formName: "seller-hero", name: form.name, email: form.email, phone: form.phone, propertyAddress: form.propertyAddress, botField: "", formRenderedAt: String(renderedAt.current) }),
-      }).catch(() => {});
+        {
+          name: form.name, email: form.email, phone: form.phone,
+          propertyAddress: form.propertyAddress, city: form.city, timeline: form.timeline,
+          sourcePage, formName: "seller-hero", leadSource: getLeadSource(),
+          botField: "", formRenderedAt: String(renderedAt.current), messagingConsent: form.messagingConsent,
+        },
+        () => {
+          trackLead("seller", { form: "seller-hero", page: sourcePage });
+          pushEvent("valuation_complete", { form_name: "seller-hero", page: sourcePage });
+        },
+      );
       setStatus("success");
       setForm(initial);
       setStep(1);
@@ -277,9 +278,13 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gold/15 text-gold">
           <CheckCircle2 size={26} />
         </div>
-        <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-gold mb-2">{t.successTag}</p>
-        <h3 className="font-serif text-2xl text-white">{t.successTitle}</h3>
-        <p className="mx-auto mt-3 max-w-sm font-sans text-sm leading-relaxed text-white/70">{t.successBody}</p>
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-2">{t.successTag}</p>
+        <h3 className="font-serif text-2xl text-white">{bookingUrl ? "We received your request." : t.successTitle}</h3>
+        {bookingUrl ? (
+          <SellerBooking url={bookingUrl} />
+        ) : (
+          <p className="mx-auto mt-3 max-w-sm font-sans text-sm leading-relaxed text-white/70">{t.successBody}</p>
+        )}
 
         {/* Instant value at peak intent — deliver the Net Sheet now, not just "we'll get back to you" */}
         <div className="mt-6 border-t border-white/10 pt-5">
@@ -288,7 +293,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
             href={LEAD_MAGNETS.sellerNetSheet.url}
             download
             onClick={() => trackFunnelEvent("net_sheet_download", { source: "hero-success", lang })}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-gold px-6 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-navy-deep transition-opacity hover:opacity-90"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-gold px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90"
           >
             <Download size={14} />
             {t.netSheetCta}
@@ -296,7 +301,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
         </div>
 
         <a
-          href={CONTACT.whatsappUS}
+          href={lang === "es" ? CONTACT.whatsappUSEs : CONTACT.whatsappUS}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => {
@@ -305,7 +310,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
               location: "hero_form_success",
             });
           }}
-          className="mt-5 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-gold/80 hover:text-gold transition-colors"
+          className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold/80 hover:text-gold transition-colors"
         >
           {t.successCta}
         </a>
@@ -338,7 +343,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
         {!compact && <div className="mb-3.5">
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <span className="font-serif text-xl text-gold sm:text-[1.35rem]">{t.eyebrow}</span>
-            <span className="font-sans text-[11px] text-white/70">{t.badge}</span>
+            <span className="font-sans text-xs text-white/70">{t.badge}</span>
           </div>
         </div>}
 
@@ -399,7 +404,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
             <button
               type="button"
               onClick={() => { setStep(1); requestAnimationFrame(() => addressRef.current?.focus({ preventScroll: true })); }}
-              className="text-gold underline hover:text-gold-soft ml-2 flex-shrink-0 font-mono text-[11px]"
+              className="text-gold underline hover:text-gold-soft ml-2 flex-shrink-0 font-mono text-xs"
             >
               {t.editAddress}
             </button>
@@ -482,7 +487,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
               onChange={(e) => setForm((f) => ({ ...f, messagingConsent: e.target.checked ? "yes" : "no" }))}
               className="mt-0.5 h-4 w-4 flex-shrink-0 accent-[#B08D57]"
             />
-            <span className="font-sans text-[10px] leading-[1.45] text-white/70">{t.consent}</span>
+            <span className="font-sans text-xs leading-[1.45] text-white/70">{t.consent}</span>
           </label>
 
           {/* Final submit button */}
@@ -501,11 +506,11 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
           <p role="alert" className="mt-3 font-sans text-[13px] text-red-400/90">{error}</p>
         )}
 
-        <p className={`mt-2 text-center font-sans text-[11px] leading-5 text-white/70 ${compact ? "seller-form-microcopy" : ""}`}>
+        <p className={`mt-2 text-center font-sans text-xs leading-5 text-white/70 ${compact ? "seller-form-microcopy" : ""}`}>
           {compact ? t.compactPromise : lang === "es" ? "Respuesta personal de Carlos · Sin compromiso de venta" : "Personal reply from Carlos · No listing commitment"}
         </p>
         <a
-          href={CONTACT.whatsappUS}
+          href={lang === "es" ? CONTACT.whatsappUSEs : CONTACT.whatsappUS}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackMicroConversion("hp_cta_click", { type: "whatsapp_us", location: "hero_form" })}
@@ -518,11 +523,11 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
 
       {/* Move 1 & 3: Dedicated international bridge caption beneath hero form */}
       {!compact && <div className="mt-3 text-center px-2">
-        <p className="font-sans text-[12px] leading-relaxed text-white/70">
+        <p className={`font-sans text-[12px] leading-relaxed ${captionOnLight ? "text-navy-deep" : "text-white/70"}`}>
           {progressiveDesktop ? (lang === "es" ? "¿Propiedad en España o LATAM?" : "Spain or LATAM property?") : t.bridgeText}{" "}
           <a
             href={t.bridgeHref}
-            className="inline-flex items-center gap-1 font-medium text-gold hover:underline"
+            className={`inline-flex items-center gap-1 font-medium ${captionOnLight ? "text-navy-deep underline" : "text-gold hover:underline"}`}
           >
             {t.bridgeLink}
           </a>

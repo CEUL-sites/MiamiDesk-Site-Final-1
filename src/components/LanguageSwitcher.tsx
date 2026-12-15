@@ -17,6 +17,7 @@ const ES_TO_EN: Record<string, string> = {
   "/es/vender-doral": "/sell-doral",
   "/es/vender-brickell": "/sell-brickell",
   "/es/vender-coral-gables": "/sell-coral-gables",
+  "/es/vender-weston": "/sell-weston",
 };
 
 const EN_TO_ES: Record<string, string> = {
@@ -29,6 +30,7 @@ const EN_TO_ES: Record<string, string> = {
   "/sell-doral": "/es/vender-doral",
   "/sell-brickell": "/es/vender-brickell",
   "/sell-coral-gables": "/es/vender-coral-gables",
+  "/sell-weston": "/es/vender-weston",
 };
 
 export function LanguageSwitcher({ onLight = false }: { onLight?: boolean }) {
@@ -46,33 +48,31 @@ export function LanguageSwitcher({ onLight = false }: { onLight?: boolean }) {
     : (EN_TO_ES[path] ?? "/es");
 
   const baseClass =
-    "inline-flex min-h-11 min-w-11 items-center justify-center font-mono text-[10px] uppercase tracking-[0.22em] transition-colors duration-200 xl:min-h-0 xl:min-w-0 xl:px-2 xl:py-1";
+    "inline-flex min-h-11 min-w-11 items-center justify-center font-mono text-xs uppercase tracking-[0.12em] transition-colors duration-200 xl:min-h-0 xl:min-w-0 xl:px-2 xl:py-1";
   const activeClass = "text-gold font-semibold";
   const inactiveClass = onLight
-    ? "text-navy/45 hover:text-gold"
-    : "text-white/45 hover:text-gold";
-  const dividerClass = onLight ? "text-navy/70 text-[10px]" : "text-white/70 text-[10px]";
+    ? "text-navy/70 hover:text-gold"
+    : "text-white/60 hover:text-gold";
+  const dividerClass = onLight ? "text-navy/70 text-xs" : "text-white/70 text-xs";
 
   return (
     <div className="flex items-center gap-1" aria-label="Language selector">
       <a
         href={enHref}
-        aria-label="Switch to English"
         aria-current={!isEs ? "page" : undefined}
         className={`${baseClass} ${!isEs ? activeClass : inactiveClass}`}
       >
-        EN
+        EN<span className="sr-only"> — Switch to English</span>
       </a>
       <span className={dividerClass} aria-hidden="true">
         |
       </span>
       <a
         href={esHref}
-        aria-label="Cambiar a Español"
         aria-current={isEs ? "page" : undefined}
         className={`${baseClass} ${isEs ? activeClass : inactiveClass}`}
       >
-        ES
+        ES<span className="sr-only" lang="es"> — Cambiar a Español</span>
       </a>
     </div>
   );

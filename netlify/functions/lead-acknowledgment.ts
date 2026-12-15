@@ -13,7 +13,7 @@ const WHATSAPP_US = "+1 954-865-6622";
 const WHATSAPP_LINK = "https://wa.me/19548656622";
 // Spain-desk leads convert on the +34 line — routing them to the US number
 // adds an international call barrier at the exact moment they are warmest.
-const WHATSAPP_ES = "+34 646 853 078";
+const WHATSAPP_ES = "+34 646 85 30 78";
 const SITE = "https://homesprofessional.com";
 
 // Lead-magnet downloads (exit-intent modal + free-resources strip) submit the
@@ -93,7 +93,7 @@ function buildGlobalDeskEmail(useSpanish: boolean): { subject: string; html: str
   const bodyES = `
         <h1 style="font-size: 22px; font-weight: 400; line-height: 1.25; margin: 0 0 16px;">Su solicitud de listado ha sido recibida para revisión.</h1>
         <p style="${P}">Gracias. Su solicitud de listado ha sido recibida para revisión de colocación en la sección internacional del Miami MLS.</p>
-        <p style="${P}">Tras la revisión, recibirá una propuesta de cooperación y colocación a medida. La cooperación de referidos se formaliza operación por operación mediante los formularios de la Asociación de REALTORS® de Miami, vía United Realty Group. Todos los términos comerciales se tratan de forma privada.</p>
+        <p style="${P}">Tras la revisión, recibirá una propuesta de cooperación y colocación a medida. La cooperación de referidos se formaliza operación por operación mediante los formularios de Miami and South Florida REALTORS®, vía United Realty Group. Todos los términos comerciales se tratan de forma privada.</p>
         <p style="${P}">Carlos Uzcategui<br>
           REALTOR® con licencia en Florida SL705771 · United Realty Group<br>
           WhatsApp España +34 646 85 30 78 · EE. UU. +1 954-865-6622<br>
@@ -126,6 +126,50 @@ function buildGlobalDeskEmail(useSpanish: boolean): { subject: string; html: str
   };
 }
 
+// Cooperation Register: confirms the entry and restates, in the registrant's
+// language, the terms the form recorded (free, no listing agreement, standing
+// fee offer paid broker to broker, written confirmation before any introduction).
+function buildCooperationRegisterEmail(useSpanish: boolean): { subject: string; html: string } {
+  const P = `font-family: Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.7; color: rgba(11,30,63,0.72);`;
+  const subject = useSpanish
+    ? "Su inmueble consta en el Registro Global de Cooperación entre Agentes Inmobiliarios"
+    : "Your property is on the Global Real Estate Agent Cooperation Registry";
+  const bodyES = `
+        <h1 style="font-size: 22px; font-weight: 400; line-height: 1.25; margin: 0 0 16px;">Su inmueble consta en el Registro Global de Cooperación entre Agentes Inmobiliarios.</h1>
+        <p style="${P}">Gracias. Revisamos cada ficha para comprobar que está completa y que existe autorización. Cuando un agente o un comprador de Florida encaje con su inmueble, la presentación y los honorarios se confirmarán por escrito entre agencias antes de presentar a ningún cliente.</p>
+        <p style="${P}">Condiciones que ha aceptado: el registro es gratuito y no crea un contrato de encargo ni una exclusiva. Su oferta de honorarios se paga entre agencias, contra factura, al cierre de la venta, y solo a una agencia con licencia. El registro no incorpora el inmueble al MLS de Miami ni garantiza exposición, consultas ni venta. Puede actualizarlo o retirarlo en cualquier momento escribiendo a <a href="mailto:${CARLOS_EMAIL}" style="color:#B08D57;">${CARLOS_EMAIL}</a>.</p>
+        <p style="${P}"><strong>Acceso de pago a la red de REALTORS® del MLS de Miami.</strong> Si además desea el alta en el MLS de Miami a través de United Realty Group, cuando el inmueble es elegible, y una página de aterrizaje con IA por inmueble: un mínimo de tres inmuebles durante tres meses, 1.200 EUR en total, renovable mes a mes hasta un año. 200 EUR por inmueble de activación, que incluye el primer mes en el MLS de Miami, y después 100 EUR por inmueble por cada mes adicional. Tres inmuebles durante tres meses suman 1.200 EUR; después, 100 EUR por inmueble al mes, hasta un año. Para consultarlo, responda a este correo o escriba por WhatsApp.</p>
+        <p style="${P}">Carlos Uzcategui<br>
+          Florida Licensed Realtor® SL705771 · United Realty Group<br>
+          WhatsApp España +34 646 85 30 78 · EE. UU. +1 954-865-6622<br>
+          Equal Housing Opportunity</p>`;
+  const bodyEN = `
+        <h1 style="font-size: 22px; font-weight: 400; line-height: 1.25; margin: 0 0 16px;">Your property is on the Global Real Estate Agent Cooperation Registry.</h1>
+        <p style="${P}">Thank you. We review each entry for completeness and authority. When a Florida agent or buyer fits your property, the introduction and the fee will be confirmed in writing between brokerages before any client is presented.</p>
+        <p style="${P}">Terms you accepted: registration is free and creates no listing agreement or exclusive. Your fee offer is paid broker to broker, by invoice, at completion of the sale, and only to a licensed brokerage. Registration does not place the property on the Miami MLS and does not guarantee exposure, enquiries or a sale. You can update or withdraw it at any time by writing to <a href="mailto:${CARLOS_EMAIL}" style="color:#B08D57;">${CARLOS_EMAIL}</a>.</p>
+        <p style="${P}"><strong>Paid access to the Miami MLS Realtor network.</strong> If you would also like Miami MLS placement through United Realty Group, where the property is eligible, plus an AI landing page per property: a minimum of three listings for three months, EUR 1,200 in total, renewable monthly for up to a year. EUR 200 per listing to activate, including the first month on the Miami MLS, then EUR 100 per listing for each further month. Three listings for three months come to EUR 1,200; after that, EUR 100 per listing per month, for up to a year. To ask about it, reply to this email or write on WhatsApp.</p>
+        <p style="${P}">Carlos Uzcategui<br>
+          Florida Licensed Realtor® SL705771 · United Realty Group<br>
+          WhatsApp Spain +34 646 85 30 78 · USA +1 954-865-6622<br>
+          Equal Housing Opportunity</p>`;
+  return {
+    subject,
+    html: `
+      <div style="font-family: Georgia, serif; max-width: 560px; margin: 0 auto; color: #0B1E3F;">
+        <div style="border-bottom: 2px solid #B08D57; padding-bottom: 16px; margin-bottom: 24px;">
+          <p style="font-family: monospace; font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: #B08D57; margin: 0;">Miami Global Desk · HomesProfessional.com</p>
+        </div>
+        ${useSpanish ? bodyES : bodyEN}
+        <div style="border-top: 1px solid #e8e3da; margin-top: 32px; padding-top: 16px;">
+          <p style="font-family: monospace; font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(11,30,63,0.25); margin: 0;">
+            15951 SW 41 St #700, Weston, FL 33331 · ${WHATSAPP_US} · ${CARLOS_EMAIL}
+          </p>
+        </div>
+      </div>
+    `,
+  };
+}
+
 const SPANISH_COUNTRIES = new Set([
   "spain", "venezuela", "colombia", "argentina", "mexico", "peru", "chile",
   "ecuador", "panama", "dominican republic", "cuba", "bolivia", "uruguay",
@@ -144,6 +188,8 @@ function buildEmailEN(formName: string, name: string): { subject: string; html: 
     ? "Your seller strategy review request has been received. Carlos will review your property details personally and follow up with you directly."
     : formName === "buyer-mandate"
     ? "Your Miami buyer brief request has been received. Carlos will prepare a brief tailored to your search parameters and follow up with you directly."
+    : formName === "ranch-listing"
+    ? "Your ranch review request has been received. Carlos will review your ranch personally and reply with a first read on pricing, the likely buyer profile and how the ranch would be presented."
     : formName === "spain-seller"
     ? "Your Miami Global Listing Desk enquiry has been received. Carlos will review your property personally and reply with a fit assessment — whether it has real traction with Miami-area buyer agents, and which cooperation path would apply. Your local representation in Spain is unaffected."
     : formName === "referral-intake-es"
@@ -157,6 +203,8 @@ function buildEmailEN(formName: string, name: string): { subject: string; html: 
       ? "Seller Strategy Review Request Confirmed — HomesProfessional.com"
       : formName === "buyer-mandate"
       ? "Miami Buyer Brief Request Confirmed — HomesProfessional.com"
+      : formName === "ranch-listing"
+      ? "Ranch Review Request Received — Ranch Desk"
       : formName === "spain-seller"
       ? "Enquiry Received — Miami Global Listing Desk"
       : formName === "referral-intake-es"
@@ -191,7 +239,7 @@ function buildEmailEN(formName: string, name: string): { subject: string; html: 
 function buildEmailES(formName: string, name: string): { subject: string; html: string } {
   // Spain-desk forms reach Carlos on the +34 line. A Spanish-speaking seller in
   // Miami (seller-hero / seller-intake in Spanish) still belongs on the US line.
-  const isSpainDesk = formName === "spain-seller" || formName === "global-desk-listing";
+  const isSpainDesk = formName === "spain-seller" || formName === "global-desk-listing" || formName === "ranch-listing";
   const contactNumber = isSpainDesk ? WHATSAPP_ES : WHATSAPP_US;
   const intro = formName === "seller-hero"
     ? "Su solicitud de valoración de propiedad ha sido recibida. Carlos preparará su valoración basada en el MLS personalmente y le responderá directamente."
@@ -199,6 +247,8 @@ function buildEmailES(formName: string, name: string): { subject: string; html: 
     ? "Su solicitud de revisión de estrategia de venta ha sido recibida. Carlos revisará los detalles de su propiedad personalmente y le responderá directamente."
     : formName === "buyer-mandate"
     ? "Su solicitud de informe de comprador en Miami ha sido recibida. Carlos preparará un informe adaptado a sus parámetros de búsqueda y le responderá directamente."
+    : formName === "ranch-listing"
+    ? "Su solicitud de valoración de finca ha sido recibida. Carlos revisará su finca personalmente y le responderá con una primera lectura de precio, del perfil de comprador probable y de cómo se presentaría la finca."
     : formName === "spain-seller"
     ? "Su consulta al Miami Global Listing Desk ha sido recibida. Carlos revisará su propiedad personalmente y le responderá con una valoración de encaje — si tiene recorrido con agentes compradores del área de Miami y qué vía de cooperación correspondería. Su representación local en España no se ve afectada."
     : formName === "referral-intake-es"
@@ -212,6 +262,8 @@ function buildEmailES(formName: string, name: string): { subject: string; html: 
       ? "Solicitud de Revisión de Estrategia Confirmada — HomesProfessional.com"
       : formName === "buyer-mandate"
       ? "Solicitud de Informe de Comprador Confirmada — HomesProfessional.com"
+      : formName === "ranch-listing"
+      ? "Solicitud de Valoración de Finca Recibida — Ranch Desk"
       : formName === "spain-seller"
       ? "Consulta Recibida — Miami Global Listing Desk"
       : formName === "referral-intake-es"
@@ -279,12 +331,6 @@ export const handler: Handler = async (event: HandlerEvent) => {
     return { statusCode: 405, body: "Method Not Allowed" };
   }
 
-  if (!RESEND_API_KEY) {
-    // Resend not configured — log internally and return success to not break form flow
-    console.warn("RESEND_API_KEY not set — acknowledgment email skipped");
-    return { statusCode: 200, body: JSON.stringify({ ok: true, skipped: "no_key" }) };
-  }
-
   // This endpoint emails whatever address it is given, so it is the piece a
   // bot can turn against third parties. Lock it to the site's own origin,
   // throttle it, and never auto-reply to a lead the spam model would hold.
@@ -303,11 +349,20 @@ export const handler: Handler = async (event: HandlerEvent) => {
   }
 
   const { formName = "", name = "", email = "", country = "", guide = "", language = "", desk = "" } = body;
+  // These consultations receive a personal reply. Older loaded pages may still call this endpoint.
+  if (formName === "seller-hero" || formName === "seller-intake" || formName === "seller-consultation") {
+    return { statusCode: 200, body: JSON.stringify({ ok: true, skipped: "personal_follow_up" }) };
+  }
+  if (!RESEND_API_KEY) {
+    console.warn("RESEND_API_KEY not set — acknowledgment email skipped");
+    return { statusCode: 200, body: JSON.stringify({ ok: true, skipped: "no_key" }) };
+  }
   const gilmarBuyer = formName === "buyer-mandate" && desk === "gilmar-spain";
 
   const spam = assessLeadSpam({
     name, email, phone: body.phone || "", propertyAddress: body.propertyAddress || "",
     botField: body.botField || "", formRenderedAt: body.formRenderedAt || "",
+    userAgent: event.headers["user-agent"] || "",
   });
   if (spam.verdict !== "ok") {
     console.log("lead-acknowledgment: auto-reply withheld", { formName, reasons: spam.reasons });
@@ -324,13 +379,15 @@ export const handler: Handler = async (event: HandlerEvent) => {
   const useSpanish =
     // Both Global Desk forms carry an explicit on-page language choice —
     // trust it rather than guessing from name/country heuristics.
-    formName === "global-desk-listing" || formName === "spain-seller" || gilmarBuyer
+    formName === "global-desk-listing" || formName === "cooperation-register" || formName === "spain-seller" || formName === "ranch-listing" || gilmarBuyer
       ? language === "es"
       : isSpanishContext(country, name);
   const { subject, html } = gilmarBuyer
     ? buildGilmarBuyerEmail(useSpanish, name)
     : formName === "global-desk-listing"
     ? buildGlobalDeskEmail(useSpanish)
+    : formName === "cooperation-register"
+    ? buildCooperationRegisterEmail(useSpanish)
     : formName === "lead-magnet-download"
     ? buildLeadMagnetEmail(guide, name, useSpanish)
     : useSpanish

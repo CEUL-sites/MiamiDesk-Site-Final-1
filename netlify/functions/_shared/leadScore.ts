@@ -49,12 +49,15 @@ export interface ScorableLead {
   placeId?: string;
   /** Spain desk routing hint, when the form carries one. */
   desk?: string;
+  /** Category assigned by the same classifier that HubSpot routing uses. */
+  inquiryCategory?: string | null;
 }
 
 export interface LeadScore {
   /** 0–100. Sum of the five signal scores below. */
   score: number;
   tier: LeadTier;
+  reviewKind?: "buyer" | "unclear";
   /** Short human-readable label, e.g. "P1 · Call now". */
   tierLabel: string;
   /** Why the lead landed in this tier — shown verbatim in the alert. */
@@ -220,10 +223,13 @@ const FORM_INTENT: Record<string, number> = {
   "seller-hero": 11,
   "seller-consultation": 11,
   "spain-seller": 11,
+  "ranch-listing": 11,
   "global-desk-listing": 10,
+  "cooperation-register": 9,
   "buyer-mandate": 8,
   "ai-desk-registration": 8,
   "referral-intake": 7,
+  "referral-intake-es": 7,
   "agency-partner-intake": 7,
   "seller-valuation-step1": 5,
   "lead-magnet-download": 2,
@@ -245,18 +251,34 @@ const scoreIntent = (formName?: string): { points: number; reason?: string } => 
 const TIER_LABEL: Record<LeadTier, string> = {
   P1: "P1 · Call now",
   P2: "P2 · Call today",
-  P3: "P3 · Nurture",
+  P3: "P3 · Review",
 };
 
 const NEXT_ACTION: Record<LeadTier, string> = {
   P1: "Call now. If there's no answer, send a WhatsApp before the hour is out.",
   P2: "Call today. WhatsApp first if calling isn't practical.",
-  P3: "Nurture sequence handles this one. Add a personal note if you have capacity.",
+  P3: "Review the inquiry and confirm its purpose before deciding the next step.",
 };
 
 export const MAX_LEAD_SCORE = 100;
 
 export function scoreLead(lead: ScorableLead): LeadScore {
+  const category = lead.inquiryCategory;
+  if (normalize(lead.formName) === "seller-consultation" &&
+      (category === "buyer" || category === "needs_review")) {
+    const buyer = category === "buyer";
+    return {
+      score: 0,
+      tier: "P3",
+      reviewKind: buyer ? "buyer" : "unclear",
+      tierLabel: buyer ? "Buyer inquiry · Review" : "Inquiry purpose unconfirmed · Review",
+      reasons: [],
+      nextAction: buyer
+        ? "Review as a buyer inquiry. Do not count it as a seller callback."
+        : "Confirm the purpose before choosing a follow-up. Do not count it as a seller callback.",
+      signals: { timeline: 0, address: 0, value: 0, reachability: 0, intent: 0 },
+    };
+  }
   const urgency = classifyUrgency(lead.timeline);
   const addressQuality = classifyAddress(lead);
   const value = scoreValue(lead.valueBand);
@@ -536,6 +558,9 @@ export function formatLeadEmailSubject(lead: AlertLead, scored: LeadScore): stri
     return emailHeaderText(`Agent client registration | ${registration.development} | ${registration.cooperation} | ${fee}`);
   }
   const who = lead.name || lead.email || "New lead";
+  if (scored.reviewKind) {
+    return emailHeaderText(`[${scored.reviewKind === "buyer" ? "Buyer review" : "Purpose review"}] ${who} — HomesProfessional.com`);
+  }
   return `[${scored.tier}] ${who} — ${lead.sourcePage || lead.formName || "HomesProfessional.com"}`;
 }
 
@@ -567,7 +592,7 @@ export function formatLeadEmail(
 
   return joinBlocks([
     [
-      `${scored.tierLabel} — score ${scored.score}/${MAX_LEAD_SCORE}`,
+      scored.reviewKind ? scored.tierLabel : `${scored.tierLabel} — score ${scored.score}/${MAX_LEAD_SCORE}`,
       `▶ ${scored.nextAction}`,
       scored.reasons.length ? `Why ${scored.tier}: ${scored.reasons.join(" · ")}` : "",
     ],
@@ -593,7 +618,7 @@ export function formatLeadEmail(
       extras.via ? `Delivered via: ${extras.via}` : "",
     ],
     [
-      `Score breakdown — timeline ${scored.signals.timeline}, address ${scored.signals.address}, ` +
+      scored.reviewKind ? "" : `Score breakdown — timeline ${scored.signals.timeline}, address ${scored.signals.address}, ` +
         `value ${scored.signals.value}, reachability ${scored.signals.reachability}, intent ${scored.signals.intent}`,
     ],
     extras.fullDetails ? ["All fields:", extras.fullDetails] : [],

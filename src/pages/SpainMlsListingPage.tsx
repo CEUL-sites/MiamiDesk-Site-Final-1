@@ -6,7 +6,9 @@ import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { AgencyPartnerForm } from "../components/forms/AgencyPartnerForm";
+import { CooperationRoutes } from "../components/CooperationRoutes";
 import { CONTACT, LEAD_MAGNETS } from "../constants";
+import { ASSOCIATION_RANK_NOTE } from "../data/figures";
 
 type Lang = "en" | "es";
 
@@ -14,7 +16,7 @@ const COPY = {
   en: {
     eyebrow: "Spain → South Florida · Agency & Developer Partnerships",
     h1a: "Your Spanish listings,",
-    h1b: "in front of 93,000 Miami agents.",
+    h1b: "inside the Miami MLS ecosystem.",
     heroSub:
       "Spanish prime is overwhelmingly an international buyer market — Americans are its fastest-growing, highest-spending cohort and Latin American capital leads in Madrid. Miami Global Listing Desk helps selected inventory become easier for South Florida buyer agents to understand, share, and evaluate through a professional brokerage framework.",
     ctaPrimary: "Request a Partnership Conversation",
@@ -31,8 +33,8 @@ const COPY = {
     whyEyebrow: "Why Miami",
     whyH2: "The world's largest local REALTOR® association — built on Latin American demand.",
     stats: [
-      { v: "93,000", l: "Member agents — Miami & South Florida REALTORS®" },
-      { v: "437+", l: "International agreements — most of any local association" },
+      { v: "93,000", l: "Members — Miami & South Florida REALTORS®" },
+      { v: "437+", l: "International agreements — MIAMI REALTORS® Global Council" },
       { v: "200+", l: "Global portals · 19 languages — eligible syndication" },
       { v: "LATAM", l: "The buyer pool Miami agents already represent" },
     ],
@@ -65,7 +67,7 @@ const COPY = {
   es: {
     eyebrow: "España → MLS de Miami · Alianzas con Agencias y Promotores",
     h1a: "Sus propiedades en España,",
-    h1b: "ante 93.000 agentes de Miami.",
+    h1b: "dentro del ecosistema MLS de Miami.",
     heroSub:
       "El prime español es mayoritariamente un mercado de compradores internacionales — los americanos son la cohorte de mayor crecimiento y gasto, y el capital latinoamericano lidera en Madrid. Miami Global Listing Desk ayuda a que inventario seleccionado sea más fácil de entender, compartir y evaluar para agentes compradores del sur de Florida dentro de un marco profesional de corretaje.",
     ctaPrimary: "Solicitar una Conversación de Alianza",
@@ -82,8 +84,8 @@ const COPY = {
     whyEyebrow: "Por Qué Miami",
     whyH2: "La asociación local de REALTORS® más grande del mundo — construida sobre demanda latinoamericana.",
     stats: [
-      { v: "93.000", l: "Agentes miembros — Miami & South Florida REALTORS®" },
-      { v: "437+", l: "Acuerdos internacionales — más que cualquier asociación local" },
+      { v: "93.000", l: "Miembros — Miami & South Florida REALTORS®" },
+      { v: "437+", l: "Acuerdos internacionales — MIAMI REALTORS® Global Council" },
       { v: "200+", l: "Portales globales · 19 idiomas — sindicación elegible" },
       { v: "LATAM", l: "El grupo comprador que los agentes de Miami ya representan" },
     ],
@@ -171,11 +173,11 @@ export default function SpainMlsListingPage() {
     <>
       <Helmet>
         <title>South Florida Distribution for Spanish Luxury Property</title>
-        <meta name="description" content="Professional South Florida distribution and buyer-agent cooperation for selected Spanish prime inventory through United Realty Group, subject to eligibility review." />
+        <meta name="description" content="South Florida distribution and buyer-agent cooperation for selected Spanish prime inventory via United Realty Group, subject to eligibility." />
         <link rel="canonical" href="https://homesprofessional.com/spain-mls-listing" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/spain-mls-listing" />
-        <meta property="og:title" content="Your Spanish Listings, in Front of 93,000 Miami Agents" />
+        <meta property="og:title" content="Your Spanish Listings, Inside the Miami MLS Ecosystem" />
         <meta property="og:description" content="Professional South Florida distribution and buyer-agent cooperation for selected Spanish prime inventory through United Realty Group." />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -220,8 +222,8 @@ export default function SpainMlsListingPage() {
           <div className="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[760px] -translate-x-1/2 rounded-full bg-gold/[0.05] blur-[120px]" />
           <div className="relative mx-auto max-w-4xl">
             <div className="flex items-center justify-between gap-4">
-              <p className="font-mono text-[10px] sm:text-[10px] uppercase tracking-[0.26em] text-gold">{t.eyebrow}</p>
-              <div className="flex flex-shrink-0 items-center border border-white/15 font-mono text-[10px] uppercase">
+              <p className="font-mono text-xs sm:text-xs uppercase tracking-[0.12em] text-gold">{t.eyebrow}</p>
+              <div className="flex flex-shrink-0 items-center border border-white/15 font-mono text-xs uppercase">
                 {(["en", "es"] as const).map((l) => (
                   <button
                     key={l}
@@ -241,20 +243,29 @@ export default function SpainMlsListingPage() {
             </h1>
             <p className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/60">{t.heroSub}</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="#contact" className="group inline-flex items-center gap-2 bg-gold px-8 py-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-navy-deep transition-opacity hover:opacity-90">
+              <a href="#contact" className="group inline-flex items-center gap-2 bg-gold px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90">
                 {t.ctaPrimary}
                 <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
               </a>
-              <a href={CONTACT.whatsappBrokerSpain} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-white/20 px-8 py-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white/70 transition-colors hover:border-white/40 hover:text-white">
+              <a href={CONTACT.whatsappBrokerSpain} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-white/20 px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white">
                 {t.ctaWhatsApp}
               </a>
             </div>
-            <a href={LEAD_MAGNETS.spainActivation.url} download className="mt-6 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-gold/70 underline-offset-2 hover:text-gold hover:underline">
+            <a href={lang === "es" ? "/es/registro-cooperacion" : "/global-desk/cooperation-register"} className="group mt-6 block max-w-xl border border-gold/60 px-5 py-4 transition-colors hover:border-gold hover:bg-white/[0.04]">
+              <span className="flex items-center gap-2 font-serif text-xl text-gold md:text-2xl">
+                {lang === "es" ? "Registre un inmueble gratis" : "Register a property free"}
+                <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+              </span>
+              <span className="mt-1 block font-sans text-sm leading-relaxed text-white/70">
+                {lang === "es" ? "en el Registro Global de Cooperación entre Agentes Inmobiliarios y ofrezca honorarios de cooperación a los agentes compradores de Florida." : "on the Global Real Estate Agent Cooperation Registry, and offer Florida buyer agents a cooperation fee."}
+              </span>
+            </a>
+            <a href={LEAD_MAGNETS.spainActivation.url} download className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold underline-offset-2 hover:text-gold hover:underline">
               <Download size={11} />
               {t.ctaBrief}
             </a>
-            <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/70">
-              {CONTACT.licenseDisplay} · United Realty Group · Madrid Desk +34 646 853 078
+            <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
+              {CONTACT.licenseDisplay} · United Realty Group · Madrid Desk +34 646 85 30 78
             </p>
           </div>
         </section>
@@ -262,7 +273,7 @@ export default function SpainMlsListingPage() {
         {/* ── Two-sided value ── */}
         <section className="bg-ivory py-14 md:py-20 px-6">
           <div className="mx-auto max-w-5xl">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">{t.twoSidedEyebrow}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{t.twoSidedEyebrow}</p>
             <h2 className="mt-4 font-serif text-3xl leading-tight text-navy-deep md:text-4xl">{t.twoSidedH2}</h2>
             <div className="mt-10 grid gap-px border border-hairline bg-hairline md:grid-cols-2">
               <div className="bg-white p-8">
@@ -282,8 +293,9 @@ export default function SpainMlsListingPage() {
         {/* ── Why Miami stats ── */}
         <section className="bg-navy-deep py-14 md:py-20 px-6 text-white">
           <div className="mx-auto max-w-5xl">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">{t.whyEyebrow}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.whyEyebrow}</p>
             <h2 className="mt-4 max-w-3xl font-serif text-3xl leading-tight md:text-4xl">{t.whyH2}</h2>
+            <p className="mt-2 font-sans text-xs leading-relaxed text-white/60">{lang === "es" ? ASSOCIATION_RANK_NOTE.es : ASSOCIATION_RANK_NOTE.en}</p>
             <div className="mt-10 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
               {t.stats.map((s) => (
                 <div key={s.l} className="bg-navy p-7">
@@ -292,8 +304,10 @@ export default function SpainMlsListingPage() {
                 </div>
               ))}
             </div>
-            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-white/70">
-              Source: Miami and South Florida REALTORS® · Eligible syndication subject to MLS rules and platform participation
+            <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
+              {lang === "es"
+                ? "Fuentes: anuncio de fusión de Miami and South Florida REALTORS® (abril de 2026) para la cifra de 93.000 miembros; MIAMI REALTORS® Global Council para los 437+ acuerdos · Sindicación elegible sujeta a las normas del MLS y a la participación de cada plataforma"
+                : "Sources: Miami and South Florida REALTORS® merger announcement (April 2026) for the 93,000 members figure; MIAMI REALTORS® Global Council for 437+ agreements · Eligible syndication subject to MLS rules and platform participation"}
             </p>
           </div>
         </section>
@@ -301,12 +315,12 @@ export default function SpainMlsListingPage() {
         {/* ── How it works ── */}
         <section className="bg-white py-14 md:py-20 px-6">
           <div className="mx-auto max-w-5xl">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">{t.howEyebrow}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{t.howEyebrow}</p>
             <h2 className="mt-4 font-serif text-3xl leading-tight text-navy-deep md:text-4xl">{t.howH2}</h2>
             <div className="mt-10 grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
               {t.steps.map((s, i) => (
                 <div key={s.t} className="bg-white p-7">
-                  <p className="font-serif text-3xl text-gold/40">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="font-serif text-3xl text-gold-ink">{String(i + 1).padStart(2, "0")}</p>
                   <h3 className="mt-3 font-serif text-xl text-navy-deep">{s.t}</h3>
                   <p className="mt-2 font-sans text-sm leading-relaxed text-ink-primary/60">{s.d}</p>
                 </div>
@@ -318,7 +332,7 @@ export default function SpainMlsListingPage() {
         {/* ── Who this is for ── */}
         <section className="bg-ivory py-14 md:py-20 px-6">
           <div className="mx-auto max-w-5xl">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">{t.whoEyebrow}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{t.whoEyebrow}</p>
             <h2 className="mt-4 font-serif text-3xl leading-tight text-navy-deep md:text-4xl">{t.whoH2}</h2>
             <div className="mt-10 grid gap-px border border-hairline bg-hairline md:grid-cols-3">
               {t.who.map(({ icon: Icon, ...w }) => (
@@ -335,16 +349,19 @@ export default function SpainMlsListingPage() {
         {/* ── Commercial structure ── */}
         <section className="bg-navy py-14 md:py-18 px-6 text-white">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">{t.commercialEyebrow}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.commercialEyebrow}</p>
             <h2 className="mt-4 font-serif text-2xl leading-tight md:text-3xl">{t.commercialH2}</h2>
             <p className="mx-auto mt-5 max-w-2xl font-sans text-sm leading-relaxed text-white/60">{t.commercialBody}</p>
           </div>
         </section>
 
+        {/* ── Three routes ── */}
+        <CooperationRoutes lang={lang} />
+
         {/* ── FAQ ── */}
         <section className="bg-white py-14 md:py-20 px-6">
           <div className="mx-auto max-w-4xl">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">{t.faqEyebrow}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{t.faqEyebrow}</p>
             <h2 className="mt-4 font-serif text-3xl leading-tight text-navy-deep md:text-4xl">{t.faqH2}</h2>
             <div className="mt-8 divide-y divide-hairline">
               {faqs.map((f) => (
@@ -361,16 +378,16 @@ export default function SpainMlsListingPage() {
         <section className="bg-navy-deep py-16 md:py-24 px-6" id="contact">
           <div className="mx-auto max-w-5xl">
             <div className="mb-10 text-center">
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">{t.contactEyebrow}</p>
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.contactEyebrow}</p>
               <h2 className="mt-3 font-serif text-3xl text-white">{t.contactH2}</h2>
-              <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/50">{t.contactSub}</p>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em]">
+              <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/60">{t.contactSub}</p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.12em]">
                 <a href={CONTACT.whatsappBrokerSpain} target="_blank" rel="noopener noreferrer" className="text-gold hover:text-white transition-colors">WhatsApp ES +34 646 85 30 78</a>
                 <a href={CONTACT.calendly} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-gold hover:text-white transition-colors">{t.calendly} <ArrowRight size={11} /></a>
               </div>
             </div>
             <AgencyPartnerForm />
-            <div className="mt-6 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/70">
+            <div className="mt-6 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
               <BadgeCheck size={14} className="text-gold" />
               {CONTACT.licenseDisplay} · United Realty Group · Equal Housing Opportunity
             </div>

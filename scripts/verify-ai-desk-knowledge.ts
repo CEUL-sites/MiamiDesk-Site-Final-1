@@ -6,6 +6,8 @@ import pack from "../netlify/functions/_shared/aiDeskKnowledge.generated.json" w
 import { buildKnowledgeContext, citiesIn, normalizePagePath, rankDocs } from "../netlify/functions/_shared/aiDeskKnowledge.ts";
 import { classifyAiDeskIntent } from "../netlify/functions/_shared/aiDeskIntentRouter.ts";
 import { guardAiDeskResponse } from "../netlify/functions/_shared/aiDeskResponseGuardrails.ts";
+import { parseAssistantMessage, sanitizePersistedChatState } from "../src/components/housebot/chatMessageModel.ts";
+import { CHAT_COPY } from "../src/components/housebot/miamiDeskChatCopy.ts";
 
 const p = pack as { docs: { kind: string; lang: string; url: string; title: string; text: string }[]; market: unknown[]; journal: unknown[]; marketPeriod: string };
 
@@ -68,15 +70,90 @@ assert.equal(mediaIntent.visitorType, "press_vendor_unrelated");
 
 assert.equal(guardAiDeskResponse("Florida license FL SL705571, United Realty Group."), "Florida license FL SL705771, United Realty Group.");
 assert.equal(guardAiDeskResponse("License SL705771."), "License SL705771.");
+assert.equal(guardAiDeskResponse("## Summary\n\nFirst line.\n\n\n\nSecond line."), "Summary\n\nFirst line.\n\nSecond line.");
+
+// Assistant-text isolation: Turn 2+ must NEVER inherit keywords ("Miami", "agent", "inventory") from assistant replies.
+const turn2Seller = classifyAiDeskIntent([
+  { role: "user", content: "I want to sell my 4-bedroom house in Weston in 3 to 4 months." },
+  {
+    role: "assistant",
+    content: "Listings enter the Miami MLS ecosystem that 90,000+ South Florida agents work from daily, alongside market inventory context.",
+  },
+  { role: "user", content: "I am interviewing listing agents this week." },
+]);
+assert.equal(turn2Seller.visitorType, "south_florida_seller", "assistant reply words and 'listing agents' must not hijack a seller into agent_referral_partner");
+assert.equal(turn2Seller.city, "Weston", "assistant mention of Miami must not override user's Weston city");
+assert.equal(turn2Seller.budgetMin, undefined, "'3 to 4 months' must not be parsed as a $3M-$4M budget");
+assert.equal(turn2Seller.budgetMax, undefined, "'3 to 4 months' must not produce budgetMax");
+
+const realBudget = classifyAiDeskIntent([
+  { role: "user", content: "Looking to buy a 3 to 4 bedroom home in Coral Gables, budget $1.5M to $2M." },
+]);
+assert.equal(realBudget.visitorType, "south_florida_buyer");
+assert.equal(realBudget.city, "Coral Gables");
+assert.equal(realBudget.budgetMin, 1_500_000);
+assert.equal(realBudget.budgetMax, 2_000_000);
+
+const realPartner = classifyAiDeskIntent([
+  { role: "user", content: "I am a realtor in New York and want to refer a client moving to Brickell." },
+]);
+assert.equal(realPartner.visitorType, "agent_referral_partner");
+assert.equal(realPartner.city, "Brickell");
+
+// Frontend message formatter: clean paragraphs, bullets, bold, safe links, no unsafe hrefs.
+const formatted = parseAssistantMessage(
+  "Here is **Weston** market context:\n\n- Single-family median: $820,000\n- Read more at https://homesprofessional.com/sell-weston.\n\nEmail contact@carlosre.com or [click](javascript:alert(1)).",
+);
+assert.equal(formatted.length, 3);
+assert.equal(formatted[0].type, "paragraph");
+assert.equal(formatted[1].type, "list");
+assert.equal(formatted[1].items.length, 2);
+const secondBullet = formatted[1].items[1];
+assert.ok(secondBullet.some((t) => t.type === "link" && t.href === "https://homesprofessional.com/sell-weston"));
+assert.ok(
+  formatted[2].type === "paragraph" &&
+    formatted[2].tokens.some((t) => t.type === "link" && t.href === "mailto:contact@carlosre.com") &&
+    !formatted[2].tokens.some((t) => t.type === "link" && t.href.startsWith("javascript:")),
+);
+
+// Session-scoped history persistence: restores matching token, rejects mismatched token.
+const restoredOk = sanitizePersistedChatState(
+  {
+    sessionToken: "tok_1",
+    history: [{ role: "user", content: "Hi" }, { role: "assistant", content: "Hello." }],
+    turnsLeft: 4,
+    registered: false,
+    gate: "register",
+    handoffDone: false,
+    pendingInput: "Next question",
+  },
+  "tok_1",
+);
+assert.ok(restoredOk && restoredOk.history.length === 2 && restoredOk.gate === "register");
+assert.equal(sanitizePersistedChatState({ sessionToken: "tok_old", history: [{ role: "user", content: "Old" }] }, "tok_new"), null);
+
+// CHAT_COPY compliance check (EN + ES).
+const bannedChatCopy = /\b(dream|passionate|best|stunning|amazing|world-class|excited|fastest)\b|rare gem|!|\$69|69 billion|#1|within 24|same day/i;
+for (const langCopy of [CHAT_COPY.en, CHAT_COPY.es]) {
+  for (const val of Object.values(langCopy)) {
+    const sample = typeof val === "function" ? val(3) : Array.isArray(val) ? val.map((x) => x.join(" ")).join(" ") : String(val);
+    assert.ok(!bannedChatCopy.test(sample), `banned wording in CHAT_COPY: ${sample}`);
+  }
+}
 
 // Wiring: the function sends the knowledge with every request; UI passes pagePath; postbuild regenerates it.
 assert.match(readFileSync("netlify/functions/ai-desk.ts", "utf8"), /buildKnowledgeContext\(messages, intent\.language, pagePath\)/);
 assert.match(readFileSync("netlify/functions/ai-desk.ts", "utf8"), /classifyAiDeskIntent\(messages,\s*pagePath\)/);
 assert.match(readFileSync("netlify/functions/ai-desk.ts", "utf8"), /thinkingBudget:\s*0/);
+const maxTokensMatch = readFileSync("netlify/functions/ai-desk.ts", "utf8").match(/maxOutputTokens:\s*(\d+)/);
+assert.ok(maxTokensMatch && Number(maxTokensMatch[1]) <= 450, "maxOutputTokens must stay bounded to prevent essays");
 assert.match(readFileSync("src/components/IntelligenceDesk.tsx", "utf8"), /pagePath:\s*currentPagePath/);
+assert.match(readFileSync("src/components/IntelligenceDesk.tsx", "utf8"), /reviewingHistory/);
 assert.match(readFileSync("src/components/housebot/MiamiDeskChatDialog.tsx", "utf8"), /<AiPanel\b[^>]*pagePath=\{pathname\}/);
 assert.match(JSON.parse(readFileSync("package.json", "utf8")).scripts.postbuild, /build-ai-desk-knowledge\.ts/);
 const prompt = readFileSync("netlify/functions/_shared/aiDeskSystemPrompt.ts", "utf8");
 assert.ok(!/Realtor\(R\)|REALTORS\(R\)|0705771/.test(prompt), "system prompt spelling/licence must match CLAUDE.md");
+assert.match(prompt, /2 to 4 short sentences/);
+assert.match(prompt, /at most ONE focused follow-up question/);
 
-console.log(`verify:ai-desk-knowledge ✓ ${p.docs.length} published docs, ${p.market.length} cities, ${p.journal.length} posts; retrieval + guardrails + page awareness`);
+console.log(`verify:ai-desk-knowledge ✓ ${p.docs.length} published docs, ${p.market.length} cities, ${p.journal.length} posts; retrieval + guardrails + router + formatter + history`);

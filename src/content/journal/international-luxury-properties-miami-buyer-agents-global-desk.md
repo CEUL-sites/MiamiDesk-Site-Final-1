@@ -4,7 +4,7 @@ seoTitle: "Miami Global Desk | Reach Miami Buyer Agents Beyond Portals"
 date: "2026-09-07"
 updated: "2026-09-15"
 slug: "international-luxury-properties-miami-buyer-agents-global-desk"
-excerpt: "How Miami Global Desk combines professional representation, distribution, buyer-agent activation and transaction execution for selected international properties."
+excerpt: "How Miami Global Desk aligns representation, MLS distribution, buyer-agent activation, and execution for selected international listings."
 category: "International"
 image: "/images/journal/og/international-luxury-properties-miami-buyer-agents-global-desk.jpg"
 created_by: "manual"
@@ -76,7 +76,7 @@ It is **not direct access to an MLS**, nor is it simply a portal subscription or
 
 South Florida represents one of the world's most internationally connected real-estate markets.
 
-Following the [2026 combination of MIAMI REALTORS® and RWorld](https://www.miamirealtors.com/2026/04/20/miami-realtors-and-rworld-announce-merger-creating-the-worlds-largest-local-realtor-association/), the unified organization encompasses approximately **93,000 members**, making it the world's largest local REALTOR® association.
+Following the [2026 combination of MIAMI REALTORS® and RWorld](https://www.miamirealtors.com/2026/04/20/miami-realtors-and-rworld-announce-merger-creating-the-worlds-largest-local-realtor-association/), the unified organization encompasses approximately **93,000 members**, making it the world's largest local REALTOR® association (per its April 2026 merger announcement).
 
 The combined organization serves professionals across Miami-Dade, Broward, Palm Beach, St. Lucie and parts of Martin County. Its international infrastructure extends considerably further: the association reported **more than 437 international agreements** with real-estate organizations worldwide, together with **11 data exchanges** with major MLS organizations in the United States and Canada and continuing development of cross-border data initiatives.
 
@@ -181,6 +181,6 @@ If you represent an international luxury property, development or portfolio and 
 
 **Your Mandate. Our U.S. Activation.**
 
-Learn more about the [Miami Global Desk](/global-desk?utm_source=journal&utm_medium=post&utm_campaign=global-desk-international-luxury&market=global&funnel_stage=consideration) or [contact Carlos directly](/contact?utm_source=journal&utm_medium=post&utm_campaign=global-desk-international-luxury&market=global&funnel_stage=consideration).
+Learn more about the [Miami Global Desk](/global-desk) or [contact Carlos directly](/contact).
 
 Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.

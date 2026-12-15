@@ -1,7 +1,8 @@
 import './i18n';
-import { StrictMode, lazy, Suspense } from 'react';
+import { StrictMode, Suspense, type ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, createRoutesFromChildren, matchRoutes } from 'react-router-dom';
+import { lazyPage as lazy, type PreloadablePage } from './lib/lazyPage';
 import { HelmetProvider } from 'react-helmet-async';
 import { SchemaOrg } from './components/SEO/SchemaOrg';
 import { HtmlLang } from './components/SEO/HtmlLang';
@@ -10,6 +11,7 @@ import { Analytics } from './components/Analytics';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
 import { HouseBotDock } from './components/housebot/HouseBotDock';
 import { MiamiDeskChatDialog } from './components/housebot/MiamiDeskChatDialog';
+import { SeasonalSnow } from './components/SeasonalSnow';
 import './index.css';
 
 // Eager — homepage is the entry point, must be in the initial bundle
@@ -37,6 +39,8 @@ const HomeValuePage                  = lazy(() => import('./pages/HomeValuePage'
 const GlobalDeskPage                 = lazy(() => import('./pages/GlobalDeskPage'));
 const GilmarSpainPage                = lazy(() => import('./pages/GilmarSpainPage'));
 const SpainMlsListingPage            = lazy(() => import('./pages/SpainMlsListingPage'));
+const CooperationRegisterPage        = lazy(() => import('./pages/CooperationRegisterPage'));
+const RanchDeskPage                  = lazy(() => import('./pages/RanchDeskPage'));
 const SellSpainMarketPage            = lazy(() => import('./pages/SellSpainMarketPage'));
 const BuyersPage         = lazy(() => import('./pages/BuyersPage'));
 const AgentsPage         = lazy(() => import('./pages/AgentsPage'));
@@ -44,7 +48,6 @@ const NewConstructionPage = lazy(() => import('./pages/NewConstructionPage'));
 const ContactPage        = lazy(() => import('./pages/ContactPage'));
 const ListingsPage       = lazy(() => import('./pages/ListingsPage'));
 const AboutPage          = lazy(() => import('./pages/AboutPage'));
-const MarketsPage        = lazy(() => import('./pages/MarketsPage'));
 const PrivacyPage        = lazy(() => import('./pages/PrivacyPage'));
 const TermsPage          = lazy(() => import('./pages/TermsPage'));
 const SellerThanksPage   = lazy(() => import('./pages/thanks/SellerThanksPage'));
@@ -61,6 +64,7 @@ const EsSpainDeskPage    = lazy(() => import('./pages/es/EsSpainDeskPage'));
 const EsVenderDoralPage       = lazy(() => import('./pages/es/EsVenderDoralPage'));
 const EsVenderBrickellPage    = lazy(() => import('./pages/es/EsVenderBrickellPage'));
 const EsVenderCoralGablesPage = lazy(() => import('./pages/es/EsVenderCoralGablesPage'));
+const EsVenderWestonPage      = lazy(() => import('./pages/es/EsVenderWestonPage'));
 const ReviewsPage              = lazy(() => import('./pages/ReviewsPage'));
 const LeaveReviewPage          = lazy(() => import('./pages/LeaveReviewPage'));
 const LaComisionSecretaPage    = lazy(() => import('./pages/LaComisionSecretaPage'));
@@ -74,14 +78,7 @@ if ('scrollRestoration' in window.history) {
 const rootElement = document.getElementById('root');
 
 if (rootElement) {
-  const app = (
-    <StrictMode>
-      <HelmetProvider>
-        <>
-          <BrowserRouter>
-            <SchemaOrg />
-            <HtmlLang />
-            <Suspense fallback={null}>
+  const routes = (
               <Routes>
                 <Route path="/"                              element={<HomePage />} />
                 {/* Primary navigation routes */}
@@ -124,6 +121,8 @@ if (rootElement) {
                 <Route path="/gilmar-spain"                  element={<GilmarSpainPage />} />
                 <Route path="/madrid-miami"                  element={<Navigate to="/global-desk" replace />} />
                 <Route path="/spain-mls-listing"             element={<SpainMlsListingPage />} />
+                <Route path="/global-desk/cooperation-register" element={<CooperationRegisterPage lang="en" />} />
+                <Route path="/ranch-and-farmland-sales"      element={<RanchDeskPage lang="en" />} />
                 {/* Spain-side counterpart to the /sell-<city> pages */}
                 <Route path="/vender-marbella"               element={<SellSpainMarketPage slug="vender-marbella" />} />
                 <Route path="/vender-madrid"                 element={<SellSpainMarketPage slug="vender-madrid" />} />
@@ -134,7 +133,7 @@ if (rootElement) {
                 <Route path="/miami-mls-international-desk"  element={<Navigate to="/global-desk" replace />} />
                 <Route path="/developers-agencies"           element={<Navigate to="/global-desk" replace />} />
                 {/* Legacy routes — redirect to new canonical URLs */}
-                <Route path="/madrid"             element={<Navigate to="/markets" replace />} />
+                <Route path="/madrid"             element={<Navigate to="/global-desk" replace />} />
                 {/* Active routes */}
                 <Route path="/spain-desk"         element={<Navigate to="/global-desk" replace />} />
                 <Route path="/home-value"         element={<HomeValuePage />} />
@@ -148,10 +147,10 @@ if (rootElement) {
                 <Route path="/reviews"                   element={<ReviewsPage />} />
                 <Route path="/leave-a-review"            element={<LeaveReviewPage />} />
                 <Route path="/la-comision-secreta"       element={<LaComisionSecretaPage />} />
-                <Route path="/markets"            element={<MarketsPage />} />
+                <Route path="/markets"            element={<Navigate to="/market-data" replace />} />
                 <Route path="/market-data"       element={<MarketDataPage />} />
-                <Route path="/market"             element={<Navigate to="/markets" replace />} />
-                <Route path="/market/:city"       element={<Navigate to="/markets" replace />} />
+                <Route path="/market"             element={<Navigate to="/market-data" replace />} />
+                <Route path="/market/:city"       element={<Navigate to="/market-data" replace />} />
                 <Route path="/privacy"            element={<PrivacyPage />} />
                 <Route path="/terms"              element={<TermsPage />} />
                 <Route path="/thanks/seller"      element={<SellerThanksPage />} />
@@ -161,18 +160,33 @@ if (rootElement) {
                 <Route path="/journal/:slug"      element={<JournalPostPage />} />
                 <Route path="/es"                 element={<EsHomePage />} />
                 <Route path="/es/vender"          element={<EsVenderPage />} />
+                <Route path="/es/registro-cooperacion" element={<CooperationRegisterPage lang="es" />} />
                 <Route path="/es/comprar"         element={<EsComprarPage />} />
                 <Route path="/es/agentes"         element={<EsAgentesPage />} />
                 <Route path="/es/gracias/agente"  element={<EsGraciasAgentePage />} />
                 <Route path="/es/spain-desk"      element={<EsSpainDeskPage />} />
+                <Route path="/es/venta-de-fincas-rusticas" element={<RanchDeskPage lang="es" />} />
                 <Route path="/es/vender-doral"        element={<EsVenderDoralPage />} />
                 <Route path="/es/vender-brickell"     element={<EsVenderBrickellPage />} />
                 <Route path="/es/vender-coral-gables" element={<EsVenderCoralGablesPage />} />
-                <Route path="/es/madrid"          element={<Navigate to="/markets" replace />} />
+                <Route path="/es/vender-weston"       element={<EsVenderWestonPage />} />
+                <Route path="/es/madrid"          element={<Navigate to="/es/spain-desk" replace />} />
 <Route path="*"                   element={<NotFoundPage />} />
               </Routes>
+  );
+
+  const app = (
+    <StrictMode>
+      <HelmetProvider>
+        <>
+          <BrowserRouter>
+            <SchemaOrg />
+            <HtmlLang />
+            <Suspense fallback={null}>
+              {routes}
             </Suspense>
             <Analytics />
+            <SeasonalSnow />
             <WhatsAppFloat />
             <HouseBotDock />
             <MiamiDeskChatDialog />
@@ -191,5 +205,15 @@ if (rootElement) {
   // anyway. createRoot gives the same result without the wasted hydration
   // pass or the console errors; the prerendered HTML still serves crawlers,
   // social scrapers, and the pre-JS first paint.
-  createRoot(rootElement).render(app);
+  //
+  // Load the landing route's page chunk BEFORE the first render. Rendering
+  // first would suspend, commit the null Suspense fallback and blank the
+  // prerendered page until the chunk arrived (~400 ms on a mid-range phone).
+  // A failed preload (e.g. a stale chunk after a deploy) still mounts.
+  const mount = () => createRoot(rootElement).render(app);
+  const matches = matchRoutes(createRoutesFromChildren(routes.props.children), window.location.pathname);
+  const leaf = matches?.[matches.length - 1]?.route.element as ReactElement | undefined;
+  const preload = (leaf?.type as Partial<PreloadablePage<object>> | undefined)?.preload;
+  if (preload) preload().then(mount, mount);
+  else mount();
 }

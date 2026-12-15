@@ -191,6 +191,7 @@
       reason — keep them in sync with src/lib/attribution.ts.
     -->
     <form name="seller-consultation" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="inquiryIntent" />
       <input type="hidden" name="form-name" value="seller-consultation" />
       <input name="bot-field" /><input name="formRenderedAt" /><input name="name" /><input name="email" />
       <input name="phone" /><input name="propertyAddress" /><input name="city" />
@@ -365,6 +366,21 @@
       <!-- Preserve fields registered in Netlify before the October 12 visual release. -->
       <input type="hidden" name="pagePath" />
     </form>
+    <form name="cooperation-register" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
+      <input type="hidden" name="form-name" value="cooperation-register" />
+      <input name="bot-field" /><input name="formRenderedAt" />
+      <input name="name" /><input name="role" /><input name="company" /><input name="license" />
+      <input name="email" /><input name="phone" /><input name="website" /><input name="preferredLanguage" />
+      <input name="country" /><input name="regionCity" /><input name="propertyType" /><input name="askingPrice" />
+      <input name="currency" /><input name="builtArea" /><input name="plotArea" /><input name="plotUnit" />
+      <input name="bedrooms" /><input name="bathrooms" /><textarea name="description"></textarea>
+      <input name="listingLink" /><input name="photosLink" /><input type="file" name="images" multiple />
+      <input name="listingStatus" /><input name="mandateEnd" /><input type="file" name="documents" multiple />
+      <input name="feePercent" /><input name="feeBasis" /><input name="feePayer" /><input name="offerValidUntil" />
+      <textarea name="agentNotes"></textarea>
+      <input name="authorization" /><input name="termsAccepted" /><input name="privacyRead" /><input name="marketingOptIn" />
+      <input name="termsVersion" /><input name="termsAcceptedAt" /><input name="language" /><input name="sourcePage" />
+    </form>
     <form name="global-desk-listing" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
       <input type="hidden" name="form-name" value="global-desk-listing" />
       <input name="bot-field" /><input name="formRenderedAt" /><input name="submitterType" /><input name="listPath" />
@@ -397,6 +413,20 @@
     <!-- Short-form Spain / international seller enquiry. First rung of the
          Global Desk ladder; global-desk-listing above is the full mandate
          submission. -->
+    <form name="ranch-listing" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="ranch-listing" />
+      <input name="bot-field" /><input name="formRenderedAt" /><input name="name" />
+      <input name="email" /><input name="phone" /><input name="location" />
+      <input name="market" /><input name="country" /><input name="totalLand" /><input name="landUnit" />
+      <input name="headOfCattle" /><input name="mainHouse" /><input name="water" />
+      <input name="ranchStatus" /><input name="role" /><input name="message" />
+      <input name="timeline" /><input name="messagingConsent" /><input name="language" />
+      <input name="source" /><input name="sourcePage" />
+      <input name="utm_source" /><input name="utm_medium" /><input name="utm_campaign" />
+      <input name="utm_term" /><input name="utm_content" /><input name="gclid" />
+      <input name="fbclid" /><input name="msclkid" /><input name="li_fat_id" />
+      <input name="referrer" /><input name="landing_page" /><input name="first_seen" />
+    </form>
     <form name="spain-seller" data-netlify="true" netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="spain-seller" />
       <input name="bot-field" /><input name="formRenderedAt" /><input name="name" />

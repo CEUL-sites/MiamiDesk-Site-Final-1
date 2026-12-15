@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { RanchDeskBadge } from "../../components/RanchDeskBadge";
 import { AssociationFilms } from "../../components/AssociationFilms";
 import { JsonLd } from "../../components/SEO/JsonLd";
 import { motion, type Variants } from "motion/react";
@@ -15,6 +16,7 @@ import { MiamiRealtorsBadge } from "../../components/MiamiRealtorsBadge";
 import { CONTACT } from "../../constants";
 import { HeroVideoBackdrop } from "../../components/heroes/HeroVideoBackdrop";
 import { HouseBotHero } from "../../components/housebot/HouseBotHero";
+import { EsCityLinks } from "../../components/es/EsCityLinks";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -126,20 +128,20 @@ export default function EsVenderPage() {
         {/* TODO: native Madrid editor review */}
         <meta
           name="description"
-          content="Representación de vendedores en Sur de Florida. Activación en el MLS de Miami, 93.000 agentes, 200+ portales. Carlos Uzcategui, FL SL705771."
+          content="Vendedores en Sur de Florida: su listado entra en el ecosistema del MLS en el que trabajan a diario más de 90.000 agentes, con 200+ portales. FL SL705771."
         />
         <link
           rel="canonical"
           href="https://homesprofessional.com/es/vender"
         />
-        <meta property="og:title" content="Vender en Sur de Florida | Estrategia de Venta | Carlos Uzcategui" />
-        <meta property="og:description" content="Representación de vendedores en Sur de Florida. Activación en el MLS de Miami, 93.000 agentes miembros, 200+ portales globales. Carlos Uzcategui, REALTOR® FL SL705771." />
+        <meta property="og:title" content="Vender en Sur de Florida | Carlos Uzcategui" />
+        <meta property="og:description" content="Vendedores en Sur de Florida. Ecosistema MLS de Miami and South Florida REALTORS® (93.000 miembros), 200+ portales. FL SL705771." />
         <meta property="og:url" content="https://homesprofessional.com/es/vender" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Vender en Sur de Florida | Estrategia de Venta | Carlos Uzcategui" />
-        <meta name="twitter:description" content="Activación en el MLS de Miami, 93.000 agentes miembros, 200+ portales globales. United Realty Group · FL SL705771." />
+        <meta name="twitter:title" content="Vender en Sur de Florida | Carlos Uzcategui" />
+        <meta name="twitter:description" content="Ecosistema MLS de Miami and South Florida REALTORS® (93.000 miembros), 200+ portales globales. United Realty Group · FL SL705771." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
         <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/sell" />
         <link rel="alternate" hrefLang="en" href="https://homesprofessional.com/sell" />
@@ -162,7 +164,7 @@ export default function EsVenderPage() {
             >
               <motion.p
                 variants={itemVariants}
-                className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold"
+                className="font-mono text-xs uppercase tracking-[0.12em] text-gold"
               >
                 {/* TODO: native Madrid editor review */}
                 Estrategia de Venta · Sur de Florida · United Realty Group
@@ -196,7 +198,7 @@ export default function EsVenderPage() {
               >
                 <a
                   href="/contact"
-                  className="group inline-flex items-center gap-2 bg-gold px-8 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-navy-deep transition-opacity hover:opacity-90"
+                  className="group inline-flex items-center gap-2 bg-gold px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90"
                 >
                   {/* TODO: native Madrid editor review */}
                   Solicitar una Revisión Privada de Estrategia de Venta
@@ -206,10 +208,10 @@ export default function EsVenderPage() {
                   />
                 </a>
                 <a
-                  href={CONTACT.whatsappUS}
+                  href={CONTACT.whatsappUSEs}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-white/20 px-8 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-white/70 transition-colors hover:border-white/40 hover:text-white"
+                  className="inline-flex items-center gap-2 border border-white/20 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white"
                 >
                   <MessageSquare size={14} />
                   {/* TODO: native Madrid editor review */}
@@ -219,10 +221,11 @@ export default function EsVenderPage() {
 
               <motion.p
                 variants={itemVariants}
-                className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/70"
+                className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-white/70"
               >
                 United Realty Group · CLHMS · Certified Seller Rep · FL SL705771
               </motion.p>
+              <div className="mt-4 flex justify-center"><RanchDeskBadge lang="es" tone="light" /></div>
               <HouseBotHero variant="sellers" lang="es" className="justify-center" />
               <AssociationFilms lang="es" initialFilm="broward" location="es_sellers_hero" />
             </motion.div>
@@ -233,7 +236,7 @@ export default function EsVenderPage() {
         <section className="bg-white py-20">
           <div className="mx-auto max-w-5xl px-6">
             <div className="mb-12 text-center">
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                 {/* TODO: native Madrid editor review */}
                 Proceso de Venta
               </p>
@@ -246,7 +249,7 @@ export default function EsVenderPage() {
             <div className="grid gap-8 md:grid-cols-5">
               {STEPS.map((step) => (
                 <div key={step.number} className="flex flex-col gap-3">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">
+                  <div className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                     {step.number}
                   </div>
                   <div className="font-serif text-xl text-navy-deep">
@@ -264,7 +267,7 @@ export default function EsVenderPage() {
         {/* ─── Distribution Proof Strip ─────────────────────────── */}
         <section className="bg-navy-deep py-16">
           <div className="mx-auto max-w-4xl px-6">
-            <p className="mb-10 text-center font-mono text-[10px] uppercase tracking-[0.3em] text-gold">
+            <p className="mb-10 text-center font-mono text-xs uppercase tracking-[0.12em] text-gold">
               {/* TODO: native Madrid editor review */}
               Alcance de Distribución Verificado
             </p>
@@ -274,15 +277,15 @@ export default function EsVenderPage() {
                   <div className="font-serif text-4xl text-white">
                     {stat.value}
                   </div>
-                  <div className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-gold/65">
+                  <div className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold">
                     {stat.label}
                   </div>
                 </div>
               ))}
             </div>
-            <p className="mt-8 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-white/70">
+            <p className="mt-8 text-center font-mono text-xs uppercase tracking-[0.12em] text-white/70">
               {/* TODO: native Madrid editor review */}
-              Cifras correspondientes a la Asociación de REALTORS® de Miami y Sur de Florida · United Realty Group · 2025
+              Fuentes: Miami and South Florida REALTORS® (anuncio de fusión, abril de 2026) · RPR · United Realty Group (urgfl.com)
             </p>
             <MiamiRealtorsBadge lang="es" variant="dark" className="mt-10" />
           </div>
@@ -293,7 +296,7 @@ export default function EsVenderPage() {
           <div className="mx-auto max-w-4xl px-6">
             <div className="grid gap-12 md:grid-cols-2">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   {/* TODO: native Madrid editor review */}
                   Red de Distribución
                 </p>
@@ -305,14 +308,14 @@ export default function EsVenderPage() {
                   {/* TODO: native Madrid editor review */}
                   A través de United Realty Group y la red de la Asociación de
                   REALTORS® de Miami y Sur de Florida, cada exclusiva entra en
-                  el ecosistema del MLS del que forman parte 93.000 agentes
-                  miembros. Los 437+ acuerdos internacionales y los 11
+                  el ecosistema del MLS en el que trabajan a diario más de
+                  90.000 agentes del Sur de Florida. Los 437+ acuerdos internacionales y los 11
                   intercambios de MLS amplifican ese alcance a compradores de
                   Europa, Latinoamérica y Asia.
                 </p>
               </div>
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   {/* TODO: native Madrid editor review */}
                   Presencia Institucional
                 </p>
@@ -323,13 +326,15 @@ export default function EsVenderPage() {
                 <p className="mt-4 font-sans text-sm leading-relaxed text-navy-deep/60">
                   Licencia FL SL705771 activa desde hace 25 años. United Realty
                   Group opera 19 ubicaciones de oficinas en Florida con más de 3.500 agentes.
-                  Esa profundidad de red se traduce directamente en mayor acceso
-                  a compradores calificados para su propiedad.
+                  Esa red respalda la cooperación con agentes de compradores en
+                  todo el estado.
                 </p>
               </div>
             </div>
           </div>
         </section>
+
+        <EsCityLinks />
 
         <SellerNetCalculator sourcePage="es-vender" lang="es" />
 
@@ -343,21 +348,21 @@ export default function EsVenderPage() {
               {/* TODO: native Madrid editor review */}
               ¿Listo para posicionar su propiedad en Sur de Florida?
             </h2>
-            <p className="mt-4 font-sans text-sm leading-relaxed text-navy-deep/70">
+            <p className="mt-4 font-sans text-sm leading-relaxed text-navy-deep">
               {/* TODO: native Madrid editor review */}
               La revisión privada de estrategia de venta es gratuita y sin
               compromiso de exclusiva. Cubre análisis de precio, calendario de
               lanzamiento y perfil de comprador objetivo.
             </p>
             <div className="mx-auto mt-8 max-w-xl">
-              <HeroSellerForm lang="es" progressiveDesktop sourcePage="es-vender" />
+              <HeroSellerForm lang="es" progressiveDesktop captionOnLight sourcePage="es-vender" />
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <a
-                href={CONTACT.whatsappUS}
+                href={CONTACT.whatsappUSEs}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5"
+                className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5"
               >
                 <MessageSquare size={14} />
                 {/* TODO: native Madrid editor review */}
@@ -367,19 +372,19 @@ export default function EsVenderPage() {
                 href={CONTACT.whatsappSpain}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5"
+                className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5"
               >
                 <MessageSquare size={14} />
                 {/* TODO: native Madrid editor review */}
                 WhatsApp España
               </a>
             </div>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[0.18em] text-navy-deep/50">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep">
               <div className="flex items-center gap-2">
-                <BadgeCheck size={14} className="text-navy-deep/50" />
+                <BadgeCheck size={14} className="text-navy-deep/70" />
                 <span>Confidencial · Profesionales con Licencia · Igualdad de Acceso a la Vivienda</span>
               </div>
-              <a href={`mailto:${CONTACT.email}`} className="text-navy-deep/60 underline hover:text-navy-deep">
+              <a href={`mailto:${CONTACT.email}`} className="text-navy-deep underline hover:text-navy-deep">
                 {CONTACT.email}
               </a>
             </div>

@@ -26,7 +26,7 @@ const STEPS = [
     label: "CAPITAL MIGRATES",
     headline: "The capital moves to Miami.",
     sub: "South Florida becomes the preferred destination. The buyer is now in the market — represented by a local agent, searching the Miami MLS.",
-    stat: "93,000 agents active in this network",
+    stat: "93,000 members · Miami and South Florida REALTORS®",
     side: "right" as const,
     color: GOLD_SOFT,
   },
@@ -36,7 +36,7 @@ const STEPS = [
     flag: "🏛️",
     label: "THE SEARCH BEGINS",
     headline: "Their agent searches the MLS.",
-    sub: "A buyer's agent in the world's largest local Realtor association begins identifying properties — in Florida and internationally — across the MIAMI REALTORS® global partner network.",
+    sub: "A buyer's agent in the world's largest local Realtor association (per its April 2026 merger announcement) begins identifying properties — in Florida and internationally — across the MIAMI REALTORS® global partner network.",
     stat: "200+ global portals · 19 languages",
     side: "left" as const,
     color: GOLD,
@@ -176,7 +176,7 @@ export function SpainMiamiJourney() {
   }, []);
 
   const FOOTER_STATS = [
-    { n: "93,000", l: "Member Agents" },
+    { n: "93,000", l: "Association Members" },
     { n: "437+",   l: "International Agreements" },
     { n: "200+",   l: "Global Portals" },
     { n: "75+",    l: "Countries" },
@@ -416,7 +416,7 @@ export function SpainMiamiJourney() {
       <div className="smj-wrap">
         {/* Header */}
         <div className={`smj-header${headerVisible ? " smj-visible" : ""}`}>
-          <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-gold mb-5">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-5">
             The Miami Desk · Carlos Uzcategui · CLHMS
           </p>
           <h2
@@ -428,7 +428,7 @@ export function SpainMiamiJourney() {
             <em className="italic text-gold">already in Miami.</em>
           </h2>
           <p className="font-sans text-white/70 text-base leading-relaxed max-w-md mx-auto mb-8">
-            How LatAm capital moves from Caracas to Coral Gables — and why your listing needs to be visible in that pipeline.
+            How international capital moves through Miami — and why your listing needs to be visible in that pipeline.
           </p>
           <div className="smj-divider">
             <div className="smj-divider-line" />
@@ -456,7 +456,7 @@ export function SpainMiamiJourney() {
           className={`smj-footer${footerVisible ? " smj-visible" : ""}`}
           ref={footerRef}
         >
-          <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-gold mb-8">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mb-8">
             The Infrastructure Behind Every Transaction
           </p>
           <div className="smj-footer-stats">
@@ -483,18 +483,18 @@ export function SpainMiamiJourney() {
               href={CONTACT.whatsappSpain}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center bg-gold px-8 py-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-navy-deep transition-opacity hover:opacity-90"
+              className="inline-flex items-center bg-gold px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90"
             >
               WhatsApp · Activate Your Listing
             </a>
             <a
               href={`mailto:${CONTACT.email}`}
-              className="inline-flex items-center border border-gold/40 px-8 py-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-gold transition-colors hover:border-gold hover:bg-gold/5"
+              className="inline-flex items-center border border-gold/40 px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-gold transition-colors hover:border-gold hover:bg-gold/5"
             >
               {CONTACT.email}
             </a>
           </div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-white/70 leading-loose">
+          <p className="font-mono text-xs uppercase tracking-[0.1em] text-white/70 leading-loose">
             {CONTACT.licenseDisplay} · {CONTACT.brokerage}<br />
             Miami and South Florida REALTORS® Member · Equal Housing Opportunity
           </p>

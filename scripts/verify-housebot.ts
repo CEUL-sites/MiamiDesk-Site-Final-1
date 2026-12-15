@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   BUBBLE_COPY,
+  HOUSEBOT_ASSETS,
   MAX_TIPS_PER_PAGE,
   TIP_COPY,
   TIP_LABEL,
@@ -96,4 +97,23 @@ for (const f of ["src/pages/HomePage.tsx", "src/main.tsx"]) {
   assert.ok(!/from ["'](three|@react-three)/.test(readFileSync(f, "utf8")), `${f} must not import three.js eagerly`);
 }
 
+const model = readFileSync(`public${HOUSEBOT_ASSETS.glb}`);
+assert.equal(model.toString("ascii", 0, 4), "glTF");
+const modelData = JSON.parse(model.toString("utf8", 20, 20 + model.readUInt32LE(12)));
+for (const name of ["WoodArm_Left", "WoodArm_Right", "WoodLeg_Left", "WoodLeg_Right"]) {
+  const part = modelData.nodes.findIndex((node: { name?: string }) => node.name === name);
+  assert.ok(part >= 0);
+  assert.ok(modelData.nodes.find((node: { name?: string }) => node.name === "HouseBot_Root").children.includes(part));
+}
+const wavePart = modelData.nodes.findIndex((node: { name?: string }) => node.name === "WoodArm_Right");
+const greet = modelData.animations.find((clip: { name: string }) => clip.name === "Greet");
+assert.ok(greet.channels.some((channel: { target: { node: number; path: string } }) =>
+  channel.target.node === wavePart && channel.target.path === "rotation"
+));
+for (const asset of [HOUSEBOT_ASSETS.idle2D, HOUSEBOT_ASSETS.greet2D]) {
+  const webp = readFileSync(`public${asset}`);
+  assert.equal(webp.toString("ascii", 8, 12), "WEBP");
+  assert.ok(webp.includes(Buffer.from("ANIM")), "mobile variant is animated");
+}
+assert.match(dialog, /src=\{HOUSEBOT_ASSETS.poster\}/, "chat header uses the shared character");
 console.log("verify:housebot ✓ copy, compliance footer, render gate, look throttle, lazy-load guards");

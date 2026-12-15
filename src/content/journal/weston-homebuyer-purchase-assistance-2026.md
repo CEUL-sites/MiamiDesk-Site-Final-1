@@ -1,10 +1,10 @@
 ---
 title: "Weston Housing Assistance: Options for Buyers and Homeowners"
-seoTitle: "Weston Housing Assistance 2026 | Buying, Repairs & Accessibility"
+seoTitle: "Weston FL Housing Assistance 2026 | Buying & Repairs"
 date: "2026-09-28"
 updated: "2026-09-28"
 slug: "weston-homebuyer-purchase-assistance-2026"
-excerpt: "A practical guide to Weston's purchase assistance, home repair and hurricane upgrades, and accessibility programs, with the right questions to ask before applying."
+excerpt: "Practical guide to Weston purchase assistance, hurricane repair, and accessibility programs, plus key questions to ask before applying."
 category: "Buyer Guide"
 image: "/images/journal/og/weston-homebuyer-purchase-assistance-2026.jpg"
 created_by: "manual"
@@ -45,7 +45,7 @@ The City's resource page also points to Florida's Hometown Heroes housing progra
 - **Already own a Weston home?** Identify the repair or accessibility need, then ask the County about the next application period, income limits, property limits, and eligible work.
 - **Planning to sell or buy another home?** Review how the property's condition, financing, association requirements, and timing affect the transaction. Any existing assistance loan or property assessment should be reviewed with the lender and title professional before setting closing terms.
 
-Our role at United Realty Group is to help buyers and owners evaluate the **real estate decision**: property selection, market value, condition, contract terms, and timing. Broward County, the lender, and the relevant program provider decide eligibility and financing terms. [Discuss a Weston purchase or property plan with Carlos](/contact), or [see our buyer representation process](/buy).
+Our role at United Realty Group is to help buyers and owners evaluate the **real estate decision**: property selection, market value, condition, contract terms, and timing. Broward County, the lender, and the relevant program provider decide eligibility and financing terms. [Discuss a Weston purchase or property plan with Carlos](/contact), [see our buyer representation process](/buy), or if you own a Weston home and want to review [Weston seller strategy](/sell-weston) and [current market value](/home-value), request a confidential property review.
 
 **Source and status:** [City of Weston, Housing Assistance Programs](https://www.westonfl.org/residents/housing-assistance-programs), page updated March 26, 2026; reviewed September 28, 2026. Amounts and terms above reflect that page. The June 2026 repair and accessibility application dates have passed. Confirm current rules, availability, and repayment conditions with the program administrator. This is general information, not a lending or eligibility determination.
 

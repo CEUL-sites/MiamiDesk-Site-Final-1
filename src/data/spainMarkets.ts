@@ -61,9 +61,9 @@ export const SPAIN_MARKETS: SpainMarket[] = [
     slug: "vender-marbella",
     name: "Marbella",
     region: "Costa del Sol, Málaga",
-    title: "Vender una Propiedad en Marbella a Compradores de Miami | Miami Global Listing Desk",
+    title: "Vender una Propiedad en Marbella | Miami Global Listing Desk",
     description:
-      "Prepare su villa o ático de Marbella para agentes compradores del área de Miami. Su agencia española sigue siendo la suya. Carlos Uzcategui, REALTOR® · Licencia de Florida SL705771.",
+      "Prepare su villa o ático de Marbella para agentes compradores del área de Miami. Su agencia española sigue siendo la suya. Carlos Uzcategui, FL SL705771.",
     keywords:
       "vender villa Marbella, vender propiedad Marbella comprador americano, Marbella Puerto Banús vender, vender ático Marbella, Milla de Oro Marbella venta, comprador estadounidense Marbella, Costa del Sol vender propiedad internacional",
     heroTitle: "ante los agentes compradores del área de Miami.",
@@ -126,9 +126,9 @@ export const SPAIN_MARKETS: SpainMarket[] = [
     slug: "vender-madrid",
     name: "Madrid",
     region: "Comunidad de Madrid",
-    title: "Vender un Piso o Villa en Madrid a Compradores Latinoamericanos de Miami | Global Listing Desk",
+    title: "Vender un Piso o Villa en Madrid | Global Listing Desk",
     description:
-      "Salamanca, Chamberí, La Moraleja: prepare su propiedad de Madrid para agentes compradores del área de Miami. Carlos Uzcategui, REALTOR® · Licencia de Florida SL705771.",
+      "Salamanca, Chamberí, La Moraleja: prepare su propiedad de Madrid para agentes compradores del área de Miami. Carlos Uzcategui, FL SL705771.",
     keywords:
       "vender piso Madrid comprador internacional, vender propiedad barrio Salamanca, vender chalet La Moraleja, Madrid vender comprador latinoamericano, vender ático Madrid, Puerta de Hierro venta, Chamberí vender piso",
     heroTitle: "ante el mismo comprador que ya opera en Miami.",
@@ -191,9 +191,9 @@ export const SPAIN_MARKETS: SpainMarket[] = [
     slug: "vender-costa-blanca",
     name: "Costa Blanca",
     region: "Alicante, Comunidad Valenciana",
-    title: "Vender una Villa en la Costa Blanca a Compradores Internacionales de Miami | Global Listing Desk",
+    title: "Vender una Villa en la Costa Blanca | Global Listing Desk",
     description:
-      "Jávea, Moraira, Altea, Dénia: prepare su propiedad de la Costa Blanca para agentes compradores del área de Miami. Carlos Uzcategui, REALTOR® · Licencia de Florida SL705771.",
+      "Jávea, Moraira, Altea, Dénia: prepare su propiedad de la Costa Blanca para agentes compradores de Miami. Carlos Uzcategui, FL SL705771.",
     keywords:
       "vender villa Jávea, vender casa Moraira, vender propiedad Altea, Costa Blanca vender comprador extranjero, vender villa Dénia, Alicante vender propiedad internacional, Benissa vender casa",
     heroTitle: "ante un canal profesional que aún no ha explorado.",
@@ -256,9 +256,9 @@ export const SPAIN_MARKETS: SpainMarket[] = [
     slug: "vender-ibiza",
     name: "Ibiza",
     region: "Islas Baleares",
-    title: "Vender una Propiedad en Ibiza a Compradores Internacionales de Miami | Global Listing Desk",
+    title: "Vender una Propiedad en Ibiza | Global Listing Desk",
     description:
-      "Prepare su villa o finca de Ibiza para agentes compradores del área de Miami. Su agencia balear sigue siendo la suya. Carlos Uzcategui, REALTOR® · Licencia de Florida SL705771.",
+      "Prepare su villa o finca de Ibiza para agentes compradores del área de Miami. Su agencia balear sigue siendo la suya. Carlos Uzcategui, FL SL705771.",
     keywords:
       "vender villa Ibiza, vender finca Ibiza, vender propiedad Ibiza comprador americano, Ibiza venta propiedad lujo, Santa Eulalia vender casa, San José Ibiza vender villa, Baleares vender propiedad internacional",
     heroTitle: "ante el comprador estadounidense que ya conoce la isla.",
@@ -321,9 +321,9 @@ export const SPAIN_MARKETS: SpainMarket[] = [
     slug: "vender-barcelona",
     name: "Barcelona",
     region: "Cataluña",
-    title: "Vender un Piso o Casa en Barcelona a Compradores de Miami | Miami Global Listing Desk",
+    title: "Vender un Piso o Casa en Barcelona | Global Listing Desk",
     description:
-      "Eixample, Sarrià-Sant Gervasi, Pedralbes: prepare su propiedad de Barcelona para agentes compradores del área de Miami. Carlos Uzcategui, REALTOR® · Licencia de Florida SL705771.",
+      "Eixample, Sarrià-Sant Gervasi, Pedralbes: prepare su propiedad de Barcelona para agentes compradores de Miami. Carlos Uzcategui, FL SL705771.",
     keywords:
       "vender piso Barcelona comprador internacional, vender casa Pedralbes, vender ático Eixample, Sarrià Sant Gervasi vender piso, Barcelona vender propiedad extranjero, Diagonal Mar vender, vender torre Barcelona",
     heroTitle: "ante agentes compradores del área de Miami.",
@@ -386,9 +386,9 @@ export const SPAIN_MARKETS: SpainMarket[] = [
     slug: "vender-valencia",
     name: "Valencia",
     region: "Comunidad Valenciana",
-    title: "Vender una Propiedad en Valencia a Compradores Internacionales de Miami | Global Listing Desk",
+    title: "Vender una Propiedad en Valencia | Global Listing Desk",
     description:
-      "Ruzafa, El Cabanyal, La Eliana: prepare su propiedad de Valencia para agentes compradores del área de Miami. Carlos Uzcategui, REALTOR® · Licencia de Florida SL705771.",
+      "Ruzafa, El Cabanyal, La Eliana: prepare su propiedad de Valencia para agentes compradores de Miami. Carlos Uzcategui, FL SL705771.",
     keywords:
       "vender piso Valencia comprador extranjero, vender casa La Eliana, vender piso Ruzafa, El Cabanyal vender propiedad, Valencia vender comprador internacional, vender chalet Rocafort, Valencia venta propiedad americano",
     heroTitle: "ante un comprador estadounidense que aún no la ha descubierto.",

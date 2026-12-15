@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, MapPin, Send, TrendingUp 
 import { CONTACT, PUBLIC_COMPLIANCE } from "../../constants";
 import { trackLead, trackFunnelEvent, pushEvent, navigateAfterTracking } from "../../lib/analytics";
 import { getAttribution, getLeadSource } from "../../lib/attribution";
-import { notifyLeadDirect } from "../../lib/leadNotify";
+import { submitWithBackup } from "../../lib/leadNotify";
 import { loadGooglePlaces, MAPS_KEY } from "../../lib/googlePlaces";
 import { getCityMarketStats, segmentPeriod } from "../../data/cityMarketStats";
 import { restoreManualAddressEntry } from "../heroSellerFormModel";
@@ -18,7 +18,7 @@ const CITIES = [
 ];
 
 const VALUE_BANDS = [
-  "$500K – $1M", "$1M – $2M", "$2M – $5M", "$5M – $10M", "$10M – $25M", "$25M+",
+  "Not sure yet", "Under $500K", "$500K – $1M", "$1M – $2M", "$2M – $5M", "$5M – $10M", "$10M – $25M", "$25M+",
 ];
 
 const INITIAL: Record<string, string> = {
@@ -194,6 +194,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
       }),
     }).catch(() => {});
     trackFunnelEvent("seller_intake_step1", { city, page: effectiveSourcePage });
+    pushEvent("valuation_start", { form_name: "seller-intake", page: effectiveSourcePage });
 
     setStep(2);
   };
@@ -205,28 +206,24 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
     const ctrl = new AbortController();
     const t = window.setTimeout(() => ctrl.abort(), 12000);
     try {
-      const res = await fetch("/", {
+      await submitWithBackup(
+        () => fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         signal: ctrl.signal,
         body: encodeForm({ "form-name": "seller-intake", "bot-field": "", formRenderedAt: String(renderedAt.current), ...form, sourcePage: effectiveSourcePage, ...getAttribution() }),
-      });
-      if (!res.ok) throw new Error("submission_failed");
-      notifyLeadDirect({
+      }),
+        {
         name: form.name, email: form.email, phone: form.phone,
         propertyAddress: form.propertyAddress, city: form.city, timeline: form.timeline,
         message: form.priorListing, sourcePage: effectiveSourcePage, formName: "seller-intake", leadSource: getLeadSource(),
         valueBand: form.valueBand, occupancy: form.occupancy,
         placeId: form.placeId, messagingConsent: form.messagingConsent,
         botField: "", formRenderedAt: String(renderedAt.current),
-      });
-      // Trigger auto-reply
-      fetch("/.netlify/functions/lead-acknowledgment", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ formName: "seller-intake", name: form.name, email: form.email, phone: form.phone, propertyAddress: form.propertyAddress, botField: "", formRenderedAt: String(renderedAt.current) }),
-      }).catch(() => {});
+      },
+      );
       trackLead("seller", { form: "seller-intake", form_location: effectiveSourcePage, page: effectiveSourcePage });
+      pushEvent("valuation_complete", { form_name: "seller-intake", page: effectiveSourcePage });
       navigateAfterTracking("/thanks/seller");
     } catch (e: unknown) {
       setErr(
@@ -246,7 +243,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
         <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center bg-gold/10 text-gold">
           <CheckCircle2 size={30} />
         </div>
-        <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold-ink">Strategy Review Requested</p>
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Strategy Review Requested</p>
         <h3 className="mt-3 font-serif text-2xl text-navy">Our team will review your property details.</h3>
         <p className="mt-4 font-sans text-sm leading-relaxed text-navy/70 max-w-md mx-auto">
           Our team reviews your property and selling priorities, then contacts you to arrange the strategy conversation. No listing commitment.
@@ -263,28 +260,28 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
 
   return (
     <div className="border border-bone bg-white">
-      <div className="border-b border-bone bg-navy-deep px-8 py-6">
-        <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-gold">Confidential Seller Desk</p>
+      <div className="border-b border-bone bg-navy-deep px-5 py-5 sm:px-8">
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Confidential Seller Desk</p>
         <h3 className="mt-2 font-serif text-2xl text-white">
           {step === 1 ? "Where is the property?" : "How should Carlos contact you?"}
         </h3>
         <p className="mt-2 font-sans text-sm leading-relaxed text-white/75">
           {step === 1
-            ? "Start with your property address, then share your contact details. Our team reviews the property and contacts you to arrange your private seller strategy review."
-            : "Complete your request. Our team reviews your property and selling priorities, then contacts you to arrange the conversation."}
+            ? "Enter the address, then choose how you’d like Carlos to reach you."
+            : "Tell Carlos how to reach you and what you’re considering."}
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/70">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
             <span className="text-white/55">Prefer to talk now?</span>
             <a href={CONTACT.whatsappUS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center py-2 text-gold transition-colors hover:text-white">WhatsApp US +1 954-865-6622</a>
             <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center py-2 text-gold transition-colors hover:text-white">{CONTACT.email}</a>
           </div>
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">Step {step} of 2</span>
+          <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">Step {step} of 2</span>
         </div>
       </div>
 
       {step === 1 ? (
-        <form onSubmit={handleStep1} onFocus={handleFormFocus} className="space-y-6 p-8">
+        <form onSubmit={handleStep1} onFocus={handleFormFocus} className="space-y-5 p-5 text-navy sm:p-8">
           <Field label="Property Address *">
             <div className="relative">
               <MapPin size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gold/70 z-10" />
@@ -315,12 +312,12 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
             {stepErr && <span className="font-sans text-sm text-red-700">{stepErr}</span>}
           </p>
 
-          <button type="submit" className="group flex w-full items-center justify-center gap-3 bg-navy py-4 font-mono text-[11px] uppercase tracking-[0.22em] text-white transition-all hover:bg-gold">
+          <button type="submit" className="group flex w-full items-center justify-center gap-3 bg-navy py-4 font-mono text-xs uppercase tracking-[0.12em] text-white transition-all hover:bg-gold">
             Continue to Contact Details
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </button>
 
-          <p className="text-center font-mono text-[10px] uppercase tracking-[0.18em] text-navy/70">
+          <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
             Free · Confidential · No listing commitment · {CONTACT.licenseDisplay}
           </p>
         </form>
@@ -332,7 +329,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
           netlify-honeypot="bot-field"
           onSubmit={handleSubmit}
           onFocus={handleFormFocus}
-          className="space-y-6 p-8"
+          className="space-y-5 p-5 text-navy sm:p-8"
         >
           <input type="hidden" name="form-name" value="seller-intake" />
           <input type="hidden" name="source" value={effectiveSourcePage} />
@@ -351,18 +348,18 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
             <div className="border border-gold/30 bg-ivory p-5">
               <div className="flex items-center gap-2">
                 <TrendingUp size={14} className="text-gold-ink" />
-                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-gold-ink">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   {form.city} market · {snapshotSeg.period}
                 </p>
               </div>
               <div className="mt-4 grid grid-cols-2 gap-4">
                 <div>
                   <p className="font-serif text-xl text-navy">{usd.format(snapshotSeg.seg.medianSalePrice)}</p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-navy/70">Median sale price</p>
+                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-navy/70">Median sale price</p>
                 </div>
                 <div>
                   <p className="font-serif text-xl text-navy">{snapshotSeg.seg.monthsSupply} months</p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-navy/70">Supply of inventory</p>
+                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-navy/70">Supply of inventory</p>
                 </div>
               </div>
               <p className="mt-4 font-sans text-xs leading-relaxed text-navy/70">
@@ -381,7 +378,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-gold-ink hover:underline"
+              className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink hover:underline"
             >
               <ArrowLeft size={11} /> Edit address
             </button>
@@ -458,12 +455,12 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
             {status === "error" && <span className="font-sans text-sm text-red-700">{err}</span>}
           </p>
 
-          <button type="submit" disabled={status === "submitting"} className="group flex w-full items-center justify-center gap-3 bg-navy py-4 font-mono text-[11px] uppercase tracking-[0.22em] text-white transition-all hover:bg-gold disabled:opacity-60">
+          <button type="submit" disabled={status === "submitting"} className="group flex w-full items-center justify-center gap-3 bg-navy py-4 font-mono text-xs uppercase tracking-[0.12em] text-white transition-all hover:bg-gold disabled:opacity-60">
             {status === "submitting" ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
             {status === "submitting" ? "Sending…" : "Request Your Private Seller Strategy Review"}
           </button>
 
-          <p className="text-center font-mono text-[11px] uppercase tracking-[0.18em] text-navy/70">
+          <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
             {PUBLIC_COMPLIANCE}
           </p>
         </form>
@@ -477,7 +474,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   // programmatic label (implicit association) without needing per-field ids.
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-navy/70">{label}</span>
+      <span className="font-mono text-xs uppercase tracking-[0.12em] text-navy/70">{label}</span>
       {children}
     </label>
   );

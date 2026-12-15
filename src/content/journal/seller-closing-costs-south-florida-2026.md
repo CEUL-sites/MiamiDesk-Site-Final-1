@@ -23,7 +23,7 @@ Florida is unusual among U.S. states in that the seller customarily pays both re
 Paid by the seller, typically calculated as a percentage of the sale price. Commission is negotiated as part of the listing agreement — not fixed by law. A properly structured listing agreement covers the seller's agent fee and the buyer's agent compensation, since activating the full buyer-agent network is a central part of marketing the property.
 
 **Documentary stamp tax**
-Florida imposes a documentary stamp (doc stamp) tax on deeds at $0.70 per $100 of sale price in most of the state, and $0.60 per $100 in Miami-Dade County (where a different surtax structure applies). On a $1,000,000 sale, this is approximately $6,000–$7,000. This is one of the larger line items and is often overlooked in informal estimates.
+Florida generally charges deed documentary stamp tax at $0.70 per $100 (or portion thereof) of consideration. In Miami-Dade, the base rate is $0.60 per $100, with an additional $0.45 per $100 when the surtax applies. The surtax does not apply to a deed conveying only a qualifying single-family residence, which can include a single condominium unit. On $1,000,000 of taxable consideration, that is $6,000 without the surtax or $10,500 with it. Ask your closing agent to confirm how the deed will be treated. See [Florida Department of Revenue: Documentary Stamp Tax](https://floridarevenue.com/taxes/taxesfees/Pages/doc_stamp.aspx) and [Florida Statutes § 201.031](https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0201/Sections/0201.031.html).
 
 **Title insurance (owner's policy)**
 In South Florida, the seller customarily pays for the owner's title insurance policy, though this is negotiable. The premium is regulated by the State of Florida and calculated on the purchase price. On a $1,000,000 transaction it is typically $5,750 or less, declining as a percentage at higher values.
@@ -60,7 +60,7 @@ Closing costs are distinct from any *tax* on your gain. For a primary residence,
 
 Many sellers approach the listing decision by estimating the value of their property first, then working backward to what they will receive. The more reliable approach is to build the net sheet first: understand the cost structure, the outstanding loan balance, and the realistic price range — and then evaluate whether the net proceeds justify the transaction.
 
-The Seller's Net Sheet modelled at representative sale prices for Miami-Dade, Broward, and Palm Beach County is available as a [free download](/south-florida-sellers-net-sheet-2026.pdf). A property-specific analysis requires your address, current loan balance, and HOA structure; [request a Seller Net Proceeds Review](/sell?utm_source=journal&utm_medium=internal&utm_campaign=seller-closing-costs-south-florida-2026&utm_content=article-link&journal_origin=seller-closing-costs-south-florida-2026&journal_offer=net-proceeds&journal_cta=article-link#contact) when those inputs are available.
+The Seller's Net Sheet modelled at representative sale prices for Miami-Dade, Broward, and Palm Beach County is available as a [free download](/south-florida-sellers-net-sheet-2026.pdf). A property-specific analysis requires your address, current loan balance, and HOA structure; [request a Seller Net Proceeds Review](/sell#contact) when those inputs are available.
 
 ---
 

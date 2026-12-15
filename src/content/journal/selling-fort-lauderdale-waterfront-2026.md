@@ -49,7 +49,7 @@ A later reduction then reads as a signal rather than a correction, and the clear
 
 ## Distribution for a Fort Lauderdale seller
 
-An eligible listing enters the MLS operated by the Miami and South Florida REALTORS®, the world's largest local REALTOR® association with more than 93,000 member agents. Through approved syndication channels, eligible listings may be featured across 200+ global portals in 19 languages, and the association's 437+ international agreements reach partner markets in more than 75 countries — relevant for the international yachting buyer in particular.
+An eligible listing enters the MLS operated by the Miami and South Florida REALTORS®, the world's largest local REALTOR® association (per its April 2026 merger announcement) with more than 93,000 members. Through approved syndication channels, eligible listings may be featured across 200+ global portals in 19 languages, and the 437+ international agreements of the MIAMI REALTORS® Global Council reach partner markets in more than 75 countries — relevant for the international yachting buyer in particular.
 
 ## What a serious waterfront listing strategy includes
 
@@ -59,7 +59,7 @@ An eligible listing enters the MLS operated by the Miami and South Florida REALT
 4. Outreach into the relocation and international yachting buyer-agent network
 5. Offer and inspection management calibrated to waterfront diligence
 
-If a sale is on the horizon, the [Fort Lauderdale seller page](https://homesprofessional.com/sell-fort-lauderdale) describes how this positioning is built.
+If a sale is on the horizon, the [Fort Lauderdale seller page](/sell-fort-lauderdale) describes how this positioning is built, and you can request a [Fort Lauderdale home value review](/home-value) before going to market.
 
 ---
 

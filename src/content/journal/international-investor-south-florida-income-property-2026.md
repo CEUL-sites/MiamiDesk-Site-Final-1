@@ -39,7 +39,7 @@ None of this guarantees a return. It reduces the chance of an avoidable mistake 
 
 ## Reaching Opportunities Through the Professional Network
 
-Representation is only as good as the network behind it. When an investor works with Carlos Uzcategui, the search runs inside the distribution infrastructure of the **Miami and South Florida REALTORS®** — the **world's largest local REALTOR® association**, with roughly **93,000 member agents** — connected to **260+ U.S. MLSs** via the RPR National Exchange and **11 MLS data exchanges**, with **437+ international cooperation agreements** across **75+ countries**.
+Representation is only as good as the network behind it. When an investor works with Carlos Uzcategui, the search runs inside the distribution infrastructure of the **Miami and South Florida REALTORS®** — the **world's largest local REALTOR® association** (per its April 2026 merger announcement), with roughly **93,000 members** — connected to **260+ U.S. MLSs** via the RPR National Exchange and **11 MLS data exchanges**, with **437+ international cooperation agreements** across **75+ countries**.
 
 For a buyer, that reach means two things. First, breadth: opportunities across South Florida's markets are visible through one relationship. Second, proximity to the listing side: a well-networked buyer's agent often learns of, and can act on, an opportunity through professional channels rather than waiting for a public listing to become a crowded auction. The same networked reach that helps a seller distribute a property widely — the subject of [The World's High-Net-Worth Buyers Have Agents](/journal/global-luxury-investment-buyer-agent-network-2026) — works in reverse for a disciplined buyer.
 
@@ -51,7 +51,7 @@ The professional standard here is simple: an experienced agent coordinates the t
 
 ## The Global Desk: Capital and Property, Both Directions
 
-Capital and property move both ways across the network. An investor in Madrid, Bogotá, São Paulo, Mexico City, or Buenos Aires can acquire South Florida income property through professional representation — and an investor already holding South Florida assets can reach international buyers and opportunities through the same cooperation network. That two-sided reach is what the [Global Desk](/global-desk?utm_source=journal&utm_medium=post&utm_campaign=global-investor-desk&market=global&funnel_stage=consideration) is built to coordinate: one bilingual point of contact for cross-border acquisition and disposition, in the investor's language.
+Capital and property move both ways across the network. An investor in Madrid, Bogotá, São Paulo, Mexico City, or Buenos Aires can acquire South Florida income property through professional representation — and an investor already holding South Florida assets can reach international buyers and opportunities through the same cooperation network. That two-sided reach is what the [Global Desk](/global-desk) is built to coordinate: one bilingual point of contact for cross-border acquisition and disposition, in the investor's language.
 
 ## Twenty-Five Years of South Florida Transactions
 
@@ -59,10 +59,10 @@ Experience is what turns access into a sound acquisition. Carlos Uzcategui has b
 
 ## Start With a Conversation, Not a Portal
 
-If you are an international investor evaluating South Florida income or investment property, begin with a defined mandate and professional representation rather than a portal alert. Start a confidential conversation through the [Global Desk](/global-desk?utm_source=journal&utm_medium=post&utm_campaign=global-investor-desk&market=global&funnel_stage=consideration), outline what you are looking for on the [buyer representation page](/buy?utm_source=journal&utm_medium=post&utm_campaign=global-investor-desk&market=global&funnel_stage=consideration), or [reach Carlos directly](/contact?utm_source=journal&utm_medium=post&utm_campaign=global-investor-desk&market=global&funnel_stage=consideration).
+If you are an international investor evaluating South Florida income or investment property, begin with a defined mandate and professional representation rather than a portal alert. Start a confidential conversation through the [Global Desk](/global-desk), outline what you are looking for on the [buyer representation page](/buy), or [reach Carlos directly](/contact).
 
 ## Source and Compliance Notes
 
-Network figures reflect the Miami and South Florida REALTORS® organization following the MIAMI REALTORS® / RWorld merger (announced April 20, 2026; the merger took effect May 11, 2026): approximately 93,000 member agents, 437+ international cooperation agreements across 75+ countries, 260+ U.S. MLSs via the RPR National Exchange, and 11 MLS data exchanges. United Realty Group figures (3,500+ agents; 19 Florida office locations) per urgfl.com. These figures describe network reach and are deemed reliable but not guaranteed. This article is general information for educational purposes and is not legal, tax, financial, insurance, or investment advice; cross-border investors should engage qualified U.S. legal and tax counsel. No investment return, rental income, property value, or transaction outcome is guaranteed.
+Network figures reflect the Miami and South Florida REALTORS® organization following the MIAMI REALTORS® / RWorld merger (announced April 20, 2026): approximately 93,000 members, 437+ international cooperation agreements across 75+ countries, 260+ U.S. MLSs via the RPR National Exchange, and 11 MLS data exchanges. United Realty Group figures (3,500+ agents; 19 Florida office locations) per urgfl.com. These figures describe network reach and are deemed reliable but not guaranteed. This article is general information for educational purposes and is not legal, tax, financial, insurance, or investment advice; cross-border investors should engage qualified U.S. legal and tax counsel. No investment return, rental income, property value, or transaction outcome is guaranteed.
 
 Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.

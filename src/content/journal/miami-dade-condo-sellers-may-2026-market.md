@@ -3,7 +3,7 @@ title: "Miami-Dade Condo Owners in 2026: Why Distribution Matters Most in a Buye
 seoTitle: "Miami-Dade Condo Owners in 2026"
 date: "2026-06-20"
 slug: "miami-dade-condo-sellers-may-2026-market"
-excerpt: "May 2026 data shows Miami-Dade condos at 12.9 months of supply — a buyer's market. For condo sellers, pricing discipline and distribution decide the outcome."
+excerpt: "May 2026 data shows Miami-Dade condos at 12.9 months of supply, a buyer's market. For condo sellers, pricing discipline and distribution decide."
 category: "Market Analysis"
 image: "/images/journal/og/miami-dade-condo-sellers-may-2026-market.jpg"
 created_by: "claude"
@@ -46,11 +46,11 @@ More supply does not mean a condo cannot sell. It means the margin for error is 
 
 When inventory is scarce, almost any listing gets seen. When inventory is deep — 12,000-plus active condos — visibility is no longer automatic. The property has to be *carried* to the right buyers, not just published and left to wait. Features describe a property; distribution determines its price.
 
-When a condo is listed with Carlos Uzcategui, it is positioned through the **Miami and South Florida REALTORS®** infrastructure — the world's largest local REALTOR® association, with roughly **93,000 member agents**, **200+ global portals** publishing in **19 languages**, and **437+ international cooperation agreements** — and carried by **United Realty Group**'s **3,500+ agents across 19 Florida office locations**. For owners with Latin American or Spanish buyer profiles, Carlos coordinates a bilingual cross-border referral model that reaches buyers relocating or investing into South Florida. None of this guarantees a result, but in a market this deep, qualified exposure is exactly the variable a seller can still control.
+When a condo is listed with Carlos Uzcategui, it is positioned through the **Miami and South Florida REALTORS®** infrastructure — **93,000 association members** (Miami and South Florida REALTORS®, post-merger May 11, 2026), **200+ global portals** publishing in **19 languages**, and **437+ international agreements** — and carried by **United Realty Group**'s **3,500+ agents across 19 Florida office locations**. For listings with international buyer potential, including Spain and Latin America, Carlos coordinates a bilingual cross-border referral model that reaches buyers relocating or investing into South Florida. None of this guarantees a result, but in a market this deep, qualified exposure is exactly the variable a seller can still control.
 
 ## Recommended Next Step
 
-If you own a Miami-Dade condo and are weighing a sale, do not start with a list price — start with strategy. Request a [Private Seller Strategy Review](/sell?utm_source=journal&utm_medium=post&utm_campaign=condo-may-2026&market=miami-dade&funnel_stage=consideration) to position pricing, presentation, and distribution before the listing goes public. You can also [see what your unit could realistically sell for](/home-value?utm_source=journal&utm_medium=post&utm_campaign=condo-may-2026&market=miami-dade&funnel_stage=consideration) against current MLS data, or [request a review directly](/contact?utm_source=journal&utm_medium=post&utm_campaign=condo-may-2026&market=miami-dade&funnel_stage=consideration).
+If you own a Miami-Dade condo and are weighing a sale, do not start with a list price — start with strategy. Request a [Private Seller Strategy Review](/sell) to position pricing, presentation, and distribution before the listing goes public. You can also [see what your unit could realistically sell for](/home-value) against current MLS data, or [request a review directly](/contact).
 
 For the broader thesis on why exposure decides price, read [Listing a Home Online vs. Activating the Market](/journal/listing-online-vs-activating-the-market-south-florida-2026). Carlos Uzcategui has been a Florida Licensed Realtor® since 2001, with 25 years of South Florida experience, the Certified Luxury Home Marketing Specialist designation, and United Realty Group.
 

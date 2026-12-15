@@ -28,3 +28,19 @@ test('Spanish agent registration uses its existing Netlify form and localized cl
  assert.match(html,/Autorización/);
  assert.match(html,/name="clientNeed"/);
 });
+
+test('GILMAR agent registration needs no client and can carry a resale access request',()=>{
+ const html=renderToStaticMarkup(<ReferralIntakeForm initialPurpose="agent_registration" sourcePage="gilmar-spain-referral" requestNote="Requesting guided access to GILMAR’s resale portfolio in Spain." />);
+ assert.ok(!html.includes('name="clientName"'));
+ assert.ok(!html.includes('name="clientSharingConsent"'));
+ assert.match(html,/Requesting guided access to GILMAR’s resale portfolio in Spain\./);
+ assert.match(html,/name="referral-intake"/);
+});
+
+test('GILMAR client referral labels the existing buyer value for Spain without changing the CRM value',()=>{
+ const html=renderToStaticMarkup(<ReferralIntakeForm initialPurpose="client_referral" sourcePage="gilmar-spain-referral" />);
+ assert.match(html,/<option value="buyer">Buying in Spain<\/option>/);
+ assert.match(html,/<input[^>]*required=""[^>]*name="clientSharingConsent"/);
+ const miami=renderToStaticMarkup(<ReferralIntakeForm initialPurpose="client_referral" />);
+ assert.match(miami,/<option value="buyer">Buying in South Florida<\/option>/);
+});

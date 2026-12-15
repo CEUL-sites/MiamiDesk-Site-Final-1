@@ -7,7 +7,6 @@ const pagePaths = [
   "src/pages/SellSouthFloridaPage.tsx",
   "src/pages/HomeValuePage.tsx",
   "src/pages/BuyersPage.tsx",
-  "src/pages/MarketsPage.tsx",
 ] as const;
 
 test("seller entry pages omit the retired three-pillar module", async () => {
@@ -53,14 +52,6 @@ test("buyers page renders visible FaqAccordion matching FAQPage schema and omits
   assert.doesNotMatch(page, /WhatsApp · Spain Line/);
   const schemaOrg = await readFile("src/components/SEO/SchemaOrg.tsx", "utf8");
   assert.doesNotMatch(schemaOrg, /buyer-agent outreach/i);
-});
-
-test("markets page renders CountyExplorer, visible FaqAccordion matching FAQPage schema, and omits raw YouTube iframe", async () => {
-  const page = await readFile("src/pages/MarketsPage.tsx", "utf8");
-  assert.match(page, /<CountyExplorer/);
-  assert.match(page, /<FaqAccordion faqs=\{MARKETS_FAQS\}/);
-  assert.doesNotMatch(page, /youtube\.com\/embed/);
-  assert.doesNotMatch(page, /const PILLARS =/);
 });
 
 test("agents page renders visible FaqAccordion matching FAQPage schema, 2-tab intake desk, and omits RevealText truncation", async () => {
@@ -123,14 +114,22 @@ test("phase 11 mounts primary Bridge IDX browser on Home and Buyers, interactive
     readFile("src/pages/ReviewsPage.tsx", "utf8"),
     readFile("src/pages/ListingsPage.tsx", "utf8"),
     readFile("src/components/Proof.tsx", "utf8"),
-    readFile("src/components/GilmarGlobalDeskSection.tsx", "utf8"),
+    readFile("src/components/SpainPartnerPortal.tsx", "utf8"),
   ]);
 
   assert.match(home, /<ListingsBrowser compact \/>/);
   assert.match(buyers, /<ListingsBrowser[\s\S]*compact/);
-  assert.match(buyers, /<GilmarGlobalDeskSection variant="buyers" \/>/);
-  assert.match(globalDesk, /<GilmarGlobalDeskSection variant="global-desk" lang=\{lang\} \/>/);
-  assert.match(agents, /<GilmarGlobalDeskSection variant="agents" \/>/);
+  assert.match(buyers, /<SpainPartnerPortal variant="buyers" \/>/);
+  // Agents and Buyers carry the compact GILMAR partner gateway. Global Desk is a
+  // partner-neutral, HomesProfessional-branded introduction: no GILMAR branding,
+  // only an understated link to the Florida agent referral program on /gilmar-spain.
+  assert.doesNotMatch(globalDesk, /<SpainPartnerPortal/);
+  assert.doesNotMatch(globalDesk, /<GilmarGlobalDeskSection/);
+  assert.match(globalDesk, /id="international-distribution"/);
+  assert.match(globalDesk, /id="brokerage-partnership"/);
+  assert.match(globalDesk, /id="gilmar-global-desk"/, "legacy inbound anchor must keep resolving");
+  assert.match(globalDesk, /agentHref: "\/gilmar-spain"/);
+  assert.match(agents, /<SpainPartnerPortal variant="agents" \/>/);
   assert.match(reviews, /<ReviewMarquee/);
   assert.match(reviews, /<ReviewModal/);
   assert.match(reviews, /pb-28 lg:pb-0/);
@@ -144,4 +143,27 @@ test("phase 11 mounts primary Bridge IDX browser on Home and Buyers, interactive
   assert.doesNotMatch(gilmar, /buyer-agent commission/i);
   assert.doesNotMatch(agents, /GILMAR Spain \d/);
   assert.match(gilmar, /Register a client and receive the written terms/);
+});
+
+
+test("the seller campaign has one review form directly after the personal hero and before extended content", async () => {
+  const [page, hero, form] = await Promise.all([
+    readFile("src/pages/SellSouthFloridaPage.tsx", "utf8"),
+    readFile("src/components/SellersReachHero.tsx", "utf8"),
+    readFile("src/components/forms/SellerIntakeForm.tsx", "utf8"),
+  ]);
+  assert.equal((page.match(/id="contact"/g) ?? []).length, 1);
+  assert.equal((page.match(/<SellerIntakeForm\b/g) ?? []).length, 1);
+  assert.ok(page.indexOf("<SellersReachHero />") < page.indexOf('id="contact"'));
+  assert.ok(page.indexOf('id="contact"') < page.indexOf("<SellerVideoExplainers />"));
+  assert.match(hero, /href="#contact"/);
+  assert.match(hero, /seller-entry__primary seller-reach-primary/, "keep CookieBanner’s desktop CTA visibility observer");
+  assert.match(hero, /carlos-headshot-320\.webp/);
+  assert.match(hero, /<LazyVideo src=\{media.src\} poster=\{media.poster\} idle/);
+  assert.match(hero, /prefers-reduced-motion/);
+  assert.match(hero, /Pause background video/);
+  assert.match(hero, /href="#post-occupancy-video"/);
+  assert.doesNotMatch(hero, /<HouseBotHero|role="tab"/);
+  assert.match(page, /id="selling-system"><SellerSellingSystem/);
+  assert.match(form, /"Not sure yet", "Under \$500K"/);
 });

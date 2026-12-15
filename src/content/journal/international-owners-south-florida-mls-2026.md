@@ -12,7 +12,7 @@ funnel_stage: "awareness"
 content_goal: "international_listing"
 ---
 
-A significant share of prime South Florida real estate is owned by people who do not live in the United States — Latin American families, European investors, and international buyers who acquired during earlier cycles. When it comes time to sell, many of these owners face the same problem: they hold a strong asset but have no direct line into the professional network through which South Florida transactions are actually executed.
+A significant share of prime South Florida real estate is owned by people who do not live in the United States — families and investors abroad who acquired during earlier cycles. When it comes time to sell, many of these owners face the same problem: they hold a strong asset but have no direct line into the professional network through which South Florida transactions are actually executed.
 
 This guide explains how that access works, and what an international owner should expect from a properly run listing.
 
@@ -24,11 +24,11 @@ The mechanism that connects a listing to that network is the Multiple Listing Se
 
 ## What the MLS actually does for an overseas owner
 
-Listing a property through a member brokerage places it inside the MLS operated by the Miami and South Florida REALTORS® — the world's largest local REALTOR® association, with more than 93,000 member agents. From there, the listing is visible to the agents who represent active buyers, and eligible listings may be distributed through approved syndication channels.
+Listing a property through a member brokerage places it inside the MLS operated by the Miami and South Florida REALTORS® — the world's largest local REALTOR® association (per its April 2026 merger announcement), with more than 93,000 members. From there, the listing is visible to the agents who represent active buyers, and eligible listings may be distributed through approved syndication channels.
 
 The reach behind a properly entered listing:
 
-- **93,000 member agents** across Miami-Dade, Broward, and Palm Beach
+- **93,000 members** across Miami-Dade, Broward, and Palm Beach
 - **200+ global portals** in 19 languages, where eligible and subject to platform participation
 - **437+ international agreements** connecting South Florida with partner associations in more than 75 countries
 - **United Realty Group** — a full-service Florida brokerage with 3,500+ agents across 19 Florida office locations — as the office a listing enters when represented through this desk
@@ -52,7 +52,7 @@ International sellers of U.S. real estate are subject to specific federal tax wi
 1. A pricing analysis built on current MLS comparables — not portal estimates or tax assessments
 2. Documentation assembled and presented for buyer-agent review
 3. Professional MLS activation through United Realty Group, with buyer-agent-facing remarks
-4. Active outreach into the Latin American and European buyer-agent network
+4. Active outreach through the international referral network
 5. Remote closing coordination and clear communication across time zones
 
 The [Global Desk page](https://homesprofessional.com/global-desk) sets out how this is structured for owners outside the United States.

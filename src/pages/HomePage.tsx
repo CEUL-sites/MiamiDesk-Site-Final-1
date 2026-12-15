@@ -6,8 +6,8 @@ import { ListingsBrowser } from "../components/listings/ListingsBrowser";
 import { HomepageListingApproach } from "../components/HomepageListingApproach";
 import { Proof } from "../components/Proof";
 import { HomepageObjectives } from "../components/HomepageObjectives";
-import { HomepageCityLinks } from "../components/HomepageCityLinks";
 import { HomepageConsultation } from "../components/HomepageConsultation";
+import { HomepageFaq } from "../components/HomepageFaq";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { DesktopStickyCTA } from "../components/DesktopStickyCTA";
@@ -29,14 +29,14 @@ export default function HomePage() {
     <>
       <Helmet>
         <title>South Florida Listing Agent | Carlos Uzcategui</title>
-        <meta name="description" content="Sell your South Florida home with Carlos Uzcategui at United Realty Group. Strategic MLS positioning, buyer-agent negotiation, and contract protection. Request a private seller strategy review." />
+        <meta name="description" content="Request a private South Florida seller review with Carlos Uzcategui. Get a local price range, estimated sale proceeds, and a plan for when to sell." />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="South Florida Listing Agent | Carlos Uzcategui" />
-        <meta name="twitter:description" content="Sell your South Florida home with Carlos Uzcategui at United Realty Group. Strategic MLS positioning, buyer-agent negotiation, and contract protection. Request a private seller strategy review." />
+        <meta name="twitter:description" content="Request a private South Florida seller review with Carlos Uzcategui. Get a local price range, estimated sale proceeds, and a plan for when to sell." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
         <link rel="canonical" href="https://homesprofessional.com/" />
         <meta property="og:title" content="South Florida Listing Agent | Carlos Uzcategui" />
-        <meta property="og:description" content="Sell your South Florida home with Carlos Uzcategui at United Realty Group. Strategic MLS positioning, buyer-agent negotiation, and contract protection. Request a private seller strategy review." />
+        <meta property="og:description" content="Request a private South Florida seller review with Carlos Uzcategui. Get a local price range, estimated sale proceeds, and a plan for when to sell." />
         <meta property="og:url" content="https://homesprofessional.com/" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
@@ -48,21 +48,18 @@ export default function HomePage() {
         <Navbar />
         {/* Section A: Hero */}
         <Hero onAddressSubmit={handleHeroAddressSubmit} />
-        {/* Primary Live Bridge IDX Search Desk */}
-        <ListingsBrowser compact />
-        {/* Section B: Why Our Listing Approach */}
+        {/* Keep the seller story and intake together before the secondary journeys. */}
         <HomepageListingApproach />
-        {/* Section C: Proven Client Confidence */}
-        <Proof />
-        {/* Section D: Choose Your Property Objective */}
-        <HomepageObjectives />
-        {/* Section D2: City seller guides (internal links) */}
-        <HomepageCityLinks />
-        {/* Section E: Meet Carlos / Private Consultation */}
         <HomepageConsultation
           initialAddress={addressTransfer?.address ?? ""}
           addressTransfer={addressTransfer}
         />
+        <Proof />
+        <HomepageObjectives />
+        {/* Agent questions for search and AI answer engines; schema shares the array. */}
+        <HomepageFaq />
+        {/* Buyers can still jump here from the Search homes shortcut. */}
+        <ListingsBrowser compact />
         {/* Global Footer (Preserved untouched in Phase 1) */}
         <Footer />
         <MobileStickyCTA />

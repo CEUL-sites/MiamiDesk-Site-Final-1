@@ -39,7 +39,7 @@ That is the difference between simply being listed and being strategically intro
 
 ## The Distribution Advantage
 
-When a seller lists with Carlos Uzcategui, the property enters the world's largest local Realtor association's distribution infrastructure: 93,000 member agents, 200+ global portals publishing in 19 languages, 260+ U.S. MLSs syndicated via RPR, 437+ international agreements, 11 MLS data exchanges, and United Realty Group's 3,500+ agents across 19 Florida office locations.
+When a seller lists with Carlos Uzcategui, the property enters the distribution infrastructure of the world's largest local Realtor association (per its April 2026 merger announcement): 93,000 members, 200+ global portals publishing in 19 languages, 260+ U.S. MLSs syndicated via RPR, 437+ international agreements, 11 MLS data exchanges, and United Realty Group's 3,500+ agents across 19 Florida office locations.
 
 That exposure does not guarantee a result. It does create a structural advantage. In a market where inventory tightened and buyers were still closing, distribution can affect how many qualified agents and buyers become aware of the property, how the listing is positioned, and how much competitive pressure can be created during the launch period.
 
@@ -49,13 +49,13 @@ For high-value owners, this matters. Price is not created by a headline. Price i
 
 Carlos Uzcategui has been licensed in Florida since 2001 and brings 25 years of South Florida market experience to the seller side of the transaction. He is a Florida Licensed Realtor® SL705771, a Certified Luxury Home Marketing Specialist, a Certified Seller Representative, and an associate with United Realty Group.
 
-For sellers with Spain or LATAM buyer profiles, Carlos also works across a bilingual English-Spanish referral model. South Florida owners can benefit from coordination with affiliated Madrid agencies reaching buyers relocating or investing from Spain and LATAM. Spanish and LATAM property owners can evaluate Miami MLS exposure through a licensed U.S. principal-of-record structure, with local professional agencies supporting buyer-side representation, showings, negotiation, and buyer qualification.
+For listings with international buyer potential, including Spain and Latin America, Carlos also works across a bilingual English-Spanish referral model. South Florida owners can benefit from coordination with affiliated Madrid agencies reaching buyers relocating or investing from Spain and LATAM. Spanish and LATAM property owners can evaluate Miami MLS exposure through a licensed U.S. principal-of-record structure, with local professional agencies supporting buyer-side representation, showings, negotiation, and buyer qualification.
 
 The objective is not more noise. The objective is more qualified exposure, better positioning, and a clearer path to a signed listing strategy.
 
 ## Recommended Next Step
 
-If you are considering a sale in Miami-Dade, Broward, Palm Beach, or another South Florida market, request a Private Seller Strategy Review before deciding your price, timing, and launch plan.
+If you are considering a sale in Miami-Dade, Broward, Palm Beach, or another South Florida market, request a [Private Seller Strategy Review](/sell) or a [confidential home value review](/home-value) before deciding your price, timing, and launch plan.
 
 The review should answer four questions: what the current market signal means for your property type and location, which buyer profile is most likely to create competitive pressure, how the property should be positioned before it becomes public, and which listing terms, preparation steps, and distribution channels should be addressed before launch.
 

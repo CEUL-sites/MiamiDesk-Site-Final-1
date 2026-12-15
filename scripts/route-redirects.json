@@ -31,7 +31,7 @@
   },
   {
     "from": "/es/madrid",
-    "to": "/markets",
+    "to": "/es/spain-desk",
     "status": 301,
     "force": true
   },
@@ -49,25 +49,49 @@
   },
   {
     "from": "/madrid",
-    "to": "/markets",
+    "to": "/global-desk",
     "status": 301,
     "force": true
   },
   {
     "from": "/market/*",
-    "to": "/markets",
+    "to": "/market-data",
     "status": 301,
     "force": true
   },
   {
     "from": "/market",
-    "to": "/markets",
+    "to": "/market-data",
+    "status": 301,
+    "force": true
+  },
+  {
+    "from": "/markets",
+    "to": "/market-data",
+    "status": 301,
+    "force": true
+  },
+  {
+    "from": "/markets/*",
+    "to": "/market-data",
     "status": 301,
     "force": true
   },
   {
     "from": "/404.html",
     "to": "/",
+    "status": 301,
+    "force": true
+  },
+  {
+    "from": "/contact-us",
+    "to": "/contact",
+    "status": 301,
+    "force": true
+  },
+  {
+    "from": "/contact-us/",
+    "to": "/contact",
     "status": 301,
     "force": true
   },
@@ -1136,6 +1160,18 @@
   {
     "from": "/journal/seller-positioning-plantation-2026-october/",
     "to": "/journal/selling-plantation-home-2026",
+    "status": 301,
+    "force": true
+  },
+  {
+    "from": "/journal/latin-american-buyers-south-florida-2026",
+    "to": "/journal/international-buyers-south-florida-2026",
+    "status": 301,
+    "force": true
+  },
+  {
+    "from": "/journal/latin-american-buyers-south-florida-2026/",
+    "to": "/journal/international-buyers-south-florida-2026",
     "status": 301,
     "force": true
   }

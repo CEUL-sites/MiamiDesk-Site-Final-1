@@ -5,6 +5,29 @@ import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createRequire } from "node:module";
+import { handler as acknowledgeLead } from "../netlify/functions/lead-acknowledgment";
+
+test("seller forms skip acknowledgment requests from previously loaded pages", async () => {
+  const path = "/.netlify/functions/lead-acknowledgment";
+  for (const formName of ["seller-hero", "seller-intake", "seller-consultation"]) {
+    const event: Parameters<typeof acknowledgeLead>[0] = {
+      rawUrl: `https://homesprofessional.com${path}`,
+      rawQuery: "",
+      path,
+      httpMethod: "POST",
+      headers: { origin: "https://homesprofessional.com" },
+      multiValueHeaders: {},
+      queryStringParameters: null,
+      multiValueQueryStringParameters: null,
+      body: JSON.stringify({ formName, email: "internal-check@example.com" }),
+      isBase64Encoded: false,
+    };
+    const result = await acknowledgeLead(event, {} as Parameters<typeof acknowledgeLead>[1], () => {});
+    assert.ok(result);
+    assert.equal(result.statusCode, 200);
+    assert.deepEqual(JSON.parse(result.body ?? "{}"), { ok: true, skipped: "personal_follow_up" });
+  }
+});
 
 const temporary = mkdtempSync(join(tmpdir(), "hero-address-transfer-"));
 after(() => rmSync(temporary, { recursive: true, force: true }));
@@ -413,7 +436,7 @@ function setupBrowserGlobals() {
             ok: nextFetchStatus >= 200 && nextFetchStatus < 300,
             status: nextFetchStatus,
             text: async () => "ok",
-            json: async () => ({ success: true }),
+            json: async () => ({ success: true, accepted: true }),
           } as Response;
         },
         configurable: true,
@@ -436,7 +459,7 @@ test("Hero -> HomepageConsultation -> HeroSellerForm interactive address transfe
     h.findAll((n) => (n.type === "input" || n.type === "select") && n.props.name === name, getConsultationForm())[0];
   const getAlerts = (scope?: VNode) => h.findAll((n) => n.props?.role === "alert", scope);
 
-  // ── Case 5: Blank hero submission produces useful validation; separate seller CTA opens empty consultation normally
+  // ── Case 5: Blank hero submission produces useful validation; seller review CTA focuses the inline address without submitting
   h.act(() => {
     getHeroInput().props.onChange({ target: { value: "   " } });
   });
@@ -452,20 +475,15 @@ test("Hero -> HomepageConsultation -> HeroSellerForm interactive address transfe
   assert.equal(getConsultationInput("propertyAddress").props.value, "", "blank hero submit must not alter consultation address");
   assert.equal(env.dataLayer.length, 0, "blank hero submit must not emit microconversion events");
 
-  // Separate seller CTA ("Request a Private Seller Strategy") opens empty consultation normally
-  const requestStrategyCta = h.findAll(
-    (n) => n.type === "a" && h.textOf(n).includes("Request a Private Seller Strategy"),
+  // The seller CTA is the hero form's own submit button: one step from address to intake.
+  const sellerReviewSubmit = h.findAll(
+    (n) => n.type === "button" && n.props.type === "submit" && h.textOf(n).includes("Start My Seller Review"),
+    getHeroForm(),
   )[0];
-  assert.ok(requestStrategyCta, "Request a Private Seller Strategy link must exist");
-  h.act(() => {
-    requestStrategyCta.props.onClick({ preventDefault() {} });
-  });
-  assert.equal(getConsultationInput("propertyAddress").props.value, "", "separate CTA keeps consultation empty");
-  assert.equal(getAlerts(getConsultationForm()).length, 0, "separate CTA does not trigger consultation error");
-  assert.equal(h.domElements.get("id:list-here")?.scrolledIntoView, true, "separate CTA scrolls to #list-here");
-  assert.equal(h.getActiveFocusedNode()?.name, "propertyAddress", "separate CTA focuses consultation propertyAddress");
+  assert.ok(sellerReviewSubmit, "Start My Seller Review must submit the hero address form");
+  assert.equal(getHeroForm().props.action, "#list-here", "keep the no-JavaScript consultation destination");
 
-  // ── Case 1: Enter sample address in hero; activate Continue With My Property -> consultation shows exact trimmed address
+  // ── Case 1: Enter sample address in hero; activate Continue -> consultation shows exact trimmed address
   h.act(() => {
     getHeroInput().props.onChange({ target: { value: "  15951 SW 41 St, Weston, FL  " } });
   });
@@ -639,6 +657,8 @@ test("Hero -> HomepageConsultation -> HeroSellerForm interactive address transfe
     "address survives network failure",
   );
 
+  assert.equal(env.dataLayer.some(e => e.event === "generate_lead"), false);
+
   // Retry with 200 OK
   env.fetchCalls.length = 0;
   env.setNextFetchStatus(200);
@@ -669,7 +689,7 @@ test("Hero -> HomepageConsultation -> HeroSellerForm interactive address transfe
   assert.equal(notifyPayload.sourcePage, "homepage-consultation-en");
 
   const ackCall = env.fetchCalls.find((c) => c.url === "/.netlify/functions/lead-acknowledgment");
-  assert.ok(ackCall, "must POST to /.netlify/functions/lead-acknowledgment");
+  assert.equal(ackCall, undefined, "a seller consultation is followed up personally");
 
   // Verify success state rendered with Net Sheet download
   const fullText = h.textOf(

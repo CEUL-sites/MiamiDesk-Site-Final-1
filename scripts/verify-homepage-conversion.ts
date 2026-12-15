@@ -7,6 +7,8 @@ import {
   validateHeroSellerStepOne,
 } from "../src/components/heroSellerFormModel";
 import * as heroSellerFormModel from "../src/components/heroSellerFormModel";
+import { HOMEPAGE_FAQS, homepageFaqSchema } from "../src/components/HomepageFaq";
+import { SELLER_FAQS } from "../src/components/FAQ";
 
 const validStepOne = {
   propertyAddress: "15951 SW 41 St, Weston, FL",
@@ -128,26 +130,29 @@ const [
   readFile("src/data/figures.json", "utf8"),
 ]);
 
-assert.match(hero, /Your property, placed inside/);
-assert.match(hero, /the world's largest local REALTOR® association\./);
 assert.match(hero, /Start with your property address/);
-assert.match(hero, /Enter your South Florida property address/);
-assert.match(hero, /Continue With My Property/);
-assert.match(hero, /Next: share your contact details\. Our team reviews your property and contacts you to arrange a private strategy call\./);
-assert.match(hero, /Licensed since 2001 · CLHMS · United Realty Group · English \/ Español/);
+assert.match(hero, /HERO_ADDRESS_PLACEHOLDER = "Property address"/);
 assert.doesNotMatch(hero, /inputEl\.value\s*=/);
+assert.match(hero, /Know what you could <em>keep when you sell\.<\/em>/);
+assert.match(hero, /Start My Seller Review/);
+assert.doesNotMatch(hero, /<HomeHeroMotion \/>/);
+assert.match(hero, /aria-label="Miami and South Florida REALTORS® network figures"/, "the distribution figures stay visible in the hero, not folded away");
+assert.doesNotMatch(hero, /<summary>Listing network and reach<\/summary>/);
+assert.match(hero, /<summary>Ask the Miami Desk AI assistant<\/summary>/);
+assert.doesNotMatch(hero, /seller-hero-stats/);
+assert.match(hero, /<HeroVideoBackdrop name="markets"/, "the homepage hero carries the background clip moved from the retired /markets page");
+assert.ok(hero.indexOf("Start My Seller Review") < hero.indexOf('aria-label="Miami and South Florida REALTORS® network figures"'));
+assert.match(hero, /<button type="submit">Start My Seller Review/, "the primary CTA submits the address in one step");
+assert.match(hero, /trackContact\("whatsapp", "hero"\)/, "the hero direct line is tracked as a contact");
 assert.doesNotMatch(hero, /Tilt3D/);
 assert.match(hero, /Licensed Since 2001/i);
-assert.match(hero, /MLS ecosystem 90,000\+ South Florida agents work from daily/);
-assert.match(hero, /seller-hero-stats/, "hero figures render as a scannable stat strip, not a paragraph");
-assert.match(hero, /Twenty-five years of Florida practice\. Our team leads your marketing strategy and negotiations\./);
-assert.match(hero, /HeroVideoBackdrop name="home"/, "the homepage hero uses the deferred video backdrop");
+assert.match(hero, /Cooperating agents can discover eligible listings/);
+assert.doesNotMatch(hero, /agents work from (?:this MLS )?daily/);
 assert.match(hero, /Sources: Miami and South Florida REALTORS®/, "hero figures carry a displayed source line");
-assert.match(hero, /Request a Private Seller Strategy/);
-assert.match(hero, /Explore Our Listing Approach/);
 assert.doesNotMatch(hero, /HeroPropertyAnimation/);
-assert.doesNotMatch(hero, /autoPlay/);
-assert.match(hero, /href="#list-here"/, "the hero CTA navigates to the consultation intake");
+assert.doesNotMatch(hero, /autoPlay/, "motion stays isolated in the homepage media component");
+assert.match(hero, /<HomeFlagshipFilm \/>/);
+assert.match(hero, /getElementById\("list-here"\)/, "the hero CTA hands the address to the consultation intake");
 assert.match(consultation, /id="list-here"/, "the consultation section provides the stable list-here anchor");
 assert.match(consultation, /<HeroSellerForm[\s\S]*compact[\s\S]*progressiveDesktop[\s\S]*consultation/);
 assert.equal((hero.match(/<motion\.h1|<h1/g) ?? []).length, 1, "the homepage hero must render one H1");
@@ -173,7 +178,7 @@ assert.match(heroAnimation, /fetchPriority="high"/);
 assert.match(authority, /REALTOR® · FL SL705771/);
 assert.match(authority, /CLHMS Luxury Specialist/);
 assert.match(authority, /Verified Realtor\.com® reviews/);
-assert.match(execution, /What Carlos Does After the Listing Goes Live/);
+assert.match(execution, /What Our Team Does After the Listing Goes Live/);
 for (const [label, copy] of [
   ["POSITION", "Price strategy, presentation, buyer profile, property narrative and launch timing."],
   ["ACTIVATE", "Identify and reach agents working with relevant buyers by location, property type and price range."],
@@ -200,9 +205,10 @@ assert.match(consultation, /Meet Carlos · Private Consultation/);
 const sectionOrder = [
   "<Hero",
   "<HomepageListingApproach />",
+  "<HomepageConsultation",
   "<Proof />",
   "<HomepageObjectives />",
-  "<HomepageConsultation",
+  "<ListingsBrowser compact />",
   "<Footer />",
 ];
 for (let index = 1; index < sectionOrder.length; index += 1) {
@@ -214,7 +220,7 @@ for (let index = 1; index < sectionOrder.length; index += 1) {
 assert.match(home, /<title>South Florida Listing Agent \| Carlos Uzcategui<\/title>/);
 assert.match(
   home,
-  /Sell your South Florida home with Carlos Uzcategui at United Realty Group. Strategic MLS positioning, buyer-agent negotiation, and contract protection. Request a private seller strategy review\./,
+  /Request a private South Florida seller review with Carlos Uzcategui\. Get a local price range, estimated sale proceeds, and a plan for when to sell\./,
 );
 assert.match(form, /Private Property Strategy/);
 assert.match(form, /Estrategia Privada de la Propiedad/);
@@ -247,8 +253,12 @@ assert.match(about, /Your strategy is personal\. The infrastructure behind it is
 assert.match(about, /urg-weston-office\.webp/);
 assert.match(about, /urg-logo-original\.webp/);
 assert.match(about, /brightness-0 invert/);
-assert.match(form, /notifyLeadDirect\(/);
-assert.match(form, /\/\.netlify\/functions\/lead-acknowledgment/);
+assert.match(form, /submitWithBackup\(/, "seller hero must send the backup independently of the Netlify Forms POST");
+assert.doesNotMatch(
+  form,
+  /\/\.netlify\/functions\/lead-acknowledgment/,
+  "seller hero uses personal follow-up instead of automated lead-acknowledgment",
+);
 assert.match(form, /status === "success"/);
 assert.match(cookie, /cookie-consent-dialog/);
 assert.match(indexCss, /@media \(min-width: 48rem\)[\s\S]*\.cookie-consent-dialog[\s\S]*left: 1\.5rem;[\s\S]*right: auto;/);
@@ -297,5 +307,26 @@ assert.doesNotMatch(
   /rootMargin: "-\d+%/,
   "the guard band must not be expressed as a viewport percentage",
 );
+
+// Homepage FAQ: the questions answer engines quote about the agent. The schema
+// must be built from the visible array, must not repeat /sell's questions, and
+// every answer that quotes a figure must carry its source inline.
+{
+  const homeSource = await readFile("src/pages/HomePage.tsx", "utf8");
+  assert.match(homeSource, /<HomepageFaq \/>/, "HomePage must render the homepage FAQ");
+  assert.equal(homepageFaqSchema.mainEntity.length, HOMEPAGE_FAQS.length, "FAQPage schema must mirror the visible FAQ");
+  homepageFaqSchema.mainEntity.forEach((entry, i) => {
+    assert.equal(entry.name, HOMEPAGE_FAQS[i].q);
+    assert.equal(entry.acceptedAnswer.text, HOMEPAGE_FAQS[i].a);
+  });
+  const sellQuestions = new Set(SELLER_FAQS.map((f) => f.q));
+  for (const { q, a } of HOMEPAGE_FAQS) {
+    assert.ok(!sellQuestions.has(q), `Homepage FAQ duplicates a /sell question: ${q}`);
+    assert.doesNotMatch(a, /\$\s?69|69 ?billion|!|\bbest\b|\bbroker\b|within 24 hours|same day/i, `Homepage FAQ answer breaks a compliance rule: ${q}`);
+    if (/\d{2,}/.test(a.replace(/SL705771|2001|2026|2025|\d{3}[- ]\d{3}[- ]\d{4}|15951|33331|#700|41 St/g, ""))) {
+      assert.match(a, /\(sources?: /, `Homepage FAQ answer quotes a figure without a source: ${q}`);
+    }
+  }
+}
 
 console.log("homepage conversion contract verified");

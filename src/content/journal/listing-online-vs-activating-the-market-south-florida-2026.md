@@ -46,7 +46,7 @@ A seller should not stop at *"What is my home worth?"* That question has an inco
 
 1. **Who will actually see it?** Not how many portals it appears on — how many *qualified* buyers and buyer agents will become aware of it during the launch window.
 2. **How will it be positioned?** What is the one-sentence reason a buyer agent presents this property before the next alternative on the same street?
-3. **Which buyers and agents will be activated?** Local move-up buyers, relocation buyers, Latin American and Spanish capital, the agent already tracking inventory for a waiting client — each requires a different channel.
+3. **Which buyers and agents will be activated?** Local move-up buyers, relocation buyers, international buyers, the agent already tracking inventory for a waiting client — each requires a different channel.
 4. **What market data supports the price?** Active competition, sold comparables, pending sales, and expired listings — the four data sets that separate a defensible price from a hopeful one.
 5. **What is your next move after the sale?** Downsizing, relocating, a 1031 exchange, or porting a homestead benefit — the after-plan should shape the timing and terms, not be improvised at the closing table.
 
@@ -54,9 +54,9 @@ A seller who can answer those five questions enters the market with leverage. A 
 
 ## The Distribution Carlos Activates
 
-When a property is listed with Carlos Uzcategui, it does not simply appear online. It is positioned through the distribution infrastructure of the **Miami and South Florida REALTORS®** — the world's largest local REALTOR® association, with roughly **93,000 member agents**, **200+ global property portals** publishing in **19 languages**, **437+ international cooperation agreements**, and syndication across **260+ U.S. MLSs** through **11 MLS data exchanges**.
+When a property is listed with Carlos Uzcategui, it does not simply appear online. It is positioned through the distribution infrastructure of the **Miami and South Florida REALTORS®** — the world's largest local REALTOR® association (per its April 2026 merger announcement), with roughly **93,000 members**, **200+ global property portals** publishing in **19 languages**, **437+ international cooperation agreements**, and syndication across **260+ U.S. MLSs** through **11 MLS data exchanges**.
 
-It is also carried by **United Realty Group**, a Florida brokerage with **3,500+ agents across 19 Florida office locations**. For owners with Spanish or Latin American buyer profiles, Carlos coordinates a bilingual cross-border referral model that reaches buyers relocating or investing into South Florida.
+It is also carried by **United Realty Group**, a Florida brokerage with **3,500+ agents across 19 Florida office locations**. For listings with international buyer potential, including Spain and Latin America, Carlos coordinates a bilingual cross-border referral model that reaches buyers relocating or investing into South Florida.
 
 None of this guarantees a result — no honest agent can promise a price or a timeline. What it creates is a *structural advantage*: more qualified exposure, clearer positioning, and a better chance of putting competitive pressure on the property at the right moment.
 
@@ -64,11 +64,11 @@ None of this guarantees a result — no honest agent can promise a price or a ti
 
 The owners with the most to gain from disciplined distribution are often those who have held South Florida property for years and are now considering downsizing or relocating. Their equity is real, but it is not realized until the sale closes — and the gap between a passively listed price and an actively positioned one is frequently the difference between funding the next chapter comfortably and settling for less.
 
-Before deciding what your home is worth, it is worth understanding what its distribution strategy could be. Run the numbers on what you would actually keep with the [South Florida Seller's Net Sheet](/south-florida-sellers-net-sheet-2026.pdf?utm_source=journal&utm_medium=post&utm_campaign=listing-vs-activating&funnel_stage=consideration), then see where your property sits in today's market with a [confidential home value review](/home-value?utm_source=journal&utm_medium=post&utm_campaign=listing-vs-activating&funnel_stage=consideration).
+Before deciding what your home is worth, it is worth understanding what its distribution strategy could be. Run the numbers on what you would actually keep with the [South Florida Seller's Net Sheet](/south-florida-sellers-net-sheet-2026.pdf), then see where your property sits in today's market with a [confidential home value review](/home-value).
 
 ## Your Next Step
 
-If you are weighing a sale in Miami-Dade, Broward, or Palm Beach, the right starting point is a [Private Seller Strategy Review](/sell?utm_source=journal&utm_medium=post&utm_campaign=listing-vs-activating&funnel_stage=consideration). It is a confidential conversation about positioning, pricing, timing, and distribution — before your listing becomes public and the first impression is set. You can also [request a strategy review directly](/contact?utm_source=journal&utm_medium=post&utm_campaign=listing-vs-activating&funnel_stage=consideration).
+If you are weighing a sale in Miami-Dade, Broward, or Palm Beach, the right starting point is a [Private Seller Strategy Review](/sell). It is a confidential conversation about positioning, pricing, timing, and distribution — before your listing becomes public and the first impression is set. You can also [request a strategy review directly](/contact).
 
 Carlos Uzcategui has been a Florida Licensed Realtor® since 2001, with 25 years of South Florida experience, a Certified Luxury Home Marketing Specialist designation, and a seat at United Realty Group. He reviews every seller request personally.
 

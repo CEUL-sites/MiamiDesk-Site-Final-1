@@ -15,6 +15,12 @@ assert.match(source, /Miami Global Desk · International Listing Activation/);
 assert.doesNotMatch(source, /Miami Global Listing Desk|Global Desk Miami|Miami Desk|International Desk/, "use the approved Miami Global Desk service name");
 assert.match(source, /Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity/);
 
+// Outreach deep links (?lang=es, ?desk=cooperation) must keep working: Spanish
+// agencies are sent straight to the Spanish intake by email and WhatsApp.
+assert.match(source, /params\.get\("lang"\)/);
+assert.match(source, /params\.get\("desk"\)/);
+assert.match(source, /id="listing-request"/);
+
 // The redesigned proof strip intentionally keeps only the three verified signals
 // that can be understood at a glance.
 for (const figure of ["93,000", "World’s largest", "437+", "May 11, 2026"]) {

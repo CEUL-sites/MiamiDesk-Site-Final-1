@@ -12,7 +12,8 @@ import { SellerNetCalculator } from "../../components/SellerNetCalculator";
 import { NeighborhoodMarketStats } from "../../components/NeighborhoodMarketStats";
 import { FaqAccordion } from "../../components/FaqAccordion";
 import { CONTACT, LEAD_MAGNETS } from "../../constants";
-import { AGGREGATE_RATING } from "../../data/reviews";
+import { HeroTitle } from "../../components/HeroTitle";
+import { ASSOCIATION_RANK_NOTE } from "../../data/figures";
 
 // Spanish equivalent of src/pages/SellCoralGablesPage.tsx — same claims,
 // market figures (src/data/cityMarketStats.ts), and compliance ceiling,
@@ -40,7 +41,7 @@ const CORAL_GABLES_FAQS_ES = [
     // TODO: native Madrid editor review
     q: "¿Quién compra en Coral Gables?",
     // TODO: native Madrid editor review
-    a: "Coral Gables atrae un perfil de comprador sofisticado: ejecutivos nacionales que se reubican en Miami, familias latinoamericanas de alto patrimonio que se establecen de forma permanente o buscan una segunda residencia, compradores europeos que diversifican hacia bienes raíces en Estados Unidos, y compradores atraídos por la arquitectura mediterránea, la posibilidad de caminar y la cercanía a Brickell y Downtown. La red de referidos internacionales de Carlos llega directamente a estos segmentos.",
+    a: "Coral Gables atrae un perfil de comprador sofisticado: ejecutivos nacionales que se reubican en Miami, compradores de otros estados y del extranjero que se establecen de forma permanente o buscan una segunda residencia, y compradores atraídos por la arquitectura mediterránea, la posibilidad de caminar y la cercanía a Brickell y Downtown. La red de referidos internacionales de Carlos llega directamente a estos segmentos.",
   },
   {
     // TODO: native Madrid editor review
@@ -79,15 +80,15 @@ export default function EsVenderCoralGablesPage() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/es/vender-coral-gables" />
         {/* TODO: native Madrid editor review */}
-        <meta property="og:title" content="Vender su Casa en Coral Gables | Posicionamiento Profesional en el MLS | Carlos Uzcategui" />
+        <meta property="og:title" content="Vender su Casa en Coral Gables | Carlos Uzcategui" />
         {/* TODO: native Madrid editor review */}
-        <meta property="og:description" content="Representación profesional de vendedores de lujo en Coral Gables, FL — activación en el MLS, red de compradores internacionales y distribución a través del MLS de Miami. Revisión de estrategia gratuita y confidencial." />
+        <meta property="og:description" content="Representación de vendedores de lujo en Coral Gables, FL: activación en el MLS, red de compradores internacionales. Revisión gratuita y confidencial." />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         {/* TODO: native Madrid editor review */}
         <meta name="twitter:title" content="Vender su Casa en Coral Gables | Carlos Uzcategui, FL SL705771" />
         {/* TODO: native Madrid editor review */}
-        <meta name="twitter:description" content="Posicionamiento profesional en el MLS y activación de compradores internacionales para vendedores en Coral Gables, FL. Revisión de estrategia gratuita — sin compromiso de listado." />
+        <meta name="twitter:description" content="Posicionamiento en el MLS y activación de compradores internacionales para vendedores en Coral Gables, FL. Revisión gratuita, sin compromiso de listado." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
         <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/sell-coral-gables" />
         <link rel="alternate" hrefLang="en" href="https://homesprofessional.com/sell-coral-gables" />
@@ -103,42 +104,13 @@ export default function EsVenderCoralGablesPage() {
             "acceptedAnswer": { "@type": "Answer", "text": faq.a }
           }))
         }} />
-      <JsonLd id="es-vender-coral-gables-agent" data={{
-          "@context": "https://schema.org",
-          "@type": "RealEstateAgent",
-          "name": "Carlos Uzcategui — Coral Gables FL Listing Agent",
-          "url": "https://homesprofessional.com/es/vender-coral-gables",
-          "areaServed": {
-            "@type": "City",
-            "name": "Coral Gables",
-            "addressRegion": "FL",
-            "postalCode": "33134",
-            "addressCountry": "US"
-          },
-          "telephone": CONTACT.phoneUS,
-          "email": CONTACT.email,
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "15951 SW 41 St #700",
-            "addressLocality": "Weston",
-            "addressRegion": "FL",
-            "postalCode": "33331",
-            "addressCountry": "US"
-          },
-          "memberOf": { "@type": "Organization", "name": "United Realty Group" },
-          "aggregateRating": AGGREGATE_RATING
-        }} />
       <JsonLd id="es-vender-coral-gables-service" data={{
           "@context": "https://schema.org",
           "@type": "Service",
           "name": "Representación de vendedores y listado MLS — Coral Gables, FL",
           "serviceType": "Real estate listing and seller representation",
           "areaServed": { "@type": "City", "name": "Coral Gables", "addressRegion": "FL", "addressCountry": "US" },
-          "provider": {
-            "@type": "RealEstateAgent",
-            "name": "Carlos Uzcategui",
-            "url": "https://homesprofessional.com/es/vender-coral-gables"
-          },
+          "provider": { "@id": "https://homesprofessional.com/#agent" },
           "url": "https://homesprofessional.com/es/vender-coral-gables"
         }} />
       <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-20 lg:pb-0">
@@ -154,20 +126,20 @@ export default function EsVenderCoralGablesPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-navy-deep/30 to-navy-deep/80 pointer-events-none" />
           <div className="relative">
             {/* TODO: native Madrid editor review */}
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">Coral Gables, FL · Asesoría de Lujo para Vendedores</p>
-            <h1
-              className="mx-auto mt-6 max-w-4xl font-serif leading-tight text-white"
-              style={{ fontSize: "clamp(1.9rem, 5.5vw, 3.2rem)" }}
-            >
-              {/* TODO: native Madrid editor review */}
-              Venda su propiedad en Coral Gables con el alcance<br />
-              <em className="italic text-gold">de la asociación local de REALTORS® más grande del mundo.</em>
-            </h1>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Coral Gables, FL · Asesoría de Lujo para Vendedores</p>
+            {/* TODO: native Madrid editor review */}
+            <HeroTitle
+              lead="Venda su propiedad en Coral Gables con el alcance"
+              payoff="de la asociación local de REALTORS® más grande del mundo."
+              note={ASSOCIATION_RANK_NOTE.es}
+              keep={["Coral Gables"]}
+              tailWords={{ payoff: 5 }}
+            />
             <p className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/60">
               {/* TODO: native Madrid editor review */}
               El grupo de compradores de lujo de Coral Gables es internacional por naturaleza. La arquitectura
               mediterránea, Miracle Mile y la cercanía con Brickell generan una demanda constante — desde ejecutivos
-              nacionales hasta familias latinoamericanas de alto patrimonio e inversionistas europeos. Venda con el
+              nacionales hasta compradores de otros estados y del extranjero. Venda con el
               alcance que corresponde a ese público.
             </p>
             <ul className="mx-auto mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2.5">
@@ -187,12 +159,12 @@ export default function EsVenderCoralGablesPage() {
             </ul>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <a href="#contact" className="group inline-flex items-center gap-2 bg-gold px-8 py-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-navy-deep transition-opacity hover:opacity-90">
+              <a href="#contact" className="group inline-flex items-center gap-2 bg-gold px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90">
                 {/* TODO: native Madrid editor review */}
                 Ver el Valor de Mi Casa en Coral Gables
                 <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
               </a>
-              <a href={CONTACT.whatsappUS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-white/20 px-8 py-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white/70 transition-colors hover:border-white/40 hover:text-white">
+              <a href={CONTACT.whatsappUSEs} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-white/20 px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white">
                 <MessageSquare size={14} />
                 {/* TODO: native Madrid editor review */}
                 WhatsApp a Carlos
@@ -208,7 +180,7 @@ export default function EsVenderCoralGablesPage() {
                 ))}
               </span>
               {/* TODO: native Madrid editor review */}
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/70">
+              <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
                 5.0 · Gratis y confidencial · Sin compromiso de listado · Respuesta personal de Carlos
               </span>
             </div>
@@ -216,18 +188,18 @@ export default function EsVenderCoralGablesPage() {
             <blockquote className="mx-auto mt-5 max-w-md border-l-2 border-gold/30 pl-4 text-left">
               {/* TODO: native Madrid editor review */}
               <p className="font-sans text-sm italic leading-relaxed text-white/55">"La estrategia de precios que Carlos recomendó fue exactamente la correcta para nuestra casa en Coral Gables. Conocía el perfil de comprador de nuestra calle mejor que nosotros mismos."</p>
-              <footer className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gold/50">— Alejandro G., Coral Gables, FL</footer>
+              <footer className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold/50">— Alejandro G., Coral Gables, FL</footer>
             </blockquote>
 
             <div className="mt-5 flex items-center justify-center gap-2">
-              <a href={LEAD_MAGNETS.sellerNetSheet.url} download className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-gold/70 underline-offset-2 hover:text-gold hover:underline">
+              <a href={LEAD_MAGNETS.sellerNetSheet.url} download className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold/70 underline-offset-2 hover:text-gold hover:underline">
                 <Download size={11} />
                 {/* TODO: native Madrid editor review */}
                 O descargue la Hoja de Ganancias del Vendedor 2026
               </a>
             </div>
             {/* TODO: native Madrid editor review */}
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-white/70">
+            <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
               United Realty Group · CLHMS · Especialista Certificado en Mercadeo de Vivienda de Lujo · FL SL705771 · 25 Años Licenciado en Florida
             </p>
 
@@ -235,7 +207,7 @@ export default function EsVenderCoralGablesPage() {
             <div className="mx-auto mt-8 flex max-w-md flex-wrap items-start justify-center gap-x-6 gap-y-3 border-y border-white/10 py-4 sm:max-w-3xl sm:gap-x-10" role="list" aria-label="Alcance de la red de distribución">
               {[
                 // TODO: native Madrid editor review
-                { value: "93.000", label: "Agentes miembros" },
+                { value: "93.000", label: "Miembros de la asociación" },
                 { value: "200+", label: "Portales globales" },
                 { value: "19", label: "Idiomas" },
                 { value: "437+", label: "Acuerdos internacionales" },
@@ -243,7 +215,7 @@ export default function EsVenderCoralGablesPage() {
               ].map((f) => (
                 <div key={f.label} role="listitem" className="min-w-[5rem] text-center">
                   <div className="font-serif text-xl leading-none text-gold md:text-2xl">{f.value}</div>
-                  <div className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/70 md:text-[10px]">{f.label}</div>
+                  <div className="mt-1.5 font-mono text-xs uppercase tracking-[0.14em] text-white/70 md:text-xs">{f.label}</div>
                 </div>
               ))}
             </div>
@@ -254,7 +226,7 @@ export default function EsVenderCoralGablesPage() {
         <section className="bg-ivory py-14 md:py-20">
           <div className="mx-auto max-w-5xl px-6">
             {/* TODO: native Madrid editor review */}
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">El Mercado de Coral Gables</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">El Mercado de Coral Gables</p>
             <h2 className="mt-5 max-w-3xl font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
               {/* TODO: native Madrid editor review */}
               El mercado de lujo con la arquitectura más distinguida de Miami-Dade.
@@ -271,13 +243,13 @@ export default function EsVenderCoralGablesPage() {
               {[
                 // TODO: native Madrid editor review
                 { label: "Arquitectura", value: "Estilo Mediterráneo", sub: "Preservación del carácter histórico + renovaciones modernas" },
-                { label: "Perfil de Comprador", value: "Ejecutivo e Internacional", sub: "Grupo de compradores nacionales + LATAM + europeos" },
+                { label: "Perfil de Comprador", value: "Ejecutivo e Internacional", sub: "Compradores locales, de otros estados e internacionales" },
                 { label: "Ubicación", value: "Cercano a Brickell", sub: "Minutos del centro financiero de Miami + campus de la UM" },
               ].map((stat) => (
                 <div key={stat.label} className="bg-white p-7">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">{stat.label}</p>
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{stat.label}</p>
                   <p className="mt-3 font-serif text-2xl text-navy-deep">{stat.value}</p>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/50">{stat.sub}</p>
+                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/70">{stat.sub}</p>
                 </div>
               ))}
             </div>
@@ -290,7 +262,7 @@ export default function EsVenderCoralGablesPage() {
             <div className="grid gap-12 md:grid-cols-2 md:items-center">
               <div>
                 {/* TODO: native Madrid editor review */}
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">Estrategia de Listado de Lujo</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Estrategia de Listado de Lujo</p>
                 <h2 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">
                   {/* TODO: native Madrid editor review */}
                   Los listados en Coral Gables requieren<br />
@@ -308,11 +280,11 @@ export default function EsVenderCoralGablesPage() {
                   // TODO: native Madrid editor review
                   { label: "Precio", text: "CMA elaborado con datos actuales del MLS de Miami — comparables vendidos, competencia activa, listados vencidos, días en el mercado por rango de precio" },
                   { label: "Presentación", text: "Orientación de fotografía profesional, narrativa del MLS y paquete de documentación para agentes compradores" },
-                  { label: "Distribución", text: "Activación en el MLS de Miami → 93.000 agentes → distribución elegible → 200+ portales globales en 19 idiomas" },
-                  { label: "Canal de compradores", text: "Canales directos de compradores LATAM y europeos mediante la red de referidos internacionales y asociaciones socias en 75+ países" },
+                  { label: "Distribución", text: "Distribución profesional en Sur de Florida → ecosistema de Miami and South Florida REALTORS® (93.000 miembros) → distribución elegible → 200+ portales globales en 19 idiomas" },
+                  { label: "Canal de compradores", text: "Red de referidos internacionales y asociaciones socias en 75+ países, con representación bilingüe en inglés y español" },
                 ].map((step) => (
                   <div key={step.label} className="flex gap-6 bg-navy p-6">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold/70 w-28 flex-shrink-0 pt-0.5">{step.label}</span>
+                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold w-28 flex-shrink-0 pt-0.5">{step.label}</span>
                     <p className="font-sans text-sm text-white/65">{step.text}</p>
                   </div>
                 ))}
@@ -326,7 +298,7 @@ export default function EsVenderCoralGablesPage() {
           <div className="mx-auto max-w-4xl px-6">
             <div className="mb-12 text-center">
               {/* TODO: native Madrid editor review */}
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">Preguntas de Vendedores en Coral Gables</p>
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Preguntas de Vendedores en Coral Gables</p>
               {/* TODO: native Madrid editor review */}
               <h2 className="mt-4 font-serif text-4xl leading-tight text-white lg:text-5xl">
                 Preguntas frecuentes.
@@ -336,7 +308,7 @@ export default function EsVenderCoralGablesPage() {
           </div>
         </section>
 
-        {/* Market snapshot — MIAMI REALTORS® Q2 2026 city report (src/data/cityMarketStats.ts) */}
+        {/* Market snapshot — MIAMI REALTORS® Q3 2026 city report (src/data/cityMarketStats.ts) */}
         <NeighborhoodMarketStats city="Coral Gables" />
 
         <SellerNetCalculator sourcePage="es-vender-coral-gables" lang="es" />
@@ -347,31 +319,31 @@ export default function EsVenderCoralGablesPage() {
             {/* TODO: native Madrid editor review */}
             <h2 className="font-serif text-3xl text-navy-deep">¿Listo para posicionar su propiedad en Coral Gables?</h2>
             {/* TODO: native Madrid editor review */}
-            <p className="mt-4 font-sans text-sm leading-relaxed text-navy-deep/70">
+            <p className="mt-4 font-sans text-sm leading-relaxed text-navy-deep">
               No se requiere compromiso de listado. Nuestro equipo revisa cada solicitud.
             </p>
             <div className="mx-auto mt-8 max-w-xl">
-              <HeroSellerForm lang="es" progressiveDesktop defaultMarket={1} sourcePage="es-vender-coral-gables" />
+              <HeroSellerForm lang="es" progressiveDesktop captionOnLight defaultMarket={1} sourcePage="es-vender-coral-gables" />
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
-              <a href={CONTACT.whatsappUS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5">
+              <a href={CONTACT.whatsappUSEs} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5">
                 <MessageSquare size={14} />
                 {/* TODO: native Madrid editor review */}
                 WhatsApp EE.UU.
               </a>
-              <a href={CONTACT.whatsappSpain} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5">
+              <a href={CONTACT.whatsappSpain} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5">
                 <MessageSquare size={14} />
                 {/* TODO: native Madrid editor review */}
                 WhatsApp España
               </a>
             </div>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[0.18em] text-navy-deep/50">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep">
               <div className="flex items-center gap-2">
-                <BadgeCheck size={14} className="text-navy-deep/50" />
+                <BadgeCheck size={14} className="text-navy-deep/70" />
                 {/* TODO: native Madrid editor review */}
                 <span>Confidencial · Profesionales con Licencia · Igualdad de Acceso a la Vivienda</span>
               </div>
-              <a href={`mailto:${CONTACT.email}`} className="text-navy-deep/60 underline hover:text-navy-deep">
+              <a href={`mailto:${CONTACT.email}`} className="text-navy-deep underline hover:text-navy-deep">
                 {CONTACT.email}
               </a>
             </div>

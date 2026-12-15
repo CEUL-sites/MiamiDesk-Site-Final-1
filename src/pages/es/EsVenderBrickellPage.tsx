@@ -12,7 +12,8 @@ import { SellerNetCalculator } from "../../components/SellerNetCalculator";
 import { NeighborhoodMarketStats } from "../../components/NeighborhoodMarketStats";
 import { FaqAccordion } from "../../components/FaqAccordion";
 import { CONTACT, LEAD_MAGNETS } from "../../constants";
-import { AGGREGATE_RATING } from "../../data/reviews";
+import { HeroTitle } from "../../components/HeroTitle";
+import { ASSOCIATION_RANK_NOTE } from "../../data/figures";
 
 // Spanish equivalent of src/pages/SellBrickellPage.tsx — same claims, market
 // figures (src/data/cityMarketStats.ts, aliased "Brickell" → "Miami"), and
@@ -33,7 +34,7 @@ const BRICKELL_FAQS_ES = [
     // TODO: native Madrid editor review
     q: "¿Son los condominios de Brickell atractivos para inversionistas internacionales?",
     // TODO: native Madrid editor review
-    a: "Sí — Brickell ha sido uno de los destinos más constantes para el capital institucional latinoamericano, europeo y norteamericano en el Sur de Florida. Su ubicación en el distrito financiero, su núcleo urbano transitable a pie y la cercanía a Miami Beach y al aeropuerto convierten a Brickell en un destino principal para inversionistas que buscan exposición inmobiliaria en Estados Unidos dentro de un mercado urbano reconocido a nivel mundial.",
+    a: "Sí — Brickell atrae capital nacional e internacional. Su ubicación en el distrito financiero, su núcleo urbano transitable a pie y la cercanía a Miami Beach y al aeropuerto convierten a Brickell en un destino principal para inversionistas que buscan exposición inmobiliaria en Estados Unidos dentro de un mercado urbano reconocido a nivel mundial.",
   },
   {
     // TODO: native Madrid editor review
@@ -78,15 +79,15 @@ export default function EsVenderBrickellPage() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/es/vender-brickell" />
         {/* TODO: native Madrid editor review */}
-        <meta property="og:title" content="Vender su Condominio en Brickell | Posicionamiento Profesional en el MLS | Carlos Uzcategui" />
+        <meta property="og:title" content="Vender su Condominio en Brickell | Carlos Uzcategui" />
         {/* TODO: native Madrid editor review */}
-        <meta property="og:description" content="Representación profesional de vendedores en Brickell, Miami — activación en el MLS, alcance a inversionistas internacionales y distribución en portales globales. Revisión de estrategia gratuita y confidencial." />
+        <meta property="og:description" content="Representación de vendedores en Brickell, Miami: activación en el MLS, inversionistas internacionales y portales globales. Revisión gratuita." />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         {/* TODO: native Madrid editor review */}
         <meta name="twitter:title" content="Vender su Condominio en Brickell | Carlos Uzcategui, FL SL705771" />
         {/* TODO: native Madrid editor review */}
-        <meta name="twitter:description" content="Posicionamiento profesional en el MLS y activación de agentes compradores para vendedores de condominios en Brickell. Revisión de estrategia gratuita — sin compromiso de listado." />
+        <meta name="twitter:description" content="Posicionamiento en el MLS y activación de agentes compradores para vendedores de condominios en Brickell. Revisión gratuita, sin compromiso de listado." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
         <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/sell-brickell" />
         <link rel="alternate" hrefLang="en" href="https://homesprofessional.com/sell-brickell" />
@@ -102,29 +103,13 @@ export default function EsVenderBrickellPage() {
             "acceptedAnswer": { "@type": "Answer", "text": faq.a }
           }))
         }} />
-      <JsonLd id="es-vender-brickell-agent" data={{
-          "@context": "https://schema.org",
-          "@type": "RealEstateAgent",
-          "name": "Carlos Uzcategui — Brickell Miami Listing Agent",
-          "url": "https://homesprofessional.com/es/vender-brickell",
-          "areaServed": { "@type": "City", "name": "Brickell", "addressRegion": "FL", "postalCode": "33131", "addressCountry": "US" },
-          "telephone": CONTACT.phoneUS,
-          "email": CONTACT.email,
-          "address": { "@type": "PostalAddress", "streetAddress": "15951 SW 41 St #700", "addressLocality": "Weston", "addressRegion": "FL", "postalCode": "33331", "addressCountry": "US" },
-          "memberOf": { "@type": "Organization", "name": "United Realty Group" },
-          "aggregateRating": AGGREGATE_RATING
-        }} />
       <JsonLd id="es-vender-brickell-service" data={{
           "@context": "https://schema.org",
           "@type": "Service",
           "name": "Representación de vendedores y listado MLS — Brickell, FL",
           "serviceType": "Real estate listing and seller representation",
           "areaServed": { "@type": "City", "name": "Brickell", "addressRegion": "FL", "addressCountry": "US" },
-          "provider": {
-            "@type": "RealEstateAgent",
-            "name": "Carlos Uzcategui",
-            "url": "https://homesprofessional.com/es/vender-brickell"
-          },
+          "provider": { "@id": "https://homesprofessional.com/#agent" },
           "url": "https://homesprofessional.com/es/vender-brickell"
         }} />
       <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-20 lg:pb-0">
@@ -136,12 +121,15 @@ export default function EsVenderBrickellPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-transparent to-navy-deep/80 pointer-events-none" />
           <div className="relative">
             {/* TODO: native Madrid editor review */}
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">Brickell, Miami · Asesoría para Vendedores</p>
-            <h1 className="mx-auto mt-6 max-w-4xl font-serif leading-tight text-white" style={{ fontSize: "clamp(1.9rem, 5.5vw, 3.2rem)" }}>
-              {/* TODO: native Madrid editor review */}
-              Venda su condominio en Brickell con el alcance<br />
-              <em className="italic text-gold">de la asociación local de REALTORS® más grande del mundo.</em>
-            </h1>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Brickell, Miami · Asesoría para Vendedores</p>
+            {/* TODO: native Madrid editor review */}
+            <HeroTitle
+              lead="Venda su condominio en Brickell con el alcance"
+              payoff="de la asociación local de REALTORS® más grande del mundo."
+              note={ASSOCIATION_RANK_NOTE.es}
+              keep={["Brickell"]}
+              tailWords={{ payoff: 5 }}
+            />
             <p className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/60">
               {/* TODO: native Madrid editor review */}
               El mercado de lujo urbano de Brickell y su alta demanda de inversionistas internacionales requieren un
@@ -166,12 +154,12 @@ export default function EsVenderBrickellPage() {
             </ul>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <a href="#contact" className="group inline-flex items-center gap-2 bg-gold px-8 py-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-navy-deep transition-opacity hover:opacity-90">
+              <a href="#contact" className="group inline-flex items-center gap-2 bg-gold px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90">
                 {/* TODO: native Madrid editor review */}
                 Ver el Valor de Mi Condominio en Brickell
                 <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
               </a>
-              <a href={CONTACT.whatsappUS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-white/20 px-8 py-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white/70 transition-colors hover:border-white/40 hover:text-white">
+              <a href={CONTACT.whatsappUSEs} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-white/20 px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white">
                 <MessageSquare size={14} />
                 {/* TODO: native Madrid editor review */}
                 WhatsApp a Carlos
@@ -187,7 +175,7 @@ export default function EsVenderBrickellPage() {
                 ))}
               </span>
               {/* TODO: native Madrid editor review */}
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/70">
+              <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
                 5.0 · Gratis y confidencial · Sin compromiso de listado · Respuesta personal de Carlos
               </span>
             </div>
@@ -195,18 +183,18 @@ export default function EsVenderBrickellPage() {
             <blockquote className="mx-auto mt-5 max-w-md border-l-2 border-gold/30 pl-4 text-left">
               {/* TODO: native Madrid editor review */}
               <p className="font-sans text-sm italic leading-relaxed text-white/55">"Vender en Brickell requiere a alguien que conozca al comprador inversionista. El consejo de posicionamiento y la estrategia de distribución de Carlos reflejaron esa experiencia desde la primera conversación."</p>
-              <footer className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gold/50">— J. Padrón, Brickell, FL</footer>
+              <footer className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold/50">— J. Padrón, Brickell, FL</footer>
             </blockquote>
 
             <div className="mt-5 flex items-center justify-center gap-2">
-              <a href={LEAD_MAGNETS.sellerNetSheet.url} download className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-gold/70 underline-offset-2 hover:text-gold hover:underline">
+              <a href={LEAD_MAGNETS.sellerNetSheet.url} download className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold/70 underline-offset-2 hover:text-gold hover:underline">
                 <Download size={11} />
                 {/* TODO: native Madrid editor review */}
                 O descargue la Hoja de Ganancias del Vendedor 2026
               </a>
             </div>
             {/* TODO: native Madrid editor review */}
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-white/70">
+            <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
               United Realty Group · CLHMS · FL SL705771 · 25 Años Licenciado en Florida · Oficina: Weston, FL 33331
             </p>
 
@@ -214,7 +202,7 @@ export default function EsVenderBrickellPage() {
             <div className="mx-auto mt-8 flex max-w-md flex-wrap items-start justify-center gap-x-6 gap-y-3 border-y border-white/10 py-4 sm:max-w-3xl sm:gap-x-10" role="list" aria-label="Alcance de la red de distribución">
               {[
                 // TODO: native Madrid editor review
-                { value: "93.000", label: "Agentes miembros" },
+                { value: "93.000", label: "Miembros de la asociación" },
                 { value: "200+", label: "Portales globales" },
                 { value: "19", label: "Idiomas" },
                 { value: "437+", label: "Acuerdos internacionales" },
@@ -222,7 +210,7 @@ export default function EsVenderBrickellPage() {
               ].map((f) => (
                 <div key={f.label} role="listitem" className="min-w-[5rem] text-center">
                   <div className="font-serif text-xl leading-none text-gold md:text-2xl">{f.value}</div>
-                  <div className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/70 md:text-[10px]">{f.label}</div>
+                  <div className="mt-1.5 font-mono text-xs uppercase tracking-[0.14em] text-white/70 md:text-xs">{f.label}</div>
                 </div>
               ))}
             </div>
@@ -233,7 +221,7 @@ export default function EsVenderBrickellPage() {
         <section className="bg-ivory py-14 md:py-20">
           <div className="mx-auto max-w-5xl px-6">
             {/* TODO: native Madrid editor review */}
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">Por Qué Brickell</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Por Qué Brickell</p>
             <h2 className="mt-5 max-w-3xl font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
               {/* TODO: native Madrid editor review */}
               El distrito financiero de Miami — un destino constante para capital nacional e internacional.
@@ -241,22 +229,22 @@ export default function EsVenderBrickellPage() {
             <p className="mt-6 max-w-3xl font-sans text-base leading-relaxed text-ink-primary/65">
               {/* TODO: native Madrid editor review */}
               La posibilidad de caminar por el área urbana de Brickell, su inventario de torres de lujo, y su
-              posición en la intersección de los flujos de capital latinoamericano, europeo y norteamericano lo
-              convierten en uno de los mercados inmobiliarios más internacionalizados del Sur de Florida. La
+              posición en la intersección de los flujos de capital nacional e internacional le
+              dan una fuerte presencia de inversionistas y compradores internacionales en el Sur de Florida. La
               presencia de grandes instituciones financieras, el acceso directo al aeropuerto y la cercanía a
               Miami Beach sostienen la demanda de inversionistas a través de los ciclos económicos.
             </p>
             <div className="mt-10 grid gap-px border border-hairline bg-hairline sm:grid-cols-3">
               {[
                 // TODO: native Madrid editor review
-                { label: "Perfil de Comprador", value: "Internacional + Inversionista", sub: "Flujos de capital latinoamericano, europeo y norteamericano" },
+                { label: "Perfil de Comprador", value: "Internacional + Inversionista", sub: "Flujos de capital nacional e internacional" },
                 { label: "Tipo de Propiedad", value: "Torre Urbana de Lujo", sub: "Torres del distrito financiero, núcleo urbano transitable a pie" },
                 { label: "Motor de Mercado", value: "Preservación de Capital", sub: "Inversionistas globales que buscan exposición inmobiliaria en EE. UU." },
               ].map((stat) => (
                 <div key={stat.label} className="bg-white p-7">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">{stat.label}</p>
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{stat.label}</p>
                   <p className="mt-3 font-serif text-2xl text-navy-deep">{stat.value}</p>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/50">{stat.sub}</p>
+                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/70">{stat.sub}</p>
                 </div>
               ))}
             </div>
@@ -269,7 +257,7 @@ export default function EsVenderBrickellPage() {
             <div className="grid gap-12 md:grid-cols-2 md:items-center">
               <div>
                 {/* TODO: native Madrid editor review */}
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">La Ventaja de la Red</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">La Ventaja de la Red</p>
                 <h2 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">
                   {/* TODO: native Madrid editor review */}
                   Su exclusiva en Brickell llega a cada comprador,<br />
@@ -282,10 +270,10 @@ export default function EsVenderBrickellPage() {
                 </p>
                 <ul className="mt-8 space-y-3">
                   {[
-                    "MLS de Miami y el Sur de Florida REALTORS® — 93.000 agentes miembros",
+                    "MLS de Miami and South Florida REALTORS® — 93.000 miembros de la asociación",
                     "Distribución elegible a 200+ portales globales en 19 idiomas",
                     "United Realty Group — 3.500+ agentes en 19 ubicaciones de oficinas en Florida",
-                    "Canal directo de compradores LATAM y europeos",
+                    "Representación bilingüe en inglés y español",
                     "437+ acuerdos internacionales en 75+ países",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3 font-sans text-sm text-white/70">
@@ -304,7 +292,7 @@ export default function EsVenderBrickellPage() {
                   { label: "Negociación", text: "Revisión de ofertas, estrategia de condiciones y coordinación del cierre" },
                 ].map((step) => (
                   <div key={step.label} className="flex gap-6 bg-navy p-6">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold/70 w-24 flex-shrink-0 pt-0.5">{step.label}</span>
+                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold w-24 flex-shrink-0 pt-0.5">{step.label}</span>
                     <p className="font-sans text-sm text-white/65">{step.text}</p>
                   </div>
                 ))}
@@ -318,7 +306,7 @@ export default function EsVenderBrickellPage() {
           <div className="mx-auto max-w-4xl px-6">
             <div className="mb-12 text-center">
               {/* TODO: native Madrid editor review */}
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">Preguntas de Vendedores en Brickell</p>
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Preguntas de Vendedores en Brickell</p>
               {/* TODO: native Madrid editor review */}
               <h2 className="mt-4 font-serif text-4xl leading-tight text-white lg:text-5xl">Preguntas frecuentes.</h2>
             </div>
@@ -326,7 +314,7 @@ export default function EsVenderBrickellPage() {
           </div>
         </section>
 
-        {/* Market snapshot — MIAMI REALTORS® Q2 2026 city report (src/data/cityMarketStats.ts) */}
+        {/* Market snapshot — MIAMI REALTORS® Q3 2026 city report (src/data/cityMarketStats.ts) */}
         <NeighborhoodMarketStats city="Brickell" />
 
         <SellerNetCalculator sourcePage="es-vender-brickell" lang="es" />
@@ -337,31 +325,31 @@ export default function EsVenderBrickellPage() {
             {/* TODO: native Madrid editor review */}
             <h2 className="font-serif text-3xl text-navy-deep">¿Listo para posicionar su propiedad en Brickell?</h2>
             {/* TODO: native Madrid editor review */}
-            <p className="mt-4 font-sans text-sm leading-relaxed text-navy-deep/70">
+            <p className="mt-4 font-sans text-sm leading-relaxed text-navy-deep">
               No se requiere compromiso de listado. Nuestro equipo revisa cada solicitud de Brickell antes de responder.
             </p>
             <div className="mx-auto mt-8 max-w-xl">
-              <HeroSellerForm lang="es" progressiveDesktop defaultMarket={1} sourcePage="es-vender-brickell" />
+              <HeroSellerForm lang="es" progressiveDesktop captionOnLight defaultMarket={1} sourcePage="es-vender-brickell" />
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
-              <a href={CONTACT.whatsappUS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5">
+              <a href={CONTACT.whatsappUSEs} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5">
                 <MessageSquare size={14} />
                 {/* TODO: native Madrid editor review */}
                 WhatsApp EE.UU.
               </a>
-              <a href={CONTACT.whatsappSpain} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5">
+              <a href={CONTACT.whatsappSpain} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5">
                 <MessageSquare size={14} />
                 {/* TODO: native Madrid editor review */}
                 WhatsApp España
               </a>
             </div>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[0.18em] text-navy-deep/50">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep">
               <div className="flex items-center gap-2">
-                <BadgeCheck size={14} className="text-navy-deep/50" />
+                <BadgeCheck size={14} className="text-navy-deep/70" />
                 {/* TODO: native Madrid editor review */}
                 <span>Confidencial · Profesionales con Licencia · Igualdad de Acceso a la Vivienda</span>
               </div>
-              <a href={`mailto:${CONTACT.email}`} className="text-navy-deep/60 underline hover:text-navy-deep">
+              <a href={`mailto:${CONTACT.email}`} className="text-navy-deep underline hover:text-navy-deep">
                 {CONTACT.email}
               </a>
             </div>

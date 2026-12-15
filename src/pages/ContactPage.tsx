@@ -40,7 +40,7 @@ const INTENT_BRIEFINGS: Record<
 > = {
   seller: {
     badge: "01 · Private Seller Strategy Review",
-    headline: "MLS Valuation, 93,000-Agent Distribution & Net Proceeds Brief",
+    headline: "MLS Valuation, Distribution Plan & Net Proceeds Brief",
     points: [
       "Verified closed & active MLS comparables for your submarket",
       "Post-closing occupancy & synchronized next-move options",
@@ -160,7 +160,7 @@ export default function ContactPage() {
         <section className="advisory-contact">
           <div className="advisory-contact-intro">
             <nav aria-label="Breadcrumb" className="mb-5">
-              <ol className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
+              <ol className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/60">
                 <li><Link to="/" className="hover:text-gold transition-colors">Home</Link></li>
                 <li aria-hidden="true">/</li>
                 <li className="text-gold">Contact</li>
@@ -169,8 +169,39 @@ export default function ContactPage() {
             <p className="advisory-eyebrow">{deskCtx?.eyebrow ?? "Direct access · Personal accountability"}</p>
             <h1>{deskCtx?.heading ?? "Let’s Discuss Your Property and Your Next Move."}</h1>
             <p className="advisory-summary">{deskCtx?.intro ?? "Selling, buying, referring a client or exploring an international partnership? Share your objectives for a private conversation with Carlos."}</p>
+            {/* Mobile fold CTA: below lg the form stacks under the intro column, so
+                the first screen needs its own first step. Desktop shows the form beside it. */}
+            <div className="mt-5 flex flex-wrap gap-2.5 lg:hidden">
+              <a
+                href="#listing-request"
+                className="inline-flex min-h-11 w-full items-center justify-center bg-gold px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-navy"
+              >
+                Request a Private Strategy Conversation
+              </a>
+              <a
+                href={CONTACT.whatsappUS}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 border border-white/25 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-white"
+              >
+                WhatsApp
+              </a>
+              <a
+                href={CONTACT.phoneUSLink}
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 border border-white/25 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-white"
+              >
+                <Phone size={14} className="text-gold" aria-hidden="true" />
+                Call {CONTACT.phoneUSDisplay}
+              </a>
+            </div>
+            <p className="mt-4 font-sans text-sm leading-relaxed text-white/80">
+              Carlos Uzcategui is a Florida licensed REALTOR® (SL705771) and sales associate with United Realty Group, a brokerage with 3,500+ agents and 19 Florida office locations. Licensed since 2001, he works with sellers, buyers and cooperating agents in English and Spanish. A listing enters the professional MLS ecosystem served by Miami and South Florida REALTORS® (93,000 members); no sale outcome, price or timeline is guaranteed.
+            </p>
+            <p className="mt-1.5 font-mono text-xs text-white/70">
+              Source: United Realty Group (urgfl.com); Miami and South Florida REALTORS®, post-merger May 11, 2026; Florida DBPR; Carlos Uzcategui, licensed since 2001.
+            </p>
             <div className="principal-signature">
-              <img src={CONTACT.headshot} alt="Carlos Uzcategui" width="80" height="80" />
+              <img src={CONTACT.headshotSmall} alt="Carlos Uzcategui" width="80" height="80" />
               <p>
                 <strong>Carlos Uzcategui, REALTOR®</strong>
                 <span>Florida licensed since 2001 · SL705771<br />United Realty Group · English / Spanish</span>
@@ -180,7 +211,7 @@ export default function ContactPage() {
 
             {/* Dynamic Intent Briefing Card (updates live with form selection) */}
             <div className="mt-5 border border-gold/35 bg-white/[0.04] p-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
                 {activeBrief.badge}
               </p>
               <p className="mt-1.5 font-serif text-lg text-white">
@@ -198,7 +229,7 @@ export default function ContactPage() {
 
             {/* Direct Advisory Channels Ledger */}
             <div className="mt-5 space-y-3 border border-white/15 bg-white/[0.03] p-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
                 Direct Advisory Channels
               </p>
               <div className="grid gap-3 sm:grid-cols-2">
@@ -210,7 +241,7 @@ export default function ContactPage() {
                 >
                   <Phone size={16} className="mt-0.5 shrink-0 text-gold" />
                   <div className="min-w-0">
-                    <span className="block font-mono text-[9px] uppercase tracking-[0.18em] text-white/55">
+                    <span className="block font-mono text-xs uppercase tracking-[0.12em] text-white/55">
                       Direct &amp; WhatsApp (U.S.)
                     </span>
                     <span className="mt-1 block font-sans text-sm font-medium text-white">
@@ -224,7 +255,7 @@ export default function ContactPage() {
                 >
                   <Mail size={16} className="mt-0.5 shrink-0 text-gold" />
                   <div className="min-w-0">
-                    <span className="block font-mono text-[9px] uppercase tracking-[0.18em] text-white/55">
+                    <span className="block font-mono text-xs uppercase tracking-[0.12em] text-white/55">
                       Direct Email
                     </span>
                     <span className="mt-1 block break-all font-sans text-sm font-medium text-white">
@@ -271,7 +302,7 @@ export default function ContactPage() {
         {/* Private Consultation & Engagement FAQ */}
         <section className="border-t border-bone bg-navy-deep px-6 py-14 md:py-20">
           <div className="mx-auto max-w-4xl">
-            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-gold">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
               Consultation Protocol · FAQ
             </p>
             <h2 className="mt-3 font-serif text-3xl text-white md:text-4xl">

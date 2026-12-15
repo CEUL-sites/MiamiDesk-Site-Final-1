@@ -1,5 +1,5 @@
 import { getStore } from "@netlify/blobs";
-import { classifyInquiry } from "./_shared/hubspotSync.mjs";
+import { classifyInquiry, eligibleForSellerNurture } from "./_shared/hubspotSync.mjs";
 import { enqueueSubmission } from "./_shared/hubspotQueue.mjs";
 import { NURTURE_STORE, type NurtureLead } from "./_shared/nurture";
 import { dedupKey, wasAlerted, markAlerted } from "./_shared/leadDedup";
@@ -7,14 +7,13 @@ import { storeDeadLetter } from "./_shared/leadDeadLetter";
 import { scoreLead, formatLeadEmail, formatLeadEmailSubject } from "./_shared/leadScore";
 import { assessLeadSpam, storeQuarantine } from "./_shared/leadSpam";
 import { getLeadMarketContext, shouldFetchMarketContext } from "./_shared/leadMarketContext";
-
-// Seller forms whose leads enter the automated nurture sequence
-// (sent by the scheduled seller-nurture function).
-const NURTURE_FORMS = new Set(["seller-intake", "seller-hero", "seller-consultation"]);
+import { sendServerLeadToGA4 } from "./_shared/ga4Measurement";
 
 // Env var names — set these in Netlify → Site settings → Environment variables.
 // GOOGLE_SHEETS_WEBHOOK_URL  — Google Apps Script web app URL (doPost webhook)
 // RESEND_API_KEY             — Resend API key for email notifications
+// GA4_MEASUREMENT_ID         — GA4 Web Stream Measurement ID (G-XXXXXXXXXX)
+// GA4_API_SECRET             — GA4 Measurement Protocol API secret for verified leads
 const GOOGLE_SHEETS_WEBHOOK_URL = process.env.GOOGLE_SHEETS_WEBHOOK_URL ?? "";
 const RESEND_API_KEY = process.env.RESEND_API_KEY ?? "";
 const TO_EMAIL = "contact@carlosre.com";
@@ -44,6 +43,7 @@ export default async (request: Request) => {
       propertyAddress: fields.propertyAddress || fields.location || "",
       botField: fields["bot-field"] || "",
       formRenderedAt: fields.formRenderedAt || "",
+      userAgent: fields.user_agent || "",
       timestampExpected: true,
     });
     if (spam.verdict === "drop") {
@@ -118,6 +118,7 @@ export default async (request: Request) => {
       name, email, phone, propertyAddress, city, timeline, message,
       formName,
       sourcePage: fields.sourcePage || formName,
+      inquiryCategory: classifyInquiry(formName, fields),
       leadSource,
       valueBand: fields.valueBand || "",
       occupancy: fields.occupancy || "",
@@ -245,10 +246,45 @@ export default async (request: Request) => {
       });
     }
 
+    // ── 3. Server-side GA4 Measurement Protocol (verified, spam-screened) ─
+    try {
+      if (await wasAlerted(alertKey, "ga4")) {
+        console.log("submission-created: GA4 MP already sent — skipping", alertKey);
+      } else {
+        const sourcePage = fields.sourcePage || formName;
+        const detectedLanguage =
+          fields.language ||
+          (/(?:^|-)es(?:-|$)/i.test(sourcePage) ||
+          sourcePage.toLowerCase().startsWith("es") ||
+          sourcePage.toLowerCase().startsWith("/es")
+            ? "es"
+            : "en");
+
+        const ga4Result = await sendServerLeadToGA4({
+          alertKey,
+          formName,
+          leadTier: scored.tier,
+          leadScore: scored.score,
+          inquiryDivision: classifyInquiry(formName, fields),
+          language: detectedLanguage,
+          sourcePage,
+          utmSource,
+          utmMedium,
+          utmCampaign,
+          landingPage,
+        });
+        if (ga4Result.sent) {
+          await markAlerted(alertKey, "ga4");
+        }
+      }
+    } catch (ga4Err) {
+      console.error("submission-created: GA4 MP error:", ga4Err);
+    }
+
     // ── 4. Seller nurture enrollment (Netlify Blobs) ─────────────────────
     // First submission wins — a repeat submission never resets a lead's
     // position in the sequence.
-    if (process.env.SELLER_NURTURE_ENABLED === "true" && NURTURE_FORMS.has(formName) && classifyInquiry(formName, fields) === "south_florida_seller" && email.includes("@")) {
+    if (process.env.SELLER_NURTURE_ENABLED === "true" && eligibleForSellerNurture(formName, fields) && email.includes("@")) {
       try {
         const store = getStore(NURTURE_STORE);
         const key = email.trim().toLowerCase();

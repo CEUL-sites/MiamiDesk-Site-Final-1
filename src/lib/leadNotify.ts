@@ -42,21 +42,73 @@ export interface DirectLead {
   placeId?: string;
   /** "yes" when the lead opted into WhatsApp/SMS follow-up. */
   messagingConsent?: string;
+  /**
+   * Structured answers the HubSpot sync needs when Netlify spam-files the full
+   * submission (client referral details, who is submitting, inventory). Not used
+   * in alerts. Send only what the Netlify Forms path also sends.
+   */
+  crmFields?: Record<string, string>;
   /** Honeypot value + form-render timestamp — see requestGuard spam check in lead-notify.ts. */
   botField?: string;
   formRenderedAt?: string;
 }
 
-/** Fire-and-forget backup alert. Never throws; failures are non-fatal. */
-export function notifyLeadDirect(lead: DirectLead): void {
+/**
+ * Backup alert. Never throws and never rejects: resolves `true` when
+ * lead-notify accepted the lead, `false` on any failure. Callers that only
+ * need fire-and-forget can ignore the result.
+ */
+export function notifyLeadDirect(lead: DirectLead, onAccepted?: () => void): Promise<boolean> {
   try {
-    void fetch("/.netlify/functions/lead-notify", {
+    return fetch("/.netlify/functions/lead-notify", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(lead),
       keepalive: true,
-    }).catch(() => {});
+    }).then(async (res) => {
+      if (!res.ok) return false;
+      // Spam handling deliberately returns a generic 200. Only a positive
+      // receipt can count as a conversion. Keep delivery independent of analytics.
+      if (onAccepted) {
+        try {
+          const receipt = await res.json();
+          if (receipt.accepted === true) onAccepted();
+        } catch {
+          // A missing receipt or analytics error must not prompt a duplicate POST.
+        }
+      }
+      return true;
+    }, () => false);
   } catch {
-    /* ignore — primary Netlify Forms path is still in flight */
+    return Promise.resolve(false);
   }
+}
+
+/**
+ * Submit a lead down BOTH paths independently.
+ *
+ * The backup is started first, before the Netlify Forms POST, so a failing,
+ * timing-out or aborted primary POST can no longer take the backup down with
+ * it — that coupling is exactly the failure the redundancy exists to survive.
+ * Resolves when either path accepted the lead; rejects with the primary error
+ * only when both failed. Server-side dedup (leadDedup + the delayed HubSpot
+ * copy keyed on form, contact and formRenderedAt) absorbs the duplicate when
+ * both succeed. `npm run verify:lead-backup` guards this contract.
+ */
+export async function submitWithBackup(
+  primary: () => Promise<Response>,
+  lead: DirectLead,
+  onAccepted?: () => void,
+): Promise<void> {
+  const backup = notifyLeadDirect(lead, onAccepted);
+  let primaryError: unknown;
+  try {
+    const res = await primary();
+    if (res.ok) return;
+    primaryError = new Error(String(res.status));
+  } catch (err) {
+    primaryError = err;
+  }
+  if (await backup) return;
+  throw primaryError;
 }

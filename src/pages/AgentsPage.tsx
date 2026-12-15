@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { RanchDeskBadge } from "../components/RanchDeskBadge";
 import { Helmet } from "react-helmet-async";
 import { AssociationFilms } from "../components/AssociationFilms";
 import "../components/agent-partner-hero.css";
@@ -24,11 +25,12 @@ import { LazyVideo } from "../components/LazyVideo";
 import { FaqAccordion, type FaqItem } from "../components/FaqAccordion";
 import { AgencyPartnerForm } from "../components/forms/AgencyPartnerForm";
 import { ReferralIntakeForm } from "../components/forms/ReferralIntakeForm";
-import { GilmarGlobalDeskSection } from "../components/GilmarGlobalDeskSection";
+import { SpainPartnerPortal } from "../components/SpainPartnerPortal";
 import { RealtorAssociationVideoHub } from "../components/RealtorAssociationVideoHub";
 import { Tilt3D } from "../components/Tilt3D";
 import { CONTACT } from "../constants";
 import { HouseBotHero } from "../components/housebot/HouseBotHero";
+import { InViewVideo } from "../components/InViewVideo";
 
 const SERVICES = [
   {
@@ -44,7 +46,7 @@ const SERVICES = [
   {
     group: "exposure",
     title: "South Florida Agent-Network Reach",
-    body: "Visibility within the 93,000-member Miami and South Florida REALTORS® ecosystem — the world's largest local REALTOR® association.",
+    body: "Visibility within the Miami and South Florida REALTORS® ecosystem (93,000 members) — the world's largest local REALTOR® association (per its April 2026 merger announcement).",
   },
   {
     group: "exposure",
@@ -115,7 +117,7 @@ const BILATERAL_ROLES = [
     title: "U.S. & LATAM Exposure",
     subtitle: "Florida License SL705771",
     points: [
-      "Miami MLS & 93,000-member agent ecosystem",
+      "Miami MLS & association ecosystem of 93,000 members",
       "Bilingual English / Spanish property packaging",
       "U.S. and Latin American buyer-channel reach",
       "Structured referral inquiry and tour coordination",
@@ -146,7 +148,7 @@ const AGENTS_FAQS: FaqItem[] = [
   },
   {
     q: "What is the Miami and South Florida REALTORS® network?",
-    a: "Miami and South Florida REALTORS® is the world's largest local REALTOR® association, with 93,000 member agents and listing syndication reaching 260+ U.S. MLSs via the RPR data exchange. It has over 437 signed international agreements, providing a professional referral infrastructure across 75+ countries.",
+    a: "Miami and South Florida REALTORS® is the world's largest local REALTOR® association (per its April 2026 merger announcement), with 93,000 members and listing syndication reaching 260+ U.S. MLSs via the RPR data exchange. It has over 437 signed international agreements, providing a professional referral infrastructure across 75+ countries.",
   },
 ];
 
@@ -183,10 +185,10 @@ export default function AgentsPage() {
   return (
     <>
       <Helmet>
-        <title>For Real Estate Agents | Referrals, Miami Exposure &amp; Careers</title>
+        <title>For Real Estate Agents | Referrals, Exposure &amp; Careers</title>
         <meta
           name="description"
-          content="Three ways agents work with Carlos: refer a buyer or seller for a fee at closing, add Miami-facing exposure to a listing, or join URG with 25-year mentorship."
+          content="Three ways agents work with Carlos Uzcategui: buyer/seller referrals at closing, Miami-facing listing exposure, or URG mentorship with 25 years."
         />
         <link rel="canonical" href="https://homesprofessional.com/agents" />
         <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/agents" />
@@ -194,10 +196,10 @@ export default function AgentsPage() {
         <link rel="alternate" hrefLang="es" href="https://homesprofessional.com/es/agentes" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/agents" />
-        <meta property="og:title" content="Win More Seller Mandates With a South Florida Exposure Strategy" />
+        <meta property="og:title" content="Seller Mandates: South Florida Exposure Strategy" />
         <meta
           property="og:description"
-          content="Give your agency a listing-presentation advantage local competitors cannot match: documented South Florida-facing exposure for your sellers, where eligible. You keep the mandate."
+          content="Give your agency a listing-presentation advantage: documented South Florida-facing exposure for your sellers, where eligible. You keep the mandate."
         />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -304,6 +306,7 @@ export default function AgentsPage() {
               <p className="agent-partner-credentials">
                 Carlos Uzcategui · Licensed since 2001 · United Realty Group · English / Español
               </p>
+              <div className="mt-4"><RanchDeskBadge tone="light" /></div>
               <HouseBotHero variant="agents" />
             </div>
             <div className="agent-partner-film" data-sticky-cta-guard>
@@ -317,7 +320,7 @@ export default function AgentsPage() {
         <div className="border-b border-hairline bg-white">
           <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-hairline border-x border-hairline md:grid-cols-4">
             {[
-              { icon: Globe2, value: "93,000", label: "MIAMI REALTORS® member agents" },
+              { icon: Globe2, value: "93,000", label: "MIAMI REALTORS® members" },
               { icon: Handshake, value: "437+", label: "International agreements · 75+ countries" },
               { icon: Languages, value: "19", label: "Languages · 200+ global portals" },
               { icon: Building2, value: "25 yrs", label: "Florida licensed · bilingual" },
@@ -325,7 +328,7 @@ export default function AgentsPage() {
               <div key={s.label} className="flex flex-col items-center px-4 py-5 text-center md:py-7">
                 <s.icon size={18} className="text-gold" strokeWidth={1.5} />
                 <span className="mt-3 font-serif text-2xl text-navy-deep md:text-3xl">{s.value}</span>
-                <span className="mt-1.5 font-mono text-[10px] uppercase leading-snug tracking-[0.16em] text-navy/70">
+                <span className="mt-1.5 font-mono text-xs uppercase leading-snug tracking-[0.12em] text-navy/70">
                   {s.label}
                 </span>
               </div>
@@ -337,7 +340,7 @@ export default function AgentsPage() {
         <section className="scroll-mt-24 bg-white py-12 md:py-16" id="choose-path">
           <div className="mx-auto max-w-6xl px-6">
             <div className="mb-8 text-center md:mb-10">
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">How Agents Work With Carlos</p>
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">How Agents Work With Carlos</p>
               <h2 className="mx-auto mt-3 max-w-3xl font-serif text-2xl leading-tight text-navy-deep md:text-4xl">
                 One desk. Three ways to win.
               </h2>
@@ -368,7 +371,7 @@ export default function AgentsPage() {
                   body: "Add bilingual South Florida MLS and U.S./LATAM buyer-agent exposure to eligible prime inventory while keeping your local mandate.",
                   points: [
                     "You keep the mandate & client",
-                    "93,000-member association ecosystem",
+                    "Association ecosystem of 93,000 members",
                     "Bilingual U.S. and LATAM buyer channels",
                   ],
                   cta: "Submit a listing",
@@ -394,7 +397,7 @@ export default function AgentsPage() {
                   <div className="flex h-full flex-col justify-between rounded-xl border border-hairline bg-white p-6 transition-all duration-300 hover:border-gold hover:shadow-lg">
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-gold-ink font-semibold">
+                        <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink font-semibold">
                           {p.tag}
                         </span>
                         <p.icon size={20} className="text-gold" strokeWidth={1.5} />
@@ -413,7 +416,7 @@ export default function AgentsPage() {
                     <a
                       href={p.href}
                       onClick={p.onClick}
-                      className="group mt-6 inline-flex items-center gap-1.5 self-start border-b border-gold pb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-navy-deep transition-colors hover:text-gold"
+                      className="group mt-6 inline-flex items-center gap-1.5 self-start border-b border-gold pb-1 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-colors hover:text-gold"
                     >
                       {p.cta}
                       <ChevronRight size={13} className="transition-transform group-hover:translate-x-0.5" />
@@ -433,7 +436,7 @@ export default function AgentsPage() {
           <div className="mx-auto max-w-6xl px-6">
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end mb-8">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold-ink font-semibold">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink font-semibold">
                   Bilateral Architecture · Cross-Border Protocol
                 </p>
                 <h2 className="mt-2 font-serif text-2xl leading-tight text-navy-deep md:text-4xl">
@@ -466,7 +469,7 @@ export default function AgentsPage() {
                               : "border-bone bg-ivory/60 text-navy-deep hover:border-gold/60"
                           }`}
                         >
-                          <span className={`block font-mono text-[9px] uppercase tracking-[0.14em] ${selected ? "text-gold" : "text-gold-ink"}`}>
+                          <span className={`block font-mono text-xs uppercase tracking-[0.14em] ${selected ? "text-gold" : "text-gold-ink"}`}>
                             0{idx + 1}
                           </span>
                           <span className="mt-0.5 block truncate font-serif text-sm">
@@ -480,12 +483,12 @@ export default function AgentsPage() {
                   <div className="mt-5 rounded-xl bg-navy-deep p-5 text-white">
                     <div className="flex items-center justify-between border-b border-white/10 pb-3">
                       <div>
-                        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-gold">
+                        <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
                           {currentRole.tag}
                         </span>
                         <h3 className="mt-0.5 font-serif text-xl text-white">{currentRole.title}</h3>
                       </div>
-                      <span className="rounded-full border border-gold/30 bg-gold/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-gold">
+                      <span className="rounded-full border border-gold/30 bg-gold/10 px-2.5 py-1 font-mono text-xs uppercase tracking-[0.14em] text-gold">
                         {currentRole.subtitle}
                       </span>
                     </div>
@@ -505,10 +508,10 @@ export default function AgentsPage() {
               <div className="flex flex-col justify-between rounded-xl border border-bone bg-white p-6 shadow-sm lg:col-span-6">
                 <div>
                   <div className="flex items-center justify-between">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-gold-ink font-semibold">
+                    <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink font-semibold">
                       Four Steps · No Ambiguity
                     </p>
-                    <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-navy/60">
+                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-navy/80">
                       Step {currentStep.number} of 04
                     </span>
                   </div>
@@ -530,7 +533,7 @@ export default function AgentsPage() {
                           }`}
                         >
                           <span className="block font-mono text-xs">{s.number}</span>
-                          <span className="mt-0.5 block truncate font-sans text-[10px]">
+                          <span className="mt-0.5 block truncate font-sans text-xs">
                             {s.title.split(" ")[0]}
                           </span>
                         </button>
@@ -539,7 +542,7 @@ export default function AgentsPage() {
                   </div>
 
                   <div className="mt-5 rounded-xl border border-gold/30 bg-ivory p-5">
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-gold-ink">
+                    <span className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-gold-ink">
                       Step {currentStep.number}
                     </span>
                     <h4 className="mt-1 font-serif text-xl text-navy-deep">{currentStep.title}</h4>
@@ -550,12 +553,12 @@ export default function AgentsPage() {
                 </div>
 
                 <div className="mt-4 flex items-center justify-between border-t border-hairline pt-3">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-navy/65">
+                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-navy/65">
                     Written terms before client contact
                   </span>
                   <a
                     href="#south-florida-referral"
-                    className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-gold-ink hover:underline"
+                    className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-gold-ink hover:underline"
                   >
                     Open Intake Desk ↓
                   </a>
@@ -567,7 +570,7 @@ export default function AgentsPage() {
             <div className="mb-10">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-gold-ink font-semibold">
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink font-semibold">
                     Core Deliverables
                   </p>
                   <h3 className="mt-1 font-serif text-2xl text-navy-deep">What the Miami Desk Provides</h3>
@@ -585,7 +588,7 @@ export default function AgentsPage() {
                         role="tab"
                         aria-selected={selected}
                         onClick={() => setServiceGroup(tab.id as "exposure" | "protection")}
-                        className={`rounded-md px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-all ${
+                        className={`rounded-md px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.14em] transition-all ${
                           selected
                             ? "bg-navy-deep text-gold font-bold"
                             : "text-navy/70 hover:text-navy-deep"
@@ -622,7 +625,7 @@ export default function AgentsPage() {
                 &ldquo;The internet creates visibility. <span className="text-gold">Agent networks create movement.</span> A
                 listing is not fully marketed until buyer agents know how to present it.&rdquo;
               </blockquote>
-              <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-white/70">
+              <p className="mt-3 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
                 Carlos Uzcategui, REALTOR® · Florida License SL705771 · United Realty Group
               </p>
             </div>
@@ -630,13 +633,13 @@ export default function AgentsPage() {
         </section>
 
         {/* ── GILMAR × United Realty Group cooperation showcase — compensation terms are gated, never published ── */}
-        <GilmarGlobalDeskSection variant="agents" />
+        <SpainPartnerPortal variant="agents" />
 
         {/* ── SECTION 4: Unified Partner & Referral Intake Desk ─────── */}
         <section className="bg-navy-deep py-12 md:py-18 text-white">
           <div className="mx-auto max-w-4xl px-6">
             <div className="text-center mb-8">
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">Professional Collaboration</p>
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Professional Collaboration</p>
               <h2 className="mt-3 font-serif text-3xl text-white md:text-4xl">Partner &amp; Referral Intake Desk</h2>
               <p className="mx-auto mt-3 max-w-xl font-sans text-sm leading-relaxed text-white/60">
                 Select your path below to register a client referral or submit an international listing for review.
@@ -656,7 +659,7 @@ export default function AgentsPage() {
                   setActiveTab("referral");
                   window.history.replaceState(null, "", "#south-florida-referral");
                 }}
-                className={`px-5 py-3.5 font-mono text-[11px] uppercase tracking-[0.18em] transition-all border-b-2 -mb-px ${
+                className={`px-5 py-3.5 font-mono text-xs uppercase tracking-[0.12em] transition-all border-b-2 -mb-px ${
                   activeTab === "referral"
                     ? "border-gold text-gold font-bold bg-white/5"
                     : "border-transparent text-white/60 hover:text-white"
@@ -670,7 +673,7 @@ export default function AgentsPage() {
                   setActiveTab("listing");
                   window.history.replaceState(null, "", "#submit-listing");
                 }}
-                className={`px-5 py-3.5 font-mono text-[11px] uppercase tracking-[0.18em] transition-all border-b-2 -mb-px ${
+                className={`px-5 py-3.5 font-mono text-xs uppercase tracking-[0.12em] transition-all border-b-2 -mb-px ${
                   activeTab === "listing"
                     ? "border-gold text-gold font-bold bg-white/5"
                     : "border-transparent text-white/60 hover:text-white"
@@ -691,11 +694,11 @@ export default function AgentsPage() {
               </div>
               <ReferralIntakeForm />
               <div className="mt-6 space-y-2 border-t border-white/10 pt-4">
-                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/70">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
                   <BadgeCheck size={14} className="text-gold" />
                   Licensed Professionals Only · Formal Written Agreements · Equal Housing Opportunity
                 </div>
-                <p className="font-sans text-[11px] leading-relaxed text-white/70">
+                <p className="font-sans text-xs leading-relaxed text-white/70">
                   Referral fee compensation is subject to a written referral agreement executed prior to client engagement.
                   Florida real estate brokerage services are provided through United Realty Group. International referral
                   opportunities may be handled through formal broker-to-broker agreements depending on jurisdiction and
@@ -715,11 +718,11 @@ export default function AgentsPage() {
               </div>
               <AgencyPartnerForm />
               <div className="mt-6 space-y-2 border-t border-white/10 pt-4">
-                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/70">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
                   <BadgeCheck size={14} className="text-gold" />
                   Confidential · No Obligation · Professional Review · Equal Housing Opportunity
                 </div>
-                <p className="font-sans text-[11px] leading-relaxed text-white/70">
+                <p className="font-sans text-xs leading-relaxed text-white/70">
                   Exposure, marketing, and referral coordination do not guarantee a buyer, offer, sale, or closing. All
                   collaborations are subject to professional review, property suitability, local law, broker compliance,
                   MLS/platform rules where applicable, and written agreement. Florida real estate brokerage services are
@@ -731,7 +734,7 @@ export default function AgentsPage() {
             {/* Direct Contact Bar */}
             <div className="mt-12 border border-gold/20 bg-white/5 p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">Direct Broker Communication</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Direct Broker Communication</p>
                 <h4 className="mt-1 font-serif text-xl text-white">Prefer to speak directly?</h4>
                 <p className="mt-1 font-sans text-xs text-white/60 max-w-md">
                   For agency directors, brokerages, and developer sales teams exploring ongoing collaboration.
@@ -743,7 +746,7 @@ export default function AgentsPage() {
                   href={CONTACT.whatsappBroker}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-gold px-5 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-navy-deep font-bold transition-opacity hover:opacity-90"
+                  className="inline-flex items-center gap-2 bg-gold px-5 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep font-bold transition-opacity hover:opacity-90"
                 >
                   <MessageSquare size={13} />
                   WhatsApp Carlos
@@ -752,7 +755,7 @@ export default function AgentsPage() {
                   href={CONTACT.calendly}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-white/20 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white transition-colors hover:border-gold hover:text-gold"
+                  className="inline-flex items-center gap-2 border border-white/20 px-5 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white transition-colors hover:border-gold hover:text-gold"
                 >
                   Schedule Call
                 </a>
@@ -767,7 +770,7 @@ export default function AgentsPage() {
             {/* Header + Interactive Track Toggle */}
             <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold-ink font-semibold">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink font-semibold">
                   Career Opportunity · South Florida
                 </p>
                 <h2 className="mt-2 max-w-2xl font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
@@ -789,7 +792,7 @@ export default function AgentsPage() {
                       role="tab"
                       aria-selected={selected}
                       onClick={() => setCareerTrack(tab.id as "new" | "experienced")}
-                      className={`rounded-md px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] transition-all ${
+                      className={`rounded-md px-3.5 py-2 font-mono text-xs uppercase tracking-[0.14em] transition-all ${
                         selected
                           ? "bg-navy-deep text-gold font-bold"
                           : "text-navy/70 hover:text-navy-deep"
@@ -805,9 +808,9 @@ export default function AgentsPage() {
             {/* Brand Film & Interactive Career Track Panel */}
             <div className="mb-10 grid gap-6 overflow-hidden rounded-xl border border-gold/30 bg-navy-deep p-6 text-white md:grid-cols-12 md:p-8">
               <div className="relative min-h-[260px] overflow-hidden rounded-lg bg-black/40 md:col-span-6">
-                <video
+                <InViewVideo
                   src="/videos/urg_corporate_hq.mp4"
-                  poster="/images/urg-corporate-hq-aerial.jpg"
+                  poster="/images/urg-corporate-hq-aerial.webp"
                   controls
                   playsInline
                   muted
@@ -818,7 +821,7 @@ export default function AgentsPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/15 to-navy-deep/20 pointer-events-none" />
                 <div className="absolute left-4 top-4 pointer-events-none">
-                  <span className="inline-flex items-center gap-2 border border-gold/40 bg-navy-deep/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-gold backdrop-blur-sm">
+                  <span className="inline-flex items-center gap-2 border border-gold/40 bg-navy-deep/75 px-3 py-1 font-mono text-xs uppercase tracking-[0.12em] text-gold backdrop-blur-sm">
                     <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse" />
                     United Realty Group · Plantation Corporate HQ
                   </span>
@@ -827,7 +830,7 @@ export default function AgentsPage() {
                   <p className="font-serif text-xl leading-snug text-white">
                     Inside Corporate Headquarters · 1200 S. Pine Island Rd, Suite 600, Plantation
                   </p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white/75">
+                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-white/75">
                     {CONTACT.stats.urgAgents} agents · {CONTACT.stats.urgOfficeNetwork}
                   </p>
                 </div>
@@ -835,7 +838,7 @@ export default function AgentsPage() {
 
               <div className="flex flex-col justify-between md:col-span-6">
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
+                  <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
                     {careerTrack === "new" ? "Track 01 · Newly Licensed Agents" : "Track 02 · Experienced Producers"}
                   </span>
                   <h3 className="mt-2 font-serif text-2xl text-white">
@@ -846,14 +849,14 @@ export default function AgentsPage() {
                   <p className="mt-2 font-sans text-sm leading-relaxed text-white/80">
                     {careerTrack === "new"
                       ? "Learn MLS pricing, listing preparation, and international buyer-agent coordination directly alongside an active producer—not a back-office manager."
-                      : "Keep your independence while plugging into United Realty Group's 19 Florida office locations and the 93,000-member association ecosystem."}
+                      : "Keep your independence while plugging into United Realty Group's 19 Florida office locations and an association ecosystem of 93,000 members."}
                   </p>
 
                   <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
                     {[
                       "Direct mentorship from an active 25-year producer",
                       "Bilingual English / Spanish international niche",
-                      "93,000-member association & 200+ global portals",
+                      "Association of 93,000 members & 200+ global portals",
                       `${CONTACT.stats.urgAgents} agents · ${CONTACT.stats.urgOfficeNetwork}`,
                     ].map((point) => (
                       <li key={point} className="flex items-start gap-2 rounded border border-white/10 bg-white/[0.04] p-2.5">
@@ -865,10 +868,10 @@ export default function AgentsPage() {
 
                   {/* Affiliated Transaction Partners for Cooperating & URG Agents */}
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/12 bg-white/[0.03] px-3.5 py-2.5">
-                    <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-gold">
+                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
                       Affiliated Closing &amp; Lending Desk:
                     </span>
-                    <div className="flex flex-wrap items-center gap-3 font-mono text-[9px] uppercase tracking-[0.14em]">
+                    <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.14em]">
                       <a
                         href="https://sftafl.com/"
                         target="_blank"
@@ -894,7 +897,7 @@ export default function AgentsPage() {
                     href={WA_CAREERS}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded bg-gold px-5 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-navy-deep transition-opacity hover:opacity-90"
+                    className="inline-flex items-center gap-2 rounded bg-gold px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90"
                   >
                     <UserPlus size={14} />
                     Ask About Joining URG
@@ -904,13 +907,13 @@ export default function AgentsPage() {
                       href="https://www.urgfl.com/office-locations/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/75 hover:text-gold"
+                      className="font-mono text-xs uppercase tracking-[0.12em] text-white/75 hover:text-gold"
                     >
                       19 FL Office Locations ↗
                     </a>
                     <a
                       href="/la-comision-secreta"
-                      className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-gold hover:underline"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold hover:underline"
                     >
                       <BookOpen size={14} />
                       Preview Career Guide Book →
@@ -923,7 +926,7 @@ export default function AgentsPage() {
             {/* Visible FAQ Section matching FAQPage Schema */}
             <div className="border-t border-hairline pt-12 md:pt-14">
               <div className="mb-8 text-center">
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold-ink">Frequently Asked Questions</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Frequently Asked Questions</p>
                 <h3 className="mt-2 font-serif text-2xl text-navy-deep md:text-3xl">
                   Questions for Real Estate Professionals
                 </h3>

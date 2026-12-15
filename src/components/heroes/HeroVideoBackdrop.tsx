@@ -15,10 +15,17 @@ import "./hero-video.css";
  *   clip is never mounted during react-snap prerendering, so the static HTML
  *   holds only the responsive poster.
  *
+ * - `mobilePoster` swaps in a pre-cropped phone poster for pages whose phone
+ *   art box shows only part of the frame. The crop must be centred on the same
+ *   object-position so the first paint is the same framing, just without
+ *   downloading the rows/columns that are never on screen.
+ *
  * Clips are AI-generated conceptual imagery from the HomesProfessional video
  * library (public/videos/hero/*). Each page passes its own `name`.
  */
 export type HeroVideoName = "home" | "sellers" | "buyers" | "markets" | "global";
+
+export type HeroPoster = { src: string; width: number; height: number };
 
 const MOBILE_QUERY = "(max-width: 767px)";
 
@@ -27,6 +34,7 @@ export function HeroVideoBackdrop({
   position = "center",
   mobileCut = true,
   scrim = "side",
+  mobilePoster,
 }: {
   name: HeroVideoName;
   position?: string;
@@ -35,6 +43,8 @@ export function HeroVideoBackdrop({
   /** "side" for copy on the left (default); "center" for centered copy, as on the Spanish pages;
    *  "none" when the page already layers its own overlays. */
   scrim?: "side" | "center" | "none";
+  /** Phone-only (<768px) poster override, e.g. a centre crop of the frame the page's art box actually shows. */
+  mobilePoster?: HeroPoster;
 }) {
   const [isMobile, setIsMobile] = useState(false);
   // The clip mounts only in a real browser document (never in DOM-less test harnesses).
@@ -55,13 +65,18 @@ export function HeroVideoBackdrop({
   }, []);
 
   const useMobileCut = isMobile && mobileCut;
-  const poster = useMobileCut ? `/images/hero/${name}-mobile.webp` : `/images/hero/${name}.webp`;
+  // The phone <source> and the clip's poster must name the same file, or a phone downloads both.
+  const phonePoster: HeroPoster | null =
+    mobilePoster ?? (mobileCut ? { src: `/images/hero/${name}-mobile.webp`, width: 720, height: 1180 } : null);
+  const poster = isMobile && phonePoster ? phonePoster.src : `/images/hero/${name}.webp`;
   const src = useMobileCut ? `/videos/hero/${name}-mobile.mp4` : `/videos/hero/${name}.mp4`;
 
   return (
     <div className={scrim === "center" ? "hero-video-backdrop hero-video-backdrop--center" : "hero-video-backdrop"} aria-hidden="true">
       <picture>
-        {mobileCut && <source media={MOBILE_QUERY} srcSet={`/images/hero/${name}-mobile.webp`} />}
+        {phonePoster && (
+          <source media={MOBILE_QUERY} srcSet={phonePoster.src} width={phonePoster.width} height={phonePoster.height} />
+        )}
         <img
           className="hero-video-media"
           src={`/images/hero/${name}.webp`}

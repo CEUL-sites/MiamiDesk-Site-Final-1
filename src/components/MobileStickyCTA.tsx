@@ -118,7 +118,9 @@ export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
 
   if (!shouldRenderMobileSticky({ formVisible: hidden, consentPending, guardVisible })) return null;
 
-  const whatsappHref = spainLine ? CONTACT.whatsappSpain : CONTACT.whatsappUS;
+  // Spain-market routes answer on +34; Spanish-language Miami pages stay on the
+  // US line (+1) with a Spanish prefill.
+  const whatsappHref = spainLine ? CONTACT.whatsappSpain : spanishLabels ? CONTACT.whatsappUSEs : CONTACT.whatsappUS;
   const actionLabel = gilmarRoute ? (spanishLabels ? "Registrarse" : "Register") : globalDeskRoute ? (spanishLabels ? "Consultar" : "Discuss property") : buyerRoute
     ? spanishLabels
       ? "Iniciar búsqueda"
@@ -143,7 +145,7 @@ export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
               location: "mobile_sticky",
             });
           }}
-          className="flex items-center gap-2 rounded-full border border-white/15 px-4 py-3 font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-white/85 transition-all duration-100 active:scale-95"
+          className="flex items-center gap-2 rounded-full border border-white/15 px-4 py-3 font-sans text-xs font-bold uppercase tracking-[0.14em] text-white/85 transition-all duration-100 active:scale-95"
         >
           <MessageSquare size={13} className="text-gold" />
           WhatsApp
@@ -156,7 +158,7 @@ export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
               location: "mobile_sticky",
             });
           }}
-          className="flex items-center gap-2 whitespace-nowrap rounded-full bg-gold px-4 py-3 font-sans text-[11px] font-bold uppercase tracking-[0.05em] text-navy transition-all duration-100 hover:bg-gold-soft active:scale-95"
+          className="flex items-center gap-2 whitespace-nowrap rounded-full bg-gold px-4 py-3 font-sans text-xs font-bold uppercase tracking-[0.05em] text-navy transition-all duration-100 hover:bg-gold-soft active:scale-95"
         >
           {actionLabel}
         </a>

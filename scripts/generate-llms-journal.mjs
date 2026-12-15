@@ -31,7 +31,7 @@ const lines = posts.map((post) => {
 
 const section = [
   HEADING,
-  'Dated seller and transaction guides, newest first. Each guide cites its own sources and reporting period; figures describe the period and geography named in the guide.',
+  'Dated seller and transaction guides, newest first. Any figures describe the period and geography named in each guide.',
   ...lines,
   '',
   '',

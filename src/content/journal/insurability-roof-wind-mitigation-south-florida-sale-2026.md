@@ -3,7 +3,7 @@ title: "Insurability Before Price: How Roof Age, Wind Mitigation, and Coverage S
 seoTitle: "Insurability Before Price"
 date: "2026-07-24"
 slug: "insurability-roof-wind-mitigation-south-florida-sale-2026"
-excerpt: "In South Florida, whether a buyer can insure the property often decides the sale. What sellers should verify about roof, wind mitigation, and coverage first."
+excerpt: "In South Florida, whether a buyer can insure the property often decides the sale. What sellers should verify on roof, wind mitigation and coverage first."
 category: "Seller Strategy"
 image: "/images/journal/og/insurability-roof-wind-mitigation-south-florida-sale-2026.jpg"
 created_by: "claude"
@@ -57,7 +57,7 @@ This is why association documents have become a pricing factor in their own righ
 
 Buyers do not pay a premium for uncertainty. When insurability is undocumented, a buyer prices the worst plausible version of the answer into their offer — or into their post-inspection request. When the documentation is complete and available at launch, the conversation moves from speculation to evidence, and the seller is answering questions instead of absorbing assumptions.
 
-That preparation also determines who sees the property in a serious posture. A listing enters the world's largest local Realtor association's distribution infrastructure — 93,000 member agents, 200+ global portals publishing in 19 languages, and United Realty Group's 3,500+ agents across 19 Florida office locations — but distribution does not guarantee price or timing. It creates exposure. What the buyer's agent finds when they look closely is what converts that exposure into a competitive offer.
+That preparation also determines who sees the property in a serious posture. A listing enters the distribution infrastructure of the world's largest local Realtor association (per its April 2026 merger announcement) — 93,000 members, 200+ global portals publishing in 19 languages, and United Realty Group's 3,500+ agents across 19 Florida office locations — but distribution does not guarantee price or timing. It creates exposure. What the buyer's agent finds when they look closely is what converts that exposure into a competitive offer.
 
 The [pre-listing checklist](/journal/pre-listing-checklist-south-florida-2026) covers the broader preparation sequence this fits into, and [what it costs to sell in South Florida](/journal/seller-closing-costs-south-florida-2026) covers where these items land in net proceeds.
 
@@ -83,7 +83,7 @@ No. Insurance questions should go to a licensed Florida insurance professional, 
 
 Insurability is not a marketing issue, but it is a pricing issue, and in South Florida it is increasingly the issue that decides whether a contract closes at the agreed number. If you are preparing a property for sale, a private strategy review is the right place to work through the roof, the documentation, and the position before the market — and an underwriter — asks.
 
-[Request a Private Seller Strategy Review](/sell?utm_source=journal&utm_medium=seo&utm_campaign=insurability-roof-wind-mitigation-south-florida-sale-2026)
+[Request a Private Seller Strategy Review](/sell)
 
 ## Source and Compliance Notes
 

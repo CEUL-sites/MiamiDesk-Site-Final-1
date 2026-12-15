@@ -3,7 +3,8 @@
 // Order of operations:
 //   1. POST ai-desk-register — the server spam-screens the details and, only
 //      on a clean verdict, unlocks more questions for this session.
-//   2. On unlock, the lead goes down the standard two paths (Netlify Forms
+//   2. Unless the server rejected or quarantined the details, the lead goes
+//      down the standard two paths (Netlify Forms
 //      "ai-desk-registration" + lead-notify) so Carlos is alerted exactly as
 //      for any other form, de-duplicated server-side.
 // A quarantined submission is held server-side for Carlos's digest and the
@@ -12,7 +13,7 @@
 import { Loader2, ShieldCheck } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
 import { getAttribution, getLeadSource } from "../../lib/attribution";
-import { notifyLeadDirect } from "../../lib/leadNotify";
+import { submitWithBackup } from "../../lib/leadNotify";
 import { trackMicroConversion } from "../../lib/analytics";
 import { CHAT_COPY, type ChatLang } from "./miamiDeskChatCopy";
 
@@ -45,6 +46,14 @@ export function ChatRegistrationPanel({ lang, sessionToken, summary, onUnlocked,
     }
     setStatus("submitting");
     setError("");
+
+    // The server's answer decides only whether more questions unlock. The lead
+    // itself is delivered unless the server rejected the details (bad input or a
+    // spam drop) or already held them for review (quarantine). An expired
+    // session, a rate limit, a server error or a dropped connection must never
+    // cost a visitor who has just been told Carlos receives their details.
+    let data: Record<string, unknown> = {};
+    let rejected = false;
     try {
       const res = await fetch("/.netlify/functions/ai-desk-register", {
         method: "POST",
@@ -59,40 +68,54 @@ export function ChatRegistrationPanel({ lang, sessionToken, summary, onUnlocked,
           formRenderedAt: String(renderedAt.current),
         }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setError(typeof data.error === "string" ? data.error : t.networkError);
-        setStatus("idle");
-        return;
-      }
-      if (!data.unlocked) {
-        onHandoff();
-        return;
-      }
+      data = await res.json().catch(() => ({}));
+      rejected = res.status === 400 && data.expired !== true;
+    } catch {
+      /* network failure: deliver the lead and hand off below */
+    }
 
-      const sourcePage = `ai-desk${window.location.pathname.replace(/\/+$/, "").replace(/\//g, "-")}`;
-      const message = `Interest: ${form.interest}\n${summary}`.slice(0, 1500);
-      // Path 1: Netlify Forms (fires submission-created).
-      void fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: encodeForm({
-          "form-name": "ai-desk-registration",
-          "bot-field": "",
-          formRenderedAt: String(renderedAt.current),
-          name: form.name,
-          email: form.email,
-          phone: form.phone,
-          interest: form.interest,
-          messagingConsent: form.messagingConsent,
-          message,
-          sourcePage,
-          language: lang,
-          ...getAttribution(),
+    if (rejected) {
+      setError(typeof data.error === "string" ? data.error : t.networkError);
+      setStatus("idle");
+      return;
+    }
+    if (data.handoff === true) {
+      // Quarantined server-side for Carlos's daily digest.
+      onHandoff();
+      return;
+    }
+
+    deliverLead();
+    trackMicroConversion("ai_desk_registration", { interest: form.interest, lang });
+    if (data.unlocked === true) onUnlocked(typeof data.turnsLeft === "number" ? data.turnsLeft : 0);
+    else onHandoff();
+  }
+
+  function deliverLead() {
+    const sourcePage = `ai-desk${window.location.pathname.replace(/\/+$/, "").replace(/\//g, "-")}`;
+    const message = `Interest: ${form.interest}\n${summary}`.slice(0, 1500);
+    // Both paths, backup first (de-duplicated server-side), as every site form does.
+    void submitWithBackup(
+      () =>
+        fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: encodeForm({
+            "form-name": "ai-desk-registration",
+            "bot-field": "",
+            formRenderedAt: String(renderedAt.current),
+            name: form.name,
+            email: form.email,
+            phone: form.phone,
+            interest: form.interest,
+            messagingConsent: form.messagingConsent,
+            message,
+            sourcePage,
+            language: lang,
+            ...getAttribution(),
+          }),
         }),
-      }).catch(() => {});
-      // Path 2: direct backup alert (de-duplicated against path 1).
-      notifyLeadDirect({
+      {
         name: form.name,
         email: form.email,
         phone: form.phone,
@@ -101,32 +124,27 @@ export function ChatRegistrationPanel({ lang, sessionToken, summary, onUnlocked,
         formName: "ai-desk-registration",
         leadSource: getLeadSource(),
         messagingConsent: form.messagingConsent,
+        crmFields: { interest: form.interest, language: lang },
         botField: "",
         formRenderedAt: String(renderedAt.current),
-      });
-      trackMicroConversion("ai_desk_registration", { interest: form.interest, lang });
-      onUnlocked(typeof data.turnsLeft === "number" ? data.turnsLeft : 0);
-    } catch {
-      setError(t.networkError);
-      setStatus("idle");
-    }
+      },
+    ).catch(() => {});
   }
 
   const field =
-    "w-full rounded-lg bg-white/5 px-3 py-2.5 font-sans text-base text-white placeholder:text-white/50 outline-none ring-1 ring-white/15 focus:ring-gold/50 sm:text-sm";
+    "w-full rounded-lg bg-white/5 px-3 py-2.5 font-sans text-base text-white placeholder:text-white/60 outline-none ring-1 ring-white/15 focus:ring-gold/50 sm:text-sm";
 
   return (
     <form onSubmit={submit} noValidate className="border border-gold/35 bg-gold/[0.06] p-4" aria-labelledby="ai-desk-reg-title">
       <div className="mb-2 flex items-center gap-2">
         <ShieldCheck size={15} className="shrink-0 text-gold" aria-hidden="true" />
-        <p id="ai-desk-reg-title" className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">{t.regTitle}</p>
+        <p id="ai-desk-reg-title" className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.regTitle}</p>
       </div>
       <p className="mb-4 font-sans text-sm leading-relaxed text-white/80">{t.regBody}</p>
 
       {/* Honeypot — visually hidden AND hidden from assistive tech. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label>
-          Leave empty
           <input tabIndex={-1} autoComplete="off" value={form.botField} onChange={(e) => set("botField")(e.target.value)} />
         </label>
       </div>
@@ -144,9 +162,9 @@ export function ChatRegistrationPanel({ lang, sessionToken, summary, onUnlocked,
           <span className="sr-only">{t.phone}</span>
           <input className={field} type="tel" placeholder={t.phone} autoComplete="tel" maxLength={40} value={form.phone} onChange={(e) => set("phone")(e.target.value)} />
         </label>
-        <p className="font-sans text-[11px] text-white/60">{t.contactHint}</p>
+        <p className="font-sans text-xs text-white/60">{t.contactHint}</p>
         <label className="block">
-          <span className="mb-1 block font-mono text-[10px] uppercase tracking-[0.18em] text-white/70">{t.interest}</span>
+          <span className="mb-1 block font-mono text-xs uppercase tracking-[0.12em] text-white/70">{t.interest}</span>
           <select className={field} value={form.interest} onChange={(e) => set("interest")(e.target.value)}>
             {t.interests.map(([v, label]) => (
               <option key={v} value={v} className="bg-navy-deep">{label}</option>
@@ -160,7 +178,7 @@ export function ChatRegistrationPanel({ lang, sessionToken, summary, onUnlocked,
             checked={form.messagingConsent === "yes"}
             onChange={(e) => set("messagingConsent")(e.target.checked ? "yes" : "no")}
           />
-          <span className="font-sans text-[10px] leading-[1.45] text-white/70">{t.consent}</span>
+          <span className="font-sans text-xs leading-[1.45] text-white/70">{t.consent}</span>
         </label>
       </div>
 
@@ -169,11 +187,11 @@ export function ChatRegistrationPanel({ lang, sessionToken, summary, onUnlocked,
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-4 inline-flex w-full items-center justify-center gap-2 bg-gold px-5 py-3 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-navy-deep transition-opacity hover:opacity-90 disabled:opacity-60"
+        className="mt-4 inline-flex w-full items-center justify-center gap-2 bg-gold px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90 disabled:opacity-60"
       >
         {status === "submitting" ? <><Loader2 size={13} className="animate-spin" aria-hidden="true" /> {t.submitting}</> : t.submit}
       </button>
-      <p className="mt-3 font-sans text-[10px] text-white/60">
+      <p className="mt-3 font-sans text-xs text-white/60">
         {t.privacy}{" "}
         <a href="/privacy" className="underline hover:text-gold">{t.privacyLink}</a>
       </p>

@@ -134,4 +134,17 @@ assert.match(readFileSync("netlify/functions/ai-desk.ts", "utf8"), /abortSignal:
 
 assert.match(readFileSync("netlify/functions/_shared/aiDeskSystemPrompt.ts", "utf8"), /not every property appears on every website or app/, "200+ portals figure must carry its caveat");
 
+// The forced handoff must agree with the server's turn ceiling, or the
+// "questions left" counter promises questions the desk will not answer.
+assert.match(prompt, /When the current turn count reaches \$\{REGISTERED_TURNS\}/);
+assert.doesNotMatch(prompt, /After 8 or more user messages/);
+// An empty model reply must never reach the browser (it would lock the chat).
+const deskSrc = readFileSync("netlify/functions/ai-desk.ts", "utf8");
+assert.match(deskSrc, /guardAiDeskResponse\(cleanedText\) \|\| /, "empty replies fall back to a contact message");
+assert.match(readFileSync("src/components/IntelligenceDesk.tsx", "utf8"), /if \(!aiResponse\)/, "the chat never stores an empty assistant turn");
+// Chat registration delivers the lead even when the unlock call fails.
+const regPanel = readFileSync("src/components/housebot/ChatRegistrationPanel.tsx", "utf8");
+assert.match(regPanel, /submitWithBackup\(/, "chat registration uses the standard two-path delivery");
+assert.match(regPanel, /rejected = res\.status === 400 && data\.expired !== true/, "only a real rejection withholds the lead");
+
 console.log("verify:ai-desk-quota ✓ server-side session quota, registration gate, daily caps, token integrity");

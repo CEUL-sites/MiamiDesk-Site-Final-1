@@ -16,6 +16,8 @@ import { CityListingsSample } from "../components/CityListingsSample";
 import { NearbyMarkets } from "../components/NearbyMarkets";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { CONTACT, LEAD_MAGNETS } from "../constants";
+import { HeroTitle } from "../components/HeroTitle";
+import { ASSOCIATION_RANK_NOTE } from "../data/figures";
 
 const SUNRISE_FAQS = [
   {
@@ -27,8 +29,8 @@ const SUNRISE_FAQS = [
     a: "Sunrise offers competitive value pricing relative to adjacent Weston, which can expand the buyer pool — particularly for buyers priced out of Weston's gated community market. Properties in Sunrise's Sawgrass corridor and well-maintained communities attract buyers who prioritize expressway access and school quality alongside affordability. Carlos provides a comparative market analysis covering both markets as needed.",
   },
   {
-    q: "Is there strong Latin American buyer demand in Sunrise?",
-    a: "Yes — Sunrise has meaningful Venezuelan, Colombian, and broader Latin American buyer demand, driven by the city's proximity to Weston's established LATAM community infrastructure and its accessible price points. Carlos's bilingual professional network and LATAM buyer pipeline directly serve this demand profile.",
+    q: "Do you work with sellers and buyers' agents in English and Spanish?",
+    a: "Yes. Carlos and our team work in English and Spanish, with local sellers and with owners who live outside Florida. Every Sunrise listing is offered to all qualified buyers through the Miami MLS and its syndication channels, in line with fair housing law.",
   },
   {
     q: "Which Sunrise communities generate the most buyer activity?",
@@ -45,12 +47,12 @@ export default function SellSunrisePage() {
     <>
       <Helmet>
         <title>Sell Your Home in Sunrise, FL</title>
-        <meta name="description" content="Sunrise, FL listing agent — MLS positioning, buyer-agent activation, Latin American buyer access. Free strategy review. Carlos Uzcategui, FL SL705771." />
+        <meta name="description" content="Sunrise, FL listing agent — MLS positioning, buyer-agent outreach, international distribution. Free strategy review. Carlos Uzcategui, FL SL705771." />
         <link rel="canonical" href="https://homesprofessional.com/sell-sunrise" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/sell-sunrise" />
-        <meta property="og:title" content="Sell Your Sunrise, FL Home | Professional MLS Positioning | Carlos Uzcategui" />
-        <meta property="og:description" content="Professional seller representation in Sunrise, FL — MLS activation, Latin American buyer-agent network access, and global distribution. Free confidential strategy review." />
+        <meta property="og:title" content="Sell Your Sunrise, FL Home | Carlos Uzcategui" />
+        <meta property="og:description" content="Professional seller representation in Sunrise, FL — MLS placement, buyer-agent outreach, and global distribution. Free confidential strategy review." />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Sell Your Sunrise, FL Home | Carlos Uzcategui, FL SL705771" />
@@ -92,13 +94,15 @@ export default function SellSunrisePage() {
           <LazyVideo idle src="/videos/best_exposure_listings.mp4" className="absolute inset-0 h-full w-full object-cover opacity-[0.14] pointer-events-none" />
           <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-transparent to-navy-deep/80 pointer-events-none" />
           <div className="relative">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">Sunrise, FL · Seller Advisory</p>
-            <h1 className="mx-auto mt-6 max-w-4xl font-serif leading-tight text-white" style={{ fontSize: "clamp(1.9rem, 5.5vw, 3.2rem)" }}>
-              Sell your Sunrise home with the reach<br />
-              <em className="italic text-gold">of the world's largest local REALTOR® association.</em>
-            </h1>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Sunrise, FL · Seller Advisory</p>
+            <HeroTitle
+              lead="Sell your Sunrise home with the reach"
+              payoff="of the world's largest local REALTOR® association."
+              note={ASSOCIATION_RANK_NOTE.en}
+              keep={["Sunrise"]}
+            />
             <p className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/60">
-              Sunrise's diverse communities, Sawgrass corridor access, and Latin American buyer demand require
+              Sunrise's range of communities, Sawgrass corridor access, and pricing relative to Weston require
               a listing agent who understands competitive positioning relative to adjacent markets and can activate the full international buyer network.
               Professional MLS positioning. Buyer-agent activation. International distribution.
             </p>
@@ -132,23 +136,23 @@ export default function SellSunrisePage() {
                   </svg>
                 ))}
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/70">
+              <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
                 5.0 · Free &amp; confidential · No listing commitment · Personal reply from Carlos
               </span>
             </div>
 
             <blockquote className="mx-auto mt-5 max-w-md border-l-2 border-gold/30 pl-4 text-left">
               <p className="font-sans text-sm italic leading-relaxed text-white/55">"Carlos positioned our home relative to the Weston market in a way that attracted buyers specifically comparison shopping between the two cities. That's real strategy."</p>
-              <footer className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gold/50">— Andrea T., Sunrise, FL</footer>
+              <footer className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold/50">— Andrea T., Sunrise, FL</footer>
             </blockquote>
 
             <div className="mt-5 flex items-center justify-center gap-2">
-              <a href={LEAD_MAGNETS.sellerNetSheet.url} download className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-gold/70 underline-offset-2 hover:text-gold hover:underline">
+              <a href={LEAD_MAGNETS.sellerNetSheet.url} download className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold/70 underline-offset-2 hover:text-gold hover:underline">
                 <Download size={11} />
                 Or download the Seller's Net Sheet 2026
               </a>
             </div>
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-white/70">
+            <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
               United Realty Group · CLHMS · FL SL705771 · 25 Years Licensed in Florida · Office: Weston, FL 33331
             </p>
             <HeroReachBar />
@@ -158,27 +162,26 @@ export default function SellSunrisePage() {
         {/* Market positioning */}
         <section className="bg-ivory py-14 md:py-20">
           <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">Why Sunrise</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Why Sunrise</p>
             <h2 className="mt-5 max-w-3xl font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
-              A diverse Broward market with strong Latin American demand and Sawgrass corridor access.
+              A Broward market with a wide range of communities and Sawgrass corridor access.
             </h2>
             <p className="mt-6 max-w-3xl font-sans text-base leading-relaxed text-ink-primary/65">
-              Sunrise combines accessible pricing relative to adjacent Weston with strong Latin American community
-              infrastructure and direct Sawgrass Expressway access. The city's diverse housing inventory —
-              from established single-family communities to newer townhome developments — attracts a broad
-              buyer pool including families relocating from Venezuela, Colombia, and across South America who
-              are drawn by the Sawgrass corridor's bilingual services and school access.
+              Sunrise combines accessible pricing relative to adjacent Weston with direct Sawgrass Expressway access,
+              Sawgrass Mills and the Amerant Bank Arena. The city's housing inventory — from established single-family
+              communities to newer townhome developments — draws first-time buyers, move-up families and relocating
+              households who weigh schools, commute access and price.
             </p>
             <div className="mt-10 grid gap-px border border-hairline bg-hairline sm:grid-cols-3">
               {[
-                { label: "Buyer Profile", value: "Diverse + LATAM", sub: "Strong Venezuelan and Colombian demand; Weston-adjacent pricing" },
+                { label: "Housing Mix", value: "Single-Family + Townhome", sub: "Established communities and newer developments; Weston-adjacent pricing" },
                 { label: "Access", value: "Sawgrass Corridor", sub: "Direct expressway access and proximity to Weston infrastructure" },
                 { label: "Value Position", value: "Competitive Entry", sub: "Accessible pricing relative to Weston expands buyer pool" },
               ].map((stat) => (
                 <div key={stat.label} className="bg-white p-7">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">{stat.label}</p>
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{stat.label}</p>
                   <p className="mt-3 font-serif text-2xl text-navy-deep">{stat.value}</p>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/50">{stat.sub}</p>
+                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/70">{stat.sub}</p>
                 </div>
               ))}
             </div>
@@ -190,7 +193,7 @@ export default function SellSunrisePage() {
           <div className="mx-auto max-w-5xl px-6">
             <div className="grid gap-12 md:grid-cols-2 md:items-center">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">The Network Advantage</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">The Network Advantage</p>
                 <h2 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">
                   Your Sunrise listing reaches every buyer,<br />
                   <em className="italic text-gold">everywhere they're looking.</em>
@@ -200,10 +203,10 @@ export default function SellSunrisePage() {
                 </p>
                 <ul className="mt-8 space-y-3">
                   {[
-                    "Miami and South Florida REALTORS® MLS — 93,000 member agents",
+                    "Miami and South Florida REALTORS® MLS — 93,000 members",
                     "Eligible syndication across 200+ global portals in 19 languages",
                     "United Realty Group — 3,500+ agents across the Florida office network",
-                    "Direct LATAM and European buyer pipeline",
+                    "Bilingual English and Spanish representation",
                     "437+ international agreements across 75+ countries",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3 font-sans text-sm text-white/70">
@@ -217,11 +220,11 @@ export default function SellSunrisePage() {
                 {[
                   { label: "Strategy", text: "Pricing analysis + CMA with competitive positioning vs. Weston and Coral Springs" },
                   { label: "Positioning", text: "Professional MLS activation through United Realty Group" },
-                  { label: "Distribution", text: "Buyer-agent outreach + LATAM referral network" },
+                  { label: "Distribution", text: "Buyer-agent outreach + international referral network" },
                   { label: "Negotiation", text: "Offer review, terms strategy, and closing coordination" },
                 ].map((step) => (
                   <div key={step.label} className="flex gap-6 bg-navy p-6">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold/70 w-24 flex-shrink-0 pt-0.5">{step.label}</span>
+                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold w-24 flex-shrink-0 pt-0.5">{step.label}</span>
                     <p className="font-sans text-sm text-white/65">{step.text}</p>
                   </div>
                 ))}
@@ -234,7 +237,7 @@ export default function SellSunrisePage() {
         <section className="border-t border-gold/20 bg-navy py-12 md:py-20 text-white">
           <div className="mx-auto max-w-4xl px-6">
             <div className="mb-12 text-center">
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">Sunrise Sellers Ask</p>
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Sunrise Sellers Ask</p>
               <h2 className="mt-4 font-serif text-4xl leading-tight text-white lg:text-5xl">Common questions.</h2>
             </div>
             <FaqAccordion faqs={SUNRISE_FAQS} />
@@ -244,17 +247,17 @@ export default function SellSunrisePage() {
         {/* Journal crosslinks */}
         <section className="bg-ivory py-12 md:py-16">
           <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold mb-6">Sunrise Market Research</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-6">Sunrise Market Research</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <a href="/journal/selling-sunrise-home-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold/70 mb-3">Seller Strategy</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Strategy</p>
                 <h3 className="font-serif text-lg text-navy-deep leading-snug">Selling Your Sunrise, FL Home — Pricing Strategy in a Weston-Adjacent Market</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/55">Read the market analysis →</p>
+                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the market analysis →</p>
               </a>
               <a href="/journal/hoa-impact-home-sale-south-florida-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold/70 mb-3">Seller Strategy</p>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Strategy</p>
                 <h3 className="font-serif text-lg text-navy-deep leading-snug">HOA Financials and Your Home's Sale Price — What Sawgrass-Area Sellers Need to Know</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/55">Read the HOA guide →</p>
+                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the HOA guide →</p>
               </a>
             </div>
           </div>
@@ -269,14 +272,14 @@ export default function SellSunrisePage() {
         <section className="bg-navy-deep py-16 md:py-24" id="contact">
           <div className="mx-auto max-w-5xl px-6">
             <div className="mb-10 text-center">
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">Sunrise Seller Review</p>
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Sunrise Seller Review</p>
               <h2 className="mt-3 font-serif text-3xl text-white">Request a private property positioning review.</h2>
-              <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/50">
+              <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/60">
                 No listing commitment required. Our team reviews every Sunrise submission before responding.
               </p>
             </div>
             <SellerIntakeForm sourcePage="sell-sunrise" />
-            <div className="mt-6 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/70">
+            <div className="mt-6 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
               <BadgeCheck size={14} className="text-gold" />
               Confidential · Licensed Professional · Equal Housing Opportunity
             </div>

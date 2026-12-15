@@ -1,9 +1,10 @@
 ---
 title: "How to Sell and Buy a House at the Same Time in Florida: Bridge Loan, HELOC or Sell First"
-seoTitle: "Sell and Buy a House at the Same Time in Florida (2026)"
+seoTitle: "How to Sell and Buy a House at the Same Time in Florida"
 date: "2026-11-19"
+updated: "2026-12-14"
 slug: "sell-and-buy-house-same-time-florida-2026"
-excerpt: "How to sell and buy a house at the same time in Florida in 2026: bridge loan, HELOC or sell first, with the state taxes on new mortgages and the lender rules."
+excerpt: "How to sell a house and buy a new one at the same time in Florida in 2026: the step-by-step process, bridge loan vs HELOC vs selling first, and costs."
 category: "Seller Strategy"
 image: "/images/journal/og/sell-and-buy-house-same-time-florida-2026.jpg"
 created_by: "claude"
@@ -12,7 +13,7 @@ funnel_stage: "consideration"
 content_goal: "seller_lead"
 ---
 
-To sell and buy a house at the same time in Florida in 2026, an owner chooses between three structures: sell first and stay on through an extended closing or a post-closing occupancy, buy first with a bridge loan or a HELOC, or make the purchase contingent on the sale. With the 30-year fixed rate at 7.11% and Florida taxing every new mortgage when it is recorded, borrowing the gap costs more than many owners expect.
+To sell a house and buy a new one at the same time in Florida in 2026, an owner chooses between three structures: sell first and stay on through an extended closing or a post-closing occupancy, buy first with a bridge loan or a HELOC, or make the purchase contingent on the sale. With the 30-year fixed rate at 7.23% on December 10, 2026 and Florida taxing every new mortgage when it is recorded, borrowing the gap costs more than many owners expect. In South Florida's single-family market, where October 2026 supply stood at 5.4 months in Miami-Dade and 4.4 months in Broward, many sellers have the leverage to negotiate the closing date or a short occupancy instead.
 
 > Research note from The Miami Desk: this briefing was researched and drafted by our AI research team, checked figure by figure against the primary sources listed at the end, and reviewed by Carlos Uzcategui before publication.
 
@@ -29,6 +30,30 @@ Every simultaneous move in Florida comes down to one of three sequences. Each so
 | Sale-contingent purchase | Offer on the next home subject to selling the current one | No new financing | Many sellers decline the contingency, or price it in |
 
 Most South Florida owners who are downsizing, or moving within the region, end up choosing between the first two. The third works in some segments and not in others, as discussed below.
+
+## The Process, Step by Step
+
+Whatever the structure, the process for selling and buying a home at the same time in Florida follows the same order. Getting the first three steps done before the listing goes live is what keeps the two closings in step.
+
+1. **Get pre-approved for the next purchase, on both scenarios.** Ask the lender to qualify you with the current home still owned and with it sold. The difference tells you whether buying first is available at all.
+2. **Price the current home and estimate the net proceeds.** A comparable-sales valuation and a net sheet show how much equity the sale releases after closing costs, and therefore how much, if anything, needs to be borrowed.
+3. **Choose the structure.** Sell first, buy first with a bridge loan or HELOC, or write a sale-contingent offer, using the costs and risks set out in this guide.
+4. **List the current home with the timing terms decided.** Know in advance the closing date you will ask for, and whether you will request a post-closing occupancy, so they can be negotiated with the first strong offer rather than after it.
+5. **Write the purchase contract to match.** Align the purchase closing date with the sale closing date, or with the end of the occupancy period, and confirm with the closing agent that the sale proceeds can fund the purchase on that date.
+6. **Close in sequence.** In a sell-first plan the sale closes first and its proceeds fund the purchase; in a buy-first plan the bridge loan or line is repaid from the sale proceeds at the later closing.
+
+## How Much Timing Leverage South Florida Sellers Have
+
+Whether a buyer will accept a later closing or a post-closing occupancy depends on how much competition the home faces. The October 2026 county reports from MIAMI REALTORS® + RWorld show a split market:
+
+| October 2026 | Median sale price | Months of supply | Median days to contract | Share of original list price received |
+|---|---|---|---|---|
+| Miami-Dade single-family | $706,000 | 5.4 | 42 | 96% |
+| Miami-Dade condo | $397,500 | 12.7 | 70 | 94% |
+| Broward single-family | $610,000 | 4.4 | 41 | 96% |
+| Broward condo | $240,300 | 10.6 | 65 | 92% |
+
+The reports classify the single-family figures as a seller's market and the condo figures as a buyer's market. A single-family seller in either county is generally in a position to ask for closing terms that fit the next purchase. A condo seller facing more than ten months of supply usually has less room, which makes a realistic list price and an early decision on the structure more important. City-level conditions differ from these county figures; our seller pages for [Miami](/sell-miami), [Fort Lauderdale](/sell-fort-lauderdale) and [Weston](/sell-weston) cover local demand.
 
 ## What Florida Charges When You Borrow the Gap
 
@@ -65,7 +90,7 @@ The [Fannie Mae Selling Guide](https://selling-guide.fanniemae.com/sel/b3-6-05/m
 
 In plain terms, a buyer financing the next home with a conventional loan who has not yet sold may have to qualify while carrying the current home and the bridge debt together. Owners with substantial equity but modest current income, a common profile among long-term South Florida homeowners preparing to downsize, can find that ratio harder to meet than the equity would suggest.
 
-The rate environment adds weight to the decision. The [Freddie Mac Primary Mortgage Market Survey](https://www.freddiemac.com/pmms) reported the 30-year fixed rate at 7.11% as of November 12, 2026, against 6.24% a year earlier, and the 15-year fixed rate at 6.45%. Borrowing to bridge the gap means carrying debt at those levels, even briefly.
+The rate environment adds weight to the decision. The [Freddie Mac Primary Mortgage Market Survey](https://www.freddiemac.com/pmms) reported the 30-year fixed rate at 7.23% as of December 10, 2026, against 6.22% a year earlier, and the 15-year fixed rate at 6.51%. Borrowing to bridge the gap means carrying debt at those levels, even briefly.
 
 ## Selling First: Extended Closing or Post-Closing Occupancy
 
@@ -109,13 +134,13 @@ Our team works in English and Spanish. When an owner is selling and buying at on
 
 Book a Private Seller Strategy Review. Carlos Uzcategui and our team review your current home's pricing and demand, the timing of your next purchase, and which of the three structures fits, then outline a sale plan that keeps the two transactions in step. There is no listing commitment.
 
-[Book a Private Seller Strategy Review](/home-value?utm_source=journal&utm_medium=organic&utm_campaign=sell-and-buy-house-same-time-florida-2026)
+[Book a Private Seller Strategy Review](/home-value)
 
 Prefer a direct conversation? WhatsApp +1 954-865-6622 (United States), WhatsApp +34 646 85 30 78 (Spain), or email contact@carlosre.com. Owners comparing approaches can also start with our [South Florida seller strategy page](/sell) or the [current market data](/market-data).
 
 ## Source and Compliance Notes
 
-Sources: [Florida Statutes, section 201.08 (2026)](https://www.flsenate.gov/Laws/Statutes/2026/201.08) · [Florida Statutes, section 199.133 (2026)](https://www.flsenate.gov/Laws/Statutes/2026/199.133) · [Florida Statutes, section 199.135 (2026)](https://www.flsenate.gov/Laws/Statutes/2026/199.135) · [Florida Statutes, section 199.143 (2026)](https://www.flsenate.gov/Laws/Statutes/2026/199.143) · [Florida Department of Revenue, Documentary Stamp Tax](https://floridarevenue.com/taxes/taxesfees/Pages/doc_stamp.aspx) · [Fannie Mae Selling Guide, Monthly Debt Obligations](https://selling-guide.fanniemae.com/sel/b3-6-05/monthly-debt-obligations) · [Freddie Mac Primary Mortgage Market Survey](https://www.freddiemac.com/pmms) · Association network and United Realty Group figures from the HomesProfessional verified figures register.
+Sources: [Florida Statutes, section 201.08 (2026)](https://www.flsenate.gov/Laws/Statutes/2026/201.08) · [Florida Statutes, section 199.133 (2026)](https://www.flsenate.gov/Laws/Statutes/2026/199.133) · [Florida Statutes, section 199.135 (2026)](https://www.flsenate.gov/Laws/Statutes/2026/199.135) · [Florida Statutes, section 199.143 (2026)](https://www.flsenate.gov/Laws/Statutes/2026/199.143) · [Florida Department of Revenue, Documentary Stamp Tax](https://floridarevenue.com/taxes/taxesfees/Pages/doc_stamp.aspx) · [Fannie Mae Selling Guide, Monthly Debt Obligations](https://selling-guide.fanniemae.com/sel/b3-6-05/monthly-debt-obligations) · [Freddie Mac Primary Mortgage Market Survey, December 10, 2026](https://www.freddiemac.com/pmms) · [MIAMI REALTORS® + RWorld, Miami-Dade October 2026 report](https://www.miamirealtors.com/2026/11/16/miami-dade-home-sales-continue-to-outpace-last-year/) · [MIAMI REALTORS® + RWorld, Broward October 2026 report](https://www.miamirealtors.com/2026/11/16/broward-real-estate-market-shows-resilience-through-october/) · Association network and United Realty Group figures from the HomesProfessional verified figures register.
 
 How this article was made: our AI research team gathers the day's market data and drafts the analysis, every statistic is traced to a primary source listed above, and Carlos Uzcategui reviews and approves each post before it is published. Questions or corrections: contact@carlosre.com.
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { classifyInquiry, buildContactProperties, makeJob, syncJob, HubSpotClient, PROPERTY_DEFINITIONS, inquiryNote, programTag } from '../netlify/functions/_shared/hubspotSync.mjs';
+import { classifyInquiry, eligibleForSellerNurture, buildContactProperties, makeJob, syncJob, HubSpotClient, PROPERTY_DEFINITIONS, inquiryNote, programTag } from '../netlify/functions/_shared/hubspotSync.mjs';
 
 test('professional submissions expose brokerage, market and referral fields without replacing identity',()=>{
  const job=makeJob('referral-intake',{licenseeName:'Ana Agent',email:'agent@example.invalid',phone:'+19545550101',brokerageName:'Example Brokerage',country:'Spain',registrationPurpose:'agent_registration',referralType:'Buyer mandate',clientName:'Separate Client'},'agent-profile');
@@ -109,12 +109,15 @@ test('existing professional company, website and role are fetched before blank-o
 });
 
 test('every contactable form has a category; address-only stage is excluded', () => {
-  for (const f of ['seller-hero','seller-intake','seller-consultation']) assert.equal(classifyInquiry(f,{}),'south_florida_seller');
+  for (const f of ['seller-hero','seller-intake']) assert.equal(classifyInquiry(f,{}),'south_florida_seller');
+  assert.equal(classifyInquiry('seller-consultation',{}),'needs_review');
   assert.equal(classifyInquiry('buyer-mandate',{}),'buyer');
   assert.equal(classifyInquiry('referral-intake-es',{}),'referral_partner');
   assert.equal(classifyInquiry('agency-partner-intake',{}),'agency_developer');
   assert.equal(classifyInquiry('global-desk-listing',{submitterType:'agency'}),'agency_developer');
   assert.equal(classifyInquiry('spain-seller',{}),'international_owner');
+  assert.equal(classifyInquiry('cooperation-register',{role:'owner'}),'international_owner');
+  assert.equal(classifyInquiry('cooperation-register',{role:'agency'}),'agency_developer');
   assert.equal(classifyInquiry('lead-magnet-download',{}),'guide_request');
   assert.equal(makeJob('seller-valuation-step1',{propertyAddress:'123 Main'},'stage'),null);
   assert.equal(makeJob('unknown',{email:'a@example.com'},'unknown'),null);
@@ -124,8 +127,41 @@ test('contact intent preserves desk and classifies each inquiry without seller f
   const job = makeJob('seller-consultation', {email:'intent@example.com', desk}, `contact-${desk}`);
   assert.equal(job.category, category);
   assert.equal(job.fields.desk, desk);
+  if(['buyer','referral'].includes(desk)) assert.equal(job.fields._phoneRegion,'unknown');
  }
- assert.equal(classifyInquiry('seller-consultation', {}), 'south_florida_seller');
+ assert.equal(classifyInquiry('seller-consultation', {inquiryIntent:'seller'}), 'south_florida_seller');
+ assert.equal(classifyInquiry('seller-consultation', {inquiryIntent:'buyer'}), 'buyer');
+ for(const inquiryIntent of ['', 'professional', 'unsure', 'unexpected', 'constructor', '__proto__']) {
+  const job=makeJob('seller-consultation',{email:'review@example.invalid',inquiryIntent},'review-'+inquiryIntent);
+  assert.equal(job.category,'needs_review');
+  assert.equal(buildContactProperties(job,{hp_inquiry_categories:'south_florida_seller'}).hp_inquiry_categories,undefined);
+  assert.match(inquiryNote(job),/Inquiry needs review/);
+ }
+});
+test('unconfirmed consultation produces a neutral task without changing existing category',async()=>{
+ const state=referralApi({existing:[{id:'existing',properties:{email:'review@example.invalid',hp_inquiry_categories:'south_florida_seller'}}]});
+ const job=makeJob('seller-consultation',{email:'review@example.invalid',inquiryIntent:'professional',message:'Business proposal'},'vendor');
+ await syncJob(job,state.api,async()=>{},'owner');
+ assert.equal(state.contacts.get('existing').properties.hp_inquiry_categories,'south_florida_seller');
+ assert.match(state.tasks[0].properties.hs_task_subject,/Inquiry needs review/);
+ assert.match(state.notes[0].properties.hs_note_body,/professional/);
+});
+test('nurture requires affirmative seller intent on consultations, including calculator',async()=>{
+ for(const f of [{},{inquiryIntent:'professional'},{inquiryIntent:'buyer'},{source:'net-proceeds-calculator'}]) assert.equal(eligibleForSellerNurture('seller-consultation',f),false);
+ assert.equal(eligibleForSellerNurture('seller-consultation',{inquiryIntent:'seller'}),true);
+ assert.equal(eligibleForSellerNurture('seller-consultation',{desk:'buyer',inquiryIntent:'seller'}),false);
+ assert.equal(eligibleForSellerNurture('seller-hero',{}),true);
+ assert.equal(classifyInquiry('seller-consultation',{source:'net-proceeds-calculator'}),'south_florida_seller');
+ const {enqueueBackupLead}=await import('../netlify/functions/_shared/hubspotQueue.mjs');
+ const store=memoryStore();
+ await enqueueBackupLead({formName:'seller-consultation',email:'calc@example.invalid',formRenderedAt:'123',crmFields:{source:'net-proceeds-calculator'}},store);
+ assert.equal([...store.data.values()].find(j=>j.form==='seller-consultation').category,'south_florida_seller');
+ const sellerStore=memoryStore();
+ await enqueueBackupLead({formName:'seller-consultation',email:'seller@example.invalid',formRenderedAt:'123',crmFields:{inquiryIntent:'seller'}},sellerStore);
+ assert.equal([...sellerStore.data.values()].find(j=>j.form==='seller-consultation').category,'south_florida_seller');
+ const reviewStore=memoryStore();
+ await enqueueBackupLead({formName:'seller-consultation',email:'vendor@example.invalid',formRenderedAt:'123',crmFields:{inquiryIntent:'professional'}},reviewStore);
+ assert.equal([...reviewStore.data.values()].find(j=>j.form==='seller-consultation').category,'needs_review');
 });
 test('partner aliases, complete attribution, and repeated inquiry identity are retained',()=>{
  const j=makeJob('agency-partner-intake',{agentName:'Ana',whatsapp:'+34 600 111 222',utm_source:'linkedin',consent:'yes'},'one');
@@ -177,8 +213,9 @@ test('queue retains submissions while disabled; duplicate delivery does not rese
  const data=new Map();const store={get:async k=>data.get(k)||null,setJSON:async(k,v,o)=>{if(o?.onlyIfNew&&data.has(k))return{modified:false};data.set(k,structuredClone(v));return{modified:true}}};
  const p={id:'submission',form_name:'seller-hero',data:{email:'a@example.com',propertyAddress:'123 Main'}};
  await enqueueSubmission(p,store);const key=[...data.keys()][0];const j=data.get(key);j.contactId='done';data.set(key,j);
- await enqueueSubmission(p,store);assert.equal(data.size,1);assert.equal(data.get(key).contactId,'done');
- await enqueueSubmission({form_name:'seller-valuation-step1',data:{propertyAddress:'123 Main'}},store);assert.equal(data.size,1);
+ const pending=()=>[...data.keys()].filter(k=>k.startsWith('pending/')).length;
+ await enqueueSubmission(p,store);assert.equal(pending(),1);assert.equal(data.get(key).contactId,'done');
+ await enqueueSubmission({form_name:'seller-valuation-step1',data:{propertyAddress:'123 Main'}},store);assert.equal(pending(),1);
 });
 
 test('email match with a different submitted-phone owner requires review',async()=>{
@@ -219,7 +256,7 @@ function memoryStore(){
 test('disabled processor performs no CRM writes and keeps the queue',async()=>{
  const {drainInquiries,enqueueSubmission}=await import('../netlify/functions/_shared/hubspotQueue.mjs');
  const store=memoryStore();await enqueueSubmission({id:'disabled',form_name:'seller-hero',data:{email:'a@example.com'}},store);
- const result=await drainInquiries(store);assert.equal(result.status,'not_configured');assert.equal(store.data.size,1);
+ const result=await drainInquiries(store);assert.equal(result.status,'not_configured');assert.equal([...store.data.keys()].filter(k=>k.startsWith('pending/')).length,1);
 });
 
 test('processor acquires one lease, moves completed jobs to done, and retains review jobs',async()=>{
@@ -444,4 +481,131 @@ test('GILMAR Spain desk leads are labelled in the note and task while Miami lead
   createNote:async()=>({id:'n'}),createTask:async p=>{created.push(p);return {id:'t'};}};
  await syncJob(gilmar,api,async()=>{},'owner');
  assert.match(created[0].hs_task_subject,/· GILMAR Spain$/);
+});
+
+const okApi=()=>{let contacts=0,notes=0,tasks=0;return {counts:()=>({contacts,notes,tasks}),findContact:async()=>null,createContact:async()=>({id:String(++contacts)}),updateContact:async()=>{},createNote:async()=>({id:'n'+(++notes)}),createTask:async()=>({id:'t'+(++tasks)})};};
+const backupLead={formName:'seller-hero',name:'Pat Owner',email:'Pat@Example.com',phone:'+19545550101',propertyAddress:'1 Main St',sourcePage:'hero-en',botField:'',formRenderedAt:'1800000000000'};
+
+test('backup lead waits, then reaches HubSpot when the primary path never fires',async()=>{
+ const {drainInquiries,enqueueBackupLead,BACKUP_DELAY_MS}=await import('../netlify/functions/_shared/hubspotQueue.mjs');
+ const store=memoryStore(),api=okApi();
+ assert.equal((await enqueueBackupLead(backupLead,store)).status,'queued');
+ await drainInquiries(store,api,'owner');assert.deepEqual(api.counts(),{contacts:0,notes:0,tasks:0});
+ const [key,job]=[...store.data.entries()].find(([k])=>k.startsWith('pending/'));
+ assert.equal(job.nextAttemptAt-Date.parse(job.at),BACKUP_DELAY_MS);
+ await store.setJSON(key,{...job,nextAttemptAt:0});
+ await drainInquiries(store,api,'owner');assert.deepEqual(api.counts(),{contacts:1,notes:1,tasks:1});
+ assert.equal((await enqueueBackupLead(backupLead,store)).status,'synced');
+});
+
+test('backup lead is discarded when the same submission also arrived by the primary path',async()=>{
+ const {drainInquiries,enqueueBackupLead,enqueueSubmission}=await import('../netlify/functions/_shared/hubspotQueue.mjs');
+ for(const order of ['primary-first','backup-first']){
+  const store=memoryStore(),api=okApi();
+  const primary=()=>enqueueSubmission({id:'p1',form_name:'seller-hero',data:{name:'Pat Owner',email:'pat@example.com',phone:'+19545550101',formRenderedAt:backupLead.formRenderedAt}},store);
+  if(order==='primary-first')await primary();
+  await enqueueBackupLead(backupLead,store);
+  if(order==='backup-first')await primary();
+  for(const [k,j] of [...store.data.entries()])if(k.startsWith('pending/')&&j.backup)await store.setJSON(k,{...j,nextAttemptAt:0});
+  await drainInquiries(store,api,'owner');
+  assert.deepEqual(api.counts(),{contacts:1,notes:1,tasks:1},order);
+  assert.equal([...store.data.keys()].filter(k=>k.startsWith('pending/')).length,0,order);
+ }
+});
+
+test('an older primary submission does not swallow a new backup lead',async()=>{
+ const {drainInquiries,enqueueBackupLead,enqueueSubmission,BACKUP_MATCH_MS}=await import('../netlify/functions/_shared/hubspotQueue.mjs');
+ const store=memoryStore(),api=okApi();
+ await enqueueSubmission({id:'old',form_name:'seller-hero',data:{email:'pat@example.com',formRenderedAt:backupLead.formRenderedAt}},store);
+ await drainInquiries(store,api,'owner');
+ await enqueueBackupLead(backupLead,store,Date.now()+BACKUP_MATCH_MS+60_000);
+ for(const [k,j] of [...store.data.entries()])if(j.backup)await store.setJSON(k,{...j,nextAttemptAt:0});
+ await drainInquiries(store,api,'owner');assert.equal(api.counts().notes,2);
+});
+
+test('backup lead keeps country context and ignores unregistered or unreachable payloads',async()=>{
+ const {enqueueBackupLead}=await import('../netlify/functions/_shared/hubspotQueue.mjs');
+ const store=memoryStore();
+ await enqueueBackupLead({formName:'buyer-mandate',name:'Ana',phone:'5512345678',city:'Mexico',formRenderedAt:'1'},store);
+ const job=[...store.data.values()][0];
+ assert.equal(buildContactProperties(job).hp_phone_key,'525512345678');
+ assert.equal(job.fields.formRenderedAt,undefined);assert.equal(job.fields.botField,undefined);
+ assert.equal((await enqueueBackupLead({formName:'unknown',email:'a@example.com'},store)).status,'skipped');
+ assert.equal((await enqueueBackupLead({formName:'seller-hero',name:'No contact'},store)).status,'skipped');
+ assert.equal((await enqueueBackupLead(undefined,store)).status,'skipped');
+});
+
+test('primary marker holds no contact data and its failure never blocks the lead',async()=>{
+ const {enqueueSubmission}=await import('../netlify/functions/_shared/hubspotQueue.mjs');
+ const store=memoryStore();await enqueueSubmission({id:'m',form_name:'seller-hero',data:{email:'pat@example.com',formRenderedAt:'1'}},store);
+ const [k,v]=[...store.data.entries()].find(([key])=>key.startsWith('primary-seen/'));
+ assert.ok(!(k+JSON.stringify(v)).includes('pat'));
+ const broken=memoryStore(),set=broken.setJSON;broken.setJSON=async(key,...a)=>{if(key.startsWith('primary-seen/'))throw new Error('down');return set(key,...a);};
+ assert.equal((await enqueueSubmission({id:'m2',form_name:'seller-hero',data:{email:'b@example.com',formRenderedAt:'1'}},broken)).status,'queued');
+});
+
+test('a lead that could not be queued leaves no marker, so its backup copy survives',async()=>{
+ const {enqueueSubmission}=await import('../netlify/functions/_shared/hubspotQueue.mjs');
+ const store=memoryStore(),set=store.setJSON;store.setJSON=async(key,...a)=>{if(key.startsWith('pending/'))throw new Error('down');return set(key,...a);};
+ await assert.rejects(()=>enqueueSubmission({id:'x',form_name:'seller-hero',data:{email:'a@example.com',formRenderedAt:'1'}},store));
+ assert.equal([...store.data.keys()].length,0);
+});
+
+const referral=over=>({formName:'referral-intake',name:'Ana Agent',email:'agent@example.invalid',phone:'+19545550101',city:'Spain',formRenderedAt:'100',crmFields:{licenseeName:'Ana Agent',brokerageName:'Example',country:'Spain',registrationVersion:'2',registrationPurpose:'client_referral',clientName:'Casey Client',clientEmail:'client@example.invalid',clientPhone:'+19545550102',clientCountry:'United States',clientNeed:'buyer',clientLocation:'Weston',clientSharingConsent:'yes'},...over});
+const ready=async store=>{for(const [k,j] of [...store.data.entries()])if(k.startsWith('pending/'))await store.setJSON(k,{...j,nextAttemptAt:0});};
+
+test('a second submission from the same contact keeps its own backup copy',async()=>{
+ const {drainInquiries,enqueueBackupLead,enqueueSubmission}=await import('../netlify/functions/_shared/hubspotQueue.mjs');
+ const store=memoryStore(),api=okApi();
+ await enqueueSubmission({id:'r1',form_name:'referral-intake',data:{licenseeName:'Ana Agent',email:'agent@example.invalid',formRenderedAt:'100'}},store);
+ await enqueueBackupLead(referral({crmFields:{}}),store);
+ await enqueueBackupLead(referral({formRenderedAt:'200',crmFields:{}}),store);
+ await ready(store);await drainInquiries(store,api,'owner');
+ assert.equal(api.counts().notes,2);
+});
+
+test('a lead without a submission timestamp is never discarded as a duplicate',async()=>{
+ const {drainInquiries,enqueueBackupLead,enqueueSubmission}=await import('../netlify/functions/_shared/hubspotQueue.mjs');
+ const store=memoryStore(),api=okApi();
+ await enqueueSubmission({id:'n',form_name:'seller-hero',data:{email:'pat@example.com'}},store);
+ await enqueueBackupLead({...backupLead,formRenderedAt:''},store);
+ await ready(store);await drainInquiries(store,api,'owner');assert.equal(api.counts().notes,2);
+});
+
+test('a client referral that only reached the backup path registers and links the client',async()=>{
+ const {drainInquiries,enqueueBackupLead}=await import('../netlify/functions/_shared/hubspotQueue.mjs');
+ const store=memoryStore(),api=okApi(),links=[];api.associateContacts=async(a,b)=>{links.push([a,b]);};
+ await enqueueBackupLead(referral(),store);await ready(store);await drainInquiries(store,api,'owner');
+ assert.equal(api.counts().contacts,2);assert.deepEqual(links,[['1','2']]);
+ const held=memoryStore();await enqueueBackupLead(referral({crmFields:{...referral().crmFields,clientSharingConsent:''}}),held);
+ await ready(held);await drainInquiries(held,okApi(),'owner');
+ assert.equal([...held.data.values()].find(j=>j.status==='review').lastError,'Client sharing authorization needs review');
+});
+
+test('structured fields cannot replace the screened identity and are bounded',async()=>{
+ const {enqueueBackupLead}=await import('../netlify/functions/_shared/hubspotQueue.mjs');
+ const store=memoryStore();
+ const crmFields={email:'victim@example.invalid',phone:'+19545550199',name:'Other',formName:'buyer-mandate','bad key':'x',nested:{a:1},message:'m'.repeat(9000)};
+ for(let i=0;i<100;i++)crmFields['extra'+String.fromCharCode(97+i%26)+'x'.repeat(i%5)+'y'.repeat(Math.floor(i/26))]='v';
+ await enqueueBackupLead({...backupLead,crmFields},store);
+ const job=[...store.data.values()][0];
+ assert.equal(job.form,'seller-hero');assert.equal(job.fields.email,'pat@example.com');assert.equal(job.fields.phone,'+19545550101');assert.equal(job.fields.name,'Pat Owner');
+ assert.equal(job.fields['bad key'],undefined);assert.equal(job.fields.nested,undefined);assert.ok(job.fields.message.length<=4000);assert.ok(Object.keys(job.fields).length<60);
+});
+
+test('submitter and interest answers keep backup leads in the right category',async()=>{
+ const {enqueueBackupLead}=await import('../netlify/functions/_shared/hubspotQueue.mjs');
+ for(const [raw,category] of [
+  [{formName:'global-desk-listing',email:'a@example.invalid',crmFields:{submitterType:'developer'}},'agency_developer'],
+  [{formName:'spain-seller',email:'a@example.invalid',crmFields:{role:'agency'}},'agency_developer'],
+  [{formName:'ai-desk-registration',email:'a@example.invalid',crmFields:{interest:'buying'}},'buyer'],
+ ]){const store=memoryStore();await enqueueBackupLead({...raw,formRenderedAt:'1'},store);assert.equal([...store.data.values()][0].category,category);}
+});
+
+test('review inquiries are listed for the daily digest',async()=>{
+ const {enqueueSubmission,drainInquiries,listReviewInquiries}=await import('../netlify/functions/_shared/hubspotQueue.mjs');
+ const store=memoryStore();await enqueueSubmission({id:'r',form_name:'seller-hero',data:{phone:'+19545550101'}},store);
+ assert.equal((await listReviewInquiries(store)).length,0);
+ await drainInquiries(store,{findContact:async()=>{throw Object.assign(new Error('Ambiguous phone identity'),{review:true})}},'owner');
+ const held=await listReviewInquiries(store);assert.equal(held.length,1);assert.equal(held[0].lastError,'Ambiguous phone identity');
 });

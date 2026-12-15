@@ -3,7 +3,7 @@ title: "How to Price a Single-Family Home in Broward County in 2026: Tight Suppl
 seoTitle: "How to Price a Single-Family Home in Broward County 2026"
 date: "2026-11-18"
 slug: "how-to-price-single-family-home-broward-county-2026"
-excerpt: "How to price a single-family home in Broward County in 2026: a $610,000 median, 4.4 months of supply, 96% of list received. Price to evidence, not scarcity."
+excerpt: "How to price a single-family home in Broward County in 2026: $610,000 median, 4.4 months of supply, 96% of list received. Price to evidence, not scarcity."
 category: "Seller Strategy"
 image: "/images/journal/og/how-to-price-single-family-home-broward-county-2026.jpg"
 created_by: "claude"
@@ -111,7 +111,7 @@ For a Broward single-family sale, our team builds the list price from current cl
 
 Book a Private Seller Strategy Review. Carlos Uzcategui and our team review your home's closed comparables, the competition in your price band, and your insurance and inspection readiness, then propose a list price and a distribution plan. There is no listing commitment.
 
-[Book a Private Seller Strategy Review](/seller-advisory?utm_source=journal&utm_medium=organic&utm_campaign=how-to-price-single-family-home-broward-county-2026)
+[Book a Private Seller Strategy Review](/home-value)
 
 Prefer a direct conversation? WhatsApp +1 954-865-6622 (United States), WhatsApp +34 646 85 30 78 (Spain), or email contact@carlosre.com.
 

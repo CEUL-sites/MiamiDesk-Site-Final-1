@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { InViewVideo } from "./InViewVideo";
 import {
   ArrowRight,
   BadgeCheck,
@@ -48,12 +49,12 @@ const CHANNELS: readonly ChannelItem[] = [
     tabLabelEs: "01 · Only a REALTOR®",
     badgeEn: "MIAMI REALTORS® + RWorld Campaign · Perfect Strangers",
     badgeEs: "Campaña MIAMI REALTORS® + RWorld · Perfect Strangers",
-    titleEn: "Perfect Strangers Become Coordinated Closings Through the 93,000-Agent Network.",
-    titleEs: "Desconocidos se convierten en cierres coordinados a través de la red de 93,000 agentes.",
+    titleEn: "Perfect Strangers Become Coordinated Closings Through the MLS Ecosystem of 93,000 Association Members.",
+    titleEs: "Desconocidos se convierten en cierres coordinados a través del ecosistema MLS de 93.000 miembros de la asociación.",
     summaryEn:
-      "In South Florida, over 90% of residential transactions close through cooperating buyer and seller agents working inside the MLS ecosystem—connecting two sides who never met before.",
+      "Nearly 9 of 10 U.S. buyers purchase through an agent or broker (NAR 2025 Profile)—cooperating agents inside the MLS ecosystem connect two sides who never met before.",
     summaryEs:
-      "En el sur de Florida, más del 90% de las operaciones residenciales se cierran mediante agentes colaboradores dentro del ecosistema MLS—conectando a compradores y vendedores con seguridad contractual.",
+      "Casi 9 de cada 10 compradores en EE. UU. compran a través de un agente (NAR, perfil 2025)—los agentes colaboradores dentro del ecosistema MLS conectan a compradores y vendedores con coordinación contractual.",
     spots: [
       {
         id: "perfect-strangers-spot",
@@ -65,7 +66,7 @@ const CHANNELS: readonly ChannelItem[] = [
         sourceLabelEn: "RWorld · Native HD Broadcast",
         sourceLabelEs: "RWorld · Emisión HD Nativa",
         videoSrc: "/videos/only_a_realtor_perfect_strangers.mp4",
-        posterSrc: "/images/posters/only_a_realtor_perfect_strangers.jpg",
+        posterSrc: "/images/posters/only_a_realtor_perfect_strangers-1280.webp",
         externalHref: "https://onlyarealtor.com",
       },
       {
@@ -83,9 +84,9 @@ const CHANNELS: readonly ChannelItem[] = [
       },
     ],
     metrics: [
-      { value: "93,000", labelEn: "MIAMI REALTORS® Members", labelEs: "Miembros MIAMI REALTORS®" },
-      { value: ">90%", labelEn: "Cooperating Agent Closings", labelEs: "Cierres entre Agentes" },
-      { value: "25 Yrs", labelEn: "Licensed FL Principal", labelEs: "Licencia FL desde 2001" },
+      { value: "93,000", labelEn: "Miami and South Florida REALTORS® Members", labelEs: "Miembros de Miami and South Florida REALTORS®" },
+      { value: "9/10", labelEn: "Buyers Purchase Through an Agent · NAR 2025", labelEs: "Compradores con agente · NAR 2025" },
+      { value: "25 Yrs", labelEn: "Licensed FL Sales Associate", labelEs: "Licencia FL desde 2001" },
     ],
     externalLinks: [
       {
@@ -252,21 +253,21 @@ const CHANNELS: readonly ChannelItem[] = [
     id: "miami-rankings",
     tabLabelEn: "04 · Miami & Global Rankings",
     tabLabelEs: "04 · Miami y Rankings Globales",
-    badgeEn: "MIAMI Association of REALTORS® · Global Market Standing & 437+ Partners",
-    badgeEs: "MIAMI Association of REALTORS® · Posicionamiento Global y 437+ Socios",
-    titleEn: "#1 U.S. Destination for International Capital & 437+ Partner Associations.",
-    titleEs: "Mercado nº 1 en EE. UU. para capital internacional y más de 437 asociaciones socias.",
+    badgeEn: "Miami and South Florida REALTORS® · Global Market Standing & 437+ Partners",
+    badgeEs: "Miami and South Florida REALTORS® · Posicionamiento Global y 437+ Socios",
+    titleEn: "South Florida, International Capital & 437+ Partner Associations.",
+    titleEs: "Sur de Florida, capital internacional y más de 437 asociaciones socias.",
     summaryEn:
-      "Backed by 93,000 MIAMI REALTORS® members, 200+ global portals in 19 languages, and 437+ international partner associations, South Florida connects domestic wealth migration with European and Latin American buyers.",
+      "Backed by 93,000 Miami and South Florida REALTORS® members and 200+ global portals in 19 languages, with 437+ international partner associations through the MIAMI REALTORS® Global Council, South Florida connects domestic wealth migration with international buyers.",
     summaryEs:
-      "Respaldado por 93,000 miembros de MIAMI REALTORS®, más de 200 portales globales en 19 idiomas y más de 437 asociaciones internacionales, el sur de Florida conecta la migración patrimonial con compradores globales.",
+      "Respaldado por 93,000 miembros de Miami and South Florida REALTORS® y más de 200 portales globales en 19 idiomas, con más de 437 asociaciones internacionales a través del MIAMI REALTORS® Global Council, el sur de Florida conecta la migración patrimonial con compradores globales.",
     spots: [
       {
         id: "miami-in-rankings",
         labelEn: "Miami in the Rankings (4:52)",
         labelEs: "Miami in the Rankings (4:52)",
-        titleEn: "MIAMI Association of REALTORS® — Miami in the Rankings",
-        titleEs: "MIAMI Association of REALTORS® — Miami en los Rankings Globales",
+        titleEn: "Miami and South Florida REALTORS® — Miami in the Rankings",
+        titleEs: "Miami and South Florida REALTORS® — Miami en los Rankings Globales",
         duration: "4:52",
         sourceLabelEn: "MIAMI REALTORS® · Official Broadcast",
         sourceLabelEs: "MIAMI REALTORS® · Emisión Oficial",
@@ -278,8 +279,8 @@ const CHANNELS: readonly ChannelItem[] = [
         id: "top-20-miami",
         labelEn: "Top 20 Reasons to Buy in Miami (2:24)",
         labelEs: "Top 20 Razones para Comprar en Miami (2:24)",
-        titleEn: "MIAMI Association of REALTORS® — Top 20 Reasons to Visit & Buy in Miami",
-        titleEs: "MIAMI Association of REALTORS® — Top 20 Razones para Comprar en Miami",
+        titleEn: "Miami and South Florida REALTORS® — Top 20 Reasons to Visit & Buy in Miami",
+        titleEs: "Miami and South Florida REALTORS® — Top 20 Razones para Comprar en Miami",
         duration: "2:24",
         sourceLabelEn: "MIAMI REALTORS® · Official Broadcast",
         sourceLabelEs: "MIAMI REALTORS® · Emisión Oficial",
@@ -291,8 +292,8 @@ const CHANNELS: readonly ChannelItem[] = [
         id: "top-20-broward",
         labelEn: "Top 20 Reasons · Broward (2:11)",
         labelEs: "Top 20 Razones · Broward (2:11)",
-        titleEn: "MIAMI Association of REALTORS® — Top 20 Reasons to Visit & Buy in Broward",
-        titleEs: "MIAMI Association of REALTORS® — Top 20 Razones para Comprar en Broward",
+        titleEn: "Miami and South Florida REALTORS® — Top 20 Reasons to Visit & Buy in Broward",
+        titleEs: "Miami and South Florida REALTORS® — Top 20 Razones para Comprar en Broward",
         duration: "2:11",
         sourceLabelEn: "MIAMI REALTORS® · Official Broadcast",
         sourceLabelEs: "MIAMI REALTORS® · Emisión Oficial",
@@ -343,8 +344,8 @@ const HEADER_COPY: Record<
   agents: {
     eyebrowEn: "MIAMI REALTORS® + RWorld + NAR · Official Broadcast Archive",
     eyebrowEs: "MIAMI REALTORS® + RWorld + NAR · Archivo Oficial de Campaña",
-    headingEn: "Why the 93,000-Agent REALTOR® Network Wins for Your Clients",
-    headingEs: "Por qué la red de 93,000 agentes REALTOR® impulsa a sus clientes",
+    headingEn: "Why a REALTOR® Ecosystem of 93,000 Members Works for Your Clients",
+    headingEs: "Por qué el ecosistema de 93.000 miembros REALTOR® trabaja para sus clientes",
     subEn:
       "Watch the official 'Only a REALTOR® — Perfect Strangers' and 'Box of Memories' films alongside NAR's 'That's Who We R®' and MIAMI REALTORS® global broadcasts.",
     subEs:
@@ -372,9 +373,9 @@ const HEADER_COPY: Record<
     headingEn: "Inside the World's Largest Local REALTOR® Ecosystem",
     headingEs: "Dentro de la asociación local de REALTORS® más grande del mundo",
     subEn:
-      "Explore the official RWorld 'Only a REALTOR®' films and MIAMI REALTORS® global market broadcasts connecting 93,000 member agents with 437+ international partner associations.",
+      "Explore the official RWorld 'Only a REALTOR®' films and MIAMI REALTORS® global market broadcasts from an association of 93,000 members with 437+ international agreements through the MIAMI REALTORS® Global Council. Ranking per the Miami and South Florida REALTORS® April 2026 merger announcement.",
     subEs:
-      "Explore los films oficiales 'Only a REALTOR®' y las emisiones de MIAMI REALTORS® que conectan a 93,000 agentes con más de 437 asociaciones internacionales.",
+      "Explore los films oficiales 'Only a REALTOR®' y las emisiones de MIAMI REALTORS®, una asociación de 93.000 miembros con más de 437 acuerdos internacionales a través del MIAMI REALTORS® Global Council. Clasificación según el anuncio de fusión de Miami and South Florida REALTORS® de abril de 2026.",
     ctaLabelEn: "Request a Private Global Desk Discussion",
     ctaLabelEs: "Solicitar Conversación Privada Global Desk",
     ctaHref: "#listing-request",
@@ -426,7 +427,7 @@ export function RealtorAssociationVideoHub({
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 border border-gold/35 bg-gold/10 px-3 py-1">
               <Film size={13} className="text-gold" />
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-gold">
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold">
                 {es ? header.eyebrowEs : header.eyebrowEn}
               </span>
             </div>
@@ -462,7 +463,7 @@ export function RealtorAssociationVideoHub({
                     : "border-white/15 bg-white/[0.04] text-white/80 hover:border-gold/60 hover:text-white"
                 }`}
               >
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em]">
+                <span className="font-mono text-xs uppercase tracking-[0.12em]">
                   {es ? ch.tabLabelEs : ch.tabLabelEn}
                 </span>
                 <Tv size={14} className={isSelected ? "text-[#060F1E]" : "text-gold"} />
@@ -482,7 +483,7 @@ export function RealtorAssociationVideoHub({
           <div className="lg:col-span-7">
             {/* Sub-spot selector bar when a channel has multiple official films */}
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border border-white/12 bg-black/35 px-3 py-2">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-gold">
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold">
                 <Volume2 size={12} className="text-gold" />
                 {es ? "Seleccionar Spot Oficial:" : "Select Official Spot:"}
               </span>
@@ -494,7 +495,7 @@ export function RealtorAssociationVideoHub({
                       key={spot.id}
                       type="button"
                       onClick={() => handleSelectSpot(sIdx)}
-                      className={`px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors cursor-pointer ${
+                      className={`px-2.5 py-1 font-mono text-xs uppercase tracking-[0.12em] transition-colors cursor-pointer ${
                         active
                           ? "bg-gold text-[#060F1E] font-semibold"
                           : "border border-white/15 bg-white/[0.04] text-white/75 hover:border-gold/50 hover:text-white"
@@ -510,7 +511,7 @@ export function RealtorAssociationVideoHub({
             {/* Video Stage */}
             <div className="relative aspect-video w-full overflow-hidden border border-gold/35 bg-black shadow-xl">
               {currentSpot.videoSrc ? (
-                <video
+                <InViewVideo
                   key={currentSpot.videoSrc}
                   src={currentSpot.videoSrc}
                   poster={currentSpot.posterSrc}
@@ -549,7 +550,7 @@ export function RealtorAssociationVideoHub({
                         currentSpot.youtubeId &&
                         setEngagedYoutubeId(currentSpot.youtubeId)
                       }
-                      className="group inline-flex items-center gap-3 border border-gold bg-[#060F1E]/90 px-6 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white shadow-2xl transition-all hover:bg-gold hover:text-[#060F1E] cursor-pointer"
+                      className="group inline-flex items-center gap-3 border border-gold bg-[#060F1E]/90 px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white shadow-2xl transition-all hover:bg-gold hover:text-[#060F1E] cursor-pointer"
                     >
                       <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gold text-[#060F1E] transition-transform group-hover:scale-105">
                         <Play size={14} fill="currentColor" />
@@ -572,7 +573,7 @@ export function RealtorAssociationVideoHub({
                 <p className="font-serif text-sm text-white">
                   {es ? currentSpot.titleEs : currentSpot.titleEn}
                 </p>
-                <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-gold">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
                   {es ? currentSpot.sourceLabelEs : currentSpot.sourceLabelEn} ·{" "}
                   {currentSpot.duration}
                 </p>
@@ -584,7 +585,7 @@ export function RealtorAssociationVideoHub({
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-[10px] text-white/80 underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold"
+                    className="inline-flex items-center gap-1 font-mono text-xs text-white/80 underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold"
                   >
                     {es ? link.labelEs : link.labelEn}
                     <ExternalLink size={11} aria-hidden="true" />
@@ -597,7 +598,7 @@ export function RealtorAssociationVideoHub({
           {/* Right 5 Cols: Executive Takeaway, Metrics & Direct Action */}
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
                 {es ? currentChannel.badgeEs : currentChannel.badgeEn}
               </p>
               <h3 className="mt-2.5 font-serif text-2xl leading-snug text-white">
@@ -612,7 +613,7 @@ export function RealtorAssociationVideoHub({
                 {currentChannel.metrics.map((m) => (
                   <div key={m.labelEn} className="bg-white/[0.03] px-2.5 py-2 text-center">
                     <p className="font-serif text-xl text-gold">{m.value}</p>
-                    <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.14em] text-white/65">
+                    <p className="mt-0.5 font-mono text-xs uppercase tracking-[0.14em] text-white/65">
                       {es ? m.labelEs : m.labelEn}
                     </p>
                   </div>
@@ -623,12 +624,12 @@ export function RealtorAssociationVideoHub({
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <a
                 href={header.ctaHref}
-                className="inline-flex min-h-11 items-center justify-center gap-2 bg-gold px-5 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#060F1E] transition-colors hover:bg-gold-light"
+                className="inline-flex min-h-11 items-center justify-center gap-2 bg-gold px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#060F1E] transition-colors hover:bg-gold-light"
               >
                 {es ? header.ctaLabelEs : header.ctaLabelEn}
                 <ArrowRight size={13} />
               </a>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-white/60">
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-white/60">
                 <BadgeCheck size={13} className="text-gold" />
                 FL SL705771 · United Realty Group
               </span>

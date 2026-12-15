@@ -55,7 +55,7 @@ This is where market positioning matters. A listing is not just photography and 
 
 ## Why Distribution Still Matters
 
-When a Weston seller lists through Carlos Uzcategui, the property is positioned through the Miami and South Florida REALTORS(R) MLS infrastructure and United Realty Group brokerage platform. That professional distribution matters because the strongest buyer may not come from a single portal view. It may come through a buyer's agent, a relocation contact, an international referral relationship, or a professional network already tracking Weston inventory.
+When a Weston seller lists through Carlos Uzcategui, the property is positioned through the Miami and South Florida REALTORS® MLS infrastructure and United Realty Group brokerage platform. That professional distribution matters because the strongest buyer may not come from a single portal view. It may come through a buyer's agent, a relocation contact, an international referral relationship, or a professional network already tracking Weston inventory.
 
 For sellers, the goal is not simply to appear online. The goal is to enter the market with enough precision that qualified buyers and their agents understand the property's position immediately.
 
