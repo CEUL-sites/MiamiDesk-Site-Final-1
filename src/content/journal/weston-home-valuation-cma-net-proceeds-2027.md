@@ -2,6 +2,7 @@
 title: "Weston Home Valuation, CMA & Net Proceeds Guide (2027)"
 seoTitle: "Weston Home Valuation & Net Proceeds Guide (2027)"
 date: "2026-12-14"
+updated: "2026-12-15"
 slug: "weston-home-valuation-cma-net-proceeds-2027"
 excerpt: "Weston homes: $900,000 median, 4.1 months supply and 46 days to contract in Q3 2026. How a CMA prices yours and what you net after Broward costs."
 category: "Seller Strategy"
@@ -31,6 +32,8 @@ Townhouses and condos moved the other way. Weston recorded **44 closed sales** (
 | Broward County SFH | $645,000 (+3.4%) | 4.2 | 38 | 96.0% |
 
 Weston homes take longer to reach a contract than homes in Davie, Plantation or Parkland, and they close further from the original list price. Buyers in this price band compare carefully. A first price set from an online estimate or a neighbor's listing often costs a Weston seller time on the market and a price reduction before the right buyer writes.
+
+![Weston home valuation entering 2027: Q3 2026 single-family figures and what a seller pays in deed stamps, seller brief, December 2026, Carlos Uzcategui](/videos/journal/weston-home-valuation-cma-net-proceeds-2027.mp4 /images/journal/video/weston-home-valuation-cma-net-proceeds-2027.jpg)
 
 For citywide context, read our [Weston seller strategy guide](/journal/selling-weston-florida-2026), the [Broward County 2026–2027 market guide](/journal/broward-county-real-estate-market-2026-2027-guide) and the [Weston seller page](/sell-weston).
 
