@@ -6,6 +6,7 @@ import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { PortalBrowser, PORTAL_PAGE_PATH } from "../components/portal/PortalBrowser";
+import { PortalHeroVideo } from "../components/portal/PortalHeroVideo";
 import { COOPERATION_REGISTER_PATH } from "../components/CooperationRoutes";
 import { CONTACT } from "../constants";
 import { fig } from "../data/figures";
@@ -20,12 +21,13 @@ const COPY = {
     description:
       "Search properties outside Florida whose owners, agents and agencies offer cooperation to Florida buyer agents. Reviewed by the Miami Global Desk.",
     eyebrow: "Miami Global Desk · International Property Portal",
+    caption: "Conceptual rendering. Not a property for sale.",
     h1a: "International properties,",
     h1b: "open to Florida buyer agents.",
-    sub: "Owners, landlords, agents and agencies outside Florida register a property and the cooperation they offer. The Miami Global Desk reviews each entry before it appears here, and confirms every introduction in writing between brokerages.",
+    sub: "Premium homes outside Florida, presented to the agents of Miami and South Florida REALTORS®. Each property is reviewed before it appears, and every introduction is confirmed in writing between brokerages.",
     primary: "Search the portal",
     secondary: "Register a property",
-    mlsLink: "Searching South Florida instead? Use the live MLS search",
+    mlsLink: "South Florida MLS search",
     whoEyebrow: "Who It Serves",
     who: [
       { t: "Owners and landlords", d: "Present a premium property outside Florida to buyers and buyer agents working from South Florida, without giving up your local agent." },
@@ -42,7 +44,7 @@ const COPY = {
     networkLine: `Florida buyer agents work in the Miami and South Florida REALTORS® ecosystem: ${fig("members")} members and ${fig("internationalAgreements")} international agreements (Miami and South Florida REALTORS® merger announcement, April 2026; MIAMI REALTORS® Global Council).`,
     disclaimer:
       "Appearing on the portal does not create a listing agreement and does not guarantee exposure, enquiries or a sale. Portal entries are not MLS listings. Compensation between brokerages is negotiable and confirmed in writing per transaction. HomesProfessional.com does not imply licensure in any jurisdiction other than the State of Florida.",
-    toggle: "ES",
+    toggle: "Español",
     breadcrumb: "International Property Portal",
   },
   es: {
@@ -50,12 +52,13 @@ const COPY = {
     description:
       "Busque inmuebles fuera de Florida cuyos propietarios, agentes y agencias ofrecen colaboración a agentes compradores de Florida. Revisados por el Miami Global Desk.",
     eyebrow: "Miami Global Desk · Portal Inmobiliario Internacional",
+    caption: "Recreación conceptual. No es un inmueble en venta.",
     h1a: "Propiedades internacionales,",
     h1b: "abiertas a agentes compradores de Florida.",
-    sub: "Propietarios, arrendadores, agentes y agencias fuera de Florida registran un inmueble y la colaboración que ofrecen. El Miami Global Desk revisa cada ficha antes de publicarla aquí y confirma cada presentación por escrito entre agencias.",
+    sub: "Inmuebles premium fuera de Florida, presentados a los agentes de Miami and South Florida REALTORS®. Cada inmueble se revisa antes de publicarse y cada presentación se confirma por escrito entre agencias.",
     primary: "Buscar en el portal",
     secondary: "Registrar un inmueble",
-    mlsLink: "¿Busca en el sur de Florida? Use la búsqueda del MLS en vivo",
+    mlsLink: "Búsqueda MLS del sur de Florida",
     whoEyebrow: "Para Quién Es",
     who: [
       { t: "Propietarios y arrendadores", d: "Presente un inmueble premium fuera de Florida a compradores y agentes compradores que trabajan desde el sur de Florida, sin renunciar a su agente local." },
@@ -72,7 +75,7 @@ const COPY = {
     networkLine: `Los agentes compradores de Florida trabajan en el ecosistema de Miami and South Florida REALTORS®: ${fig("members").replace(",", ".")} miembros y ${fig("internationalAgreements")} acuerdos internacionales (anuncio de fusión de Miami and South Florida REALTORS®, abril de 2026; MIAMI REALTORS® Global Council).`,
     disclaimer:
       "Aparecer en el portal no crea un contrato de encargo ni garantiza exposición, consultas o una venta. Las fichas del portal no son listados del MLS. La remuneración entre agencias es negociable y se confirma por escrito en cada operación. HomesProfessional.com no implica habilitación profesional en ninguna jurisdicción distinta del Estado de Florida.",
-    toggle: "EN",
+    toggle: "English",
     breadcrumb: "Portal Inmobiliario Internacional",
   },
 } as const;
@@ -116,40 +119,41 @@ export default function InternationalPortalPage({ lang = "en" }: { lang?: Lang }
       <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-20 lg:pb-0">
         <Navbar />
 
-        <section className="relative overflow-hidden bg-[#060D18] px-6 pt-24 pb-12 md:pt-32 md:pb-16 text-white">
-          <div className="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[760px] -translate-x-1/2 rounded-full bg-gold/[0.05] blur-[120px]" />
-          <div className="relative mx-auto max-w-4xl">
-            <div className="flex items-center justify-between gap-4">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.eyebrow}</p>
-              <Link
-                to={PORTAL_PAGE_PATH[other]}
-                hrefLang={other}
-                className="flex-shrink-0 border border-white/15 px-3 py-1.5 font-mono text-xs uppercase tracking-[0.18em] text-white/70 transition-colors hover:text-white"
-              >
-                {t.toggle}
-              </Link>
-            </div>
-            <h1 className="mt-8 font-serif leading-tight" style={{ fontSize: "clamp(2rem, 5.5vw, 3.4rem)" }}>
-              {t.h1a}<br />
-              <em className="italic text-gold">{t.h1b}</em>
+        <section className="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-[#03070E] text-white">
+          <PortalHeroVideo />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#03070E] via-[#03070E]/55 to-[#03070E]/10" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#03070E]/85 via-[#03070E]/35 to-transparent" />
+          <Link
+            to={PORTAL_PAGE_PATH[other]}
+            hrefLang={other}
+            className="absolute right-6 top-24 font-sans text-sm text-white/75 underline-offset-4 hover:text-white hover:underline md:top-28"
+          >
+            {t.toggle}
+          </Link>
+          <div className="relative mx-auto w-full max-w-6xl px-6 pb-14 pt-32 md:pb-20">
+            <p className="font-sans text-sm text-white/70">{t.eyebrow}</p>
+            <h1 className="mt-4 max-w-3xl font-serif leading-[1.05]" style={{ fontSize: "clamp(2.4rem, 6vw, 4.6rem)" }}>
+              {t.h1a}{" "}
+              <span className="text-gold">{t.h1b}</span>
             </h1>
-            <p className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/65">{t.sub}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="#portal-search" className="group inline-flex items-center gap-2 bg-gold px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90">
+            <p className="mt-6 max-w-xl font-sans text-base leading-relaxed text-white/80 md:text-lg">{t.sub}</p>
+            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <a href="#portal-search" className="group inline-flex items-center gap-2 bg-gold px-7 py-3.5 font-sans text-sm font-semibold text-navy-deep transition-opacity hover:opacity-90">
                 {t.primary}
-                <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
+                <ChevronRight size={16} className="transition-transform group-hover:translate-x-1" />
               </a>
-              <a href={`${COOPERATION_REGISTER_PATH[lang]}#register`} className="inline-flex items-center gap-2 border border-white/20 px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white">
+              <a href={`${COOPERATION_REGISTER_PATH[lang]}#register`} className="font-sans text-sm text-white underline decoration-gold underline-offset-[6px] hover:text-gold">
                 {t.secondary}
               </a>
+              <a href="/listings#search" className="font-sans text-sm text-white/70 hover:text-white">
+                {t.mlsLink} →
+              </a>
             </div>
-            <a href="/listings#search" className="mt-6 inline-block font-sans text-sm text-white/65 underline decoration-gold/40 underline-offset-4 hover:text-white">
-              {t.mlsLink} →
-            </a>
+            <p className="mt-12 font-sans text-xs text-white/45">{t.caption}</p>
           </div>
         </section>
 
-        <PortalBrowser lang={lang} />
+        <PortalBrowser lang={lang} showHeader={false} />
 
         <section className="bg-white py-14 md:py-20 px-6">
           <div className="mx-auto max-w-5xl">

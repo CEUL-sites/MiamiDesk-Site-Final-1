@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
-import { ChevronLeft, ChevronRight, Globe2, Search, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { PortalHeroVideo } from "./PortalHeroVideo";
 import { CONTACT } from "../../constants";
 import { PORTAL_LISTINGS, type PortalLang, type PortalListing } from "../../data/portalListings";
 import { pushEvent } from "../../lib/analytics";
@@ -341,15 +342,16 @@ export function PortalBrowser({
     <section className="scroll-mt-20 border-y border-gold/20 bg-navy-deep py-14 md:py-20" id={sectionId} lang={lang}>
       <div className="mx-auto max-w-7xl px-6">
         {showHeader && (
-          <div className="mb-8">
-            <div className="inline-flex items-center gap-2 border border-gold/30 bg-gold/10 px-3 py-1 font-mono text-xs uppercase tracking-[0.12em] text-gold">
-              <Globe2 size={12} />
-              {t.eyebrow}
-            </div>
+          <div className="relative isolate -mx-6 mb-8 overflow-hidden px-6 pb-10 pt-24 md:mx-0 md:px-10 md:pt-40">
+            <PortalHeroVideo />
+            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep via-navy-deep/50 to-transparent" />
+            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep/80 to-transparent" />
+            <p className="font-sans text-sm text-white/70">{t.eyebrow}</p>
             <h2 className="mt-4 font-serif leading-tight text-white" style={{ fontSize: "clamp(1.85rem, 3.5vw, 2.8rem)" }}>
               {t.heading}
             </h2>
             <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-white/65">{t.subtitle}</p>
+            <p className="mt-8 font-sans text-xs text-white/40">{lang === "es" ? "Recreación conceptual. No es un inmueble en venta." : "Conceptual rendering. Not a property for sale."}</p>
           </div>
         )}
 
