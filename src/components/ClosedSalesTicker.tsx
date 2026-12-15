@@ -1,6 +1,5 @@
 import { Fragment, useEffect, useState, type CSSProperties } from "react";
 import { Pause, Play } from "lucide-react";
-import { IDX_DISCLAIMER } from "../lib/listings";
 import {
   saleLabel,
   salePrice,
@@ -50,7 +49,7 @@ export function ClosedSalesTickerView({ sales, period }: {
       <div className="flex items-stretch">
         <div className="flex shrink-0 items-center gap-3 border-r border-gold/30 bg-[#060D18] px-4 sm:px-5">
           <h2 id="closed-sales-ticker-title" className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-gold sm:text-[11px]">
-            <span className="hidden sm:inline">Closed This Week · </span>Broward &amp; Miami-Dade
+            Closed This Week<span className="hidden sm:inline"> · Broward &amp; Miami-Dade</span>
           </h2>
           <button
             type="button"
@@ -73,8 +72,8 @@ export function ClosedSalesTickerView({ sales, period }: {
           </div>
         </div>
       </div>
-      <p className="border-t border-white/5 px-4 py-1.5 font-mono text-[10px] leading-relaxed text-white/50 sm:px-5">
-        {notice} Each sale is shown courtesy of its listing brokerage. {IDX_DISCLAIMER}
+      <p className="border-t border-white/5 px-4 py-1.5 font-mono text-[9px] leading-snug text-white/50 sm:px-5 sm:text-[10px]">
+        {notice} Each sale courtesy of its listing brokerage. Information deemed reliable but not guaranteed.
       </p>
     </section>
   );

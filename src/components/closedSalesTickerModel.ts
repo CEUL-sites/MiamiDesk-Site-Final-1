@@ -46,7 +46,7 @@ export function formatLongDay(day: string): string {
 /** "4 bd · 3 ba · 2,850 sf" — skips anything the MLS record left blank. */
 export function saleSpecs(sale: TickerClosedSale): string {
   const parts: string[] = [];
-  if (sale.beds !== null) parts.push(`${sale.beds} bd`);
+  if (sale.beds !== null) parts.push(sale.beds === 0 ? "Studio" : `${sale.beds} bd`);
   if (sale.baths !== null) parts.push(`${Number.isInteger(sale.baths) ? sale.baths : sale.baths.toFixed(1)} ba`);
   if (sale.livingArea !== null) parts.push(`${new Intl.NumberFormat("en-US").format(sale.livingArea)} sf`);
   return parts.join(" · ");
@@ -77,7 +77,7 @@ export function sourceNotice(window: { from?: string; to?: string } | undefined)
   const from = window?.from ? formatLongDay(window.from) : "";
   const to = window?.to ? formatLongDay(window.to) : "";
   if (!from || !to) return "";
-  return `Based on information from the Southeast Florida Multiple Listing Service (SEFMLS) and Miami and South Florida REALTORS® for the period ${from} through ${to}.`;
+  return `Based on information from the Southeast Florida MLS (SEFMLS) and Miami and South Florida REALTORS® for the period ${from} through ${to}, provided through IDX.`;
 }
 
 /** Only a live payload with enough valid, attributed sales is shown. */

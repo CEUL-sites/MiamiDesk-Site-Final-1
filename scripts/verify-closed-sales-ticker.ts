@@ -52,9 +52,10 @@ assert.equal(selectClosedSales(manyMiami, window).length, 3, "at most three sale
 
 assert.equal(saleSpecs(picked[0]), "4 bd · 3 ba · 1,100 sf");
 assert.equal(tickerDurationSeconds(30), 150);
+assert.equal(saleSpecs({ ...picked[0], beds: 0 }), "Studio · 3 ba · 1,100 sf", "zero bedrooms reads as a studio");
 assert.equal(
   sourceNotice(window),
-  "Based on information from the Southeast Florida Multiple Listing Service (SEFMLS) and Miami and South Florida REALTORS® for the period Dec 9, 2026 through Dec 15, 2026.",
+  "Based on information from the Southeast Florida MLS (SEFMLS) and Miami and South Florida REALTORS® for the period Dec 9, 2026 through Dec 15, 2026, provided through IDX.",
   "the SEFMLS source-and-period notice prints the exact window",
 );
 const sixSales = Array.from({ length: 6 }, (_, i) => ({ ...picked[i % picked.length], key: `k${i}` }));
@@ -69,8 +70,8 @@ assert.equal(usableSales({ live: true, value: sixSales.map((s) => ({ ...s, listO
 const html = renderToStaticMarkup(createElement(ClosedSalesTickerView, { sales: sixSales, period: window }));
 assert.match(html, /aria-label="Pause closed sales ticker"/, "a visible pause control exists (WCAG 2.2.2)");
 assert.match(html, /<ul class="closed-ticker-dup flex" aria-hidden="true">/, "the loop copy is hidden from screen readers");
-assert.match(html, /Southeast Florida Multiple Listing Service \(SEFMLS\)/);
-assert.match(html, /IDX program of the Miami and South Florida REALTORS/);
+assert.match(html, /Southeast Florida MLS \(SEFMLS\)/);
+assert.match(html, /reliable but not guaranteed/);
 assert.match(html, /Listing: Example Realty/);
 
 const css = await readFile(new URL("../src/index.css", import.meta.url), "utf8");
