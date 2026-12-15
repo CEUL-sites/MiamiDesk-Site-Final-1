@@ -232,7 +232,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
     setError("");
     setForm((f) => ({ ...f, propertyAddress: f.propertyAddress.trim() }));
     // Optional photos upload as they are picked; wait briefly for any still sending.
-    const photoFields = valuation ? { photoBatch: "", photoCount: "" } : await photos.finalize(20000);
+    const photoFields = await photos.finalize(20000);
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 12000);
     try {
@@ -486,7 +486,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
             <span aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-gold/60 text-xs">▾</span>
           </div>
 
-          {!valuation && <PropertyPhotosField photos={photos} lang={lang} tone="dark" className="mt-2.5" />}
+          <PropertyPhotosField photos={photos} lang={lang} tone="dark" className="mt-2.5" />
 
           {/* WhatsApp/SMS consent — optional opt-in */}
           <label className="mt-2 flex cursor-pointer items-start gap-2.5">
