@@ -26,7 +26,7 @@ const COPY = {
     eyebrow: "International Property Portal",
     heading: "Search or submit an international listing",
     subtitle:
-      "Properties outside Florida whose owners, agents or agencies offer cooperation to Florida buyer agents. Search what the desk has approved, or submit a property in about four minutes.",
+      "For properties outside Florida. Florida buyer agents search what the desk has approved and request cooperation terms for their buyers. Owners, agents and agencies abroad submit a property free, with the fee they offer the buyer's agent, in about four minutes.",
     tabSearch: "Search listings",
     tabSearchSub: (n: number) => `${n} approved · not MLS`,
     tabSubmit: "Submit a listing",
@@ -72,7 +72,7 @@ const COPY = {
     eyebrow: "Portal Inmobiliario Internacional",
     heading: "Busque o envíe un inmueble internacional",
     subtitle:
-      "Inmuebles fuera de Florida cuyos propietarios, agentes o agencias ofrecen colaboración a los agentes compradores de Florida. Busque lo que el desk ha aprobado o envíe un inmueble en unos cuatro minutos.",
+      "Para inmuebles fuera de Florida. Los agentes compradores de Florida buscan lo que el desk ha aprobado y piden las condiciones de colaboración para sus compradores. Propietarios, agentes y agencias de fuera envían un inmueble gratis, con los honorarios que ofrecen al agente del comprador, en unos cuatro minutos.",
     tabSearch: "Buscar inmuebles",
     tabSearchSub: (n: number) => `${n} aprobado${n === 1 ? "" : "s"} · no es MLS`,
     tabSubmit: "Enviar un inmueble",
