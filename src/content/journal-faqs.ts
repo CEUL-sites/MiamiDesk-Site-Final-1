@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'sell-luxury-condo-miami-2026-market-report': [
+    {
+      q: 'How do I sell a luxury condo in Miami in 2026?',
+      a: 'Price it against closed and active sales in the same building and its direct competitors, have the association records ready (milestone inspection, structural integrity reserve study, budgets, assessments, insurance), and list it where buyer agents work. In October 2026, Miami-Dade had 125 condo sales at $1,000,000 or more against 2,477 active listings in that range (Florida REALTORS®).',
+    },
+    {
+      q: 'How many luxury condos sell in Miami each month?',
+      a: 'In October 2026, Miami-Dade County recorded 125 condo and townhouse sales at $1,000,000 or more, down 1.6% from October 2025, according to the Florida REALTORS® Monthly Market Detail released November 16, 2026.',
+    },
+    {
+      q: 'What is the median condo price in Bal Harbour and Key Biscayne?',
+      a: 'In Q3 2026, the median condo and townhouse sale price was $2,087,500 in Bal Harbour (46 median days to contract) and $1,400,000 in Key Biscayne (60 days), according to Florida REALTORS® Q3 2026 Local Residential Market Metrics.',
+    },
+    {
+      q: 'Is it a buyer\'s market for Miami condos in 2026?',
+      a: 'Across all prices, Miami-Dade condos and townhouses had 12.7 months of supply in October 2026, which gives buyers more choice than in a balanced market. Luxury inventory at $1,000,000 or more was 2,477 active listings, 8.7% fewer than a year earlier.',
+    },
+  ],
   'weston-home-valuation-cma-net-proceeds-2027': [
     {
       q: 'What is the median home price in Weston, FL entering 2027?',

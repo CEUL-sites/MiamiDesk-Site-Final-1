@@ -57,7 +57,7 @@ An effective marketing strategy for a Miami Beach condo accounts for internation
 
 ## What the Current Market Requires
 
-Miami Beach condo inventory in the $1.5M–$6M range has normalized from 2021–2022 compression. Buyers have more options. The market still clears well-priced, well-presented units in well-managed buildings — but the days of receiving multiple offers within the first week at any price are gone for most product types.
+Miami Beach condo inventory in the $1.5M–$6M range has normalized from 2021–2022 compression. Buyers have more options. The market still clears well-priced, well-presented units in well-managed buildings — but the days of receiving multiple offers within the first week at any price are gone for most product types. Our [Miami luxury condo market report](/journal/sell-luxury-condo-miami-2026-market-report) tracks the latest sales and inventory above $1,000,000.
 
 Three practices separate well-executed Miami Beach condo sales from the ones that linger:
 

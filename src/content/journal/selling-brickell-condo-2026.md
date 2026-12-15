@@ -24,7 +24,7 @@ That has a direct consequence: demand is created online, but transactions are ex
 
 ## Pricing in Brickell is building-specific, not neighborhood-specific
 
-Brickell pricing does not move as one market. Within a single tower, value can vary sharply by line, floor, exposure, and view. A generic comparable analysis that averages across buildings — or across stacks within a building — will mislead.
+Brickell pricing does not move as one market. Within a single tower, value can vary sharply by line, floor, exposure, and view. A generic comparable analysis that averages across buildings — or across stacks within a building — will mislead. For current county and city figures on the $1M-plus segment, see our [Miami luxury condo market report](/journal/sell-luxury-condo-miami-2026-market-report).
 
 The variables that move Brickell condo value:
 
