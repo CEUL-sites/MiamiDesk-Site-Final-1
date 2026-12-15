@@ -2,6 +2,8 @@ import React, { useRef, useState } from "react";
 import { CheckCircle2, Loader2, Send, Upload } from "lucide-react";
 import { pushEvent, trackLead } from "../../lib/analytics";
 import { submitWithBackup } from "../../lib/leadNotify";
+import { usePropertyPhotos } from "../../lib/leadPhotos";
+import { PropertyPhotosField } from "./PropertyPhotosField";
 
 type Lang = "es" | "en";
 
@@ -222,7 +224,8 @@ export function GlobalDeskListingForm({ lang }: { lang: Lang }) {
   const [submitterType, setSubmitterType] = useState<SubmitterType>("");
   const [listPath, setListPath] = useState<ListPath>("");
   const [form, setForm] = useState<Record<string, string>>({});
-  const [images, setImages] = useState<File[]>([]);
+  // Up to 5 property photos, uploaded on pick and attached to the CRM contact.
+  const photos = usePropertyPhotos();
   const [documents, setDocuments] = useState<File[]>([]);
   const [authorized, setAuthorized] = useState(false);
   const [consented, setConsented] = useState(false);
@@ -254,7 +257,7 @@ export function GlobalDeskListingForm({ lang }: { lang: Lang }) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (needsPropertyDetails && images.length === 0) {
+    if (needsPropertyDetails && photos.photos.length === 0) {
       setErr(t.errImages);
       setStatus("error");
       return;
@@ -266,6 +269,7 @@ export function GlobalDeskListingForm({ lang }: { lang: Lang }) {
     }
     setStatus("submitting");
     setErr("");
+    const photoFields = needsPropertyDetails ? await photos.finalize(20000) : { photoBatch: "", photoCount: "" };
 
     const fd = new FormData();
     fd.append("form-name", FORM_NAME);
@@ -278,7 +282,8 @@ export function GlobalDeskListingForm({ lang }: { lang: Lang }) {
     fd.append("consent", consented ? "yes" : "");
     fd.append("language", lang);
     fd.append("sourcePage", window.location.pathname);
-    images.forEach((file) => fd.append("images", file, file.name));
+    fd.append("photoBatch", photoFields.photoBatch);
+    fd.append("photoCount", photoFields.photoCount);
     documents.forEach((file) => fd.append("documents", file, file.name));
 
     const ctrl = new AbortController();
@@ -295,10 +300,10 @@ export function GlobalDeskListingForm({ lang }: { lang: Lang }) {
         message:
           `Global Desk request · ${submitterType || "—"} · ${listPath || "—"} · ` +
           `Properties: ${form.propertyCount || "—"} · ${form.type || ""} · ${form.askingPrice || ""} · ` +
-          `${images.length} image(s), ${documents.length} doc(s)`,
+          `${photoFields.photoCount || 0} photo(s), ${documents.length} doc(s)`,
         sourcePage: FORM_NAME,
         formName: FORM_NAME,
-        crmFields: { ...form, submitterType, listPath, language: lang },
+        crmFields: { ...form, ...photoFields, submitterType, listPath, language: lang },
         botField: "", formRenderedAt: String(renderedAt.current),
       },
       );
@@ -544,16 +549,12 @@ export function GlobalDeskListingForm({ lang }: { lang: Lang }) {
             <Field label={`${t.description} *`} full>
               <textarea required name="description" rows={5} className="form-input-dark" value={form.description || ""} onChange={set("description")} />
             </Field>
-            <FileField
-              label={`${t.images} *`}
-              hint={t.imagesHint}
-              chooseLabel={t.chooseFiles}
-              countLabel={t.filesSelected}
-              accept="image/*"
-              fieldName="images"
-              files={images}
-              onFiles={setImages}
-              full
+            <PropertyPhotosField
+              photos={photos}
+              lang={lang}
+              tone="dark"
+              required
+              className="sm:col-span-2"
             />
             <FileField
               label={`${t.documents}`}

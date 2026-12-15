@@ -2,6 +2,8 @@ import React, { useRef, useState } from "react";
 import { CheckCircle2, Loader2, Send, Upload } from "lucide-react";
 import { pushEvent, trackLead } from "../../lib/analytics";
 import { submitWithBackup } from "../../lib/leadNotify";
+import { usePropertyPhotos } from "../../lib/leadPhotos";
+import { PropertyPhotosField } from "./PropertyPhotosField";
 import { CONTACT } from "../../constants";
 
 // Global Real Estate Agent Cooperation Registry: one property per submission. Free, no call,
@@ -13,7 +15,6 @@ type Lang = "en" | "es";
 
 const FORM_NAME = "cooperation-register";
 export const COOPERATION_TERMS_VERSION = "CR-2026-12-14-draft";
-const MAX_IMAGES = 10;
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024; // Netlify Forms submission ceiling
 
 const defaultValidUntil = () => {
@@ -118,7 +119,7 @@ const L = {
     errAuth: "Please confirm your authority and accept the registration terms and privacy notice.",
     errMedia: "Please add a listing link, a photo folder link or at least one photo.",
     errTooMany: "Please choose up to 10 images.",
-    errTooLarge: "The files are larger than 8 MB in total. Please share a folder link instead.",
+    errTooLarge: "The documents are larger than 8 MB in total. Please share a folder link instead.",
     errFee: "Please enter a fee between 0.5% and 10%.",
     errTimeout: "The upload is taking too long. Please try a folder link instead of photos.",
     errGeneric: "Something went wrong. Please try again, or write to contact@carlosre.com.",
@@ -235,7 +236,7 @@ const L = {
     errAuth: "Confirme su autorización y acepte las condiciones del registro y la información sobre protección de datos.",
     errMedia: "Añada un enlace al anuncio, un enlace a una carpeta de fotos o al menos una fotografía.",
     errTooMany: "Elija un máximo de 10 imágenes.",
-    errTooLarge: "Los archivos superan 8 MB en total. Comparta un enlace a una carpeta en su lugar.",
+    errTooLarge: "Los documentos superan 8 MB en total. Comparta un enlace a una carpeta en su lugar.",
     errFee: "Indique unos honorarios entre el 0,5 % y el 10 %.",
     errTimeout: "La subida está tardando demasiado. Pruebe con un enlace a una carpeta en lugar de fotografías.",
     errGeneric: "Algo no ha funcionado. Inténtelo de nuevo o escriba a contact@carlosre.com.",
@@ -279,7 +280,8 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
     init.offerValidUntil = defaultValidUntil();
     return init;
   });
-  const [images, setImages] = useState<File[]>([]);
+  // Up to 5 property photos, uploaded on pick and attached to the CRM contact.
+  const photos = usePropertyPhotos();
   const [documents, setDocuments] = useState<File[]>([]);
   const [authorized, setAuthorized] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(false);
@@ -315,15 +317,15 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!authorized || !termsAccepted || !privacyRead) return fail(t.errAuth);
-    if (!form.listingLink.trim() && !form.photosLink.trim() && images.length === 0) return fail(t.errMedia);
-    if (images.length > MAX_IMAGES) return fail(t.errTooMany);
-    const bytes = [...images, ...documents].reduce((sum, f) => sum + f.size, 0);
+    if (!form.listingLink.trim() && !form.photosLink.trim() && photos.photos.length === 0) return fail(t.errMedia);
+    const bytes = documents.reduce((sum, f) => sum + f.size, 0);
     if (bytes > MAX_UPLOAD_BYTES) return fail(t.errTooLarge);
     const fee = Number(form.feePercent.replace(",", "."));
     if (!Number.isFinite(fee) || fee < 0.5 || fee > 10) return fail(t.errFee);
 
     setStatus("submitting");
     setErr("");
+    const photoFields = await photos.finalize(20000);
 
     const acceptedAt = new Date().toISOString();
     const fd = new FormData();
@@ -339,13 +341,14 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
     fd.append("termsAcceptedAt", acceptedAt);
     fd.append("language", lang);
     fd.append("sourcePage", window.location.pathname);
-    images.forEach((file) => fd.append("images", file, file.name));
+    fd.append("photoBatch", photoFields.photoBatch);
+    fd.append("photoCount", photoFields.photoCount);
     documents.forEach((file) => fd.append("documents", file, file.name));
 
     const summary =
       `Cooperation Register · ${form.role || "-"} · ${form.propertyType || "-"} · ${form.regionCity}, ${form.country} · ` +
       `${form.askingPrice} ${form.currency} · fee ${form.feePercent}% (${form.feeBasis || "-"}, paid by ${form.feePayer || "-"}) · ` +
-      `valid until ${form.offerValidUntil} · ${images.length} image(s)`;
+      `valid until ${form.offerValidUntil} · ${photoFields.photoCount || 0} photo(s)`;
 
     const ctrl = new AbortController();
     const timer = window.setTimeout(() => ctrl.abort(), 20000);
@@ -363,6 +366,7 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
           formName: FORM_NAME,
           crmFields: {
             ...form,
+            ...photoFields,
             submitterType: form.role,
             authorization: authorized ? "yes" : "",
             marketingOptIn: marketing ? "yes" : "no",
@@ -538,10 +542,7 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
           <Field label={t.photosLink}>
             <input name="photosLink" type="url" placeholder="https://" className="form-input-dark w-full" value={form.photosLink} onChange={set("photosLink")} />
           </Field>
-          <FileField
-            label={t.photos} hint={t.photosHint} chooseLabel={t.choose} countLabel={t.nImages}
-            accept="image/*" fieldName="images" files={images} onFiles={setImages} full
-          />
+          <PropertyPhotosField photos={photos} lang={lang} tone="dark" className="sm:col-span-2" />
           <Field label={`${t.listingStatus} *`}>
             <select name="listingStatus" required className="form-input-dark w-full" value={form.listingStatus} onChange={set("listingStatus")}>
               <option value="">{t.select}</option>

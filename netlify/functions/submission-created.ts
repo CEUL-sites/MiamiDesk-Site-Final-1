@@ -100,6 +100,8 @@ export default async (request: Request) => {
     const extraParts: string[] = [];
     const SKIP_KEYS = new Set([
       "bot-field", "form-name", "source", "sourcePage", "formRenderedAt",
+      // upload id for the optional property photos; photoCount stays in the alert
+      "photoBatch",
       // attribution surfaced separately as leadSource — don't duplicate in dump
       "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
       "gclid", "fbclid", "msclkid", "li_fat_id", "landing_page", "first_seen", "referrer",

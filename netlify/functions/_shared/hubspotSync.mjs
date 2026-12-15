@@ -165,6 +165,20 @@ export class HubSpotClient {
  createContact(properties){return this.request('/crm/v3/objects/contacts','POST',{properties});}
  updateContact(id,properties){return this.request(`/crm/v3/objects/contacts/${id}`,'PATCH',{properties});}
  associateContacts(agentId,clientId){return this.request(`/crm/v4/objects/contacts/${agentId}/associations/default/contacts/${clientId}`,'PUT');}
+ /** Upload one file to the private file manager (needs the private app's `files` scope). */
+ async uploadFile(bytes,fileName,type,folderPath){
+  const left=this.deadline-Date.now();if(left<1000)throw new Error('Processing budget reached');
+  const body=new FormData();
+  body.append('file',new Blob([bytes],{type}),fileName);
+  body.append('fileName',fileName);
+  body.append('folderPath',folderPath);
+  body.append('options',JSON.stringify({access:'PRIVATE',overwrite:false,duplicateValidationStrategy:'NONE',duplicateValidationScope:'EXACT_FOLDER'}));
+  let res;
+  try{res=await this.fetcher('https://api.hubapi.com/files/v3/files',{method:'POST',headers:{Authorization:`Bearer ${this.token}`},body,signal:AbortSignal.timeout(Math.max(1,Math.min(12000,left)))});}
+  catch{throw new Error('HubSpot file upload interrupted');}
+  if(!res.ok){const e=new Error(`HubSpot file HTTP ${res.status}`);e.status=res.status;throw e;}
+  try{return await res.json();}catch{throw new Error('HubSpot file response unreadable');}
+ }
  createNote(properties,contactId,referredContactId){return this.request('/crm/v3/objects/notes','POST',{properties,associations:[...new Set([contactId,referredContactId].filter(Boolean))].map(id=>({to:{id},types:[{associationCategory:'HUBSPOT_DEFINED',associationTypeId:202}]}))});}
  createTask(properties,contactId,referredContactId){return this.request('/crm/v3/objects/tasks','POST',{properties,associations:[...new Set([contactId,referredContactId].filter(Boolean))].map(id=>({to:{id},types:[{associationCategory:'HUBSPOT_DEFINED',associationTypeId:204}]}))});}
 }

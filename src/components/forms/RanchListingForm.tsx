@@ -4,6 +4,8 @@ import { ArrowRight, CheckCircle2, Loader2, MapPin } from "lucide-react";
 import { pushEvent, trackLead } from "../../lib/analytics";
 import { getAttribution, getLeadSource } from "../../lib/attribution";
 import { submitWithBackup } from "../../lib/leadNotify";
+import { usePropertyPhotos } from "../../lib/leadPhotos";
+import { PropertyPhotosField } from "./PropertyPhotosField";
 
 // ──────────────────────────────────────────────────────────────────────────
 // Ranch Desk intake — owners, heirs and agents with a ranch or rural finca.
@@ -146,6 +148,7 @@ export function RanchListingForm({ lang = "en", sourcePage }: { lang?: Lang; sou
   const [form, setForm] = useState(initial);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [error, setError] = useState("");
+  const photos = usePropertyPhotos();
   const startFired = useRef(false);
   const renderedAt = useRef(Date.now());
 
@@ -167,6 +170,8 @@ export function RanchListingForm({ lang = "en", sourcePage }: { lang?: Lang; sou
     if (status === "submitting") return;
     setStatus("submitting");
     setError("");
+    // Optional photos upload as they are picked; wait briefly for any still sending.
+    const photoFields = await photos.finalize(20000);
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 12000);
     const message = ranchSummary(form, t.landUnit);
@@ -183,6 +188,7 @@ export function RanchListingForm({ lang = "en", sourcePage }: { lang?: Lang; sou
               "bot-field": "",
               formRenderedAt: String(renderedAt.current),
               ...form,
+              ...photoFields,
               landUnit: t.landUnit,
               country,
               message,
@@ -206,7 +212,7 @@ export function RanchListingForm({ lang = "en", sourcePage }: { lang?: Lang; sou
           messagingConsent: form.messagingConsent,
           leadSource: getLeadSource(),
           desk: "ranch",
-          crmFields: { ...form, landUnit: t.landUnit, country, language: lang },
+          crmFields: { ...form, ...photoFields, landUnit: t.landUnit, country, language: lang },
           botField: "",
           formRenderedAt: String(renderedAt.current),
         },
@@ -230,6 +236,7 @@ export function RanchListingForm({ lang = "en", sourcePage }: { lang?: Lang; sou
       trackLead("seller", { form: RANCH_FORM_NAME, page: sourcePage, language: lang });
       setStatus("success");
       setForm(initial);
+      photos.reset();
     } catch (err) {
       setError(err instanceof DOMException && err.name === "AbortError" ? t.timeout : t.failed);
       setStatus("error");
@@ -341,6 +348,8 @@ export function RanchListingForm({ lang = "en", sourcePage }: { lang?: Lang; sou
           {t.timelines.map((v) => <option key={v}>{v}</option>)}
         </Select>
       </div>
+
+      <PropertyPhotosField photos={photos} lang={lang} tone="dark" className="mt-4" />
 
       <label className="mt-4 flex cursor-pointer items-start gap-2.5">
         <input

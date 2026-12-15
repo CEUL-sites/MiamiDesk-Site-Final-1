@@ -3,6 +3,7 @@ import { getStore } from "@netlify/blobs";
 import { connectBlobs } from "./_shared/connectBlobs";
 import { QUARANTINE_STORE } from "./_shared/leadSpam";
 import { listReviewInquiries } from "./_shared/hubspotQueue.mjs";
+import { LEAD_PHOTO_STORE, purgeOldPhotoBatches } from "./_shared/leadPhotos.mjs";
 
 // Daily digest of leads held by the spam screen (_shared/leadSpam.ts).
 // Scheduled @daily in netlify.toml. Nothing is ever deleted: a lead stays in
@@ -27,6 +28,14 @@ type ReviewJob = { form: string; at: string; lastError?: string; fields: Record<
 
 export const handler: Handler = async (event: HandlerEvent) => {
   connectBlobs(event);
+  // Housekeeping: property photos that never reached HubSpot (quarantined or
+  // abandoned forms) are deleted once they pass the retention window.
+  try {
+    const purged = await purgeOldPhotoBatches(getStore(LEAD_PHOTO_STORE));
+    if (purged) console.log("lead-quarantine-digest: purged old lead photos", { purged });
+  } catch (err) {
+    console.error("lead-quarantine-digest: photo purge unavailable:", err instanceof Error ? err.name : "unknown");
+  }
   const store = getStore(QUARANTINE_STORE);
   const since = Date.now() - LOOKBACK_MS;
 
