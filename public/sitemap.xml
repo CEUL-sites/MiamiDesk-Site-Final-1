@@ -367,14 +367,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/vender-weston"/>
   </url>
 <url>
-    <loc>https://homesprofessional.com/journal/sell-luxury-condo-miami-2026-market-report</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
-  </url>
-<url>
     <loc>https://homesprofessional.com/journal/weston-home-valuation-cma-net-proceeds-2027</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -883,5 +877,11 @@
     <lastmod>2026-06-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
+  </url>
+<url>
+    <loc>https://homesprofessional.com/journal/sell-luxury-condo-miami-2026-market-report</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
   </url>
 </urlset>
