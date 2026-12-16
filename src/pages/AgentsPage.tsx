@@ -1,3 +1,4 @@
+import { Explore } from "../components/PageGuide";
 import "../components/landing-entry.css";
 import { useEffect, useState } from "react";
 import { RanchDeskBadge } from "../components/RanchDeskBadge";
@@ -320,25 +321,7 @@ export default function AgentsPage() {
           <p className="agent-partner-caption">Conceptual architecture · Not a property listing</p>
         </section>
 
-        {/* ── Institutional Proof Strip ────────────────────────────── */}
-        <div className="border-b border-hairline bg-white">
-          <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-hairline border-x border-hairline md:grid-cols-4">
-            {[
-              { icon: Globe2, value: "93,000", label: "MIAMI REALTORS® members" },
-              { icon: Handshake, value: "437+", label: "International agreements · 75+ countries" },
-              { icon: Languages, value: "19", label: "Languages · 200+ global portals" },
-              { icon: Building2, value: "25 yrs", label: "Florida licensed · bilingual" },
-            ].map((s) => (
-              <div key={s.label} className="flex flex-col items-center px-4 py-5 text-center md:py-7">
-                <s.icon size={18} className="text-gold" strokeWidth={1.5} />
-                <span className="mt-3 font-serif text-2xl text-navy-deep md:text-3xl">{s.value}</span>
-                <span className="mt-1.5 font-mono text-xs uppercase leading-snug tracking-[0.12em] text-navy/70">
-                  {s.label}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
+
 
         {/* ── SECTION 2: Choose Your Path ──────────────────────────── */}
         <section className="scroll-mt-24 bg-white py-12 md:py-16" id="choose-path">
@@ -346,11 +329,9 @@ export default function AgentsPage() {
             <div className="mb-8 text-center md:mb-10">
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">How Agents Work With Carlos</p>
               <h2 className="mx-auto mt-3 max-w-3xl font-serif text-2xl leading-tight text-navy-deep md:text-4xl">
-                One desk. Three ways to win.
+                How can we work together?
               </h2>
-              <p className="mx-auto mt-2 max-w-xl font-sans text-sm leading-relaxed text-ink-primary/65">
-                Structured, documented broker cooperation with a direct response from Carlos.
-              </p>
+
             </div>
             <div className="grid gap-5 md:grid-cols-3">
               {[
@@ -358,12 +339,7 @@ export default function AgentsPage() {
                   icon: Handshake,
                   tag: "Path 01 · Referrals",
                   title: "Refer a buyer or seller",
-                  body: "Send a South Florida or cross-border client referral under a formal written agreement and get paid at closing.",
-                  points: [
-                    "Both directions — buyers and sellers",
-                    "Local + cross-border coordination",
-                    "Documented fee protection at closing",
-                  ],
+                  body: "Agree on written terms and how we’ll keep you informed before making an introduction.",
                   cta: "Submit a referral",
                   href: "#south-florida-referral",
                   onClick: () => setActiveTab("referral"),
@@ -372,12 +348,7 @@ export default function AgentsPage() {
                   icon: Globe2,
                   tag: "Path 02 · Exposure",
                   title: "Give a listing international reach",
-                  body: "Add bilingual South Florida MLS and U.S./LATAM buyer-agent exposure to eligible prime inventory while keeping your local mandate.",
-                  points: [
-                    "You keep the mandate & client",
-                    "Association ecosystem of 93,000 members",
-                    "Bilingual U.S. and LATAM buyer channels",
-                  ],
+                  body: "Request a review of your property for cooperation with South Florida buyer agents.",
                   cta: "Submit a listing",
                   href: "#submit-listing",
                   onClick: () => setActiveTab("listing"),
@@ -386,12 +357,7 @@ export default function AgentsPage() {
                   icon: UserPlus,
                   tag: "Path 03 · Careers",
                   title: "Join URG or get mentored",
-                  body: "Build your business alongside an active 25-year Florida licensee running live seller, buyer, and cross-border desks.",
-                  points: [
-                    "New agents — build a clear pipeline",
-                    "Switching from another brokerage",
-                    "Direct mentorship from an active producer",
-                  ],
+                  body: "Explore support for new and experienced agents at United Realty Group.",
                   cta: "Explore joining",
                   href: "#join-urg",
                   onClick: undefined,
@@ -408,14 +374,7 @@ export default function AgentsPage() {
                       </div>
                       <h3 className="mt-3 font-serif text-xl leading-snug text-navy-deep">{p.title}</h3>
                       <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/70">{p.body}</p>
-                      <ul className="mt-4 space-y-2">
-                        {p.points.map((pt) => (
-                          <li key={pt} className="flex items-start gap-2">
-                            <BadgeCheck size={14} className="mt-0.5 flex-shrink-0 text-gold" />
-                            <span className="font-sans text-xs leading-snug text-ink-primary/80">{pt}</span>
-                          </li>
-                        ))}
-                      </ul>
+
                     </div>
                     <a
                       href={p.href}
@@ -438,11 +397,7 @@ export default function AgentsPage() {
           <div className="mx-auto max-w-4xl px-6">
             <div className="text-center mb-8">
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Professional Collaboration</p>
-              <h2 className="mt-3 font-serif text-3xl text-white md:text-4xl">Partner &amp; Referral Intake Desk</h2>
-              <p className="mx-auto mt-3 max-w-xl font-sans text-sm leading-relaxed text-white/60">
-                Select your path below to register a client referral or submit an international listing for review.
-                Our team evaluates each inquiry under strict confidentiality.
-              </p>
+              <h2 className="mt-3 font-serif text-3xl text-white md:text-4xl">Tell us about the opportunity</h2>
             </div>
 
             {/* Hidden Anchors for direct link navigation */}
@@ -562,9 +517,12 @@ export default function AgentsPage() {
           </div>
         </section>
 
+        <Explore title="Agent videos">
         <RealtorAssociationVideoHub variant="agents" />
+        </Explore>
 
         {/* ── SECTION 3: Interactive Bilateral Architecture, Deliverables & 4-Step Stepper ─ */}
+        <Explore title="How international cooperation works">
         <section className="bg-ivory py-14 md:py-20 border-t border-hairline">
           <div className="mx-auto max-w-6xl px-6">
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end mb-8">
@@ -764,11 +722,15 @@ export default function AgentsPage() {
             </div>
           </div>
         </section>
+        </Explore>
 
         {/* ── GILMAR × United Realty Group cooperation showcase — compensation terms are gated, never published ── */}
+        <Explore title="Refer a buyer to Spain">
         <SpainPartnerPortal variant="agents" />
+        </Explore>
 
         {/* ── SECTION 5: Interactive Career Track Switcher, Brand Film & Agent FAQ ─── */}
+        <Explore title="Careers and mentorship at United Realty Group">
         <section className="bg-ivory py-12 md:py-18 border-t border-hairline" id="join-urg">
           <div className="mx-auto max-w-6xl px-6">
             {/* Header + Interactive Track Toggle */}
@@ -926,17 +888,20 @@ export default function AgentsPage() {
                 </div>
               </div>
             </div>
+          </div></section>
+        </Explore>
+        <section className="bg-ivory px-6 pb-12"><div className="mx-auto max-w-4xl">
 
             {/* Visible FAQ Section matching FAQPage Schema */}
             <div className="border-t border-hairline pt-12 md:pt-14">
               <div className="mb-8 text-center">
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Frequently Asked Questions</p>
                 <h3 className="mt-2 font-serif text-2xl text-navy-deep md:text-3xl">
-                  Questions for Real Estate Professionals
+                Agent questions
                 </h3>
               </div>
               <div className="mx-auto max-w-3xl">
-                <FaqAccordion faqs={AGENTS_FAQS} tone="light" defaultOpen={0} />
+                <FaqAccordion faqs={AGENTS_FAQS} tone="light" defaultOpen={-1} />
               </div>
             </div>
           </div>
