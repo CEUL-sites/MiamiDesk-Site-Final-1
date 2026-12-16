@@ -54,7 +54,7 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
   }
   useEffect(()=>{const hash=location.hash.slice(1);if(hash)document.getElementById(hash)?.scrollIntoView()},[]);
   return <>
-    <Helmet><title>{title} | GILMAR × United Realty Group</title><meta name="description" content={desc}/><link rel="canonical" href={href}/><meta property="og:title" content={title}/><meta property="og:description" content={desc}/><meta property="og:url" content={href}/><meta property="og:image" content={"https://homesprofessional.com"+hero}/></Helmet>
+    <Helmet><title>{title+" | GILMAR × United Realty Group"}</title><meta name="description" content={desc}/><link rel="canonical" href={href}/><meta property="og:title" content={title}/><meta property="og:description" content={desc}/><meta property="og:url" content={href}/><meta property="og:image" content={"https://homesprofessional.com"+hero}/></Helmet>
     <Navbar/><div className="gc-mast" aria-hidden="true"/>
     <main id="main-content" className={"gcp "+(dr?"gcp-dr":"")} lang={lang}>
       <div className="gc-top"><a href={"/global-desk"+suffix}>← HomesProfessional / Global Desk</a><span>United Realty Group</span></div>
@@ -83,7 +83,7 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
         {(dr?["Cap Cana"]:["Madrid","Ciudalcampo"]).map(group=>{
           const items=list.filter(h=>dr||(h[2]==="Ciudalcampo")===(group==="Ciudalcampo"));
           return items.length?<div key={group}><h3>{group}</h3><div className="gc-grid">{items.map(([id,name,area,price,en,spanish])=>
-          <article key={id}><img loading="lazy" src={photo(id)} alt={name}/><div>
+          <article key={id}><img width="1000" height="625" loading="lazy" src={photo(id)} alt={name}/><div>
             <small>{area}{(dr||id===2||id===4)?t(" · Rendering"," · Recreación"):""}</small>
             <h3>{name}</h3><strong>{dr?t("From US$","Desde US$"):"€"}{price.toLocaleString(es?"es-ES":"en-US")}</strong>
             <p>{es?spanish:en}</p>
