@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'plantation-home-valuation-cma-net-proceeds-2027': [
+    {
+      q: 'What Are Plantation Home and Condo Prices Entering 2027?',
+      a: 'In MIAMI REALTORS® Q3 2026 official municipal reports, Plantation single-family homes recorded a $695,000 median sale price (+0.6% YoY) and an $888,122 average across 3.6 months of supply, 30 median days to contract, and a 95.6% list-to-sale ratio. Condominiums and townhouses posted a $266,000 median (-3.5% YoY) across 8.6 months of supply, 68 median days, and a 94.9% list-to-sale ratio, compared with Broward County October 2026 medians of $610,000 for single-family homes (4.4 months) and $240,300 for condos (10.6 months).',
+    },
+    {
+      q: 'Why Do Automated Valuation Models Misprice Plantation Homes?',
+      a: 'Automated valuation algorithms blend acreage estates in Plantation Acres, golf-course residences in Jacaranda, non-HOA parcels in Plantation Isles, and townhome communities near Central Park into a flat $490,000 to $550,000 average, masking the $193,122 spread between Plantation\'s Q3 2026 single-family median ($695,000) and average ($888,122). An accurate Comparative Market Analysis (CMA) isolates lot size, OIR-B1-1802 wind-mitigation credits, septic/BMAP and solar disclosures on December 7 Form SPDR-5, and condo SIRS compliance under Form RCD-9.',
+    },
+    {
+      q: 'What Closing Costs and Documentary Stamps Do Plantation Sellers Pay in Broward County?',
+      a: "Under Florida Statutes § 201.02, Broward County sellers pay state deed documentary stamps at $0.70 per $100 of consideration ($4,865 on a $695,000 single-family sale or $1,862 on a $266,000 condo). By Broward County FR/BAR closing custom, the buyer customarily selects the closing agent and pays for the owner's title insurance policy ($3,550 base on $695,000 under Florida Rule 69O-186.003) unless negotiated otherwise, while sellers pay prorated property taxes, municipal lien searches, HOA or condo estoppels, and negotiated brokerage compensation.",
+    },
+    {
+      q: 'How Do 2027 Loan Limits, Citizens Insurance, and Florida Tax Laws Affect Net Proceeds?',
+      a: "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Plantation's $695,000 single-family median inside conforming underwriting at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026) while higher-end Plantation Acres estates rely on jumbo financing or cash buyers. Sellers also navigate Citizens' 2026 Broward HO-3 rate cut (-12.6% average) alongside the January 1, 2027 flood mandate, December 31, 2026 Amendment 3 and condo SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and March 1, 2027 Form DR-501 homestead portability filing.",
+    },
+  ],
   'sell-house-in-foreclosure-south-florida-2026': [
     {
       q: 'Can I sell my house if it is in foreclosure in Florida?',
