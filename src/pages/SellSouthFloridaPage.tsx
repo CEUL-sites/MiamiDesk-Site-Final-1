@@ -121,14 +121,14 @@ export default function SellSouthFloridaPage() {
         <SellersReachHero />
 
         {/* Confidential Seller Strategy Intake Form */}
-        <section className="bg-navy-deep py-8 md:py-12 text-white" id="contact" aria-labelledby="seller-intake-heading">
+        <section className="scroll-mt-28 bg-navy-deep py-8 md:py-12 text-white" id="contact" aria-labelledby="seller-intake-heading">
           <div className="mx-auto max-w-3xl px-5">
             <div className="mb-5 text-center md:mb-7">
               <h2 id="seller-intake-heading" className="mt-2 font-serif text-3xl text-white sm:text-4xl">
-                Start your seller review
+                What would make a sale work for you?
               </h2>
               <p className="mx-auto mt-3 max-w-xl font-sans text-sm leading-relaxed text-white/70 md:text-base">
-                Start with the property. Carlos will follow up to discuss your numbers and timing.
+                Share the address and your ideal move date. Carlos will follow up to discuss pricing, estimated proceeds and when you need to move.
               </p>
             </div>
 
@@ -153,8 +153,6 @@ export default function SellSouthFloridaPage() {
             <HouseBotHero variant="sellers" tone="light" />
           </div>
         </div>
-
-
 
         {/* Section 2 & 3: Listing method & Cooperating Market Comparator */}
         <div id="selling-system"><SellerSellingSystem /></div>

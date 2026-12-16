@@ -1,3 +1,4 @@
+import "./landing-entry.css";
 import { useEffect, useState } from "react";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { trackFunnelEvent } from "../lib/analytics";
@@ -36,7 +37,7 @@ export function SellersReachHero() {
   }, []);
 
   return (
-    <section className="seller-entry" aria-labelledby="seller-reach-title">
+    <section data-hp-entry="SellersReachHero" className="seller-entry" aria-labelledby="seller-reach-title">
       <div className="seller-entry__cinema" aria-hidden="true">
         <picture>
           <source media={NARROW} srcSet={PHONE.poster} />
@@ -49,16 +50,16 @@ export function SellersReachHero() {
       <div className="seller-entry__inner">
         <div className="seller-entry__copy">
           <p className="seller-entry__eyebrow">South Florida · Broward &amp; Miami-Dade</p>
-          <h1 id="seller-reach-title">If you sold, <em>what would you keep?</em></h1>
+          <h1 id="seller-reach-title">Sell on your terms. <em>Plan your next move.</em></h1>
           <p className="seller-entry__description">
-            Get a local price range, an estimate of what you’d keep after costs, and a plan for your next move.
+            We’ll compare nearby sales, identify how to reach buyers and estimate your proceeds after costs and mortgage payoff.
           </p>
           <div className="seller-entry__action" data-sticky-cta-guard>
             <a className="seller-entry__primary seller-reach-primary" href="#contact"
               onClick={() => trackFunnelEvent("seller_strategy_cta", { source: "sellers_hero" })}>
-              Get my seller review <ArrowRight size={19} aria-hidden="true" />
+              Request a seller consultation <ArrowRight size={19} aria-hidden="true" />
             </a>
-            <p>Private. No listing commitment.</p>
+            <p>Carlos will review your property and follow up about timing.</p>
             <a className="seller-entry__guide" href="#post-occupancy-video">
               <Play size={16} aria-hidden="true" /> Watch: Sell first. Move once?
             </a>

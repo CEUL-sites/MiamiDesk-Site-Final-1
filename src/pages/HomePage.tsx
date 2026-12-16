@@ -49,11 +49,11 @@ export default function HomePage() {
         {/* Section A: Hero */}
         <Hero onAddressSubmit={handleHeroAddressSubmit} />
         {/* Keep the seller story and intake together before the secondary journeys. */}
-        <HomepageListingApproach />
         <HomepageConsultation
           initialAddress={addressTransfer?.address ?? ""}
           addressTransfer={addressTransfer}
         />
+        <HomepageListingApproach />
         <Proof />
         <HomepageObjectives />
         {/* Agent questions for search and AI answer engines; schema shares the array. */}

@@ -1,3 +1,4 @@
+import "./landing-entry.css";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CalendarDays, ChartNoAxesCombined, Wallet, MapPin, MessageCircle, Search } from "lucide-react";
 import { trackContact, trackMicroConversion } from "../lib/analytics";
@@ -79,21 +80,21 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
   }
 
   return (
-    <section className="hero-root hp-seller-hero" aria-labelledby="seller-hero-heading">
+    <section data-hp-entry="Hero" className="hero-root hp-seller-hero" aria-labelledby="seller-hero-heading">
       {/* Background clip (house to aerial, Florida map, globe network), moved here from the retired /markets hero.
           Poster paints first; the clip loads only after page load, and never on data-saver, 2g or reduced motion. */}
       <HeroVideoBackdrop name="markets" position="center 40%" />
       <div className="hp-seller-intro">
         <div className="hp-seller-message">
           <p className="hp-seller-kicker">South Florida · Private seller review</p>
-          <h1 id="seller-hero-heading">Know what you could <em>keep when you sell.</em></h1>
+          <h1 id="seller-hero-heading">What could your <em>home sell for?</em></h1>
           <p className="hp-seller-promise">
-            See your estimated sale price, what you could keep after costs and mortgage payoff, and how to plan your next move.
+            We’ll compare recent sales near you, estimate what you could keep and discuss when to list.
           </p>
 
         </div>
 
-        <HomeFlagshipFilm />
+
 
         <div className="hp-seller-actions">
           <div className="hp-seller-address" data-sticky-cta-guard>
@@ -123,7 +124,7 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
                 <button type="submit">Start My Seller Review <ArrowRight size={16} aria-hidden="true" /></button>
               </div>
               {addressError && <p id="hero-quick-address-error" role="alert">{addressError}</p>}
-              <p id="hero-quick-address-next">Contact details next. No commitment to list.</p>
+              <p id="hero-quick-address-next">Next, tell Carlos how to reach you. No commitment to list.</p>
             </form>
           </div>
 
@@ -144,6 +145,7 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
           </p>
         </div>
 
+        <HomeFlagshipFilm />
         <ul className="hp-seller-benefits" aria-label="Your review includes">
           <li><ChartNoAxesCombined aria-hidden="true" /> Sale price range</li>
           <li><Wallet aria-hidden="true" /> Net after costs</li>

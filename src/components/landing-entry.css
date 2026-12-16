@@ -1,0 +1,73 @@
+/* Shared first-screen hierarchy. Existing page-specific media and intake styles remain in place. */
+section[data-hp-entry] {
+  --entry-gold: #edd09a;
+  --entry-ink: #081b30;
+  background-color: var(--entry-ink);
+}
+section[data-hp-entry] h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-weight: 400;
+  letter-spacing: -.042em;
+  line-height: 1.04;
+  text-wrap: balance;
+  font-size: clamp(2.55rem,4.5vw,4.5rem);
+  color:#fffdf8;
+}
+section[data-hp-entry] h1 em,
+section[data-hp-entry] h1 span:last-child {
+  color:var(--entry-gold);
+  display:block;
+  font-style:italic;
+}
+[data-hp-entry] :is(.hp-seller-kicker,.seller-entry__eyebrow,.advisory-eyebrow,.agent-partner-eyebrow,.global-desk-hero-eyebrow) {
+  border-inline-start: 2px solid var(--entry-gold);
+  padding-inline-start: .85rem;
+  color:var(--entry-gold);
+  letter-spacing:.13em;
+  font:600 .74rem/1.6 var(--font-sans,Arial,sans-serif);
+  text-transform:uppercase;
+}
+[data-hp-entry] :is(.hp-seller-promise,.seller-entry__description,.advisory-summary,.agent-partner-summary,.global-desk-hero-summary) {
+  max-width:49ch;
+  font-size:clamp(1rem,1.34vw,1.2rem);
+  line-height:1.55;
+  color:#edf2f6;
+  text-wrap:pretty;
+  margin-block:1.1rem;
+}
+[data-hp-entry] :is(.seller-entry__primary,.global-desk-hero-primary,.agent-partner-primary,.advisory-primary,.hp-seller-address-row button,.hp-direct-links a:first-child) {
+  background:#edd09a;
+  color:#081b30;
+  min-height:50px;
+  font:600 1rem/1.35 var(--font-sans,Arial,sans-serif);
+  text-transform:none;
+  letter-spacing:0;
+  border-radius:4px;
+  justify-content:center;
+  padding:14px 19px;
+  text-align:center;
+}
+[data-hp-entry] :is(.seller-entry__primary,.global-desk-hero-primary,.agent-partner-primary,.advisory-primary,.hp-seller-address-row button,.hp-direct-links a:first-child):hover {background:#fff2da;color:#081b30}
+[data-hp-entry] :is(a,button,summary,input):focus-visible {outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 5px #153962}
+[data-hp-entry] .hp-other {margin:1rem 0;color:#fff;font-size:.95rem}
+[data-hp-entry] .hp-other summary {cursor:pointer;list-style:revert;display:list-item;padding:12px 0;min-height:44px;color:#f3ddb5}
+[data-hp-entry] .hp-other a {display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:fit-content;min-height:44px;padding:10px 0;border:none;color:white;text-decoration:underline;text-underline-offset:4px;background:none}
+.hp-direct-links {display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.hp-direct-links a {display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 14px;border:1px solid #ffffff75;border-radius:4px;color:white}
+.hp-direct-links a:first-child {width:100%}
+[data-hp-entry] .hp-seller-address-row {display:flex;flex-direction:column;gap:8px;background:transparent;border:none;padding:0}
+[data-hp-entry] .hp-seller-address-field {background:white;color:#081b30;min-height:52px;border-radius:4px;padding-inline:12px}
+[data-hp-entry] .hp-seller-address-field input {color:#081b30;font-size:16px;min-width:0;background:white}
+[data-hp-entry] .hp-seller-address-field input::placeholder {color:#566272}
+[data-hp-entry] .hp-seller-address-row button {width:100%}
+[data-hp-entry] .hp-seller-address {margin-top:4px}
+[data-hp-entry] .hp-flagship-feature {align-self:center}
+@media(max-width:760px){
+  section[data-hp-entry] h1 {font-size:clamp(2rem,9.2vw,3rem);margin-block:12px}
+  [data-hp-entry] :is(.agent-partner-actions,.advisory-actions,.global-desk-hero-actions) {display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  [data-hp-entry] :is(.agent-partner-actions,.advisory-actions,.global-desk-hero-actions) a {width:100%;white-space:normal;text-align:center}
+  .hp-direct-links a {flex:auto;font-size:.875rem}
+  [data-hp-entry] .hp-seller-actions {padding-bottom:0}
+}
+@media(min-width:1024px){.hp-direct-links a:first-child {display:none}}
+[data-hp-entry] .hp-seller-address-field {flex:0 0 auto;padding:0}

@@ -1,3 +1,4 @@
+import "../components/landing-entry.css";
 import "../components/global-desk-hero.css";
 import { RanchDeskBadge } from "../components/RanchDeskBadge";
 import { CARLOS_PROFILE } from "../content/carlosProfile";
@@ -335,7 +336,7 @@ export default function GlobalDeskPage() {
       <main id="main-content" className="min-h-screen overflow-x-hidden bg-white text-navy pb-28 lg:pb-0">
         <Navbar />
 
-        <section data-sticky-cta-guard className="global-desk-hero" aria-labelledby="global-hero-heading" lang={lang}>
+        <section data-hp-entry="GlobalDesk" data-sticky-cta-guard className="global-desk-hero" aria-labelledby="global-hero-heading" lang={lang}>
           <div className="global-desk-hero-art" aria-hidden="true">
             <HeroVideoBackdrop name="global" mobilePoster={GLOBAL_PHONE_POSTER} />
           </div>
@@ -353,12 +354,13 @@ export default function GlobalDeskPage() {
                 <span>{lang === "es" ? "Propiedad internacional." : "International Property."}</span>{" "}
                 <span>{lang === "es" ? "Conexiones con agentes en Miami." : "Miami Agent Connections."}</span>
               </h1>
-              <p className="global-desk-hero-summary">{lang === "es" ? "Propiedades internacionales seleccionadas, presentadas a agentes de compradores del sur de Florida." : "Selected international property, introduced to relevant South Florida buyer agents."}</p>
+              <p className="global-desk-hero-summary">{lang === "es" ? "Preséntenos su inmueble o promoción. Estudiaremos si cumple los requisitos y cómo presentarlo a agentes de compradores del sur de Florida." : "Show us your property or development. We’ll review eligibility and discuss how to introduce it to South Florida buyer agents."}</p>
               <div className="global-desk-hero-actions">
                 <a href="#listing-request" className="global-desk-hero-primary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "private_discussion",cta_location: "hero",language: lang})}>{lang === "es" ? "Solicitar una revisión de distribución en Miami" : "Request a Miami Distribution Review"}<ArrowRight size={18} aria-hidden="true" /></a>
-                <a href={lang === "es" ? "/gilmar-spain?lang=es#client-referral" : "/gilmar-spain#client-referral"} className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "florida_agent_spain_referral",cta_location: "hero",language: lang})}>{lang === "es" ? "Soy agente de Florida y mi cliente busca en España" : "Florida agents: Refer a buyer to Spain"}</a>
+
                 <a href="#how-it-works" className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "explore_activation",cta_location: "hero",language: lang})}>{lang === "es" ? "Cómo funciona" : "How It Works"}</a>
               </div>
+              <details className="hp-other"><summary>{lang === "es" ? "Agentes · Referidos y registro de inmuebles" : "Agents · Referrals and property registry"}</summary><a href={lang === "es" ? "/gilmar-spain?lang=es#client-referral" : "/gilmar-spain#client-referral"} className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "florida_agent_spain_referral",cta_location: "hero",language: lang})}>{lang === "es" ? "Soy agente de Florida y mi cliente busca en España" : "Florida agents: Refer a buyer to Spain"}</a>
               <a href={PORTAL_SUBMIT_HASH} className="group mt-6 block max-w-xl border border-gold/60 px-5 py-4 transition-colors hover:border-gold hover:bg-white/[0.04]" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "cooperation_register",cta_location: "hero",language: lang})}>
                 <span className="flex items-center gap-2 font-serif text-xl text-gold md:text-2xl">
                   {lang === "es" ? "Registre un inmueble gratis" : "Register a property free"}
@@ -371,7 +373,7 @@ export default function GlobalDeskPage() {
               <a href={`#${PORTAL_ANCHOR}`} className="mt-3 inline-flex items-center gap-2 font-sans text-sm text-white/80 underline decoration-gold/60 underline-offset-4 hover:text-gold" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "international_portal",cta_location: "hero",language: lang})}>
                 {lang === "es" ? "Agentes de Florida: buscar inmuebles internacionales" : "Florida agents: search international listings"}
                 <ArrowRight size={14} aria-hidden="true" />
-              </a>
+              </a></details>
               <p className="global-desk-hero-signature">Carlos Uzcategui <span aria-hidden="true">·</span> United Realty Group</p>
               <div className="mt-4"><RanchDeskBadge lang={lang} tone="light" /></div>
               <HouseBotHero variant="globalDesk" lang={lang} />
@@ -415,6 +417,131 @@ export default function GlobalDeskPage() {
             partner-neutral. Sits directly under the hero so owners, agencies and developers
             reach the intake before the videos and association statistics. GILMAR's name,
             imagery and portfolio figures live only on /gilmar-spain. */}
+        <section id="how-it-works" className="scroll-mt-20 bg-ivory px-6 py-16 md:py-24">
+          <div className="mx-auto max-w-6xl">
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold-ink">{t.workflowKicker}</p>
+              <h2 className="mt-4 text-balance font-serif text-4xl leading-tight text-navy-deep md:text-5xl">{t.workflowTitle}</h2>
+              <p className="mx-auto mt-5 max-w-2xl font-sans text-base leading-relaxed text-navy/80 md:text-lg">{t.workflowBody}</p>
+            </div>
+            <div className="mt-10 border-y border-bone bg-white px-3 py-7 md:mt-14 md:px-8 md:py-10">
+              <GlobalActivationFlow stages={[...t.stages]} ariaLabel={t.workflowTitle} selectedLabel={t.selectedStage} />
+            </div>
+
+            <div id="local-network" className="scroll-mt-24 mt-12 lg:mt-16">
+              <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+                <div className="max-w-3xl">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold-ink">{t.networkKicker}</p>
+                  <h3 className="mt-3 text-balance font-serif text-3xl leading-[1.08] text-navy-deep md:text-5xl">{t.networkTitle}</h3>
+                </div>
+                <p className="max-w-md font-sans text-sm leading-relaxed text-navy/75">{t.networkBody}</p>
+              </div>
+
+              <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-[1.16fr_0.84fr] lg:gap-8">
+                <figure className="flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-bone bg-white shadow-sm">
+                  <div className="relative aspect-video w-full overflow-hidden bg-navy-deep">
+                    <InViewVideo
+                      src="/videos/urg_corporate_hq.mp4"
+                      poster="/images/urg-corporate-hq-aerial.webp"
+                      title={t.teamVideoTitle}
+                      controls
+                      playsInline
+                      muted
+                      autoPlay
+                      loop
+                      preload="metadata"
+                      className="h-full w-full object-cover"
+                    />
+                    <a
+                      href="https://www.youtube.com/watch?v=M8Hx5D5ghag"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-embed="https://www.youtube-nocookie.com/embed/M8Hx5D5ghag?rel=0&modestbranding=1"
+                      className="sr-only"
+                    >
+                      {t.teamVideoTitle}
+                    </a>
+                  </div>
+                  <figcaption className="flex min-h-14 flex-wrap items-center justify-between gap-2 bg-navy-deep px-5 py-4 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold sm:px-6 sm:text-xs">
+                    <span>{t.teamVideoLabel} · Plantation HQ &amp; 19 FL Office Locations</span>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="text-white/60">3,500+ FL Agents</span>
+                      <a
+                        href="https://www.urgfl.com/office-locations/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="border border-white/20 px-2.5 py-1 text-xs text-white/80 transition-colors hover:border-gold hover:text-gold"
+                      >
+                        {lang === "es" ? "19 Oficinas en FL ↗" : "19 FL Office Locations ↗"}
+                      </a>
+                      <a
+                        href="https://www.youtube.com/watch?v=M8Hx5D5ghag"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="border border-gold/40 px-2.5 py-1 text-xs text-gold transition-colors hover:border-gold hover:text-white"
+                      >
+                        {lang === "es" ? "Ver en YouTube ↗" : "Watch on YouTube ↗"}
+                      </a>
+                    </div>
+                  </figcaption>
+                </figure>
+
+                {/* Interactive 3-Step Network Selector instead of static list */}
+                <div className="flex flex-col justify-between rounded-xl bg-navy-deep p-5 text-white sm:p-6" aria-label={t.networkTitle}>
+                  <div className="space-y-3" role="tablist" aria-label={t.networkTitle}>
+                    {t.networkSteps.map(([title, body], index) => {
+                      const StepIcon = [UsersRound, UserRoundCheck, Handshake][index];
+                      const selected = activeNetStep === index;
+                      return (
+                        <button
+                          key={title}
+                          type="button"
+                          role="tab"
+                          aria-selected={selected}
+                          onClick={() => setActiveNetStep(index)}
+                          className={`flex w-full items-start gap-3.5 rounded-lg border p-4 text-left transition-all ${
+                            selected
+                              ? "border-gold bg-white/[0.08] shadow-md"
+                              : "border-white/10 bg-white/[0.02] hover:border-gold/40"
+                          }`}
+                        >
+                          <div
+                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${
+                              selected
+                                ? "border-gold bg-gold text-navy-deep"
+                                : "border-gold/40 bg-navy-deep text-gold"
+                            }`}
+                          >
+                            <StepIcon size={18} strokeWidth={1.6} aria-hidden="true" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-gold">
+                              0{index + 1} · {lang === "es" ? "Paso" : "Step"}
+                            </p>
+                            <h4 className="mt-0.5 font-serif text-lg leading-tight text-white">{title}</h4>
+                            <p className="mt-1 font-sans text-xs leading-relaxed text-white/80">{body}</p>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-white/10 flex justify-end">
+                    <a
+                      href="#listing-request"
+                      onClick={() => pushEvent("global_desk_cta_click", { cta_type: "network_activation", cta_location: "local_network", language: lang })}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded bg-gold px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep transition-colors hover:bg-white"
+                    >
+                      {t.networkCta}
+                      <ArrowRight size={14} />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section id="international-distribution" data-sticky-cta-guard aria-labelledby="international-distribution-heading" lang={lang} className="scroll-mt-20 border-b border-bone bg-ivory px-5 py-9 text-navy-deep sm:px-6 md:py-16">
           <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-x-14 lg:gap-y-8">
             <div className="min-w-0">
@@ -611,131 +738,6 @@ export default function GlobalDeskPage() {
 
         {/* MIAMI REALTORS® + RWorld Video Hub (Only a REALTOR® · Global Ecosystem) */}
         <RealtorAssociationVideoHub variant="global-desk" lang={lang} />
-
-        <section id="how-it-works" className="scroll-mt-20 bg-ivory px-6 py-16 md:py-24">
-          <div className="mx-auto max-w-6xl">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold-ink">{t.workflowKicker}</p>
-              <h2 className="mt-4 text-balance font-serif text-4xl leading-tight text-navy-deep md:text-5xl">{t.workflowTitle}</h2>
-              <p className="mx-auto mt-5 max-w-2xl font-sans text-base leading-relaxed text-navy/80 md:text-lg">{t.workflowBody}</p>
-            </div>
-            <div className="mt-10 border-y border-bone bg-white px-3 py-7 md:mt-14 md:px-8 md:py-10">
-              <GlobalActivationFlow stages={[...t.stages]} ariaLabel={t.workflowTitle} selectedLabel={t.selectedStage} />
-            </div>
-
-            <div id="local-network" className="scroll-mt-24 mt-12 lg:mt-16">
-              <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-                <div className="max-w-3xl">
-                  <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold-ink">{t.networkKicker}</p>
-                  <h3 className="mt-3 text-balance font-serif text-3xl leading-[1.08] text-navy-deep md:text-5xl">{t.networkTitle}</h3>
-                </div>
-                <p className="max-w-md font-sans text-sm leading-relaxed text-navy/75">{t.networkBody}</p>
-              </div>
-
-              <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-[1.16fr_0.84fr] lg:gap-8">
-                <figure className="flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-bone bg-white shadow-sm">
-                  <div className="relative aspect-video w-full overflow-hidden bg-navy-deep">
-                    <InViewVideo
-                      src="/videos/urg_corporate_hq.mp4"
-                      poster="/images/urg-corporate-hq-aerial.webp"
-                      title={t.teamVideoTitle}
-                      controls
-                      playsInline
-                      muted
-                      autoPlay
-                      loop
-                      preload="metadata"
-                      className="h-full w-full object-cover"
-                    />
-                    <a
-                      href="https://www.youtube.com/watch?v=M8Hx5D5ghag"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-embed="https://www.youtube-nocookie.com/embed/M8Hx5D5ghag?rel=0&modestbranding=1"
-                      className="sr-only"
-                    >
-                      {t.teamVideoTitle}
-                    </a>
-                  </div>
-                  <figcaption className="flex min-h-14 flex-wrap items-center justify-between gap-2 bg-navy-deep px-5 py-4 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold sm:px-6 sm:text-xs">
-                    <span>{t.teamVideoLabel} · Plantation HQ &amp; 19 FL Office Locations</span>
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="text-white/60">3,500+ FL Agents</span>
-                      <a
-                        href="https://www.urgfl.com/office-locations/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="border border-white/20 px-2.5 py-1 text-xs text-white/80 transition-colors hover:border-gold hover:text-gold"
-                      >
-                        {lang === "es" ? "19 Oficinas en FL ↗" : "19 FL Office Locations ↗"}
-                      </a>
-                      <a
-                        href="https://www.youtube.com/watch?v=M8Hx5D5ghag"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="border border-gold/40 px-2.5 py-1 text-xs text-gold transition-colors hover:border-gold hover:text-white"
-                      >
-                        {lang === "es" ? "Ver en YouTube ↗" : "Watch on YouTube ↗"}
-                      </a>
-                    </div>
-                  </figcaption>
-                </figure>
-
-                {/* Interactive 3-Step Network Selector instead of static list */}
-                <div className="flex flex-col justify-between rounded-xl bg-navy-deep p-5 text-white sm:p-6" aria-label={t.networkTitle}>
-                  <div className="space-y-3" role="tablist" aria-label={t.networkTitle}>
-                    {t.networkSteps.map(([title, body], index) => {
-                      const StepIcon = [UsersRound, UserRoundCheck, Handshake][index];
-                      const selected = activeNetStep === index;
-                      return (
-                        <button
-                          key={title}
-                          type="button"
-                          role="tab"
-                          aria-selected={selected}
-                          onClick={() => setActiveNetStep(index)}
-                          className={`flex w-full items-start gap-3.5 rounded-lg border p-4 text-left transition-all ${
-                            selected
-                              ? "border-gold bg-white/[0.08] shadow-md"
-                              : "border-white/10 bg-white/[0.02] hover:border-gold/40"
-                          }`}
-                        >
-                          <div
-                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${
-                              selected
-                                ? "border-gold bg-gold text-navy-deep"
-                                : "border-gold/40 bg-navy-deep text-gold"
-                            }`}
-                          >
-                            <StepIcon size={18} strokeWidth={1.6} aria-hidden="true" />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-gold">
-                              0{index + 1} · {lang === "es" ? "Paso" : "Step"}
-                            </p>
-                            <h4 className="mt-0.5 font-serif text-lg leading-tight text-white">{title}</h4>
-                            <p className="mt-1 font-sans text-xs leading-relaxed text-white/80">{body}</p>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-white/10 flex justify-end">
-                    <a
-                      href="#listing-request"
-                      onClick={() => pushEvent("global_desk_cta_click", { cta_type: "network_activation", cta_location: "local_network", language: lang })}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded bg-gold px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep transition-colors hover:bg-white"
-                    >
-                      {t.networkCta}
-                      <ArrowRight size={14} />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* Interactive Bilateral Mandate Architecture */}
         <section id="mandate" data-sticky-cta-guard data-global-partnership className="bg-white-soft px-6 py-14 text-navy-deep md:py-20">

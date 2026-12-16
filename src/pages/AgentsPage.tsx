@@ -1,3 +1,4 @@
+import "../components/landing-entry.css";
 import { useEffect, useState } from "react";
 import { RanchDeskBadge } from "../components/RanchDeskBadge";
 import { Helmet } from "react-helmet-async";
@@ -264,7 +265,7 @@ export default function AgentsPage() {
         <Navbar />
 
         {/* ── SECTION 1: Agent Partner Hero ────────────────────────── */}
-        <section className="agent-partner-hero" aria-labelledby="agent-partner-heading">
+        <section data-hp-entry="Agents" className="agent-partner-hero" aria-labelledby="agent-partner-heading">
           <picture className="agent-partner-art" aria-hidden="true">
             <source media="(max-width: 767px)" srcSet="/images/global-desk-panorama-mobile.webp" />
             <img
@@ -279,23 +280,17 @@ export default function AgentsPage() {
             <div className="agent-partner-copy">
               <p className="agent-partner-eyebrow">Agents · Referrals · International Cooperation</p>
               <h1 id="agent-partner-heading">
-                Your clients.<span>A connected South Florida partner.</span>
+                Refer a client <em>in South Florida.</em>
               </h1>
               <p className="agent-partner-summary">
-                Refer a client, discuss selected international inventory, or explore a career with United Realty Group.
-                Our team coordinates the next step.
+                Tell Carlos what your buyer or seller needs. We’ll discuss cooperation, agree on the handoff and keep you informed.
               </p>
               <div className="agent-partner-actions" data-sticky-cta-guard>
-                <a href="#choose-path" className="agent-partner-primary">
-                  Choose Your Professional Path
+                <a href="#south-florida-referral" onClick={() => setActiveTab("referral")} className="agent-partner-primary">
+                  Start a referral
                   <ChevronRight size={16} aria-hidden="true" />
                 </a>
-                <a href="#gilmar-global-desk" className="agent-partner-secondary">
-                  GILMAR Spain Desk
-                </a>
-                <a href="/global-desk#international-portal" className="agent-partner-secondary">
-                  International Property Portal
-                </a>
+
                 <a
                   href={CONTACT.whatsappBroker}
                   target="_blank"
@@ -306,6 +301,12 @@ export default function AgentsPage() {
                   Message Carlos Directly
                 </a>
               </div>
+              <details className="hp-other"><summary>Spain, international listings &amp; careers</summary><a href="#gilmar-global-desk" className="agent-partner-secondary">
+                  GILMAR Spain Desk
+                </a>
+                <a href="/global-desk#international-portal" className="agent-partner-secondary">
+                  International Property Portal
+                </a><a href="#choose-path">Explore all agent options</a></details>
               <p className="agent-partner-credentials">
                 Carlos Uzcategui · Licensed since 2001 · United Realty Group · English / Español
               </p>
@@ -432,6 +433,135 @@ export default function AgentsPage() {
         </section>
 
         {/* ── MIAMI REALTORS® + RWorld Video Hub (Only a REALTOR® · Perfect Strangers) ── */}
+        {/* ── SECTION 4: Unified Partner & Referral Intake Desk ─────── */}
+        <section className="bg-navy-deep py-12 md:py-18 text-white">
+          <div className="mx-auto max-w-4xl px-6">
+            <div className="text-center mb-8">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Professional Collaboration</p>
+              <h2 className="mt-3 font-serif text-3xl text-white md:text-4xl">Partner &amp; Referral Intake Desk</h2>
+              <p className="mx-auto mt-3 max-w-xl font-sans text-sm leading-relaxed text-white/60">
+                Select your path below to register a client referral or submit an international listing for review.
+                Our team evaluates each inquiry under strict confidentiality.
+              </p>
+            </div>
+
+            {/* Hidden Anchors for direct link navigation */}
+            <div id="south-florida-referral" className="scroll-mt-28" />
+            <div id="submit-listing" className="scroll-mt-28" />
+
+            {/* 2-Tab Switcher */}
+            <div className="flex justify-center border-b border-white/10 mb-8">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab("referral");
+                  window.history.replaceState(null, "", "#south-florida-referral");
+                }}
+                className={`px-5 py-3.5 font-mono text-xs uppercase tracking-[0.12em] transition-all border-b-2 -mb-px ${
+                  activeTab === "referral"
+                    ? "border-gold text-gold font-bold bg-white/5"
+                    : "border-transparent text-white/60 hover:text-white"
+                }`}
+              >
+                Path 01 · Client Referral Registration
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab("listing");
+                  window.history.replaceState(null, "", "#submit-listing");
+                }}
+                className={`px-5 py-3.5 font-mono text-xs uppercase tracking-[0.12em] transition-all border-b-2 -mb-px ${
+                  activeTab === "listing"
+                    ? "border-gold text-gold font-bold bg-white/5"
+                    : "border-transparent text-white/60 hover:text-white"
+                }`}
+              >
+                Path 02 · International Listing Inquiry
+              </button>
+            </div>
+
+            {/* Tab Panel 1: Client Referral Form */}
+            <div className={activeTab === "referral" ? "block" : "hidden"}>
+              <div className="mb-6 text-center">
+                <h3 className="font-serif text-2xl text-white">South Florida Client Referral Desk</h3>
+                <p className="mx-auto mt-2 max-w-lg font-sans text-xs leading-relaxed text-white/60">
+                  Register your professional profile or submit an authorized buyer or seller client referral.
+                  Written agreement executed prior to client contact. Paid at closing.
+                </p>
+              </div>
+              <ReferralIntakeForm />
+              <div className="mt-6 space-y-2 border-t border-white/10 pt-4">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
+                  <BadgeCheck size={14} className="text-gold" />
+                  Licensed Professionals Only · Formal Written Agreements · Equal Housing Opportunity
+                </div>
+                <p className="font-sans text-xs leading-relaxed text-white/70">
+                  Referral fee compensation is subject to a written referral agreement executed prior to client engagement.
+                  Florida real estate brokerage services are provided through United Realty Group. International referral
+                  opportunities may be handled through formal broker-to-broker agreements depending on jurisdiction and
+                  applicable regulations.
+                </p>
+              </div>
+            </div>
+
+            {/* Tab Panel 2: International Listing / Agency Form */}
+            <div className={activeTab === "listing" ? "block" : "hidden"}>
+              <div className="mb-6 text-center">
+                <h3 className="font-serif text-2xl text-white">Miami Desk · Listing &amp; Agency Inquiry</h3>
+                <p className="mx-auto mt-2 max-w-lg font-sans text-xs leading-relaxed text-white/60">
+                  Submit a property, portfolio, or agency profile for South Florida exposure review.
+                  Our team evaluates market fit, buyer profile alignment, and cooperation structure.
+                </p>
+              </div>
+              <AgencyPartnerForm />
+              <div className="mt-6 space-y-2 border-t border-white/10 pt-4">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
+                  <BadgeCheck size={14} className="text-gold" />
+                  Confidential · No Obligation · Professional Review · Equal Housing Opportunity
+                </div>
+                <p className="font-sans text-xs leading-relaxed text-white/70">
+                  Exposure, marketing, and referral coordination do not guarantee a buyer, offer, sale, or closing. All
+                  collaborations are subject to professional review, property suitability, local law, broker compliance,
+                  MLS/platform rules where applicable, and written agreement. Florida real estate brokerage services are
+                  provided through United Realty Group.
+                </p>
+              </div>
+            </div>
+
+            {/* Direct Contact Bar */}
+            <div className="mt-12 border border-gold/20 bg-white/5 p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Direct Broker Communication</p>
+                <h4 className="mt-1 font-serif text-xl text-white">Prefer to speak directly?</h4>
+                <p className="mt-1 font-sans text-xs text-white/60 max-w-md">
+                  For agency directors, brokerages, and developer sales teams exploring ongoing collaboration.
+                  Bilingual English / Spanish.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={CONTACT.whatsappBroker}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-gold px-5 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep font-bold transition-opacity hover:opacity-90"
+                >
+                  <MessageSquare size={13} />
+                  WhatsApp Carlos
+                </a>
+                <a
+                  href={CONTACT.calendly}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-white/20 px-5 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white transition-colors hover:border-gold hover:text-gold"
+                >
+                  Schedule Call
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <RealtorAssociationVideoHub variant="agents" />
 
         {/* ── SECTION 3: Interactive Bilateral Architecture, Deliverables & 4-Step Stepper ─ */}
@@ -637,135 +767,6 @@ export default function AgentsPage() {
 
         {/* ── GILMAR × United Realty Group cooperation showcase — compensation terms are gated, never published ── */}
         <SpainPartnerPortal variant="agents" />
-
-        {/* ── SECTION 4: Unified Partner & Referral Intake Desk ─────── */}
-        <section className="bg-navy-deep py-12 md:py-18 text-white">
-          <div className="mx-auto max-w-4xl px-6">
-            <div className="text-center mb-8">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Professional Collaboration</p>
-              <h2 className="mt-3 font-serif text-3xl text-white md:text-4xl">Partner &amp; Referral Intake Desk</h2>
-              <p className="mx-auto mt-3 max-w-xl font-sans text-sm leading-relaxed text-white/60">
-                Select your path below to register a client referral or submit an international listing for review.
-                Our team evaluates each inquiry under strict confidentiality.
-              </p>
-            </div>
-
-            {/* Hidden Anchors for direct link navigation */}
-            <div id="south-florida-referral" className="scroll-mt-28" />
-            <div id="submit-listing" className="scroll-mt-28" />
-
-            {/* 2-Tab Switcher */}
-            <div className="flex justify-center border-b border-white/10 mb-8">
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab("referral");
-                  window.history.replaceState(null, "", "#south-florida-referral");
-                }}
-                className={`px-5 py-3.5 font-mono text-xs uppercase tracking-[0.12em] transition-all border-b-2 -mb-px ${
-                  activeTab === "referral"
-                    ? "border-gold text-gold font-bold bg-white/5"
-                    : "border-transparent text-white/60 hover:text-white"
-                }`}
-              >
-                Path 01 · Client Referral Registration
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab("listing");
-                  window.history.replaceState(null, "", "#submit-listing");
-                }}
-                className={`px-5 py-3.5 font-mono text-xs uppercase tracking-[0.12em] transition-all border-b-2 -mb-px ${
-                  activeTab === "listing"
-                    ? "border-gold text-gold font-bold bg-white/5"
-                    : "border-transparent text-white/60 hover:text-white"
-                }`}
-              >
-                Path 02 · International Listing Inquiry
-              </button>
-            </div>
-
-            {/* Tab Panel 1: Client Referral Form */}
-            <div className={activeTab === "referral" ? "block" : "hidden"}>
-              <div className="mb-6 text-center">
-                <h3 className="font-serif text-2xl text-white">South Florida Client Referral Desk</h3>
-                <p className="mx-auto mt-2 max-w-lg font-sans text-xs leading-relaxed text-white/60">
-                  Register your professional profile or submit an authorized buyer or seller client referral.
-                  Written agreement executed prior to client contact. Paid at closing.
-                </p>
-              </div>
-              <ReferralIntakeForm />
-              <div className="mt-6 space-y-2 border-t border-white/10 pt-4">
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-                  <BadgeCheck size={14} className="text-gold" />
-                  Licensed Professionals Only · Formal Written Agreements · Equal Housing Opportunity
-                </div>
-                <p className="font-sans text-xs leading-relaxed text-white/70">
-                  Referral fee compensation is subject to a written referral agreement executed prior to client engagement.
-                  Florida real estate brokerage services are provided through United Realty Group. International referral
-                  opportunities may be handled through formal broker-to-broker agreements depending on jurisdiction and
-                  applicable regulations.
-                </p>
-              </div>
-            </div>
-
-            {/* Tab Panel 2: International Listing / Agency Form */}
-            <div className={activeTab === "listing" ? "block" : "hidden"}>
-              <div className="mb-6 text-center">
-                <h3 className="font-serif text-2xl text-white">Miami Desk · Listing &amp; Agency Inquiry</h3>
-                <p className="mx-auto mt-2 max-w-lg font-sans text-xs leading-relaxed text-white/60">
-                  Submit a property, portfolio, or agency profile for South Florida exposure review.
-                  Our team evaluates market fit, buyer profile alignment, and cooperation structure.
-                </p>
-              </div>
-              <AgencyPartnerForm />
-              <div className="mt-6 space-y-2 border-t border-white/10 pt-4">
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-                  <BadgeCheck size={14} className="text-gold" />
-                  Confidential · No Obligation · Professional Review · Equal Housing Opportunity
-                </div>
-                <p className="font-sans text-xs leading-relaxed text-white/70">
-                  Exposure, marketing, and referral coordination do not guarantee a buyer, offer, sale, or closing. All
-                  collaborations are subject to professional review, property suitability, local law, broker compliance,
-                  MLS/platform rules where applicable, and written agreement. Florida real estate brokerage services are
-                  provided through United Realty Group.
-                </p>
-              </div>
-            </div>
-
-            {/* Direct Contact Bar */}
-            <div className="mt-12 border border-gold/20 bg-white/5 p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Direct Broker Communication</p>
-                <h4 className="mt-1 font-serif text-xl text-white">Prefer to speak directly?</h4>
-                <p className="mt-1 font-sans text-xs text-white/60 max-w-md">
-                  For agency directors, brokerages, and developer sales teams exploring ongoing collaboration.
-                  Bilingual English / Spanish.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={CONTACT.whatsappBroker}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-gold px-5 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep font-bold transition-opacity hover:opacity-90"
-                >
-                  <MessageSquare size={13} />
-                  WhatsApp Carlos
-                </a>
-                <a
-                  href={CONTACT.calendly}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-white/20 px-5 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white transition-colors hover:border-gold hover:text-gold"
-                >
-                  Schedule Call
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* ── SECTION 5: Interactive Career Track Switcher, Brand Film & Agent FAQ ─── */}
         <section className="bg-ivory py-12 md:py-18 border-t border-hairline" id="join-urg">
