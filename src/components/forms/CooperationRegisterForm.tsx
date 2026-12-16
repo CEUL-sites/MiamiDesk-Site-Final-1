@@ -72,7 +72,7 @@ const L = {
     listingLink: "Link to your own listing page",
     photosLink: "Or a shared photo folder link",
     photos: "Photos",
-    photosHint: "Up to 10 images, 8 MB in total. A listing link, a folder link or photos is required.",
+    photosHint: "Up to 5 images, 8 MB in total. A listing link, a folder link or photos is required.",
     choose: "Choose photos",
     nImages: (n: number) => `${n} image(s) selected`,
     listingStatus: "Listing status",
@@ -82,8 +82,19 @@ const L = {
       ["owner_direct", "Owner direct"],
     ],
     mandateEnd: "Mandate end date",
-    mandateDoc: "Copy of the listing mandate (optional)",
-    mandateDocHint: "In Spain, the nota de encargo. PDF or image.",
+    propertyRef: "Your property or model reference",
+    propertyRefHint: "Your agency's reference, or the developer's unit type or model. Optional.",
+    availability: "Availability",
+    availabilities: [
+      ["available", "Available now"],
+      ["off_plan", "Off-plan or under construction"],
+      ["reserved", "Reserved"],
+      ["to_confirm", "To be confirmed"],
+    ],
+    floorPlansLink: "Floor plans link",
+    floorPlansHint: "A shared link to the floor plans. Optional; you can also attach them below.",
+    mandateDoc: "Written authority to market, and floor plans (optional)",
+    mandateDocHint: "The listing mandate or owner's written authorization (in Spain, the nota de encargo), plus any floor plans. PDF or image. Kept private.",
     chooseDoc: "Choose file",
     nDocs: (n: number) => `${n} file(s) selected`,
     offerBlock: "The cooperation offer",
@@ -118,9 +129,18 @@ const L = {
       "If you would also like Miami MLS placement through United Realty Group, where the property is eligible, plus an AI landing page per property: a minimum of three listings for three months, EUR 1,200 in total, renewable monthly for up to a year.",
     planBreakdown: "EUR 200 per listing to activate, including the first month on the Miami MLS, then EUR 100 per listing for each further month. Three listings for three months come to EUR 1,200; after that, EUR 100 per listing per month, for up to a year.",
     planCta: "Ask about paid access on WhatsApp",
+    mlsNote:
+      "Registering, or paying for the marketing plan, never places a property on the MLS by itself. Any MLS entry is a separate request that United Realty Group reviews for eligibility and MLS rules, and buyer-agent compensation is never shown on the MLS.",
+    privateNote:
+      "Every submission starts private. Nothing appears in the portal search until the desk has checked authority, data and photo rights and approved it.",
+    previewBanner:
+      "Internal preview. This form is in test mode on this preview build: it sends nothing, stores nothing and emails no one.",
+    previewSuccess: "Test submission recorded on this page only. It was not sent, and it is private pending review.",
+    previewPayload: "What the desk would receive",
+    previewStatus: "Publication status",
     errAuth: "Please confirm your authority and accept the registration terms and privacy notice.",
     errMedia: "Please add a listing link, a photo folder link or at least one photo.",
-    errTooMany: "Please choose up to 10 images.",
+    errTooMany: "Please choose up to 5 images.",
     errTooLarge: "The documents are larger than 8 MB in total. Please share a folder link instead.",
     errFee: "Please enter a fee between 0.5% and 10%.",
     errTimeout: "The upload is taking too long. Please try a folder link instead of photos.",
@@ -191,7 +211,7 @@ const L = {
     listingLink: "Enlace a su propio anuncio",
     photosLink: "O un enlace a una carpeta de fotos",
     photos: "Fotografías",
-    photosHint: "Hasta 10 imágenes, 8 MB en total. Se requiere un enlace al anuncio, un enlace a carpeta o fotografías.",
+    photosHint: "Hasta 5 imágenes, 8 MB en total. Se requiere un enlace al anuncio, un enlace a carpeta o fotografías.",
     choose: "Elegir fotografías",
     nImages: (n: number) => `${n} imagen(es) seleccionada(s)`,
     listingStatus: "Situación del encargo",
@@ -201,8 +221,19 @@ const L = {
       ["owner_direct", "Venta directa del propietario"],
     ],
     mandateEnd: "Fecha de fin del encargo",
-    mandateDoc: "Copia de la nota de encargo (opcional)",
-    mandateDocHint: "PDF o imagen.",
+    propertyRef: "Su referencia del inmueble o del modelo",
+    propertyRefHint: "La referencia de su agencia, o la tipología o modelo del promotor. Opcional.",
+    availability: "Disponibilidad",
+    availabilities: [
+      ["available", "Disponible ahora"],
+      ["off_plan", "Sobre plano o en construcción"],
+      ["reserved", "Reservado"],
+      ["to_confirm", "Por confirmar"],
+    ],
+    floorPlansLink: "Enlace a los planos",
+    floorPlansHint: "Un enlace compartido a los planos. Opcional; también puede adjuntarlos abajo.",
+    mandateDoc: "Autorización escrita para comercializar, y planos (opcional)",
+    mandateDocHint: "La nota de encargo o la autorización escrita del propietario, más los planos si los tiene. PDF o imagen. Se guarda de forma privada.",
     chooseDoc: "Elegir archivo",
     nDocs: (n: number) => `${n} archivo(s) seleccionado(s)`,
     offerBlock: "La oferta de colaboración",
@@ -237,9 +268,18 @@ const L = {
       "Si además desea el alta en el MLS de Miami a través de United Realty Group, cuando el inmueble es elegible, y una página de aterrizaje con IA por inmueble: un mínimo de tres inmuebles durante tres meses, 1.200 EUR en total, renovable mes a mes hasta un año.",
     planBreakdown: "200 EUR por inmueble de activación, que incluye el primer mes en el MLS de Miami, y después 100 EUR por inmueble por cada mes adicional. Tres inmuebles durante tres meses suman 1.200 EUR; después, 100 EUR por inmueble al mes, hasta un año.",
     planCta: "Consultar el acceso de pago por WhatsApp",
+    mlsNote:
+      "Registrarse, o pagar el plan de comercialización, nunca incorpora por sí solo un inmueble al MLS. Cualquier alta en el MLS es una solicitud aparte que United Realty Group revisa según la elegibilidad y las normas del MLS, y la remuneración del agente comprador nunca se muestra en el MLS.",
+    privateNote:
+      "Todo envío empieza siendo privado. Nada aparece en la búsqueda del portal hasta que el desk ha comprobado la autorización, los datos y los derechos de las fotos y lo ha aprobado.",
+    previewBanner:
+      "Vista previa interna. Este formulario está en modo de prueba en esta versión: no envía nada, no guarda nada y no manda correos.",
+    previewSuccess: "Envío de prueba registrado solo en esta página. No se ha enviado y queda privado pendiente de revisión.",
+    previewPayload: "Lo que recibiría el desk",
+    previewStatus: "Estado de publicación",
     errAuth: "Confirme su autorización y acepte las condiciones del registro y la información sobre protección de datos.",
     errMedia: "Añada un enlace al anuncio, un enlace a una carpeta de fotos o al menos una fotografía.",
-    errTooMany: "Elija un máximo de 10 imágenes.",
+    errTooMany: "Elija un máximo de 5 imágenes.",
     errTooLarge: "Los documentos superan 8 MB en total. Comparta un enlace a una carpeta en su lugar.",
     errFee: "Indique unos honorarios entre el 0,5 % y el 10 %.",
     errTimeout: "La subida está tardando demasiado. Pruebe con un enlace a una carpeta en lugar de fotografías.",
@@ -270,11 +310,24 @@ const FIELDS = [
   "name", "role", "company", "license", "email", "phone", "website", "preferredLanguage",
   "country", "regionCity", "propertyType", "askingPrice", "currency", "builtArea", "plotArea",
   "plotUnit", "bedrooms", "bathrooms", "description", "listingLink", "photosLink",
-  "listingStatus", "mandateEnd", "feePercent", "feeBasis", "feePayer", "offerValidUntil", "agentNotes",
+  "listingStatus", "mandateEnd", "propertyRef", "availability", "floorPlansLink", "feePercent", "feeBasis", "feePayer", "offerValidUntil", "agentNotes",
 ] as const;
 type FieldKey = (typeof FIELDS)[number];
 
-export function CooperationRegisterForm({ lang }: { lang: Lang }) {
+/** Every submission is stored private; the desk changes it only on approval. */
+export const PUBLICATION_STATUS_ON_SUBMIT = "private_pending_review";
+
+export function CooperationRegisterForm({
+  lang,
+  preview = false,
+  partnerCollection = "",
+}: {
+  lang: Lang;
+  /** Preview builds only (VITE_PORTAL_PREVIEW=1): a dry run that sends, stores and emails nothing. */
+  preview?: boolean;
+  /** Optional partner collection the submission is meant for, e.g. "gilmar-madrid". */
+  partnerCollection?: string;
+}) {
   const t: Copy = L[lang];
   const [form, setForm] = useState<Record<FieldKey, string>>(() => {
     const init = Object.fromEntries(FIELDS.map((k) => [k, ""])) as Record<FieldKey, string>;
@@ -293,6 +346,7 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
   const [marketing, setMarketing] = useState(false);
   const [portalOptIn, setPortalOptIn] = useState(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [dryRun, setDryRun] = useState<[string, string][] | null>(null);
   const [err, setErr] = useState("");
   const startFired = useRef(false);
   const renderedAt = useRef(Date.now());
@@ -349,12 +403,28 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
     fd.append("sourcePage", window.location.pathname);
     fd.append("photoBatch", photoFields.photoBatch);
     fd.append("photoCount", photoFields.photoCount);
+    fd.append("publicationStatus", PUBLICATION_STATUS_ON_SUBMIT);
+    fd.append("partnerCollection", partnerCollection);
     documents.forEach((file) => fd.append("documents", file, file.name));
 
     const summary =
       `Cooperation Register · ${form.role || "-"} · ${form.propertyType || "-"} · ${form.regionCity}, ${form.country} · ` +
       `${form.askingPrice} ${form.currency} · fee ${form.feePercent}% (${form.feeBasis || "-"}, paid by ${form.feePayer || "-"}) · ` +
-      `valid until ${form.offerValidUntil} · ${photoFields.photoCount || 0} photo(s) · portal ${portalOptIn ? "yes" : "no"}`;
+      `valid until ${form.offerValidUntil} · ${photoFields.photoCount || 0} photo(s) · portal ${portalOptIn ? "yes" : "no"} · ` +
+      `${PUBLICATION_STATUS_ON_SUBMIT}${partnerCollection ? ` · collection ${partnerCollection}` : ""}`;
+
+    // Preview builds never post: show what would be stored and stop here.
+    if (preview) {
+      const rows: [string, string][] = [];
+      fd.forEach((v, k) => {
+        if (k === "bot-field" || k === "form-name" || k === "formRenderedAt") return;
+        rows.push([k, typeof v === "string" ? v : `[file] ${v.name}`]);
+      });
+      setDryRun(rows);
+      setStatus("success");
+      pushEvent("form_preview_dry_run", { form_name: FORM_NAME, language: lang });
+      return;
+    }
 
     const ctrl = new AbortController();
     const timer = window.setTimeout(() => ctrl.abort(), 20000);
@@ -377,6 +447,8 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
             authorization: authorized ? "yes" : "",
             marketingOptIn: marketing ? "yes" : "no",
             portalOptIn: portalOptIn ? "yes" : "no",
+            publicationStatus: PUBLICATION_STATUS_ON_SUBMIT,
+            partnerCollection,
             termsVersion: COOPERATION_TERMS_VERSION,
             termsAcceptedAt: acceptedAt,
             language: lang,
@@ -412,6 +484,30 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
     }
   };
 
+  if (status === "success" && preview && dryRun) {
+    return (
+      <div className="border border-amber-300/50 bg-amber-200/[0.06] p-6 sm:p-10" role="status">
+        <CheckCircle2 size={32} className="text-amber-200" />
+        <p className="mt-4 max-w-xl font-serif text-xl leading-relaxed text-white">{t.previewSuccess}</p>
+        <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-amber-200">
+          {t.previewStatus}: {PUBLICATION_STATUS_ON_SUBMIT}
+        </p>
+        <details className="mt-5">
+          <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.previewPayload}</summary>
+          <dl className="mt-3 grid gap-x-4 gap-y-1 font-sans text-xs text-white/70 sm:grid-cols-[12rem_1fr]">
+            {dryRun.map(([k, v], i) => (
+              <React.Fragment key={`${k}-${i}`}>
+                <dt className="font-mono text-white/50">{k}</dt>
+                <dd className="break-words">{v || "-"}</dd>
+              </React.Fragment>
+            ))}
+          </dl>
+        </details>
+        <p className="mt-5 font-sans text-sm leading-relaxed text-white/70">{t.mlsNote}</p>
+      </div>
+    );
+  }
+
   if (status === "success") {
     return (
       <div className="border border-gold/30 bg-white/[0.04] p-10 text-center" role="status">
@@ -421,6 +517,7 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.planTitle}</p>
           <p className="mt-3 font-sans text-sm leading-relaxed text-white/75">{t.planBody}</p>
           <p className="mt-2 font-sans text-sm leading-relaxed text-white/75">{t.planBreakdown}</p>
+          <p className="mt-2 font-sans text-sm leading-relaxed text-white/75">{t.mlsNote}</p>
           <a
             href={CONTACT.whatsappBrokerSpain}
             target="_blank"
@@ -440,6 +537,11 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
         <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.kicker}</p>
         <h3 className="mt-2 font-serif text-2xl text-white md:text-3xl">{t.title}</h3>
         <p className="mt-2 font-sans text-sm leading-relaxed text-white/60">{t.intro}</p>
+        {preview && (
+          <p className="mt-4 border border-amber-300/50 bg-amber-200/10 px-4 py-3 font-sans text-sm leading-relaxed text-amber-100" role="note">
+            {t.previewBanner}
+          </p>
+        )}
       </div>
 
       <form
@@ -549,7 +651,19 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
           <Field label={t.photosLink}>
             <input name="photosLink" type="url" placeholder="https://" className="form-input-dark w-full" value={form.photosLink} onChange={set("photosLink")} />
           </Field>
+          <Field label={t.floorPlansLink} hint={t.floorPlansHint}>
+            <input name="floorPlansLink" type="url" placeholder="https://" className="form-input-dark w-full" value={form.floorPlansLink} onChange={set("floorPlansLink")} />
+          </Field>
+          <Field label={t.propertyRef} hint={t.propertyRefHint}>
+            <input name="propertyRef" className="form-input-dark w-full" value={form.propertyRef} onChange={set("propertyRef")} />
+          </Field>
           <PropertyPhotosField photos={photos} lang={lang} tone="dark" className="sm:col-span-2" />
+          <Field label={`${t.availability} *`}>
+            <select name="availability" required className="form-input-dark w-full" value={form.availability} onChange={set("availability")}>
+              <option value="">{t.select}</option>
+              {t.availabilities.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            </select>
+          </Field>
           <Field label={`${t.listingStatus} *`}>
             <select name="listingStatus" required className="form-input-dark w-full" value={form.listingStatus} onChange={set("listingStatus")}>
               <option value="">{t.select}</option>
@@ -607,6 +721,8 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
           </div>
           <Check name="portalOptIn" checked={portalOptIn} onChange={setPortalOptIn}>{t.portalOptIn}</Check>
           <Check name="marketingOptIn" checked={marketing} onChange={setMarketing}>{t.marketing}</Check>
+          <p className="font-sans text-xs leading-relaxed text-white/65">{t.privateNote}</p>
+          <p className="font-sans text-xs leading-relaxed text-white/65">{t.mlsNote}</p>
         </fieldset>
 
         {status === "error" && err && <p className="font-sans text-sm text-red-400" role="alert">{err}</p>}

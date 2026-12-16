@@ -28,6 +28,9 @@
 
 [context.deploy-preview.environment]
   VITE_SELLER_MEETING_URL = "https://meetings-eu1.hubspot.com/cuzcategui/seller-review"
+  # Shows the international portal's partner preview and puts the cooperation
+  # register in test mode (sends nothing). Never set this in production.
+  VITE_PORTAL_PREVIEW = "1"
 
 # Routing lives in generated public/_redirects; explicit route rewrites precede a 404 fallback.
 # Source: scripts/route-redirects.json. Unknown URLs (journal included) return a real 404.

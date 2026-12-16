@@ -1,4 +1,5 @@
 import type { PortalLang, PortalListing, PortalOffer, PortalPropertyType } from "../../data/portalListings";
+import type { PortalCollection, PortalPartner } from "../../data/portalPartners";
 
 /**
  * Pure search logic for the International Property Portal. Kept free of React
@@ -13,6 +14,8 @@ export interface PortalFilters {
   minPrice: string;
   beds: string;
   sort: string;
+  /** Partner collection id; empty for all collections. */
+  collection: string;
 }
 
 export const PORTAL_DEFAULTS: PortalFilters = {
@@ -23,6 +26,7 @@ export const PORTAL_DEFAULTS: PortalFilters = {
   minPrice: "",
   beds: "",
   sort: "newest",
+  collection: "",
 };
 
 /** URL keys are prefixed so they never collide with the MLS search params. */
@@ -88,12 +92,17 @@ function haystack(l: PortalListing): string {
 export function filterPortalListings(
   listings: readonly PortalListing[],
   f: PortalFilters,
+  partners: readonly PortalPartner[] = [],
 ): PortalListing[] {
+  const inCollection = f.collection
+    ? new Set(partners.flatMap((p) => p.collections).find((c) => c.id === f.collection)?.listingIds ?? [])
+    : null;
   const terms = normalize(f.q.trim()).split(/\s+/).filter(Boolean);
   const minPrice = f.minPrice ? Number(f.minPrice) : null;
   const beds = f.beds ? Number(f.beds) : null;
 
   const out = listings.filter((l) => {
+    if (inCollection && !inCollection.has(l.id)) return false;
     if (f.country && l.country !== f.country) return false;
     if (f.type && l.type !== f.type) return false;
     if (f.offer && l.offer !== f.offer) return false;
@@ -163,4 +172,44 @@ export function isPortalEligible(l: Pick<PortalListing, "country" | "region" | "
   const text = normalize(`${l.country} ${l.region.en} ${l.region.es} ${l.city}`);
   const isUs = /\b(united states|usa|u\.s\.|estados unidos|eeuu)\b/.test(text) || l.country === "US";
   return !(isUs && /florida|\bfl\b/.test(text)) && !/florida/.test(text);
+}
+
+/**
+ * What a build may show. Production (preview=false) gets approved, non-preview
+ * listings and live partners with live collections only. Preview builds add
+ * the internal preview entries and preview partners.
+ */
+export function visiblePortalData(
+  approved: readonly PortalListing[],
+  previewListings: readonly PortalListing[],
+  partners: readonly PortalPartner[],
+  preview: boolean,
+): { listings: PortalListing[]; partners: PortalPartner[] } {
+  const base = approved.filter((l) => !l.previewOnly);
+  const listings = preview ? [...base, ...previewListings.filter((l) => l.previewOnly)] : base;
+  const ids = new Set(listings.map((l) => l.id));
+  const shown = partners
+    .filter((p) => preview || p.status === "live")
+    .map((p) => ({
+      ...p,
+      collections: p.collections
+        .filter((c) => preview || c.status === "live")
+        .map((c) => ({ ...c, listingIds: c.listingIds.filter((id) => ids.has(id)) }))
+        .filter((c) => preview || c.listingIds.length > 0),
+    }))
+    .filter((p) => p.collections.length > 0);
+  return { listings: listings.filter(isPortalEligible), partners: shown };
+}
+
+/** The collection (and its partner) a listing belongs to, if any. */
+export function collectionOf(
+  listingId: string,
+  partners: readonly PortalPartner[],
+): { partner: PortalPartner; collection: PortalCollection } | null {
+  for (const partner of partners) {
+    for (const collection of partner.collections) {
+      if (collection.listingIds.includes(listingId)) return { partner, collection };
+    }
+  }
+  return null;
 }
