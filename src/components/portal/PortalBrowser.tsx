@@ -599,7 +599,9 @@ export function PortalBrowser({ lang = "en" }: { lang?: PortalLang }) {
                           <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">{t.otherListings}</p>
                         )}
                         {g.items.map((l) => (
-                          <PortalRow key={l.id} listing={l} lang={lang} onSelect={setSelected} />
+                          <Fragment key={l.id}>
+                            <PortalRow listing={l} lang={lang} onSelect={setSelected} />
+                          </Fragment>
                         ))}
                       </Fragment>
                     ))}
