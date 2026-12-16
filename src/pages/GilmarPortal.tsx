@@ -55,7 +55,7 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
   useEffect(()=>{const hash=location.hash.slice(1);if(hash)document.getElementById(hash)?.scrollIntoView()},[]);
   return <>
     <Helmet><title>{title} | GILMAR × United Realty Group</title><meta name="description" content={desc}/><link rel="canonical" href={href}/><meta property="og:title" content={title}/><meta property="og:description" content={desc}/><meta property="og:url" content={href}/><meta property="og:image" content={"https://homesprofessional.com"+hero}/></Helmet>
-    <Navbar/>
+    <Navbar/><div className="gc-mast" aria-hidden="true"/>
     <main id="main-content" className={"gcp "+(dr?"gcp-dr":"")} lang={lang}>
       <div className="gc-top"><a href={"/global-desk"+suffix}>← HomesProfessional / Global Desk</a><span>United Realty Group</span></div>
       <nav aria-label="GILMAR" className="gc-nav"><a href={base+suffix}><img src="/images/gilmar/gilmar-logo-trimmed.png" alt="GILMAR Consulting Inmobiliario"/></a>
@@ -95,6 +95,11 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
         {focus!==null&&<dialog className="gc-plan" ref={el=>{if(el&&!el.open)el.showModal()}} onCancel={()=>setFocus(null)} aria-label={t("Floor plan","Plano")}><button className="gc-btn" onClick={()=>setFocus(null)}>{t("Close","Cerrar")} ×</button><h3>{homes.find(h=>h[0]===focus)?.[1]}</h3><img src={photo(focus+3)} alt={t("Developer floor plan","Plano del promotor")}/></dialog>}
         <p>{t("Confirm price, specifications and availability with the local team before presenting a property.","Confirma el precio, las características y la disponibilidad con el equipo local antes de presentar una vivienda.")}</p>
       </section>
+      <section className="gc-poster gc-cross" style={{backgroundImage:"url("+(dr?madrid:photo(7))+")"}}>
+        <small>GILMAR International</small><h2>{dr?t("Explore Spain","Descubre España"):t("Dominican Republic","República Dominicana")}</h2>
+        <p>{dr?"Madrid · Ciudalcampo":t("Bonita Beach and Bonita Golf · Rendering","Bonita Beach y Bonita Golf · Recreación")}</p>
+        <a className="gc-btn light" href={(dr?base:island)+suffix}>{t("Explore properties →","Ver viviendas →")}</a>
+      </section>
       <section id="client-referral" className="gc-intro"><h2>{t("Present properties to your client","Presenta viviendas a tu cliente")}</h2><div>
         <p>{t("Save the homes you want to present and register your client with permission. We review the introduction and confirm your brokerage before preparing materials. Agent branding requires separate approval.","Guarda las viviendas y registra al cliente con su permiso. Revisamos la presentación y verificamos tu agencia antes de preparar el material. Tu marca requiere aprobación adicional.")}</p>
         {selected&&<p>{selected}</p>}
@@ -104,16 +109,12 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
         <button className="gc-text" onClick={()=>register(false)}>{t("Register as an agent","Registro de agente")}</button>
         <button className="gc-text" onClick={()=>register(true,selected)}>{t("Client referral","Registro de cliente")}</button>
         {!dr&&<button className="gc-text" onClick={()=>setBuyer(true)}>{t("I’m a buyer","Soy comprador")}</button>}
-        {buyer?<BuyerMandateForm variant="gilmar-spain" language={lang}/>:<>
+        {!dr&&<div hidden={!buyer}><BuyerMandateForm variant="gilmar-spain" language={lang}/></div>}<div hidden={buyer}>
         <p>{[market,context,purpose==="client_referral"&&edition?t(edition,edition==="Neutral"?"Sin marca":"Marca de agencia solicitada"):""].filter(Boolean).join(" · ")}</p>
         <ReferralIntakeForm language={lang} initialPurpose={purpose} sourcePage={dr?"gilmar-dominican-republic-referral":"gilmar-spain-referral"} propertyContext={[market,context,purpose==="client_referral"?edition:""].filter(Boolean).join(" · ")}/>
-        </>}
+        </div>
       </section>
-      <section className="gc-poster gc-cross" style={{backgroundImage:"url("+(dr?madrid:photo(7))+")"}}>
-        <small>GILMAR International</small><h2>{dr?t("Explore Spain","Descubre España"):t("Dominican Republic","República Dominicana")}</h2>
-        <p>{dr?"Madrid · Ciudalcampo":t("Bonita Beach and Bonita Golf · Rendering","Bonita Beach y Bonita Golf · Recreación")}</p>
-        <a className="gc-btn light" href={(dr?base:island)+suffix}>{t("Explore properties →","Ver viviendas →")}</a>
-      </section>
+
       <p className="gc-legal">Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity</p>
     </main><Footer/><MobileStickyCTA lang={lang}/></>
 }
