@@ -1,4 +1,3 @@
-import "./page-guide.css";
 import { CONTACT, NAVIGATION, PUBLIC_COMPLIANCE, isSpainMarketRoute, isSpanishLangRoute } from "../constants";
 import { useLocation } from "react-router-dom";
 import { AuroraBackground } from "./AuroraBackground";

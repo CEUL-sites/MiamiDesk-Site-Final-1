@@ -13,6 +13,7 @@ import { HouseBotDock } from './components/housebot/HouseBotDock';
 import { MiamiDeskChatDialog } from './components/housebot/MiamiDeskChatDialog';
 import { SeasonalSnow } from './components/SeasonalSnow';
 import './index.css';
+import './components/page-guide.css';
 
 // Eager — homepage is the entry point, must be in the initial bundle
 import HomePage from './pages/HomePage';
