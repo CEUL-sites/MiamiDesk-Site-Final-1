@@ -85,7 +85,7 @@ The as is form is a tool, not a verdict on the property. It fits some situations
 | Updated home with recent roof and systems | Standard, or AS IS by preference | The inspection is likely to confirm condition, and repair limits are defined |
 | Condominium with association-controlled building systems | Either, with full association documents | The building's condition sits largely with the association |
 
-Owners selling an [inherited home in South Florida](/journal/selling-inherited-home-south-florida-2026) often choose the as is form for exactly the first reason. Whichever form you use, the decision belongs in the pricing conversation, before the listing goes live.
+Owners selling an [inherited home in South Florida](/journal/selling-inherited-home-south-florida-2026) often choose the as is form for exactly the first reason. So do owners on a court timeline; our [guide to selling a house in foreclosure in South Florida](/journal/sell-house-in-foreclosure-south-florida-2026) explains how the sale date shapes the contract. Whichever form you use, the decision belongs in the pricing conversation, before the listing goes live.
 
 ## How As Is Pricing Holds Up in Negotiation
 
