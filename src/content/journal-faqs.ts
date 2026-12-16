@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'sell-inherited-florida-home-from-abroad-2026': [
+    {
+      q: 'Can I sell an inherited house in Florida if I live in another country?',
+      a: 'Yes. Heirs who live in Spain, Latin America or elsewhere can sell an inherited Florida home without moving to Florida, but someone must first have legal authority to sign the deed. That is usually a personal representative appointed through Florida probate, or ancillary administration under section 734.102 when the deceased owner lived outside Florida. Once that authority is in place, the closing documents can be signed abroad or by power of attorney if the title company accepts the method.',
+    },
+    {
+      q: 'Can a nonresident be the personal representative of a Florida estate?',
+      a: 'Only if he or she is a close relative. Under section 733.304 of the Florida Statutes, a person not domiciled in Florida can serve only if he or she is a legally adopted child or adoptive parent of the deceased, is related by lineal consanguinity, is a spouse, brother, sister, uncle, aunt, nephew or niece of the deceased or related by lineal consanguinity to one of them, or is the spouse of a person who qualifies. A family friend abroad usually cannot serve.',
+    },
+    {
+      q: 'What is ancillary probate in Florida?',
+      a: 'Ancillary administration is the Florida court process used when a nonresident dies leaving property in Florida. Under section 734.102, the court appoints an ancillary personal representative, with preference for a person the will names for Florida property and then the foreign personal representative. The representative must give notice to creditors under chapter 733, may sell the Florida property, and the court can then order the remaining property distributed to the beneficiaries.',
+    },
+    {
+      q: 'Does FIRPTA apply when foreign heirs sell an inherited Florida home?',
+      a: 'Generally yes, when the sellers are foreign persons for U.S. tax purposes. The IRS sets the general FIRPTA withholding at 15% of the amount realized, with exceptions such as a buyer residence purchased for $300,000 or less. The withholding is a prepayment, not the final tax, and inherited property generally takes a basis equal to its fair market value at the date of death under IRS Publication 551. A seller can apply on Form 8288-B for reduced withholding. A U.S. tax professional should review each heir\'s filing.',
+    },
+  ],
   'sell-house-in-foreclosure-south-florida-2026': [
     {
       q: 'Can I sell my house if it is in foreclosure in Florida?',
