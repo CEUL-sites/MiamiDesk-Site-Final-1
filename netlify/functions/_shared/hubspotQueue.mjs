@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 import { makeJob, HubSpotClient, syncJob } from './hubspotSync.mjs';
-import { attachLeadPhotos, LEAD_PHOTO_STORE } from './leadPhotos.mjs';
+import { attachLeadPhotos, LEAD_PHOTO_STORE, makeDriveClient } from './leadPhotos.mjs';
 export const HUBSPOT_STORE = 'hubspot-inquiries';
 const env = key => typeof Netlify!=='undefined'?Netlify.env.get(key):process.env[key];
 export const syncConfigured = () => env('HUBSPOT_SYNC_ENABLED')==='true' && !!env('HUBSPOT_PRIVATE_APP_TOKEN') && !!env('HUBSPOT_OWNER_ID');
@@ -132,7 +132,7 @@ export async function listReviewInquiries(store=getStore(HUBSPOT_STORE)) {
  const jobs=await Promise.all(blobs.map(b=>store.get(b.key,{type:'json'})));
  return jobs.filter(j=>j?.status==='review');
 }
-export async function drainInquiries(store=inquiryStore(),api,owner=env('HUBSPOT_OWNER_ID'),notifySynced,photoStore) {
+export async function drainInquiries(store=inquiryStore(),api,owner=env('HUBSPOT_OWNER_ID'),notifySynced,photoStore,photoDrive) {
  if(!api&&!syncConfigured())return {status:'not_configured',processed:0};
  const deadline=Date.now()+20_000;
  api ||= new HubSpotClient(env('HUBSPOT_PRIVATE_APP_TOKEN'),fetch,undefined,deadline);
@@ -191,7 +191,8 @@ export async function drainInquiries(store=inquiryStore(),api,owner=env('HUBSPOT
     // 'synced', so nothing above repeats); a permanent one is recorded and released.
     if(job.fields?.photoBatch&&!job.photos){
       photoStore ||= getStore({name:LEAD_PHOTO_STORE,consistency:'strong'});
-      await attachLeadPhotos(job,api,photoStore,save,owner,deadline);
+      photoDrive ||= makeDriveClient(env('GOOGLE_SHEETS_WEBHOOK_URL'));
+      await attachLeadPhotos(job,api,photoStore,save,owner,deadline,photoDrive);
     }
     await store.setJSON('done/'+job.key,job);await store.delete(blob.key);
    }catch(e){
@@ -199,7 +200,7 @@ export async function drainInquiries(store=inquiryStore(),api,owner=env('HUBSPOT
     job.nextAttemptAt=Date.now()+Math.min(3600_000,60_000*2**Math.min(job.attempts,6));
     await save(job);failed++;
     // No raw lead values or credential in logs. Review jobs are retained for reconciliation.
-    console.error(e.notificationFailure?'WhatsApp notification will retry':e.photoRetry?'Lead photos will retry':'HubSpot inquiry needs attention',{key:job.key,status:job.status,error:e.message});
+    console.error(e.notificationFailure?'WhatsApp notification will retry':e.photoWaiting?'Lead photos wait for the Drive script':e.photoRetry?'Lead photos will retry':'HubSpot inquiry needs attention',{key:job.key,status:job.status,error:e.message});
    }
    processed++;
   }

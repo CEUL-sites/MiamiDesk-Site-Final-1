@@ -97,9 +97,9 @@ export function GlobalPartnerNetwork({ lang = "en" }: { lang?: Lang }) {
               className="mt-10 grid grid-cols-2 gap-px border border-gold/15 bg-gold/10 sm:grid-cols-4"
             >
               {t.stats.map((s) => (
-                <div key={s.label} className="bg-navy-deep px-5 py-5 text-center">
+                <div key={s.label} className="min-w-0 bg-navy-deep px-3 py-5 text-center sm:px-5">
                   <div className="font-serif text-2xl text-gold md:text-3xl">{s.value}</div>
-                  <p className="mt-1.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">{s.label}</p>
+                  <p className="mt-1.5 font-mono text-xs uppercase tracking-[0.08em] text-white/70 [overflow-wrap:anywhere] sm:tracking-[0.12em]">{s.label}</p>
                 </div>
               ))}
             </motion.div>

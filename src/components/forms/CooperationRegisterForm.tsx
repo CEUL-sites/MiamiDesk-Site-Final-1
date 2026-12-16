@@ -105,6 +105,8 @@ const L = {
     privacyToggle: "Read the privacy notice",
     marketing:
       "I would like to receive occasional updates from the Miami Global Desk about Florida buyer demand and cooperation opportunities.",
+    portalOptIn:
+      "Optional: after review, show this property on the International Property Portal at homesprofessional.com. Only for properties outside Florida. My contact details and the fee percentage are never shown publicly.",
     select: "Select",
     required: "Required",
     submit: "Register this property",
@@ -222,6 +224,8 @@ const L = {
     privacyToggle: "Leer la información sobre protección de datos",
     marketing:
       "Deseo recibir información periódica del Miami Global Desk sobre la demanda de compradores en Florida y oportunidades de colaboración.",
+    portalOptIn:
+      "Opcional: tras la revisión, mostrar este inmueble en el Portal Internacional de Propiedades de homesprofessional.com. Solo para inmuebles fuera de Florida. Mis datos de contacto y el porcentaje de honorarios nunca se muestran públicamente.",
     select: "Seleccionar",
     required: "Obligatorio",
     submit: "Registrar este inmueble",
@@ -287,6 +291,7 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [privacyRead, setPrivacyRead] = useState(false);
   const [marketing, setMarketing] = useState(false);
+  const [portalOptIn, setPortalOptIn] = useState(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [err, setErr] = useState("");
   const startFired = useRef(false);
@@ -337,6 +342,7 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
     fd.append("termsAccepted", termsAccepted ? "yes" : "");
     fd.append("privacyRead", privacyRead ? "yes" : "");
     fd.append("marketingOptIn", marketing ? "yes" : "no");
+    fd.append("portalOptIn", portalOptIn ? "yes" : "no");
     fd.append("termsVersion", COOPERATION_TERMS_VERSION);
     fd.append("termsAcceptedAt", acceptedAt);
     fd.append("language", lang);
@@ -348,7 +354,7 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
     const summary =
       `Cooperation Register · ${form.role || "-"} · ${form.propertyType || "-"} · ${form.regionCity}, ${form.country} · ` +
       `${form.askingPrice} ${form.currency} · fee ${form.feePercent}% (${form.feeBasis || "-"}, paid by ${form.feePayer || "-"}) · ` +
-      `valid until ${form.offerValidUntil} · ${photoFields.photoCount || 0} photo(s)`;
+      `valid until ${form.offerValidUntil} · ${photoFields.photoCount || 0} photo(s) · portal ${portalOptIn ? "yes" : "no"}`;
 
     const ctrl = new AbortController();
     const timer = window.setTimeout(() => ctrl.abort(), 20000);
@@ -370,6 +376,7 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
             submitterType: form.role,
             authorization: authorized ? "yes" : "",
             marketingOptIn: marketing ? "yes" : "no",
+            portalOptIn: portalOptIn ? "yes" : "no",
             termsVersion: COOPERATION_TERMS_VERSION,
             termsAcceptedAt: acceptedAt,
             language: lang,
@@ -598,6 +605,7 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
             <Check name="privacyRead" checked={privacyRead} onChange={setPrivacyRead} required>{t.privacyLabel}</Check>
             <TextToggle label={t.privacyToggle} items={t.privacy} />
           </div>
+          <Check name="portalOptIn" checked={portalOptIn} onChange={setPortalOptIn}>{t.portalOptIn}</Check>
           <Check name="marketingOptIn" checked={marketing} onChange={setMarketing}>{t.marketing}</Check>
         </fieldset>
 
