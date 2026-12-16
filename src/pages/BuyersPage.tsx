@@ -1,3 +1,4 @@
+import "../components/landing-entry.css";
 import { useState } from "react";
 import { trackMicroConversion } from "../lib/analytics";
 import "../components/advisory-heroes.css";
@@ -251,16 +252,16 @@ export default function BuyersPage() {
         <Navbar />
 
         {/* Section 1: Executive Buyer Representation Hero */}
-        <section className="advisory-hero advisory-hero--video" aria-labelledby="buyer-hero-heading">
+        <section data-hp-entry="Buyers" className="advisory-hero advisory-hero--video" aria-labelledby="buyer-hero-heading">
           <HeroVideoBackdrop name="buyers" />
           <div className="advisory-hero-inner">
             <div>
               <p className="advisory-eyebrow">South Florida · Buyer representation</p>
               <h1 id="buyer-hero-heading">
-                Every South Florida MLS listing. One team negotiating for you.
+                Find the right home. <em>Know what to offer.</em>
               </h1>
               <p className="advisory-summary">
-                Twenty-five years guiding buyers across South Florida, backed by {CONTACT.stats.urgAgents} United Realty Group agents in {CONTACT.stats.urgFloridaOfficeCount} Florida office locations.
+                Tell us where you want to live and what you plan to spend. We’ll narrow the search and compare recent sales before you make an offer.
               </p>
               <div className="advisory-actions">
                 <a
@@ -273,7 +274,7 @@ export default function BuyersPage() {
                     })
                   }
                 >
-                  Request a Private Buyer Consultation
+                  Plan my search
                 </a>
                 <a
                   href="#search"
@@ -287,7 +288,9 @@ export default function BuyersPage() {
                 >
                   <Search size={15} className="mr-1.5 inline" /> Search Live MLS
                 </a>
-                <a
+
+              </div>
+              <div className="hp-other"><a
                   href="/market-data"
                   className="advisory-secondary"
                   onClick={() =>
@@ -298,8 +301,7 @@ export default function BuyersPage() {
                   }
                 >
                   See South Florida Market Data
-                </a>
-              </div>
+                </a></div>
               <p className="advisory-note">
                 Florida licensed since 2001 · United Realty Group · English / Spanish
               </p>
@@ -317,6 +319,48 @@ export default function BuyersPage() {
         />
 
         {/* Section 2: Six-Stage Acquisition Mandate */}
+        {/* Section 5: Confidential Buyer Mandate Form & Buyer FAQ */}
+        <section id="buyer-mandate" className="scroll-mt-24 bg-ivory py-20 md:py-28">
+          <div className="mx-auto max-w-4xl px-6">
+            <div className="mb-10 text-center">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
+                Confidential Buyer Desk
+              </p>
+              <h2 className="mt-3 font-serif text-3xl text-navy-deep md:text-4xl">
+                Define Your South Florida Acquisition Brief
+              </h2>
+              <p className="mx-auto mt-3 max-w-xl font-sans text-sm leading-relaxed text-navy/70">
+                Share your target neighborhoods, budget, and timeline. Our team reviews every mandate from the Weston office.
+              </p>
+            </div>
+
+            <div className="shadow-[0_20px_50px_rgba(11,30,63,0.08)]">
+              <BuyerMandateForm />
+            </div>
+
+            <div className="mt-5 flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
+              <BadgeCheck size={14} className="text-gold" />
+              Confidential · {CONTACT.licenseDisplay} · United Realty Group · Equal Housing Opportunity
+            </div>
+
+            {/* Visible Buyer FAQ Accordion (100% Parity with FAQPage JSON-LD) */}
+            <div className="mt-20 border-t border-bone pt-16">
+              <div className="text-center">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
+                  Buyer Representation FAQ
+                </p>
+                <h3 className="mt-3 font-serif text-2xl text-navy-deep md:text-3xl">
+                  Common questions about buying in South Florida
+                </h3>
+              </div>
+
+              <div className="mt-8 border border-bone bg-white px-6 py-2 md:px-10">
+                <FaqAccordion faqs={BUYER_FAQS} tone="light" defaultOpen={0} />
+              </div>
+            </div>
+          </div>
+        </section>
+
         <FloridaBuyerJourney />
 
         {/* MIAMI REALTORS® + RWorld Video Hub (Only a REALTOR® · Buyer Advocacy) */}
@@ -587,48 +631,6 @@ export default function BuyersPage() {
             <p className="mt-6 font-mono text-xs uppercase tracking-[0.12em] text-white/65">
               Source: Miami and South Florida REALTORS® — "Top 20 Reasons to Buy &amp; Live in Miami" (MiamiRealtors.com)
             </p>
-          </div>
-        </section>
-
-        {/* Section 5: Confidential Buyer Mandate Form & Buyer FAQ */}
-        <section id="buyer-mandate" className="scroll-mt-24 bg-ivory py-20 md:py-28">
-          <div className="mx-auto max-w-4xl px-6">
-            <div className="mb-10 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                Confidential Buyer Desk
-              </p>
-              <h2 className="mt-3 font-serif text-3xl text-navy-deep md:text-4xl">
-                Define Your South Florida Acquisition Brief
-              </h2>
-              <p className="mx-auto mt-3 max-w-xl font-sans text-sm leading-relaxed text-navy/70">
-                Share your target neighborhoods, budget, and timeline. Our team reviews every mandate from the Weston office.
-              </p>
-            </div>
-
-            <div className="shadow-[0_20px_50px_rgba(11,30,63,0.08)]">
-              <BuyerMandateForm />
-            </div>
-
-            <div className="mt-5 flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
-              <BadgeCheck size={14} className="text-gold" />
-              Confidential · {CONTACT.licenseDisplay} · United Realty Group · Equal Housing Opportunity
-            </div>
-
-            {/* Visible Buyer FAQ Accordion (100% Parity with FAQPage JSON-LD) */}
-            <div className="mt-20 border-t border-bone pt-16">
-              <div className="text-center">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                  Buyer Representation FAQ
-                </p>
-                <h3 className="mt-3 font-serif text-2xl text-navy-deep md:text-3xl">
-                  Common questions about buying in South Florida
-                </h3>
-              </div>
-
-              <div className="mt-8 border border-bone bg-white px-6 py-2 md:px-10">
-                <FaqAccordion faqs={BUYER_FAQS} tone="light" defaultOpen={0} />
-              </div>
-            </div>
           </div>
         </section>
 

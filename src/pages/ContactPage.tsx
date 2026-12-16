@@ -1,3 +1,4 @@
+import "../components/landing-entry.css";
 import { useEffect, useState } from "react";
 import "../components/advisory-heroes.css";
 import { Helmet } from "react-helmet-async";
@@ -157,7 +158,7 @@ export default function ContactPage() {
         }} />
       <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-28 lg:pb-0">
         <Navbar />
-        <section className="advisory-contact">
+        <section data-hp-entry="Contact" className="advisory-contact">
           <div className="advisory-contact-intro">
             <nav aria-label="Breadcrumb" className="mb-5">
               <ol className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/60">
@@ -166,17 +167,15 @@ export default function ContactPage() {
                 <li className="text-gold">Contact</li>
               </ol>
             </nav>
-            <p className="advisory-eyebrow">{deskCtx?.eyebrow ?? "Direct access · Personal accountability"}</p>
-            <h1>{deskCtx?.heading ?? "Let’s Discuss Your Property and Your Next Move."}</h1>
-            <p className="advisory-summary">{deskCtx?.intro ?? "Selling, buying, referring a client or exploring an international partnership? Share your objectives for a private conversation with Carlos."}</p>
-            {/* Mobile fold CTA: below lg the form stacks under the intro column, so
-                the first screen needs its own first step. Desktop shows the form beside it. */}
-            <div className="mt-5 flex flex-wrap gap-2.5 lg:hidden">
+            <p className="advisory-eyebrow">{deskCtx?.eyebrow ?? "English · Español"}</p>
+            <h1>{deskCtx?.heading ?? "Talk with Carlos."}</h1>
+            <p className="advisory-summary">{deskCtx?.intro ?? "Choose a topic and leave your details. Carlos will follow up personally. Prefer to speak now? Call or send a WhatsApp message."}</p>
+            <div className="hp-direct-links">
               <a
                 href="#listing-request"
                 className="inline-flex min-h-11 w-full items-center justify-center bg-gold px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-navy"
               >
-                Request a Private Strategy Conversation
+                Send an inquiry
               </a>
               <a
                 href={CONTACT.whatsappUS}
@@ -194,12 +193,6 @@ export default function ContactPage() {
                 Call {CONTACT.phoneUSDisplay}
               </a>
             </div>
-            <p className="mt-4 font-sans text-sm leading-relaxed text-white/80">
-              Carlos Uzcategui is a Florida licensed REALTOR® (SL705771) and sales associate with United Realty Group, a brokerage with 3,500+ agents and 19 Florida office locations. Licensed since 2001, he works with sellers, buyers and cooperating agents in English and Spanish. A listing enters the professional MLS ecosystem served by Miami and South Florida REALTORS® (93,000 members); no sale outcome, price or timeline is guaranteed.
-            </p>
-            <p className="mt-1.5 font-mono text-xs text-white/70">
-              Source: United Realty Group (urgfl.com); Miami and South Florida REALTORS®, post-merger May 11, 2026; Florida DBPR; Carlos Uzcategui, licensed since 2001.
-            </p>
             <div className="principal-signature">
               <img src={CONTACT.headshotSmall} alt="Carlos Uzcategui" width="80" height="80" />
               <p>
@@ -209,6 +202,7 @@ export default function ContactPage() {
             </div>
             <HouseBotHero variant="contact" />
 
+            <details className="hp-other"><summary>What happens next and other ways to connect</summary>
             {/* Dynamic Intent Briefing Card (updates live with form selection) */}
             <div className="mt-5 border border-gold/35 bg-white/[0.04] p-4">
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
@@ -287,9 +281,10 @@ export default function ContactPage() {
                 </span>
               </div>
             </div>
+          </details>
           </div>
 
-          <div id="listing-request" className="advisory-contact-form">
+          <div id="listing-request" className="advisory-contact-form scroll-mt-28">
             <fieldset className="inquiry-intents"><legend>I’d like to discuss</legend>
               {([['seller','Selling'],['buyer','Buying'],['international','International partnership'],['referral','A referral']] as const).map(([value,label]) => <label key={value}><input type="radio" name="inquiry-intent" value={value} checked={intent === value} onChange={() => setIntent(value)} />{label}</label>)}
             </fieldset>
