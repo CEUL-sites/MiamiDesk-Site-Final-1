@@ -38,7 +38,7 @@ const SellPompanoBeachPage           = lazy(() => import('./pages/SellPompanoBea
 const SellHallandaleBeachPage        = lazy(() => import('./pages/SellHallandaleBeachPage'));
 const HomeValuePage                  = lazy(() => import('./pages/HomeValuePage'));
 const GlobalDeskPage                 = lazy(() => import('./pages/GlobalDeskPage'));
-const GilmarSpainPage                = lazy(() => import('./pages/GilmarSpainPage'));
+const GilmarSpainPage                = lazy(() => import('./pages/GilmarPortal'));
 const SpainMlsListingPage            = lazy(() => import('./pages/SpainMlsListingPage'));
 const CooperationRegisterPage        = lazy(() => import('./pages/CooperationRegisterPage'));
 const RanchDeskPage                  = lazy(() => import('./pages/RanchDeskPage'));
@@ -120,6 +120,7 @@ if (rootElement) {
                 <Route path="/sell-hallandale-beach"         element={<SellHallandaleBeachPage />} />
                 <Route path="/global-desk"                   element={<GlobalDeskPage />} />
                 <Route path="/gilmar-spain"                  element={<GilmarSpainPage />} />
+                <Route path="/gilmar-spain/dominican-republic" element={<GilmarSpainPage dr />} />
                 <Route path="/madrid-miami"                  element={<Navigate to="/global-desk" replace />} />
                 <Route path="/spain-mls-listing"             element={<SpainMlsListingPage />} />
                 <Route path="/global-desk/cooperation-register" element={<CooperationRegisterPage lang="en" />} />
