@@ -1,3 +1,4 @@
+import { Explore } from "../components/PageGuide";
 import "../components/landing-entry.css";
 import "../components/global-desk-hero.css";
 import { RanchDeskBadge } from "../components/RanchDeskBadge";
@@ -358,6 +359,7 @@ export default function GlobalDeskPage() {
               <div className="global-desk-hero-actions">
                 <a href="#listing-request" className="global-desk-hero-primary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "private_discussion",cta_location: "hero",language: lang})}>{lang === "es" ? "Solicitar una revisión de distribución en Miami" : "Request a Miami Distribution Review"}<ArrowRight size={18} aria-hidden="true" /></a>
 
+                <a href={"#"+PORTAL_ANCHOR} className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "browse_listings",cta_location: "hero",language: lang})}>{lang === "es" ? "Ver inmuebles" : "Browse listings"}</a>
                 <a href="#how-it-works" className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "explore_activation",cta_location: "hero",language: lang})}>{lang === "es" ? "Cómo funciona" : "How It Works"}</a>
               </div>
               <details className="hp-other"><summary>{lang === "es" ? "Agentes · Referidos y registro de inmuebles" : "Agents · Referrals and property registry"}</summary><a href={lang === "es" ? "/gilmar-spain?lang=es#client-referral" : "/gilmar-spain#client-referral"} className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "florida_agent_spain_referral",cta_location: "hero",language: lang})}>{lang === "es" ? "Soy agente de Florida y mi cliente busca en España" : "Florida agents: Refer a buyer to Spain"}</a>
@@ -387,30 +389,6 @@ export default function GlobalDeskPage() {
           </div>
         </section>
 
-        <section aria-label={lang === "es" ? "Credenciales" : "Credentials"} lang={lang} className="border-b border-bone bg-white px-5 py-5 text-navy-deep sm:px-6">
-          <div className="mx-auto max-w-6xl">
-            <dl className="grid grid-cols-3 divide-x divide-bone text-center">
-              {(lang === "es"
-                ? [["Desde 2001", "Licencia en Florida"], ["3.500+", "Agentes de URG"], ["19", "Oficinas en Florida"]]
-                : [["Since 2001", "Florida license"], ["3,500+", "URG agents"], ["19", "Florida offices"]]
-              ).map(([figure, label]) => (
-                <div key={label} className="flex flex-col items-center gap-1 px-1.5 sm:px-3">
-                  <dt className="order-2 text-xs leading-snug text-navy/80 sm:text-sm">{label}</dt>
-                  <dd className="order-1 font-serif text-lg leading-tight sm:text-2xl">{figure}</dd>
-                </div>
-              ))}
-            </dl>
-            <details className="group mx-auto mt-3 max-w-3xl border-t border-bone">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-sm text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-ink [&::-webkit-details-marker]:hidden">
-                {lang === "es" ? "Licencia, requisitos y fuentes" : "Licensing, eligibility and sources"}
-                <ChevronDown size={18} aria-hidden="true" className="shrink-0 group-open:rotate-180" />
-              </summary>
-              <p className="pb-2 text-sm leading-relaxed text-navy/85">{t.summary}</p>
-              <p className="pb-2 text-xs leading-relaxed text-navy/75">{t.summarySource}</p>
-            </details>
-          </div>
-        </section>
-
         <PortalBrowser lang={lang} />
 
         {/* International distribution & brokerage cooperation — HomesProfessional-branded and
@@ -422,12 +400,13 @@ export default function GlobalDeskPage() {
             <div className="mx-auto max-w-3xl text-center">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold-ink">{t.workflowKicker}</p>
               <h2 className="mt-4 text-balance font-serif text-4xl leading-tight text-navy-deep md:text-5xl">{t.workflowTitle}</h2>
-              <p className="mx-auto mt-5 max-w-2xl font-sans text-base leading-relaxed text-navy/80 md:text-lg">{t.workflowBody}</p>
+
             </div>
             <div className="mt-10 border-y border-bone bg-white px-3 py-7 md:mt-14 md:px-8 md:py-10">
               <GlobalActivationFlow stages={[...t.stages]} ariaLabel={t.workflowTitle} selectedLabel={t.selectedStage} />
             </div>
 
+        <Explore title={lang === "es" ? "Representación local y colaboración entre agentes" : "Local representation and agent cooperation"}>
             <div id="local-network" className="scroll-mt-24 mt-12 lg:mt-16">
               <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
                 <div className="max-w-3xl">
@@ -539,9 +518,11 @@ export default function GlobalDeskPage() {
                 </div>
               </div>
             </div>
+        </Explore>
           </div>
         </section>
 
+        <Explore title={lang === "es" ? "Distribución y colaboración inmobiliaria" : "Distribution and brokerage partnerships"}>
         <section id="international-distribution" data-sticky-cta-guard aria-labelledby="international-distribution-heading" lang={lang} className="scroll-mt-20 border-b border-bone bg-ivory px-5 py-9 text-navy-deep sm:px-6 md:py-16">
           <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-x-14 lg:gap-y-8">
             <div className="min-w-0">
@@ -623,7 +604,9 @@ export default function GlobalDeskPage() {
             </a>
           </p>
         </section>
+        </Explore>
 
+        <Explore title={lang === "es" ? "Ver la presentación de Global Desk" : "Watch the Global Desk introduction"}>
         <section id="global-desk-video" aria-labelledby="global-desk-video-title" lang={lang} data-sticky-cta-guard className="scroll-mt-24 border-b border-bone bg-white px-5 py-10 sm:px-6 md:py-14">
           <div className="mx-auto grid max-w-6xl items-center gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
             <video
@@ -728,7 +711,9 @@ export default function GlobalDeskPage() {
             </figcaption>
           </figure>
         </section>
+        </Explore>
 
+        <Explore title={lang === "es" ? "Red profesional, estudios y vídeos" : "Network, research and videos"}>
         <section aria-label="Network proof" className="border-b border-bone bg-white px-6 py-10 md:py-12">
           <div className="mx-auto max-w-6xl">
             <DistributionMetrics lang={lang} />
@@ -738,7 +723,9 @@ export default function GlobalDeskPage() {
 
         {/* MIAMI REALTORS® + RWorld Video Hub (Only a REALTOR® · Global Ecosystem) */}
         <RealtorAssociationVideoHub variant="global-desk" lang={lang} />
+        </Explore>
 
+        <Explore title={lang === "es" ? "Propietarios, promotoras y agencias" : "Property owners, developers and agencies"}>
         {/* Interactive Bilateral Mandate Architecture */}
         <section id="mandate" data-sticky-cta-guard data-global-partnership className="bg-white-soft px-6 py-14 text-navy-deep md:py-20">
           <div className="mx-auto max-w-6xl">
@@ -830,23 +817,50 @@ export default function GlobalDeskPage() {
               {/* Right Column: Editorial Waterfront Visual (5 cols) */}
               <figure className="lg:col-span-5">
                 <img
-                  src="/images/carlos-waterfront-editorial-20261012.jpg"
-                  alt={lang === "es" ? "Carlos Uzcategui junto al waterfront de Miami" : "Carlos Uzcategui at the Miami waterfront"}
-                  width={1920}
-                  height={1080}
+                  src="/images/ceul-headshot-dec16.png"
+                  alt={lang === "es" ? "Carlos Uzcategui, United Realty Group" : "Carlos Uzcategui, United Realty Group"}
+                  width={597}
+                  height={620}
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[4/3] w-full rounded-xl object-cover object-[62%_center] shadow-lg"
+                  className="aspect-[4/3] h-full w-full bg-black object-contain"
                 />
               </figure>
             </div>
           </div>
         </section>
+        </Explore>
 
+        <Explore title={lang === "es" ? "Credenciales y fuentes" : "Credentials and sources"}>
+        <section aria-label={lang === "es" ? "Credenciales" : "Credentials"} lang={lang} className="border-b border-bone bg-white px-5 py-5 text-navy-deep sm:px-6">
+          <div className="mx-auto max-w-6xl">
+            <dl className="grid grid-cols-3 divide-x divide-bone text-center">
+              {(lang === "es"
+                ? [["Desde 2001", "Licencia en Florida"], ["3.500+", "Agentes de URG"], ["19", "Oficinas en Florida"]]
+                : [["Since 2001", "Florida license"], ["3,500+", "URG agents"], ["19", "Florida offices"]]
+              ).map(([figure, label]) => (
+                <div key={label} className="flex flex-col items-center gap-1 px-1.5 sm:px-3">
+                  <dt className="order-2 text-xs leading-snug text-navy/80 sm:text-sm">{label}</dt>
+                  <dd className="order-1 font-serif text-lg leading-tight sm:text-2xl">{figure}</dd>
+                </div>
+              ))}
+            </dl>
+            <details className="group mx-auto mt-3 max-w-3xl border-t border-bone">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-sm text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-ink [&::-webkit-details-marker]:hidden">
+                {lang === "es" ? "Licencia, requisitos y fuentes" : "Licensing, eligibility and sources"}
+                <ChevronDown size={18} aria-hidden="true" className="shrink-0 group-open:rotate-180" />
+              </summary>
+              <p className="pb-2 text-sm leading-relaxed text-navy/85">{t.summary}</p>
+              <p className="pb-2 text-xs leading-relaxed text-navy/75">{t.summarySource}</p>
+            </details>
+          </div>
+        </section>
+        </Explore>
+        <Explore title={lang === "es" ? "Conozca a Carlos" : "Meet Carlos"}>
         <section id="carlos" data-sticky-cta-guard data-global-principal className="border-y border-bone bg-white-soft px-6 py-14 text-navy-deep md:py-20">
           <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[0.65fr_1.35fr] lg:gap-12">
             <figure className="mx-auto w-full max-w-[260px] lg:max-w-xs">
-              <img src="/images/carlos-headshot-20261112.webp" alt={lang === "es" ? "Carlos Uzcategui, Realtor con licencia de Florida SL705771, United Realty Group" : "Carlos Uzcategui, Florida Licensed Realtor SL705771, United Realty Group"} width={596} height={608} loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-xl object-cover object-top shadow-md" />
+              <img src="/images/ceul-headshot-dec16.png" alt={lang === "es" ? "Carlos Uzcategui, Realtor con licencia de Florida SL705771, United Realty Group" : "Carlos Uzcategui, Florida Licensed Realtor SL705771, United Realty Group"} width={596} height={608} loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-xl object-cover object-top shadow-md" />
             </figure>
             <div className="min-w-0">
               <p className="story-eyebrow text-gold-ink">{t.trustKicker}</p>
@@ -867,6 +881,7 @@ export default function GlobalDeskPage() {
           </div>
           <p className="mx-auto mt-5 max-w-6xl text-sm leading-relaxed text-navy">{t.compliance}</p>
         </section>
+        </Explore>
 
         <section className="bg-white px-6 py-14 md:py-20">
           <div className="mx-auto max-w-4xl">
@@ -874,7 +889,7 @@ export default function GlobalDeskPage() {
             <FaqAccordion
               faqs={t.faqs.map(([q, a]) => ({ q, a }))}
               tone="light"
-              defaultOpen={0}
+              defaultOpen={-1}
               className="mt-8"
             />
           </div>

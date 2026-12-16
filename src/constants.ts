@@ -34,10 +34,10 @@ export const CONTACT = {
   youtube: "https://www.youtube.com/@homespros",
   calendly: "https://calendly.com/carlosre",
   web: "HomesProfessional.com",
-  headshot: "/images/carlos-headshot-20261112.jpg",
-  /** Same photo, WebP: full size for large cards, 320px for avatars (≤112px shown). The JPG stays for schema. */
-  headshotWebp: "/images/carlos-headshot-20261112.webp",
-  headshotSmall: "/images/carlos-headshot-320.webp",
+  headshot: "/images/ceul-headshot-dec16.png",
+  /** Shared approved portrait for cards and avatars. */
+  headshotWebp: "/images/ceul-headshot-dec16.png",
+  headshotSmall: "/images/ceul-headshot-dec16.png",
   stats: {
     experience: "25",
     agents: "93,000",

@@ -68,7 +68,7 @@ export function SellersReachHero() {
 
         <div className="seller-entry__footer">
           <div className="seller-entry__advisor">
-            <img src="/images/carlos-headshot-320.webp" alt="" width="44" height="44" decoding="async" />
+            <img src="/images/ceul-headshot-dec16.png" onError={event => { const img = event.currentTarget; if (img.getAttribute("src") === "/images/ceul-headshot-dec16.png") img.src = "/images/carlos-headshot-320.webp"; }} alt="" width="44" height="44" decoding="async" />
             <p><strong>Carlos Uzcategui</strong><span>Florida licensed since 2001 · United Realty Group</span></p>
           </div>
           <div className="seller-entry__media-note">

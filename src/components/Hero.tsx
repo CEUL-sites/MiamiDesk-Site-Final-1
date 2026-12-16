@@ -154,8 +154,9 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
       </div>
 
       <div className="hp-seller-shell">
+        <details className="hp-other"><summary>Who can find your listing?</summary>
         <div className="hp-seller-reach" aria-labelledby="hero-reach-heading">
-          <h2 id="hero-reach-heading" className="hp-seller-reach-title">Who can find your listing?</h2>
+          <h2 id="hero-reach-heading" className="hp-seller-reach-title">How listing distribution works</h2>
           <p className="hp-seller-reach-intro">Cooperating agents can discover eligible listings in the MLS of Miami and South Florida REALTORS® and share them with buyers.</p>
           <ul aria-label="Miami and South Florida REALTORS® network figures">
             {REACH_LAYERS.map((layer) => (
@@ -172,6 +173,7 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
             syndication (global portals, languages); MIAMI REALTORS® Global Council (international agreements).
           </p>
         </div>
+        </details>
 
         <div className="hp-seller-lower">
           <nav aria-label="More ways to explore">
