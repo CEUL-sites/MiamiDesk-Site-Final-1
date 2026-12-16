@@ -15,10 +15,11 @@ const INITIAL: Record<string, string> = {
   clientTimeline: "", clientLocation: "", clientPropertyAddress: "", clientSharingConsent: "",
 };
 
-export function ReferralIntakeForm({language = "en", initialPurpose = "agent_registration", sourcePage, requestNote}: {
+export function ReferralIntakeForm({language = "en", initialPurpose = "agent_registration", sourcePage, requestNote, propertyContext}: {
   language?: "en" | "es"; initialPurpose?: Purpose;
   /** Optional context a page CTA can place in an empty message field (e.g. a resale portfolio access request). */
   requestNote?: string;
+  propertyContext?: string;
   /** Page/program tag carried into HubSpot (e.g. "gilmar-spain-referral"). Never changes the Netlify form-name. */
   sourcePage?: string;
 } = {}) {
@@ -34,6 +35,7 @@ export function ReferralIntakeForm({language = "en", initialPurpose = "agent_reg
     setForm(old => ({...old, registrationPurpose: initialPurpose,
       clientSummary: old.clientSummary.trim() ? old.clientSummary : (requestNote ?? "")}));
   }, [initialPurpose, requestNote]);
+  const dominican = sourcePage === "gilmar-dominican-republic-referral";
   const spainProgram = /^gilmar/i.test(sourcePage ?? "");
   const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
   const [err, setErr] = useState("");
@@ -74,6 +76,7 @@ export function ReferralIntakeForm({language = "en", initialPurpose = "agent_reg
     // Switching to agent-only registration must not send client identity left in hidden controls.
     const submitted = Object.fromEntries(Object.entries(form).filter(([key]) =>
       clientReferral || !key.startsWith("client") || key === "clientSummary"));
+    if(propertyContext) submitted.clientSummary = [propertyContext, form.clientSummary].filter(Boolean).join(' — ');
     try {
       await submitWithBackup(
         () => fetch("/", {
@@ -84,7 +87,7 @@ export function ReferralIntakeForm({language = "en", initialPurpose = "agent_reg
       }),
         {name: form.licenseeName, email: form.email, phone: form.phone,
         city: form.country, timeline: form.referralType,
-        message: `${form.registrationPurpose} · ${form.brokerageName} · ${form.clientSummary}`,
+        message: `${form.registrationPurpose} · ${form.brokerageName} · ${submitted.clientSummary}`,
         sourcePage: page, formName, leadSource: getLeadSource(),
         crmFields: {...submitted, ...photoFields, language, registrationVersion: "2"},
         botField: "", formRenderedAt: String(renderedAt.current)},
@@ -144,6 +147,7 @@ export function ReferralIntakeForm({language = "en", initialPurpose = "agent_reg
         <Field id={id("referralType")} label={t("Referral / cooperation type", "Tipo de referencia / colaboración")}>
           <select id={id("referralType")} name="referralType" className="form-input w-full" value={form.referralType} onChange={set("referralType")}>
             <option value="">{t("Select…", "Seleccionar…")}</option>
+            {spainProgram && <option value={dominican?"Dominican Republic buyer":"Spain buyer"}>{dominican?t("Buyer in the Dominican Republic","Comprador en República Dominicana"):t("Buyer in Spain","Comprador en España")}</option>}
             <option value="Buyer mandate — client buying in South Florida">{t("Buyer in South Florida", "Comprador en South Florida")}</option>
             <option value="Seller mandate — client selling in South Florida">{t("Seller in South Florida", "Vendedor en South Florida")}</option>
             <option value="Co-listing — joint MLS representation">{t("Co-listing / professional cooperation", "Colaboración profesional / co-listing")}</option>
@@ -163,7 +167,7 @@ export function ReferralIntakeForm({language = "en", initialPurpose = "agent_reg
             <Field id={id("clientNeed")} label={t("Client requirement *", "Necesidad del cliente *")}>
               <select id={id("clientNeed")} required name="clientNeed" className="form-input w-full" value={form.clientNeed} onChange={set("clientNeed")}>
                 <option value="">{t("Select…", "Seleccionar…")}</option>
-                <option value="buyer">{spainProgram ? t("Buying in Spain", "Comprar en España") : t("Buying in South Florida", "Comprar en South Florida")}</option>
+                <option value="buyer">{dominican ? t("Buying in the Dominican Republic","Comprar en República Dominicana") : spainProgram ? t("Buying in Spain", "Comprar en España") : t("Buying in South Florida", "Comprar en South Florida")}</option>
                 <option value="seller">{t("Selling in South Florida", "Vender en South Florida")}</option>
                 <option value="international_owner">{t("International property owner", "Propietario de un inmueble internacional")}</option>
               </select>
