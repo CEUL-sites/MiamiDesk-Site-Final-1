@@ -73,6 +73,16 @@ export interface PortalListing {
   photos: { src: string; alt: { en: string; es: string } }[];
   /** Optional page on this site with more detail. */
   detailHref?: string;
+  /** The presenting agency's own public reference, when it has one. */
+  reference?: string;
+  /**
+   * Internal preview entry (src/data/portalPreviewListings.ts). Shown only in
+   * builds made with VITE_PORTAL_PREVIEW=1, never in production, and never
+   * eligible for public pages until it is moved to PORTAL_LISTINGS on approval.
+   */
+  previewOnly?: boolean;
+  /** Internal placeholders: data still unresolved, shown only in preview builds. */
+  placeholders?: { en: string[]; es: string[] };
 }
 
 const SPAIN_DESK = {

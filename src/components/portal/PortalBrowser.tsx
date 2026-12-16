@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import { CooperationRegisterForm } from "../forms/CooperationRegisterForm";
 import { CONTACT } from "../../constants";
 import { PORTAL_LISTINGS, type PortalLang, type PortalListing } from "../../data/portalListings";
+import { PORTAL_PARTNERS, partnerTitle, type PortalPartner } from "../../data/portalPartners";
 import { pushEvent } from "../../lib/analytics";
 import {
   PORTAL_DEFAULTS,
@@ -15,7 +16,10 @@ import {
   formatPortalPrice,
   formatSqm,
   portalCountries,
+  collectionOf,
+  visiblePortalData,
 } from "./portalModel";
+import { PORTAL_PREVIEW } from "./portalPreview";
 
 /** Where the portal block lives: a section of the Global Desk page. */
 export const PORTAL_ANCHOR = "international-portal";
@@ -65,8 +69,25 @@ const COPY = {
     registerCta: "Register it for the portal",
     sourceNote:
       "Portal entries are supplied by the registering owner, agent or agency, reviewed by the Miami Global Desk, and kept separate from MLS data. They are not MLS listings and are not offered through IDX. Information deemed reliable but not guaranteed; confirm every detail in writing. Buyer-agent compensation is agreed in writing between brokerages for each transaction and is not published here. Properties located in Florida are marketed through the MLS.",
-    askText: (l: PortalListing) => `Hello Carlos, I would like details on ${l.title.en} (portal ref. ${l.id}).`,
-    agentText: (l: PortalListing) => `Hello Carlos, I am a licensed real estate agent with a buyer who may fit ${l.title.en} (portal ref. ${l.id}). Please send the cooperation terms.`,
+    askText: (l: PortalListing, via: string) => `Hello Carlos, I would like details on ${l.title.en} (portal ref. ${l.id}${via}).`,
+    agentText: (l: PortalListing, via: string) => `Hello Carlos, I am a licensed real estate agent with a buyer who may fit ${l.title.en} (portal ref. ${l.id}${via}). Please send the cooperation terms.`,
+    via: (partner: string, ref?: string) => `, ${partner} collection${ref ? `, ${ref}` : ""}`,
+    partnersHeading: "Partner collections",
+    partnersIntro: "Each partner has its own collections. Every card works the same way, and enquiries go to the desk with the partner and reference attached.",
+    allCollections: "All collections",
+    listingsCount: (n: number) => `${n} listing${n === 1 ? "" : "s"}`,
+    noListingsYet: "No listings yet",
+    exampleSlot: "Example slot",
+    statusPreview: "Internal preview",
+    statusLive: "Approved",
+    previewBadge: "Internal preview · not approved",
+    previewNotice: "Internal preview. This entry is not approved and is not shown on the live site. Data and images below are placeholders until confirmed.",
+    placeholdersTitle: "Still to confirm before approval",
+    imagePending: "Image pending publication rights",
+    partnerRef: "Partner ref.",
+    otherListings: "Other approved listings",
+    previewCount: (n: number) => ` + ${n} in preview`,
+    partnerPage: "Partner page",
   },
   es: {
     eyebrow: "Portal Inmobiliario Internacional",
@@ -111,8 +132,25 @@ const COPY = {
     registerCta: "Regístrelo para el portal",
     sourceNote:
       "Las fichas del portal las aporta el propietario, agente o agencia que las registra, las revisa el Miami Global Desk y se mantienen separadas de los datos del MLS. No son listados del MLS ni se ofrecen por IDX. Información considerada fiable pero no garantizada; confirme cada dato por escrito. La remuneración del agente comprador se acuerda por escrito entre agencias en cada operación y no se publica aquí. Los inmuebles situados en Florida se comercializan a través del MLS.",
-    askText: (l: PortalListing) => `Hola Carlos, me gustaría recibir información sobre ${l.title.es} (ref. del portal ${l.id}).`,
-    agentText: (l: PortalListing) => `Hola Carlos, soy agente inmobiliario con licencia y tengo un comprador que podría encajar con ${l.title.es} (ref. del portal ${l.id}). Por favor, envíeme las condiciones de colaboración.`,
+    askText: (l: PortalListing, via: string) => `Hola Carlos, me gustaría recibir información sobre ${l.title.es} (ref. del portal ${l.id}${via}).`,
+    agentText: (l: PortalListing, via: string) => `Hola Carlos, soy agente inmobiliario con licencia y tengo un comprador que podría encajar con ${l.title.es} (ref. del portal ${l.id}${via}). Por favor, envíeme las condiciones de colaboración.`,
+    via: (partner: string, ref?: string) => `, colección ${partner}${ref ? `, ${ref}` : ""}`,
+    partnersHeading: "Colecciones de socios",
+    partnersIntro: "Cada socio tiene sus propias colecciones. Todas las fichas funcionan igual, y las consultas llegan al desk con el socio y la referencia.",
+    allCollections: "Todas las colecciones",
+    listingsCount: (n: number) => `${n} inmueble${n === 1 ? "" : "s"}`,
+    noListingsYet: "Sin inmuebles todavía",
+    exampleSlot: "Espacio de ejemplo",
+    statusPreview: "Vista previa interna",
+    statusLive: "Aprobada",
+    previewBadge: "Vista previa interna · no aprobado",
+    previewNotice: "Vista previa interna. Esta ficha no está aprobada y no aparece en la web pública. Los datos y las imágenes son provisionales hasta su confirmación.",
+    placeholdersTitle: "Pendiente de confirmar antes de aprobar",
+    imagePending: "Imagen pendiente de autorización de publicación",
+    partnerRef: "Ref. del socio",
+    otherListings: "Otros inmuebles aprobados",
+    previewCount: (n: number) => ` + ${n} en vista previa`,
+    partnerPage: "Página del socio",
   },
 } as const;
 
@@ -143,8 +181,25 @@ function DetailRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-function PortalDetail({ listing, lang, onClose }: { listing: PortalListing; lang: PortalLang; onClose: () => void }) {
+function enquiryVia(listing: PortalListing, partners: readonly PortalPartner[], lang: PortalLang): string {
+  const owner = collectionOf(listing.id, partners);
+  return owner ? COPY[lang].via(partnerTitle(owner.partner, lang), listing.reference) : "";
+}
+
+function ImagePending({ label, className = "" }: { label: string; className?: string }) {
+  return (
+    <div className={`flex items-center justify-center border border-dashed border-amber-200/40 bg-navy/60 p-2 text-center font-mono text-[10px] uppercase leading-snug tracking-[0.1em] text-amber-100/80 ${className}`}>
+      {label}
+    </div>
+  );
+}
+
+export function PortalDetail({
+  listing, lang, onClose, partners = [],
+}: { listing: PortalListing; lang: PortalLang; onClose: () => void; partners?: readonly PortalPartner[] }) {
   const t = COPY[lang];
+  const owner = collectionOf(listing.id, partners);
+  const via = enquiryVia(listing, partners, lang);
   const photos = listing.photos;
   const [idx, setIdx] = useState(0);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -186,6 +241,7 @@ function PortalDetail({ listing, lang, onClose }: { listing: PortalListing; lang
           <X size={18} />
         </button>
 
+        {photos.length === 0 && listing.previewOnly && <ImagePending label={t.imagePending} className="h-40 w-full sm:h-56" />}
         {photos.length > 0 && (
           <div className="relative h-64 w-full bg-navy/40 sm:h-80">
             <img src={photos[idx].src} alt={photos[idx].alt[lang]} className="h-full w-full object-cover" />
@@ -206,6 +262,11 @@ function PortalDetail({ listing, lang, onClose }: { listing: PortalListing; lang
         )}
 
         <div className="p-6 sm:p-8">
+          {listing.previewOnly && (
+            <p className="mb-4 border border-amber-300/50 bg-amber-200/10 px-4 py-3 font-sans text-sm leading-relaxed text-amber-100" role="note">
+              {t.previewNotice}
+            </p>
+          )}
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.cardSource}</p>
           <h3 className="mt-2 font-serif text-2xl text-white">{listing.title[lang]}</h3>
           <p className="mt-3 font-serif text-3xl font-semibold text-white">{formatPortalPrice(listing, lang)}</p>
@@ -228,8 +289,20 @@ function PortalDetail({ listing, lang, onClose }: { listing: PortalListing; lang
             {listing.builtSqm != null && <DetailRow label={t.details.built} value={formatSqm(listing.builtSqm, lang)} />}
             {listing.outdoorSqm != null && <DetailRow label={t.details.outdoor} value={formatSqm(listing.outdoorSqm, lang)} />}
             <DetailRow label={t.presentedBy} value={listing.presentedBy[lang]} />
+            {listing.reference && <DetailRow label={t.partnerRef} value={listing.reference} />}
             <DetailRow label={t.details.ref} value={listing.id} />
           </div>
+
+          {listing.previewOnly && listing.placeholders && listing.placeholders[lang].length > 0 && (
+            <div className="mt-4 border-l-2 border-amber-200/70 pl-3">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-amber-100">{t.placeholdersTitle}</p>
+              <ul className="mt-2 space-y-1">
+                {listing.placeholders[lang].map((p) => (
+                  <li key={p} className="font-sans text-xs leading-relaxed text-white/70">· {p}</li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <p className="mt-4 font-sans text-xs leading-relaxed text-white/65">
             <span className="font-mono uppercase tracking-[0.12em] text-gold">{t.toConfirm}: </span>
@@ -238,20 +311,20 @@ function PortalDetail({ listing, lang, onClose }: { listing: PortalListing; lang
 
           <div className="mt-7 grid gap-3 sm:grid-cols-2">
             <a
-              href={waLink(t.askText(listing))}
+              href={waLink(t.askText(listing, via))}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => pushEvent("portal_enquiry_click", { portal_ref: listing.id, enquiry_type: "buyer", language: lang })}
+              onClick={() => pushEvent("portal_enquiry_click", { portal_ref: listing.id, portal_partner: owner?.partner.id ?? "", enquiry_type: "buyer", language: lang })}
               className="inline-flex items-center justify-center bg-gold px-5 py-3.5 text-center font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy transition-opacity hover:opacity-90"
             >
               {t.askCta}
             </a>
             {listing.cooperationOffered && (
               <a
-                href={waLink(t.agentText(listing))}
+                href={waLink(t.agentText(listing, via))}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => pushEvent("portal_enquiry_click", { portal_ref: listing.id, enquiry_type: "agent", language: lang })}
+                onClick={() => pushEvent("portal_enquiry_click", { portal_ref: listing.id, portal_partner: owner?.partner.id ?? "", enquiry_type: "agent", language: lang })}
                 className="inline-flex items-center justify-center border border-gold/50 px-5 py-3.5 text-center font-mono text-xs font-bold uppercase tracking-[0.12em] text-gold transition-colors hover:border-gold hover:bg-gold/10"
               >
                 {t.agentCta}
@@ -273,7 +346,7 @@ function PortalDetail({ listing, lang, onClose }: { listing: PortalListing; lang
   );
 }
 
-function PortalRow({ listing, lang, onSelect }: { listing: PortalListing; lang: PortalLang; onSelect: (l: PortalListing) => void }) {
+export function PortalRow({ listing, lang, onSelect }: { listing: PortalListing; lang: PortalLang; onSelect: (l: PortalListing) => void }) {
   const t = COPY[lang];
   const photo = listing.photos[0];
   const facts = [
@@ -290,13 +363,18 @@ function PortalRow({ listing, lang, onSelect }: { listing: PortalListing; lang: 
     >
       <div className="h-20 w-full overflow-hidden bg-navy/50 sm:h-24">
         {photo && <img src={photo.src} alt={photo.alt[lang]} loading="lazy" width="144" height="96" className="h-full w-full object-cover" />}
+        {!photo && listing.previewOnly && <ImagePending label={t.imagePending} className="h-full w-full" />}
       </div>
       <div className="min-w-0">
+        {listing.previewOnly && (
+          <p className="mb-1.5 inline-block border border-amber-300/60 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-amber-100">{t.previewBadge}</p>
+        )}
         <p className="font-serif text-xl font-semibold leading-none text-white">{formatPortalPrice(listing, lang)}</p>
         <p className="mt-1.5 truncate font-sans text-sm text-white/85">{listing.title[lang]}</p>
         <p className="mt-1 font-sans text-xs text-white/60">
           {listing.city} · {listing.region[lang]} · {countryLabel(listing.country, lang)}
           {facts.length > 0 && <span className="text-white/50"> · {facts.join(" · ")}</span>}
+          {listing.reference && <span className="text-white/50"> · {listing.reference}</span>}
         </p>
       </div>
       <div className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-1 sm:col-span-1 sm:flex-col sm:items-end">
@@ -320,9 +398,43 @@ export function PortalBrowser({ lang = "en" }: { lang?: PortalLang }) {
   );
   const [filters, setFilters] = useState<PortalFilters>({ ...PORTAL_DEFAULTS });
   const [selected, setSelected] = useState<PortalListing | null>(null);
-  const countries = useMemo(() => portalCountries(PORTAL_LISTINGS), []);
-  const approved = useMemo(() => filterPortalListings(PORTAL_LISTINGS, PORTAL_DEFAULTS), []);
-  const results = useMemo(() => filterPortalListings(PORTAL_LISTINGS, filters), [filters]);
+  // Internal preview entries load only in preview builds, so production
+  // bundles never fetch them.
+  const [previewListings, setPreviewListings] = useState<readonly PortalListing[]>([]);
+  useEffect(() => {
+    if (!PORTAL_PREVIEW) return;
+    let live = true;
+    import("../../data/portalPreviewListings").then((m) => {
+      if (live) setPreviewListings(m.PORTAL_PREVIEW_LISTINGS);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+  const data = useMemo(
+    () => visiblePortalData(PORTAL_LISTINGS, previewListings, PORTAL_PARTNERS, PORTAL_PREVIEW),
+    [previewListings],
+  );
+  const countries = useMemo(() => portalCountries(data.listings), [data]);
+  const approved = useMemo(() => filterPortalListings(data.listings, PORTAL_DEFAULTS).filter((l) => !l.previewOnly), [data]);
+  const previewCount = data.listings.length - approved.length;
+  const results = useMemo(() => filterPortalListings(data.listings, filters, data.partners), [data, filters]);
+  // Results grouped by partner collection, then anything outside a collection.
+  const groups = useMemo(() => {
+    if (data.partners.length === 0) return [{ key: "all", partner: null, collection: null, items: results }];
+    const out: { key: string; partner: PortalPartner | null; collection: PortalPartner["collections"][number] | null; items: PortalListing[] }[] = [];
+    const placed = new Set<string>();
+    for (const partner of data.partners) {
+      for (const collection of partner.collections) {
+        const items = results.filter((l) => collection.listingIds.includes(l.id));
+        items.forEach((l) => placed.add(l.id));
+        if (items.length) out.push({ key: collection.id, partner, collection, items });
+      }
+    }
+    const rest = results.filter((l) => !placed.has(l.id));
+    if (rest.length) out.push({ key: "other", partner: null, collection: null, items: rest });
+    return out;
+  }, [data, results]);
   const hasActiveFilters = (Object.keys(PORTAL_DEFAULTS) as (keyof PortalFilters)[]).some((k) => filters[k] !== PORTAL_DEFAULTS[k]);
 
   useEffect(() => {
@@ -362,7 +474,7 @@ export function PortalBrowser({ lang = "en" }: { lang?: PortalLang }) {
           <div className="flex border-b border-white/10 px-2 sm:px-4" role="tablist" aria-label={t.eyebrow}>
             <button type="button" role="tab" id="portal-tab-search" aria-selected={tab === "search"} aria-controls="portal-panel" onClick={() => choose("search")} className={tabClass(tab === "search")}>
               <span className="block font-sans text-sm font-semibold">{t.tabSearch}</span>
-              <span className="mt-0.5 block font-sans text-xs text-white/55">{t.tabSearchSub(approved.length)}</span>
+              <span className="mt-0.5 block font-sans text-xs text-white/55">{t.tabSearchSub(approved.length)}{previewCount > 0 ? t.previewCount(previewCount) : ""}</span>
             </button>
             <button type="button" role="tab" id="portal-tab-submit" aria-selected={tab === "submit"} aria-controls="portal-panel" onClick={() => choose("submit")} className={tabClass(tab === "submit")}>
               <span className="block font-sans text-sm font-semibold">{t.tabSubmit}</span>
@@ -373,6 +485,68 @@ export function PortalBrowser({ lang = "en" }: { lang?: PortalLang }) {
           <div id="portal-panel" role="tabpanel" aria-labelledby={tab === "search" ? "portal-tab-search" : "portal-tab-submit"} className="p-4 sm:p-6">
             {tab === "search" ? (
               <>
+                {data.partners.length > 0 && (
+                  <div className="mb-6">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.partnersHeading}</p>
+                      {filters.collection && (
+                        <button type="button" onClick={() => setFilters((f) => ({ ...f, collection: "" }))} className="font-sans text-xs text-gold hover:underline">
+                          {t.allCollections}
+                        </button>
+                      )}
+                    </div>
+                    <p className="mt-1 font-sans text-xs leading-relaxed text-white/60">{t.partnersIntro}</p>
+                    <div className="mt-3 grid gap-3 md:grid-cols-2">
+                      {data.partners.map((partner) => (
+                        <div key={partner.id} className={`border p-4 ${partner.isRealPartner ? "border-white/15" : "border-dashed border-white/20"}`}>
+                          <div className="flex items-center justify-between gap-3">
+                            {partner.logo ? (
+                              <img src={partner.logo.src} alt={partner.logo.alt} className="h-6 w-auto" loading="lazy" />
+                            ) : (
+                              <span className="font-sans text-sm font-semibold text-white/80">{partnerTitle(partner, lang)}</span>
+                            )}
+                            <span className={`font-mono text-[10px] uppercase tracking-[0.1em] ${partner.status === "live" ? "text-gold" : "text-amber-100"}`}>
+                              {partner.isRealPartner ? (partner.status === "live" ? t.statusLive : t.statusPreview) : t.exampleSlot}
+                            </span>
+                          </div>
+                          <p className="mt-2 font-sans text-xs leading-relaxed text-white/65">{partner.tagline[lang]}</p>
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            {partner.collections.map((c) => {
+                              const active = filters.collection === c.id;
+                              return (
+                                <button
+                                  key={c.id}
+                                  type="button"
+                                  disabled={c.listingIds.length === 0}
+                                  aria-pressed={active}
+                                  onClick={() => {
+                                    setFilters((f) => ({ ...f, collection: active ? "" : c.id }));
+                                    pushEvent("portal_collection_select", { portal_collection: c.id, language: lang });
+                                  }}
+                                  className={`border px-3 py-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
+                                    active ? "border-gold bg-gold/10" : "border-white/15 hover:border-gold/60"
+                                  }`}
+                                >
+                                  <span className="block font-sans text-sm text-white">{c.title[lang]}</span>
+                                  <span className="block font-sans text-[11px] text-white/55">
+                                    {c.destination[lang]} · {c.listingIds.length ? t.listingsCount(c.listingIds.length) : t.noListingsYet}
+                                    {c.status !== "live" && partner.isRealPartner ? ` · ${t.statusPreview}` : ""}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                          {partner.existingPage && (
+                            <a href={lang === "es" ? `${partner.existingPage}?lang=es` : partner.existingPage} className="mt-3 inline-block font-sans text-xs text-gold underline decoration-gold/50 underline-offset-4 hover:text-white">
+                              {t.partnerPage} →
+                            </a>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 <div className="grid grid-cols-2 gap-3 md:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
                   <div className="relative col-span-2 md:col-span-1">
                     <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-gold" />
@@ -413,9 +587,20 @@ export function PortalBrowser({ lang = "en" }: { lang?: PortalLang }) {
 
                 {results.length > 0 ? (
                   <div>
-                    {results.map((l) => (
-                      <Fragment key={l.id}>
-                        <PortalRow listing={l} lang={lang} onSelect={setSelected} />
+                    {groups.map((g) => (
+                      <Fragment key={g.key}>
+                        {g.partner && g.collection && (
+                          <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
+                            {partnerTitle(g.partner, lang)} · {g.collection.title[lang]}
+                            <span className="text-white/45"> · {g.collection.destination[lang]}</span>
+                          </p>
+                        )}
+                        {!g.partner && groups.length > 1 && (
+                          <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">{t.otherListings}</p>
+                        )}
+                        {g.items.map((l) => (
+                          <PortalRow key={l.id} listing={l} lang={lang} onSelect={setSelected} />
+                        ))}
                       </Fragment>
                     ))}
                   </div>
@@ -437,7 +622,7 @@ export function PortalBrowser({ lang = "en" }: { lang?: PortalLang }) {
                     <li key={point} className="border-l-2 border-gold/70 pl-3 font-sans text-sm leading-relaxed text-white/75">{point}</li>
                   ))}
                 </ul>
-                <CooperationRegisterForm lang={lang} />
+                <CooperationRegisterForm lang={lang} preview={PORTAL_PREVIEW} partnerCollection={PORTAL_PREVIEW ? filters.collection : ""} />
               </>
             )}
           </div>
@@ -447,7 +632,7 @@ export function PortalBrowser({ lang = "en" }: { lang?: PortalLang }) {
         <p className="mt-1 font-sans text-xs text-navy/70">Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.</p>
       </div>
 
-      {selected && <PortalDetail listing={selected} lang={lang} onClose={() => setSelected(null)} />}
+      {selected && <PortalDetail listing={selected} lang={lang} partners={data.partners} onClose={() => setSelected(null)} />}
     </section>
   );
 }
