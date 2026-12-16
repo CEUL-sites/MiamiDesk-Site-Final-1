@@ -356,12 +356,12 @@ export function HomepageListingApproach() {
                         {INFRA_METRICS.map((m) => (
                           <div
                             key={m.id}
-                            className="rounded-lg border border-white/12 bg-white/[0.04] p-4 transition-colors hover:border-gold/40"
+                            className="min-w-0 rounded-lg border border-white/12 bg-white/[0.04] p-3 transition-colors hover:border-gold/40 sm:p-4"
                           >
                             <p className="font-serif text-2xl text-gold sm:text-3xl">
                               <CountUp value={m.value} />
                             </p>
-                            <p className="mt-1 font-mono text-xs uppercase tracking-[0.14em] text-white font-semibold">
+                            <p className="mt-1 font-mono text-xs uppercase tracking-[0.1em] text-white font-semibold [overflow-wrap:anywhere] sm:tracking-[0.14em]">
                               {m.label}
                             </p>
                             <p className="mt-1 font-sans text-xs leading-snug text-white/70">

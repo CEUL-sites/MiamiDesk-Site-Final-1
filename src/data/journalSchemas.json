@@ -1,4 +1,130 @@
 {
+  "coral-gables-home-valuation-cma-net-proceeds-2027": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/coral-gables-home-valuation-cma-net-proceeds-2027#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "inLanguage": "en-US",
+        "headline": "Coral Gables Home Valuation, CMA & Net Proceeds Guide (2027)",
+        "datePublished": "2026-12-14T07:00:00-05:00",
+        "dateModified": "2026-12-14T07:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/coral-gables-home-valuation-cma-net-proceeds-2027.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#agent",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida Licensed Realtor®",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "Coral Gables SFH hit $2.15M (4.5 mos, 42 days) vs. $597.5K condos in Q3 2026. Compare CMA pricing, Miami-Dade doc stamps & 2027 net proceeds.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/coral-gables-home-valuation-cma-net-proceeds-2027"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
+          "addressRegion": "FL",
+          "postalCode": "33331",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "Coral Gables Home Valuation and Architectural CMA Pricing",
+          "Miami-Dade County Seller Net Proceeds and Documentary Stamps",
+          "Florida Form SPDR-5 Solar and Form RCD-9 Condo Disclosures",
+          "Certified Luxury Home Marketing Specialist",
+          "Certified Seller Representative",
+          "South Florida MLS Distribution and Bilateral Referrals"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/coral-gables-home-valuation-cma-net-proceeds-2027#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What Are Coral Gables Home and Condo Prices Entering 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In MIAMI REALTORS® Q3 2026 official city reports, Coral Gables single-family homes recorded a $2,150,000 median sale price (+9.5% YoY) and a $3,112,403 average across 4.5 months of supply, 42 median days to contract, and a 93.3% list-to-sale ratio. Condominiums and townhouses posted a $597,500 median (+13.8% YoY) across 7.0 months of supply, 85 median days, and a 93.5% list-to-sale ratio, compared with Miami-Dade County October 2026 medians of $706,000 for single-family homes (5.4 months) and $397,500 for condos (12.7 months)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why Do Automated Valuation Models Misprice Coral Gables Homes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Automated valuation algorithms blend waterfront enclaves such as Gables Estates and Cocoplum with historic Merrick-era residences, mid-century ranch homes, and downtown Gables condominiums into a flat price-per-square-foot estimate. An accurate Comparative Market Analysis (CMA) isolates Board of Architects and historic constraints, open municipal permits, wind-mitigation credits, solar terms disclosed on December 7 Form SPDR-5, and condo SIRS compliance under Form RCD-9."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What Closing Costs and Documentary Stamps Do Coral Gables Sellers Pay in Miami-Dade?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under Florida Statutes § 201.02 and § 201.031(1), individual single-family and residential condo deeds in Miami-Dade County are exempt from the $0.45 county surtax and pay $0.60 per $100 of consideration ($12,900 on a $2,150,000 single-family sale or $3,585 on a $597,500 condo). By Miami-Dade FR/BAR closing custom, the buyer customarily selects the closing agent and pays owner's title insurance ($7,950 base on $2,150,000 under Florida Rule 69O-186.003) unless negotiated otherwise, while sellers pay prorated taxes, municipal lien searches, HOA or condo estoppels, and negotiated brokerage compensation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How Do Jumbo Loan Limits, Citizens Insurance, and Florida Tax Laws Affect Net Proceeds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Starting January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Coral Gables' $597,500 condo median inside conforming underwriting for warrantable buildings while $2,150,000 single-family sales rely on jumbo financing or all-cash buyers (37.9% of Miami-Dade sales in October 2026) at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026). Sellers also navigate Citizens' 2026 Miami-Dade personal-lines cut (-8.6% average) alongside the January 1, 2027 flood mandate, December 31, 2026 Amendment 3 and SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and March 1, 2027 Form DR-501 homestead portability filing."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/coral-gables-home-valuation-cma-net-proceeds-2027#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Coral Gables Home Valuation, CMA & Net Proceeds Guide (2027)",
+            "item": "https://homesprofessional.com/journal/coral-gables-home-valuation-cma-net-proceeds-2027"
+          }
+        ]
+      }
+    ]
+  },
   "coral-springs-home-valuation-cma-net-proceeds-2027": {
     "@context": "https://schema.org",
     "@graph": [
@@ -46,10 +172,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "1200 S Pine Island Rd, Suite 600",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [
@@ -172,10 +298,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "1200 S Pine Island Rd, Suite 600",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [
@@ -298,10 +424,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "1200 S Pine Island Rd, Suite 600",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [
@@ -424,10 +550,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "1200 S Pine Island Rd, Suite 600",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [
@@ -549,10 +675,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "1200 S Pine Island Rd, Suite 600",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [
@@ -675,10 +801,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "1200 S Pine Island Rd, Suite 600",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [
@@ -772,7 +898,7 @@
         "image": "https://homesprofessional.com/images/journal/og/broward-county-real-estate-market-2026-2027-guide.jpg",
         "author": {
           "@type": "Person",
-          "@id": "https://homesprofessional.com/#person",
+          "@id": "https://homesprofessional.com/#agent",
           "name": "Carlos Uzcategui",
           "jobTitle": "Florida Licensed Realtor®",
           "identifier": "SL705771",
@@ -800,10 +926,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "1200 S Pine Island Rd, Suite 600",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [
@@ -824,7 +950,7 @@
             "name": "What are Broward County median home and condo prices entering 2027?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "In MIAMI REALTORS® October 2026 county reports, Broward County single-family homes posted a $610,000 median sale price (-0.2% year-over-year) with 4.4 months of supply and 41 median days to contract, while condominiums and townhouses posted a $240,300 median (-7.2% YoY) across 10.6 months of supply, 65 median days, and a 52.7% all-cash share. In the Q3 2026 quarterly summary, Broward single-family homes posted a $645,000 median (+3.4% YoY) at 4.2 months of supply."
+              "text": "In MIAMI REALTORS® October 2026 county reports, Broward County single-family homes posted a $610,000 median sale price (-0.2% year-over-year) with 4.4 months of supply and 41 median days to contract, while condominiums and townhouses posted a $240,300 median (-7.2% YoY) across 10.6 months of supply, 65 median days, and a 52.7% all-cash share."
             }
           },
           {
@@ -837,18 +963,18 @@
           },
           {
             "@type": "Question",
-            "name": "How do Fort Lauderdale, Weston, Plantation, and Coral Springs compare in Q3 2026?",
+            "name": "How do Fort Lauderdale, Weston, Plantation, and Coral Springs compare in Q2 2026 city reports?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "In Q3 2026 MIAMI REALTORS® official city reports, single-family medians stood at $1,247,000 in Parkland (3.5 months supply), $900,000 in Weston (4.1 months), $810,000 in Davie (3.5 months), $720,000 in Fort Lauderdale (6.0 months), $705,000 in Coral Springs (2.4 months, 23 days), $695,000 in Plantation (3.6 months), and $685,000 in Pembroke Pines (3.2 months), while condo supply reached 10.5 months in Fort Lauderdale ($500,000), 13.5 months in Hollywood ($269,500), and 19.0 months in Hallandale Beach ($244,950)."
+              "text": "In Q2 2026 MIAMI REALTORS® official city reports, single-family medians stood at $1,200,000 in Parkland (4.1 months supply), $920,275 in Weston (4.9 months), $850,000 in Davie (3.8 months), $762,500 in Fort Lauderdale (6.3 months), $725,000 in Plantation (3.7 months), $700,000 in Coral Springs (2.6 months, 17 days), and $660,000 in Pembroke Pines (2.9 months), while condo supply reached 10.4 months in Fort Lauderdale ($483,263), 14.2 months in Hollywood ($318,500), and 19.6 months in Hallandale Beach ($240,000)."
             }
           },
           {
             "@type": "Question",
-            "name": "What 2026–2027 deadlines, forms, and closing costs affect Broward sellers?",
+            "name": "What 2026–2027 regulatory deadlines affect Broward County sellers and buyers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "December 7, 2026 introduced updated Florida Realtors Form SPDR-5 and Form RCD-9 disclosures, while December 31, 2026 marks both the HB 913 condo SIRS/Milestone Inspection cutoff and the Amendment 3 permanent Florida residency cutoff ($150,000 in 2027 and $250,000 in 2028 non-school tiers). On January 1, 2027, FHFA's $855,400 conforming loan limit and Citizens' flood insurance mandate take effect (after a 12.6% average Broward HO-3 rate cut), followed by Florida's February 1, 2027 portal property tax rule, while Broward sellers customarily pay $0.70 per $100 deed documentary stamps and owner's title insurance."
+              "text": "December 31, 2026 marks both the coordinated SIRS cutoff for Broward condo associations with year-end Milestone Inspections under Fla. Stat. § 553.899 and HB 913 and the permanent Florida residency cutoff for Amendment 3's $150,000 (2027) and $250,000 (2028) non-school homestead tiers. On January 1, 2027, FHFA's $855,400 conforming loan limit and Citizens' flood insurance mandate take effect (after a 12.6% average Broward HO-3 rate cut), followed by Florida's February 1, 2027 online portal property tax display rule."
             }
           }
         ]
@@ -925,10 +1051,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "1200 S Pine Island Rd, Suite 600",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [
@@ -1050,10 +1176,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "2691 E Oakland Park Blvd",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [
@@ -1175,10 +1301,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "2691 E Oakland Park Blvd",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [
@@ -1300,10 +1426,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "1200 S Pine Island Rd, Suite 600",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [
@@ -1433,10 +1559,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "2691 E Oakland Park Blvd",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [
@@ -1558,10 +1684,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "2691 E Oakland Park Blvd",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [
@@ -1683,10 +1809,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "2691 E Oakland Park Blvd",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [
@@ -1807,10 +1933,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "2691 E Oakland Park Blvd",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [
@@ -1931,10 +2057,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "2691 E Oakland Park Blvd",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [
@@ -2055,10 +2181,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "2691 E Oakland Park Blvd",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [
@@ -2199,7 +2325,7 @@
         "telephone": "+1-954-450-2000",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "15951 SW 41st Street, Suite 700",
+          "streetAddress": "15951 SW 41 St #700",
           "addressLocality": "Weston",
           "addressRegion": "FL",
           "postalCode": "33331",
@@ -2284,10 +2410,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "2691 E Oakland Park Blvd",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [
@@ -2407,10 +2533,10 @@
         "url": "https://homesprofessional.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "2691 E Oakland Park Blvd",
-          "addressLocality": "Plantation",
+          "streetAddress": "15951 SW 41 St #700",
+          "addressLocality": "Weston",
           "addressRegion": "FL",
-          "postalCode": "33324",
+          "postalCode": "33331",
           "addressCountry": "US"
         },
         "knowsAbout": [

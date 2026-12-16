@@ -112,14 +112,14 @@ const FAQS: Record<Lang, { q: string; a: string }[]> = {
     { q: "Does registering put my property on the MLS?", a: "No. MLS placement is part of the exclusive route or paid access to the Miami MLS Realtor network, where the property is eligible." },
     { q: "Do I sign anything?", a: "Not to register. The form records your fee offer and your authority. A written confirmation between brokerages follows only when a buyer is introduced." },
     { q: "Who receives the fee?", a: "Only the licensed brokerage of the Florida buyer's agent, broker to broker, at completion." },
-    { q: "Is my property published?", a: "Not publicly. Details are shared privately with licensed agents and prospective buyers when an introduction is arranged." },
+    { q: "Is my property published?", a: "Not unless you choose it. By default, details are shared privately with licensed agents and prospective buyers when an introduction is arranged. Properties outside Florida can opt in to the International Property Portal, where they appear after review without your contact details or fee percentage." },
     { q: "Can I withdraw?", a: "Yes, at any time, by writing to contact@carlosre.com." },
   ],
   es: [
     { q: "¿Registrarme incluye el inmueble en el MLS?", a: "No. El alta en el MLS forma parte de la exclusiva o del acceso de pago a la red de REALTORS® del MLS de Miami, cuando el inmueble es elegible." },
     { q: "¿Tengo que firmar algo?", a: "No para registrarse. El formulario recoge su oferta de honorarios y su autorización. La confirmación escrita entre agencias llega solo cuando se presenta un comprador." },
     { q: "¿Quién cobra los honorarios?", a: "Solo la agencia con licencia del agente comprador de Florida, entre agencias, al cierre." },
-    { q: "¿Se publica mi inmueble?", a: "No de forma pública. Los datos se comparten en privado con agentes con licencia y compradores potenciales cuando se organiza una presentación." },
+    { q: "¿Se publica mi inmueble?", a: "Solo si usted lo elige. Por defecto, los datos se comparten en privado con agentes con licencia y compradores potenciales cuando se organiza una presentación. Los inmuebles fuera de Florida pueden optar por el Portal Internacional de Propiedades, donde aparecen tras la revisión sin sus datos de contacto ni el porcentaje de honorarios." },
     { q: "¿Puedo retirarlo?", a: "Sí, en cualquier momento, escribiendo a contact@carlosre.com." },
   ],
 };

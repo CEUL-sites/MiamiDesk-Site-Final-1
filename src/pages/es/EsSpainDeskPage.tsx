@@ -717,21 +717,21 @@ export default function EsSpainDeskPage() {
               ))}
             </div>
 
-            <div className="grid grid-cols-3 divide-x divide-bone rounded-none bg-ivory">
-              <div className="px-8 py-10 text-center">
-                <div className="font-serif text-4xl text-navy-deep">93.000</div>
+            <div className="grid grid-cols-1 divide-y divide-bone rounded-none bg-ivory sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              <div className="px-4 py-6 text-center sm:px-8 sm:py-10">
+                <div className="font-serif text-3xl text-navy-deep sm:text-4xl">93.000</div>
                 <div className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   Miembros de la asociación
                 </div>
               </div>
-              <div className="px-8 py-10 text-center">
-                <div className="font-serif text-4xl text-navy-deep">200+</div>
+              <div className="px-4 py-6 text-center sm:px-8 sm:py-10">
+                <div className="font-serif text-3xl text-navy-deep sm:text-4xl">200+</div>
                 <div className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   Portales globales · 19 idiomas
                 </div>
               </div>
-              <div className="px-8 py-10 text-center">
-                <div className="font-serif text-4xl text-navy-deep">260+</div>
+              <div className="px-4 py-6 text-center sm:px-8 sm:py-10">
+                <div className="font-serif text-3xl text-navy-deep sm:text-4xl">260+</div>
                 <div className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
                   MLS de EE.UU. vía RPR
                 </div>

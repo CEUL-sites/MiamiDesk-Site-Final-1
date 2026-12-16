@@ -293,6 +293,9 @@ export default function AgentsPage() {
                 <a href="#gilmar-global-desk" className="agent-partner-secondary">
                   GILMAR Spain Desk
                 </a>
+                <a href="/global-desk#international-portal" className="agent-partner-secondary">
+                  International Property Portal
+                </a>
                 <a
                   href={CONTACT.whatsappBroker}
                   target="_blank"
