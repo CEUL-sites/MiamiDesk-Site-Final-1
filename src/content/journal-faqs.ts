@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'vender-casa-doral-valoracion-cma-gastos-netos-2027': [
+    {
+      q: '¿Cuáles son los precios de casas y condominios en Doral al entrar a 2027?',
+      a: 'En los reportes municipales Q3 2026 de MIAMI REALTORS®, las casas unifamiliares en Doral registraron una mediana de $1,010,000 (+2.5% interanual) y un promedio de $1,186,239 con 6.3 meses de oferta, 49 días medianos al contrato y 95.8% de relación venta-lista. Los condominios y townhomes marcaron $489,000 (-2.2% interanual) y $506,429 promedio con 7.8 meses de oferta, 74 días medianos y 95.6% de realización, frente a medianas de Miami-Dade en octubre de 2026 de $706,000 para casas (5.4 meses) y $397,500 para condominios (12.7 meses).',
+    },
+    {
+      q: '¿Por qué las estimaciones en línea fallan al valorar una propiedad en Doral?',
+      a: 'Los algoritmos mezclan comunidades cerradas con doble HOA y cuotas CDD en los códigos postales 33166, 33172 y 33178 en un promedio genérico por pie cuadrado, ocultando la diferencia de $176,239 entre la mediana ($1,010,000) y el promedio ($1,186,239) unifamiliar. Un Análisis Comparativo de Mercado (CMA) evalúa comparables exactos por urbanización, créditos OIR-B1-1802, permisos municipales, divulgaciones de paneles solares y sistemas sépticos del Formulario SPDR-5 (7 de diciembre de 2026) y cumplimiento SIRS/RCD-9.',
+    },
+    {
+      q: '¿Qué gastos de cierre y timbre documental paga el vendedor en Doral (Miami-Dade)?',
+      a: 'Bajo Fla. Stat. § 201.02 y § 201.031(1), las escrituras individuales de viviendas unifamiliares y condominios residenciales en Miami-Dade están exentas de la sobretasa de $0.45 y pagan $0.60 por cada $100 ($6,060 en una casa de $1,010,000 o $2,934 en un condominio de $489,000). Por costumbre FR/BAR de Miami-Dade, el comprador suele elegir la compañía de títulos y pagar el seguro de título del propietario ($5,100 base en $1,010,000 bajo Rule 69O-186.003), mientras el vendedor cubre prorrateos de predial y CDD, estoppels HOA, búsqueda de gravámenes y compensación pactada.',
+    },
+    {
+      q: '¿Cómo afectan los límites de $855,400, Citizens, FIRPTA y las leyes 2027 su neto?',
+      a: 'Desde el 1 de enero de 2027, el límite conforme FHFA de $855,400 eleva el techo con 20% de inicial a $1,069,250, manteniendo la mediana unifamiliar de Doral ($1,010,000) y condominios ($489,000) dentro de financiamiento conforme con tasas de 7.23% (Freddie Mac PMMS, 10 de diciembre de 2026). También aplican el mandato de inundación de Citizens desde el 1 de enero (tras recortes de -8.6% en Miami-Dade), la ley § 689.261 en portales el 1 de febrero, los cortes de Amendment 3 (31 dic) y Form DR-501 (1 mar), y retenciones FIRPTA para propietarios extranjeros no residentes.',
+    },
+  ],
   'sell-house-in-foreclosure-south-florida-2026': [
     {
       q: 'Can I sell my house if it is in foreclosure in Florida?',

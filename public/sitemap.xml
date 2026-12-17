@@ -142,6 +142,12 @@
     <priority>0.92</priority>
   </url>
 <url>
+    <loc>https://homesprofessional.com/gilmar-spain/dominican-republic</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+<url>
     <loc>https://homesprofessional.com/spain-mls-listing</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -365,6 +371,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://homesprofessional.com/sell-weston"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://homesprofessional.com/sell-weston"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/vender-weston"/>
+  </url>
+<url>
+    <loc>https://homesprofessional.com/journal/vender-casa-doral-valoracion-cma-gastos-netos-2027</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
   </url>
 <url>
     <loc>https://homesprofessional.com/journal/sell-house-in-foreclosure-south-florida-2026</loc>
