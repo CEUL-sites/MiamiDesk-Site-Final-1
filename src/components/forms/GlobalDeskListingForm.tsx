@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Loader2, Send, Upload } from "lucide-react";
 import { pushEvent, trackLead } from "../../lib/analytics";
 import { submitWithBackup } from "../../lib/leadNotify";
@@ -223,11 +223,23 @@ const L = {
 type SubmitterType = "" | "agency" | "developer" | "owner" | "agent" | "professional";
 type ListPath = "" | "activation" | "materials" | "partner" | "owner_intro";
 
-export function GlobalDeskListingForm({ lang }: { lang: Lang }) {
+export interface ListingStart {
+  role: Exclude<SubmitterType, "">;
+  location: string;
+  type: string;
+}
+
+export function GlobalDeskListingForm({ lang, start }: { lang: Lang; start?: ListingStart }) {
   const t = L[lang];
   const [submitterType, setSubmitterType] = useState<SubmitterType>("");
   const [listPath, setListPath] = useState<ListPath>("");
   const [form, setForm] = useState<Record<string, string>>({});
+  useEffect(() => {
+    if (!start) return;
+    setSubmitterType(start.role);
+    setListPath(start.role === "owner" ? "owner_intro" : "activation");
+    setForm(previous => ({ ...previous, location: start.location, type: start.type }));
+  }, [start]);
   // Up to 5 property photos, uploaded on pick and attached to the CRM contact.
   const photos = usePropertyPhotos();
   const [documents, setDocuments] = useState<File[]>([]);
@@ -517,6 +529,11 @@ export function GlobalDeskListingForm({ lang }: { lang: Lang }) {
             {t.optionalPropertyBlock}
           </p>
           <div className="grid gap-5 sm:grid-cols-2">
+            {isOwner && <Field label={t.type} full>
+              <select name="type" className="form-input-dark w-full" value={form.type || ""} onChange={set("type")}>
+                {t.typeOpts.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+            </Field>}
             <Field label={t.optionalLocation} full>
               <input name="location" type="text" className="form-input-dark" value={form.location || ""} onChange={set("location")} />
             </Field>
