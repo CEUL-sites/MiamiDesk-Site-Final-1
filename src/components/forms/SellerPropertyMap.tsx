@@ -5,16 +5,18 @@ type Coordinates = { lat: number; lng: number };
 
 export function SellerPropertyMap({
   address,
+  city,
   lat,
   lng,
 }: {
   address: string;
+  city: string;
   lat: string;
   lng: string;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mapStatus, setMapStatus] = useState<"loading" | "ready" | "unavailable">("loading");
-  const [showAddressSearch, setShowAddressSearch] = useState(false);
+  const [showAddressSearch, setShowAddressSearch] = useState(true);
   const latitude = Number(lat);
   const longitude = Number(lng);
   const hasCoordinates =
@@ -75,7 +77,10 @@ export function SellerPropertyMap({
   }, [address, hasCoordinates, latitude, longitude]);
 
   const status = hasCoordinates ? mapStatus : "unavailable";
-  const mapQuery = encodeURIComponent(address);
+  const parts = [address.trim()];
+  if (city && city !== "Other" && !address.toLowerCase().includes(city.toLowerCase())) parts.push(city);
+  if (!/\b(?:FL|Florida)\b/i.test(address) && !/\s\d{5}(?:-\d{4})?\s*$/.test(address)) parts.push("FL");
+  const mapQuery = encodeURIComponent(hasCoordinates ? latitude + "," + longitude : parts.join(", "));
   return (
     <div className="overflow-hidden border border-bone bg-ivory">
       <div className="flex items-start gap-3 p-4">
@@ -89,8 +94,8 @@ export function SellerPropertyMap({
             {status === "loading" && "Loading your property map…"}
             {status === "ready" && "Check that the pin matches your property. It shows an approximate location."}
             {status === "unavailable" && (hasCoordinates
-              ? "The map could not display. Your matched address is ready for our team to review."
-              : "We’ll verify the address with you. To see a pin, edit the address and choose a suggestion if one appears.")}
+              ? "Check the approximate location below. Edit the address if the pin is off."
+              : "Check the street and location below. If the result looks wrong, edit the address or include a ZIP code. Our team will verify the location.")}
           </p>
         </div>
       </div>
@@ -102,7 +107,7 @@ export function SellerPropertyMap({
             onClick={() => setShowAddressSearch((open) => !open)}
             className="min-h-11 text-left font-sans text-sm font-medium text-gold-ink underline underline-offset-2"
           >
-            {showAddressSearch ? "Hide address search" : "Look up this address on the map"}
+            {showAddressSearch ? "Hide map" : "Show map"}
           </button>
           {showAddressSearch && (
             <a
@@ -121,8 +126,8 @@ export function SellerPropertyMap({
           className="block h-52 w-full border-0 sm:h-64"
           title="Google Maps address search"
           src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
+          loading="eager"
+          referrerPolicy="strict-origin-when-cross-origin"
         />
       )}
       {hasCoordinates && status !== "unavailable" && (

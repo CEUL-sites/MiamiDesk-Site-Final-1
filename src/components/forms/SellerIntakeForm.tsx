@@ -45,7 +45,8 @@ function encodeForm(data: Record<string, string>) {
 // on Places actually working.
 function matchCityFromAddress(address: string): string {
   const lower = address.toLowerCase();
-  return CITIES.find((c) => c !== "Other" && lower.includes(c.toLowerCase())) ?? "";
+  return CITIES.filter((c) => c !== "Other" && lower.includes(c.toLowerCase()))
+    .sort((a, b) => b.length - a.length)[0] ?? "";
 }
 
 function journalConversionSource(defaultSource: string): string {
@@ -285,7 +286,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
         </h3>
         <p className="mt-2 font-sans text-sm leading-relaxed text-white/75">
           {step === 1
-            ? "Start with the address. We’ll show its location when we find a map match."
+            ? "Enter the street, city and ZIP code to review the location on Google Maps."
             : "Check the property below and register to request a private review with Carlos and our team."}
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -318,7 +319,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
                   setForm((current) => ({
                     ...current,
                     propertyAddress,
-                    city: current.placeId ? "" : current.city,
+                    city: current.placeId || current.city === matchCityFromAddress(current.propertyAddress) || current.city === "Other" ? "" : current.city,
                     lat: "",
                     lng: "",
                     placeId: "",
@@ -346,7 +347,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
           </button>
 
           <p className="text-center font-sans text-xs leading-relaxed text-navy/75">
-            Continuing records the property address. Contact details are requested at the next step.
+            Continuing records the address and sends it to Google Maps for a location preview. We ask for contact details next.
           </p>
           <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
             Confidential · No listing commitment · {CONTACT.licenseDisplay}
@@ -374,7 +375,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
             <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" />
           </div>
 
-          <SellerPropertyMap address={form.propertyAddress} lat={form.lat} lng={form.lng} />
+          <SellerPropertyMap address={form.propertyAddress} city={form.city} lat={form.lat} lng={form.lng} />
           <div className="flex justify-end">
             <button
               type="button"
