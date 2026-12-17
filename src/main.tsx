@@ -1,7 +1,7 @@
 import './i18n';
 import { StrictMode, Suspense, type ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route, Navigate, createRoutesFromChildren, matchRoutes } from 'react-router-dom';
+import { BrowserRouter, useLocation, Routes, Route, Navigate, createRoutesFromChildren, matchRoutes } from 'react-router-dom';
 import { lazyPage as lazy, type PreloadablePage } from './lib/lazyPage';
 import { HelmetProvider } from 'react-helmet-async';
 import { SchemaOrg } from './components/SEO/SchemaOrg';
@@ -177,6 +177,10 @@ if (rootElement) {
               </Routes>
   );
 
+  function SiteExtras() {
+    const {pathname} = useLocation();
+    return pathname.startsWith('/gilmar-spain') ? null : <><SeasonalSnow/><WhatsAppFloat/><HouseBotDock/></>;
+  }
   const app = (
     <StrictMode>
       <HelmetProvider>
@@ -188,9 +192,7 @@ if (rootElement) {
               {routes}
             </Suspense>
             <Analytics />
-            <SeasonalSnow />
-            <WhatsAppFloat />
-            <HouseBotDock />
+            <SiteExtras />
             <MiamiDeskChatDialog />
             <CookieBanner />
           </BrowserRouter>

@@ -1,21 +1,22 @@
 import {useEffect,useState} from "react";
+import {Heart,Play,Search,SlidersHorizontal,ArrowUpRight,ChevronLeft,ChevronRight,X} from "lucide-react";
 import {Helmet} from "react-helmet-async";
-import {Navbar} from "../components/Navbar";
-import {Footer} from "../components/Footer";
-import {MobileStickyCTA} from "../components/MobileStickyCTA";
 import {ReferralIntakeForm} from "../components/forms/ReferralIntakeForm";
 import {BuyerMandateForm} from "../components/forms/BuyerMandateForm";
 import {pushEvent} from "../lib/analytics";
 import {openMiamiDeskChat} from "../lib/miamiDeskChat";
 import "./gilmar-collection.css";
 
+const galleries:Record<number,number[]>={0:[5,9,13,20],1:[2,20,21,3],2:[4,6,13],3:[0,4,5,11],4:[10,4,5],5:[3,4,5],6:[1,2,3],8:[1,2,3]};
+const beds=[6,2,4,4,4,4,1,2,3];
+const references:Record<number,string>={5:"199940",6:"244",8:"244"};
 const homes = [
-  [1,"Alcalá 109","Recoletos",4600000,"Duplex penthouse opposite El Retiro · 222 m² · Two suites and parking","Ático dúplex frente al Retiro · 222 m² · Dos suites y garaje"],
-  [5,"Castellana","Salamanca",4950000,"383 m² · Four bedrooms · 12 m² terrace · Parking optional","383 m² · Cuatro dormitorios · Terraza de 12 m² · Garaje opcional"],
-  [0,"Garza 7","Ciudalcampo",3500000,"Detached villa · Six bedrooms · Eight bathrooms · Garden","Chalet independiente · Seis dormitorios · Ocho baños · Jardín"],
-  [2,"León 394","Ciudalcampo",4100000,"Four bedrooms and an office · 3,020 m² plot","Cuatro dormitorios y despacho · Parcela de 3.020 m²"],
-  [3,"León 395","Ciudalcampo",4500000,"Dossier reference · Four bedrooms and an office · 2,945 m² plot","Referencia de dosier · Cuatro dormitorios y despacho · Parcela de 2.945 m²"],
-  [4,"León 396","Ciudalcampo",3900000,"Four bedrooms and an office · 2,628 m² plot","Cuatro dormitorios y despacho · Parcela de 2.628 m²"],
+  [1,"Alcalá 109","Recoletos",4600000,"Duplex penthouse opposite El Retiro · 222 m² · Two suites · 14 m² terrace · Parking","Ático dúplex frente al Retiro · 222 m² · Dos suites · Terraza de 14 m² · Garaje"],
+  [5,"Castellana","Salamanca",4950000,"High floor · 383 m² · Four bedrooms · Five bathrooms · 12 m² terrace · Parking optional","Planta alta · 383 m² · Cuatro dormitorios · Cinco baños · Terraza de 12 m² · Garaje opcional"],
+  [0,"Garza 7","Ciudalcampo",3500000,"1,200 m² villa · Three parking spaces · Six bedrooms · Eight bathrooms · Garden","Chalet de 1.200 m² · Tres plazas de garaje · Seis dormitorios · Ocho baños · Jardín"],
+  [2,"León 394","Ciudalcampo",4100000,"638 m² built · Four bedrooms and an office · 3,020 m² plot","638 m² construidos · Cuatro dormitorios y despacho · Parcela de 3.020 m²"],
+  [3,"León 395","Ciudalcampo",4500000,"750 m² built · Four bedrooms and an office · 2,945 m² plot","750 m² construidos · Cuatro dormitorios y despacho · Parcela de 2.945 m²"],
+  [4,"León 396","Ciudalcampo",3900000,"650 m² built · Four bedrooms and an office · 2,628 m² plot","650 m² construidos · Cuatro dormitorios y despacho · Parcela de 2.628 m²"],
   [6,"Bonita Beach · 84 m²","Cap Cana",370000,"One principal bedroom plus service room · 67 m² inside and 17 m² terrace","Un dormitorio principal y cuarto de servicio · 67 m² interiores y 17 m² de terraza"],
   [7,"Bonita Golf · Type A","Las Iguanas",625000,"Two principal bedrooms · 134 m² total","Dos dormitorios principales · 134 m² totales"],
   [8,"Bonita Beach · Signature","Cap Cana",2600000,"Three bedrooms, family room and service room · 376–438 m²","Tres dormitorios, sala familiar y cuarto de servicio · 376–438 m²"]
@@ -33,7 +34,11 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
   const t=(en:string,spanish:string)=>es?spanish:en;
   const lang=es?"es":"en", suffix="?lang="+lang;
   const [query,setQuery]=useState("");
-  const [saved,setSaved]=useState<number[]>([]);
+  const storageKey="gilmar-saved-"+(dr?"dr":"es");
+  const [saved,setSaved]=useState<number[]>(()=>{
+    try{const data=JSON.parse(localStorage.getItem(storageKey)||"[]");return homes.map(h=>h[0]).filter(id=>(id>=6)===dr&&Array.isArray(data)&&data.includes(id))}catch{return []}
+  });
+  useEffect(()=>{try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}},[saved,storageKey]);
   const [only,setOnly]=useState(false);
   const [purpose,setPurpose]=useState<"agent_registration"|"client_referral">(location.hash==="#client-referral"?"client_referral":"agent_registration");
   const [context,setContext]=useState("");
@@ -46,7 +51,27 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
   const market=dr?t("Dominican Republic","República Dominicana"):t("Spain","España");
   const selected=homes.filter(([i])=>saved.includes(i)).map(h=>h[1]).join(", ");
   const hero=dr?photo(8):madrid;
-  const list=homes.filter(([i,name,area,,en,spanish])=>(i>=6)===dr&&(!only||saved.includes(i))&&normalize([name,area,en,spanish,i<6&&area!=="Ciudalcampo"?"Madrid":""].join(" ")).includes(normalize(query.trim())));
+
+  const [type,setType]=useState(""), [max,setMax]=useState(""), [min,setMin]=useState(""), [rooms,setRooms]=useState("");
+  const [more,setMore]=useState(false), [sort,setSort]=useState(""), [slide,setSlide]=useState(0);
+  const currency=dr?"US$":"€";
+  const kinds=[t("Villa","Chalet"),t("Penthouse","Ático"),t("Apartment","Piso")];
+  const kind=(id:number)=>id===1?1:id===0||[2,3,4].includes(id)?0:2;
+  const money=(price:number)=>currency+price.toLocaleString(es?"es-ES":"en-US");
+  const list=homes.filter(([id,name,area,price,en,spanish])=>{
+    const terms=normalize([name,area,en,spanish,references[id],dr?"Cap Cana":"Madrid",id===1?"Salamanca Retiro":""].join(" "));
+    return (id>=6)===dr&&(!only||saved.includes(id))&&(!type||String(kind(id))===type)&&price>=Number(min)&&(!max||price<=Number(max))&&beds[id]>=Number(rooms)&&normalize(query.trim()).split(/\s+/).every(word=>terms.includes(word));
+  }).sort((a,b)=>Number(sort)*(a[3]-b[3]));
+  const filtered=!!(only||query||type||max||min||rooms);
+  function reset(){setOnly(false);setQuery("");setType("");setMin("");setMax("");setRooms("")}
+  function results(){document.getElementById("featured-residences")?.scrollIntoView()}
+  const current=homes.find(h=>h[0]===focus);
+  const cover=(id:number)=>id===3?"/images/gilmar/dossier/3-0.jpg":photo(id);
+  const gallery=current?[cover(current[0]),...(galleries[current[0]]||[]).filter(n=>n!==0).map(n=>"/images/gilmar/dossier/"+(current[0]===8?6:current[0])+"-"+n+".jpg"),...(dr?[photo(current[0]+3)]:[])]:[];
+  const render=(i:number)=>dr||[2,3,4].includes(i);
+  const plan=!!current&&(dr||current[0]===1)&&slide===gallery.length-1;
+  function show(id:number){setSlide(0);setFocus(id);track(id===-1?"collection_video":"property_gallery")}
+  const brief=[query,type&&kinds[Number(type)],min&&money(+min)+"+",max&&"≤ "+money(+max),rooms&&rooms+t("+ beds","+ dormitorios")].filter(Boolean).join(" · ");
   function track(action:string){pushEvent("gilmar_cta_click",{cta_type:action,cta_location:dr?"dominican_republic":"spain",language:lang})}
   function register(client:boolean,note=""){
     setBuyer(false);setPurpose(client?"client_referral":"agent_registration");setContext(note);
@@ -56,64 +81,79 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
   useEffect(()=>{const hash=location.hash.slice(1);if(hash)document.getElementById(hash)?.scrollIntoView()},[]);
   return <>
     <Helmet><title>{title+" | GILMAR × United Realty Group"}</title><meta name="description" content={desc}/><link rel="canonical" href={href}/><meta property="og:title" content={title}/><meta property="og:description" content={desc}/><meta property="og:url" content={href}/><meta property="og:image" content={"https://homesprofessional.com"+hero}/></Helmet>
-    <Navbar/><div className="gc-mast" aria-hidden="true"/>
-    <main id="main-content" className={"gcp "+(dr?"gcp-dr":"")} lang={lang}>
-      <div className="gc-top"><a href={"/global-desk"+suffix}>← HomesProfessional / Global Desk</a><span>United Realty Group</span></div>
-      <nav aria-label="GILMAR" className="gc-nav"><a href={base+suffix}><img src="/images/gilmar/gilmar-logo-trimmed.png" alt="GILMAR Consulting Inmobiliario"/></a>
-        <a href={base+suffix} aria-current={!dr?"page":undefined}>{t("Spain","España")}</a>
+
+    <main id="main-content" className="gcp" lang={lang}>
+      <nav aria-label="GILMAR" className="gc-nav">
+        <a href={base+suffix}><img src="/images/gilmar/gilmar-logo-trimmed.png" alt="GILMAR"/></a>
+        <span>{t("Florida Agent Desk","Agentes de Florida")}</span>
+        <div><a href={base+suffix} aria-current={!dr?"page":undefined}>{t("Spain","España")}</a>
         <a href={island+suffix} aria-current={dr?"page":undefined}>{t("Dominican Republic","Rep. Dominicana")}</a>
-        <a href="#spain-idx">{t("Agent workspace","Agentes")}</a>
+        <button aria-pressed={only} onClick={()=>{reset();setOnly(!only);requestAnimationFrame(results)}}><Heart size={17}/>{t("Saved","Guardadas")} ({saved.length})</button></div>
         <button onClick={()=>{setEs(!es);const url=new URL(location.href);url.searchParams.set("lang",es?"en":"es");history.replaceState(history.state,"",url);try{localStorage.setItem("gd-lang",es?"en":"es")}catch{}}}>{es?"English":"Español"}</button>
+
+        <a href={"/"+suffix}>HomesProfessional <ArrowUpRight size={15}/></a>
       </nav>
-      <section className="gc-poster" style={{backgroundImage:"url("+hero+")"}}>
-        <small>{dr?t("GILMAR International · Caribbean","GILMAR Internacional · Caribe"):t("GILMAR · Established in Spain in 1983","GILMAR · En España desde 1983")}</small>
-        <h1>{title}</h1><p>{desc}</p>
-        <a className="gc-btn light" href="#featured-residences" onClick={()=>track("explore_new_developments")}>{dr?t("Compare residences ↓","Comparar viviendas ↓"):t("Explore Spain ↓","Explorar España ↓")}</a>
-        <button className="gc-btn outline" onClick={()=>register(true)}>{t("Register your client","Registrar cliente")}</button>
-        {dr&&<small className="gc-caption">{t("Project rendering","Recreación del proyecto")}</small>}
+      <section className="gc-poster" style={{backgroundImage:"linear-gradient(90deg,rgba(5,22,51,.93),rgba(8,26,52,.56) 37%,transparent 84%),url("+hero+")"}}>
+        <h1>{t("Find a home","Encuentra casa")}<br/>{dr?t("in Cap Cana","en Cap Cana"):t("in Spain","en España")}</h1>
+        <p>{dr?t("Compare Bonita Beach and Bonita Golf floor plans before requesting a unit for your client.","Compara los planos de Bonita Beach y Bonita Golf antes de consultar por una unidad."):t("Build a shortlist for your client. We’ll coordinate availability and visits with GILMAR through you.","Prepara una selección para tu cliente. Coordinaremos contigo la disponibilidad y las visitas con GILMAR.")}</p>
+        <button onClick={()=>show(-1)}><Play size={16} fill="currentColor"/>{t("Watch collection","Ver vídeo")}</button>
+        <a href="#client-referral" onClick={()=>setPurpose("client_referral")}>{t("Refer a client","Presentar cliente")} →</a>
+        {dr&&<small>Bonita Beach · {t("Rendering","Recreación")}</small>}
       </section>
-      <section className="gc-intro"><h2>{dr?t("Three models, two developments","Tres tipologías, dos promociones"):t("Local expertise across Spain","Experiencia local en toda España")}</h2>
-        <div><p>{dr?t("Compare the terrace layouts at Bonita Beach with the two-bedroom floor plan at Bonita Golf. Renderings illustrate the developments. Starting prices do not identify a specific unit, floor or view.","Compara las terrazas de Bonita Beach con la distribución de dos dormitorios de Bonita Golf. Las recreaciones ilustran las promociones. Los precios iniciales no corresponden a una unidad, planta o vista concreta."):t("GILMAR has advised buyers and sellers since 1983 through its network of offices in Spain. United Realty Group coordinates introductions from Florida. Start with Madrid or request a selection for another region.","Desde 1983, GILMAR asesora a compradores y vendedores a través de su red de oficinas en España. United Realty Group coordina las presentaciones desde Florida. Empieza por Madrid o solicita una selección en otra región.")}</p>
-        <button className="gc-text" onClick={()=>register(false,dr?"Cap Cana · Unit availability":"Spain · Tailored property search")}>{dr?t("Request current availability","Consultar disponibilidad"):t("Request a Spain shortlist","Solicitar selección en España")}</button></div>
-      </section>
-      <section id="spain-idx"><small>GILMAR / {market}</small><h2 id="featured-residences">{dr?t("Beach & golf residences","Residencias de playa y golf"):t("Featured homes in Madrid","Viviendas destacadas en Madrid")}</h2>
-        <div className="gc-tools"><input type="search" value={query} onChange={e=>setQuery(e.target.value)} aria-label={t("Search this collection","Buscar en esta selección")} placeholder={t("Search this collection","Buscar en esta selección")}/>
-        <button className="gc-btn" aria-pressed={only} onClick={()=>setOnly(!only)}>{only?t("Show all","Ver todas"):t("Saved","Guardadas")+" ("+saved.length+")"}</button>
-        <button className="gc-text" onClick={()=>{track("ask_desk");openMiamiDeskChat()}}>{t("Ask the Global Desk","Consultar al Global Desk")} ↗</button></div>
-        {!list.length&&<p role="status">{t("No matches. Clear your search or show all homes.","Sin resultados. Borra la búsqueda o muestra todas las viviendas.")}</p>}
-        {(dr?["Cap Cana"]:["Madrid","Ciudalcampo"]).map(group=>{
-          const items=list.filter(h=>dr||(h[2]==="Ciudalcampo")===(group==="Ciudalcampo"));
-          return items.length?<div key={group}><h3>{group}</h3><div className="gc-grid">{items.map(([id,name,area,price,en,spanish])=>
+      <form className="gc-find" id="spain-idx" role="search" onSubmit={e=>{e.preventDefault();track("search_collection");results()}}>
+        <label><Search size={20}/><input aria-label={t("Location or reference","Zona o referencia")} type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={t("Location or reference","Zona o referencia")}/></label>
+        <select aria-label={t("Home type","Tipo de vivienda")} value={type} onChange={e=>setType(e.target.value)}><option value="">{t("Home type","Tipo de vivienda")}</option>{kinds.map((k,i)=>(!dr||i===2)&&<option key={i} value={i}>{k}</option>)}</select>
+        <select aria-label={t("Max price","Precio máximo")} value={max} onChange={e=>setMax(e.target.value)}><option value="">{t("Max price","Precio máximo")} ({currency})</option>{(dr?[400000,650000,1000000,3000000]:[3500000,4000000,4500000,5000000]).map(n=><option key={n} value={n}>{money(n)}</option>)}</select>
+        <button type="button" aria-expanded={more} onClick={()=>setMore(!more)}><SlidersHorizontal size={18}/>{t("Filters","Filtros")}{(rooms||min)?" •":""}</button>
+        <button className="gc-btn">{t("Search","Buscar")}</button>
+        {more&&<div><label>{t("Minimum price","Precio mínimo")} {currency}<input type="number" min="0" value={min} onChange={e=>setMin(e.target.value)}/></label>
+        <label>{t("Bedrooms","Dormitorios")}<select value={rooms} onChange={e=>setRooms(e.target.value)}><option value="">{t("Any","Todos")}</option>{[1,2,3,4,5,6].map(n=><option value={n} key={n}>{n}+</option>)}</select></label>
+        <button type="button" onClick={reset}>{t("Reset","Restablecer")}</button></div>}
+      </form>
+      <section id="featured-residences">
+        <header><h2>{only?t("Saved homes","Viviendas guardadas"):dr?"Cap Cana":t("Madrid collection","Colección Madrid")}</h2>
+        <span role="status">{list.length} / {dr?3:6} {t("dossiers","dosieres")}</span>
+        <select aria-label={t("Sort","Ordenar")} value={sort} onChange={e=>setSort(e.target.value)}><option value="">{t("Featured","Destacadas")}</option><option value="1">{t("Price ↑","Precio ↑")}</option><option value="-1">{t("Price ↓","Precio ↓")}</option></select></header>
+        <p>{t("Selected properties only. Confirm prices and availability before sharing.","Selección de inmuebles. Confirma los precios y la disponibilidad antes de compartirlos.")} {filtered&&<button className="gc-text" onClick={reset}>{t("Clear filters","Borrar filtros")}</button>}</p>
+        {!list.length&&<p>{only?t("Save a home with the heart icon or clear filters.","Guarda una vivienda con el corazón o borra los filtros."):t("No match in these dossiers. Request a tailored search below.","Sin coincidencias en estos dosieres. Solicita una búsqueda personalizada.")}</p>}
+        <div className="gc-grid">{list.map(([id,name,area,price,en,spanish])=>
           <article key={id}>
-            {id===3 ? (
-              <header style={{aspectRatio:"1.6",display:"grid",alignContent:"center",justifyItems:"center",gap:10,background:"#172e37",color:"#fff"}}>
-                <span style={{fontSize:12,letterSpacing:"0.18em",color:"#e3c9a1"}}>CIUDALCAMPO</span>
-                <span style={{font:"normal 42px Georgia, serif"}}>750 m²</span>
-                <span>{t("Built area · Villa 395","Superficie construida · Vivienda 395")}</span>
-              </header>
-            ) : <img width="1000" height="625" loading="lazy" src={photo(id)} alt={name}/>}
-            <div>
-            <small>{area}{(dr||id===2||id===4)?t(" · Rendering"," · Recreación"):""}</small>
-            <h3>{name}</h3><strong>{dr?t("From US$","Desde US$"):"€"}{price.toLocaleString(es?"es-ES":"en-US")}</strong>
-            <p>{es?spanish:en}</p>
-            {dr&&<button className="gc-text" onClick={()=>setFocus(id)}>{t("View floor plan","Ver plano")} ↗</button>}
-            <div><button className="gc-btn" onClick={()=>register(true,name)}>{t("Refer a client","Presentar cliente")}</button>
-            <button className="gc-text" aria-pressed={saved.includes(id)} onClick={()=>setSaved(old=>old.includes(id)?old.filter(x=>x!==id):[...old,id])}>{saved.includes(id)?t("✓ Saved","✓ Guardada"):t("Save","Guardar")}</button></div>
-          </div></article>)}</div></div>:null
-        })}
-        {focus!==null&&<dialog className="gc-plan" ref={el=>{if(el&&!el.open)el.showModal()}} onCancel={()=>setFocus(null)} aria-label={t("Floor plan","Plano")}><button className="gc-btn" onClick={()=>setFocus(null)}>{t("Close","Cerrar")} ×</button><h3>{homes.find(h=>h[0]===focus)?.[1]}</h3><img src={photo(focus+3)} alt={t("Developer floor plan","Plano del promotor")}/></dialog>}
-        <p>{t("Confirm price, specifications and availability with the local team before presenting a property.","Confirma el precio, las características y la disponibilidad con el equipo local antes de presentar una vivienda.")}</p>
+          <button className="gc-photo" onClick={()=>show(id)} aria-label={name}><img loading="lazy" src={cover(id)} alt={name}/><span>{dr?t("Gallery & plan","Galería y plano"):t("View gallery","Ver galería")} ↗</span></button>
+          <button className="gc-heart" aria-label={t("Save ","Guardar ")+name} aria-pressed={saved.includes(id)} onClick={()=>setSaved(old=>old.includes(id)?old.filter(x=>x!==id):[...old,id])}><Heart size={19} fill={saved.includes(id)?"currentColor":"none"}/></button>
+          <strong>{dr?t("From ","Desde "):""}{money(price)}</strong>
+          <h3><button onClick={()=>show(id)}>{name}</button></h3>
+          <small>{area}{render(id)?t(" · Rendering"," · Recreación"):""}</small>
+          <p>{es?spanish:en}</p>
+          <button className="gc-text" onClick={()=>register(true,name)}>{t("Refer a client","Presentar cliente")} →</button>
+          </article>)}</div>
+
+        {focus!==null&&<dialog className="gc-plan" ref={el=>{if(el&&!el.open)el.showModal()}} onCancel={()=>setFocus(null)} aria-label={current?.[1]||market} onKeyDown={e=>{if(current&&(e.key==="ArrowRight"||e.key==="ArrowLeft"))setSlide((slide+gallery.length+(e.key==="ArrowRight"?1:-1))%gallery.length)}}>
+        <header><h3>{current?.[1]||market}</h3><button aria-label={t("Close","Cerrar")} onClick={()=>setFocus(null)}><X/></button></header>
+        {current?<><div><img src={gallery[slide]} alt={current[1]+" · "+(slide+1)}/>
+        <button aria-label={t("Previous","Anterior")} onClick={()=>setSlide((slide+gallery.length-1)%gallery.length)}><ChevronLeft/></button>
+        <button aria-label={t("Next","Siguiente")} onClick={()=>setSlide((slide+1)%gallery.length)}><ChevronRight/></button></div>
+        <p aria-live="polite">{slide+1} / {gallery.length} · {plan?t("Floor plan","Plano"):render(current[0])?t("Project rendering","Recreación del proyecto"):t("Property photograph","Fotografía")} {references[current[0]]&&" · Ref. "+references[current[0]]}</p>
+        <p>{es?current[5]:current[4]}</p>
+        {(current[0]===6||current[0]===8)&&<p>{t("GVA’s design near Playa Juanillo includes a planned 15,000 m² artificial lagoon beach. Views vary by unit.","El proyecto de GVA cerca de Playa Juanillo prevé una playa artificial de 15.000 m². Las vistas dependen de la unidad.")}</p>}
+        <button className="gc-btn" onClick={()=>{setFocus(null);register(true,current[1])}}>{t("Refer a client","Presentar cliente")}</button></>:<video autoPlay muted controls playsInline aria-label={t("Silent property slideshow","Presentación sin audio")} src={"/images/gilmar/"+(dr?"dr":"spain")+".mp4"}/>}
+        </dialog>}
+        <div className="gc-request"><button className="gc-btn" onClick={()=>register(false,[t("Tailored search","Búsqueda personalizada"),brief].filter(Boolean).join(" · "))}>{dr?t("Check unit availability","Consultar disponibilidad"):t("Request a wider Spain search","Ampliar búsqueda en España")} →</button>
+        <button className="gc-text" onClick={()=>{track("ask_desk");openMiamiDeskChat()}}>{t("Ask the desk","Consultar al equipo")} ↗</button></div>
       </section>
-      <section className="gc-poster gc-cross" style={{backgroundImage:"url("+(dr?madrid:photo(7))+")"}}>
-        <small>GILMAR International</small><h2>{dr?t("Explore Spain","Descubre España"):t("Dominican Republic","República Dominicana")}</h2>
-        <p>{dr?"Madrid · Ciudalcampo":t("Bonita Beach and Bonita Golf · Rendering","Bonita Beach y Bonita Golf · Recreación")}</p>
-        <a className="gc-btn light" href={(dr?base:island)+suffix}>{t("Explore properties →","Ver viviendas →")}</a>
-      </section>
+      <section className="gc-network">
+        <div><h2>{dr?t("From Florida to Cap Cana","De Florida a Cap Cana"):t("Your local team in Spain","Tu equipo local en España")}</h2>
+        <p>{dr?t("Bonita Beach emphasizes terrace living near Playa Juanillo. Bonita Golf sits at Las Iguanas. Ask for the unit number, floor, orientation and current terms before presenting either project.","Bonita Beach destaca por sus terrazas cerca de Playa Juanillo. Bonita Golf está en Las Iguanas. Solicita unidad, planta, orientación y condiciones antes de presentar el proyecto."):t("From Salamanca to the Costa del Sol, GILMAR’s local offices handle property searches and visits. Its specialist teams cover new developments, rentals and investment property.","Desde Salamanca hasta la Costa del Sol, las oficinas de GILMAR gestionan búsquedas y visitas. Sus equipos especializados cubren obra nueva, alquileres e inversión.")}</p>
+        {!dr&&<><dl>{[["1983",t("Founded","Fundación")],["40+",t("Sales teams in Spain","Equipos en España")],["29",t("Teams in Madrid","Equipos en Madrid")]].map(([v,k])=><div key={v}><dt>{v}</dt><dd>{k}</dd></div>)}</dl>
+        <a href="https://www.gilmar.es/oficinas/" target="_blank" rel="noreferrer">{t("Explore 38 regional office and specialist listings","Ver 38 entradas de oficinas y equipos especializados")} ↗</a></>}
+        <p>{t("Carlos Uzcategui, licensed in Florida since 2001, coordinates your introduction in English or Spanish through United Realty Group. We confirm the local contact and written cooperation terms with your brokerage before a handoff.","Carlos Uzcategui, con licencia en Florida desde 2001, coordina tu presentación en inglés o español a través de United Realty Group. Confirmamos con tu agencia el contacto local y las condiciones de colaboración por escrito antes de la derivación.")}</p>
+        <a href="https://wa.me/19548656622">WhatsApp · Carlos ↗</a></div>
       <section id="client-referral" className="gc-intro"><h2>{t("Present properties to your client","Presenta viviendas a tu cliente")}</h2><div>
         <p>{t("Save the homes you want to present and register your client with permission. We review the introduction and confirm your brokerage before preparing materials. Agent branding requires separate approval.","Guarda las viviendas y registra al cliente con su permiso. Revisamos la presentación y verificamos tu agencia antes de preparar el material. Tu marca requiere aprobación adicional.")}</p>
         {selected&&<p>{selected}</p>}
         <select aria-label={t("Presentation","Presentación")} value={edition} onChange={e=>setEdition(e.target.value)}><option value="">{t("Presentation preference","Preferencia de presentación")}</option><option value="Neutral">{t("Unbranded","Sin marca")}</option><option value="Agent branding requested">{t("With my brokerage branding","Con la marca de mi agencia")}</option></select>
         <button className="gc-btn" onClick={()=>register(true,selected)}>{t("Register your client","Registrar cliente")}</button></div></section>
+
+      </section>
       <section id="register-desk"><h2>{t("Work with the local team","Trabaja con el equipo local")}</h2>
         <button className="gc-text" onClick={()=>register(false)}>{t("Register as an agent","Registro de agente")}</button>
         <button className="gc-text" onClick={()=>register(true,selected)}>{t("Client referral","Registro de cliente")}</button>
@@ -124,6 +164,8 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
         </div>
       </section>
 
-      <p className="gc-legal">Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity</p>
-    </main><Footer/><MobileStickyCTA lang={lang}/></>
+      <p className="gc-legal"><a href="/privacy">{t("Privacy","Privacidad")}</a> · Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity</p>
+    </main></>
 }
+
+
