@@ -237,7 +237,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
         valueBand: form.valueBand, occupancy: form.occupancy,
         placeId: form.placeId, messagingConsent: form.messagingConsent,
         botField: "", formRenderedAt: String(renderedAt.current),
-        ...(photoFields.photoBatch ? { crmFields: { ...photoFields } } : {}),
+        crmFields: { preferredContact: form.preferredContact, ...(photoFields.photoBatch ? photoFields : {}) },
       },
       );
       trackLead("seller", { form: "seller-intake", form_location: effectiveSourcePage, page: effectiveSourcePage });

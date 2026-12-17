@@ -235,6 +235,14 @@ export function BuyerSearchPanel() {
           propertyAddress: area.trim(),
           timeline,
           message: target + " · " + price,
+          crmFields: {
+            priceRange: price,
+            preferredContact: "Email",
+            targetNeighborhoods: area.trim(),
+            propertyType: assets[asset][0],
+            purchasePurpose: goal,
+            market: world ? "International" : "South Florida",
+          },
         },
       );
     } catch {
