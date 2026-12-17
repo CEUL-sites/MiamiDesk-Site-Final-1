@@ -14,6 +14,7 @@ const homes = [
   [5,"Castellana","Salamanca",4950000,"383 m² · Four bedrooms · 12 m² terrace · Parking optional","383 m² · Cuatro dormitorios · Terraza de 12 m² · Garaje opcional"],
   [0,"Garza 7","Ciudalcampo",3500000,"Detached villa · Six bedrooms · Eight bathrooms · Garden","Chalet independiente · Seis dormitorios · Ocho baños · Jardín"],
   [2,"León 394","Ciudalcampo",4100000,"Four bedrooms and an office · 3,020 m² plot","Cuatro dormitorios y despacho · Parcela de 3.020 m²"],
+  [3,"León 395","Ciudalcampo",4500000,"Dossier reference · Four bedrooms and an office · 2,945 m² plot","Referencia de dosier · Cuatro dormitorios y despacho · Parcela de 2.945 m²"],
   [4,"León 396","Ciudalcampo",3900000,"Four bedrooms and an office · 2,628 m² plot","Cuatro dormitorios y despacho · Parcela de 2.628 m²"],
   [6,"Bonita Beach · 84 m²","Cap Cana",370000,"One principal bedroom plus service room · 67 m² inside and 17 m² terrace","Un dormitorio principal y cuarto de servicio · 67 m² interiores y 17 m² de terraza"],
   [7,"Bonita Golf · Type A","Las Iguanas",625000,"Two principal bedrooms · 134 m² total","Dos dormitorios principales · 134 m² totales"],
@@ -83,7 +84,15 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
         {(dr?["Cap Cana"]:["Madrid","Ciudalcampo"]).map(group=>{
           const items=list.filter(h=>dr||(h[2]==="Ciudalcampo")===(group==="Ciudalcampo"));
           return items.length?<div key={group}><h3>{group}</h3><div className="gc-grid">{items.map(([id,name,area,price,en,spanish])=>
-          <article key={id}><img width="1000" height="625" loading="lazy" src={photo(id)} alt={name}/><div>
+          <article key={id}>
+            {id===3 ? (
+              <header style={{aspectRatio:"1.6",display:"grid",alignContent:"center",justifyItems:"center",gap:10,background:"#172e37",color:"#fff"}}>
+                <span style={{fontSize:12,letterSpacing:"0.18em",color:"#e3c9a1"}}>CIUDALCAMPO</span>
+                <span style={{font:"normal 42px Georgia, serif"}}>750 m²</span>
+                <span>{t("Built area · Villa 395","Superficie construida · Vivienda 395")}</span>
+              </header>
+            ) : <img width="1000" height="625" loading="lazy" src={photo(id)} alt={name}/>}
+            <div>
             <small>{area}{(dr||id===2||id===4)?t(" · Rendering"," · Recreación"):""}</small>
             <h3>{name}</h3><strong>{dr?t("From US$","Desde US$"):"€"}{price.toLocaleString(es?"es-ES":"en-US")}</strong>
             <p>{es?spanish:en}</p>
