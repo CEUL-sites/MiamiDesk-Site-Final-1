@@ -89,9 +89,12 @@ const SUBTYPE_LABEL: Record<string, ClosedSale["propertyType"]> = {
 /** Title-cases an MLS subdivision name ("BRICKELL KEY TWO" -> "Brickell Key Two"). */
 export function neighborhoodName(value: unknown, city: string): string {
   // MLS records sometimes list two names ("Isles At Weston,Isles Of Weston") or end in "-".
-  const raw = typeof value === "string"
-    ? value.split(",")[0].replace(/\s+/g, " ").replace(/[\s\-–.,;:#]+$/, "").trim()
-    : "";
+  // Prefer a community name over a plat label ("Sector 5 Parcel 23,Laguna Springs" -> "Laguna Springs").
+  const names = typeof value === "string"
+    ? value.split(",").map((part) => part.replace(/\s+/g, " ").replace(/[\s\-–.,;:#]+$/, "").trim()).filter(Boolean)
+    : [];
+  const platLabel = /^(sectors?|bldg|building|parcels?|plat|add(ition)?|replat|sec(tion)?|tract|unit|phase)\b|\bplat\b/i;
+  const raw = names.find((name) => !platLabel.test(name)) ?? names[0] ?? "";
   if (!raw || raw.length > 48 || /\d{3,}/.test(raw)) return "";
   if (raw.toLowerCase() === city.toLowerCase()) return "";
   if (/^(none|n\/a|na|not applicable|no subdivision|unknown)$/i.test(raw)) return "";

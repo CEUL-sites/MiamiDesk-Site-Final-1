@@ -107,12 +107,13 @@ assert.equal(tickerTitle(month, "month"), "Sold · December 2026");
 assert.equal(tickerTitle(month, "month", "es"), "Vendidas · diciembre de 2026");
 assert.equal(tickerTitle({ from: "2026-12-04", to: "2027-01-02" }, "month"), "Recently Sold", "a window that is not month-to-date never claims a month");
 assert.equal(tickerTitle(window, "week"), "Closed This Week");
-assert.match(ownershipDisclosure("en"), /not listings or sales of Carlos Uzcategui or United Realty Group/);
-assert.match(ownershipDisclosure("es"), /No son listados ni ventas de Carlos Uzcategui ni de United Realty Group/);
+assert.match(ownershipDisclosure("en"), /does not mean Carlos Uzcategui listed or sold/);
+assert.doesNotMatch(ownershipDisclosure("en"), /United Realty Group/, "URG agents' sales can appear, so the band never says none are URG's");
+assert.match(ownershipDisclosure("es"), /no significa que Carlos Uzcategui haya listado o vendido/);
 
 const monthHtml = renderToStaticMarkup(createElement(ClosedSalesTickerView, { sales: sixSales, period: month, mode: "month" }));
 assert.match(monthHtml, /Sold · December 2026/);
-assert.match(monthHtml, /not listings or sales of Carlos Uzcategui/, "the band says these are not Carlos's sales");
+assert.match(monthHtml, /does not mean Carlos Uzcategui listed or sold/, "the band says these are not Carlos's sales");
 assert.match(monthHtml, /for the period Dec 1, 2026 through Dec 18, 2026/, "source notice prints the month-to-date window");
 const esHtml = renderToStaticMarkup(createElement(ClosedSalesTickerView, { sales: sixSales, period: month, mode: "month", lang: "es" }));
 assert.match(esHtml, /Vendidas · diciembre de 2026/);
@@ -137,6 +138,8 @@ assert.equal(neighborhoodName("BRICKELL KEY TWO", "Miami"), "Brickell Key Two");
 assert.equal(neighborhoodName("WESTON", "Weston"), "", "a subdivision equal to the city adds nothing");
 assert.equal(neighborhoodName("N/A", "Miami"), "");
 assert.equal(neighborhoodName("ISLES AT WESTON,ISLES OF WESTON", "Weston"), "Isles At Weston", "only the first of several names");
+assert.equal(neighborhoodName("Sector 5 Parcel 23,Laguna Springs", "Weston"), "Laguna Springs", "a community name beats a plat label");
+assert.equal(neighborhoodName("Sector 6", "Weston"), "Sector 6", "a plat label alone is still shown");
 assert.equal(neighborhoodName("SECTOR 5 -", "Weston"), "Sector 5", "trailing punctuation is trimmed");
 assert.equal(neighborhoodName("12345 SW 1 ST", "Miami"), "", "anything that looks like a street address is dropped");
 const cityRaw = [
@@ -156,7 +159,7 @@ assert.equal(periodLabel({ from: "2026-12-04", to: "2027-01-02" }), "the last 30
 const cityHtml = renderToStaticMarkup(createElement(CityClosedSalesView, { sales: citySales, window: month, place: "Weston" }));
 assert.match(cityHtml, /What homes sold for in Weston, December 2026/);
 assert.match(cityHtml, /Listing: Example Realty/, "every sale names its listing brokerage");
-assert.match(cityHtml, /not listings or sales of Carlos Uzcategui/, "ownership disclosure is printed");
+assert.match(cityHtml, /does not mean Carlos Uzcategui listed or sold/, "ownership disclosure is printed");
 assert.match(cityHtml, /Southeast Florida MLS \(SEFMLS\)/, "source-and-period notice is printed");
 assert.match(cityHtml, /href="#contact"[^>]*>Request a private valuation/, "the panel ends in a valuation request");
 assert.doesNotMatch(cityHtml, /median|average/i, "no market statistic is derived from the IDX sample");

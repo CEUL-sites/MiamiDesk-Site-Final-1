@@ -114,11 +114,14 @@ export function tickerTitle(
   return es ? "Vendidas recientemente" : "Recently Sold";
 }
 
-/** Plain statement that these are other brokerages' sales, not Carlos's. */
+/**
+ * Plain statement that these are MLS-wide sales, not Carlos's own. It does not
+ * say "not United Realty Group": URG agents' closings can appear in the feed.
+ */
 export function ownershipDisclosure(lang: TickerLang = "en"): string {
   return lang === "es"
-    ? "Ventas cerradas de otras corredurías, mostradas como información de mercado. No son listados ni ventas de Carlos Uzcategui ni de United Realty Group."
-    : "Closed sales by other brokerages, shown as market information. These are not listings or sales of Carlos Uzcategui or United Realty Group.";
+    ? "Ventas cerradas de corredurías de todo el MLS, mostradas como información de mercado. Su inclusión no significa que Carlos Uzcategui haya listado o vendido la propiedad."
+    : "Closed sales by brokerages across the MLS, shown as market information. Inclusion does not mean Carlos Uzcategui listed or sold the property.";
 }
 
 /** Scroll duration scales with the item count so reading speed stays steady. */
