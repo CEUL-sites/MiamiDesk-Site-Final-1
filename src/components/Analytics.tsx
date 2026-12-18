@@ -24,19 +24,19 @@ function handleGlobalClick(e: MouseEvent) {
 
   // Legacy names stay (existing GTM triggers); the spec names are additive.
   if (href.includes("wa.me/1954")) {
-    pushEvent("whatsapp_click_us", { destination: href });
-    pushEvent("contact_whatsapp", { line: "us", destination: href, form_location, ...routeCtx });
-    pushEvent("whatsapp_click", { region: "us", destination: href, form_location, ...routeCtx });
+    pushEvent("whatsapp_click_us", { destination: href.split(/[?#]/)[0] });
+    pushEvent("contact_whatsapp", { line: "us", destination: href.split(/[?#]/)[0], form_location, ...routeCtx });
+    pushEvent("whatsapp_click", { region: "us", destination: href.split(/[?#]/)[0], form_location, ...routeCtx });
   } else if (href.includes("wa.me/346") || href.includes("wa.me/34")) {
-    pushEvent("whatsapp_click_madrid", { destination: href });
-    pushEvent("contact_whatsapp", { line: "es", destination: href, form_location, ...routeCtx });
-    pushEvent("whatsapp_click", { region: "es", destination: href, form_location, ...routeCtx });
+    pushEvent("whatsapp_click_madrid", { destination: href.split(/[?#]/)[0] });
+    pushEvent("contact_whatsapp", { line: "es", destination: href.split(/[?#]/)[0], form_location, ...routeCtx });
+    pushEvent("whatsapp_click", { region: "es", destination: href.split(/[?#]/)[0], form_location, ...routeCtx });
   }
 
   if (href.startsWith("tel:")) {
     const region = href.startsWith("tel:+34") ? "es" : "us";
-    pushEvent("contact_call", { destination: href, form_location, ...routeCtx });
-    pushEvent("phone_click", { region, destination: href, form_location, ...routeCtx });
+    pushEvent("contact_call", { destination: href.split(/[?#]/)[0], form_location, ...routeCtx });
+    pushEvent("phone_click", { region, destination: href.split(/[?#]/)[0], form_location, ...routeCtx });
   }
 
   if (href.startsWith("mailto:")) {
@@ -49,11 +49,11 @@ function handleGlobalClick(e: MouseEvent) {
   // /contact form (there is no external scheduler).
   if (/^(https:\/\/homesprofessional\.com)?\/contact(?:[?#]|$)/.test(href)) {
     const cta_text = (target.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 100);
-    pushEvent("booking_click", { destination: href, cta_text, form_location, ...routeCtx });
+    pushEvent("booking_click", { destination: href.split(/[?#]/)[0], cta_text, form_location, ...routeCtx });
   }
 
   if (target.hasAttribute("download")) {
-    const url = target.getAttribute("href") ?? "";
+    const url = (target.getAttribute("href") ?? "").split(/[?#]/)[0];
     const filename = url.split("/").pop() ?? url;
     pushEvent("lead_magnet_download", { file: filename, url });
     pushEvent("download_guide", { guide: filename, form_location, ...routeCtx });
