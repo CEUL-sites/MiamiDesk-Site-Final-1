@@ -513,7 +513,7 @@ export function SellerSellingSystem() {
 
             <div className="mt-5 border-t border-white/10 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
               <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/60">
-                Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity
+                Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity
               </span>
               <a
                 href="#contact"

@@ -35,10 +35,10 @@ Como referencia general de contexto, los reportes de octubre de 2026 de **Miami 
 
 ## Revisión confidencial en español e inglés
 
-Antes de decidir si vender ahora o preparar la propiedad para los próximos meses, puede solicitar un [análisis confidencial del valor de su vivienda](/home-value) o revisar nuestro enfoque para vendedores en [Miami y Sur de Florida en español](/es/vender). Carlos Uzcategui (`Florida Licensed Realtor® SL705771`, con 25 años de experiencia desde 2001 junto a United Realty Group y sus 3,500+ agentes en 19 ubicaciones en Florida) prepara cada revisión de forma personalizada y sin obligación de firmar un contrato de listado.
+Antes de decidir si vender ahora o preparar la propiedad para los próximos meses, puede solicitar un [análisis confidencial del valor de su vivienda](/home-value) o revisar nuestro enfoque para vendedores en [Miami y Sur de Florida en español](/es/vender). Carlos Uzcategui (`Florida licensed real estate sales associate SL705771`, con 25 años de experiencia desde 2001 junto a United Realty Group y sus 3,500+ agentes en 19 ubicaciones en Florida) prepara cada revisión de forma personalizada y sin obligación de firmar un contrato de listado.
 
 ---
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 *Un análisis comparativo de mercado es una estimación profesional de rango de precio basada en datos del MLS y no constituye una tasación formal ni garantía de precio o plazo de venta.*

@@ -540,11 +540,11 @@ function distributionVariants(m) {
 
 function bioVariants() {
   return [
-    'Carlos Uzcategui has been a Florida Licensed Realtor®, SL705771, since 2001 — 25 years in this market — working through United Realty Group. He is a Certified Luxury Home Marketing Specialist and a Certified Seller Representative, and works in English and Spanish with owners and buyers connected to Spain and LATAM.',
-    'Carlos Uzcategui is a Florida Licensed Realtor®, SL705771, licensed since 2001 and affiliated with United Realty Group. The relevant background here is 25 years of South Florida transactions, Certified Luxury Home Marketing Specialist and Certified Seller Representative credentials, and bilingual English-Spanish representation for cross-border owners and buyers.',
-    'Florida Licensed Realtor® SL705771, licensed since 2001, affiliated with United Realty Group, Certified Luxury Home Marketing Specialist and Certified Seller Representative. Carlos Uzcategui works in English and Spanish across South Florida with established Spain and LATAM referral channels, and has 25 years in this market.',
-    'Carlos Uzcategui works South Florida as a Florida Licensed Realtor®, SL705771, licensed since 2001 and affiliated with United Realty Group. Beyond the 25 years and the Certified Luxury Home Marketing Specialist and Certified Seller Representative credentials, the practical difference is a bilingual process that treats international buyers, including those in Spain and Latin America, as a channel rather than an afterthought.',
-    'A Florida Licensed Realtor® since 2001 under license SL705771, Carlos Uzcategui practices through United Realty Group and holds the Certified Luxury Home Marketing Specialist and Certified Seller Representative designations. What 25 years in this market buys an owner is not marketing volume but a sequence: position, prepare, launch, activate, negotiate.'
+    'Carlos Uzcategui has been a Florida licensed real estate sales associate, SL705771, since 2001 — 25 years in this market — working through United Realty Group. He is a Certified Luxury Home Marketing Specialist and a Certified Seller Representative, and works in English and Spanish with owners and buyers connected to Spain and LATAM.',
+    'Carlos Uzcategui is a Florida licensed real estate sales associate, SL705771, licensed since 2001 and affiliated with United Realty Group. The relevant background here is 25 years of South Florida transactions, Certified Luxury Home Marketing Specialist and Certified Seller Representative credentials, and bilingual English-Spanish representation for cross-border owners and buyers.',
+    'Florida licensed real estate sales associate SL705771, licensed since 2001, affiliated with United Realty Group, Certified Luxury Home Marketing Specialist and Certified Seller Representative. Carlos Uzcategui works in English and Spanish across South Florida with established Spain and LATAM referral channels, and has 25 years in this market.',
+    'Carlos Uzcategui works South Florida as a Florida licensed real estate sales associate, SL705771, licensed since 2001 and affiliated with United Realty Group. Beyond the 25 years and the Certified Luxury Home Marketing Specialist and Certified Seller Representative credentials, the practical difference is a bilingual process that treats international buyers, including those in Spain and Latin America, as a channel rather than an afterthought.',
+    'A Florida licensed real estate sales associate since 2001 under license SL705771, Carlos Uzcategui practices through United Realty Group and holds the Certified Luxury Home Marketing Specialist and Certified Seller Representative designations. What 25 years in this market buys an owner is not marketing volume but a sequence: position, prepare, launch, activate, negotiate.'
   ];
 }
 
@@ -761,7 +761,7 @@ ${faq}
 
 ${cycle(sourceNoteVariants(), m + a)}
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 Information is for general informational purposes only and does not constitute legal, tax, financial, insurance, or investment advice. Market data and association information are deemed reliable but not guaranteed and are subject to change without notice.
 `;
@@ -803,7 +803,7 @@ function assertSeoTitle(seoTitle) {
 
 function assertQuality(content, meta) {
   const required = [
-    'Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.',
+    'Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.',
     'Source basis:',
     'Request a'
   ];

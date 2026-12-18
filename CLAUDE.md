@@ -372,9 +372,15 @@ is the enforcing agent; these are its hard rules.
    license number appears exactly as `SL705771`, and `Realtor®` never as
    `Realtor(R)`.
 7. **Compliance footer on every public page**, exactly:
-   `Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.`
-   (The `Footer` component injects it — journal bodies don't need to repeat it,
+   `Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.`
+   followed by the NAR notice `REALTORS® are members of the National Association of REALTORS®.`
+   (Approved by Carlos 2026-12-11; it replaced the older "Florida Licensed Realtor® SL705771 · …" line.
+   The `Footer` component injects both — journal bodies don't need to repeat them,
    but any footer-like line in a body must match this form exactly.)
+   NAR trademark rule: REALTOR® is a membership mark, so never put a descriptive word
+   in front of it ("Florida licensed REALTOR®", "top REALTOR®"). Describe the licence
+   as "Florida licensed real estate sales associate SL705771". Do not repeat the
+   "more than double the next-largest association" / "2×" comparison in public copy.
 8. No third-party Spanish agency names in public copy without a signed
    cooperation agreement on file.
 9. Every statistic carries a source citation **as displayed**.

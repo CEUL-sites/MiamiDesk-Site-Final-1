@@ -18,7 +18,7 @@ const LISTINGS_FAQS = [
   },
   {
     q: "Can Carlos arrange private showings for any listing shown here?",
-    a: "Yes. As a Florida Licensed Realtor® (SL705771) with United Realty Group, Carlos coordinates private showings, comparable sales underwriting, and contract representation across all participating MLS brokerages.",
+    a: "Yes. As a Florida licensed real estate sales associate (SL705771) with United Realty Group, Carlos coordinates private showings, comparable sales underwriting, and contract representation across all participating MLS brokerages.",
   },
   {
     q: "How do I evaluate pre-construction developments alongside resale homes?",
@@ -192,7 +192,7 @@ export default function ListingsPage() {
             </a>
           </div>
           <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-            Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity
+            Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity
           </p>
         </section>
 

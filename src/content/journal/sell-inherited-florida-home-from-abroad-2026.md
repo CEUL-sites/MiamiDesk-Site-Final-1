@@ -90,7 +90,7 @@ Features describe a property. Distribution determines its price. Listing on the 
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed Realtor® since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
 
 Our team works in English and Spanish and regularly works with owners who live in Spain and Latin America. For an inherited home, we coordinate the valuation, the property's upkeep and showings in Florida, and the document requests from the title company, while the family's Florida attorney and U.S. tax professional handle the probate and the tax filings. We say plainly which question belongs to whom.
 
@@ -108,6 +108,6 @@ Sources: [Florida Statutes, section 734.102 (2025)](https://www.flsenate.gov/Law
 
 How this article was made: our AI research team gathers the day's market data and drafts the analysis, every statistic is traced to a primary source listed above, and Carlos Uzcategui reviews and approves each post before it is published. Questions or corrections: contact@carlosre.com.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 Information is for general informational purposes only and does not constitute legal, tax or financial advice. Probate routes, FIRPTA withholding and tax treatment depend on the facts of each estate; heirs should consult a Florida probate attorney and a U.S. tax professional. No sale outcome, price or timeline is guaranteed.

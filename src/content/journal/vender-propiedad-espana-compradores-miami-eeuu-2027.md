@@ -80,4 +80,4 @@ Fuentes: BOE (`Ley Orgánica 1/2025`, `Orden HAC/623/2026`) · Colegio de Regist
 
 Contenido informativo; no constituye asesoría legal, fiscal, notarial ni migratoria. Consulte con abogados y asesores fiscales en España y un CPA en EE. UU.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

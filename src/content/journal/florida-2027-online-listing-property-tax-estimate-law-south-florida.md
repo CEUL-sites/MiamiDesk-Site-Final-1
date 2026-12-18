@@ -108,4 +108,4 @@ Sources: Florida Statutes § 689.261 & HB 7031E (effective Feb 1, 2027) · Prope
 
 Information is for general informational purposes only and does not constitute legal, tax, or appraisal advice. Consult the local County Property Appraiser, a Florida real estate attorney, or a CPA regarding exact property tax assessments and homestead eligibility.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

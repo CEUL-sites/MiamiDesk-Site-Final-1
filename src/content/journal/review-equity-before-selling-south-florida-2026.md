@@ -59,10 +59,10 @@ When an eligible listing enters the Miami and South Florida REALTORS® MLS, it e
 
 ## Your Next Step
 
-If you are within a year of a possible sale, the smartest first move is accurate preparation, not an immediate listing agreement. Request a [Private Seller Strategy Review](/sell) with Carlos Uzcategui — Florida Licensed Realtor® `SL705771`, licensed since 2001, 25 years in South Florida, Certified Luxury Home Marketing Specialist, Certified Seller Representative, United Realty Group. Every review is confidential, bilingual in English and Spanish, and carries no obligation.
+If you are within a year of a possible sale, the smartest first move is accurate preparation, not an immediate listing agreement. Request a [Private Seller Strategy Review](/sell) with Carlos Uzcategui — Florida licensed real estate sales associate `SL705771`, licensed since 2001, 25 years in South Florida, Certified Luxury Home Marketing Specialist, Certified Seller Representative, United Realty Group. Every review is confidential, bilingual in English and Spanish, and carries no obligation.
 
 ## Source and Compliance Notes
 
 Net sheet figures are illustrative models, not a guarantee of proceeds, price, or timeline; actual costs vary by property, lender payoff, and negotiated terms. Market data referenced is sourced from the Miami and South Florida REALTORS® MLS and is deemed reliable but not guaranteed. This article is general information, not legal, tax, or financial advice.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

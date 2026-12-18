@@ -87,4 +87,4 @@ Sources: MIAMI REALTORS® and RWorld October 2026 Tri-County Market Reports (rel
 
 Information is for general informational purposes only and does not constitute legal, tax, insurance, or financial advice. Monthly MLS median sale prices reflect closed transaction mix and are distinct from constant-quality repeat-sales indices.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

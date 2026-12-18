@@ -108,16 +108,16 @@ export default function ContactPage() {
     <>
       <Helmet>
         <title>Contact Carlos Uzcategui | Private Real Estate Consultation</title>
-        <meta name="description" content="Discuss selling, buying, a professional referral or an international partnership with Carlos Uzcategui, Florida licensed REALTOR® SL705771." />
+        <meta name="description" content="Discuss selling, buying, a professional referral or an international partnership with Carlos Uzcategui, REALTOR®, Florida licensed real estate sales associate SL705771." />
         <link rel="canonical" href="https://homesprofessional.com/contact" />
         <meta property="og:title" content="Contact Carlos Uzcategui | Private Real Estate Consultation" />
-        <meta property="og:description" content="Discuss selling, buying, a professional referral or an international partnership with Carlos Uzcategui, Florida licensed REALTOR® SL705771." />
+        <meta property="og:description" content="Discuss selling, buying, a professional referral or an international partnership with Carlos Uzcategui, REALTOR®, Florida licensed real estate sales associate SL705771." />
         <meta property="og:url" content="https://homesprofessional.com/contact" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Contact Carlos Uzcategui | Private Real Estate Consultation" />
-        <meta name="twitter:description" content="Discuss your real estate objectives privately with Carlos Uzcategui, Florida licensed REALTOR® SL705771." />
+        <meta name="twitter:description" content="Discuss your real estate objectives privately with Carlos Uzcategui, REALTOR®, Florida licensed real estate sales associate SL705771." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
       </Helmet>
       <JsonLd id="contact-contactpage" data={{

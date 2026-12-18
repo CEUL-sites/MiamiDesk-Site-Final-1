@@ -1,4 +1,4 @@
-import { CONTACT, NAVIGATION, PUBLIC_COMPLIANCE, isSpainMarketRoute, isSpanishLangRoute } from "../constants";
+import { CONTACT, NAR_MEMBERSHIP_NOTICE, NAVIGATION, PUBLIC_COMPLIANCE, isSpainMarketRoute, isSpanishLangRoute } from "../constants";
 import { useLocation } from "react-router-dom";
 import { AuroraBackground } from "./AuroraBackground";
 
@@ -108,8 +108,8 @@ const COPY = {
     ] as FooterLink[],
   },
   // TODO: native Madrid editor review — every Spanish string in this block.
-  // PUBLIC_COMPLIANCE is deliberately not translated: rule 7 mandates the exact
-  // English line on every public page, Spanish routes included.
+  // PUBLIC_COMPLIANCE and NAR_MEMBERSHIP_NOTICE are deliberately not translated:
+  // rule 7 mandates the exact English lines on every public page, Spanish routes included.
   es: {
     trustYears: "25 años de asesoría inmobiliaria con licencia en Florida",
     trustAssociation: "MIAMI & SOUTH FLORIDA REALTORS® · 93.000 MIEMBROS DE LA ASOCIACIÓN",
@@ -383,6 +383,7 @@ export function Footer() {
         <div className="mx-auto max-w-7xl space-y-4 md:space-y-6">
           <div className="max-w-5xl space-y-2.5 font-sans text-xs font-light leading-relaxed text-white/70 md:space-y-3 md:leading-loose" data-nosnippet>
             <p className="font-semibold text-white/90">{PUBLIC_COMPLIANCE}</p>
+            <p className="text-white/80">{NAR_MEMBERSHIP_NOTICE}</p>
             <details><summary className="cursor-pointer py-3 text-white/90">{es ? "Información legal y fuentes" : "Disclosures and sources"}</summary>
               <p>{t.bio} {t.membership}</p>
             <p>{t.disclaimerAffiliation}</p>

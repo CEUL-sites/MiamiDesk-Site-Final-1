@@ -34,7 +34,7 @@ Advertising broadcasts. A professional network *routes* — it puts a listing in
 
 ## The Network: the World's Largest Local REALTOR® Association
 
-When a property is listed with Carlos Uzcategui, it is positioned through the distribution infrastructure of the **Miami and South Florida REALTORS®** — the **world's largest local REALTOR® association** (per its April 2026 merger announcement), with roughly **93,000 members**. To put that scale in context, that is more than double the next-largest local association in the United States, larger than 47 state associations, and about a third larger than the next largest in the world.
+When a property is listed with Carlos Uzcategui, it is positioned through the distribution infrastructure of the **Miami and South Florida REALTORS®** — the **world's largest local REALTOR® association** (per its April 2026 merger announcement), with roughly **93,000 members**.
 
 That network carries a listing far beyond any single portal:
 
@@ -66,7 +66,7 @@ For the seller, the benefit is one relationship instead of many: a single point 
 
 ## Twenty-Five Years Turning Reach Into Results
 
-Reach opens the door; experience closes it. Carlos Uzcategui has been a Florida Licensed Realtor® since 2001 — **25 years** in South Florida real estate — holds the **Certified Luxury Home Marketing Specialist** designation, works in English and Spanish, and is affiliated with United Realty Group. At the top of the market, the offers that a strong network produces still have to be positioned, defended, and improved: financing, contingencies, deposit, timeline, and post-closing terms all move real money after the first number arrives. That is the work of a seasoned professional, not a portal.
+Reach opens the door; experience closes it. Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001 — **25 years** in South Florida real estate — holds the **Certified Luxury Home Marketing Specialist** designation, works in English and Spanish, and is affiliated with United Realty Group. At the top of the market, the offers that a strong network produces still have to be positioned, defended, and improved: financing, contingencies, deposit, timeline, and post-closing terms all move real money after the first number arrives. That is the work of a seasoned professional, not a portal.
 
 ## One Desk. A Worldwide Network.
 
@@ -76,4 +76,4 @@ If you own a luxury residence or an investment property — in South Florida, in
 
 Network figures reflect the Miami and South Florida REALTORS® organization following the MIAMI REALTORS® / RWorld merger (announced April 20, 2026): approximately 93,000 members, 200+ global portals in 19 languages, 437+ international cooperation agreements across 75+ countries, 260+ U.S. MLSs via the RPR National Exchange, and 11 MLS data exchanges. United Realty Group figures (3,500+ agents; 19 Florida office locations) per urgfl.com. These figures describe network reach and are deemed reliable but not guaranteed. Access to a network does not guarantee any sale price, buyer, or timeline. This article is general information, not legal, tax, financial, or investment advice.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

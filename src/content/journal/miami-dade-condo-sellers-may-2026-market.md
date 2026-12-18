@@ -52,10 +52,10 @@ When a condo is listed with Carlos Uzcategui, it is positioned through the **Mia
 
 If you own a Miami-Dade condo and are weighing a sale, do not start with a list price — start with strategy. Request a [Private Seller Strategy Review](/sell) to position pricing, presentation, and distribution before the listing goes public. You can also [see what your unit could realistically sell for](/home-value) against current MLS data, or [request a review directly](/contact).
 
-For the broader thesis on why exposure decides price, read [Listing a Home Online vs. Activating the Market](/journal/listing-online-vs-activating-the-market-south-florida-2026). Carlos Uzcategui has been a Florida Licensed Realtor® since 2001, with 25 years of South Florida experience, the Certified Luxury Home Marketing Specialist designation, and United Realty Group.
+For the broader thesis on why exposure decides price, read [Listing a Home Online vs. Activating the Market](/journal/listing-online-vs-activating-the-market-south-florida-2026). Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, with 25 years of South Florida experience, the Certified Luxury Home Marketing Specialist designation, and United Realty Group.
 
 ## Source and Compliance Notes
 
 Data source: Florida REALTORS® and MIAMI REALTORS® Monthly Market Summary, Miami-Dade County Townhouses and Condos, May 2026, released June 16, 2026. Statistics reflect closed condo and townhouse transactions reported through Florida's multiple listing services. Median and average prices reflect the mix of units sold in the period and are not a measure of individual-unit appreciation. "Buyer's market" refers to the conventional months-of-supply threshold and is not a prediction of any specific outcome. Data is deemed reliable but not guaranteed and is subject to change. This article is general market information, not legal, tax, financial, or investment advice.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

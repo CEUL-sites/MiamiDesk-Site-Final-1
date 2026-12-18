@@ -94,4 +94,4 @@ Sources: [FHFA 2027 Conforming Loan Limit Values Announcement](https://www.fhfa.
 
 Information is for general informational purposes only and does not constitute mortgage underwriting, tax, or legal advice. Loan limits, underwriting overlays, and program eligibility depend on lender guidelines and borrower qualification; consult a licensed mortgage loan officer, CPA, or Florida real estate attorney before executing a contract.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

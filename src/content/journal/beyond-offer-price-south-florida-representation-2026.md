@@ -145,6 +145,6 @@ Email: contact@carlosre.com
 
 Tax references: Internal Revenue Service, Topic No. 701 and Publication 523 for sale-of-home rules; IRS like-kind exchange guidance and Form 8824 instructions for Section 1031 exchanges; Florida Department of Revenue guidance for Homestead Exemption, Save Our Homes, and portability. Association figures are based on the April 20, 2026 MIAMI REALTORS® and RWorld merger announcement. United Realty Group figures reflect verified brokerage information maintained in the HomesProfessional source library.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 Information is for general informational purposes only and does not constitute legal, tax, accounting, financial, insurance, or investment advice. Eligibility, deadlines, and individual circumstances vary. Consult qualified professionals before making decisions. Brokerage affiliation, professional networks, distribution, and marketing do not guarantee a sale, price, timing, tax result, or other outcome.

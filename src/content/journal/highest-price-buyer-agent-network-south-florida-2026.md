@@ -90,10 +90,10 @@ The objective is direct: to put your property in front of the agent who represen
 
 If you are weighing a sale in Miami-Dade, Broward, or Palm Beach, start with a [Private Seller Strategy Review](/sell) — a confidential conversation about positioning, pricing, distribution, and negotiation *before* your listing becomes public and the first impression is set. You can also see where your property sits in today's market with a [confidential home value review](/home-value), or [request a strategy review directly](/contact). Owners with international or cross-border buyer profiles can review the [Global Desk](/global-desk).
 
-Carlos Uzcategui has been a Florida Licensed Realtor® since 2001 — 25 years of South Florida experience — holds the Certified Luxury Home Marketing Specialist (CLHMS) designation, and works through United Realty Group. He reviews every seller request personally.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001 — 25 years of South Florida experience — holds the Certified Luxury Home Marketing Specialist (CLHMS) designation, and works through United Realty Group. He reviews every seller request personally.
 
 ## Source and Compliance Notes
 
 Distribution figures reflect Miami and South Florida REALTORS® association infrastructure and United Realty Group scale (urgfl.com), including United Realty Group's 3,500+ agents across 19 Florida office locations. Market data referenced site-wide is sourced from the Miami and South Florida REALTORS® MLS and is deemed reliable but not guaranteed. This article is general market information, not legal, tax, financial, or investment advice; consult a qualified professional regarding tax matters such as capital gains, 1031 exchanges, or homestead portability. No specific sale price, buyer, or timeline is promised; individual outcomes vary by property, condition, pricing, market conditions, and buyer qualification.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
