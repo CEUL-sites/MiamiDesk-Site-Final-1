@@ -264,7 +264,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'fort-lauderdale-home-valuation-cma-net-proceeds-2026-2027': [
     {
       q: 'What are Fort Lauderdale single-family and condo median prices entering 2027?',
-      a: 'In MIAMI REALTORS® Q2 2026 official city reports, Fort Lauderdale single-family homes posted a $762,500 median sale price (+13.8% YoY) and $1,684,815 average across 6.3 months of supply and 56 median days to contract, while condominiums posted a $483,263 median (+5.9% YoY) and $740,388 average across 10.4 months of supply and 85 median days.',
+      a: 'In MIAMI REALTORS® Q3 2026 official city reports, Fort Lauderdale single-family homes posted a $720,000 median sale price (+2.9% YoY) and $1,391,841 average across 6.0 months of supply and 50 median days to contract, while condominiums posted a $500,000 median (+23.5% YoY) and $754,746 average across 10.5 months of supply and 102 median days.',
     },
     {
       q: 'How does the FHFA Q3 2026 Fort Lauderdale index differ from MLS median prices?',
@@ -272,7 +272,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'What closing costs do Fort Lauderdale sellers pay in Broward County?',
-      a: "Broward County sellers typically pay Florida deed documentary stamps at $0.70 per $100 of sale price ($5,337.50 on a $762,500 sale), prorated property taxes through the closing date, HOA or condo estoppel fees, mortgage payoff release costs, and negotiated brokerage compensation. By Broward County custom, the buyer generally pays for the owner's title insurance policy unless negotiated otherwise in the FR/BAR contract.",
+      a: "Broward County sellers typically pay Florida deed documentary stamps at $0.70 per $100 of sale price ($5,040 on a $720,000 sale), prorated property taxes through the closing date, HOA or condo estoppel fees, mortgage payoff release costs, and negotiated brokerage compensation. By Broward County custom, the buyer generally pays for the owner's title insurance policy unless negotiated otherwise in the FR/BAR contract.",
     },
     {
       q: 'Which 2026–2027 Florida rules affect Fort Lauderdale home valuations and buyer budgets?',

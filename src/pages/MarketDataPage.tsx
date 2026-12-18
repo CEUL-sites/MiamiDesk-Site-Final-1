@@ -55,8 +55,10 @@ function marketCondition(supply: number | null): {
   bg: string;
 } {
   if (supply === null) return { label: "—", color: "text-gray-500", bg: "bg-gray-100" };
-  if (supply < 3) return { label: "Seller's Market", color: "text-emerald-700", bg: "bg-emerald-50" };
-  if (supply <= 6) return { label: "Balanced", color: "text-amber-700", bg: "bg-amber-50" };
+  // MIAMI REALTORS® classification used in its monthly releases: under 6 months
+  // of supply is a seller's market, 6 to 9 months balanced, over 9 a buyer's market.
+  if (supply < 6) return { label: "Seller's Market", color: "text-emerald-700", bg: "bg-emerald-50" };
+  if (supply <= 9) return { label: "Balanced", color: "text-amber-700", bg: "bg-amber-50" };
   return { label: "Buyer's Market", color: "text-blue-700", bg: "bg-blue-50" };
 }
 
@@ -75,15 +77,15 @@ function countyNarrative(county: string, sfh: MarketRecord | undefined, condo: M
   const parts: string[] = [];
 
   if (sfh && sfh.monthsSupply !== null) {
-    const cond = sfh.monthsSupply < 3 ? "a strong seller's market" : sfh.monthsSupply <= 6 ? "a balanced market" : "a buyer's market";
+    const cond = sfh.monthsSupply < 6 ? "a seller's market" : sfh.monthsSupply <= 9 ? "a balanced market" : "a buyer's market";
     const price = sfh.medianPrice !== null ? ` at a median of ${formatPrice(sfh.medianPrice)}` : "";
     parts.push(
-      `Single-family homes in ${county} County are in ${cond}${price}, with ${sfh.monthsSupply} months of supply and a median ${sfh.medianDaysOnMarket}-day time to sale.`
+      `Single-family homes in ${county} County are in ${cond}${price}, with ${sfh.monthsSupply} months of supply and a median ${sfh.medianDaysOnMarket}-day time to contract.`
     );
   }
 
   if (condo && condo.monthsSupply !== null) {
-    const cond = condo.monthsSupply < 3 ? "a strong seller's market" : condo.monthsSupply <= 6 ? "a balanced market" : "a buyer's market";
+    const cond = condo.monthsSupply < 6 ? "a seller's market" : condo.monthsSupply <= 9 ? "a balanced market" : "a buyer's market";
     const price = condo.medianPrice !== null ? ` at a median of ${formatPrice(condo.medianPrice)}` : "";
     parts.push(
       `The condo and townhouse segment shows ${condo.monthsSupply} months of supply — ${cond} conditions${price}.`
@@ -125,7 +127,7 @@ function CountyCard({ county }: { county: string }) {
         </div>
         <p className="text-sm text-gray-500">
           {sfh?.monthsSupply ?? "—"} mo. supply · {sfh?.closedSales?.toLocaleString() ?? "—"} closed sales ·{" "}
-          {sfh?.medianDaysOnMarket ?? "—"} days to sale
+          {sfh?.medianDaysOnMarket ?? "—"} days to contract
         </p>
       </div>
 
@@ -143,7 +145,7 @@ function CountyCard({ county }: { county: string }) {
         </div>
         <p className="text-sm text-gray-500">
           {condo?.monthsSupply ?? "—"} mo. supply · {condo?.closedSales?.toLocaleString() ?? "—"} closed sales ·{" "}
-          {condo?.medianDaysOnMarket ?? "—"} days to sale
+          {condo?.medianDaysOnMarket ?? "—"} days to contract
         </p>
       </div>
 
@@ -496,12 +498,12 @@ export default function MarketDataPage() {
 
   // Kept under ~160 characters so it is not truncated in search results, while
   // still carrying the source attribution the compliance checklist requires.
-  const metaDesc = `South Florida market data, October 2026. Miami-Dade single-family median ${formatPrice(sfhMedianMD)}, Broward ${formatPrice(sfhMedianBroward)}, Palm Beach ${formatPrice(sfhMedianPB)}. Source: Miami Realtors Association.`;
+  const metaDesc = `South Florida market data, November 2026. Miami-Dade single-family median ${formatPrice(sfhMedianMD)}, Broward ${formatPrice(sfhMedianBroward)}, Palm Beach ${formatPrice(sfhMedianPB)}. Source: Miami Realtors Association.`;
 
   const schemaData = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "South Florida Real Estate Market Statistics — October 2026 counties and Q3 2026 cities",
+    name: "South Florida Real Estate Market Statistics — November 2026 counties and Q3 2026 cities",
     description: metaDesc,
     url: "https://homesprofessional.com/market-data",
     creator: {
@@ -527,12 +529,12 @@ export default function MarketDataPage() {
   return (
     <>
       <Helmet>
-        <title>South Florida Real Estate Market Data | October 2026</title>
+        <title>South Florida Real Estate Market Data | November 2026</title>
         <meta name="description" content={metaDesc} />
         <link rel="canonical" href="https://homesprofessional.com/market-data" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/market-data" />
-        <meta property="og:title" content="South Florida Real Estate Market Data | October 2026" />
+        <meta property="og:title" content="South Florida Real Estate Market Data | November 2026" />
         <meta property="og:description" content={metaDesc} />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -559,14 +561,14 @@ export default function MarketDataPage() {
       <section className="bg-navy-deep pt-28 pb-16 px-4">
         <div className="max-w-4xl mx-auto text-center space-y-4">
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-            MIAMI REALTORS® · October 2026 counties · Q3 2026 cities
+            MIAMI REALTORS® · November 2026 counties · Q3 2026 cities
           </p>
           <h1 className="font-serif text-3xl md:text-5xl text-white leading-tight">
             What the South Florida Market<br className="hidden md:block" /> Is Doing Right Now
           </h1>
           <p className="text-white/70 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
             Official closed-sale and inventory data for Miami-Dade, Broward and Palm Beach.
-            County figures cover October 2026; city figures cover Q3 2026. Each city row shows its report period.
+            County figures cover November 2026; city figures cover Q3 2026. Each city row shows its report period.
           </p>
           <div className="pt-2">
             <a
@@ -587,9 +589,9 @@ export default function MarketDataPage() {
         <div className="max-w-6xl mx-auto space-y-8">
           <div className="text-center space-y-2">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">County Overview</p>
-            <h2 className="font-serif text-2xl md:text-3xl text-ink-primary">Three-County Snapshot — October 2026</h2>
+            <h2 className="font-serif text-2xl md:text-3xl text-ink-primary">Three-County Snapshot — November 2026</h2>
             <p className="text-sm text-gray-500 max-w-xl mx-auto">
-              Pick a county. Monthly figures from Miami Realtors Association. Months supply below 3 = seller's market, 3–6 = balanced, above 6 = buyer's market.
+              Pick a county. Monthly figures from Miami Realtors Association. Months supply below 6 = seller's market, 6–9 = balanced, above 9 = buyer's market, as MIAMI REALTORS® classifies it.
             </p>
           </div>
           <CountyTabs />
@@ -653,12 +655,12 @@ export default function MarketDataPage() {
         <div className="max-w-6xl mx-auto space-y-3">
           <p className="text-xs text-gray-500 leading-relaxed">
             <span className="font-semibold">Data source:</span> Miami and South Florida REALTORS® Monthly Market
-            Statistics Reports, October 2026, and Florida REALTORS® Local Residential Market Metrics city reports.
-            County-level figures reflect October 2026 monthly data; city-level figures reflect Q3 2026 closed sales and each row shows its actual report period.
-            Days on market at the county level reflects median time to sale/contract. Months supply
+            Statistics Reports, November 2026, and Florida REALTORS® Local Residential Market Metrics city reports.
+            County-level figures reflect November 2026 monthly data; city-level figures reflect Q3 2026 closed sales and each row shows its actual report period.
+            Days on market at the county level reflects median time from listing to contract. Months supply
             and median price data are provided directly as published; no estimates or interpolations have been made.{" "}
             <a
-              href="https://www.miamirealtors.com/news/south-florida-market-stats/south-florida-market-stats-october-2026/"
+              href="https://www.miamirealtors.com/2026/12/16/south-florida-housing-market-outpaces-nation-as-luxury-sales-soar/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gold-ink hover:underline inline-flex items-center gap-0.5"
