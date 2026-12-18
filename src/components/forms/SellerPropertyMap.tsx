@@ -2,12 +2,12 @@ import { useState } from "react";
 import { ExternalLink, MapPin } from "lucide-react";
 
 export function SellerPropertyMap({
-  address,
+  es=false, address,
   city,
   lat,
   lng,
 }: {
-  address: string;
+  es?:boolean; address: string;
   city: string;
   lat: string;
   lng: string;
@@ -30,11 +30,11 @@ export function SellerPropertyMap({
         <MapPin size={17} aria-hidden="true" className="mt-1 shrink-0 text-gold-ink" />
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-            {hasCoordinates ? "Address matched by Google Maps" : "Address entered for review"}
+            {es ? (hasCoordinates?"Dirección localizada en Google Maps":"Dirección pendiente de revisión") : hasCoordinates ? "Address matched by Google Maps" : "Address entered for review"}
           </p>
           <p className="mt-1 break-words font-sans text-sm font-medium text-navy">{address}</p>
           <p role="status" className="mt-1 font-sans text-xs leading-relaxed text-navy/70">
-            {hasCoordinates
+            {es ? "Compruebe el marcador y edite la dirección si es necesario." : hasCoordinates
               ? "Check that the pin matches your property. Edit the address if the location looks wrong."
               : "Check the street and location below. If the result looks wrong, edit the address or include a ZIP code. Our team will verify the location."}
           </p>
@@ -47,7 +47,7 @@ export function SellerPropertyMap({
           onClick={() => setShowAddressSearch((open) => !open)}
           className="min-h-11 text-left font-sans text-sm font-medium text-gold-ink underline underline-offset-2"
         >
-          {showAddressSearch ? "Hide map" : "Show map"}
+          {es ? (showAddressSearch?"Ocultar mapa":"Ver mapa") : showAddressSearch ? "Hide map" : "Show map"}
         </button>
         {showAddressSearch && (
           <a
@@ -56,7 +56,7 @@ export function SellerPropertyMap({
             target="_blank"
             rel="noopener noreferrer"
           >
-            Open Google Maps <ExternalLink size={12} aria-hidden="true" />
+            {es?"Abrir Google Maps":"Open Google Maps"} <ExternalLink size={12} aria-hidden="true" />
           </a>
         )}
       </div>
