@@ -21,6 +21,21 @@ export interface ClosedSalesResponse {
   value?: TickerClosedSale[];
   live?: boolean;
   window?: { from?: string; to?: string };
+  period?: TickerPeriod;
+}
+
+export type TickerPeriod = "week" | "month";
+export type TickerLang = "en" | "es";
+
+const TYPE_ES: Record<TickerClosedSale["propertyType"], string> = {
+  "Single-family": "Unifamiliar",
+  Condo: "Condominio",
+  Townhouse: "Townhouse",
+};
+
+/** Property type in the page language. */
+export function saleType(sale: TickerClosedSale, lang: TickerLang = "en"): string {
+  return lang === "es" ? TYPE_ES[sale.propertyType] : sale.propertyType;
 }
 
 const SECONDS_PER_ITEM = 5;
@@ -31,10 +46,10 @@ function utcDate(day: string): Date | null {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
-export function formatShortDay(day: string): string {
+export function formatShortDay(day: string, lang: TickerLang = "en"): string {
   const date = utcDate(day);
   if (!date) return "";
-  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(date);
+  return new Intl.DateTimeFormat(lang === "es" ? "es-US" : "en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(date);
 }
 
 export function formatLongDay(day: string): string {
@@ -44,11 +59,12 @@ export function formatLongDay(day: string): string {
 }
 
 /** "4 bd · 3 ba · 2,850 sf" — skips anything the MLS record left blank. */
-export function saleSpecs(sale: TickerClosedSale): string {
+export function saleSpecs(sale: TickerClosedSale, lang: TickerLang = "en"): string {
+  const es = lang === "es";
   const parts: string[] = [];
-  if (sale.beds !== null) parts.push(sale.beds === 0 ? "Studio" : `${sale.beds} bd`);
-  if (sale.baths !== null) parts.push(`${Number.isInteger(sale.baths) ? sale.baths : sale.baths.toFixed(1)} ba`);
-  if (sale.livingArea !== null) parts.push(`${new Intl.NumberFormat("en-US").format(sale.livingArea)} sf`);
+  if (sale.beds !== null) parts.push(sale.beds === 0 ? (es ? "Estudio" : "Studio") : `${sale.beds} ${es ? "hab" : "bd"}`);
+  if (sale.baths !== null) parts.push(`${Number.isInteger(sale.baths) ? sale.baths : sale.baths.toFixed(1)} ${es ? "baños" : "ba"}`);
+  if (sale.livingArea !== null) parts.push(`${new Intl.NumberFormat("en-US").format(sale.livingArea)} ${es ? "pies²" : "sf"}`);
   return parts.join(" · ");
 }
 
@@ -57,14 +73,50 @@ export function salePrice(sale: TickerClosedSale): string {
 }
 
 /** One-line reading of an item, for its accessible label. */
-export function saleLabel(sale: TickerClosedSale): string {
-  const specs = saleSpecs(sale);
+export function saleLabel(sale: TickerClosedSale, lang: TickerLang = "en"): string {
+  const specs = saleSpecs(sale, lang);
+  if (lang === "es") {
+    return [
+      `${saleType(sale, "es")} en ${sale.city}`,
+      specs,
+      `cerrada el ${formatShortDay(sale.closeDate, "es")} en ${salePrice(sale)}`,
+      `listado por cortesía de ${sale.listOffice}`,
+    ].filter(Boolean).join(", ");
+  }
   return [
     `${sale.propertyType} in ${sale.city}`,
     specs,
     `closed ${formatShortDay(sale.closeDate)} at ${salePrice(sale)}`,
     `listing courtesy of ${sale.listOffice}`,
   ].filter(Boolean).join(", ");
+}
+
+/**
+ * Band title. A month-to-date window reads "Sold · December 2026"; the
+ * early-month 30-day fallback reads "Recently sold"; the week reads "Closed This Week".
+ */
+export function tickerTitle(
+  window: { from?: string; to?: string } | undefined,
+  period: TickerPeriod = "week",
+  lang: TickerLang = "en",
+): string {
+  const es = lang === "es";
+  if (period === "week") return es ? "Cerradas esta semana" : "Closed This Week";
+  const from = window?.from ?? "";
+  const to = window?.to ?? "";
+  const start = utcDate(from);
+  if (start && from.endsWith("-01") && from.slice(0, 7) === to.slice(0, 7)) {
+    const month = new Intl.DateTimeFormat(es ? "es-US" : "en-US", { month: "long", year: "numeric", timeZone: "UTC" }).format(start);
+    return es ? `Vendidas · ${month}` : `Sold · ${month}`;
+  }
+  return es ? "Vendidas recientemente" : "Recently Sold";
+}
+
+/** Plain statement that these are other brokerages' sales, not Carlos's. */
+export function ownershipDisclosure(lang: TickerLang = "en"): string {
+  return lang === "es"
+    ? "Ventas cerradas de otras corredurías, mostradas como información de mercado. No son listados ni ventas de Carlos Uzcategui ni de United Realty Group."
+    : "Closed sales by other brokerages, shown as market information. These are not listings or sales of Carlos Uzcategui or United Realty Group.";
 }
 
 /** Scroll duration scales with the item count so reading speed stays steady. */

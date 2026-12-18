@@ -6,6 +6,7 @@ import { BadgeCheck } from "lucide-react";
 import { useEffect, useState, lazy, Suspense } from "react";
 import { Navbar } from "../../components/Navbar";
 import { Footer } from "../../components/Footer";
+import { ClosedSalesTicker } from "../../components/ClosedSalesTicker";
 import { MobileStickyCTA } from "../../components/MobileStickyCTA";
 import { HeroSellerForm } from "../../components/HeroSellerForm";
 import { MiamiRealtorsBadge } from "../../components/MiamiRealtorsBadge";
@@ -245,6 +246,8 @@ export default function EsHomePage() {
             </span>
           </motion.div>
         </section>
+        {/* Ventas cerradas del mes (otras corredurías), en vivo desde el feed IDX del MLS. */}
+        <ClosedSalesTicker period="month" lang="es" />
 
         <EsProof />
         <SellerExecutionSystem lang="es" />

@@ -104,6 +104,27 @@ export function closedWindow(now: Date, days = CLOSED_WINDOW_DAYS): { from: stri
   return { from: isoDay(fromDate), to };
 }
 
+export type ClosedTickerPeriod = "week" | "month";
+
+/**
+ * Month-to-date window ("Sold · December 2026"): the 1st of `now`'s UTC month
+ * through `now`'s UTC day. Early in a month there may be too few closings, so
+ * callers fall back to `trailingWindow` and the page then says "Recently sold".
+ */
+export function monthWindow(now: Date): { from: string; to: string } {
+  const to = isoDay(now);
+  return { from: `${to.slice(0, 7)}-01`, to };
+}
+
+/** Trailing 30-day fallback for the first days of a month. */
+export function trailingWindow(now: Date): { from: string; to: string } {
+  return closedWindow(now, 30);
+}
+
+export function parsePeriod(value: unknown): ClosedTickerPeriod {
+  return value === "month" ? "month" : "week";
+}
+
 /** OData filter for the Bridge request. */
 export function closedSalesFilter(
   window: { from: string; to: string },
@@ -156,13 +177,16 @@ export function normalizeClosedSale(raw: RawClosedSale, window: { from: string; 
 }
 
 /**
- * Validates, de-duplicates and returns a varied sample: newest closings first,
- * at most MAX_PER_CITY per city, alternating Miami-Dade and Broward.
+ * Validates, de-duplicates and returns a varied sample: newest closings first
+ * (or, for the month band, the month's top closings by price, so the band
+ * spans the whole month instead of only the latest day), at most
+ * MAX_PER_CITY per city, alternating Miami-Dade and Broward.
  */
 export function selectClosedSales(
   raw: RawClosedSale[],
   window: { from: string; to: string },
   limit = CLOSED_TICKER_LIMIT,
+  sortBy: "newest" | "price" = "newest",
 ): ClosedSale[] {
   const seen = new Set<string>();
   const perCity = new Map<string, number>();
@@ -170,7 +194,9 @@ export function selectClosedSales(
   const valid = raw
     .map((item) => normalizeClosedSale(item, window))
     .filter((sale): sale is ClosedSale => sale !== null)
-    .sort((a, b) => (a.closeDate === b.closeDate ? b.closePrice - a.closePrice : a.closeDate < b.closeDate ? 1 : -1));
+    .sort((a, b) => sortBy === "price"
+      ? b.closePrice - a.closePrice || (a.closeDate < b.closeDate ? 1 : -1)
+      : (a.closeDate === b.closeDate ? b.closePrice - a.closePrice : a.closeDate < b.closeDate ? 1 : -1));
   for (const sale of valid) {
     const id = sale.key.toLowerCase();
     if (seen.has(id)) continue;

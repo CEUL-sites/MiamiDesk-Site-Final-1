@@ -5,10 +5,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
   closedSalesFilter,
   closedWindow,
+  monthWindow,
+  parsePeriod,
   selectClosedSales,
+  trailingWindow,
   type RawClosedSale,
 } from "../netlify/functions/_shared/closedSalesTicker";
-import { sourceNotice, usableSales, saleSpecs, tickerDurationSeconds } from "../src/components/closedSalesTickerModel";
+import { ownershipDisclosure, sourceNotice, usableSales, saleSpecs, tickerDurationSeconds, tickerTitle } from "../src/components/closedSalesTickerModel";
 import { ClosedSalesTickerView } from "../src/components/ClosedSalesTicker";
 
 /* ── Window + filter ───────────────────────────────────────────────────── */
@@ -81,5 +84,42 @@ assert.match(css, /prefers-reduced-motion: reduce\)\s*\{\s*\.closed-ticker \.clo
 
 const page = await readFile(new URL("../src/pages/HomeValuePage.tsx", import.meta.url), "utf8");
 assert.match(page, /<ClosedSalesTicker \/>/, "the ticker sits in the home value hero");
+
+/* ── Month-to-date mode ("Sold · December 2026") ──────────────────────── */
+
+const month = monthWindow(new Date("2026-12-18T13:00:00Z"));
+assert.deepEqual(month, { from: "2026-12-01", to: "2026-12-18" }, "month window runs from the 1st to today");
+assert.deepEqual(trailingWindow(new Date("2027-01-02T13:00:00Z")), { from: "2026-12-04", to: "2027-01-02" }, "early-month fallback is the trailing 30 days");
+assert.equal(parsePeriod("month"), "month");
+assert.deepEqual(
+  selectClosedSales(raw, { from: "2026-12-01", to: "2026-12-15" }, 40, "price").map((sale) => sale.key),
+  ["a9", "a8", "a4", "a1", "a2"],
+  "the month band leads with the month's top closings, alternating counties",
+);
+assert.equal(parsePeriod("anything"), "week", "unknown periods fall back to the week");
+assert.equal(tickerTitle(month, "month"), "Sold · December 2026");
+assert.equal(tickerTitle(month, "month", "es"), "Vendidas · diciembre de 2026");
+assert.equal(tickerTitle({ from: "2026-12-04", to: "2027-01-02" }, "month"), "Recently Sold", "a window that is not month-to-date never claims a month");
+assert.equal(tickerTitle(window, "week"), "Closed This Week");
+assert.match(ownershipDisclosure("en"), /not listings or sales of Carlos Uzcategui or United Realty Group/);
+assert.match(ownershipDisclosure("es"), /No son listados ni ventas de Carlos Uzcategui ni de United Realty Group/);
+
+const monthHtml = renderToStaticMarkup(createElement(ClosedSalesTickerView, { sales: sixSales, period: month, mode: "month" }));
+assert.match(monthHtml, /Sold · December 2026/);
+assert.match(monthHtml, /not listings or sales of Carlos Uzcategui/, "the band says these are not Carlos's sales");
+assert.match(monthHtml, /for the period Dec 1, 2026 through Dec 18, 2026/, "source notice prints the month-to-date window");
+const esHtml = renderToStaticMarkup(createElement(ClosedSalesTickerView, { sales: sixSales, period: month, mode: "month", lang: "es" }));
+assert.match(esHtml, /Vendidas · diciembre de 2026/);
+assert.match(esHtml, /Listado: Example Realty/);
+assert.match(esHtml, /Southeast Florida MLS \(SEFMLS\)/, "the official source notice stays verbatim on Spanish pages");
+
+for (const file of ["HomePage.tsx", "BuyersPage.tsx", "ListingsPage.tsx"]) {
+  const src = await readFile(new URL(`../src/pages/${file}`, import.meta.url), "utf8");
+  assert.match(src, /<ClosedSalesTicker period="month" \/>/, `${file} shows the month-to-date band`);
+}
+for (const file of ["EsHomePage.tsx", "EsComprarPage.tsx"]) {
+  const src = await readFile(new URL(`../src/pages/es/${file}`, import.meta.url), "utf8");
+  assert.match(src, /<ClosedSalesTicker period="month" lang="es" \/>/, `${file} shows the Spanish month-to-date band`);
+}
 
 console.log("verify:closed-sales-ticker passed");
