@@ -1,6 +1,17 @@
 import { getAttribution } from "./attribution";
 import { isTrackingAllowed } from "./consent";
 
+// Raw first-touch values stay in the CRM submission only.
+export function analyticsAttribution(raw: Record<string,string>) {
+  const clean: Record<string,string> = {};
+  for (const key of ["utm_source","utm_medium","utm_campaign","utm_content"]) {
+    const value = raw[key];
+    if (/^[a-z][a-z0-9_-]{0,49}$/i.test(value || "") && !/\d{7}/.test(value)) clean[key] = value;
+  }
+  if (raw.landing_page) clean.landing_page = raw.landing_page.split(/[?#]/)[0];
+  return clean;
+}
+
 export type EventPayload = Record<string, unknown>;
 
 export type PageLanguage = "en" | "es";
@@ -173,7 +184,7 @@ function toPascalCase(name: string): string {
  * identical to trackLead, so every audience segment is source-attributable.
  */
 export function trackFunnelEvent(name: string, payload?: EventPayload): void {
-  const attribution = getAttribution();
+  const attribution = analyticsAttribution(getAttribution());
   const detail: EventPayload = { ...attribution, ...payload };
 
   // GTM / GA4 dataLayer
@@ -205,7 +216,7 @@ export type ContactMethod = "phone" | "whatsapp";
  * calls/chats are a distinct, measurable mid-funnel signal.
  */
 export function trackContact(method: ContactMethod, location: string): void {
-  const attribution = getAttribution();
+  const attribution = analyticsAttribution(getAttribution());
   const detail: EventPayload = {
     ...currentRouteContext(),
     contact_method: method,
@@ -232,7 +243,7 @@ export function trackContact(method: ContactMethod, location: string): void {
  * so every conversion is tied back to the channel that produced it.
  */
 export function trackLead(type: LeadType, payload?: EventPayload): void {
-  const attribution = getAttribution();
+  const attribution = analyticsAttribution(getAttribution());
   const detail: EventPayload = {
     ...currentRouteContext(),
     lead_type: type,

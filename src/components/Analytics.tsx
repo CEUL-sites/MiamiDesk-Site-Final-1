@@ -76,13 +76,13 @@ export function Analytics() {
 
   useEffect(() => {
     if (isPrerender || !isTrackingAllowed()) return; // visitor declined analytics cookies
-    const path = location.pathname + location.search;
+    const path = location.pathname;
 
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
       event: "spa_pageview",
       page_path: path,
-      page_location: window.location.href,
+      page_location: window.location.origin + path,
       page_title: document.title,
       ...classifyRouteContext(location.pathname),
     });
