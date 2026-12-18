@@ -99,6 +99,24 @@ Realtor.com data is not used: its terms do not permit republishing. The Miami ML
 
 **Source:** only listings in the Bridge IDX feed that are marked for internet display (IDX), pulled through the existing server-side functions on the day of the post. Re-check every listing's status before the PR is opened. Never show a listing whose seller opted out of internet display.
 
+**Per-property analysis (Carlos 2026-12-18):** each featured property gets a short buyer's analysis built from `/.netlify/functions/listing-brief?key=<ListingKey>`:
+
+- the annual property tax and tax year, where the feed has them
+- the association fee and how often it is charged, where present
+- the year built
+- 3 to 6 recent closed sales in the same ZIP code and property type, from the last 180 days, set out as a table of price, price per sq ft and close date
+
+The post then explains why the property stands out against those sales.
+
+Insurance is shown only as a labelled estimate with its source, for example a published Citizens rate, or else left out. It is never stated as fact.
+
+**Visitors stay on the site.** There are no links out to the MLS. Each property shows:
+
+- a photo
+- the basic facts
+- its on-site listing page
+- a "Request details or schedule a showing" call to action that goes to the lead forms
+
 **Each property shows:**
 
 - address or area, exactly as the feed permits
