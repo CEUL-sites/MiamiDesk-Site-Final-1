@@ -22,9 +22,9 @@ function failPlacesLoad() {
 }
 
 export function loadGooglePlaces(onReady: () => void, onFailure?: () => void) {
+  if (placesUnavailable) { onFailure?.(); return; }
   if (window.google?.maps?.places) { onReady(); return; }
   if (!MAPS_KEY) { onFailure?.(); return; } // no key — plain input fallback
-  if (placesUnavailable) { onFailure?.(); return; }
   callbacks.push(onReady);
   if (onFailure) failureCallbacks.push(onFailure);
   if (document.getElementById("gm-places-script")) return; // already loading

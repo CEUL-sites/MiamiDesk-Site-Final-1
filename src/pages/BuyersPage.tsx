@@ -259,14 +259,14 @@ export default function BuyersPage() {
             <div>
               <p className="advisory-eyebrow">South Florida · Buyer representation</p>
               <h1 id="buyer-hero-heading">
-                Find the right home. <em>Know what to offer.</em>
+                Where would you <em>buy or invest?</em>
               </h1>
               <p className="advisory-summary">
-                Tell us where you want to live and what you plan to spend. We’ll narrow the search and compare recent sales before you make an offer.
+                Start in South Florida or choose another market. Preview your criteria, then register for a shortlist reviewed by Carlos and our team.
               </p>
               <div className="advisory-actions">
                 <a
-                  href="#buyer-mandate"
+                  href="#buyer-brief"
                   className="advisory-primary"
                   onClick={() =>
                     trackMicroConversion("hp_cta_click", {

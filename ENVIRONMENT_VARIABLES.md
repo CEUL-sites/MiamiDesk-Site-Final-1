@@ -99,7 +99,7 @@ VITE_GOOGLE_MAPS_KEY
   What it does: Powers the address autocomplete + map-pin preview on the seller
                 forms (Property Address field). WITHOUT this key the field still
                 works as a plain text box, but no address suggestions drop down
-                and no map preview appears.
+                and SellerIntakeForm uses a Google Maps address search after review.
   Used by: src/lib/googlePlaces.ts → HeroSellerForm + SellerIntakeForm (client-side)
   IMPORTANT: Must be prefixed VITE_ so Vite exposes it to the browser at build time.
              After setting it, trigger a new deploy — it is baked in at build time,
@@ -110,8 +110,9 @@ VITE_GOOGLE_MAPS_KEY
        free-tier usage; without billing the API silently returns no results)
     3. Credentials → Create API key
     4. Restrict the key: Application restriction → HTTP referrers →
-       add https://homesprofessional.com/* and https://*.netlify.app/*
-       (and http://localhost:*/ for local dev)
+       allow https://homesprofessional.com/* and https://www.homesprofessional.com/*
+       Use the exact preview host for staging, e.g. https://deploy-preview-356--miamidesk.netlify.app/*
+       Avoid shared hosting wildcards. Use separate restricted keys for development.
     5. API restriction → limit to Maps JavaScript API + Places API
 
 GEMINI_API_KEY
