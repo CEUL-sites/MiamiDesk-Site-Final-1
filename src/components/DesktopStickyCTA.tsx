@@ -97,7 +97,7 @@ export function DesktopStickyCTA({
   };
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 hidden lg:block">
+    <div data-floating-consultation className="fixed bottom-0 left-0 right-0 z-40 hidden lg:block">
       <div className="border-t border-gold/25 bg-navy-deep/95 shadow-2xl shadow-black/50 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-3">
           <p className="font-sans text-sm text-white/80">

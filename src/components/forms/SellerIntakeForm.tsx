@@ -1,3 +1,4 @@
+import { useFormGuard } from "../../lib/useFormGuard";
 import { SellerReview } from "./SellerReview";
 import { Consultation, TimeRequest, meetingPreference } from "../Consultation";
 import React, { useEffect, useRef, useState } from "react";
@@ -63,6 +64,7 @@ function journalConversionSource(defaultSource: string): string {
 }
 
 export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { sourcePage?: string; es?:boolean } = {}) {
+  const guard=useFormGuard();
   const [answers,update]=useState<Record<string,string>>({});
   const [confirmed,confirm]=useState(false);
   const [time,requestTime]=useState(false);
@@ -149,7 +151,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
   // initial page load.
   const initPlaces = () => {
     const input = addressRef.current;
-    // Returning to step 1 via "{t("Edit address","Editar dirección")}" remounts a fresh input element —
+    // Returning to step 1 via the edit action remounts a fresh input element —
     // track the element Places is bound to (not a one-shot boolean) so the new
     // input gets autocomplete and a corrected address still refreshes lat/lng.
     if (!input || placesInput.current === input) return;
@@ -217,7 +219,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
     }
     const address = visible ? selected.propertyAddress.trim() : "";
     if (!address) {
-      setStepErr("Please enter the property address to continue.");
+      setStepErr(t("Please enter the property address to continue.","Indique la dirección para continuar."));
       return;
     }
     // City is a convenience for the step-2 market-snapshot lookup, not a hard
@@ -292,6 +294,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
       },
       );
       trackLead("seller", { form: "seller-intake", form_location: effectiveSourcePage, page: effectiveSourcePage });
+      pushEvent("registration_completed",{form_name:"seller-intake",service:"valuation"});
       pushEvent("valuation_complete", { form_name: "seller-intake", page: effectiveSourcePage });
       if(es) setStatus("success"); else navigateAfterTracking("/thanks/seller");
     } catch (e: unknown) {
@@ -321,7 +324,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
         </p>
         <p className="mt-6 font-sans text-sm text-navy/70">
           For immediate questions:{" "}
-          <a href={CONTACT.whatsappUS} target="_blank" rel="noopener noreferrer" className="text-gold-ink underline">
+          <a href={es?CONTACT.whatsappUSEs:CONTACT.whatsappUS} target="_blank" rel="noopener noreferrer" className="text-gold-ink underline">
             WhatsApp {CONTACT.phoneUS}
           </a>
         </p>
@@ -330,7 +333,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
   }
 
   return (
-    <div className="border border-bone bg-white">
+    <div data-sticky-cta-guard ref={guard} className="border border-bone bg-white">
       <div className="border-b border-bone bg-navy-deep px-5 py-5 sm:px-8">
         <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t("Confidential Seller Desk","Consulta privada de venta")}</p>
         <h3 ref={mapSectionRef} tabIndex={-1} className="mt-2 font-serif text-2xl text-white">
@@ -344,7 +347,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
             <span className="text-white/55">{t("Prefer to talk now?","¿Prefiere hablar ahora?")}</span>
-            <a href={CONTACT.whatsappUS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center py-2 text-gold transition-colors hover:text-white">WhatsApp US +1 954-865-6622</a>
+            <a href={es?CONTACT.whatsappUSEs:CONTACT.whatsappUS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center py-2 text-gold transition-colors hover:text-white">WhatsApp US +1 954-865-6622</a>
             <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center py-2 text-gold transition-colors hover:text-white">{CONTACT.email}</a>
           </div>
           <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">{t("Step","Paso")} {step} {t("of","de")} 2</span>
@@ -438,7 +441,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
               }}
               className="inline-flex min-h-11 items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink hover:underline"
             >
-              <ArrowLeft size={11} /> Edit address
+              <ArrowLeft size={11} /> {t("Edit address","Editar dirección")}
             </button>
           </div>
 
@@ -498,7 +501,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
             <Field label={t("Estimated value","Valor estimado")}>
               <select name="valueBand" className="form-input w-full" value={form.valueBand} onChange={set("valueBand")}>
                 <option value="">{t("Select range…","Elija un rango…")}</option>
-                {VALUE_BANDS.map((v) => <option key={v}>{v}</option>)}
+                {VALUE_BANDS.map((v,i) => <option key={v} value={v}>{es&&i<2?(i?"Menos de $500K":"Aún no lo sé"):v}</option>)}
               </select>
             </Field>
             <Field label={t("Occupancy","Ocupación")}>
