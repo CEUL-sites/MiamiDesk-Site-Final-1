@@ -343,7 +343,9 @@ export function BuyerSearchPanel({es=false}:{es?:boolean}={}) {
                     </button>
                   ))}
                 </div>
-                <MarketInput key={String(world)} es={es} world={world} value={area} change={setArea}/>
+                <div key={String(world)}>
+                  <MarketInput es={es} world={world} value={area} change={setArea} />
+                </div>
                 <datalist id="hp-areas">
                   {(world
                     ? [
