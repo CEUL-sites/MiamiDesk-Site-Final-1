@@ -584,14 +584,14 @@ export function AiPanel({
         {handoffDone ? (
           <HandoffPanel history={history} lang={lang} spainRoute={spainRoute} />
         ) : showForm ? (
-          <div className="space-y-2">
+          // Keyed so the form re-mounts with the right interest pre-selected.
+          <div key={formInterest} className="space-y-2">
             {gate === "register" && input.trim() && (
               <p className="rounded-lg border border-gold/25 bg-white/[0.04] px-3.5 py-2 font-sans text-xs text-white/80">
                 {t.pendingQuestionNote}
               </p>
             )}
             <ChatRegistrationPanel
-              key={formInterest}
               lang={lang}
               sessionToken={sessionToken}
               summary={summary}
