@@ -98,7 +98,10 @@ export function neighborhoodName(value: unknown, city: string): string {
   if (!raw || raw.length > 48 || /\d{3,}/.test(raw)) return "";
   if (raw.toLowerCase() === city.toLowerCase()) return "";
   if (/^(none|n\/a|na|not applicable|no subdivision|unknown)$/i.test(raw)) return "";
-  return raw.toLowerCase().replace(/\b([a-z])/g, (c) => c.toUpperCase());
+  return raw
+    .toLowerCase()
+    .replace(/\b([a-z])/g, (c) => c.toUpperCase())
+    .replace(/\b(Ii|Iii|Iv|Vi|Vii|Viii|Cc)\b/g, (word) => word.toUpperCase());
 }
 
 /** Canonical city name and county for a ticker city, or null when it is not one. */

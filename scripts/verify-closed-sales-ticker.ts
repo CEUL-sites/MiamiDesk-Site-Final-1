@@ -140,6 +140,8 @@ assert.equal(neighborhoodName("N/A", "Miami"), "");
 assert.equal(neighborhoodName("ISLES AT WESTON,ISLES OF WESTON", "Weston"), "Isles At Weston", "only the first of several names");
 assert.equal(neighborhoodName("Sector 5 Parcel 23,Laguna Springs", "Weston"), "Laguna Springs", "a community name beats a plat label");
 assert.equal(neighborhoodName("Sector 6", "Weston"), "Sector 6", "a plat label alone is still shown");
+assert.equal(neighborhoodName("HUNTERS POINTE II", "Weston"), "Hunters Pointe II");
+assert.equal(neighborhoodName("WESTON HILLS CC", "Weston"), "Weston Hills CC");
 assert.equal(neighborhoodName("SECTOR 5 -", "Weston"), "Sector 5", "trailing punctuation is trimmed");
 assert.equal(neighborhoodName("12345 SW 1 ST", "Miami"), "", "anything that looks like a street address is dropped");
 const cityRaw = [
