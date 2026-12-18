@@ -3,7 +3,7 @@ title: "Fort Lauderdale Home Valuation & Net Proceeds Guide (2026–2027)"
 seoTitle: "Fort Lauderdale Home Valuation & Net Proceeds (2026–2027)"
 date: "2026-12-04"
 slug: "fort-lauderdale-home-valuation-cma-net-proceeds-2026-2027"
-excerpt: "Fort Lauderdale SFH hit $762,500 (6.3 mos) vs. $483,263 condos (10.4 mos) in Q2 2026. Compare CMA valuation, Broward doc stamps, and net proceeds."
+excerpt: "Fort Lauderdale SFH hit $720,000 (6.0 mos) vs. $500,000 condos (10.5 mos) in Q3 2026. Compare CMA valuation, Broward doc stamps, and net proceeds."
 category: "Seller Strategy"
 image: "/images/journal/og/fort-lauderdale-home-valuation-cma-net-proceeds-2026-2027.jpg"
 created_by: "claude"
@@ -12,9 +12,9 @@ funnel_stage: "bottom_funnel"
 content_goal: "seller_lead"
 ---
 
-A reliable **Fort Lauderdale home valuation** entering **2027** separates single-family scarcity from condominium supply and models Broward closing costs before listing. In MIAMI REALTORS® **Q2 2026** city reports, Fort Lauderdale single-family homes posted a **$762,500** median (**6.3 months of supply**, **56 days**) versus **$483,263** for condos (**10.4 months**, **85 days**), making CMA precision essential.
+A reliable **Fort Lauderdale home valuation** entering **2027** separates single-family scarcity from condominium supply and models Broward closing costs before listing. In MIAMI REALTORS® **Q3 2026** city reports, Fort Lauderdale single-family homes posted a **$720,000** median (**6.0 months of supply**, **50 days**) versus **$500,000** for condos (**10.5 months**, **102 days**), making CMA precision essential.
 
-> Research note from The Miami Desk: verified against MIAMI REALTORS® Q2 2026 City & October 2026 Broward County Reports, FHFA Q3 2026 HPI (Nov 24, 2026), Freddie Mac PMMS (Dec 3, 2026), FHFA 2027 Loan Limits, Florida OIR Citizens filings, and Florida Statutes; reviewed by Carlos Uzcategui.
+> Research note from The Miami Desk: verified against MIAMI REALTORS® Q3 2026 City & October 2026 Broward County Reports, FHFA Q3 2026 HPI (Nov 24, 2026), Freddie Mac PMMS (Dec 3, 2026), FHFA 2027 Loan Limits, Florida OIR Citizens filings, and Florida Statutes; reviewed by Carlos Uzcategui.
 
 ## Why Automated Estimates Miss Fort Lauderdale Pricing
 
@@ -22,12 +22,12 @@ Public valuation algorithms average sales across ZIP codes 33301, 33304, 33308, 
 
 | Benchmark Segment | Median Price (YoY) | Average Price | Months Supply | Median Days | List-to-Sale |
 |---|---|---|---|---|---|
-| **Fort Lauderdale SFH (Q2 2026)** | **$762,500 (+13.8%)** | **$1,684,815** | **6.3 mos** | **56** | **93.6%** |
-| **Fort Lauderdale Condo/TH (Q2 2026)** | **$483,263 (+5.9%)** | **$740,388** | **10.4 mos** | **85** | **91.4%** |
+| **Fort Lauderdale SFH (Q3 2026)** | **$720,000 (+2.9%)** | **$1,391,841** | **6.0 mos** | **50** | **94.6%** |
+| **Fort Lauderdale Condo/TH (Q3 2026)** | **$500,000 (+23.5%)** | **$754,746** | **10.5 mos** | **102** | **91.1%** |
 | **Broward County SFH (Oct 2026)** | $610,000 (-0.2%) | $863,448 | 4.4 mos | 41 | 95.7% |
 | **Broward County Condo/TH (Oct 2026)** | $240,300 (-7.2%) | $326,039 | 10.6 mos | 65 | 92.1% |
 
-Notice the compositional gap inside Fort Lauderdale's **Q2 2026** city report (strictly retained in Q2 2026): the **$1,684,815** single-family average is more than double the **$762,500** median because coastal estates skew the upper tail. Meanwhile, **October 2026** Broward County figures show **38.8%** all-cash closings (**25.4%** single-family, **52.7%** condo) and **1.2%** distressed sales (0.5% short sales, 0.7% REOs). Review our [Broward County 2026–2027 market guide](/journal/broward-county-real-estate-market-2026-2027-guide) for neighboring municipal spreads.
+Notice the compositional gap inside Fort Lauderdale's **Q3 2026** city report: the **$1,391,841** single-family average is nearly double the **$720,000** median because coastal estates skew the upper tail. Meanwhile, **October 2026** Broward County figures show **38.8%** all-cash closings (**25.4%** single-family, **52.7%** condo) and **1.2%** distressed sales (0.5% short sales, 0.7% REOs). Review our [Broward County 2026–2027 market guide](/journal/broward-county-real-estate-market-2026-2027-guide) for neighboring municipal spreads.
 
 ## FHFA Repeat-Sales HPI vs. Monthly MLS Medians
 
@@ -43,9 +43,9 @@ A property-specific **Comparative Market Analysis (CMA)** bridges this gap by ad
 
 Sale price alone does not measure seller proceeds. Under Florida Statutes and Broward County closing customs, modeling net equity before accepting an offer prevents late renegotiations:
 
-| Closing Line Item | Broward County Standard | Illustrative Impact on $762,500 Sale | Typical Allocation |
+| Closing Line Item | Broward County Standard | Illustrative Impact on $720,000 Sale | Typical Allocation |
 |---|---|---|---|
-| **Deed Documentary Stamps** | **$0.70 per $100** (Fla. Stat. § 201.02) | **$5,337.50** ($4,270 on $610,000) | Seller |
+| **Deed Documentary Stamps** | **$0.70 per $100** (Fla. Stat. § 201.02) | **$5,040** ($4,270 on $610,000) | Seller |
 | **Owner's Title Insurance** | Florida promulgated rate scale | Negotiated via FR/BAR contract | **Buyer** (Broward custom) |
 | **Property Tax Proration** | Paid in arrears; credited to closing day | Based on Broward BCPA assessed bill | Seller (through closing) |
 | **HOA / Condo Estoppel** | Statutory caps; standard vs. expedited fee | Varies by association & rush window | Seller |
@@ -56,8 +56,8 @@ Unlike most Florida counties outside Miami-Dade, Broward custom assigns owner's 
 
 ## Four 2026–2027 Rules Shifting Fort Lauderdale Valuations
 
-1. **Dec 31, 2026 Condo SIRS:** Associations with Milestone Inspections due by **December 31, 2026** must complete SIRS under Fla. Stat. § 553.899 and HB 913 ($25,000 threshold). With **21 of 2,397 (0.9%)** tri-county buildings FHA-approved and **10.4 months** of Fort Lauderdale condo supply, Fannie Mae Form 1076 packages protect buyer financing—see our [condo warrantability guide](/journal/south-florida-condo-warrantability-fannie-mae-full-review-2026).
-2. **Jan 1, 2027 $855,400 Loan Limit:** FHFA raises Broward's 1-unit conforming limit to **$855,400** (**$1,069,250** purchase ceiling at 20% down), positioning Fort Lauderdale's **$762,500** single-family median squarely inside conforming underwriting.
+1. **Dec 31, 2026 Condo SIRS:** Associations with Milestone Inspections due by **December 31, 2026** must complete SIRS under Fla. Stat. § 553.899 and HB 913 ($25,000 threshold). With **21 of 2,397 (0.9%)** tri-county buildings FHA-approved and **10.5 months** of Fort Lauderdale condo supply, Fannie Mae Form 1076 packages protect buyer financing—see our [condo warrantability guide](/journal/south-florida-condo-warrantability-fannie-mae-full-review-2026).
+2. **Jan 1, 2027 $855,400 Loan Limit:** FHFA raises Broward's 1-unit conforming limit to **$855,400** (**$1,069,250** purchase ceiling at 20% down), positioning Fort Lauderdale's **$720,000** single-family median squarely inside conforming underwriting.
 3. **Citizens -12.6% Cut & Jan 1 Flood Mandate:** Florida OIR 2026 filings lowered Broward Citizens HO-3 renewals by **12.6%**, while **January 1, 2027** requires separate flood insurance on remaining Citizens personal wind policies (HO-6 condo exempt)—read our [Citizens 2027 flood guide](/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers).
 4. **Feb 1, 2027 Portal Tax Law & Amendment 3:** Starting **February 1, 2027**, Fla. Stat. § 689.261 prohibits online portals from displaying sellers' Save Our Homes-capped tax bills, while **December 31, 2026** closes the residency window for Amendment 3's **$150,000** (2027) and **$250,000** (2028) non-school homestead tiers—see our [2027 listing tax law guide](/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida).
 
@@ -88,7 +88,7 @@ Message Carlos on [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622?text=He
 
 ## Source and Compliance Notes
 
-Sources: MIAMI REALTORS® Q2 2026 Fort Lauderdale City Reports & October 2026 Broward County Reports · FHFA Q3 2026 HPI (Nov 24, 2026) & FRED (`ATNHPIUS12011A`, `ATNHPIUS12099A`, `ATNHPIUS12086A`, `ATNHPIUS33124Q`, `FLSTHPI`, `USSTHPI`) · Freddie Mac PMMS (Dec 3, 2026: 7.21% 30-yr, 6.50% 15-yr) · FHFA 2027 Loan Limits ($855,400) · Florida OIR & Fla. Stat. § 201.02 / § 553.899 / § 627.351(6) / § 689.261 · IRC § 121 & § 1445.
+Sources: MIAMI REALTORS® Q3 2026 Fort Lauderdale City Reports (released October 16, 2026) & October 2026 Broward County Reports · FHFA Q3 2026 HPI (Nov 24, 2026) & FRED (`ATNHPIUS12011A`, `ATNHPIUS12099A`, `ATNHPIUS12086A`, `ATNHPIUS33124Q`, `FLSTHPI`, `USSTHPI`) · Freddie Mac PMMS (Dec 3, 2026: 7.21% 30-yr, 6.50% 15-yr) · FHFA 2027 Loan Limits ($855,400) · Florida OIR & Fla. Stat. § 201.02 / § 553.899 / § 627.351(6) / § 689.261 · IRC § 121 & § 1445.
 
 Information is for general informational purposes only and is not legal, tax, or appraisal advice. Consult a Florida real estate attorney, CPA, or licensed loan officer for property-specific guidance.
 
