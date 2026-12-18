@@ -19,7 +19,7 @@ const REFRESH_SECRET = process.env.NURTURE_REFRESH_SECRET ?? process.env.MARKET_
 const CARLOS_EMAIL = "contact@carlosre.com";
 const WHATSAPP_US = "+1 954-865-6622";
 const WHATSAPP_LINK = "https://wa.me/19548656622";
-const CALENDLY = "https://calendly.com/carlosre";
+const SELLER_MEETING_URL = "https://meetings-eu1.hubspot.com/cuzcategui/seller-review";
 const SITE = "https://homesprofessional.com";
 
 const MAX_SENDS_PER_RUN = 50;
@@ -121,7 +121,7 @@ function buildEmailEN(stage: number, lead: NurtureLead): { subject: string; html
             I believe every South Florida seller should ask — about MLS positioning, buyer-agent activation,
             and how pricing decisions actually get made:</p>
           <p style="${P_STYLE}"><a href="${SITE}/journal/how-to-choose-a-listing-agent-south-florida-2026" style="${A_STYLE}"><strong>How to Choose a Listing Agent in South Florida →</strong></a></p>
-          <p style="${P_STYLE}">Ask these of any agent you speak with. If you'd like to put them to me directly, my calendar is open: <a href="${CALENDLY}" style="${A_STYLE}">${CALENDLY}</a>.</p>
+          <p style="${P_STYLE}">Ask these of any agent you speak with. If you'd like to put them to me directly, my calendar is open: <a href="${SELLER_MEETING_URL}" style="${A_STYLE}">${SELLER_MEETING_URL}</a>.</p>
         `, lead.email),
       };
     case 3:
@@ -163,7 +163,7 @@ function buildEmailEN(stage: number, lead: NurtureLead): { subject: string; html
             Markets move; if the timing question is still open for you, I'm happy to re-run the comparables and
             give you a current read — no listing commitment, as always.</p>
           <p style="${P_STYLE}">
-            Book 30 minutes: <a href="${CALENDLY}" style="${A_STYLE}">${CALENDLY}</a><br>
+            Book a seller consultation <a href="${SELLER_MEETING_URL}" style="${A_STYLE}">${SELLER_MEETING_URL}</a><br>
             Or WhatsApp me directly: <a href="${WHATSAPP_LINK}" style="${A_STYLE}">${WHATSAPP_US}</a>
           </p>
           <p style="${P_STYLE}">This is the last note in this series — I won't keep emailing unless you'd like me to.</p>
@@ -204,7 +204,7 @@ function buildEmailES(stage: number, lead: NurtureLead): { subject: string; html
             que considero que todo vendedor del Sur de Florida debería hacer — sobre posicionamiento en el MLS, activación
             de agentes de compradores y cómo se toman realmente las decisiones de precio:</p>
           <p style="${P_STYLE}"><a href="${SITE}/journal/how-to-choose-a-listing-agent-south-florida-2026" style="${A_STYLE}"><strong>Cómo elegir un agente de listado en el Sur de Florida → (guía en inglés)</strong></a></p>
-          <p style="${P_STYLE}">Hágale estas preguntas a cualquier agente con quien hable. Si desea hacérmelas directamente, mi calendario está abierto: <a href="${CALENDLY}" style="${A_STYLE}">${CALENDLY}</a>.</p>
+          <p style="${P_STYLE}">Hágale estas preguntas a cualquier agente con quien hable. Si desea hacérmelas directamente, mi calendario está abierto: <a href="${SELLER_MEETING_URL}" style="${A_STYLE}">${SELLER_MEETING_URL}</a>.</p>
         `, lead.email, "es"),
       };
     case 3:
@@ -246,7 +246,7 @@ function buildEmailES(stage: number, lead: NurtureLead): { subject: string; html
             Los mercados se mueven; si la pregunta del momento oportuno sigue abierta para usted, con gusto vuelvo a correr los comparables
             y le doy una lectura actualizada — sin compromiso de listado, como siempre.</p>
           <p style="${P_STYLE}">
-            Reserve 30 minutos: <a href="${CALENDLY}" style="${A_STYLE}">${CALENDLY}</a><br>
+            Reserve una consulta de venta <a href="${SELLER_MEETING_URL}" style="${A_STYLE}">${SELLER_MEETING_URL}</a><br>
             O escríbame directamente por WhatsApp: <a href="${WHATSAPP_LINK}" style="${A_STYLE}">${WHATSAPP_US}</a>
           </p>
           <p style="${P_STYLE}">Este es el último correo de esta serie — no seguiré escribiéndole salvo que usted lo desee.</p>
