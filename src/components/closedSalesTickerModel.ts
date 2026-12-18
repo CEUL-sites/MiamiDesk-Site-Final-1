@@ -15,6 +15,8 @@ export interface TickerClosedSale {
   closePrice: number;
   closeDate: string;
   listOffice: string;
+  /** MLS subdivision / neighborhood name, when present. */
+  area?: string;
 }
 
 export interface ClosedSalesResponse {
@@ -141,4 +143,36 @@ export function usableSales(json: ClosedSalesResponse, minimum = 6): TickerClose
     && typeof sale.closePrice === "number" && Number.isFinite(sale.closePrice) && sale.closePrice > 0
     && typeof sale.closeDate === "string" && formatShortDay(sale.closeDate) !== "");
   return sales.length >= minimum && sourceNotice(json.window) ? sales : [];
+}
+
+/** Closed price per living square foot, rounded; null when the record has no living area. */
+export function pricePerSqft(sale: TickerClosedSale): number | null {
+  return sale.livingArea && sale.livingArea > 0 ? Math.round(sale.closePrice / sale.livingArea) : null;
+}
+
+export interface SalesSummary {
+  count: number;
+  low: number;
+  high: number;
+  byType: Partial<Record<TickerClosedSale["propertyType"], number>>;
+}
+
+/**
+ * Describes only the sales actually shown (count and range). It is not a
+ * market statistic: no median or average is derived from an IDX sample.
+ */
+export function salesSummary(sales: TickerClosedSale[]): SalesSummary | null {
+  if (sales.length === 0) return null;
+  const prices = sales.map((sale) => sale.closePrice);
+  const byType: SalesSummary["byType"] = {};
+  for (const sale of sales) byType[sale.propertyType] = (byType[sale.propertyType] ?? 0) + 1;
+  return { count: sales.length, low: Math.min(...prices), high: Math.max(...prices), byType };
+}
+
+/** "December 2026" for a month-to-date window, otherwise "the last 30 days". */
+export function periodLabel(window: { from?: string; to?: string } | undefined, lang: TickerLang = "en"): string {
+  const title = tickerTitle(window, "month", lang);
+  if (title.startsWith("Sold · ")) return title.slice("Sold · ".length);
+  if (title.startsWith("Vendidas · ")) return title.slice("Vendidas · ".length);
+  return lang === "es" ? "los últimos 30 días" : "the last 30 days";
 }

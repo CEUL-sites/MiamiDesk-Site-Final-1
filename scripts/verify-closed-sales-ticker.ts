@@ -6,13 +6,19 @@ import {
   closedSalesFilter,
   closedWindow,
   monthWindow,
+  neighborhoodName,
   parsePeriod,
+  selectCitySales,
+  tickerCity,
   selectClosedSales,
   trailingWindow,
   type RawClosedSale,
 } from "../netlify/functions/_shared/closedSalesTicker";
 import { ownershipDisclosure, sourceNotice, usableSales, saleSpecs, tickerDurationSeconds, tickerTitle } from "../src/components/closedSalesTickerModel";
 import { ClosedSalesTickerView } from "../src/components/ClosedSalesTicker";
+import { CityClosedSalesView, CLOSED_SALES_CITIES } from "../src/components/CityClosedSales";
+import { CLOSED_TICKER_CITY_LIST } from "../netlify/functions/_shared/closedSalesTicker";
+import { salesSummary, periodLabel, pricePerSqft } from "../src/components/closedSalesTickerModel";
 
 /* ── Window + filter ───────────────────────────────────────────────────── */
 
@@ -121,5 +127,39 @@ for (const file of ["EsHomePage.tsx", "EsComprarPage.tsx"]) {
   const src = await readFile(new URL(`../src/pages/es/${file}`, import.meta.url), "utf8");
   assert.match(src, /<ClosedSalesTicker period="month" lang="es" \/>/, `${file} shows the Spanish month-to-date band`);
 }
+
+/* ── City panels ("What homes sold for in <City>") ─────────────────────── */
+
+assert.deepEqual([...CLOSED_SALES_CITIES].sort(), [...CLOSED_TICKER_CITY_LIST].sort(), "the explorer offers exactly the cities the feed accepts");
+assert.deepEqual(tickerCity("weston"), { city: "Weston", county: "Broward" });
+assert.equal(tickerCity("Boca Raton"), null, "unknown cities are refused");
+assert.equal(neighborhoodName("BRICKELL KEY TWO", "Miami"), "Brickell Key Two");
+assert.equal(neighborhoodName("WESTON", "Weston"), "", "a subdivision equal to the city adds nothing");
+assert.equal(neighborhoodName("N/A", "Miami"), "");
+assert.equal(neighborhoodName("12345 SW 1 ST", "Miami"), "", "anything that looks like a street address is dropped");
+const cityRaw = [
+  { ...base, ListingKey: "c1", City: "Weston", ClosePrice: 900_000, CloseDate: "2026-12-03", SubdivisionName: "SAVANNA" },
+  { ...base, ListingKey: "c2", City: "Weston", ClosePrice: 1_200_000, CloseDate: "2026-12-14" },
+  { ...base, ListingKey: "c3", City: "Weston", ClosePrice: 700_000, CloseDate: "2026-12-14", PropertySubType: "Townhouse" },
+  { ...base, ListingKey: "c3", City: "Weston", ClosePrice: 700_000, CloseDate: "2026-12-14", PropertySubType: "Townhouse" },
+];
+const citySales = selectCitySales(cityRaw, month);
+assert.deepEqual(citySales.map((sale) => sale.key), ["c2", "c3", "c1"], "newest first, de-duplicated");
+assert.equal(citySales[2].area, "Savanna");
+assert.equal(pricePerSqft(citySales[0]), 429);
+assert.deepEqual(salesSummary(citySales), { count: 3, low: 700_000, high: 1_200_000, byType: { "Single-family": 2, Townhouse: 1 } });
+assert.equal(periodLabel(month), "December 2026");
+assert.equal(periodLabel({ from: "2026-12-04", to: "2027-01-02" }), "the last 30 days");
+
+const cityHtml = renderToStaticMarkup(createElement(CityClosedSalesView, { sales: citySales, window: month, place: "Weston" }));
+assert.match(cityHtml, /What homes sold for in Weston, December 2026/);
+assert.match(cityHtml, /Listing: Example Realty/, "every sale names its listing brokerage");
+assert.match(cityHtml, /not listings or sales of Carlos Uzcategui/, "ownership disclosure is printed");
+assert.match(cityHtml, /Southeast Florida MLS \(SEFMLS\)/, "source-and-period notice is printed");
+assert.match(cityHtml, /href="#contact"[^>]*>Request a private valuation/, "the panel ends in a valuation request");
+assert.doesNotMatch(cityHtml, /median|average/i, "no market statistic is derived from the IDX sample");
+const cityEs = renderToStaticMarkup(createElement(CityClosedSalesView, { sales: citySales, window: month, place: "Weston", lang: "es" }));
+assert.match(cityEs, /En cuánto se vendieron las casas en Weston, diciembre de 2026/);
+assert.match(cityEs, /Solicitar una valoración privada/);
 
 console.log("verify:closed-sales-ticker passed");

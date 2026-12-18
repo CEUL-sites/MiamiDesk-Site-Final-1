@@ -12,6 +12,7 @@ import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
 import { HeroSellerForm } from "../components/HeroSellerForm";
 import { NeighborhoodMarketStats } from "../components/NeighborhoodMarketStats";
 import { CityListingsSample } from "../components/CityListingsSample";
+import { CityClosedSales } from "../components/CityClosedSales";
 import { NearbyMarkets } from "../components/NearbyMarkets";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { CONTACT } from "../constants";
@@ -241,6 +242,7 @@ export default function SellPembrokePinesPage() {
         {/* Full city snapshot from the period recorded in cityMarketStats.ts. */}
         <NeighborhoodMarketStats city="Pembroke Pines" />
         <CityListingsSample city="Pembroke Pines" />
+        <CityClosedSales city="Pembroke Pines" />
         <NearbyMarkets current="sell-pembroke-pines" />
 
         {/* Confidential intake */}

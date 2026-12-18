@@ -4,6 +4,7 @@ import { BadgeCheck, ChevronRight, Download, MessageSquare } from "lucide-react"
 import { Navbar } from "../../components/Navbar";
 import { HeroSellerForm } from "../../components/HeroSellerForm";
 import { Footer } from "../../components/Footer";
+import { CityClosedSales } from "../../components/CityClosedSales";
 import { MobileStickyCTA } from "../../components/MobileStickyCTA";
 import { DesktopStickyCTA } from "../../components/DesktopStickyCTA";
 import { ExitIntentModal } from "../../components/ExitIntentModal";
@@ -335,6 +336,8 @@ export default function EsVenderWestonPage() {
         <SellerNetCalculator sourcePage="es-vender-weston" lang="es" />
 
         {/* CTA Band */}
+        <CityClosedSales city="Weston" lang="es" />
+
         <section id="contact" className="scroll-mt-24 bg-gold py-14">
           <div className="mx-auto max-w-3xl px-6 text-center">
             <h2 className="font-serif text-3xl text-navy-deep">

@@ -5,7 +5,9 @@ import {
   closedWindow,
   monthWindow,
   parsePeriod,
+  selectCitySales,
   selectClosedSales,
+  tickerCity,
   trailingWindow,
   type ClosedTickerPeriod,
   type ClosedSale,
@@ -21,6 +23,8 @@ const BRIDGE_BASE = `https://api.bridgedataoutput.com/api/v2/OData/${BRIDGE_DATA
 // requirement without pulling the MLS on every visit.
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
 const MIN_ITEMS = 6;
+const MIN_CITY_ITEMS = 3;
+const cityCaches = new Map<string, TtlResponseCache>();
 const MONTH_LIMIT = 40;
 const caches: Record<ClosedTickerPeriod, TtlResponseCache> = {
   week: new TtlResponseCache(),
@@ -32,6 +36,8 @@ const SELECT = [
   "BedroomsTotal", "BathroomsTotalDecimal", "LivingArea", "PropertyType",
   "PropertySubType", "StandardStatus", "ListOfficeName",
 ].join(",");
+// Neighborhood name for the city panels; dropped and retried without if the dataset rejects it.
+const SELECT_WITH_AREA = `${SELECT},SubdivisionName`;
 
 export interface ClosedSalesPayload {
   value: ClosedSale[];
@@ -48,19 +54,21 @@ async function fetchCounty(
   county: ClosedSaleCounty,
   window: { from: string; to: string },
   orderby = "CloseDate desc",
+  cities: readonly string[] = CLOSED_TICKER_CITIES[county],
+  select = SELECT,
 ) {
   // One request per county so the busier county cannot crowd the other out of $top.
-  const filter = closedSalesFilter(window, CLOSED_TICKER_CITIES[county]);
+  const filter = closedSalesFilter(window, cities);
   const params = new URLSearchParams({
     $filter: filter,
     $orderby: orderby,
     $top: "200",
-    $select: SELECT,
+    $select: select,
   });
   const response = await fetchImpl(`${BRIDGE_BASE}?${params.toString()}`, {
     headers: { Authorization: `Bearer ${BRIDGE_TOKEN}` },
   });
-  if (!response.ok) throw new Error(`Bridge IDX responded ${response.status}`);
+  if (!response.ok) throw Object.assign(new Error(`Bridge IDX responded ${response.status}`), { status: response.status });
   const data = await response.json();
   return (data?.value ?? []) as RawClosedSale[];
 }
@@ -102,6 +110,46 @@ export async function loadClosedSales(
   };
 }
 
+async function citySalesIn(
+  fetchImpl: typeof fetch,
+  place: { city: string; county: ClosedSaleCounty },
+  window: { from: string; to: string },
+) {
+  let raw;
+  try {
+    raw = await fetchCounty(fetchImpl, place.county, window, "CloseDate desc", [place.city], SELECT_WITH_AREA);
+  } catch (error) {
+    if ((error as { status?: number }).status !== 400) throw error;
+    raw = await fetchCounty(fetchImpl, place.county, window, "CloseDate desc", [place.city], SELECT);
+  }
+  return selectCitySales(raw, window);
+}
+
+/** One city's month-to-date closings, for the "What homes sold for in <City>" panels. */
+export async function loadCitySales(
+  fetchImpl: typeof fetch,
+  place: { city: string; county: ClosedSaleCounty },
+  now = new Date(),
+): Promise<ClosedSalesPayload & { city: string }> {
+  let window = monthWindow(now);
+  let value = await citySalesIn(fetchImpl, place, window);
+  if (value.length < MIN_CITY_ITEMS) {
+    window = trailingWindow(now);
+    value = await citySalesIn(fetchImpl, place, window);
+  }
+  const live = value.length >= MIN_CITY_ITEMS;
+  return {
+    value: live ? value : [],
+    live,
+    window,
+    period: "month",
+    city: place.city,
+    source: "Bridge IDX / Southeast Florida MLS (SEFMLS), Miami and South Florida REALTORS®",
+    fetchedAt: now.toISOString(),
+    ...(live ? {} : { error: "not_enough_closed_sales" }),
+  };
+}
+
 function json(statusCode: number, body: string, cacheControl: string, cacheStatus?: string) {
   return {
     statusCode,
@@ -118,11 +166,18 @@ export const handler: Handler = async (event) => {
   if (event.httpMethod && event.httpMethod !== "GET") return json(405, JSON.stringify({ error: "method_not_allowed" }), "no-store");
   if (!BRIDGE_TOKEN) return json(503, JSON.stringify({ value: [], live: false, error: "not_configured" }), "no-store");
   const period = parsePeriod(event.queryStringParameters?.period);
-  const cache = caches[period];
+  const cityParam = event.queryStringParameters?.city;
+  const place = cityParam ? tickerCity(cityParam) : null;
+  if (cityParam && !place) return json(400, JSON.stringify({ value: [], live: false, error: "unknown_city" }), "no-store");
+  let cache = caches[period];
+  if (place) {
+    cache = cityCaches.get(place.city) ?? new TtlResponseCache();
+    cityCaches.set(place.city, cache);
+  }
   const cached = cache.get();
   if (cached) return json(200, cached, "public, max-age=1800", "HIT");
   try {
-    const payload = await loadClosedSales(fetch, new Date(), period);
+    const payload = place ? await loadCitySales(fetch, place) : await loadClosedSales(fetch, new Date(), period);
     const body = JSON.stringify(payload);
     cache.set(body, CACHE_TTL_MS);
     return json(200, body, "public, max-age=1800", "MISS");

@@ -27,6 +27,7 @@ export interface RawClosedSale {
   PropertySubType?: unknown;
   StandardStatus?: unknown;
   ListOfficeName?: unknown;
+  SubdivisionName?: unknown;
 }
 
 export type ClosedSaleCounty = "Miami-Dade" | "Broward";
@@ -42,9 +43,12 @@ export interface ClosedSale {
   closePrice: number;
   closeDate: string; // YYYY-MM-DD
   listOffice: string;
+  /** MLS subdivision / neighborhood name, when the record has one. Never a street address. */
+  area?: string;
 }
 
 export const CLOSED_TICKER_LIMIT = 30;
+export const CITY_SALES_LIMIT = 36;
 export const CLOSED_WINDOW_DAYS = 7;
 export const MIN_CLOSE_PRICE = 100_000;
 export const MAX_CLOSE_PRICE = 60_000_000;
@@ -55,7 +59,7 @@ const MAX_PER_CITY = 3;
 export const CLOSED_TICKER_CITIES: Record<ClosedSaleCounty, readonly string[]> = {
   "Miami-Dade": [
     "Aventura", "Bal Harbour", "Bay Harbor Islands", "Coral Gables", "Cutler Bay",
-    "Doral", "Golden Beach", "Hialeah", "Homestead", "Key Biscayne", "Miami",
+    "Doral", "Golden Beach", "Hialeah", "Homestead", "Kendall", "Key Biscayne", "Miami",
     "Miami Beach", "Miami Gardens", "Miami Lakes", "Miami Shores", "North Bay Village",
     "North Miami", "North Miami Beach", "Palmetto Bay", "Pinecrest", "South Miami",
     "Sunny Isles Beach", "Surfside",
@@ -81,6 +85,26 @@ const SUBTYPE_LABEL: Record<string, ClosedSale["propertyType"]> = {
   Condominium: "Condo",
   Townhouse: "Townhouse",
 };
+
+/** Title-cases an MLS subdivision name ("BRICKELL KEY TWO" -> "Brickell Key Two"). */
+export function neighborhoodName(value: unknown, city: string): string {
+  const raw = typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "";
+  if (!raw || raw.length > 48 || /\d{3,}/.test(raw)) return "";
+  if (raw.toLowerCase() === city.toLowerCase()) return "";
+  if (/^(none|n\/a|na|not applicable|no subdivision|unknown)$/i.test(raw)) return "";
+  return raw.toLowerCase().replace(/\b([a-z])/g, (c) => c.toUpperCase());
+}
+
+/** Canonical city name and county for a ticker city, or null when it is not one. */
+export function tickerCity(value: unknown): { city: string; county: ClosedSaleCounty } | null {
+  const wanted = typeof value === "string" ? value.trim().toLowerCase() : "";
+  if (!wanted) return null;
+  for (const [county, cities] of Object.entries(CLOSED_TICKER_CITIES) as [ClosedSaleCounty, readonly string[]][]) {
+    const city = cities.find((name) => name.toLowerCase() === wanted);
+    if (city) return { city, county };
+  }
+  return null;
+}
 
 function text(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
@@ -161,6 +185,7 @@ export function normalizeClosedSale(raw: RawClosedSale, window: { from: string; 
   }
   const beds = finite(raw.BedroomsTotal);
   const baths = finite(raw.BathroomsTotalDecimal);
+  const neighborhood = neighborhoodName(raw.SubdivisionName, city);
 
   return {
     key,
@@ -173,7 +198,28 @@ export function normalizeClosedSale(raw: RawClosedSale, window: { from: string; 
     closePrice: price,
     closeDate,
     listOffice,
+    ...(neighborhood ? { area: neighborhood } : {}),
   };
+}
+
+/** One city's closings in the window: validated, de-duplicated, newest first, no per-city cap. */
+export function selectCitySales(
+  raw: RawClosedSale[],
+  window: { from: string; to: string },
+  limit = CITY_SALES_LIMIT,
+): ClosedSale[] {
+  const seen = new Set<string>();
+  return raw
+    .map((item) => normalizeClosedSale(item, window))
+    .filter((sale): sale is ClosedSale => sale !== null)
+    .sort((a, b) => (a.closeDate === b.closeDate ? b.closePrice - a.closePrice : a.closeDate < b.closeDate ? 1 : -1))
+    .filter((sale) => {
+      const id = sale.key.toLowerCase();
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return true;
+    })
+    .slice(0, limit);
 }
 
 /**
