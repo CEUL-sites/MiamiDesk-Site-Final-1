@@ -18,7 +18,7 @@ One note up front: this is general information, not legal or tax advice. Estate 
 
 ## Step One: Establish Who Can Sell
 
-A property cannot be listed for sale until someone has the legal authority to sign. How that authority arises depends on how the property was titled:
+A property cannot be listed for sale until someone has the legal authority to sign. (When the heirs live in Spain or Latin America, our [guide to selling an inherited Florida home from abroad](/journal/sell-inherited-florida-home-from-abroad-2026) covers ancillary probate and FIRPTA.) How that authority arises depends on how the property was titled:
 
 - **Owned through a living trust** — the successor trustee can generally act without court involvement. This is usually the fastest path.
 - **Jointly titled with right of survivorship** — the surviving owner typically takes full title automatically.
