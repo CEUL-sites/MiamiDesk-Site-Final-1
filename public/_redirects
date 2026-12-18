@@ -233,6 +233,8 @@ https://www.homesprofessional.com/* https://homesprofessional.com/:splat 301!
 /global-desk/ /global-desk 301!
 /gilmar-spain /gilmar-spain/index.html 200!
 /gilmar-spain/ /gilmar-spain 301!
+/gilmar-spain/dominican-republic /gilmar-spain/dominican-republic/index.html 200!
+/gilmar-spain/dominican-republic/ /gilmar-spain/dominican-republic 301!
 /spain-mls-listing /spain-mls-listing/index.html 200!
 /spain-mls-listing/ /spain-mls-listing 301!
 /global-desk/cooperation-register /global-desk/cooperation-register/index.html 200!
@@ -311,6 +313,8 @@ https://www.homesprofessional.com/* https://homesprofessional.com/:splat 301!
 /es/vender-weston/ /es/vender-weston 301!
 /journal/plantation-home-valuation-cma-net-proceeds-2027 /journal/plantation-home-valuation-cma-net-proceeds-2027/index.html 200!
 /journal/plantation-home-valuation-cma-net-proceeds-2027/ /journal/plantation-home-valuation-cma-net-proceeds-2027 301!
+/journal/sell-inherited-florida-home-from-abroad-2026 /journal/sell-inherited-florida-home-from-abroad-2026/index.html 200!
+/journal/sell-inherited-florida-home-from-abroad-2026/ /journal/sell-inherited-florida-home-from-abroad-2026 301!
 /journal/sell-house-in-foreclosure-south-florida-2026 /journal/sell-house-in-foreclosure-south-florida-2026/index.html 200!
 /journal/sell-house-in-foreclosure-south-florida-2026/ /journal/sell-house-in-foreclosure-south-florida-2026 301!
 /journal/coral-gables-home-valuation-cma-net-proceeds-2027 /journal/coral-gables-home-valuation-cma-net-proceeds-2027/index.html 200!

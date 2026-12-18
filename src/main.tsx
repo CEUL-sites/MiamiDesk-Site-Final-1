@@ -1,7 +1,7 @@
 import './i18n';
 import { StrictMode, Suspense, type ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route, Navigate, createRoutesFromChildren, matchRoutes } from 'react-router-dom';
+import { BrowserRouter, useLocation, Routes, Route, Navigate, createRoutesFromChildren, matchRoutes } from 'react-router-dom';
 import { lazyPage as lazy, type PreloadablePage } from './lib/lazyPage';
 import { HelmetProvider } from 'react-helmet-async';
 import { SchemaOrg } from './components/SEO/SchemaOrg';
@@ -13,6 +13,7 @@ import { HouseBotDock } from './components/housebot/HouseBotDock';
 import { MiamiDeskChatDialog } from './components/housebot/MiamiDeskChatDialog';
 import { SeasonalSnow } from './components/SeasonalSnow';
 import './index.css';
+import './components/page-guide.css';
 
 // Eager — homepage is the entry point, must be in the initial bundle
 import HomePage from './pages/HomePage';
@@ -37,7 +38,7 @@ const SellPompanoBeachPage           = lazy(() => import('./pages/SellPompanoBea
 const SellHallandaleBeachPage        = lazy(() => import('./pages/SellHallandaleBeachPage'));
 const HomeValuePage                  = lazy(() => import('./pages/HomeValuePage'));
 const GlobalDeskPage                 = lazy(() => import('./pages/GlobalDeskPage'));
-const GilmarSpainPage                = lazy(() => import('./pages/GilmarSpainPage'));
+const GilmarSpainPage                = lazy(() => import('./pages/GilmarPortal'));
 const SpainMlsListingPage            = lazy(() => import('./pages/SpainMlsListingPage'));
 const CooperationRegisterPage        = lazy(() => import('./pages/CooperationRegisterPage'));
 const RanchDeskPage                  = lazy(() => import('./pages/RanchDeskPage'));
@@ -119,6 +120,7 @@ if (rootElement) {
                 <Route path="/sell-hallandale-beach"         element={<SellHallandaleBeachPage />} />
                 <Route path="/global-desk"                   element={<GlobalDeskPage />} />
                 <Route path="/gilmar-spain"                  element={<GilmarSpainPage />} />
+                <Route path="/gilmar-spain/dominican-republic" element={<GilmarSpainPage dr />} />
                 <Route path="/madrid-miami"                  element={<Navigate to="/global-desk" replace />} />
                 <Route path="/spain-mls-listing"             element={<SpainMlsListingPage />} />
                 <Route path="/global-desk/cooperation-register" element={<CooperationRegisterPage lang="en" />} />
@@ -175,6 +177,10 @@ if (rootElement) {
               </Routes>
   );
 
+  function SiteExtras() {
+    const {pathname} = useLocation();
+    return pathname.startsWith('/gilmar-spain') ? null : <><SeasonalSnow/><WhatsAppFloat/><HouseBotDock/></>;
+  }
   const app = (
     <StrictMode>
       <HelmetProvider>
@@ -186,9 +192,7 @@ if (rootElement) {
               {routes}
             </Suspense>
             <Analytics />
-            <SeasonalSnow />
-            <WhatsAppFloat />
-            <HouseBotDock />
+            <SiteExtras />
             <MiamiDeskChatDialog />
             <CookieBanner />
           </BrowserRouter>

@@ -1,3 +1,4 @@
+import { Explore } from "../components/PageGuide";
 import "../components/landing-entry.css";
 import { useEffect, useState } from "react";
 import "../components/advisory-heroes.css";
@@ -292,22 +293,20 @@ export default function ContactPage() {
           </div>
         </section>
 
+        <Explore title="About Carlos and United Realty Group">
         <AboutContact showForm={false} compact />
+        </Explore>
 
         {/* Private Consultation & Engagement FAQ */}
         <section className="border-t border-bone bg-navy-deep px-6 py-14 md:py-20">
           <div className="mx-auto max-w-4xl">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-              Consultation Protocol · FAQ
-            </p>
+
             <h2 className="mt-3 font-serif text-3xl text-white md:text-4xl">
-              Private Consultation &amp; Engagement Questions
+              Before your first conversation
             </h2>
-            <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-white/70">
-              How private seller strategy reviews, buyer consultations, broker referrals, and international inquiries are handled.
-            </p>
+
             <div className="mt-8 border-t border-white/10">
-              <FaqAccordion faqs={CONTACT_FAQS} tone="dark" defaultOpen={0} />
+              <FaqAccordion faqs={CONTACT_FAQS} tone="dark" defaultOpen={-1} />
             </div>
           </div>
         </section>

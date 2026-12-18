@@ -6,6 +6,7 @@ import { getAttribution, getLeadSource } from "../../lib/attribution";
 import { submitWithBackup } from "../../lib/leadNotify";
 import { usePropertyPhotos } from "../../lib/leadPhotos";
 import { PropertyPhotosField } from "./PropertyPhotosField";
+import { SellerPropertyMap } from "./SellerPropertyMap";
 import { loadGooglePlaces, MAPS_KEY } from "../../lib/googlePlaces";
 import { getCityMarketStats, segmentPeriod } from "../../data/cityMarketStats";
 import { restoreManualAddressEntry } from "../heroSellerFormModel";
@@ -44,7 +45,8 @@ function encodeForm(data: Record<string, string>) {
 // on Places actually working.
 function matchCityFromAddress(address: string): string {
   const lower = address.toLowerCase();
-  return CITIES.find((c) => c !== "Other" && lower.includes(c.toLowerCase())) ?? "";
+  return CITIES.filter((c) => c !== "Other" && lower.includes(c.toLowerCase()))
+    .sort((a, b) => b.length - a.length)[0] ?? "";
 }
 
 function journalConversionSource(defaultSource: string): string {
@@ -65,6 +67,10 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [err, setErr] = useState("");
   const [stepErr, setStepErr] = useState("");
+  const mapSectionRef = useRef<HTMLHeadingElement>(null);
+  const placesListener = useRef<google.maps.MapsEventListener | null>(null);
+  const pendingMatch = useRef<((match: Record<string, string> | null) => void) | null>(null);
+  const [matching, setMatching] = useState(false);
   const photos = usePropertyPhotos();
   const addressRef = useRef<HTMLInputElement>(null);
   const formStartFired = useRef(false);
@@ -84,6 +90,16 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
     return () => window.cancelAnimationFrame(frame);
   }, []);
   const placesInput = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (step === 2) mapSectionRef.current?.focus();
+    return () => {
+      pendingMatch.current?.(null);
+      placesListener.current?.remove();
+      placesListener.current = null;
+      placesInput.current = null;
+    };
+  }, [step]);
 
   const handleFormFocus = () => {
     if (formStartFired.current || navigator.webdriver) return;
@@ -136,21 +152,23 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
           componentRestrictions: { country: ["us"] },
           fields: ["formatted_address", "geometry", "place_id", "address_components"],
         });
-        ac.addListener("place_changed", () => {
+        placesListener.current = ac.addListener("place_changed", () => {
+          if (addressRef.current !== input) return;
           const place = ac.getPlace();
           const addr = place.formatted_address ?? input.value;
           const lat = place.geometry?.location?.lat() ?? null;
           const lng = place.geometry?.location?.lng() ?? null;
           const locality = place.address_components?.find((c) => c.types.includes("locality"))?.long_name ?? "";
           const matchedCity = CITIES.find((c) => c.toLowerCase() === locality.toLowerCase()) ?? "";
-          setForm((f) => ({
-            ...f,
+          const match = {
             propertyAddress: addr,
             lat: lat != null ? String(lat) : "",
             lng: lng != null ? String(lng) : "",
             placeId: place.place_id ?? "",
-            city: matchedCity || f.city,
-          }));
+            city: matchedCity || matchCityFromAddress(addr),
+          };
+          setForm((f) => ({ ...f, ...match }));
+          pendingMatch.current?.(match);
         });
       },
       () => {
@@ -161,9 +179,33 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
     );
   };
 
-  const handleStep1 = (e: React.FormEvent) => {
+  const handleStep1 = async (e: React.FormEvent) => {
     e.preventDefault();
-    const address = form.propertyAddress.trim();
+    const input = addressRef.current;
+    if (!input || pendingMatch.current) return;
+    // Places writes the suggestion to the input before its details arrive.
+    // Read the visible selection before a React render can replace it.
+    const visible = input.value.trim();
+    let selected = form;
+    if (visible && visible !== form.propertyAddress.trim()) {
+      selected = { ...form, propertyAddress: visible, city: matchCityFromAddress(visible) || (form.placeId ? "" : form.city), lat: "", lng: "", placeId: "" };
+      setForm(selected);
+      if (placesListener.current) {
+        setMatching(true);
+        const match = await new Promise<Record<string, string> | null>((resolve) => {
+          const timer = window.setTimeout(() => pendingMatch.current?.(null), 4000);
+          pendingMatch.current = (value) => {
+            window.clearTimeout(timer);
+            pendingMatch.current = null;
+            resolve(value);
+          };
+        });
+        if (addressRef.current !== input) return;
+        setMatching(false);
+        if (match) selected = { ...selected, ...match };
+      }
+    }
+    const address = visible ? selected.propertyAddress.trim() : "";
     if (!address) {
       setStepErr("Please enter the property address to continue.");
       return;
@@ -175,9 +217,9 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
     // recognize the locality) was stuck on step 1 indefinitely. Fall back to
     // matching a city name in the typed address, then "Other", so entering an
     // address always lets you continue.
-    const city = form.city || matchCityFromAddress(address) || "Other";
+    const city = selected.city || matchCityFromAddress(address) || "Other";
     setStepErr("");
-    setForm((f) => ({ ...f, city }));
+    setForm((f) => ({ ...f, ...selected, city, propertyAddress: address }));
 
     // Record the partial lead immediately — even if the visitor never
     // completes step 2, Carlos sees the address in the lead sheet.
@@ -189,9 +231,9 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
         "bot-field": "",
         propertyAddress: address,
         city,
-        lat: form.lat,
-        lng: form.lng,
-        placeId: form.placeId,
+        lat: selected.lat,
+        lng: selected.lng,
+        placeId: selected.placeId,
         sourcePage: `${effectiveSourcePage}-step1`.slice(0, 200),
         ...getAttribution(),
       }),
@@ -225,7 +267,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
         valueBand: form.valueBand, occupancy: form.occupancy,
         placeId: form.placeId, messagingConsent: form.messagingConsent,
         botField: "", formRenderedAt: String(renderedAt.current),
-        ...(photoFields.photoBatch ? { crmFields: { ...photoFields } } : {}),
+        crmFields: { preferredContact: form.preferredContact, ...(photoFields.photoBatch ? photoFields : {}) },
       },
       );
       trackLead("seller", { form: "seller-intake", form_location: effectiveSourcePage, page: effectiveSourcePage });
@@ -268,13 +310,13 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
     <div className="border border-bone bg-white">
       <div className="border-b border-bone bg-navy-deep px-5 py-5 sm:px-8">
         <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Confidential Seller Desk</p>
-        <h3 className="mt-2 font-serif text-2xl text-white">
-          {step === 1 ? "Where is the property?" : "How should Carlos contact you?"}
+        <h3 ref={mapSectionRef} tabIndex={-1} className="mt-2 font-serif text-2xl text-white">
+          {step === 1 ? "Where is the property?" : "Review your property and register"}
         </h3>
         <p className="mt-2 font-sans text-sm leading-relaxed text-white/75">
           {step === 1
-            ? "Enter the address, then choose how you’d like Carlos to reach you."
-            : "Tell Carlos how to reach you and what you’re considering."}
+            ? "Enter the street, city and ZIP code to review the location on Google Maps."
+            : "Check the property below and register to request a private review with Carlos and our team."}
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
@@ -294,6 +336,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
               <input
                 required
                 ref={addressRef}
+                readOnly={matching}
                 name="propertyAddress"
                 type="text"
                 placeholder={MAPS_KEY ? "Start typing your street address…" : "Street address or building name"}
@@ -301,14 +344,24 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
                 style={{ paddingLeft: "2.75rem" }}
                 className="form-input w-full"
                 value={form.propertyAddress}
-                onChange={set("propertyAddress")}
+                onChange={(event) => {
+                  const propertyAddress = event.target.value;
+                  setForm((current) => ({
+                    ...current,
+                    propertyAddress,
+                    city: current.placeId || current.city === matchCityFromAddress(current.propertyAddress) || current.city === "Other" ? "" : current.city,
+                    lat: "",
+                    lng: "",
+                    placeId: "",
+                  }));
+                }}
                 onFocus={initPlaces}
               />
             </div>
           </Field>
 
           <Field label="City (auto-detected from your address if left blank)">
-            <select name="city" className="form-input w-full" value={form.city} onChange={set("city")}>
+            <select disabled={matching} name="city" className="form-input w-full" value={form.city} onChange={set("city")}>
               <option value="">Select city…</option>
               {CITIES.map((c) => <option key={c}>{c}</option>)}
             </select>
@@ -318,13 +371,16 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
             {stepErr && <span className="font-sans text-sm text-red-700">{stepErr}</span>}
           </p>
 
-          <button type="submit" className="group flex w-full items-center justify-center gap-3 bg-navy py-4 font-mono text-xs uppercase tracking-[0.12em] text-white transition-all hover:bg-gold">
-            Continue to Contact Details
+          <button type="submit" disabled={matching} aria-busy={matching} className="group flex w-full items-center justify-center gap-3 bg-navy py-4 font-mono text-xs uppercase tracking-[0.12em] text-white transition-all hover:bg-gold">
+            {matching ? "Locating your property…" : "Review Property Location"}
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </button>
 
+          <p className="text-center font-sans text-xs leading-relaxed text-navy/75">
+            Continuing records the address and sends it to Google Maps for a location preview. We ask for contact details next.
+          </p>
           <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
-            Free · Confidential · No listing commitment · {CONTACT.licenseDisplay}
+            Confidential · No listing commitment · {CONTACT.licenseDisplay}
           </p>
         </form>
       ) : (
@@ -347,6 +403,20 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
           <input type="hidden" name="placeId" value={form.placeId} />
           <div style={{ position: "absolute", left: "-9999px" }} aria-hidden="true">
             <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" />
+          </div>
+
+          <SellerPropertyMap address={form.propertyAddress} city={form.city} lat={form.lat} lng={form.lng} />
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => {
+                setStep(1);
+                window.requestAnimationFrame(() => addressRef.current?.focus());
+              }}
+              className="inline-flex min-h-11 items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink hover:underline"
+            >
+              <ArrowLeft size={11} /> Edit address
+            </button>
           </div>
 
           {/* Market snapshot interstitial — official closed-sales context for their city */}
@@ -375,20 +445,6 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
               </p>
             </div>
           )}
-
-          <div className="flex items-start justify-between gap-4">
-            <p className="font-sans text-sm text-navy/70">
-              <span className="font-medium text-navy">{form.propertyAddress}</span>
-              {form.city ? `, ${form.city}` : ""}
-            </p>
-            <button
-              type="button"
-              onClick={() => setStep(1)}
-              className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink hover:underline"
-            >
-              <ArrowLeft size={11} /> Edit address
-            </button>
-          </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Full Name *">
@@ -463,9 +519,14 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
             {status === "error" && <span className="font-sans text-sm text-red-700">{err}</span>}
           </p>
 
+          <p className="font-sans text-xs leading-relaxed text-navy/75">
+            Google Maps helps locate the address. We may use AI to organize your request and support research.
+            Carlos and our team review the property details and comparable sales before advising you.
+          </p>
+
           <button type="submit" disabled={status === "submitting"} className="group flex w-full items-center justify-center gap-3 bg-navy py-4 font-mono text-xs uppercase tracking-[0.12em] text-white transition-all hover:bg-gold disabled:opacity-60">
             {status === "submitting" ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
-            {status === "submitting" ? "Sending…" : "Request Your Private Seller Strategy Review"}
+            {status === "submitting" ? "Sending…" : "Register for a Private Seller Review"}
           </button>
 
           <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-navy/70">

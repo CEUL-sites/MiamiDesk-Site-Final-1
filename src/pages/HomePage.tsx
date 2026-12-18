@@ -1,3 +1,4 @@
+import { Explore, PageGuide } from "../components/PageGuide";
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Navbar } from "../components/Navbar";
@@ -53,13 +54,20 @@ export default function HomePage() {
           initialAddress={addressTransfer?.address ?? ""}
           addressTransfer={addressTransfer}
         />
+        <PageGuide page="home" />
+        <Explore title="How we price and market a home">
         <HomepageListingApproach />
+        </Explore>
         <Proof />
+        <Explore title="Buying, relocating or referring a client">
         <HomepageObjectives />
+        </Explore>
         {/* Agent questions for search and AI answer engines; schema shares the array. */}
         <HomepageFaq />
         {/* Buyers can still jump here from the Search homes shortcut. */}
+        <Explore title="Search South Florida homes">
         <ListingsBrowser compact />
+        </Explore>
         {/* Global Footer (Preserved untouched in Phase 1) */}
         <Footer />
         <MobileStickyCTA />

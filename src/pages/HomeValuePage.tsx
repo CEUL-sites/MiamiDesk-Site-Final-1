@@ -1,3 +1,4 @@
+import { Explore } from "../components/PageGuide";
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { JsonLd } from "../components/SEO/JsonLd";
@@ -16,25 +17,25 @@ const HOW_IT_WORKS = [
     id: "step-1",
     num: "01",
     icon: Target,
-    title: "Submit Your Property",
+    title: "Your address",
     shortLabel: "01 · Address Intake",
-    body: "Enter your street address and city. Our team reviews every submission—no automated reports or call-center scripts.",
+    body: "Tell us about improvements a listing photo might miss.",
   },
   {
     id: "step-2",
     num: "02",
     icon: TrendingUp,
-    title: "MLS Comparable & Absorption Analysis",
+    title: "Local comparisons",
     shortLabel: "02 · Live MLS Comps",
-    body: "Active competition, recent closed sales, pending contracts, and months-of-inventory pulled directly from the Miami and South Florida REALTORS® MLS.",
+    body: "We compare recent sales and homes competing for the same buyers.",
   },
   {
     id: "step-3",
     num: "03",
     icon: Clock,
-    title: "Private Strategy Review",
+    title: "Your price range",
     shortLabel: "03 · Pricing Brief",
-    body: "You receive a property-specific price range and positioning brief tailored to your timeline, with zero obligation to list.",
+    body: "Carlos will discuss the range, likely costs and next steps with you.",
   },
 ] as const;
 
@@ -183,7 +184,7 @@ export default function HomeValuePage() {
         <Navbar />
 
         {/* Section 1: Address-First Split-Screen Valuation Hero */}
-        <section className="relative overflow-hidden bg-[#060D18] pt-24 pb-20 md:pt-32 md:pb-28 text-white">
+        <section className="relative overflow-hidden bg-[#060D18] pt-32 pb-10 md:pt-40 md:pb-14 text-white">
           <div
             className="pointer-events-none absolute right-0 top-0 h-[480px] w-[480px] rounded-full bg-gold/[0.05] blur-[110px]"
             aria-hidden="true"
@@ -193,16 +194,13 @@ export default function HomeValuePage() {
             aria-hidden="true"
           />
 
-          {/* This week's closed sales, Broward + Miami-Dade (live Bridge IDX). Renders nothing if the feed is unavailable. */}
-          <div className="relative -mt-4 mb-10 md:-mt-6 md:mb-12">
-            <ClosedSalesTicker />
-          </div>
+
 
           <div className="relative mx-auto max-w-7xl px-6 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-12">
             {/* Left Column: Editorial Positioning & Interactive 3-Step Process */}
             <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:pr-4">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold">
-                Confidential · MLS Comparative Analysis · South Florida
+                South Florida · Private home valuation
               </p>
               <h1
                 className="mt-5 font-serif leading-[1.08] tracking-tight text-white"
@@ -212,7 +210,7 @@ export default function HomeValuePage() {
                 <em className="font-normal italic text-gold">Property Worth Today?</em>
               </h1>
               <p className="mt-5 max-w-xl font-sans text-base leading-relaxed text-white/75 sm:text-lg">
-                Get a private price range and a preliminary estimate of what you could keep after selling.
+                Request a price range based on nearby sales and an estimate of your proceeds. Carlos will follow up personally.
               </p>
 
               {/* The form follows the main offer in the reading order. */}
@@ -220,7 +218,7 @@ export default function HomeValuePage() {
                 href="#valuation-form"
                 className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 bg-gold px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-navy lg:hidden"
               >
-                Request My Private Valuation
+                  Start with my address
                 <ArrowDown size={14} aria-hidden="true" />
               </a>
 
@@ -258,26 +256,26 @@ export default function HomeValuePage() {
                   href="#net-calculator"
                   className="inline-flex min-h-11 items-center gap-2 border border-white/20 bg-white/[0.03] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:border-gold hover:text-gold"
                 >
-                  Calculate Estimated Net Proceeds
+                  Estimate my proceeds
                   <ArrowDown size={14} className="text-gold" />
                 </a>
                 <a
                   href="/sell"
                   className="inline-flex min-h-11 items-center gap-2 px-2 py-3 font-mono text-xs uppercase tracking-[0.12em] text-gold/90 transition-colors hover:text-white"
                 >
-                  Explore Seller Representation
+                  See the selling plan
                   <ArrowRight size={14} />
                 </a>
               </div>
 
-              <p className="mt-6 font-mono text-xs uppercase tracking-[0.12em] text-white/60">
-                {CONTACT.licenseDisplay} · United Realty Group · 25 Years South Florida Experience
-              </p>
+
             </div>
           </div>
         </section>
 
         {/* Section 2: Interactive Valuation Methodology Comparator & Deliverables */}
+        <ClosedSalesTicker />
+        <Explore title="How we evaluate your home">
         <section className="border-b border-hairline bg-white py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-6">
             <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
@@ -406,6 +404,7 @@ export default function HomeValuePage() {
             </div>
           </div>
         </section>
+        </Explore>
 
         {/* Section 3: Interactive Seller Net Proceeds Calculator */}
         <SellerNetCalculator sourcePage="home-value" />
@@ -423,10 +422,11 @@ export default function HomeValuePage() {
             </div>
 
             <div className="mt-10 border border-bone bg-white px-6 py-2 md:px-10">
-              <FaqAccordion faqs={HOME_VALUE_FAQS} tone="light" defaultOpen={0} />
+              <FaqAccordion faqs={HOME_VALUE_FAQS} tone="light" defaultOpen={-1} />
             </div>
 
             {/* Valuation & Timing Research Guides */}
+        <Explore title="Pricing and timing guides">
             <div className="mt-16 border-t border-bone pt-12">
               <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
                 <div>
@@ -479,6 +479,7 @@ export default function HomeValuePage() {
                 </a>
               </div>
             </div>
+        </Explore>
           </div>
         </section>
 

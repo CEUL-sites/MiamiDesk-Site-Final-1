@@ -27,10 +27,11 @@ assert.ok(visible.every((l) => l.approved), "only approved entries are shown");
 
 const browser = readFileSync("src/components/portal/PortalBrowser.tsx", "utf8");
 assert.match(browser, /role="tablist"/, "portal search and submit are tabs of one block");
-assert.match(browser, /CooperationRegisterForm/, "submissions go through the Cooperation Register (Sheets + HubSpot)");
+assert.match(browser, /cooperation-register/, "cooperation registration stays accessible");
+assert.match(browser, /ReferralIntakeForm/, "buyer searches require agent registration");
 const desk = readFileSync("src/pages/GlobalDeskPage.tsx", "utf8");
-assert.match(desk, /<PortalBrowser lang=\{lang\} \/>/, "the portal block lives on the Global Desk page");
+assert.match(desk, /<PortalBrowser lang=\{lang\} onReview/, "the portal block lives on the Global Desk page");
 assert.ok(!/ListingsBrowser|fetchListings|bridge/i.test(browser), "PortalBrowser must not mix MLS (IDX) data");
-assert.match(browser, /Not MLS/, "portal cards must label their source");
+assert.equal(visible.length, 0, "no private inventory in the public catalog");
 
 console.log(`verify:portal ok (${PORTAL_LISTINGS.length} entries)`);

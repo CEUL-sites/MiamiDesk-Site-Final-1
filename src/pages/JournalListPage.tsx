@@ -199,29 +199,21 @@ export default function JournalListPage() {
         <Navbar />
 
         {/* ── SECTION 1: Editorial Hero ─────────────────────────────── */}
-        <section className="relative overflow-hidden bg-navy-deep pt-24 pb-16 text-center">
+        <section className="relative overflow-hidden bg-navy-deep pt-32 pb-9 text-center">
           <AuroraBackground />
           <div className="relative z-10 mx-auto max-w-4xl px-6">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold font-semibold">
-              Market Commentary · United Realty Group
+            HomesProfessional · Carlos Uzcategui
             </p>
             <h1 className="mt-4 font-serif text-4xl leading-tight text-white md:text-6xl tracking-tight">
               South Florida Market Journal
             </h1>
-            <p className="mx-auto mt-5 max-w-2xl font-sans text-base leading-relaxed text-white/75">
-              Property-level intelligence on pricing, net proceeds, timing, market risk, and cross-border demand —
-              written from 25 years of transaction experience, not recycled headlines.
-            </p>
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white/[0.04] px-4 py-1.5 backdrop-blur-sm">
-              <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/80">
-                Carlos Uzcategui, REALTOR® · FL SL705771 · Since 2001 · {posts.length} Published Analyses
-              </span>
-            </div>
+          <p className="mt-4 text-base text-white/80">Local sales, pricing decisions and practical guides for your next move.</p>
           </div>
         </section>
 
         {/* ── SECTION 3: Search, Filter & Paginated Intelligence Feed ─ */}
-        <section className="border-b border-hairline bg-white py-6 shadow-xs sticky top-16 z-30 backdrop-blur-md bg-white/95">
+        <section className="border-b border-hairline bg-white py-5">
           <div className="mx-auto max-w-7xl px-5 lg:px-8 space-y-4">
             <div className="relative max-w-xl mx-auto">
               <Search size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-navy/70" />
@@ -229,7 +221,7 @@ export default function JournalListPage() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder="Search by city or topic (e.g. Weston, Brickell, Net Proceeds, Post-Occupancy, Spain)..."
+                placeholder="Search by city or topic"
                 aria-label="Search market journal articles"
                 className="w-full rounded-full border border-bone bg-ivory/60 pl-11 pr-10 py-3 font-sans text-sm text-navy placeholder:text-navy/65 outline-none transition-all focus:border-gold focus:bg-white focus:ring-2 focus:ring-gold/20"
               />
@@ -245,12 +237,12 @@ export default function JournalListPage() {
               )}
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-1.5 pt-0.5">
+            <div className="hp-topic-bar">
               {categories.map((cat) => {
                 const active = activeCategory === cat;
                 return (
                   <button
-                    key={cat}
+                    key={cat} aria-pressed={active}
                     type="button"
                     onClick={() => handleCategoryChange(cat)}
                     className={`rounded-full px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.12em] transition-all duration-200 ${
@@ -270,9 +262,10 @@ export default function JournalListPage() {
         <section className="mx-auto max-w-7xl px-5 py-12 lg:px-8">
           {/* Featured Flagship Briefing Banner (shown on default All view) */}
           {isDefaultUnfilteredView && featuredPost && (
-            <article className="mb-10 overflow-hidden rounded-xl border border-gold/40 bg-navy-deep text-white shadow-md">
-              <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.35fr_0.65fr] lg:items-center lg:p-10">
-                <div>
+              <article className="mb-10 overflow-hidden bg-navy-deep text-white">
+                <div className="grid items-center lg:grid-cols-2">
+                  <img className="hp-journal-art" src="/images/hero/global.webp" alt="" />
+                  <div className="p-6 lg:p-10">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="rounded bg-gold px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep">
                       Featured Briefing
@@ -288,18 +281,7 @@ export default function JournalListPage() {
                   <h2 className="mt-4 font-serif text-2xl leading-snug text-white sm:text-3xl lg:text-4xl">
                     {featuredPost.title}
                   </h2>
-                  <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-white/75 sm:text-base">
-                    {featuredPost.excerpt}
-                  </p>
-                </div>
-                <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                    Miami Global Desk · Bilateral Mandate Structure
-                  </p>
-                  <p className="font-sans text-xs leading-relaxed text-white/65">
-                    How foreign property owners, developers, and local listing agencies connect selected international
-                    inventory with Greater Miami’s REALTOR® ecosystem of 93,000 members while retaining the local mandate.
-                  </p>
+                    <p className="my-5 line-clamp-2 text-sm leading-relaxed text-white/80">{featuredPost.excerpt}</p>
                   <Link
                     to={`/journal/${featuredPost.slug}`}
                     className="inline-flex min-h-11 items-center gap-2 bg-gold px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep transition-colors hover:bg-white"
@@ -316,8 +298,8 @@ export default function JournalListPage() {
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-navy/65">
               {isDefaultUnfilteredView
-                ? `Showing ${visiblePosts.length} curated analyses (+1 featured briefing) of ${posts.length} published`
-                : `Showing ${visiblePosts.length} of ${filteredPosts.length} matching analyses`}
+                  ? `Latest articles · ${posts.length} in the archive`
+                  : `${visiblePosts.length} of ${filteredPosts.length} matches`}
             </p>
             {(activeCategory !== 'All' || searchQuery) && (
               <button
@@ -348,54 +330,14 @@ export default function JournalListPage() {
           ) : (
             <>
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {visiblePosts.map((post) => (
-                  <article
-                    key={post.slug}
-                    className="group flex flex-col rounded-xl border border-bone/80 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_12px_28px_rgba(6,17,31,0.08)] overflow-hidden"
-                  >
-                    <div className="h-1 w-full gold-gradient" />
-
-                    <div className="flex flex-1 flex-col p-6 sm:p-7">
-                      <div className="flex flex-wrap items-center gap-2">
-                        {post.slug === FEATURED_JOURNAL_SLUG && (
-                          <span className="rounded-md bg-navy px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white">
-                            Featured
-                          </span>
-                        )}
-                        <span className="inline-block self-start rounded-md border border-gold/30 bg-gold/5 px-2.5 py-1 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink font-semibold">
-                          {post.category || 'Market Insight'}
-                        </span>
-                      </div>
-
-                      <h2 className="mt-3.5 font-serif text-xl leading-snug text-navy-deep group-hover:text-gold-deep transition-colors">
-                        {post.title}
-                      </h2>
-
-                      <div className="mt-2.5 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-navy/80">
-                        <span>{formatDate(post.date)}</span>
-                        {post.readTime && (
-                          <>
-                            <span>·</span>
-                            <span className="flex items-center gap-1">
-                              <Clock size={11} className="text-gold" />
-                              {post.readTime} min read
-                            </span>
-                          </>
-                        )}
-                      </div>
-
-                      <p className="mt-3.5 flex-1 font-sans text-sm leading-relaxed text-navy/70 line-clamp-4">
-                        {post.excerpt}
-                      </p>
-
-                      <Link
-                        to={`/journal/${post.slug}`}
-                        className="mt-6 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.12em] text-gold-ink transition-colors group-hover:text-gold"
-                      >
-                        Read Full Analysis
-                        <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
-                      </Link>
-                    </div>
+                {visiblePosts.map((post,index) => (
+                  <article key={post.slug} className="hp-journal-card">
+                    {index < 3 && <img src={["/images/hero/markets.webp", "/images/hero/buyers.webp", "/images/posters/luxury_home_walkthrough-20261012.jpg"][index]} alt="" loading="lazy" decoding="async" />}
+                    <span className="hp-section-label">{post.category || "Market insight"}</span>
+                    <h2><Link to={`/journal/${post.slug}`}>{post.title}</Link></h2>
+                    <p className="flex flex-wrap items-center gap-2">{formatDate(post.date)}
+                      {post.readTime && <><Clock size={13} aria-hidden="true" />{post.readTime} min read</>}
+                    </p>
                   </article>
                 ))}
               </div>
@@ -459,10 +401,10 @@ export default function JournalListPage() {
               South Florida · Private Seller Desk
             </p>
             <h2 className="mx-auto mt-4 max-w-xl font-serif text-2xl leading-snug text-white md:text-3xl">
-              Request a confidential strategy review for your South Florida property.
+              What would these numbers mean for your home?
             </h2>
             <p className="mx-auto mt-3 max-w-xl font-sans text-sm leading-relaxed text-white/70">
-              Pricing calibration, net proceeds modeling, and MLS positioning reviewed directly with Carlos Uzcategui.
+              Ask Carlos to compare recent sales near you.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Link

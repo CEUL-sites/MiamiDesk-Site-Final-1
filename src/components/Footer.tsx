@@ -171,26 +171,9 @@ export function Footer() {
     <footer className="relative overflow-hidden bg-navy-deep text-white border-t border-gold/30 pb-24 lg:pb-16">
       <AuroraBackground variant="subtle" />
 
-      {/* Tier 1: Static Institutional Trust Strip (Replaces animated ticker) */}
-      <div className="relative z-10 border-b border-white/10 bg-black/30 px-6 py-3.5 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
-          <div className="flex items-center gap-2.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
-            <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/80">
-              {t.trustYears}
-            </span>
-          </div>
-          <div className="font-mono text-xs uppercase tracking-[0.12em] text-gold font-medium">
-            {t.trustAssociation}
-          </div>
-          <div className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-            {t.trustUrg}
-          </div>
-        </div>
-      </div>
 
       {/* Tier 2: 4-Column Main Advisory & Directory Grid */}
-      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4 md:py-16">
+      <div className="relative z-10 mx-auto grid max-w-7xl gap-7 px-6 py-9 md:grid-cols-2">
         
         {/* Column 1: Principal & Brokerage Governance */}
         <div>
@@ -207,9 +190,7 @@ export function Footer() {
           <p className="font-mono mt-1 text-xs uppercase tracking-[0.12em] text-gold font-medium">
             {t.license}
           </p>
-          <p className="mt-3 max-w-xs font-sans text-xs font-light leading-relaxed text-white/75">
-            {t.bio}
-          </p>
+
 
           <div className="mt-5 border-t border-white/10 pt-4">
             <div className="flex items-center gap-3">
@@ -229,38 +210,10 @@ export function Footer() {
               </svg>
               <span className="font-sans text-xs text-white/75 font-light">{t.equalHousing}</span>
             </div>
-            <p className="mt-2.5 font-sans text-xs font-light leading-relaxed text-white/60">
-              {t.membership}
-            </p>
+
           </div>
         </div>
 
-        {/* Column 2: Client Advisory Services */}
-        <div>
-          <h2 className="font-mono mb-4 text-xs uppercase tracking-[0.12em] text-gold font-semibold">
-            {t.servicesHeading}
-          </h2>
-          <div className="space-y-2.5 font-sans text-sm">
-            {navigation.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="block py-1 text-white/75 transition-colors hover:text-gold"
-              >
-                {item.name}
-              </a>
-            ))}
-            <a href="/market-data" className="block py-1 text-white/75 transition-colors hover:text-gold">
-              {t.marketData}
-            </a>
-            <a href="/reviews" className="block py-1 text-white/75 transition-colors hover:text-gold">
-              {t.reviews}
-            </a>
-            <a href="/about" className="block py-1 text-white/75 transition-colors hover:text-gold">
-              {t.about}
-            </a>
-          </div>
-        </div>
 
         {/* Column 3: Direct Advisory Channels */}
         <div>
@@ -333,6 +286,36 @@ export function Footer() {
           </div>
         </div>
 
+      </div>
+      <details className="hp-index">
+        <summary>{es ? "Servicios y mercados · Florida y España" : "Services and local guides · Florida and Spain"}</summary>
+        <div className="grid gap-6 pb-6 md:grid-cols-2">
+        {/* Column 2: Client Advisory Services */}
+        <div>
+          <h2 className="font-mono mb-4 text-xs uppercase tracking-[0.12em] text-gold font-semibold">
+            {t.servicesHeading}
+          </h2>
+          <div className="space-y-2.5 font-sans text-sm">
+            {navigation.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                className="block py-1 text-white/75 transition-colors hover:text-gold"
+              >
+                {item.name}
+              </a>
+            ))}
+            <a href="/market-data" className="block py-1 text-white/75 transition-colors hover:text-gold">
+              {t.marketData}
+            </a>
+            <a href="/reviews" className="block py-1 text-white/75 transition-colors hover:text-gold">
+              {t.reviews}
+            </a>
+            <a href="/about" className="block py-1 text-white/75 transition-colors hover:text-gold">
+              {t.about}
+            </a>
+          </div>
+        </div>
         {/* Column 4: Bilateral Reach & Prime Markets */}
         <div>
           <h2 className="font-mono mb-4 text-xs uppercase tracking-[0.12em] text-gold font-semibold">
@@ -393,18 +376,22 @@ export function Footer() {
           </div>
         </div>
       </div>
+      </details>
 
       {/* Tier 4: Regulatory Disclosures, Copyright & Legal Protection */}
       <div className="relative z-10 border-t border-white/10 px-6 py-6 md:py-8">
         <div className="mx-auto max-w-7xl space-y-4 md:space-y-6">
           <div className="max-w-5xl space-y-2.5 font-sans text-xs font-light leading-relaxed text-white/70 md:space-y-3 md:leading-loose" data-nosnippet>
             <p className="font-semibold text-white/90">{PUBLIC_COMPLIANCE}</p>
+            <details><summary className="cursor-pointer py-3 text-white/90">{es ? "Información legal y fuentes" : "Disclosures and sources"}</summary>
+              <p>{t.bio} {t.membership}</p>
             <p>{t.disclaimerAffiliation}</p>
             <p>{t.disclaimerMark}</p>
             <p>{t.disclaimerJurisdiction}</p>
             <p>
               {t.officeLabel} {CONTACT.address} · {t.brokerageOffice} {CONTACT.officePhoneUS}. {t.disclaimerSources}
             </p>
+            </details>
           </div>
 
           <div className="flex flex-col items-center justify-between gap-3 border-t border-white/5 pt-4 md:flex-row md:gap-5">

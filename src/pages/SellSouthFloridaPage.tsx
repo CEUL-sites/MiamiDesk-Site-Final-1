@@ -1,3 +1,4 @@
+import { Explore, PageGuide } from "../components/PageGuide";
 import { RanchDeskBadge } from "../components/RanchDeskBadge";
 import { LEAD_MAGNETS } from "../constants";
 import { trackFunnelEvent } from "../lib/analytics";
@@ -141,6 +142,7 @@ export default function SellSouthFloridaPage() {
           </div>
         </section>
 
+        <PageGuide page="sellers" />
         <SellerVideoExplainers />
 
         <div className="border-b border-bone bg-ivory px-5 py-5 text-navy">
@@ -155,14 +157,18 @@ export default function SellSouthFloridaPage() {
         </div>
 
         {/* Section 2 & 3: Listing method & Cooperating Market Comparator */}
+        <Explore title="Photography, pricing and buyer outreach">
         <div id="selling-system"><SellerSellingSystem /></div>
+        </Explore>
 
 
         {/* Section 4: Interactive Net Proceeds Calculator */}
         <SellerNetCalculator sourcePage="sell-south-florida" />
 
         {/* United Realty Group Corporate HQ, 19 Florida Office Locations & Affiliated Title / Mortgage Partners */}
+        <Explore title="Meet the United Realty Group team">
         <UrgCorporateShowcase variant="sellers" />
+        </Explore>
 
         {/* Section 5: Proven Client Track Record (Diego Tolotto post-occupancy & verified reviews) */}
         <Testimonials />
@@ -171,7 +177,9 @@ export default function SellSouthFloridaPage() {
         <FAQ />
 
         {/* Seller Research Library — compact topic tiles that open a briefing sheet */}
+        <Explore title="Seller guides and checklists">
         <SellerResearchLibrary />
+        </Explore>
 
         <Footer />
         <MobileStickyCTA />

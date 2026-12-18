@@ -1,3 +1,4 @@
+import { Explore, PageGuide } from "../components/PageGuide";
 import "../components/landing-entry.css";
 import { useState } from "react";
 import { trackMicroConversion } from "../lib/analytics";
@@ -258,14 +259,14 @@ export default function BuyersPage() {
             <div>
               <p className="advisory-eyebrow">South Florida · Buyer representation</p>
               <h1 id="buyer-hero-heading">
-                Find the right home. <em>Know what to offer.</em>
+                Where would you <em>buy or invest?</em>
               </h1>
               <p className="advisory-summary">
-                Tell us where you want to live and what you plan to spend. We’ll narrow the search and compare recent sales before you make an offer.
+                Start in South Florida or choose another market. Preview your criteria, then register for a shortlist reviewed by Carlos and our team.
               </p>
               <div className="advisory-actions">
                 <a
-                  href="#buyer-mandate"
+                  href="#buyer-brief"
                   className="advisory-primary"
                   onClick={() =>
                     trackMicroConversion("hp_cta_click", {
@@ -314,8 +315,8 @@ export default function BuyersPage() {
         {/* Primary Live Bridge IDX Search Browser */}
         <ListingsBrowser
           compact
-          heading="Search Live Miami & South Florida MLS Inventory"
-          subtitle="Filter active and pending residences across Weston, Coral Gables, Brickell, Fort Lauderdale, Aventura, and Boca Raton — or click any property card to inspect the interactive gallery."
+          heading="Homes for sale in South Florida"
+          subtitle="Filter by location, price and bedrooms. Open a home to see photos and details."
         />
 
         {/* Section 2: Six-Stage Acquisition Mandate */}
@@ -327,10 +328,10 @@ export default function BuyersPage() {
                 Confidential Buyer Desk
               </p>
               <h2 className="mt-3 font-serif text-3xl text-navy-deep md:text-4xl">
-                Define Your South Florida Acquisition Brief
+                What would you like to see?
               </h2>
               <p className="mx-auto mt-3 max-w-xl font-sans text-sm leading-relaxed text-navy/70">
-                Share your target neighborhoods, budget, and timeline. Our team reviews every mandate from the Weston office.
+                Share your budget, locations and timing. Carlos will follow up to narrow your shortlist.
               </p>
             </div>
 
@@ -355,17 +356,23 @@ export default function BuyersPage() {
               </div>
 
               <div className="mt-8 border border-bone bg-white px-6 py-2 md:px-10">
-                <FaqAccordion faqs={BUYER_FAQS} tone="light" defaultOpen={0} />
+                <FaqAccordion faqs={BUYER_FAQS} tone="light" defaultOpen={-1} />
               </div>
             </div>
           </div>
         </section>
 
+        <PageGuide page="buyers" />
+        <Explore title="From your first offer to closing">
         <FloridaBuyerJourney />
+        </Explore>
 
+        <Explore title="Watch the buyer video series">
         {/* MIAMI REALTORS® + RWorld Video Hub (Only a REALTOR® · Buyer Advocacy) */}
         <RealtorAssociationVideoHub variant="buyers" />
+        </Explore>
 
+        <Explore title="Comparing properties and specialized buyer services">
         {/* Section 3: Interactive Buyer Underwriting & Specialized Desks */}
         <section className="border-t border-hairline bg-white py-16 md:py-24">
           <div className="mx-auto max-w-6xl px-6">
@@ -437,13 +444,13 @@ export default function BuyersPage() {
                   <figure className="overflow-hidden rounded-xl border border-bone bg-navy-deep shadow-[0_20px_50px_rgba(11,30,63,0.14)]">
                     <div className="aspect-[4/3] overflow-hidden">
                       <img
-                        src="/images/carlos-waterfront-editorial-20261012.jpg"
-                        alt="Carlos Uzcategui conducting a local property review on the Miami waterfront"
-                        width={1920}
-                        height={1081}
+                        src="/images/ceul-headshot-dec16.png"
+                        alt="Carlos Uzcategui, United Realty Group"
+                        width={597}
+                        height={620}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover object-[center_42%]"
+                        className="aspect-[4/3] h-full w-full bg-black object-contain"
                       />
                     </div>
                     <figcaption className="border-t border-white/10 bg-navy-deep px-6 py-5">
@@ -560,13 +567,19 @@ export default function BuyersPage() {
             </div>
           </div>
         </section>
+        </Explore>
 
+        <Explore title="Meet the brokerage and closing team">
         {/* United Realty Group Corporate HQ, 19 FL Office Locations & Affiliated Lending / Title Partners */}
         <UrgCorporateShowcase variant="buyers" />
+        </Explore>
 
+        <Explore title="Explore homes in Spain">
         {/* GILMAR × United Realty Group Spain Acquisition Desk */}
         <SpainPartnerPortal variant="buyers" />
+        </Explore>
 
+        <Explore title="South Florida market and relocation guide">
         {/* Section 4: Interactive 3-Lens Regional Fundamentals Explorer (Replaces 9-Card Wall) */}
         <section className="relative overflow-hidden bg-navy-deep py-16 md:py-24">
           <AuroraBackground variant="subtle" />
@@ -633,6 +646,7 @@ export default function BuyersPage() {
             </p>
           </div>
         </section>
+        </Explore>
 
         <Footer />
         <MobileStickyCTA />

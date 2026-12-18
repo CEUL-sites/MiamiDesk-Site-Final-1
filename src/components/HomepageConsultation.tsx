@@ -43,7 +43,7 @@ export function HomepageConsultation({
       id="contact"
       data-sticky-cta-guard
       aria-labelledby="consultation-heading"
-      className="border-t border-hairline bg-navy-deep py-16 text-white md:py-24"
+      className="border-t border-hairline bg-navy-deep py-10 text-white md:py-14"
     >
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14 items-start">
@@ -88,6 +88,9 @@ export function HomepageConsultation({
                 </div>
               </div>
 
+            </div>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-white/85">Tell us about your home. Carlos will follow up to review comparable sales, likely costs and your preferred move date.</p>
+            <details className="mt-4"><summary className="cursor-pointer py-3 text-gold">Experience and consultation process</summary>
               {/* 4 Visual Stat Chips instead of multi-paragraph biography */}
               <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-5 sm:grid-cols-4">
                 {CREDENTIAL_STATS.map((stat) => (
@@ -102,7 +105,6 @@ export function HomepageConsultation({
                   </div>
                 ))}
               </div>
-            </div>
 
             {/* Interactive 3-Step Next Actions Selector */}
             <div className="mt-5 rounded-xl border border-white/15 bg-white/[0.03] p-5 backdrop-blur-sm sm:p-6">
@@ -163,6 +165,7 @@ export function HomepageConsultation({
                 Weston Branch: 15951 SW 41st St, Suite 700 · Corporate HQ: 1200 S. Pine Island Rd, Suite 600, Plantation · 19 Florida Office Locations · Affiliated Closing Partners: South Florida Title Associates (sftafl.com) &amp; Certified Home Loans (certifiedhomeloans.com)
               </p>
             </div>
+            </details>
           </div>
 
           {/* Right Column: Stable Intake Form Anchor #list-here (5 cols) */}
