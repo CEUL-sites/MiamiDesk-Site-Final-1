@@ -71,6 +71,37 @@ Search data still picks the topic, but only within the day's slot. Pick the best
 - No guarantees.
 - No figure without a primary source.
 
+## "Available Now" listing feature (proposed, not yet approved)
+
+On 2026-12-18 Carlos proposed featuring MLS listings that are cleared for advertising. This section sets the format. The first listing post must not go out before Carlos approves this section.
+
+**Cadence:** every other Tuesday, the buyer slot becomes "Available Now: <area or theme>". The other Tuesdays stay with buyer-process topics. The draft in PR 344 ("Waterfront Week") is the format prototype.
+
+**Source:** only listings in the Bridge IDX feed that are marked for internet display (IDX), pulled through the existing server-side functions on the day of the post. Re-check every listing's status before the PR is opened. Never show a listing whose seller opted out of internet display.
+
+**Each property shows:**
+
+- address or area, exactly as the feed permits
+- list price
+- beds, baths and living area
+- one or two facts from the listing record
+- the listing brokerage's name: "Listing courtesy of <brokerage>"
+- a link to its page on /listings
+
+**Each post shows:** the site's IDX disclaimer (`IDX_DISCLAIMER`), the MLS source and the date and time the data was pulled.
+
+**Language:**
+
+- Never "deal", "bargain", "below market" or "steal". A price comparison is allowed only when the post sets the list price beside a primary statistic it names. For example: "listed at $X per square foot; the city's Q3 2026 median was $Y (MIAMI REALTORS® + RWorld)".
+- Photos only where the feed licenses them for display.
+- No claims about the condition of a property beyond the listing remarks.
+
+**Pending and recently sold:** shown only where the MLS IDX rules allow it, and only as permitted. If the rules do not allow the price, no price is shown. Where the rules are unclear, they are left out.
+
+**First Step:** "Book a Buyer Strategy Consultation" (/buy). Carlos represents the buyer, not the listing seller, unless the property is his own listing.
+
+**Before the first post:** confirm the current Miami MLS IDX display rules, including pending, sold and attribution, against the MLS's own rules document, and record the version in docs/sources/.
+
 ## Automations
 
 - **Claude's morning run** follows this rotation.
