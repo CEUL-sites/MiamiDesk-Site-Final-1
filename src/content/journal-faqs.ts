@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'florida-real-estate-closing-process-sellers-2026': [
+    {
+      q: 'What happens at a real estate closing in Florida for the seller?',
+      a: 'The seller signs the deed, the settlement statement and the closing affidavits, the closing agent receives the buyer\'s funds, pays off the seller\'s mortgage and other liens, records the deed and disburses the net proceeds. Most of the work, including the title search, payoff letters and any association estoppel, happens in the weeks before closing day.',
+    },
+    {
+      q: 'How long does it take to close on a house in South Florida?',
+      a: 'The contract sets the closing date, and financed sales take longer than cash sales. In the MIAMI REALTORS® + RWorld October 2026 Broward release, single-family homes took a median 41 days from listing to contract and 78 days from listing to sale.',
+    },
+    {
+      q: 'Does the seller have to be present at closing in Florida?',
+      a: 'Not always. Florida allows online notarization under section 117.265 of the Florida Statutes, and sellers can often sign in advance or through a power of attorney the title company accepts. The title company decides which method it will accept, so confirm it early.',
+    },
+    {
+      q: 'Who pays documentary stamp tax on the deed in Florida?',
+      a: 'The seller usually pays it, but the contract controls. Section 201.02 sets the state rate at 70 cents per $100 of consideration, and Miami-Dade County applies a different rate structure. The title company calculates the exact amount on the settlement statement.',
+    },
+  ],
   'plantation-home-valuation-cma-net-proceeds-2027': [
     {
       q: 'What Are Plantation Home and Condo Prices Entering 2027?',
