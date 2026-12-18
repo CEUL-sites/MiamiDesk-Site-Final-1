@@ -518,3 +518,5 @@ body[data-desktop-cta] .whatsapp-float {
     display: none;
   }
 }
+
+body:has([data-protect-intake]) [data-floating-consultation] { visibility: hidden; pointer-events: none; }

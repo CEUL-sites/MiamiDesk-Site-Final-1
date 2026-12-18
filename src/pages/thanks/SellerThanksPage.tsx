@@ -1,3 +1,4 @@
+import { Consultation } from "../../components/Consultation";
 import { Helmet } from "react-helmet-async";
 import { Navbar } from "../../components/Navbar";
 import { Footer } from "../../components/Footer";
@@ -23,6 +24,7 @@ export default function SellerThanksPage() {
             <p className="mx-auto mt-6 max-w-lg font-sans text-base leading-relaxed text-white/60">
               Our team reviews your property and selling priorities, then contacts you to arrange your private seller strategy conversation. No listing commitment is required.
             </p>
+            <Consultation initial="seller" />
             <div className="mx-auto mt-8 max-w-md border border-gold/25 bg-gold/5 p-6 text-left">
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">While You Wait</p>
               <p className="mt-2 font-sans text-sm leading-relaxed text-white/70">

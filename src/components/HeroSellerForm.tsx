@@ -1,3 +1,4 @@
+import { Consultation } from "./Consultation";
 import { SellerBooking, sellerMeetingUrl } from "./SellerBooking";
 import { motion } from "motion/react";
 import { ArrowRight, MapPin, Loader2, CheckCircle2, Download } from "lucide-react";
@@ -294,6 +295,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
           <p className="mx-auto mt-3 max-w-sm font-sans text-sm leading-relaxed text-white/70">{t.successBody}</p>
         )}
 
+        {!bookingUrl && <Consultation initial="seller" es={lang==="es"} />}
         {/* Instant value at peak intent — deliver the Net Sheet now, not just "we'll get back to you" */}
         <div className="mt-6 border-t border-white/10 pt-5">
           <p className="mx-auto mb-3 max-w-sm font-sans text-[13px] leading-relaxed text-white/70">{t.netSheetIntro}</p>

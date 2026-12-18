@@ -1,3 +1,4 @@
+import { SellerIntakeForm } from "../../components/forms/SellerIntakeForm";
 import { Helmet } from "react-helmet-async";
 import { RanchDeskBadge } from "../../components/RanchDeskBadge";
 import { AssociationFilms } from "../../components/AssociationFilms";
@@ -230,6 +231,11 @@ export default function EsVenderPage() {
               <AssociationFilms lang="es" initialFilm="broward" location="es_sellers_hero" />
             </motion.div>
           </div>
+        </section>
+        <section id="informe" className="bg-ivory px-4 py-12">
+         <div className="mx-auto max-w-2xl"><h2 className="mb-5 font-serif text-3xl text-navy">¿En cuánto podría vender y cuánto le quedaría?</h2>
+          <SellerIntakeForm sourcePage="es-vender" es />
+         </div>
         </section>
 
         {/* ─── Selling Process ──────────────────────────────────── */}

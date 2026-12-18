@@ -1,3 +1,4 @@
+import { Consultation } from "./Consultation";
 import React, { useId, useRef, useState } from "react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { CONTACT, PUBLIC_COMPLIANCE } from "../constants";
@@ -118,6 +119,7 @@ export function LeadForm({ desk: suppliedDesk, intent = "seller", compactHeading
           <p className="mx-auto mt-4 max-w-md font-sans text-sm leading-relaxed text-navy/70">
             Your request has been routed through HomesProfessional.com. For urgent timing, use WhatsApp at {CONTACT.phoneUS}.
           </p>
+          {intent !== "referral" && <Consultation initial={intent} />}
           <button type="button" onClick={() => setStatus("idle")} className="mt-8 bg-navy px-8 py-4 font-sans text-xs font-bold uppercase tracking-[0.2em] text-white transition-colors hover:bg-gold">
             Send Another Request
           </button>

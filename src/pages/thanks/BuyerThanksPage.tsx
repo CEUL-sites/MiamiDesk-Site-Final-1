@@ -1,3 +1,4 @@
+import { Consultation } from "../../components/Consultation";
 import { Helmet } from "react-helmet-async";
 import { Navbar } from "../../components/Navbar";
 import { Footer } from "../../components/Footer";
@@ -8,7 +9,7 @@ import { CONTACT, LEAD_MAGNETS } from "../../constants";
 export default function BuyerThanksPage() {
   const [params] = useSearchParams();
   // GILMAR Spain Desk buyers share this conversion URL (GA4 lead event fires here)
-  // but must not be told they requested a Miami buyer brief.
+  // but must not be told they requested a buyer brief.
   if (params.get("desk") === "gilmar-spain") return <GilmarBuyerThanks es={params.get("lang") === "es"} />;
   return (
     <>
@@ -24,10 +25,11 @@ export default function BuyerThanksPage() {
               <BadgeCheck size={34} className="text-gold" />
             </div>
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Confirmed</p>
-            <h1 className="mt-4 font-serif text-4xl text-white">Miami buyer brief requested.</h1>
+            <h1 className="mt-4 font-serif text-4xl text-white">Buyer brief requested.</h1>
             <p className="mx-auto mt-6 max-w-lg font-sans text-base leading-relaxed text-white/60">
-              Our team will prepare a Miami buyer brief tailored to your neighborhoods, budget, and timeline. You will receive a confirmation by email shortly.
+              Our team will prepare a Miami buyer brief tailored to your neighborhoods, budget, and timeline. We’ll contact you to review the next steps.
             </p>
+            <Consultation initial="buyer" />
             <div className="mx-auto mt-8 max-w-md border border-gold/25 bg-gold/5 p-6 text-left">
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">While You Wait</p>
               <p className="mt-2 font-sans text-sm leading-relaxed text-white/70">

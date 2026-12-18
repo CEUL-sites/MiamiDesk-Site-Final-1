@@ -1,3 +1,4 @@
+import { BuyerSearchPanel } from "../../components/heroes/BuyerSearchPanel";
 import { Helmet } from "react-helmet-async";
 import { JsonLd } from "../../components/SEO/JsonLd";
 import { motion, type Variants } from "motion/react";
@@ -265,6 +266,7 @@ export default function EsComprarPage() {
             </motion.div>
           </div>
         </section>
+        <section className="bg-navy-deep px-4 py-10"><div className="mx-auto max-w-2xl"><BuyerSearchPanel es /></div></section>
 
         {/* ─── Buyer Profiles ───────────────────────────────────── */}
         <section className="bg-white py-20">

@@ -14,7 +14,7 @@ function mockFetch(backup: Behaviour) {
   (globalThis as { fetch: unknown }).fetch = async (url: string) => {
     calls.push(String(url));
     if (backup === "throw") throw new Error("network");
-    return { ok: backup === "ok", status: backup === "ok" ? 200 : 503 } as Response;
+    return Response.json({ accepted: backup === "ok" }, {status: backup === "ok" ? 200 : 503});
   };
 }
 const primary = (b: Behaviour) => async () => {
@@ -59,7 +59,8 @@ assert.ok((await outcome("fail", "throw")) instanceof Error);
 for (const accepted of [undefined, false, true]) {
   let conversions = 0;
   globalThis.fetch = async () => Response.json({ success: true, accepted });
-  await submitWithBackup(primary("fail"), lead, () => { conversions++; });
+  const delivery = submitWithBackup(primary("fail"), lead, () => { conversions++; });
+  if (accepted) await delivery; else await assert.rejects(delivery);
   assert.equal(conversions, accepted === true ? 1 : 0);
 }
 

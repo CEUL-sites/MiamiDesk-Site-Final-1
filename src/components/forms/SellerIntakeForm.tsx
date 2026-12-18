@@ -1,3 +1,6 @@
+import { useFormGuard } from "../../lib/useFormGuard";
+import { SellerReview } from "./SellerReview";
+import { Consultation, TimeRequest, meetingPreference } from "../Consultation";
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, MapPin, Send, TrendingUp } from "lucide-react";
 import { CONTACT, PUBLIC_COMPLIANCE } from "../../constants";
@@ -16,7 +19,7 @@ const CITIES = [
   "Coral Gables", "Coral Springs", "Doral", "Fort Lauderdale", "Hallandale Beach",
   "Hialeah", "Hollywood", "Homestead", "Kendall", "Key Biscayne",
   "Miami", "Miami Beach", "Miami Lakes", "Miramar", "Palm Beach",
-  "Pembroke Pines", "Pinecrest", "Plantation", "Pompano Beach", "South Miami",
+  "Davie", "Cooper City", "Southwest Ranches", "Pembroke Pines", "Pinecrest", "Plantation", "Pompano Beach", "South Miami",
   "Sunny Isles Beach", "Sunrise", "Weston", "West Palm Beach", "Other",
 ];
 
@@ -27,7 +30,7 @@ const VALUE_BANDS = [
 const INITIAL: Record<string, string> = {
   name: "", email: "", phone: "", propertyAddress: "", city: "",
   valueBand: "", occupancy: "", timeline: "", priorListing: "",
-  preferredContact: "WhatsApp", source: "seller-intake",
+  preferredContact: "Email", source: "seller-intake",
   lat: "", lng: "", placeId: "", messagingConsent: "no",
 };
 
@@ -60,7 +63,13 @@ function journalConversionSource(defaultSource: string): string {
   return `${defaultSource}|journal:${origin}|offer:${offer}|cta:${cta}`.slice(0, 200);
 }
 
-export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?: string } = {}) {
+export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { sourcePage?: string; es?:boolean } = {}) {
+  const guard=useFormGuard();
+  const [answers,update]=useState<Record<string,string>>({});
+  const [confirmed,confirm]=useState(false);
+  const [time,requestTime]=useState(false);
+  const locked=useRef(false);
+  const t=(en:string,sp:string)=>es?sp:en;
   const [effectiveSourcePage] = useState(() => journalConversionSource(sourcePage));
   const [form, setForm] = useState<Record<string, string>>({ ...INITIAL, source: effectiveSourcePage });
   const [step, setStep] = useState<1 | 2>(1);
@@ -124,6 +133,9 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
           // condo and Palm Beach city data is retained from the prior report.
           period: segmentPeriod(county, name === "single-family" ? "singleFamily" : "condoTownhome"),
         });
+        if (answers.propertyType==="Land" || answers.propertyType==="Other") return null;
+        if (answers.propertyType==="House") return sf?mk(sf,"single-family"):null;
+        if (["Condo","Townhome"].includes(answers.propertyType)) return condo?mk(condo,"condo/townhome"):null;
         if (sf && condo) return sf.ytdClosedSales >= condo.ytdClosedSales
           ? mk(sf, "single-family") : mk(condo, "condo/townhome");
         return sf ? mk(sf, "single-family") : mk(condo!, "condo/townhome");
@@ -139,7 +151,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
   // initial page load.
   const initPlaces = () => {
     const input = addressRef.current;
-    // Returning to step 1 via "Edit address" remounts a fresh input element —
+    // Returning to step 1 via the edit action remounts a fresh input element —
     // track the element Places is bound to (not a one-shot boolean) so the new
     // input gets autocomplete and a corrected address still refreshes lat/lng.
     if (!input || placesInput.current === input) return;
@@ -173,7 +185,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
       },
       () => {
         window.requestAnimationFrame(() => {
-          restoreManualAddressEntry(addressRef.current, "Street address or building name");
+          restoreManualAddressEntry(addressRef.current, t("Street address or building name","Dirección o nombre del edificio"));
         });
       },
     );
@@ -207,7 +219,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
     }
     const address = visible ? selected.propertyAddress.trim() : "";
     if (!address) {
-      setStepErr("Please enter the property address to continue.");
+      setStepErr(t("Please enter the property address to continue.","Indique la dirección para continuar."));
       return;
     }
     // City is a convenience for the step-2 market-snapshot lookup, not a hard
@@ -241,24 +253,35 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
     trackFunnelEvent("seller_intake_step1", { city, page: effectiveSourcePage });
     pushEvent("valuation_start", { form_name: "seller-intake", page: effectiveSourcePage });
 
+    pushEvent("property_address_entered",{form_name:"seller-intake"});
     setStep(2);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if(!confirmed || locked.current) return;
+    if(!form.name.trim() || (form.preferredContact!=="Email" && !form.phone.trim()) || (form.preferredContact==="WhatsApp" && form.messagingConsent!=="yes")){
+      setStatus("error");
+      setErr(t("Enter your name and check your contact preference. WhatsApp requires a number and messaging consent.","Indique su nombre y revise el contacto. WhatsApp requiere número y consentimiento."));
+      return;
+    }
+    const extra={...meetingPreference("valuation",time),language:es?"es":"en",sellerProfile:JSON.stringify(answers),propertyType:answers.propertyType||"",locationConfirmed:"yes"};
+    locked.current=true;
     setStatus("submitting");
     setErr("");
     // Optional photos upload as they are picked; wait briefly for any still sending.
-    const photoFields = await photos.finalize(20000);
+
     const ctrl = new AbortController();
-    const t = window.setTimeout(() => ctrl.abort(), 12000);
+    let timeout: number | undefined;
     try {
+      const photoFields = await photos.finalize(20000);
+      timeout = window.setTimeout(() => ctrl.abort(), 12000);
       await submitWithBackup(
         () => fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         signal: ctrl.signal,
-        body: encodeForm({ "form-name": "seller-intake", "bot-field": "", formRenderedAt: String(renderedAt.current), ...form, ...photoFields, sourcePage: effectiveSourcePage, ...getAttribution() }),
+        body: encodeForm({ "form-name": "seller-intake", "bot-field": "", formRenderedAt: String(renderedAt.current), ...form, ...extra, ...photoFields, sourcePage: effectiveSourcePage, ...getAttribution() }),
       }),
         {
         name: form.name, email: form.email, phone: form.phone,
@@ -267,24 +290,27 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
         valueBand: form.valueBand, occupancy: form.occupancy,
         placeId: form.placeId, messagingConsent: form.messagingConsent,
         botField: "", formRenderedAt: String(renderedAt.current),
-        crmFields: { preferredContact: form.preferredContact, ...(photoFields.photoBatch ? photoFields : {}) },
+        crmFields: { ...extra, priorListing:form.priorListing, lat:form.lat, lng:form.lng, preferredContact: form.preferredContact, ...(photoFields.photoBatch ? photoFields : {}) },
       },
       );
       trackLead("seller", { form: "seller-intake", form_location: effectiveSourcePage, page: effectiveSourcePage });
+      pushEvent("registration_completed",{form_name:"seller-intake",service:"valuation"});
       pushEvent("valuation_complete", { form_name: "seller-intake", page: effectiveSourcePage });
-      navigateAfterTracking("/thanks/seller");
+      if(es) setStatus("success"); else navigateAfterTracking("/thanks/seller");
     } catch (e: unknown) {
+      locked.current=false;
       setErr(
         (e as { name?: string }).name === "AbortError"
-          ? "The request timed out. Please WhatsApp Carlos directly."
-          : "Could not submit. Please try WhatsApp below."
+          ? t("The request timed out. Please WhatsApp Carlos directly.","Se agotó el tiempo. Contacte a Carlos por WhatsApp.")
+          : t("Could not submit. Please try WhatsApp below.","No se pudo enviar. Inténtelo por WhatsApp.")
       );
       setStatus("error");
     } finally {
-      window.clearTimeout(t);
+      window.clearTimeout(timeout);
     }
   };
 
+  if (status === "success" && es) return <div role="status" className="bg-white p-5 text-navy">Solicitud recibida. Revisaremos su propiedad y le enviaremos los próximos pasos por correo.<Consultation initial="valuation" es /></div>;
   if (status === "success") {
     return (
       <div className="border border-bone bg-white p-10 text-center">
@@ -298,7 +324,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
         </p>
         <p className="mt-6 font-sans text-sm text-navy/70">
           For immediate questions:{" "}
-          <a href={CONTACT.whatsappUS} target="_blank" rel="noopener noreferrer" className="text-gold-ink underline">
+          <a href={es?CONTACT.whatsappUSEs:CONTACT.whatsappUS} target="_blank" rel="noopener noreferrer" className="text-gold-ink underline">
             WhatsApp {CONTACT.phoneUS}
           </a>
         </p>
@@ -307,30 +333,30 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
   }
 
   return (
-    <div className="border border-bone bg-white">
+    <div data-sticky-cta-guard ref={guard} className="border border-bone bg-white">
       <div className="border-b border-bone bg-navy-deep px-5 py-5 sm:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Confidential Seller Desk</p>
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t("Confidential Seller Desk","Consulta privada de venta")}</p>
         <h3 ref={mapSectionRef} tabIndex={-1} className="mt-2 font-serif text-2xl text-white">
-          {step === 1 ? "Where is the property?" : "Review your property and register"}
+          {step === 1 ? t("Where is the property?","¿Dónde está la propiedad?") : t("Review your property and register","Revise su propiedad")}
         </h3>
         <p className="mt-2 font-sans text-sm leading-relaxed text-white/75">
           {step === 1
-            ? "Enter the street, city and ZIP code to review the location on Google Maps."
-            : "Check the property below and register to request a private review with Carlos and our team."}
+            ? t("Enter the street, city and ZIP code to review the location on Google Maps.","Indique calle, ciudad y código postal para revisar el mapa.")
+            : t("Check the property below and register to request a private review with Carlos and our team.","Confirme la ubicación y solicite un análisis privado con Carlos y su equipo.")}
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-            <span className="text-white/55">Prefer to talk now?</span>
-            <a href={CONTACT.whatsappUS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center py-2 text-gold transition-colors hover:text-white">WhatsApp US +1 954-865-6622</a>
+            <span className="text-white/55">{t("Prefer to talk now?","¿Prefiere hablar ahora?")}</span>
+            <a href={es?CONTACT.whatsappUSEs:CONTACT.whatsappUS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center py-2 text-gold transition-colors hover:text-white">WhatsApp US +1 954-865-6622</a>
             <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center py-2 text-gold transition-colors hover:text-white">{CONTACT.email}</a>
           </div>
-          <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">Step {step} of 2</span>
+          <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">{t("Step","Paso")} {step} {t("of","de")} 2</span>
         </div>
       </div>
 
       {step === 1 ? (
         <form onSubmit={handleStep1} onFocus={handleFormFocus} className="space-y-5 p-5 text-navy sm:p-8">
-          <Field label="Property Address *">
+          <Field label={t("Property Address *","Dirección *")}>
             <div className="relative">
               <MapPin size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gold/70 z-10" />
               <input
@@ -339,7 +365,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
                 readOnly={matching}
                 name="propertyAddress"
                 type="text"
-                placeholder={MAPS_KEY ? "Start typing your street address…" : "Street address or building name"}
+                placeholder={MAPS_KEY ? t("Start typing your street address…","Empiece a escribir la dirección…") : t("Street address or building name","Dirección o nombre del edificio")}
                 autoComplete="street-address"
                 style={{ paddingLeft: "2.75rem" }}
                 className="form-input w-full"
@@ -360,9 +386,9 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
             </div>
           </Field>
 
-          <Field label="City (auto-detected from your address if left blank)">
+          <Field label={t("City (auto-detected from your address if left blank)","Ciudad (detección automática si se deja en blanco)")}>
             <select disabled={matching} name="city" className="form-input w-full" value={form.city} onChange={set("city")}>
-              <option value="">Select city…</option>
+              <option value="">{t("Select city…","Elija ciudad…")}</option>
               {CITIES.map((c) => <option key={c}>{c}</option>)}
             </select>
           </Field>
@@ -372,15 +398,15 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
           </p>
 
           <button type="submit" disabled={matching} aria-busy={matching} className="group flex w-full items-center justify-center gap-3 bg-navy py-4 font-mono text-xs uppercase tracking-[0.12em] text-white transition-all hover:bg-gold">
-            {matching ? "Locating your property…" : "Review Property Location"}
+            {matching ? t("Locating your property…","Buscando su propiedad…") : t("Review Property Location","Revisar ubicación")}
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </button>
 
           <p className="text-center font-sans text-xs leading-relaxed text-navy/75">
-            Continuing records the address and sends it to Google Maps for a location preview. We ask for contact details next.
+            {t("Continuing records the address and sends it to Google Maps for a location preview. We ask for contact details next.","Al continuar, registramos la dirección y la enviamos a Google Maps para mostrar la ubicación. Después podrá solicitar su informe.")}
           </p>
           <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
-            Confidential · No listing commitment · {CONTACT.licenseDisplay}
+            {t("Confidential · No listing commitment","Confidencial · Sin compromiso de venta")} · {CONTACT.licenseDisplay}
           </p>
         </form>
       ) : (
@@ -405,101 +431,106 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
             <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" />
           </div>
 
-          <SellerPropertyMap address={form.propertyAddress} city={form.city} lat={form.lat} lng={form.lng} />
+          <SellerPropertyMap es={es} address={form.propertyAddress} city={form.city} lat={form.lat} lng={form.lng} />
           <div className="flex justify-end">
             <button
               type="button"
               onClick={() => {
-                setStep(1);
+                confirm(false); setStep(1);
                 window.requestAnimationFrame(() => addressRef.current?.focus());
               }}
               className="inline-flex min-h-11 items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink hover:underline"
             >
-              <ArrowLeft size={11} /> Edit address
+              <ArrowLeft size={11} /> {t("Edit address","Editar dirección")}
             </button>
           </div>
 
+          <SellerReview es={es} answers={answers} update={update} confirmed={confirmed} confirm={()=>confirm(true)}/>
           {/* Market snapshot interstitial — official closed-sales context for their city */}
           {snapshot && snapshotSeg && (
             <div className="border border-gold/30 bg-ivory p-5">
               <div className="flex items-center gap-2">
                 <TrendingUp size={14} className="text-gold-ink" />
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                  {form.city} market · {snapshotSeg.period}
+                  {form.city} · {snapshotSeg.period}
                 </p>
               </div>
               <div className="mt-4 grid grid-cols-2 gap-4">
                 <div>
                   <p className="font-serif text-xl text-navy">{usd.format(snapshotSeg.seg.medianSalePrice)}</p>
-                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-navy/70">Median sale price</p>
+                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-navy/70">{t("Median sale price","Mediana de venta")}</p>
                 </div>
                 <div>
-                  <p className="font-serif text-xl text-navy">{snapshotSeg.seg.monthsSupply} months</p>
-                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-navy/70">Supply of inventory</p>
+                  <p className="font-serif text-xl text-navy">{snapshotSeg.seg.monthsSupply} {t("months","meses")}</p>
+                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-navy/70">{t("Supply of inventory","Inventario disponible")}</p>
                 </div>
               </div>
               <p className="mt-4 font-sans text-xs leading-relaxed text-navy/70">
-                {snapshotSeg.period} {snapshotSeg.name} closed sales reported for {snapshot.dataCity}, per
+                {es ? "Ventas cerradas de "+snapshot.dataCity+" ("+snapshotSeg.period+"), según MIAMI REALTORS® + RWorld y Florida Realtors®. Datos del mercado, no una valoración individual." : <>{snapshotSeg.period} {snapshotSeg.name} closed sales reported for {snapshot.dataCity}, per
                 MIAMI REALTORS® + RWorld, based on MLS data compiled by Florida Realtors®.
-                Your full analysis — comparables, absorption, and positioning — is prepared by our team. Complete the details below to receive it.
+                Your full analysis — comparables, absorption, and positioning — is prepared by our team. Complete the details below to receive it.</>}
               </p>
             </div>
           )}
 
+          {confirmed && <>
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Full Name *">
-              <input required name="name" type="text" placeholder="Your name" className="form-input" value={form.name} onChange={set("name")} />
+            <Field label={t("Full Name *","Nombre completo *")}>
+              <input required name="name" type="text" placeholder={t("Your name","Su nombre")} className="form-input" value={form.name} onChange={set("name")} />
             </Field>
-            <Field label="Email Address *">
+            <Field label={t("Email Address *","Correo electrónico *")}>
               <input required name="email" type="email" placeholder="your@email.com" className="form-input" value={form.email} onChange={set("email")} />
             </Field>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Phone / WhatsApp *">
-              <input required name="phone" type="tel" placeholder="+1 or +34..." className="form-input" value={form.phone} onChange={set("phone")} />
+            <Field label={t("Phone / WhatsApp","Teléfono / WhatsApp")}>
+              <input required={form.preferredContact!=="Email" || form.messagingConsent==="yes"} name="phone" type="tel" placeholder="+1 or +34..." className="form-input" value={form.phone} onChange={set("phone")} />
             </Field>
-            <Field label="Preferred Contact *">
+            <Field label={t("Preferred Contact *","Contacto preferido *")}>
               <select required name="preferredContact" className="form-input w-full" value={form.preferredContact} onChange={set("preferredContact")}>
                 <option>WhatsApp</option>
                 <option>Email</option>
-                <option>Phone call</option>
+                <option value="Phone call">{t("Phone call","Llamada")}</option>
               </select>
             </Field>
           </div>
 
+          <details className="space-y-4"><summary className="cursor-pointer py-3">{t("Add timing, estimated value or photos (optional)","Añadir plazo, valor o fotos (opcional)")}</summary>
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Estimated Value *">
-              <select required name="valueBand" className="form-input w-full" value={form.valueBand} onChange={set("valueBand")}>
-                <option value="">Select range…</option>
-                {VALUE_BANDS.map((v) => <option key={v}>{v}</option>)}
+            <Field label={t("Estimated value","Valor estimado")}>
+              <select name="valueBand" className="form-input w-full" value={form.valueBand} onChange={set("valueBand")}>
+                <option value="">{t("Select range…","Elija un rango…")}</option>
+                {VALUE_BANDS.map((v,i) => <option key={v} value={v}>{es&&i<2?(i?"Menos de $500K":"Aún no lo sé"):v}</option>)}
               </select>
             </Field>
-            <Field label="Occupancy *">
-              <select required name="occupancy" className="form-input w-full" value={form.occupancy} onChange={set("occupancy")}>
-                <option value="">Select…</option>
-                <option>Owner-occupied</option>
-                <option>Tenanted</option>
-                <option>Vacant</option>
+            <Field label={t("Occupancy","Ocupación")}>
+              <select name="occupancy" className="form-input w-full" value={form.occupancy} onChange={set("occupancy")}>
+                <option value="">{t("Select…","Elija…")}</option>
+                <option value="Owner-occupied">{t("Owner-occupied","Propietario")}</option>
+                <option value="Tenanted">{t("Tenanted","Alquilado")}</option>
+                <option value="Vacant">{t("Vacant","Desocupado")}</option>
               </select>
             </Field>
           </div>
 
-          <Field label="Selling Timeline *">
-            <select required name="timeline" className="form-input w-full" value={form.timeline} onChange={set("timeline")}>
-              <option value="">Select…</option>
-              <option>0 – 3 months</option>
-              <option>3 – 6 months</option>
-              <option>6 – 12 months</option>
-              <option>Exploratory — no fixed date</option>
+          <Field label={t("Selling Timeline","Plazo de venta")}>
+            <select name="timeline" className="form-input w-full" value={form.timeline} onChange={set("timeline")}>
+              <option value="">{t("Select…","Elija…")}</option>
+              <option>0 – 3 {t("months","meses")}</option>
+              <option>3 – 6 {t("months","meses")}</option>
+              <option>6 – 12 {t("months","meses")}</option>
+              <option>{t("Exploratory — no fixed date","Sin fecha fija")}</option>
             </select>
           </Field>
 
-          <Field label="Prior Listing History (optional)">
-            <textarea name="priorListing" rows={3} placeholder="Has this property been listed before? Any relevant context about prior attempts, pricing history, or condition." className="form-input" value={form.priorListing} onChange={set("priorListing")} />
+          <Field label={t("Prior Listing History (optional)","Historial de venta (opcional)")}>
+            <textarea name="priorListing" rows={3} placeholder={t("Previous pricing or listing history","Precio anterior o historial de venta")} className="form-input" value={form.priorListing} onChange={set("priorListing")} />
           </Field>
 
-          <PropertyPhotosField photos={photos} tone="light" />
+          <PropertyPhotosField photos={photos} lang={es?"es":"en"} tone="light" />
+          </details>
+          <TimeRequest es={es} checked={time} onChange={requestTime} />
 
           <label className="flex cursor-pointer items-start gap-3">
             <input
@@ -510,8 +541,8 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
               className="mt-0.5 h-4 w-4 flex-shrink-0 accent-[#B08D57]"
             />
             <span className="font-sans text-xs leading-relaxed text-navy/70">
-              I agree to receive updates about my inquiry by WhatsApp or SMS at the number provided.
-              Message and data rates may apply. Reply STOP to opt out. (Optional)
+              {t("I agree to receive updates about my inquiry by WhatsApp or SMS at the number provided.","Acepto recibir información sobre mi consulta por WhatsApp o SMS al número indicado.")}
+              {t("Message and data rates may apply. Reply STOP to opt out. (Optional)","Pueden aplicarse tarifas de mensajes y datos. Responda STOP para cancelar. (Opcional)")}
             </span>
           </label>
 
@@ -520,15 +551,15 @@ export function SellerIntakeForm({ sourcePage = "seller-intake" }: { sourcePage?
           </p>
 
           <p className="font-sans text-xs leading-relaxed text-navy/75">
-            Google Maps helps locate the address. We may use AI to organize your request and support research.
-            Carlos and our team review the property details and comparable sales before advising you.
+            {t("Google Maps helps locate the address. We may use AI to organize your request and support research.","Google Maps ayuda a localizar su propiedad. Podemos usar IA para organizar la información y apoyar el análisis.")}
+            {t("Carlos and our team review the property details and comparable sales before advising you.","Carlos y el equipo revisan los datos y las ventas comparables antes de asesorarle.")}
           </p>
 
           <button type="submit" disabled={status === "submitting"} className="group flex w-full items-center justify-center gap-3 bg-navy py-4 font-mono text-xs uppercase tracking-[0.12em] text-white transition-all hover:bg-gold disabled:opacity-60">
             {status === "submitting" ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
-            {status === "submitting" ? "Sending…" : "Register for a Private Seller Review"}
+            {status === "submitting" ? t("Sending…","Enviando…") : t("Request My Private Property Strategy Report","Solicitar mi informe de venta")}
           </button>
-
+          </>}
           <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
             {PUBLIC_COMPLIANCE}
           </p>

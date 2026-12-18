@@ -206,8 +206,8 @@ export default function HomeValuePage() {
                 className="mt-5 font-serif leading-[1.08] tracking-tight text-white"
                 style={{ fontSize: "clamp(2.25rem, 4.5vw, 3.6rem)" }}
               >
-                What Is Your South Florida{" "}
-                <em className="font-normal italic text-gold">Property Worth Today?</em>
+                What could your home sell for{" "}
+                <em className="font-normal italic text-gold">— and what could you keep?</em>
               </h1>
               <p className="mt-5 max-w-xl font-sans text-base leading-relaxed text-white/75 sm:text-lg">
                 Request a price range based on nearby sales and an estimate of your proceeds. Carlos will follow up personally.
@@ -218,7 +218,7 @@ export default function HomeValuePage() {
                 href="#valuation-form"
                 className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 bg-gold px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-navy lg:hidden"
               >
-                  Start with my address
+                  Explore my property
                 <ArrowDown size={14} aria-hidden="true" />
               </a>
 
