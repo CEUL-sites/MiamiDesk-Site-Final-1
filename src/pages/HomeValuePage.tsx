@@ -10,6 +10,7 @@ import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
 import { SellerNetCalculator } from "../components/SellerNetCalculator";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { ClosedSalesTicker } from "../components/ClosedSalesTicker";
+import { ClosedSalesExplorer } from "../components/CityClosedSales";
 import { CONTACT } from "../constants";
 
 const HOW_IT_WORKS = [
@@ -275,6 +276,8 @@ export default function HomeValuePage() {
 
         {/* Section 2: Interactive Valuation Methodology Comparator & Deliverables */}
         <ClosedSalesTicker />
+        {/* Filterable month-to-date MLS closings by city, for sellers comparing their home. */}
+        <ClosedSalesExplorer />
         <Explore title="How we evaluate your home">
         <section className="border-b border-hairline bg-white py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-6">
