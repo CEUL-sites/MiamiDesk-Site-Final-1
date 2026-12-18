@@ -505,12 +505,12 @@ export default function AgentsPage() {
                   WhatsApp Carlos
                 </a>
                 <a
-                  href={CONTACT.calendly}
+                  href={CONTACT.agencyCallUS}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 border border-white/20 px-5 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white transition-colors hover:border-gold hover:text-gold"
                 >
-                  Schedule Call
+                  Request a call time
                 </a>
               </div>
             </div>

@@ -35,7 +35,8 @@ export const CONTACT = {
   address: "15951 SW 41 St #700, Weston, FL 33331",
   linkedin: "https://linkedin.com/in/carlosuz",
   youtube: "https://www.youtube.com/@homespros",
-  calendly: "https://calendly.com/carlosre",
+  agencyCallUS: "https://wa.me/19548656622?text=" + encodeURIComponent("Hello Carlos, could you send me available times for a brokerage cooperation call?"),
+  agencyCallSpain: "https://wa.me/34646853078?text=" + encodeURIComponent("Hola Carlos, ¿podría enviarme horarios para una llamada de colaboración entre agencias?"),
   web: "HomesProfessional.com",
   headshot: "/images/ceul-headshot-dec16.png",
   /** Shared approved portrait for cards and avatars. */

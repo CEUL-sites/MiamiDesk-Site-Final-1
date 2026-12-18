@@ -25,8 +25,8 @@ export function Consultation({initial,es=false}:{initial:Service; es?:boolean}) 
   </label>
   <p className="my-3 text-sm text-white/85">{es?"Zona local":"Local time zone"} · {zone}. {es?"La cita quedará reservada cuando reciba confirmación.":"Your appointment is reserved once you receive confirmation."}</p>
   {seller && sellerMeetingUrl ? <SellerBooking url={sellerMeetingUrl} service={service} es={es}/> :
-  <a className="inline-block rounded bg-gold-soft px-4 py-3 font-semibold text-navy" href={CONTACT.calendly} target="_blank" rel="noreferrer" onClick={()=>pushEvent("consultation_calendar_open",{service})}>{es?"Consultar horarios de Carlos":"Check Carlos’s availability"}</a>}
-  <a className="mt-3 block py-2 text-sm text-white underline" href={"https://wa.me/19548656622?text="+encodeURIComponent(message)} target="_blank" rel="noreferrer" onClick={()=>pushEvent("consultation_time_requested_click",{service})}>{es?"Solicitar horario por WhatsApp":"Request a time on WhatsApp"}</a>
+  <a className="inline-block rounded bg-gold-soft px-4 py-3 font-semibold text-navy" href={"mailto:"+CONTACT.email+"?subject="+encodeURIComponent(label)+"&body="+encodeURIComponent(message)} onClick={()=>pushEvent("consultation_time_requested_click",{service,method:"email"})}>{es?"Solicitar horario por correo":"Request a time by email"}</a>}
+  <a className="mt-3 block py-2 text-sm text-white underline" href={"https://wa.me/19548656622?text="+encodeURIComponent(message)} target="_blank" rel="noreferrer" onClick={()=>pushEvent("consultation_time_requested_click",{service,method:"whatsapp"})}>{es?"Solicitar horario por WhatsApp":"Request a time on WhatsApp"}</a>
  </section>;
 }
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { restoreManualAddressEntry } from "../heroSellerFormModel";
 import { loadGooglePlaces } from "../../lib/googlePlaces";
 
 export const objectives=[
@@ -38,10 +39,16 @@ export function MarketInput({world,es,value,change}:{world:boolean;es:boolean;va
  const ref=useRef<HTMLInputElement>(null);
  const [map,setMap]=useState("");
  const [ready,setReady]=useState(false);
+ const placeholder=world?"Madrid, Spain":"Weston, Miami Beach…";
  const [focus,setFocus]=useState(false);
  useEffect(()=>{
   if(!focus) return;
   let active=true,listener:google.maps.MapsEventListener|undefined;
+  const fallback=()=> {
+   if(!active)return;
+   setReady(false);
+   requestAnimationFrame(()=>{if(active)restoreManualAddressEntry(ref.current,placeholder)});
+  };
   loadGooglePlaces(()=>{
    if(!active || !ref.current)return;
    try {
@@ -52,13 +59,13 @@ export function MarketInput({world,es,value,change}:{world:boolean;es:boolean;va
      setMap("");
     });
     setReady(true);
-   }catch{setReady(false)}
-  },()=>{if(active)setReady(false)});
+   }catch{fallback()}
+  },fallback);
   return ()=>{active=false;listener?.remove()};
  },[focus,world,change]);
  return <>
   <label>{world?(es?"Ciudad o región y país":"City or region and country"):(es?"Ciudad o barrio":"City or neighborhood")}
-   <input ref={ref} required maxLength={70} value={value} onFocus={()=>setFocus(true)} onChange={e=>{change(e.target.value);setMap("")}} list={ready?undefined:"hp-areas"} placeholder={world?"Madrid, Spain":"Weston, Miami Beach…"} />
+   <input ref={ref} required maxLength={70} value={value} onFocus={()=>setFocus(true)} onChange={e=>{change(e.target.value);setMap("")}} list={ready?undefined:"hp-areas"} placeholder={placeholder} />
   </label>
   {value.trim() && <button type="button" className="hero-panel-secondary" aria-expanded={!!map} onClick={()=>setMap(map?"":value.trim())}>{map?(es?"Ocultar mapa":"Hide map"):(es?"Ver zona en Google Maps":"Preview area on Google Maps")}</button>}
   {map && <iframe className="mt-2 h-52 w-full border-0" title={es?"Zona de búsqueda":"Search area"} src={"https://www.google.com/maps?q="+encodeURIComponent(map+(world?"":", Florida"))+"&output=embed"} referrerPolicy="no-referrer"/>}

@@ -62,7 +62,7 @@ const COPY = {
     contactEyebrow: "Partnership Desk — Agencies & Developers",
     contactH2: "Start the conversation.",
     contactSub: "Confidential. Broker-to-broker. A written agreement precedes any client introduction.",
-    calendly: "Book 30 minutes",
+    requestCall: "Request a call time",
   },
   es: {
     eyebrow: "España → MLS de Miami · Alianzas con Agencias y Promotores",
@@ -113,7 +113,7 @@ const COPY = {
     contactEyebrow: "Mesa de Alianzas — Agencias y Promotores",
     contactH2: "Inicie la conversación.",
     contactSub: "Confidencial. Broker a broker. Un acuerdo escrito precede a cualquier presentación de cliente.",
-    calendly: "Reservar 30 minutos",
+    requestCall: "Solicitar horario para una llamada",
   },
 } as const;
 
@@ -383,7 +383,7 @@ export default function SpainMlsListingPage() {
               <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/60">{t.contactSub}</p>
               <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.12em]">
                 <a href={CONTACT.whatsappBrokerSpain} target="_blank" rel="noopener noreferrer" className="text-gold hover:text-white transition-colors">WhatsApp ES +34 646 85 30 78</a>
-                <a href={CONTACT.calendly} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-gold hover:text-white transition-colors">{t.calendly} <ArrowRight size={11} /></a>
+                <a href={lang === "es" ? CONTACT.agencyCallSpain : CONTACT.agencyCallUS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-gold hover:text-white transition-colors">{t.requestCall} <ArrowRight size={11} /></a>
               </div>
             </div>
             <AgencyPartnerForm />
