@@ -136,6 +136,8 @@ assert.equal(tickerCity("Boca Raton"), null, "unknown cities are refused");
 assert.equal(neighborhoodName("BRICKELL KEY TWO", "Miami"), "Brickell Key Two");
 assert.equal(neighborhoodName("WESTON", "Weston"), "", "a subdivision equal to the city adds nothing");
 assert.equal(neighborhoodName("N/A", "Miami"), "");
+assert.equal(neighborhoodName("ISLES AT WESTON,ISLES OF WESTON", "Weston"), "Isles At Weston", "only the first of several names");
+assert.equal(neighborhoodName("SECTOR 5 -", "Weston"), "Sector 5", "trailing punctuation is trimmed");
 assert.equal(neighborhoodName("12345 SW 1 ST", "Miami"), "", "anything that looks like a street address is dropped");
 const cityRaw = [
   { ...base, ListingKey: "c1", City: "Weston", ClosePrice: 900_000, CloseDate: "2026-12-03", SubdivisionName: "SAVANNA" },
