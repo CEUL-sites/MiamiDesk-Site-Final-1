@@ -87,7 +87,7 @@ The listing agreement is where an owner decides how the property will reach the 
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed Realtor® since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
 
 Our team works in English and Spanish. Before any owner signs, we walk through the listing agreement clause by clause: the term and its review point, the representation form and its disclosure, the fee and how the buyer's side is handled, and the marketing and distribution we commit to in writing. When a question is legal rather than commercial, we say so and refer it to the owner's attorney. Owners comparing professionals can start with our guide on [how to choose a listing agent in South Florida](/journal/how-to-choose-a-listing-agent-south-florida-2026).
 
@@ -105,6 +105,6 @@ Sources: [Florida Statutes, section 475.25 (2026)](https://www.flsenate.gov/Laws
 
 How this article was made: our AI research team gathers the day's market data and drafts the analysis, every statistic is traced to a primary source listed above, and Carlos Uzcategui reviews and approves each post before it is published. Questions or corrections: contact@carlosre.com.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 Information is for general informational purposes only and does not constitute legal, tax or financial advice. Listing agreement forms vary by brokerage; the terms of your signed agreement govern. Statutory descriptions summarize the 2026 Florida Statutes and are not a substitute for the text or for advice from a Florida attorney.

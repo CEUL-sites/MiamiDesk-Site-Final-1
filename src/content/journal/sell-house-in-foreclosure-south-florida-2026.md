@@ -109,7 +109,7 @@ Features describe a property. Distribution determines its price. Listing on the 
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed Realtor® since 2001, which is 25 years of South Florida transactions across several market cycles, including the foreclosure years, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, including the foreclosure years, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
 
 Our team works in English and Spanish. When a home is in foreclosure, we start from the court calendar: the sale date, the payoff, and the closing date an offer must meet. We coordinate with the owner's attorney and the servicer, and we say plainly when a question belongs with them rather than with us.
 
@@ -127,6 +127,6 @@ Sources: [Florida Statutes, chapter 702 (2025)](https://www.flsenate.gov/Laws/St
 
 How this article was made: our AI research team gathers the day's market data and drafts the analysis, every statistic is traced to a primary source listed above, and Carlos Uzcategui reviews and approves each post before it is published. Questions or corrections: contact@carlosre.com.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 Information is for general informational purposes only and does not constitute legal, tax, financial or lending advice. Foreclosure timelines depend on the court, the lender and the facts of each case; an owner facing foreclosure should consult a Florida real estate attorney. No sale outcome, price or timeline is guaranteed.

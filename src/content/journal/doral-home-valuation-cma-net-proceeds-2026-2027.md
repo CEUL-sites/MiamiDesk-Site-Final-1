@@ -92,4 +92,4 @@ Sources: MIAMI REALTORS® Q3 2026 Doral City & October 2026 Miami-Dade County Re
 
 Information is for general informational purposes only and is not legal, tax, insurance, or appraisal advice. Consult a Florida real estate attorney, CPA, or licensed loan officer for property-specific guidance.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

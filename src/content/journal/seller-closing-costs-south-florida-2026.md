@@ -66,4 +66,4 @@ The Seller's Net Sheet modelled at representative sale prices for Miami-Dade, Br
 
 *This article is for general informational purposes only and is not legal, tax, or financial advice. Closing cost figures are approximations based on common South Florida transaction conventions and Florida statutes as of publication; actual costs depend on the specific transaction, negotiated terms, property type, and applicable local fees. Carlos Uzcategui is licensed in Florida only. Consult a licensed title agent or real estate attorney for closing cost estimates specific to your transaction.*
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

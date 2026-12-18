@@ -99,7 +99,7 @@ An as is sale is still a market sale, and price is set by how many qualified buy
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed Realtor® since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
 
 Our team works in English and Spanish. Before an owner chooses between the as is and standard contracts, we review the property's condition, the documents a buyer will ask for and the disclosure forms, so the price and the paperwork tell the same story. When a question is legal rather than commercial, we say so and refer it to the owner's Florida real estate attorney.
 
@@ -117,6 +117,6 @@ Sources: [Johnson v. Davis, 480 So. 2d 625 (Fla. 1985)](https://law.justia.com/c
 
 How this article was made: our AI research team gathers the day's market data and drafts the analysis, every statistic is traced to a primary source listed above, and Carlos Uzcategui reviews and approves each post before it is published. Questions or corrections: contact@carlosre.com.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 Information is for general informational purposes only and does not constitute legal, tax or financial advice. Contract forms are revised periodically; the terms of the contract you sign govern. Statutory and case-law descriptions are summaries and are not a substitute for the text or for advice from a Florida real estate attorney before signing.

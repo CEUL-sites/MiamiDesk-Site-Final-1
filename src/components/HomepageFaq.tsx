@@ -19,7 +19,7 @@ import figures from "../data/figures.json";
 export const HOMEPAGE_FAQS: readonly FaqItem[] = [
   {
     q: "Who is Carlos Uzcategui?",
-    a: `Carlos Uzcategui is a Florida licensed Realtor® (license ${figures.license.value}) and a sales associate with ${CONTACT.brokerage}. He has been licensed in Florida since 2001 and holds the Certified Luxury Home Marketing Specialist (CLHMS) designation. He represents home sellers in Miami-Dade, Broward and Palm Beach counties, in English and Spanish.`,
+    a: `Carlos Uzcategui is a REALTOR® and a Florida licensed real estate sales associate (license ${figures.license.value}) with ${CONTACT.brokerage}. He has been licensed in Florida since 2001 and holds the Certified Luxury Home Marketing Specialist (CLHMS) designation. He represents home sellers in Miami-Dade, Broward and Palm Beach counties, in English and Spanish.`,
   },
   {
     q: "Which brokerage does Carlos Uzcategui work with?",

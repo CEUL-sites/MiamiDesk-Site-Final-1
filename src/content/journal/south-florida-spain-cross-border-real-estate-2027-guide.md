@@ -82,4 +82,4 @@ Sources: MIAMI REALTORS® October 2026 County Reports & International Report · 
 
 Information is for general informational purposes only and is not legal, tax, immigration, or appraisal advice. Consult a Florida real estate attorney, Spanish *abogado*, U.S. CPA, or licensed loan officer for property-specific guidance.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

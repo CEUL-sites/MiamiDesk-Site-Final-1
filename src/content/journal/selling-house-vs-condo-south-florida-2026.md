@@ -88,7 +88,7 @@ Features describe a property. Distribution determines its price. Listing on the 
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed Realtor® since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
 
 Our team works in English and Spanish, with buyers and cooperating agents from North America, Latin America and Europe. For a single-family sale, we build the price from current neighborhood absorption and prepare the insurance documents before the first showing. For a condo sale, we assemble the association's inspection, reserve and assessment records before pricing, so the buyer sees a defined cost rather than an open question. We do not give legal or tax advice, and we say so when a question belongs with an attorney or accountant.
 
@@ -106,6 +106,6 @@ Sources: [MIAMI REALTORS® + RWorld, Miami-Dade October 2026 report](https://www
 
 How this article was made: our AI research team gathers the day's market data and drafts the analysis, every statistic is traced to a primary source listed above, and Carlos Uzcategui reviews and approves each post before it is published. Questions or corrections: contact@carlosre.com.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 Information is for general informational purposes only and does not constitute legal, tax or financial advice. Market figures are as published by their sources and exclude new construction where the source says so; FHFA multiples and annual rates are calculated from the published index values, and the county series are labeled developmental and subject to revision. Past price changes do not predict the outcome of any sale.

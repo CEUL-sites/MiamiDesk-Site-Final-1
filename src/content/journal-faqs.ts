@@ -1174,7 +1174,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: '¿La revisión confidencial del valor de la propiedad tiene costo o compromiso de listado?',
-      a: 'No. Carlos Uzcategui (Florida Licensed Realtor® SL705771, licenciado desde 2001) prepara cada revisión en español e inglés de forma confidencial y sin obligación de firmar contrato de listado ni garantía de precio o plazo.',
+      a: 'No. Carlos Uzcategui (Florida licensed real estate sales associate SL705771, licenciado desde 2001) prepara cada revisión en español e inglés de forma confidencial y sin obligación de firmar contrato de listado ni garantía de precio o plazo.',
     },
   ],
   'beyond-offer-price-south-florida-representation-2026': [
@@ -1250,7 +1250,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'international-luxury-properties-miami-buyer-agents-global-desk': [
     {
       q: 'What does the Miami Global Desk do for international property owners and agencies?',
-      a: 'Directed by Carlos Uzcategui (Florida Licensed Realtor® SL705771) within United Realty Group, the Global Desk provides a structured U.S. brokerage activation and buyer-agent cooperation layer while the local international agency retains its local mandate.',
+      a: 'Directed by Carlos Uzcategui (Florida licensed real estate sales associate SL705771) within United Realty Group, the Global Desk provides a structured U.S. brokerage activation and buyer-agent cooperation layer while the local international agency retains its local mandate.',
     },
     {
       q: 'Does the Global Desk replace the local agency or provide foreign brokerage licensing?',

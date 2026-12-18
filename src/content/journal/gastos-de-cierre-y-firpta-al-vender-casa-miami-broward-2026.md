@@ -84,4 +84,4 @@ Fuentes: Departamento de Ingresos de Florida (s. 201.02) · IRS (IRC § 1445 FIR
 
 Contenido estrictamente informativo; no constituye asesoría legal, fiscal ni contable. Consulte con un abogado inmobiliario de Florida y un CPA antes de firmar contratos o solicitudes FIRPTA.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

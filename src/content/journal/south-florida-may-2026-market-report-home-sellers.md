@@ -75,10 +75,10 @@ When a home is listed with Carlos Uzcategui, it is positioned through the **Miam
 
 If you are considering a sale in Miami-Dade or Broward, [request a Current-Market Property Position Review](/sell#contact) before deciding price, timing, and launch plan. The outcome is a property-level reading of the relevant competition and buyer profile—not a regional headline applied to your address.
 
-Carlos Uzcategui has been a Florida Licensed Realtor® since 2001, with 25 years of South Florida experience, the Certified Luxury Home Marketing Specialist designation, and a seat at United Realty Group. He reviews every seller request personally.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, with 25 years of South Florida experience, the Certified Luxury Home Marketing Specialist designation, and a seat at United Realty Group. He reviews every seller request personally.
 
 ## Source and Compliance Notes
 
 Data source: Florida REALTORS® and MIAMI REALTORS® Monthly Market Summary and City/ZIP reports, May 2026, released June 16, 2026. County and city statistics reflect closed single-family transactions reported through Florida's multiple listing services. Median prices reflect the mix of homes sold in the period and are not a measure of individual-home appreciation. Data is deemed reliable but not guaranteed and is subject to change. This article is general market information, not legal, tax, financial, or investment advice.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

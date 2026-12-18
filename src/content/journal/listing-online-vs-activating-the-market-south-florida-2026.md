@@ -70,10 +70,10 @@ Before deciding what your home is worth, it is worth understanding what its dist
 
 If you are weighing a sale in Miami-Dade, Broward, or Palm Beach, the right starting point is a [Private Seller Strategy Review](/sell). It is a confidential conversation about positioning, pricing, timing, and distribution — before your listing becomes public and the first impression is set. You can also [request a strategy review directly](/contact).
 
-Carlos Uzcategui has been a Florida Licensed Realtor® since 2001, with 25 years of South Florida experience, a Certified Luxury Home Marketing Specialist designation, and a seat at United Realty Group. He reviews every seller request personally.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, with 25 years of South Florida experience, a Certified Luxury Home Marketing Specialist designation, and a seat at United Realty Group. He reviews every seller request personally.
 
 ## Source and Compliance Notes
 
 Distribution figures reflect Miami and South Florida REALTORS® association infrastructure and United Realty Group scale (urgfl.com). Market data referenced site-wide is sourced from the Miami and South Florida REALTORS® MLS and is deemed reliable but not guaranteed. This article is general market information, not legal, tax, financial, or investment advice; consult a qualified professional regarding tax matters such as 1031 exchanges or homestead portability.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

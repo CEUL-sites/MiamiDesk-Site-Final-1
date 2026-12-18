@@ -93,7 +93,7 @@ A tenant-occupied home needs the right buyer, and finding that buyer is a distri
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed Realtor® since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
 
 Our team works in English and Spanish, with owners, tenants and investor buyers. For a tenant-occupied sale, we review the lease and deposit records before pricing, help the owner decide between selling occupied and delivering vacant, and coordinate showings with the tenant so the home is presented well. Lease and eviction questions are legal matters, and we refer them to the owner's attorney. Owners preparing to list can also read our guide to [what a Florida listing agreement requires](/journal/florida-listing-agreement-what-sellers-sign-2026).
 
@@ -111,6 +111,6 @@ Sources: [Florida Statutes, section 83.49 (2026)](https://www.flsenate.gov/Laws/
 
 How this article was made: our AI research team drafts the analysis from the primary sources listed above. Questions or corrections: contact@carlosre.com.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 Information is for general informational purposes only and does not constitute legal, tax or financial advice. Statutory descriptions summarize the 2026 Florida Statutes and are not a substitute for the text; questions about a specific lease, notice or deposit belong with a Florida real estate attorney.

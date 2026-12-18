@@ -105,4 +105,4 @@ Request a [Weston home valuation](/home-value). You receive a written CMA with t
 
 Primary sources: MIAMI REALTORS® / Florida REALTORS® Broward County Local Residential Market Metrics, Q3 2026, single-family homes and townhouses and condos by municipality (released October 16, 2026); Bridge / Miami MLS data for Weston 4-bedroom single-family homes, May 3 – June 2, 2026, as published in our June 2026 report; FHFA 2027 conforming loan limits; Fla. Stat. §§ 201.02, 718.116, 720.30851; Rule 69O-186.003, F.A.C.; IRC § 121; and the HomesProfessional figures register. Figures are medians and averages for the period shown and do not value any individual property. This article is general information, not legal, tax or financial advice.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

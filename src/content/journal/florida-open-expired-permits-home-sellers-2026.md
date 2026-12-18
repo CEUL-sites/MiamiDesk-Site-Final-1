@@ -78,7 +78,7 @@ A resolved permit record lets the listing compete on the property, not on its pa
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed Realtor® since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
 
 Our team works in English and Spanish. Before a property is listed, we check the permit history against what is actually built, so the owner decides how to handle any open item while there is still time to close it. Technical and legal questions go to the right professional: the building department, a licensed contractor or engineer, or the owner's Florida real estate attorney.
 
@@ -96,6 +96,6 @@ Sources: [Florida Statutes, section 553.79](https://flsenate.gov/Laws/Statutes/2
 
 How this article was made: our AI research team gathers the day's research and drafts the analysis, every statistic and legal point is traced to a primary source listed above, and Carlos Uzcategui reviews and approves each post before it is published. Questions or corrections: contact@carlosre.com.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 Information is for general informational purposes only and does not constitute legal, engineering or financial advice. Building department procedures and fees change; confirm current requirements with the department that issued the permit. Have contract terms, credits and holdbacks reviewed by a Florida real estate attorney before signing.

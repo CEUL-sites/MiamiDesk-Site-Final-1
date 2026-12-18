@@ -185,7 +185,7 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
             <summary>Ask the Miami Desk AI assistant</summary>
             <HouseBotHero variant="home" />
           </details>
-          <p>Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.</p>
+          <p>Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.</p>
         </div>
       </div>
     </section>

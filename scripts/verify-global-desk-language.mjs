@@ -13,7 +13,7 @@ assert.match(source, /hrefLang="es"/);
 assert.match(source, /rel="canonical" href="https:\/\/homesprofessional\.com\/global-desk"/);
 assert.match(source, /Miami Global Desk · International Listing Activation/);
 assert.doesNotMatch(source, /Miami Global Listing Desk|Global Desk Miami|Miami Desk|International Desk/, "use the approved Miami Global Desk service name");
-assert.match(source, /Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity/);
+assert.match(source, /Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity/);
 
 // Outreach deep links (?lang=es, ?desk=cooperation) must keep working: Spanish
 // agencies are sent straight to the Spanish intake by email and WhatsApp.

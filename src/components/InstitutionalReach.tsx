@@ -116,7 +116,7 @@ export function InstitutionalReach() {
             MIAMI listing distribution flyer (2021/2022). Historical channel counts are not a placement commitment for your property.
           </p>
           <p className="mx-auto mt-2 max-w-3xl font-sans text-xs leading-relaxed text-white/55">
-            Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity. Distribution channels, portal coverage, and partner exchanges are subject to platform availability and MLS rules.
+            Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity. Distribution channels, portal coverage, and partner exchanges are subject to platform availability and MLS rules.
           </p>
         </div>
       </div>

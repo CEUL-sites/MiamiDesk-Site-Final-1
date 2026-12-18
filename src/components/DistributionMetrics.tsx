@@ -7,10 +7,10 @@ export function DistributionMetrics({ lang = 'en', dark = false }: { lang?: 'en'
   const metrics = [
     [fig('members'), es ? 'Miembros de la asociación' : 'Association members', 'MIAMI REALTORS® + RWorld · May 2026', es ? 'NODO 01 · REGIONAL' : 'NODE 01 · REGIONAL CORE'],
     [fig('globalWebsites'), es ? 'Portales globales' : 'Global portals', `${fig('languages')} ${es ? 'idiomas · programa de distribución MIAMI' : 'languages · MIAMI distribution program'}`],
-    [fig('usMls'), es ? 'MLS de EE. UU. a través de RPR' : 'US MLSs through RPR', `${fig('mlsDataExchanges')} ${es ? 'intercambios de datos MLS' : 'MLS data exchanges'}`],
+    [fig('usMls'), es ? 'MLS de EE. UU. a través de RPR' : 'US MLSs through RPR', es ? 'Realtors Property Resource® (RPR)' : 'Realtors Property Resource® (RPR)'],
     [fig('internationalAgreements'), es ? 'Acuerdos internacionales' : 'International agreements', 'MIAMI Global Council'],
     [fig('urgAgents'), es ? 'Agentes de United Realty Group' : 'United Realty Group agents', `${fig('urgOfficeNetwork')} ${es ? 'ubicaciones en Florida*' : 'Florida office locations*'}`],
-    [fig('memberComparison'), es ? 'Más del doble que la siguiente asociación local de EE. UU.' : 'More than double the next-largest U.S. local association', es ? 'MIAMI REALTORS® + RWorld · anuncio de abril de 2026' : 'MIAMI REALTORS® + RWorld · April 2026 announcement'],
+    [fig('mlsDataExchanges'), es ? 'Intercambios de datos MLS' : 'MLS data exchanges', es ? 'Con MLS de EE. UU. y Canadá · MIAMI REALTORS®' : 'With U.S. and Canadian MLSs · MIAMI REALTORS®'],
   ];
 
   const nodeTiers = [
@@ -19,7 +19,7 @@ export function DistributionMetrics({ lang = 'en', dark = false }: { lang?: 'en'
     es ? 'NODO 03 · NACIONAL' : 'NODE 03 · NATIONAL RECIPROCITY',
     es ? 'NODO 04 · BILATERAL' : 'NODE 04 · GLOBAL COUNCIL',
     es ? 'NODO 05 · CORREDURÍA' : 'NODE 05 · BROKERAGE FOOTPRINT',
-    es ? 'NODO 06 · ESCALA' : 'NODE 06 · NETWORK SCALE',
+    es ? 'NODO 06 · INTERCAMBIO' : 'NODE 06 · DATA EXCHANGE',
   ];
 
   return <div className={dark ? 'text-white' : 'text-navy-deep'}>

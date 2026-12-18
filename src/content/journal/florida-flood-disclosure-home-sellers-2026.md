@@ -97,4 +97,4 @@ Sources: [Florida Statutes § 689.302 (2026)](https://www.flsenate.gov/Laws/Stat
 
 Information is for general informational purposes only and does not constitute legal, tax, or insurance advice. Consult a Florida real estate attorney and licensed insurance agent regarding statutory compliance and policy coverage.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

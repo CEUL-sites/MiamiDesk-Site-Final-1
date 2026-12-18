@@ -66,10 +66,10 @@ When the sale closes before the new home is ready, a **post-closing occupancy ag
 
 If a move out of South Florida is on the horizon, the time to plan the sale is *before* the moving date is fixed. Request a [Private Seller Strategy Review](/sell) and our team will help you map the sale, the net proceeds, and the sequence as one coordinated plan. You can also [request a review directly](/contact).
 
-Carlos Uzcategui has been a Florida Licensed Realtor® since 2001, with 25 years of South Florida experience, the Certified Luxury Home Marketing Specialist designation, and a seat at United Realty Group. He reviews every seller request personally.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, with 25 years of South Florida experience, the Certified Luxury Home Marketing Specialist designation, and a seat at United Realty Group. He reviews every seller request personally.
 
 ## Source and Compliance Notes
 
 This article is general educational information and is **not** legal, tax, financial, or investment advice. The federal home-sale exclusion is governed by IRC Section 121; eligibility depends on your ownership, use, basis, and filing status — consult a licensed CPA or tax attorney, particularly when changing state residency. Florida Homestead and the Save Our Homes assessment cap, including portability, are governed by Florida law and apply to Florida homesteads only. Carlos Uzcategui is licensed in Florida; representation for an out-of-state purchase would be handled through a licensed professional in that state. No sale price, tax result, or timeline is guaranteed.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

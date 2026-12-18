@@ -44,6 +44,6 @@ Si está evaluando vender en Miami, Coral Gables, Doral, Brickell, Weston, Fort 
 
 ---
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 *La información presentada tiene fines informativos generales y no constituye asesoramiento legal, fiscal ni financiero. Fuentes: Miami and South Florida REALTORS® (reportes de octubre de 2026) y biblioteca de fuentes verificadas de HomesProfessional.com.*

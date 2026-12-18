@@ -63,7 +63,7 @@ For an Aventura seller, that infrastructure matters more than any single portal 
 
 ## A confidential review, no commitment required
 
-Carlos Uzcategui (Florida Licensed Realtor® SL705771, United Realty Group) provides a no-cost, confidential seller strategy review for Aventura and Sunny Isles Beach owners — pricing analysis, positioning, HOA narrative, and a distribution plan for your specific unit and building. No listing commitment is required.
+Carlos Uzcategui (Florida licensed real estate sales associate SL705771, United Realty Group) provides a no-cost, confidential seller strategy review for Aventura and Sunny Isles Beach owners — pricing analysis, positioning, HOA narrative, and a distribution plan for your specific unit and building. No listing commitment is required.
 
 Submit your property details using the form on the sell page. Carlos responds to every submission personally, typically within one business day.
 

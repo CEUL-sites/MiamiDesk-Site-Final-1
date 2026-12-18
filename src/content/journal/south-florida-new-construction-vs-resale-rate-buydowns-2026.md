@@ -93,4 +93,4 @@ Sources: [Fannie Mae Selling Guide B3-4.1-02 (Interested Party Contributions)](h
 
 Information is for general informational purposes only and does not constitute mortgage underwriting, tax, or legal advice. Loan eligibility, interest rate buydown structures, and tax exemptions depend on borrower qualification, lender guidelines, and county Property Appraiser determinations; consult a licensed mortgage loan officer, CPA, or Florida real estate attorney before executing a contract.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

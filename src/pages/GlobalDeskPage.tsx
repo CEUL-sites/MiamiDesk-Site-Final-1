@@ -80,7 +80,7 @@ const COPY = {
     formBody: "Tell us whether you represent a property, agency or development, and what you want to discuss. We review eligibility and commercial terms privately, property by property, before proposing an activation route.",
     faqTitle: "Common questions",
     faqs: [
-      ["Can Spanish or other international properties be listed on the Miami MLS?", "A property or development can be reviewed for Miami MLS eligibility. Any listing is subject to United Realty Group brokerage approval, the MLS’s rules and the necessary written authority from the owner or the agency that holds the mandate. Carlos Uzcategui (Florida Licensed Realtor® SL705771 · United Realty Group) conducts the review, while the local agency keeps the mandate, the client relationship and the local closing. Compensation between brokerages is agreed privately in writing and is kept outside the MLS."],
+      ["Can Spanish or other international properties be listed on the Miami MLS?", "A property or development can be reviewed for Miami MLS eligibility. Any listing is subject to United Realty Group brokerage approval, the MLS’s rules and the necessary written authority from the owner or the agency that holds the mandate. Carlos Uzcategui (Florida licensed real estate sales associate SL705771 · United Realty Group) conducts the review, while the local agency keeps the mandate, the client relationship and the local closing. Compensation between brokerages is agreed privately in writing and is kept outside the MLS."],
       ["Is Miami Global Desk another property portal?", "No. It is a professional activation and cooperation layer for selected international property entering a South Florida real estate conversation. Owners and agencies can request a distribution review. Registered buyer agents can request matches from cooperating agencies."],
       ["Does my local mandate change?", "No. The originating agency, developer, or listing professional keeps the mandate, client relationship, local negotiation, and closing."],
       ["Who provides property photography, renderings, and documentation?", "Originating listing principals, developers, and cooperating agencies provide verified professional photography, architectural renderings, floor plans, and property documentation. The Miami Global Desk provides the Miami MLS eligibility review, professional South Florida distribution where approved, bilingual property positioning, and broker-to-broker cooperation management. Carlos operates as the licensed Florida-side principal of record (Realtor® SL705771 · United Realty Group) and does not hold a real estate broker or agency license in Spain."],
@@ -102,10 +102,10 @@ const COPY = {
       agentLink: "Florida agents: Refer a buyer to Spain",
       agentHref: "/gilmar-spain",
     },
-    compliance: "Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.",
+    compliance: "Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.",
     pageTitle: "Miami Global Desk | International Listing Activation",
     pageDescription: "Miami Global Desk activates selected international property for South Florida buyer agents while the local mandate stays with the originating team.",
-    summary: "Carlos Uzcategui is a Florida licensed REALTOR® (SL705771) and sales associate with United Realty Group, a brokerage with 3,500+ agents and 19 Florida office locations; licensed since 2001, he works in English and Spanish. Miami Global Desk introduces selected international listings to South Florida buyer agents through professional cooperation, and the local mandate stays with the originating team. Local activity sits within a market served by MIAMI REALTORS® + RWorld (approximately 94,000 association members); activation is subject to brokerage, platform and eligibility requirements, and no exposure or buyer is guaranteed.",
+    summary: "Carlos Uzcategui is a REALTOR® and Florida licensed real estate sales associate (SL705771) with United Realty Group, a brokerage with 3,500+ agents and 19 Florida office locations; licensed since 2001, he works in English and Spanish. Miami Global Desk introduces selected international listings to South Florida buyer agents through professional cooperation, and the local mandate stays with the originating team. Local activity sits within a market served by MIAMI REALTORS® + RWorld (approximately 94,000 association members); activation is subject to brokerage, platform and eligibility requirements, and no exposure or buyer is guaranteed.",
     summarySource: "Source: United Realty Group (urgfl.com); MIAMI REALTORS® + RWorld, July 2026 regional expansion; Florida DBPR; Carlos Uzcategui, licensed since 2001.",
   },
   es: {
@@ -152,7 +152,7 @@ const COPY = {
     formBody: "Indíquenos si representa una propiedad, agencia o promoción y qué desea explorar. Revisamos la elegibilidad y las condiciones comerciales en privado antes de proponer una vía de activación.",
     faqTitle: "Preguntas frecuentes",
     faqs: [
-      ["¿Pueden publicarse en el MLS de Miami inmuebles de España u otros países?", "Un inmueble o una promoción puede someterse a una revisión de requisitos para el MLS de Miami. Cualquier publicación está sujeta a la aprobación de United Realty Group como correduría, a las normas del MLS y a la autorización escrita necesaria del propietario o de la agencia que tiene el mandato. Carlos Uzcategui (Florida Licensed Realtor® SL705771 · United Realty Group) realiza la revisión, mientras la agencia local conserva el mandato, la relación con el cliente y el cierre local. La compensación entre agencias se acuerda en privado y por escrito, fuera del MLS."],
+      ["¿Pueden publicarse en el MLS de Miami inmuebles de España u otros países?", "Un inmueble o una promoción puede someterse a una revisión de requisitos para el MLS de Miami. Cualquier publicación está sujeta a la aprobación de United Realty Group como correduría, a las normas del MLS y a la autorización escrita necesaria del propietario o de la agencia que tiene el mandato. Carlos Uzcategui (Florida licensed real estate sales associate SL705771 · United Realty Group) realiza la revisión, mientras la agencia local conserva el mandato, la relación con el cliente y el cierre local. La compensación entre agencias se acuerda en privado y por escrito, fuera del MLS."],
       ["¿Miami Global Desk es otro portal inmobiliario?", "No. Es una capa profesional de activación y cooperación para propiedades internacionales seleccionadas que entran en una conversación inmobiliaria en el sur de Florida. Propietarios y agencias pueden solicitar una revisión de distribución. Los agentes registrados pueden solicitar una selección de inmuebles a agencias colaboradoras."],
       ["¿Cambia mi mandato local?", "No. La agencia, promotora o profesional de origen conserva el mandato, la relación con el cliente, la negociación local y el cierre."],
       ["¿Quién proporciona la fotografía, infografías y documentación de la propiedad?", "Los promotores, agencias colaboradoras y profesionales con mandato de origen proporcionan fotografía profesional verificada, infografías arquitectónicas, planos y documentación del inmueble. Miami Global Desk aporta la revisión de requisitos para el MLS de Miami, la difusión profesional en el sur de Florida cuando se aprueba, el posicionamiento bilingüe y la gestión de cooperación broker a broker. Carlos opera como principal de registro con licencia en Florida (Realtor® SL705771 · United Realty Group) y no posee licencia de agencia ni corretaje en España."],
@@ -174,10 +174,10 @@ const COPY = {
       agentLink: "Agentes de Florida: Refiera a un comprador a España",
       agentHref: "/gilmar-spain?lang=es",
     },
-    compliance: "Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.",
+    compliance: "Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.",
     pageTitle: "Miami Global Desk | Activación Internacional de Propiedades",
     pageDescription: "Miami Global Desk activa propiedades internacionales seleccionadas para agentes compradores del sur de Florida, preservando el mandato local.",
-    summary: "Carlos Uzcategui es REALTOR® con licencia de Florida (SL705771) y sales associate de United Realty Group, una correduría con 3.500+ agentes y 19 ubicaciones de oficinas en Florida; con licencia desde 2001, trabaja en inglés y español. Miami Global Desk presenta propiedades internacionales seleccionadas a agentes compradores del sur de Florida mediante cooperación profesional, y el mandato local permanece con el equipo de origen. La actividad local se sitúa en un mercado atendido por MIAMI REALTORS® + RWorld (unos 94.000 miembros de la asociación); la activación está sujeta a los requisitos de la correduría, la plataforma y la elegibilidad, y no se garantiza exposición ni comprador alguno.",
+    summary: "Carlos Uzcategui es REALTOR® y asociado de ventas inmobiliarias con licencia en Florida (SL705771) de United Realty Group, una correduría con 3.500+ agentes y 19 ubicaciones de oficinas en Florida; con licencia desde 2001, trabaja en inglés y español. Miami Global Desk presenta propiedades internacionales seleccionadas a agentes compradores del sur de Florida mediante cooperación profesional, y el mandato local permanece con el equipo de origen. La actividad local se sitúa en un mercado atendido por MIAMI REALTORS® + RWorld (unos 94.000 miembros de la asociación); la activación está sujeta a los requisitos de la correduría, la plataforma y la elegibilidad, y no se garantiza exposición ni comprador alguno.",
     summarySource: "Fuente: United Realty Group (urgfl.com); MIAMI REALTORS® + RWorld, ampliación regional de julio de 2026; Florida DBPR; Carlos Uzcategui, con licencia desde 2001.",
   },
 } as const;
@@ -249,7 +249,7 @@ export default function GlobalDeskPage() {
           title: "Carlos / United Realty Group",
           summary: "Revisión de elegibilidad · Activación aprobada en EE. UU. · Introducciones profesionales",
           points: [
-            "Opera como Realtor® con licencia en Florida (SL705771) ante el ecosistema MLS.",
+            "Opera como asociado de ventas inmobiliarias con licencia en Florida (SL705771) ante el ecosistema MLS.",
             "Prepara el posicionamiento bilingüe para el ecosistema profesional del sur de Florida.",
             "Filtra y estructura introducciones con agentes de compradores cualificados.",
           ],
@@ -281,7 +281,7 @@ export default function GlobalDeskPage() {
           title: "Carlos / United Realty Group",
           summary: "Eligibility review · Approved U.S. activation · Professional introductions",
           points: [
-            "Operates as the Florida-licensed Realtor® of record (SL705771 · United Realty Group).",
+            "Operates as the Florida licensed real estate sales associate of record (SL705771 · United Realty Group).",
             "Prepares bilingual positioning for the South Florida real estate network.",
             "Screens and structures introductions with cooperating buyer agents.",
           ],
@@ -869,7 +869,7 @@ export default function GlobalDeskPage() {
         <section id="carlos" data-sticky-cta-guard data-global-principal className="border-y border-bone bg-white-soft px-6 py-14 text-navy-deep md:py-20">
           <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[0.65fr_1.35fr] lg:gap-12">
             <figure className="mx-auto w-full max-w-[260px] lg:max-w-xs">
-              <img src="/images/ceul-headshot-dec16.png" alt={lang === "es" ? "Carlos Uzcategui, Realtor con licencia de Florida SL705771, United Realty Group" : "Carlos Uzcategui, Florida Licensed Realtor SL705771, United Realty Group"} width={596} height={608} loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-xl object-cover object-top shadow-md" />
+              <img src="/images/ceul-headshot-dec16.png" alt={lang === "es" ? "Carlos Uzcategui, REALTOR®, asociado de ventas inmobiliarias con licencia en Florida SL705771, United Realty Group" : "Carlos Uzcategui, Florida Licensed Realtor SL705771, United Realty Group"} width={596} height={608} loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-xl object-cover object-top shadow-md" />
             </figure>
             <div className="min-w-0">
               <p className="story-eyebrow text-gold-ink">{t.trustKicker}</p>
