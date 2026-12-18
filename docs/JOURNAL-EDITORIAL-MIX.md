@@ -71,11 +71,31 @@ Search data still picks the topic, but only within the day's slot. Pick the best
 - No guarantees.
 - No figure without a primary source.
 
-## "Available Now" listing feature (proposed, not yet approved)
+## Property-based posts: "Available Now" and "Recent Sale" (proposed, not yet approved)
 
-On 2026-12-18 Carlos proposed featuring MLS listings that are cleared for advertising. This section sets the format. The first listing post must not go out before Carlos approves this section.
+On 2026-12-18, Carlos proposed two things. First, to feature MLS listings cleared for advertising. Second, in his words, to write about "actual real estate transactions and why they are a deal or why they stand out on a certain market" instead of only information posts. The feed already returns active listings and closed sales: see `netlify/functions/closed-sales-ticker.ts` and the listings functions.
 
-**Cadence:** every other Tuesday, the buyer slot becomes "Available Now: <area or theme>". The other Tuesdays stay with buyer-process topics. The draft in PR 344 ("Waterfront Week") is the format prototype.
+None of these posts may go out before Carlos approves this section.
+
+**Cadence once approved: 2 to 3 property posts a week, inside the existing slots.**
+
+| Day | Post | What it is |
+|---|---|---|
+| Mon | Recent Sale | Market data, built on 2 to 4 recent closed sales in one city: what they sold for against the city's published median, and what set them apart |
+| Tue | Available Now | 3 to 5 active listings in one area or theme, each with the data point that makes it stand out |
+| Fri | Available Now | Alternates with buyer due-diligence topics, in a different area from Tuesday's |
+
+The other days stay as above.
+
+**"Stands out" must be shown with data, never asserted.** Allowed comparisons:
+
+- list or sale price per square foot against the city's published median from a named release
+- days on market against the county median
+- price changes recorded in the listing history
+
+Never use the words "deal", "bargain", "below market" or "steal". Write instead, for example: "listed at $X per sq ft; the city's Q3 2026 median was $Y (MIAMI REALTORS® + RWorld)".
+
+Realtor.com data is not used: its terms do not permit republishing. The Miami MLS feed through Bridge IDX is the only listing source.
 
 **Source:** only listings in the Bridge IDX feed that are marked for internet display (IDX), pulled through the existing server-side functions on the day of the post. Re-check every listing's status before the PR is opened. Never show a listing whose seller opted out of internet display.
 
