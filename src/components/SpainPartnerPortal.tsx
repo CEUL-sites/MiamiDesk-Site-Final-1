@@ -205,8 +205,8 @@ export function SpainPartnerPortal({
                 <UrgLogo inverted className="h-6 w-auto shrink-0 opacity-70" />
                 <p className="font-sans text-xs leading-relaxed text-white/60">
                   {es
-                    ? "Comisiones y acuerdos de referido a través de United Realty Group · Carlos Uzcategui, Florida Licensed Realtor® SL705771"
-                    : "Commissions and referral arrangements through United Realty Group · Carlos Uzcategui, Florida Licensed Realtor® SL705771"}
+                    ? "Comisiones y acuerdos de referido a través de United Realty Group · Carlos Uzcategui, REALTOR®, Florida licensed real estate sales associate SL705771"
+                    : "Commissions and referral arrangements through United Realty Group · Carlos Uzcategui, REALTOR®, Florida licensed real estate sales associate SL705771"}
                 </p>
               </div>
             </div>

@@ -103,7 +103,7 @@ WhatsApp / Text: [+1 954-865-6622](https://wa.me/19548656622) · Email: [contact
 
 *Educational information reviewed October 21, 2026. Actual costs, negotiated terms and eligibility vary. The property appraiser determines exemption and portability eligibility. Obtain individualized legal, tax, lending and insurance advice before making binding decisions. This article makes no claim of achieved client savings.*
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 ## Sources
 

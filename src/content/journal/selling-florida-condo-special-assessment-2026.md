@@ -99,7 +99,7 @@ Features describe a property. Distribution determines its price. Listing on the 
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed Realtor® since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
 
 Our team works in English and Spanish. With an assessed unit, we assemble the association documents before pricing, set out the allocation options in writing and price against comparables from the same building, so the owner decides with the full cost in view. We do not give legal or tax advice, and we say so when a question belongs with an attorney.
 
@@ -117,6 +117,6 @@ Sources: [Florida Statutes, section 718.116 (2026), Assessments; liability; lien
 
 How this article was made: our AI research team gathers the day's market data and drafts the analysis, every statistic is traced to a primary source listed above, and Carlos Uzcategui reviews and approves each post before it is published. Questions or corrections: contact@carlosre.com.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 Information is for general informational purposes only and does not constitute legal, tax or financial advice. Statutes are summarized here from the official online text, which the Florida Senate describes as unverified, and are subject to amendment; the resale disclosure section was read in its 2025 edition. Consult a Florida real estate attorney about your association's documents and your contract before listing or signing.

@@ -72,7 +72,7 @@ function buildLeadMagnetEmail(guide: string, name: string, useSpanish: boolean):
         ${useSpanish ? bodyES : bodyEN}
         <div style="border-top: 1px solid #e8e3da; margin-top: 32px; padding-top: 16px;">
           <p style="font-family: monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(11,30,63,0.35); margin: 0;">
-            Carlos Uzcategui · Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity
+            Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity
           </p>
           <p style="font-family: monospace; font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(11,30,63,0.25); margin: 6px 0 0;">
             15951 SW 41 St #700, Weston, FL 33331 · ${WHATSAPP_US} · ${CARLOS_EMAIL}
@@ -95,7 +95,7 @@ function buildGlobalDeskEmail(useSpanish: boolean): { subject: string; html: str
         <p style="${P}">Gracias. Su solicitud de listado ha sido recibida para revisión de colocación en la sección internacional del Miami MLS.</p>
         <p style="${P}">Tras la revisión, recibirá una propuesta de cooperación y colocación a medida. La cooperación de referidos se formaliza operación por operación mediante los formularios de Miami and South Florida REALTORS®, vía United Realty Group. Todos los términos comerciales se tratan de forma privada.</p>
         <p style="${P}">Carlos Uzcategui<br>
-          REALTOR® con licencia en Florida SL705771 · United Realty Group<br>
+          REALTOR® · Asociado de ventas inmobiliarias con licencia en Florida SL705771 · United Realty Group<br>
           WhatsApp España +34 646 85 30 78 · EE. UU. +1 954-865-6622<br>
           <a href="mailto:${CARLOS_EMAIL}" style="color:#B08D57;">${CARLOS_EMAIL}</a><br>
           Equal Housing Opportunity</p>`;
@@ -104,7 +104,7 @@ function buildGlobalDeskEmail(useSpanish: boolean): { subject: string; html: str
         <p style="${P}">Thank you. Your listing request has been received for placement review in the international listings section of the Miami MLS.</p>
         <p style="${P}">After review, you will receive a tailored cooperation and placement proposal. Referral cooperation is formalized transaction by transaction on Miami REALTORS® Association forms, via United Realty Group. All commercial terms are handled privately.</p>
         <p style="${P}">Carlos Uzcategui<br>
-          Florida Licensed Realtor® SL705771 · United Realty Group<br>
+          Florida licensed real estate sales associate SL705771 · United Realty Group<br>
           WhatsApp Spain +34 646 85 30 78 · USA +1 954-865-6622<br>
           <a href="mailto:${CARLOS_EMAIL}" style="color:#B08D57;">${CARLOS_EMAIL}</a><br>
           Equal Housing Opportunity</p>`;
@@ -140,7 +140,7 @@ function buildCooperationRegisterEmail(useSpanish: boolean): { subject: string; 
         <p style="${P}">Condiciones que ha aceptado: el registro es gratuito y no crea un contrato de encargo ni una exclusiva. Su oferta de honorarios se paga entre agencias, contra factura, al cierre de la venta, y solo a una agencia con licencia. El registro no incorpora el inmueble al MLS de Miami ni garantiza exposición, consultas ni venta. Puede actualizarlo o retirarlo en cualquier momento escribiendo a <a href="mailto:${CARLOS_EMAIL}" style="color:#B08D57;">${CARLOS_EMAIL}</a>.</p>
         <p style="${P}"><strong>Acceso de pago a la red de REALTORS® del MLS de Miami.</strong> Si además desea el alta en el MLS de Miami a través de United Realty Group, cuando el inmueble es elegible, y una página de aterrizaje con IA por inmueble: un mínimo de tres inmuebles durante tres meses, 1.200 EUR en total, renovable mes a mes hasta un año. 200 EUR por inmueble de activación, que incluye el primer mes en el MLS de Miami, y después 100 EUR por inmueble por cada mes adicional. Tres inmuebles durante tres meses suman 1.200 EUR; después, 100 EUR por inmueble al mes, hasta un año. Para consultarlo, responda a este correo o escriba por WhatsApp.</p>
         <p style="${P}">Carlos Uzcategui<br>
-          Florida Licensed Realtor® SL705771 · United Realty Group<br>
+          Florida licensed real estate sales associate SL705771 · United Realty Group<br>
           WhatsApp España +34 646 85 30 78 · EE. UU. +1 954-865-6622<br>
           Equal Housing Opportunity</p>`;
   const bodyEN = `
@@ -149,7 +149,7 @@ function buildCooperationRegisterEmail(useSpanish: boolean): { subject: string; 
         <p style="${P}">Terms you accepted: registration is free and creates no listing agreement or exclusive. Your fee offer is paid broker to broker, by invoice, at completion of the sale, and only to a licensed brokerage. Registration does not place the property on the Miami MLS and does not guarantee exposure, enquiries or a sale. You can update or withdraw it at any time by writing to <a href="mailto:${CARLOS_EMAIL}" style="color:#B08D57;">${CARLOS_EMAIL}</a>.</p>
         <p style="${P}"><strong>Paid access to the Miami MLS Realtor network.</strong> If you would also like Miami MLS placement through United Realty Group, where the property is eligible, plus an AI landing page per property: a minimum of three listings for three months, EUR 1,200 in total, renewable monthly for up to a year. EUR 200 per listing to activate, including the first month on the Miami MLS, then EUR 100 per listing for each further month. Three listings for three months come to EUR 1,200; after that, EUR 100 per listing per month, for up to a year. To ask about it, reply to this email or write on WhatsApp.</p>
         <p style="${P}">Carlos Uzcategui<br>
-          Florida Licensed Realtor® SL705771 · United Realty Group<br>
+          Florida licensed real estate sales associate SL705771 · United Realty Group<br>
           WhatsApp Spain +34 646 85 30 78 · USA +1 954-865-6622<br>
           Equal Housing Opportunity</p>`;
   return {
@@ -225,7 +225,7 @@ function buildEmailEN(formName: string, name: string): { subject: string; html: 
         </p>
         <div style="border-top: 1px solid #e8e3da; margin-top: 32px; padding-top: 16px;">
           <p style="font-family: monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(11,30,63,0.35); margin: 0;">
-            Carlos Uzcategui · Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity
+            Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity
           </p>
           <p style="font-family: monospace; font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(11,30,63,0.25); margin: 6px 0 0;">
             Weston, Florida · ${WHATSAPP_US} · ${CARLOS_EMAIL}
@@ -284,7 +284,7 @@ function buildEmailES(formName: string, name: string): { subject: string; html: 
         </p>
         <div style="border-top: 1px solid #e8e3da; margin-top: 32px; padding-top: 16px;">
           <p style="font-family: monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(11,30,63,0.35); margin: 0;">
-            Carlos Uzcategui · Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity
+            Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity
           </p>
           <p style="font-family: monospace; font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(11,30,63,0.25); margin: 6px 0 0;">
             Weston, Florida · ${WHATSAPP_US} · ${CARLOS_EMAIL}
@@ -318,7 +318,7 @@ function buildGilmarBuyerEmail(es: boolean, name: string): { subject: string; ht
           : `For immediate questions, WhatsApp Carlos at <strong>${WHATSAPP_ES}</strong> or reply to this email at <a href="mailto:${CARLOS_EMAIL}" style="color: #B08D57;">${CARLOS_EMAIL}</a>.`}</p>
         <div style="border-top: 1px solid #e8e3da; margin-top: 32px; padding-top: 16px;">
           <p style="font-family: monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(11,30,63,0.35); margin: 0;">
-            Carlos Uzcategui · Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity
+            Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity
           </p>
         </div>
       </div>

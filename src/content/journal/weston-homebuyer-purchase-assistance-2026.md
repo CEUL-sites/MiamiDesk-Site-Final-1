@@ -49,4 +49,4 @@ Our role at United Realty Group is to help buyers and owners evaluate the **real
 
 **Source and status:** [City of Weston, Housing Assistance Programs](https://www.westonfl.org/residents/housing-assistance-programs), page updated March 26, 2026; reviewed September 28, 2026. Amounts and terms above reflect that page. The June 2026 repair and accessibility application dates have passed. Confirm current rules, availability, and repayment conditions with the program administrator. This is general information, not a lending or eligibility determination.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

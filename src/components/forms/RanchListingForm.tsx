@@ -65,7 +65,7 @@ const COPY = {
     successCta: "Continue on WhatsApp →",
     timeout: "Request timed out — please use WhatsApp or try again.",
     failed: "Couldn't send — please use WhatsApp or try again.",
-    trust: "Carlos Uzcategui · Florida Licensed Realtor® SL705771 · United Realty Group",
+    trust: "Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group",
   },
   es: {
     eyebrow: "Valoración privada de su finca",
@@ -103,7 +103,7 @@ const COPY = {
     successCta: "Continuar por WhatsApp →",
     timeout: "La solicitud expiró — use WhatsApp o inténtelo de nuevo.",
     failed: "No se pudo enviar — use WhatsApp o inténtelo de nuevo.",
-    trust: "Carlos Uzcategui · Florida Licensed Realtor® SL705771 · United Realty Group",
+    trust: "Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group",
   },
 } as const;
 

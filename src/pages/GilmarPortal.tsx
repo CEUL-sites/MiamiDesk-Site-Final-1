@@ -164,7 +164,7 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
         </div>
       </section>
 
-      <p className="gc-legal"><a href="/privacy">{t("Privacy","Privacidad")}</a> · Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity</p>
+      <p className="gc-legal"><a href="/privacy">{t("Privacy","Privacidad")}</a> · Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity</p>
     </main></>
 }
 

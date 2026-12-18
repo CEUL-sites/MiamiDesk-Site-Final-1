@@ -102,4 +102,4 @@ Sources: MIAMI REALTORS® and U.S. Department of Housing and Urban Development (
 
 Information is for general informational purposes only and does not constitute legal, lending, insurance, or financial advice. Condominium association compliance, SIRS obligations, and mortgage eligibility depend on building-specific records and lender guidelines; consult a Florida real estate attorney and licensed mortgage professional before waiving contract contingencies.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

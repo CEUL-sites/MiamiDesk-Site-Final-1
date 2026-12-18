@@ -95,4 +95,4 @@ Sources: Florida Statutes § 627.351(6) & § 627.715 · Citizens 2026–2027 Flo
 
 Information is for general informational purposes only and does not constitute insurance underwriting, legal, or tax advice. Consult a licensed Florida insurance agent, mortgage loan officer, or Florida real estate attorney before binding coverage or executing a contract.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

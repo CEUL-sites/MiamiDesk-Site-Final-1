@@ -82,7 +82,7 @@ An owner abroad cannot hold open houses or meet buyers' agents in person, so the
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed Realtor® since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
 
 Our team works in English and Spanish and handles sales for owners who live in Spain and Latin America. We coordinate the listing, showings, offers and the closing agent's document requests in Florida, so the owner abroad makes decisions rather than chasing paperwork. Legal and tax questions go to the owner's Florida real estate attorney and U.S. tax professional; we say which is which.
 
@@ -100,6 +100,6 @@ Sources: [Florida Statutes, section 689.01 (2026)](https://www.flsenate.gov/Laws
 
 How this article was made: our AI research team gathers the day's research and drafts the analysis, every statistic and legal point is traced to a primary source listed above, and Carlos Uzcategui reviews and approves each post before it is published. Questions or corrections: contact@carlosre.com.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 Information is for general informational purposes only and does not constitute legal, tax or financial advice. Have any power of attorney, deed or closing document reviewed by a Florida real estate attorney before signing, and review FIRPTA questions with a U.S. tax professional. Statutory descriptions are summaries and are not a substitute for the text.

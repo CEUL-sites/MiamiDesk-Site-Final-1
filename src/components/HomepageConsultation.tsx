@@ -64,7 +64,7 @@ export function HomepageConsultation({
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
                 <img
                   src={CONTACT.headshotSmall}
-                  alt="Carlos Uzcategui, Florida Licensed Realtor® SL705771"
+                  alt="Carlos Uzcategui, REALTOR®, Florida licensed real estate sales associate SL705771"
                   className="h-24 w-24 rounded-lg object-cover border-2 border-gold/40 shadow-md shrink-0"
                   width="96"
                   height="96"
@@ -72,7 +72,7 @@ export function HomepageConsultation({
                 <div>
                   <h3 className="font-serif text-2xl text-white font-normal">Carlos Uzcategui</h3>
                   <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold mt-1">
-                    Florida Licensed Realtor® SL705771 · Since 2001
+                    REALTOR® · Florida licensed real estate sales associate SL705771 · Since 2001
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2 text-white/85">
                     <span className="inline-flex items-center gap-1 rounded bg-white/[0.06] border border-white/10 px-2.5 py-1 font-mono text-xs uppercase tracking-[0.12em]">
@@ -209,7 +209,7 @@ export function HomepageConsultation({
               </div>
 
               <p className="mt-5 text-center font-sans text-xs leading-relaxed text-white/60">
-                Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+                Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
               </p>
             </div>
           </div>

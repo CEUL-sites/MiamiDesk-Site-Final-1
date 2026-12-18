@@ -103,7 +103,7 @@ Features describe a property. Distribution determines its price. Listing on the 
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed Realtor® since 2001, which is 25 years of South Florida transactions through several full market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative. Our team is based in Weston and works in English and Spanish.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions through several full market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative. Our team is based in Weston and works in English and Spanish.
 
 For a Broward single-family sale, our team builds the list price from current closed sales in the subdivision, prepares the inspection and insurance documents before the first showing, and agrees the review point with the owner before launch. We do not give legal or tax advice, and we say so when a question belongs with an attorney or accountant.
 
@@ -121,6 +121,6 @@ Sources: [MIAMI REALTORS® + RWorld, Broward October 2026 report](https://www.mi
 
 How this article was made: our AI research team gathers the day's market data and drafts the analysis, every statistic is traced to a primary source listed above, and Carlos Uzcategui reviews and approves each post before it is published. Questions or corrections: contact@carlosre.com.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 Information is for general informational purposes only and does not constitute legal, tax or financial advice. Market figures are for Broward County single-family homes as published by MIAMI REALTORS® + RWorld for October 2026. FHFA percentage changes are calculated from the published index values; the county series is labeled developmental and subject to revision. Past price changes do not predict the outcome of any sale.

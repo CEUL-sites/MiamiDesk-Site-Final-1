@@ -73,7 +73,7 @@ export const BUBBLE_COPY: Record<HouseBotLang, Partial<Record<HouseBotVariant, s
 
 /** Must match CLAUDE.md compliance rule 7 exactly. */
 export const COMPLIANCE_FOOTER =
-  "Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.";
+  "Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.";
 
 export const UI_COPY = {
   en: {

@@ -10,7 +10,7 @@ const requiredFrontmatter = ['title', 'date', 'slug', 'excerpt', 'category'];
 // compliance footer on every journal page, so posts are NOT required to embed
 // it in the body — but any body line that looks like a compliance footer must
 // match this exact form (no "(R)", no pipe separators).
-const complianceFooter = 'Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.';
+const complianceFooter = 'Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.';
 const footerLikePattern = /Licensed\s+Realtor.*Equal\s+Housing/i;
 const verifiedFigureViolations = [
   {

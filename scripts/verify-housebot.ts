@@ -22,7 +22,7 @@ import {
 } from "../src/components/housebot/houseBotModel.ts";
 
 // Compliance footer is verbatim (CLAUDE.md rule 7).
-assert.equal(COMPLIANCE_FOOTER, "Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.");
+assert.equal(COMPLIANCE_FOOTER, "Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.");
 
 const allCopy = [
   ...Object.values(BUBBLE_COPY.en),

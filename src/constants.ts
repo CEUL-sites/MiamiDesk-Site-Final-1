@@ -1,7 +1,10 @@
 import { URG_FLORIDA_OFFICE_COUNT, URG_PUBLIC_OFFICE_NETWORK_LABEL } from "./data/urgOffices";
 
 export const PUBLIC_COMPLIANCE =
-  "Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.";
+  "Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.";
+
+/** NAR membership-mark notice, shown under PUBLIC_COMPLIANCE on every public page (approved by Carlos 2026-12-11). */
+export const NAR_MEMBERSHIP_NOTICE = "REALTORS® are members of the National Association of REALTORS®.";
 
 export const CONTACT = {
   name: "Carlos Uzcategui",

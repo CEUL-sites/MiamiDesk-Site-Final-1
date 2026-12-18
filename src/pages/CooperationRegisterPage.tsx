@@ -52,7 +52,7 @@ const COPY = {
     formH2: "Register once. Your property is on file when a Florida buyer agent is looking.",
     aboutEyebrow: "Who Runs the Desk",
     about: [
-      "Carlos Uzcategui, CLHMS · Florida Licensed Realtor®, licensed since 2001 · Bilingual English and Spanish",
+      "Carlos Uzcategui, CLHMS · Florida licensed real estate sales associate, licensed since 2001 · Bilingual English and Spanish",
       `United Realty Group: ${fig("urgAgents")} agents and ${fig("urgOfficeNetwork")} Florida office locations. United Realty Group states on urgfl.com that it ranked in the top three by transactions every year from 2016 to 2022, and #1 in 2019 and 2020.`,
     ],
     disclaimer:
@@ -97,7 +97,7 @@ const COPY = {
     formH2: "Regístrelo una vez. Su inmueble estará disponible cuando un agente comprador de Florida esté buscando.",
     aboutEyebrow: "Quién Dirige el Desk",
     about: [
-      "Carlos Uzcategui, CLHMS · Florida Licensed Realtor® desde 2001 · Bilingüe español e inglés",
+      "Carlos Uzcategui, CLHMS · Florida licensed real estate sales associate desde 2001 · Bilingüe español e inglés",
       `United Realty Group: más de 3.500 agentes y ${fig("urgOfficeNetwork")} oficinas en Florida. United Realty Group indica en urgfl.com que estuvo entre las tres primeras por número de operaciones cada año de 2016 a 2022, y en el n.º 1 en 2019 y 2020.`,
     ],
     disclaimer:
@@ -285,7 +285,7 @@ export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }
             </p>
             <div className="mt-6 flex items-start gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-primary/70">
               <BadgeCheck size={14} className="mt-0.5 flex-shrink-0 text-gold" />
-              <span>Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.</span>
+              <span>Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.</span>
             </div>
             <p className="mt-3 font-sans text-xs leading-relaxed text-ink-primary/55">{t.disclaimer}</p>
           </div>

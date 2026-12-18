@@ -89,6 +89,6 @@ Insurability is not a marketing issue, but it is a pricing issue, and in South F
 
 Source basis: Florida property insurance underwriting practice, including the state's uniform mitigation verification inspection and standard four-point inspection categories; Carlos Uzcategui verified professional profile; United Realty Group affiliation; MIAMI REALTORS distribution references maintained in the HomesProfessional source library. Underwriting requirements vary by carrier and change over time. This article does not use live MLS statistics, insurance rate data, premium quotes, tax calculations, legal conclusions, or property-specific valuation data.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 Information is for general informational purposes only and does not constitute legal, tax, financial, insurance, or investment advice. Insurance availability, pricing, and underwriting standards are set by carriers and are subject to change. Market data and association information are deemed reliable but not guaranteed and are subject to change without notice.

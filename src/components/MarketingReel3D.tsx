@@ -128,7 +128,7 @@ export function MarketingReel3D({ lang = "en", ctaHref = "#list-here" }: { lang?
           <a href={ctaHref} className="story-cta">{es ? "Solicitar una llamada privada de estrategia" : "Request a Private Property Strategy Call"}<ArrowRight size={18} aria-hidden="true" /></a>
           <p className="text-sm leading-relaxed text-white/85">{es ? "Nuestro equipo revisa su propiedad y se pone en contacto para coordinar la conversación." : "Our team reviews the property and contacts you to arrange the conversation."}</p>
         </div>
-        <p className="mt-6 text-sm leading-relaxed text-white/85">Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.</p>
+        <p className="mt-6 text-sm leading-relaxed text-white/85">Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.</p>
       </div>
     </section>
   );
