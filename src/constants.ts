@@ -113,14 +113,13 @@ export const LEAD_MAGNETS = {
 
 // Where past clients are routed to leave a public review (Fix 17 funnel).
 // Realtor.com is Carlos's verified agent profile (direct review link).
-// GOOGLE: no Google Business Profile Place ID is on file, so this opens Maps
-// to his business listing where a review can be left. When the GBP Place ID is
-// known, replace `google` with the direct deep link:
-//   https://search.google.com/local/writereview?placeid=<PLACE_ID>
+// GOOGLE: direct review link for his Weston Google Business Profile
+// ("Carlos Uzcategui PA", 15951 SW 41st St #700, Weston). Place ID confirmed
+// 2026-12-19 from the Maps listing's name, address and phone.
+export const GOOGLE_PLACE_ID = "ChIJaxwCx48L2YgRplh6Ei49z30";
 export const REVIEW_PROFILES = {
   realtor: "https://www.realtor.com/realestateagents/56b2bc997e54f7010020ea51",
-  google:
-    "https://www.google.com/maps/search/?api=1&query=Carlos%20Uzcategui%20United%20Realty%20Group%20Weston%20FL",
+  google: `https://search.google.com/local/writereview?placeid=${GOOGLE_PLACE_ID}`,
 };
 
 export const NAVIGATION = [
