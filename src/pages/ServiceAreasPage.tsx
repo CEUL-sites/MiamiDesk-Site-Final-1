@@ -6,7 +6,7 @@ import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { DesktopStickyCTA } from "../components/DesktopStickyCTA";
-import { CarlosOfficeCard } from "../components/CarlosOfficeCard";
+import { CARLOS_OFFICE, CarlosOfficeCard } from "../components/CarlosOfficeCard";
 import urgOffices from "../data/urgOffices.json";
 
 // Hub for the coverage area: every South Florida city with a United Realty
@@ -111,7 +111,7 @@ export default function ServiceAreasPage() {
 
         <section className="bg-ivory py-14">
           <div className="mx-auto max-w-5xl px-6">
-            <CarlosOfficeCard city="Weston" officeId="weston" />
+            <CarlosOfficeCard city="Weston" officeId="weston" officeOnly />
           </div>
         </section>
 
@@ -132,7 +132,7 @@ export default function ServiceAreasPage() {
                           <p key={b.id} className="mt-2 flex items-start gap-2 font-sans text-xs leading-relaxed text-ink-primary/65">
                             <MapPin size={13} className="mt-0.5 flex-shrink-0 text-gold" />
                             <span>
-                              {b.id === "weston" ? "Carlos's office" : `URG ${b.name}`}: {b.address}
+                              {b.id === "weston" ? `Carlos's office: ${CARLOS_OFFICE.display}` : `URG ${b.name}: ${b.address}`}
                               {b.status === "opening-soon" ? " (opening soon)" : ""}
                             </span>
                           </p>

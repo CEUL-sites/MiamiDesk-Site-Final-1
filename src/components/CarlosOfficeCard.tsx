@@ -23,12 +23,12 @@ export function getUrgBranch(id: string): Branch | undefined {
   return (urgOffices.officialBranches as Branch[]).find((b) => b.id === id);
 }
 
-export function CarlosOfficeCard({ city, officeId }: { city: string; officeId?: string }) {
+export function CarlosOfficeCard({ city, officeId, officeOnly = false }: { city: string; officeId?: string; officeOnly?: boolean }) {
   const branch = officeId ? getUrgBranch(officeId) : undefined;
   const showBranch = branch && branch.id !== "weston";
 
   return (
-    <div className="grid gap-px border border-hairline bg-hairline sm:grid-cols-2">
+    <div className={`grid gap-px border border-hairline bg-hairline ${officeOnly ? "" : "sm:grid-cols-2"}`}>
       <div className="bg-white p-7">
         <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Carlos's office</p>
         <p className="mt-3 font-serif text-xl text-navy-deep">United Realty Group · Weston</p>
@@ -46,7 +46,7 @@ export function CarlosOfficeCard({ city, officeId }: { city: string; officeId?: 
           Carlos's Florida license (SL705771) is held at this office. By appointment, in English or Spanish.
         </p>
       </div>
-      <div className="bg-white p-7">
+      {!officeOnly && <div className="bg-white p-7">
         {showBranch ? (
           <>
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">United Realty Group in {city}</p>
@@ -71,7 +71,7 @@ export function CarlosOfficeCard({ city, officeId }: { city: string; officeId?: 
             </a>
           </>
         )}
-      </div>
+      </div>}
     </div>
   );
 }
