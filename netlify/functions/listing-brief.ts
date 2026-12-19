@@ -63,6 +63,7 @@ export const handler: Handler = async (event: HandlerEvent) => {
       const since = new Date(Date.now() - 180 * 864e5).toISOString().slice(0, 10);
       const compFilter = [
         `StandardStatus eq 'Closed'`,
+        `PropertyType eq 'Residential'`,
         `PostalCode eq '${esc(String(listing.PostalCode ?? ""))}'`,
         listing.PropertySubType ? `PropertySubType eq '${esc(String(listing.PropertySubType))}'` : "",
         `CloseDate ge ${since}`,
