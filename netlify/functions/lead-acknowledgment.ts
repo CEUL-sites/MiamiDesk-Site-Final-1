@@ -75,7 +75,7 @@ function buildLeadMagnetEmail(guide: string, name: string, useSpanish: boolean):
             Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity
           </p>
           <p style="font-family: monospace; font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(11,30,63,0.25); margin: 6px 0 0;">
-            15951 SW 41 St #700, Weston, FL 33331 · ${WHATSAPP_US} · ${CARLOS_EMAIL}
+            15951 SW 41st St, Suite 700, Weston, FL 33331 · ${WHATSAPP_US} · ${CARLOS_EMAIL}
           </p>
         </div>
       </div>
@@ -118,7 +118,7 @@ function buildGlobalDeskEmail(useSpanish: boolean): { subject: string; html: str
         ${useSpanish ? bodyES : bodyEN}
         <div style="border-top: 1px solid #e8e3da; margin-top: 32px; padding-top: 16px;">
           <p style="font-family: monospace; font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(11,30,63,0.25); margin: 0;">
-            15951 SW 41 St #700, Weston, FL 33331 · ${WHATSAPP_US} · ${CARLOS_EMAIL}
+            15951 SW 41st St, Suite 700, Weston, FL 33331 · ${WHATSAPP_US} · ${CARLOS_EMAIL}
           </p>
         </div>
       </div>
@@ -162,7 +162,7 @@ function buildCooperationRegisterEmail(useSpanish: boolean): { subject: string; 
         ${useSpanish ? bodyES : bodyEN}
         <div style="border-top: 1px solid #e8e3da; margin-top: 32px; padding-top: 16px;">
           <p style="font-family: monospace; font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(11,30,63,0.25); margin: 0;">
-            15951 SW 41 St #700, Weston, FL 33331 · ${WHATSAPP_US} · ${CARLOS_EMAIL}
+            15951 SW 41st St, Suite 700, Weston, FL 33331 · ${WHATSAPP_US} · ${CARLOS_EMAIL}
           </p>
         </div>
       </div>

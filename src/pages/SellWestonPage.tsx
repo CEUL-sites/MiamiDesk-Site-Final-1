@@ -20,6 +20,7 @@ import { getCityMarketStats, segmentPeriod } from "../data/cityMarketStats";
 import { WestonMarketReport } from "../components/WestonMarketReport";
 import { WESTON_REPORT_UPDATED } from "../data/westonReport";
 import { HeroTitle } from "../components/HeroTitle";
+import { CarlosOfficeCard } from "../components/CarlosOfficeCard";
 
 const weston = getCityMarketStats("Weston")!;
 const westonSingleFamily = weston.stats.singleFamily!;
@@ -272,6 +273,14 @@ export default function SellWestonPage() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Office details (matches the Google Business Profile) */}
+        <section className="bg-ivory py-14 md:py-16">
+          <div className="mx-auto max-w-5xl px-6">
+            <p className="mb-6 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Office and brokerage</p>
+            <CarlosOfficeCard city="Weston" officeId="weston" />
           </div>
         </section>
 

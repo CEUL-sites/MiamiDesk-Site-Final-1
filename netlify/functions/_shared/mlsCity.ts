@@ -18,6 +18,9 @@ export const ALLOWED_CITIES = [
   "Miami", "Miami Beach", "Miami Lakes", "Miramar", "North Miami", "Palm Beach",
   "Pembroke Pines", "Pinecrest", "Plantation", "Pompano Beach", "South Miami",
   "Sunny Isles Beach", "Sunrise", "Weston", "West Palm Beach",
+  // URG coverage-city pages (2026-12)
+  "Boynton Beach", "Cooper City", "Delray Beach", "Lighthouse Point",
+  "Palm Beach Gardens", "Royal Palm Beach", "Tamarac", "Wellington",
 ];
 export const CITY_LOOKUP = new Map(ALLOWED_CITIES.map((c) => [c.toLowerCase(), c]));
 

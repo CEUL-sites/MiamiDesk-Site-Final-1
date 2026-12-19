@@ -77,11 +77,24 @@ export const CITY_MARKET_STATS: Record<string, CityMarketStats> = {
   "Weston":             { county: "Broward", singleFamily: s(900_000, 4.1, 46, 173), condoTownhome: s(444_500, 8.3, 43, 72) },
   "Sunrise":            { county: "Broward", singleFamily: s(525_000, 2.6, 31, 162), condoTownhome: s(155_000, 10.1, 79, 199) },
   "Hallandale Beach":   { county: "Broward", singleFamily: s(529_000, 9.7, 68, 18), condoTownhome: s(244_950, 19, 97, 196) },
+  // Added 2026-12-19 for the URG coverage-city pages, transcribed from the same
+  // Q3 2026 Broward city reports (SF closed sales column used for ytdClosedSales).
+  "Cooper City":        { county: "Broward", singleFamily: s(675_000, 2.8, 23, 89), condoTownhome: s(400_000, 3.6, 36, 13) },
+  "Tamarac":            { county: "Broward", singleFamily: s(375_000, 4.6, 52, 133), condoTownhome: s(158_500, 8.7, 81, 150) },
+  "Lighthouse Point":   { county: "Broward", singleFamily: s(1_510_000, 4.5, 55, 46), condoTownhome: s(167_000, 8.7, 99, 27) },
 
   // ── Palm Beach County ────────────────────────────────────────────────
   "West Palm Beach":    { county: "Palm Beach", singleFamily: s(599_500, 4.1, 59, 345), condoTownhome: s(316_000, 8, 77, 293) },
   "Boca Raton":         { county: "Palm Beach", singleFamily: s(1_410_000, 3.4, 26, 302), condoTownhome: s(569_000, 7.4, 79, 266) },
   "Palm Beach":         { county: "Palm Beach", singleFamily: s(12_000_000, 8.6, 115, 51), condoTownhome: s(1_600_000, 6.3, 119, 156) },
+  // Added 2026-12-19 for the URG coverage-city pages, transcribed from the same
+  // Q3 2026 Palm Beach city reports. Royal Palm Beach and Wellington are filed
+  // as "(Village)" in the report.
+  "Boynton Beach":      { county: "Palm Beach", singleFamily: s(428_500, 3.8, 38, 152), condoTownhome: s(223_500, 7.4, 78, 136) },
+  "Delray Beach":       { county: "Palm Beach", singleFamily: s(760_000, 4.7, 32, 126), condoTownhome: s(320_000, 5.7, 51, 139) },
+  "Palm Beach Gardens": { county: "Palm Beach", singleFamily: s(1_000_000, 3.3, 57, 219), condoTownhome: s(400_000, 3.7, 55, 141) },
+  "Royal Palm Beach":   { county: "Palm Beach", singleFamily: s(535_000, 3.3, 39, 104), condoTownhome: s(272_500, 4.7, 38, 51) },
+  "Wellington":         { county: "Palm Beach", singleFamily: s(755_000, 5.0, 44, 188), condoTownhome: s(385_000, 7.0, 78, 39) },
 };
 
 // Neighborhoods the MLS reports under their parent municipality.
