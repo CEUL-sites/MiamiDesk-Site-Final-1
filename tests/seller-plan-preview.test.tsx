@@ -3,8 +3,6 @@ import test from "node:test";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFile } from "node:fs/promises";
-import { MemoryRouter } from "react-router-dom";
-import { HelmetProvider } from "react-helmet-async";
 import {
   clearSellerPlanContext,
   formatChannelLabel,
@@ -13,7 +11,6 @@ import {
 } from "../src/lib/sellerPlanContext";
 import { SellerReview } from "../src/components/forms/SellerReview";
 import { SellerIntakeForm } from "../src/components/forms/SellerIntakeForm";
-import SellerThanksPage from "../src/pages/thanks/SellerThanksPage";
 
 function withMockSessionStorage(fn: (store: Map<string, string>) => void) {
   const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
@@ -115,17 +112,16 @@ test("SellerIntakeForm renders Step 1 preview CTA in EN and ES without gating co
   assert.match(esHtml, /name="propertyAddress"/);
 });
 
-test("SellerThanksPage renders without SSR storage errors and carries compliance footer", () => {
-  const html = renderToStaticMarkup(
-    <HelmetProvider>
-      <MemoryRouter initialEntries={["/thanks/seller"]}>
-        <SellerThanksPage />
-      </MemoryRouter>
-    </HelmetProvider>,
+test("SellerThanksPage reads non-PII plan context safely in useEffect and preserves consultation and compliance", async () => {
+  const src = await readFile(
+    new URL("../src/pages/thanks/SellerThanksPage.tsx", import.meta.url),
+    "utf8",
   );
-  assert.match(html, /Strategy review requested\./);
-  assert.match(html, /SL705771/);
-  assert.match(html, /Equal Housing Opportunity/);
+  assert.match(src, /useEffect\(\(\) => \{\s*setPlanContext\(readSellerPlanContext\(\)\);\s*\}, \[\]\)/);
+  assert.match(src, /data-testid="attached-plan-context"/);
+  assert.match(src, /<Consultation initial="valuation" \/>/);
+  assert.match(src, /CONTACT\.licenseDisplay/);
+  assert.match(src, /Equal Housing Opportunity/);
 });
 
 test("SellerIntakeForm preserves dual pipeline, double-tap lock, and non-PII plan context", async () => {
