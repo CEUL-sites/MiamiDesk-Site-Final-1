@@ -11,23 +11,26 @@ export function PropertyWalkthrough({lang, chooseLanguage}: {lang: Lang; chooseL
   const t = (en: string, es: string) => lang === "es" ? es : en;
   const track = (cta_type: string) => pushEvent("global_desk_cta_click", {cta_type, cta_location:"hero", language:lang});
   return <section className="advisory-hero global-desk-editorial" data-hp-entry="GlobalDesk" data-sticky-cta-guard lang={lang} aria-labelledby="global-hero-heading">
-    <img className="global-desk-editorial-image" src="/images/hero/home.webp" width="1280" height="720" alt="" fetchPriority="high" decoding="async" />
+    <picture>
+      <source media="(max-width: 767px)" srcSet="/images/global-desk-panorama-mobile.webp" />
+      <img className="global-desk-editorial-image" src="/images/global-desk-panorama-desktop.webp" width="1920" height="800" alt="" fetchPriority="high" decoding="async" />
+    </picture>
     <div className="global-desk-editorial-scrim" aria-hidden="true" />
     <div className="global-desk-editorial-inner">
       <div className="global-desk-editorial-top">
-        <p className="advisory-eyebrow">{t("Miami Global Desk / International property", "Miami Global Desk / Propiedad internacional")}</p>
+        <p className="advisory-eyebrow">Miami Global Desk</p>
         <div className="global-language" role="group" aria-label={t("Language","Idioma")}>
           {(["en","es"] as const).map(l => <button key={l} type="button" aria-pressed={lang === l} onClick={() => chooseLanguage(l)} aria-label={l === "en" ? "English" : "Español"}>{l.toUpperCase()}</button>)}
         </div>
       </div>
       <div className="global-desk-editorial-copy">
-        <h1 id="global-hero-heading">{t("Your property.", "Su propiedad.")} <em>{t("Closer to Miami agents.", "Más cerca de los agentes de Miami.")}</em></h1>
+        <h1 id="global-hero-heading">{t("International property.", "Propiedad internacional.")} <em>{t("Miami agent connections.", "Conexiones con agentes de Miami.")}</em></h1>
         <p className="advisory-summary">{t("Register an authorized property privately and for free. When it matches a South Florida agent’s buyer brief, we coordinate the introduction with your local team.", "Registre gratis y en privado un inmueble autorizado. Si encaja con la búsqueda de un agente del sur de Florida, coordinamos la presentación con su equipo local.")}</p>
         <div className="advisory-actions">
           <a className="advisory-primary" href={COOPERATION_REGISTER_PATH[lang]+"#register"} onClick={() => track("cooperation_register")}>{t("Register a property free","Registrar un inmueble gratis")} <ArrowRight size={18} aria-hidden="true"/></a>
-          <a className="advisory-secondary" href="#routes" onClick={() => track("compare_options")}>{t("Compare the three options","Comparar las tres opciones")}</a>
+          <a className="global-desk-agent-link" href={PORTAL_AGENT_HASH} onClick={() => track("international_portal")}>{t("Florida agents · Find a property","Agentes de Florida · Buscar inmueble")}</a>
         </div>
-        <a className="global-desk-agent-link" href={PORTAL_AGENT_HASH} onClick={() => track("international_portal")}>{t("Florida agents","Agentes de Florida")} · <u>{t("Find a property for a buyer","Buscar un inmueble para un comprador")}</u></a>
+        <a className="advisory-secondary" href="#routes" onClick={() => track("compare_options")}>{t("Compare the three options","Comparar las tres opciones")}</a>
       </div>
       <p className="global-desk-editorial-caption">{t("Illustrative image · Not a listing", "Imagen ilustrativa · No es un anuncio")}</p>
     </div>

@@ -59,7 +59,7 @@ export function SellersReachHero() {
               onClick={() => trackFunnelEvent("seller_strategy_cta", { source: "sellers_hero" })}>
               Request a seller consultation <ArrowRight size={19} aria-hidden="true" />
             </a>
-            <p>Carlos will review your property and follow up about timing.</p>
+            <p>Carlos will follow up to discuss pricing and timing.</p>
             <a className="seller-entry__guide" href="#post-occupancy-video">
               <Play size={16} aria-hidden="true" /> Watch: Sell first. Move once?
             </a>

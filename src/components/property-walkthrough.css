@@ -19,8 +19,15 @@ section.global-desk-editorial[data-hp-entry] {
 .global-desk-editorial-copy {max-width:690px;padding:clamp(30px,5.5vw,85px) 0 42px}
 section.global-desk-editorial[data-hp-entry] h1 {margin:0;text-wrap:pretty}
 .global-desk-editorial .advisory-primary {gap:9px}
-.global-desk-agent-link {display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:44px;margin-top:8px;color:#eff4fa;font-size:.86rem}
-.global-desk-agent-link u {text-underline-offset:4px}
+.global-desk-agent-link {
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  min-height:48px;padding:12px 16px;border:1px solid #ffffff99;
+  background:#06111f70;color:#fff;font-size:.875rem;font-weight:600;
+}
+.global-desk-agent-link:hover {background:#143458}
+.global-desk-editorial .advisory-actions {gap:12px}
+.global-desk-editorial .advisory-secondary {margin-top:5px}
+body:has(.global-desk-editorial) .seasonal-snow-canvas {display:none}
 .global-desk-editorial-caption {font-size:.75rem;color:#f5eee1;text-align:right}
 .global-desk-choice-head {display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:end;margin-bottom:25px}
 .global-desk-choice-head > p,.global-desk-choice-detail p {color:#46556a}
@@ -73,15 +80,17 @@ body:has(.global-desk-editorial) .seasonal-snow-canvas {display:none}
  .walk article+article {border-top:none;border-left:1px solid var(--line)}
 }
 @media(max-width:767px){
- .global-desk-editorial-image {object-position:67% 46%}
+ .global-desk-editorial-image {object-position:center}
+ .global-desk-editorial .advisory-actions a {width:100%}
+ .global-desk-editorial .advisory-secondary {display:flex}
  .global-desk-editorial-scrim {background:linear-gradient(180deg,rgba(6,17,31,.64),rgba(6,17,31,.68) 37%,rgba(6,17,31,.95)),linear-gradient(90deg,rgba(6,17,31,.42),transparent)}
  .global-desk-editorial-copy {padding:37px 0 20px}
  .global-desk-choice-head,.global-desk-choice-detail,.walk-example-header {grid-template-columns:minmax(0,1fr);gap:14px}
- .global-desk-choice-buttons {gap:4px}
- .global-desk-choice-buttons button {padding:9px 5px;min-height:74px}
- .global-desk-choice-tag {font-size:.57rem;letter-spacing:.035em}
+ .global-desk-choice-buttons {grid-template-columns:1fr;gap:6px}
+ .global-desk-choice-buttons button {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;min-height:54px}
+ .global-desk-choice-tag {font-size:.72rem;letter-spacing:.035em}
  .global-desk-choice-tag svg {display:none}
- .global-desk-choice-title {font-size:clamp(.94rem,3.8vw,1.2rem)}
+ .global-desk-choice-title {font-size:1.12rem;text-align:right;margin:0}
  .global-desk-choice-detail {padding:15px}
  .global-desk-choice-detail a {justify-self:start}
 }
