@@ -13,6 +13,11 @@ import { SellerPropertyMap } from "./SellerPropertyMap";
 import { loadGooglePlaces, MAPS_KEY } from "../../lib/googlePlaces";
 import { getCityMarketStats, segmentPeriod } from "../../data/cityMarketStats";
 import { restoreManualAddressEntry } from "../heroSellerFormModel";
+import {
+  formatChannelLabel,
+  saveSellerPlanContext,
+  type ChannelFocus,
+} from "../../lib/sellerPlanContext";
 
 const CITIES = [
   "Aventura", "Bal Harbour", "Boca Raton", "Brickell", "Coconut Grove",
@@ -68,9 +73,13 @@ function journalConversionSource(defaultSource: string): string {
 export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { sourcePage?: string; es?:boolean } = {}) {
   const guard=useFormGuard();
   const [answers,update]=useState<Record<string,string>>({});
+  const [focusChannel, setFocusChannel] = useState<ChannelFocus>("local");
+  const [hasNetScenario, setHasNetScenario] = useState(false);
   const [confirmed,confirm]=useState(false);
   const [time,requestTime]=useState(false);
   const locked=useRef(false);
+  const contactSectionRef = useRef<HTMLDivElement>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
   const t=(en:string,sp:string)=>es?sp:en;
   const [effectiveSourcePage] = useState(() => journalConversionSource(sourcePage));
   const [form, setForm] = useState<Record<string, string>>({ ...INITIAL, source: effectiveSourcePage });
@@ -267,7 +276,13 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
       setErr(t("Enter your name and check your contact preference. WhatsApp requires a number and messaging consent.","Indique su nombre y revise el contacto. WhatsApp requiere número y consentimiento."));
       return;
     }
-    const extra={...meetingPreference("valuation",time),language:es?"es":"en",sellerProfile:JSON.stringify(answers),propertyType:answers.propertyType||"",locationConfirmed:"yes"};
+    const extra={
+      ...meetingPreference("valuation",time),
+      language:es?"es":"en",
+      sellerProfile:JSON.stringify({...answers, focusChannel, hasNetScenario}),
+      propertyType:answers.propertyType||"",
+      locationConfirmed:"yes",
+    };
     locked.current=true;
     setStatus("submitting");
     setErr("");
@@ -295,6 +310,15 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
         crmFields: { ...extra, priorListing:form.priorListing, lat:form.lat, lng:form.lng, preferredContact: form.preferredContact, ...(photoFields.photoBatch ? photoFields : {}) },
       },
       );
+      saveSellerPlanContext({
+        city: form.city,
+        propertyType: answers.propertyType || "",
+        focusChannel,
+        timeline: form.timeline,
+        preferredContact: form.preferredContact,
+        lang: es ? "es" : "en",
+        hasNetScenario,
+      });
       trackLead("seller", { form: "seller-intake", form_location: effectiveSourcePage, page: effectiveSourcePage });
       pushEvent("registration_completed",{form_name:"seller-intake",service:"valuation"});
       pushEvent("valuation_complete", { form_name: "seller-intake", page: effectiveSourcePage });
@@ -312,7 +336,27 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
     }
   };
 
-  if (status === "success" && es) return <div role="status" className="bg-white p-5 text-navy">Solicitud recibida. Revisaremos su propiedad y le enviaremos los próximos pasos por correo.<Consultation initial="valuation" es /></div>;
+  if (status === "success" && es) {
+    return (
+      <div role="status" className="border border-bone bg-white p-5 text-navy sm:p-8">
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Solicitud recibida</p>
+        <h3 className="mt-2 font-serif text-2xl text-navy-deep">Revisaremos su propiedad y su escenario de venta.</h3>
+        <p className="mt-2 font-sans text-sm leading-relaxed text-navy/80">
+          Le enviaremos los próximos pasos por correo o por su vía de contacto preferida. Su vista previa queda adjunta a esta consulta.
+        </p>
+        <div className="mt-4 rounded border border-bone bg-ivory p-4 text-left text-xs text-navy">
+          <p className="font-mono uppercase tracking-[0.1em] text-gold-ink">Contexto adjunto a su revisión</p>
+          <ul className="mt-2 space-y-1">
+            {form.city && <li>Mercado: {form.city}</li>}
+            {answers.propertyType && <li>Tipo de inmueble: {answers.propertyType}</li>}
+            <li>Enfoque de canales: {formatChannelLabel(focusChannel, "es")}</li>
+            {form.timeline && <li>Plazo: {form.timeline}</li>}
+          </ul>
+        </div>
+        <Consultation initial="valuation" es />
+      </div>
+    );
+  }
   if (status === "success") {
     return (
       <div className="border border-bone bg-white p-10 text-center">
@@ -348,12 +392,12 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
       <div className={`border-b border-bone bg-navy-deep px-5 sm:px-8 ${addressFirst ? "flex flex-wrap items-center justify-between gap-2 py-3" : "py-5"}`}>
         {!addressFirst && <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t("Confidential Seller Desk","Consulta privada de venta")}</p>}
         <h3 ref={mapSectionRef} tabIndex={-1} className={`font-serif text-2xl text-white ${addressFirst ? "" : "mt-2"}`}>
-          {addressFirst ? t("Property location","Ubicación") : step === 1 ? t("Where is the property?","¿Dónde está la propiedad?") : t("Review your property and register","Revise su propiedad")}
+          {addressFirst ? t("Property location","Ubicación") : step === 1 ? t("Where is the property?","¿Dónde está la propiedad?") : t("Your selling plan preview","Vista previa de su plan de venta")}
         </h3>
         {!addressFirst && <p className="mt-2 font-sans text-sm leading-relaxed text-white/75">
           {step === 1
-            ? t("Enter the street, city and ZIP code to review the location on Google Maps.","Indique calle, ciudad y código postal para revisar el mapa.")
-            : t("Check the property below and register to request a private review with Carlos and our team.","Confirme la ubicación y solicite un análisis privado con Carlos y su equipo.")}
+            ? t("Enter the street, city and ZIP code to preview your selling plan.","Indique calle, ciudad y código postal para ver su plan de venta.")
+            : t("Review the location, market context, and buyer channels below before requesting your private pricing review.","Revise la ubicación, el contexto de mercado y los canales de compradores antes de solicitar su revisión privada del precio.")}
         </p>}
         <div className={addressFirst ? "" : "mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2"}>
           {!addressFirst && contactLinks}
@@ -404,13 +448,13 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
             {stepErr && <span className="font-sans text-sm text-red-700">{stepErr}</span>}
           </p>
 
-          <button type="submit" disabled={matching} aria-busy={matching} className="group flex w-full items-center justify-center gap-3 bg-navy py-4 font-mono text-xs uppercase tracking-[0.12em] text-white transition-all hover:bg-gold">
-            {matching ? t("Locating your property…","Buscando su propiedad…") : t("Review Property Location","Revisar ubicación")}
+          <button type="submit" disabled={matching} aria-busy={matching} className="group flex min-h-11 w-full items-center justify-center gap-3 bg-navy py-4 font-mono text-xs uppercase tracking-[0.12em] text-white transition-all hover:bg-gold">
+            {matching ? t("Locating your property…","Buscando su propiedad…") : t("Preview my selling plan","Ver mi plan de venta")}
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </button>
 
           <p className="text-center font-sans text-xs leading-relaxed text-navy/75">
-            {t("Continuing records the address and sends it to Google Maps for a location preview. We ask for contact details next.","Al continuar, registramos la dirección y la enviamos a Google Maps para mostrar la ubicación. Después podrá solicitar su informe.")}
+            {t("Next, preview buyer channels, nearby closed sales, and net-proceeds scenarios before sharing contact details.","A continuación verá los canales de compradores, ventas cercanas y escenarios netos antes de facilitar sus datos de contacto.")}
           </p>
           <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
             {t("Confidential · No listing commitment","Confidencial · Sin compromiso de venta")} · {CONTACT.licenseDisplay}
@@ -452,7 +496,23 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
             </button>
           </div>
 
-          <SellerReview es={es} answers={answers} update={update} confirmed={confirmed} confirm={()=>confirm(true)}/>
+          <SellerReview
+            es={es}
+            city={form.city}
+            answers={answers}
+            update={update}
+            focusChannel={focusChannel}
+            onChannelChange={setFocusChannel}
+            onNetScenarioChange={setHasNetScenario}
+            confirmed={confirmed}
+            confirm={() => {
+              confirm(true);
+              window.requestAnimationFrame(() => {
+                contactSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                nameInputRef.current?.focus({ preventScroll: true });
+              });
+            }}
+          />
           {/* Market snapshot interstitial — official closed-sales context for their city */}
           {snapshot && snapshotSeg && (
             <div className="border border-gold/30 bg-ivory p-5">
@@ -480,22 +540,33 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
             </div>
           )}
 
-          {confirmed && <>
+          {confirmed && <div ref={contactSectionRef} className="space-y-5 border-t border-gold/30 pt-5">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
+              {t("Step 2 of 2 · Private Pricing Review","Paso 2 de 2 · Revisión privada del precio")}
+            </p>
+            <h4 className="mt-1 font-serif text-2xl text-navy-deep">
+              {t("Where should Carlos send your pricing review?","¿Dónde debe enviar Carlos su revisión de precio?")}
+            </h4>
+            <p className="mt-1 text-xs leading-relaxed text-navy/75">
+              {t("Your selling plan selections above are attached. Only your contact preference is required here.","Sus selecciones del plan de venta quedan adjuntas. Solo necesitamos su vía de contacto preferida.")}
+            </p>
+          </div>
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label={t("Full Name *","Nombre completo *")}>
-              <input required name="name" type="text" placeholder={t("Your name","Su nombre")} className="form-input" value={form.name} onChange={set("name")} />
+              <input ref={nameInputRef} required name="name" type="text" placeholder={t("Your name","Su nombre")} className="form-input text-base" value={form.name} onChange={set("name")} />
             </Field>
             <Field label={t("Email Address *","Correo electrónico *")}>
-              <input required name="email" type="email" placeholder="your@email.com" className="form-input" value={form.email} onChange={set("email")} />
+              <input required name="email" type="email" placeholder="your@email.com" className="form-input text-base" value={form.email} onChange={set("email")} />
             </Field>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label={t("Phone / WhatsApp","Teléfono / WhatsApp")}>
-              <input required={form.preferredContact!=="Email" || form.messagingConsent==="yes"} name="phone" type="tel" placeholder="+1 or +34..." className="form-input" value={form.phone} onChange={set("phone")} />
+              <input required={form.preferredContact!=="Email" || form.messagingConsent==="yes"} name="phone" type="tel" placeholder="+1 or +34..." className="form-input text-base" value={form.phone} onChange={set("phone")} />
             </Field>
             <Field label={t("Preferred Contact *","Contacto preferido *")}>
-              <select required name="preferredContact" className="form-input w-full" value={form.preferredContact} onChange={set("preferredContact")}>
+              <select required name="preferredContact" className="form-input w-full text-base" value={form.preferredContact} onChange={set("preferredContact")}>
                 <option>WhatsApp</option>
                 <option>Email</option>
                 <option value="Phone call">{t("Phone call","Llamada")}</option>
@@ -562,11 +633,11 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
             {t("Carlos and our team review the property details and comparable sales before advising you.","Carlos y el equipo revisan los datos y las ventas comparables antes de asesorarle.")}
           </p>
 
-          <button type="submit" disabled={status === "submitting"} className="group flex w-full items-center justify-center gap-3 bg-navy py-4 font-mono text-xs uppercase tracking-[0.12em] text-white transition-all hover:bg-gold disabled:opacity-60">
+          <button type="submit" disabled={status === "submitting"} className="group flex min-h-11 w-full items-center justify-center gap-3 bg-navy py-4 font-mono text-xs uppercase tracking-[0.12em] text-white transition-all hover:bg-gold disabled:opacity-60">
             {status === "submitting" ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
-            {status === "submitting" ? t("Sending…","Enviando…") : t("Request My Private Property Strategy Report","Solicitar mi informe de venta")}
+            {status === "submitting" ? t("Sending…","Enviando…") : t("Request a private pricing review","Solicitar una revisión privada del precio")}
           </button>
-          </>}
+          </div>}
           <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
             {PUBLIC_COMPLIANCE}
           </p>
