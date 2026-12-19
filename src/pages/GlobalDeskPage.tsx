@@ -1,6 +1,6 @@
 import { Explore } from "../components/PageGuide";
 import "../components/landing-entry.css";
-import "../components/global-desk-hero.css";
+import { PropertyWalkthrough } from "../components/PropertyWalkthrough";
 import { RanchDeskBadge } from "../components/RanchDeskBadge";
 import { CARLOS_PROFILE } from "../content/carlosProfile";
 import { AssociationFilms } from "../components/AssociationFilms";
@@ -15,20 +15,14 @@ import { Footer } from "../components/Footer";
 import { GlobalActivationFlow, type ActivationStage } from "../components/GlobalActivationFlow";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { Navbar } from "../components/Navbar";
-import { HeroVideoBackdrop, type HeroPoster } from "../components/heroes/HeroVideoBackdrop";
 import { JsonLd } from "../components/SEO/JsonLd";
 import { GlobalDeskListingForm, type ListingStart } from "../components/forms/GlobalDeskListingForm";
-import { CooperationRoutes, COOPERATION_REGISTER_PATH } from "../components/CooperationRoutes";
-import { PortalBrowser, PORTAL_AGENT_HASH, PORTAL_ANCHOR } from "../components/portal/PortalBrowser";
+import { CooperationRoutes } from "../components/CooperationRoutes";
+import { PortalBrowser } from "../components/portal/PortalBrowser";
 import { AgencyPartnerForm } from "../components/forms/AgencyPartnerForm";
 import { pushEvent } from "../lib/analytics";
 import { HouseBotHero } from "../components/housebot/HouseBotHero";
 import { InViewVideo } from "../components/InViewVideo";
-
-// The phone art box is 370px tall (global-desk-hero.css), so it shows only the
-// vertical centre of the 720x1180 phone cut. This is that centre (rows
-// 174-1006), enough for every width down to 320px.
-const GLOBAL_PHONE_POSTER: HeroPoster = { src: "/images/hero/global-mobile-crop.webp", width: 720, height: 832 };
 
 type Lang = "en" | "es";
 
@@ -338,58 +332,8 @@ export default function GlobalDeskPage() {
       <main id="main-content" className="min-h-screen overflow-x-hidden bg-white text-navy pb-28 lg:pb-0">
         <Navbar />
 
-        <section data-hp-entry="GlobalDesk" data-sticky-cta-guard className="global-desk-hero" aria-labelledby="global-hero-heading" lang={lang}>
-          <div className="global-desk-hero-art" aria-hidden="true">
-            <HeroVideoBackdrop name="global" mobilePoster={GLOBAL_PHONE_POSTER} />
-          </div>
-          <div className="global-desk-hero-inner">
-            <div className="global-desk-hero-topline">
-              <p className="global-desk-hero-eyebrow">Miami Global Desk</p>
-              <div className="global-desk-hero-language" role="group" aria-label={lang === "es" ? "Idioma de Global Desk" : "Global Desk language"}>
-                {(["en", "es"] as Lang[]).map(option => (
-                  <button key={option} type="button" onClick={() => chooseLanguage(option)} aria-pressed={lang === option} aria-label={option === "en" ? "EN — View Global Desk in English" : "ES — Ver Global Desk en español"}>{option.toUpperCase()}</button>
-                ))}
-              </div>
-            </div>
-            <div className="global-desk-hero-copy">
-              <h1 id="global-hero-heading">
-                <span>{lang === "es" ? "Propiedad internacional." : "International Property."}</span>{" "}
-                <span>{lang === "es" ? "Conexiones con agentes en Miami." : "Miami Agent Connections."}</span>
-              </h1>
-              <p className="global-desk-hero-summary">{lang === "es" ? "Preséntenos su inmueble o promoción. Estudiaremos si cumple los requisitos y cómo presentarlo a agentes de compradores del sur de Florida." : "Show us your property or development. We’ll review eligibility and discuss how to introduce it to South Florida buyer agents."}</p>
-              <div className="global-desk-hero-actions">
-                <a href="#listing-request" className="global-desk-hero-primary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "private_discussion",cta_location: "hero",language: lang})}>{lang === "es" ? "Solicitar una revisión de distribución en Miami" : "Request a Miami Distribution Review"}<ArrowRight size={18} aria-hidden="true" /></a>
-
-                <a href={"#"+PORTAL_ANCHOR} className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "browse_listings",cta_location: "hero",language: lang})}>{lang === "es" ? "Portal internacional" : "International portal"}</a>
-                <a href="#how-it-works" className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "explore_activation",cta_location: "hero",language: lang})}>{lang === "es" ? "Cómo funciona" : "How It Works"}</a>
-              </div>
-              <details className="hp-other"><summary>{lang === "es" ? "Agentes · Referidos y registro de inmuebles" : "Agents · Referrals and property registry"}</summary><a href={lang === "es" ? "/gilmar-spain?lang=es#client-referral" : "/gilmar-spain#client-referral"} className="global-desk-hero-secondary" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "florida_agent_spain_referral",cta_location: "hero",language: lang})}>{lang === "es" ? "Soy agente de Florida y mi cliente busca en España" : "Florida agents: Refer a buyer to Spain"}</a>
-              <a href={lang === "es" ? "/es/registro-cooperacion" : "/global-desk/cooperation-register"} className="group mt-6 block max-w-xl border border-gold/60 px-5 py-4 transition-colors hover:border-gold hover:bg-white/[0.04]" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "cooperation_register",cta_location: "hero",language: lang})}>
-                <span className="flex items-center gap-2 font-serif text-xl text-gold md:text-2xl">
-                  {lang === "es" ? "Registre un inmueble gratis" : "Register a property free"}
-                  <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
-                </span>
-                <span className="mt-1 block font-sans text-sm leading-relaxed text-white/75">
-                  {lang === "es" ? "en el Registro Global de Cooperación entre Agentes Inmobiliarios y ofrezca honorarios de cooperación a los agentes compradores de Florida." : "on the Global Real Estate Agent Cooperation Registry, and offer Florida buyer agents a cooperation fee."}
-                </span>
-              </a>
-              <a href={PORTAL_AGENT_HASH} className="mt-3 inline-flex items-center gap-2 font-sans text-sm text-white/80 underline decoration-gold/60 underline-offset-4 hover:text-gold" onClick={() => pushEvent("global_desk_cta_click", {cta_type: "international_portal",cta_location: "hero",language: lang})}>
-                {lang === "es" ? "Agentes de Florida · Solicitar una búsqueda internacional" : "Florida agents · Request a property search"}
-                <ArrowRight size={14} aria-hidden="true" />
-              </a></details>
-              <p className="global-desk-hero-signature">Carlos Uzcategui <span aria-hidden="true">·</span> United Realty Group</p>
-              <div className="mt-4"><RanchDeskBadge lang={lang} tone="light" /></div>
-              <HouseBotHero variant="globalDesk" lang={lang} />
-              <AssociationFilms lang={lang} location="global_desk_hero" />
-            </div>
-            <div className="global-desk-hero-footer">
-              <p className="global-desk-hero-geography">Madrid <span aria-hidden="true">·</span> {lang === "es" ? "Latinoamérica" : "Latin America"} <ArrowRight size={14} aria-hidden="true" /> Miami</p>
-              <p className="global-desk-hero-terms">{lang === "es" ? "Su equipo conserva el mandato." : "Your team keeps the mandate."}<span>{lang === "es" ? "Difusión sujeta a requisitos y aprobación." : "Distribution subject to eligibility and approval."}</span></p>
-            </div>
-            <p className="global-desk-hero-caption">{lang === "es" ? "Arquitectura conceptual · No es una propiedad en venta" : "Conceptual architecture · Not a property listing"}</p>
-          </div>
-        </section>
-
+        <PropertyWalkthrough lang={lang} chooseLanguage={chooseLanguage} />
+        <CooperationRoutes lang={lang} />
         <PortalBrowser lang={lang} onReview={start => {
           setListingStart(start);
           setIntakeTab("developer");
@@ -400,10 +344,16 @@ export default function GlobalDeskPage() {
           });
         }} />
 
-        {/* International distribution & brokerage cooperation — HomesProfessional-branded and
-            partner-neutral. Sits directly under the hero so owners, agencies and developers
-            reach the intake before the videos and association statistics. GILMAR's name,
-            imagery and portfolio figures live only on /gilmar-spain. */}
+        <div className="bg-navy-deep px-6 py-8 text-white" lang={lang}>
+          <div className="mx-auto max-w-5xl space-y-5">
+            <a className="block underline" href={lang === "es" ? "/gilmar-spain?lang=es#client-referral" : "/gilmar-spain#client-referral"} onClick={() => pushEvent("global_desk_cta_click", {cta_type:"florida_agent_spain_referral",cta_location:"portal",language:lang})}>
+              {lang === "es" ? "Agentes de Florida · Referir un comprador a España" : "Florida agents · Refer a buyer to Spain"}
+            </a>
+            <RanchDeskBadge lang={lang} tone="light" />
+            <HouseBotHero variant="globalDesk" lang={lang} />
+            <AssociationFilms lang={lang} location="global_desk_hero" />
+          </div>
+        </div>
         <section id="how-it-works" className="scroll-mt-20 bg-ivory px-6 py-16 md:py-24">
           <div className="mx-auto max-w-6xl">
             <div className="mx-auto max-w-3xl text-center">
@@ -435,8 +385,7 @@ export default function GlobalDeskPage() {
                       controls
                       playsInline
                       muted
-                      autoPlay
-                      loop
+
                       preload="metadata"
                       className="h-full w-full object-cover"
                     />
@@ -904,7 +853,7 @@ export default function GlobalDeskPage() {
           </div>
         </section>
 
-        <CooperationRoutes lang={lang} />
+
 
         <section id="listing-request" className="scroll-mt-20 bg-navy-deep px-6 py-16 text-white md:py-24">
           <div className="mx-auto max-w-6xl">

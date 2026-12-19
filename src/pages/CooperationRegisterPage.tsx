@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { BadgeCheck, ChevronRight } from "lucide-react";
@@ -49,7 +50,7 @@ const COPY = {
     faqEyebrow: "Common Questions",
     faqH2: "What registrants ask first.",
     formEyebrow: "Register a Property",
-    formH2: "Register once. Your property is on file when a Florida buyer agent is looking.",
+    formH2: "Free private registration",
     aboutEyebrow: "Who Runs the Desk",
     about: [
       "Carlos Uzcategui, CLHMS · Florida licensed real estate sales associate, licensed since 2001 · Bilingual English and Spanish",
@@ -94,7 +95,7 @@ const COPY = {
     faqEyebrow: "Preguntas Frecuentes",
     faqH2: "Lo que preguntan primero quienes se registran.",
     formEyebrow: "Registrar un Inmueble",
-    formH2: "Regístrelo una vez. Su inmueble estará disponible cuando un agente comprador de Florida esté buscando.",
+    formH2: "Registro privado gratuito",
     aboutEyebrow: "Quién Dirige el Desk",
     about: [
       "Carlos Uzcategui, CLHMS · Florida licensed real estate sales associate desde 2001 · Bilingüe español e inglés",
@@ -109,22 +110,33 @@ const COPY = {
 
 const FAQS: Record<Lang, { q: string; a: string }[]> = {
   en: [
-    { q: "Does registering put my property on the MLS?", a: "No. MLS placement is part of the exclusive route or paid access to the Miami MLS Realtor network, where the property is eligible." },
+    { q: "Does registering put my property on the MLS?", a: "No. Miami MLS placement requires eligibility and approval under a separate campaign or mandate." },
     { q: "Do I sign anything?", a: "Not to register. The form records your fee offer and your authority. A written confirmation between brokerages follows only when a buyer is introduced." },
     { q: "Who receives the fee?", a: "Only the licensed brokerage of the Florida buyer's agent, broker to broker, at completion." },
-    { q: "Is my property published?", a: "Not unless you choose it. By default, details are shared privately with licensed agents and prospective buyers when an introduction is arranged. Properties outside Florida can opt in to the International Property Portal, where they appear after review without your contact details or fee percentage." },
+    { q: "Is my property published?", a: "Not unless you choose it. By default, details are shared privately with licensed agents and prospective buyers when an introduction is arranged. For properties outside Florida you can request a separate portal review. Publication is not guaranteed." },
     { q: "Can I withdraw?", a: "Yes, at any time, by writing to contact@carlosre.com." },
   ],
   es: [
-    { q: "¿Registrarme incluye el inmueble en el MLS?", a: "No. El alta en el MLS forma parte de la exclusiva o del acceso de pago a la red de REALTORS® del MLS de Miami, cuando el inmueble es elegible." },
+    { q: "¿Registrarme incluye el inmueble en el MLS?", a: "No. El alta en el MLS de Miami requiere una campaña o un mandato aparte y está sujeta a requisitos y aprobación." },
     { q: "¿Tengo que firmar algo?", a: "No para registrarse. El formulario recoge su oferta de honorarios y su autorización. La confirmación escrita entre agencias llega solo cuando se presenta un comprador." },
     { q: "¿Quién cobra los honorarios?", a: "Solo la agencia con licencia del agente comprador de Florida, entre agencias, al cierre." },
-    { q: "¿Se publica mi inmueble?", a: "Solo si usted lo elige. Por defecto, los datos se comparten en privado con agentes con licencia y compradores potenciales cuando se organiza una presentación. Los inmuebles fuera de Florida pueden optar por el Portal Internacional de Propiedades, donde aparecen tras la revisión sin sus datos de contacto ni el porcentaje de honorarios." },
+    { q: "¿Se publica mi inmueble?", a: "Solo si usted lo elige. Por defecto, los datos se comparten en privado con agentes con licencia y compradores potenciales cuando se organiza una presentación. Para inmuebles fuera de Florida puede solicitar una revisión aparte para el portal. La publicación no está garantizada." },
     { q: "¿Puedo retirarlo?", a: "Sí, en cualquier momento, escribiendo a contact@carlosre.com." },
   ],
 };
 
 export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }) {
+  useEffect(() => {
+    const form = document.getElementById("register");
+    if (!form) return;
+    if (location.hash === "#register") form.scrollIntoView();
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      form.toggleAttribute("data-register-visible", entry.isIntersecting);
+    });
+    observer.observe(form);
+    return () => observer.disconnect();
+  }, []);
   const t = COPY[lang];
   const faqs = FAQS[lang];
   const path = COOPERATION_REGISTER_PATH[lang];
@@ -169,7 +181,7 @@ export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }
           "acceptedAnswer": { "@type": "Answer", "text": f.a },
         })),
       }} />
-      <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-20 lg:pb-0">
+      <style>{"body:has([data-register-visible]) [data-housebot-dock] {visibility:hidden}"}</style>\n      <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-20 lg:pb-0">
         <Navbar />
 
         {/* ── Hero ── */}
@@ -262,7 +274,7 @@ export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }
         </section>
 
         {/* ── Register form ── */}
-        <section className="bg-navy-deep py-16 md:py-24 px-6" id="register">
+        <section className="scroll-mt-16 bg-navy-deep py-10 md:py-16 px-6" id="register" data-sticky-cta-guard>
           <div className="mx-auto max-w-4xl">
             <div className="mb-10 text-center">
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.formEyebrow}</p>
