@@ -106,7 +106,7 @@ const L = {
     marketing:
       "I would like to receive occasional updates from the Miami Global Desk about Florida buyer demand and cooperation opportunities.",
     portalOptIn:
-      "Optional: after review, show this property on the International Property Portal at homesprofessional.com. Only for properties outside Florida. My contact details and the fee percentage are never shown publicly.",
+      "I authorize optional publication, subject to separate approval, on the International Property Portal at homesprofessional.com. Only for properties outside Florida. My contact details and the fee percentage are never shown publicly.",
     select: "Select",
     required: "Required",
     submit: "Register this property",
@@ -225,7 +225,7 @@ const L = {
     marketing:
       "Deseo recibir información periódica del Miami Global Desk sobre la demanda de compradores en Florida y oportunidades de colaboración.",
     portalOptIn:
-      "Opcional: tras la revisión, mostrar este inmueble en el Portal Internacional de Propiedades de homesprofessional.com. Solo para inmuebles fuera de Florida. Mis datos de contacto y el porcentaje de honorarios nunca se muestran públicamente.",
+      "Autorizo la publicación opcional, sujeta a aprobación independiente, en el Portal Internacional de Propiedades de homesprofessional.com. Solo para inmuebles fuera de Florida. Mis datos de contacto y el porcentaje de honorarios nunca se muestran públicamente.",
     select: "Seleccionar",
     required: "Obligatorio",
     submit: "Registrar este inmueble",
@@ -570,7 +570,7 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
         {/* The cooperation offer */}
         <Block title={t.offerBlock}>
           <Field label={`${t.feePercent} *`} full>
-            <input name="feePercent" required inputMode="decimal" placeholder="3" className="form-input-dark w-full" value={form.feePercent} onChange={set("feePercent")} />
+            <input name="feePercent" required inputMode="decimal" className="form-input-dark w-full" value={form.feePercent} onChange={set("feePercent")} />
           </Field>
           <Field label={`${t.feeBasis} *`}>
             <select name="feeBasis" required className="form-input-dark w-full" value={form.feeBasis} onChange={set("feeBasis")}>
