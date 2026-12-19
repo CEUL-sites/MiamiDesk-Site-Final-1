@@ -20,7 +20,9 @@ const CITIES = [
   "Hialeah", "Hollywood", "Homestead", "Kendall", "Key Biscayne",
   "Miami", "Miami Beach", "Miami Lakes", "Miramar", "Palm Beach",
   "Davie", "Cooper City", "Southwest Ranches", "Pembroke Pines", "Pinecrest", "Plantation", "Pompano Beach", "South Miami",
-  "Sunny Isles Beach", "Sunrise", "Weston", "West Palm Beach", "Other",
+  "Sunny Isles Beach", "Sunrise", "Weston", "West Palm Beach",
+  "Boynton Beach", "Delray Beach", "Lighthouse Point", "Palm Beach Gardens",
+  "Royal Palm Beach", "Tamarac", "Wellington", "Other",
 ];
 
 const VALUE_BANDS = [

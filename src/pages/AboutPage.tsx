@@ -210,7 +210,7 @@ export default function AboutPage() {
           areaServed: ["Miami-Dade County", "Broward County", "Palm Beach County"],
           address: {
             "@type": "PostalAddress",
-            streetAddress: "15951 SW 41 St #700",
+            streetAddress: "15951 SW 41st St, Suite 700",
             addressLocality: "Weston",
             addressRegion: "FL",
             postalCode: "33331",
@@ -533,7 +533,7 @@ export default function AboutPage() {
                       <MapPin size={15} className="mt-0.5 shrink-0 text-gold" />
                       <div>
                         <span className="font-medium text-white">Weston Advisory Office:</span>{" "}
-                        15951 SW 41 St #700, Weston, FL 33331
+                        15951 SW 41st St, Suite 700, Weston, FL 33331
                       </div>
                     </div>
                     <div className="flex items-start gap-2.5 text-xs text-white/75">

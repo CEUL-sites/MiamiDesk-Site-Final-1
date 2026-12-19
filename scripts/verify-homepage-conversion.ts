@@ -323,7 +323,7 @@ assert.doesNotMatch(
   for (const { q, a } of HOMEPAGE_FAQS) {
     assert.ok(!sellQuestions.has(q), `Homepage FAQ duplicates a /sell question: ${q}`);
     assert.doesNotMatch(a, /\$\s?69|69 ?billion|!|\bbest\b|\bbroker\b|within 24 hours|same day/i, `Homepage FAQ answer breaks a compliance rule: ${q}`);
-    if (/\d{2,}/.test(a.replace(/SL705771|2001|2026|2025|\d{3}[- ]\d{3}[- ]\d{4}|15951|33331|#700|41 St/g, ""))) {
+    if (/\d{2,}/.test(a.replace(/SL705771|2001|2026|2025|\d{3}[- ]\d{3}[- ]\d{4}|15951|33331|#700|41 St|41st St|Suite 700/g, ""))) {
       assert.match(a, /\(sources?: /, `Homepage FAQ answer quotes a figure without a source: ${q}`);
     }
   }
