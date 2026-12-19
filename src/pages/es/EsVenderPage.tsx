@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { SellerIntakeForm } from "../../components/forms/SellerIntakeForm";
 import { Helmet } from "react-helmet-async";
 import { RanchDeskBadge } from "../../components/RanchDeskBadge";
@@ -121,6 +122,13 @@ const DISTRIBUTION_STATS = [
 ];
 
 export default function EsVenderPage() {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const timer = window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 150);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <>
       <Helmet>
@@ -232,7 +240,7 @@ export default function EsVenderPage() {
             </motion.div>
           </div>
         </section>
-        <section id="informe" className="bg-ivory px-4 py-12">
+        <section id="informe" className="scroll-mt-24 bg-ivory px-4 py-12">
          <div className="mx-auto max-w-2xl"><h2 className="mb-5 font-serif text-3xl text-navy">¿En cuánto podría vender y cuánto le quedaría?</h2>
           <SellerIntakeForm sourcePage="es-vender" es />
          </div>

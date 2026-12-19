@@ -31,10 +31,10 @@ const NAV_ITEMS: NavItem[] = [
 const NAV_ITEMS_ES: NavItem[] = [
   { name: "Inicio",      href: "/es" },
   { name: "Vender",      href: "/es/vender" },
-  { name: "Valoración",  href: "/home-value" },
+  { name: "Valoración",  href: "/es/vender#informe" },
   { name: "Comprar",     href: "/es/comprar" },
   { name: "Agentes",     href: "/es/agentes" },
-  { name: "Global Desk", href: "/global-desk" },
+  { name: "Global Desk", href: "/global-desk?lang=es" },
   { name: "Journal",     href: "/journal" },
   { name: "Contacto",    href: "/contact" },
 ];
@@ -71,8 +71,7 @@ export function Navbar() {
   const es = isSpanishLangRoute(currentPath);
   const navItems = es ? NAV_ITEMS_ES : NAV_ITEMS;
   const sellLabel = es ? "Vender mi casa" : "Sell My Home";
-  const isSellerPage = currentPath === "/sell" || currentPath === "/es/vender";
-  const sellHref = isSellerPage ? "#contact" : es ? "/es#list-here" : "/#list-here";
+  const sellHref = currentPath === "/sell" ? "#contact" : currentPath === "/es/vender" ? "#informe" : es ? "/es#list-here" : "/#list-here";
   const showSeasonalTag = shouldShowSeasonalTag({
     enabled: SEASONAL_SNOW_ENABLED,
     inWindow: isSeasonalWindowActive(),

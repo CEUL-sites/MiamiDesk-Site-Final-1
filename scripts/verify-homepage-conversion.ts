@@ -133,7 +133,7 @@ const [
 assert.match(hero, /Start with your property address/);
 assert.match(hero, /HERO_ADDRESS_PLACEHOLDER = "Property address"/);
 assert.doesNotMatch(hero, /inputEl\.value\s*=/);
-assert.match(hero, /Know what you could <em>keep when you sell\.<\/em>/);
+assert.match(hero, /What could your <em>home sell for\?<\/em>/);
 assert.match(hero, /Start My Seller Review/);
 assert.doesNotMatch(hero, /<HomeHeroMotion \/>/);
 assert.match(hero, /aria-label="Miami and South Florida REALTORS® network figures"/, "the distribution figures stay visible in the hero, not folded away");
@@ -204,8 +204,8 @@ assert.match(consultation, /Meet Carlos · Private Consultation/);
 
 const sectionOrder = [
   "<Hero",
-  "<HomepageListingApproach />",
   "<HomepageConsultation",
+  "<HomepageListingApproach />",
   "<Proof />",
   "<HomepageObjectives />",
   "<ListingsBrowser compact />",
