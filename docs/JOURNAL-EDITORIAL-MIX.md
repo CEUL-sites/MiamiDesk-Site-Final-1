@@ -71,13 +71,13 @@ Search data still picks the topic, but only within the day's slot. Pick the best
 - No guarantees.
 - No figure without a primary source.
 
-## Property-based posts: "Available Now" and "Recent Sale" (proposed, not yet approved)
+## Property-based posts: "Available Now" and "Recent Sale" (approved by Carlos 2026-12-19)
 
 On 2026-12-18, Carlos proposed two things. First, to feature MLS listings cleared for advertising. Second, in his words, to write about "actual real estate transactions and why they are a deal or why they stand out on a certain market" instead of only information posts. The feed already returns active listings and closed sales: see `netlify/functions/closed-sales-ticker.ts` and the listings functions.
 
-None of these posts may go out before Carlos approves this section.
+Carlos approved this section on 2026-12-19 ("approved"), after reviewing the sample in PR 368. Display rules and their sources: `docs/sources/MIAMI-MLS-IDX-DISPLAY-RULES.md`. Until that file confirms sold-listing display, the Monday post stays a market-data post that uses recent closed sales only as comparable rows in a table, and Tuesday plus alternate Friday carry the Available Now posts.
 
-**Cadence once approved: 2 to 3 property posts a week, inside the existing slots.**
+**Cadence: 2 to 3 property posts a week, inside the existing slots.**
 
 | Day | Post | What it is |
 |---|---|---|
