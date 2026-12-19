@@ -22,7 +22,7 @@ assert.match(
   "the preserved property-animation poster must remain prioritized",
 );
 assert.match(hero, /Start with your property address/);
-assert.match(hero, /Know what you could <em>keep when you sell\.<\/em>/);
+assert.match(hero, /What could your <em>home sell for\?<\/em>/);
 assert.match(hero, /Start My Seller Review/);
 assert.doesNotMatch(hero, /<HomeHeroMotion \/>/);
 assert.match(hero, /aria-label="Miami and South Florida REALTORS® network figures"/, "the distribution figures stay visible in the hero, not folded away");
@@ -66,7 +66,7 @@ assert.match(animation, /aria-describedby=\{captionId\}/);
 const film = await readFile("src/components/HomeFlagshipFilm.tsx", "utf8");
 assert.doesNotMatch(film, /autoPlay|<dialog/);
 assert.match(film, /preload="none"/, "inline film does not preload the video stream");
-assert.ok(hero.indexOf("<HomeFlagshipFilm />") < hero.indexOf('className="hp-seller-address"'), "mobile shows the film before the form");
+assert.ok(hero.indexOf('className="hp-seller-address"') < hero.indexOf("<HomeFlagshipFilm />"), "address entry appears above the inline film");
 assert.match(film, /kind="captions"/);
 assert.match(film, /<img className="hp-flagship-house" src=\{HOUSEBOT_ASSETS.poster\} alt=""/);
 const heroCss = await readFile("src/components/homepage-seller-hero.css", "utf8");
