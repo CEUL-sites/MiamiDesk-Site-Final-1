@@ -110,3 +110,20 @@
  .county-options button .font-serif > span:last-child { display:none; }
  .county-options button .font-serif { font-size:15px; line-height:1.2; }
 }
+
+/* Keep the buyer brief immediately after the search actions on phones. */
+@media (min-width:1024px) {
+  .buyer-entry { grid-template-rows:1fr 1fr; row-gap:0; }
+  .buyer-entry > :first-child { align-self:end; }
+  .buyer-entry > #buyer-brief { grid-column:2; grid-row:1 / 3; }
+  .buyer-support { align-self:start; }
+}
+@media (max-width:760px) {
+  .buyer-entry { gap:16px; }
+  .advisory-contact .hp-direct-links a:not(:first-child) {
+    flex:1 1 auto; padding-inline:8px; letter-spacing:.04em; font-size:.8rem;
+  }
+  .advisory-contact .principal-signature { margin-top:12px; padding-bottom:12px; }
+  .advisory-contact .advisory-contact-intro .hp-other { margin-block:0; }
+  .advisory-contact { gap:16px; }
+}

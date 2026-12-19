@@ -334,31 +334,36 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
     );
   }
 
+  const addressFirst = sourcePage === "home-value" && step === 1;
+  const contactLinks = (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
+      <span className="text-white/55">{t("Prefer to talk now?","¿Prefiere hablar ahora?")}</span>
+      <a href={es?CONTACT.whatsappUSEs:CONTACT.whatsappUS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center py-2 text-gold transition-colors hover:text-white">WhatsApp US +1 954-865-6622</a>
+      <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center py-2 text-gold transition-colors hover:text-white">{CONTACT.email}</a>
+    </div>
+  );
+
   return (
     <div data-sticky-cta-guard ref={guard} className="border border-bone bg-white">
-      <div className="border-b border-bone bg-navy-deep px-5 py-5 sm:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t("Confidential Seller Desk","Consulta privada de venta")}</p>
-        <h3 ref={mapSectionRef} tabIndex={-1} className="mt-2 font-serif text-2xl text-white">
-          {step === 1 ? t("Where is the property?","¿Dónde está la propiedad?") : t("Review your property and register","Revise su propiedad")}
+      <div className={`border-b border-bone bg-navy-deep px-5 sm:px-8 ${addressFirst ? "flex flex-wrap items-center justify-between gap-2 py-3" : "py-5"}`}>
+        {!addressFirst && <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t("Confidential Seller Desk","Consulta privada de venta")}</p>}
+        <h3 ref={mapSectionRef} tabIndex={-1} className={`font-serif text-2xl text-white ${addressFirst ? "" : "mt-2"}`}>
+          {addressFirst ? t("Property location","Ubicación") : step === 1 ? t("Where is the property?","¿Dónde está la propiedad?") : t("Review your property and register","Revise su propiedad")}
         </h3>
-        <p className="mt-2 font-sans text-sm leading-relaxed text-white/75">
+        {!addressFirst && <p className="mt-2 font-sans text-sm leading-relaxed text-white/75">
           {step === 1
             ? t("Enter the street, city and ZIP code to review the location on Google Maps.","Indique calle, ciudad y código postal para revisar el mapa.")
             : t("Check the property below and register to request a private review with Carlos and our team.","Confirme la ubicación y solicite un análisis privado con Carlos y su equipo.")}
-        </p>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-            <span className="text-white/55">{t("Prefer to talk now?","¿Prefiere hablar ahora?")}</span>
-            <a href={es?CONTACT.whatsappUSEs:CONTACT.whatsappUS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center py-2 text-gold transition-colors hover:text-white">WhatsApp US +1 954-865-6622</a>
-            <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center py-2 text-gold transition-colors hover:text-white">{CONTACT.email}</a>
-          </div>
+        </p>}
+        <div className={addressFirst ? "" : "mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2"}>
+          {!addressFirst && contactLinks}
           <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">{t("Step","Paso")} {step} {t("of","de")} 2</span>
         </div>
       </div>
 
       {step === 1 ? (
         <form onSubmit={handleStep1} onFocus={handleFormFocus} className="space-y-5 p-5 text-navy sm:p-8">
-          <Field label={t("Property Address *","Dirección *")}>
+          <Field label={addressFirst ? t("Street, city and ZIP code *","Calle, ciudad y código postal *") : t("Property Address *","Dirección *")}>
             <div className="relative">
               <MapPin size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gold/70 z-10" />
               <input
@@ -567,6 +572,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
           </p>
         </form>
       )}
+      {addressFirst && <div className="bg-navy-deep px-5 py-3 sm:px-8">{contactLinks}</div>}
     </div>
   );
 }

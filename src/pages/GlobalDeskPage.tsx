@@ -1,6 +1,6 @@
 import { Explore } from "../components/PageGuide";
 import "../components/landing-entry.css";
-import { PropertyWalkthrough } from "../components/PropertyWalkthrough";
+import { PropertyWalkthrough, PropertyWalkthroughExample } from "../components/PropertyWalkthrough";
 import { RanchDeskBadge } from "../components/RanchDeskBadge";
 import { CARLOS_PROFILE } from "../content/carlosProfile";
 import { AssociationFilms } from "../components/AssociationFilms";
@@ -333,7 +333,8 @@ export default function GlobalDeskPage() {
         <Navbar />
 
         <PropertyWalkthrough lang={lang} chooseLanguage={chooseLanguage} />
-        <CooperationRoutes lang={lang} />
+        <CooperationRoutes lang={lang} compact />
+        <PropertyWalkthroughExample lang={lang} />
         <PortalBrowser lang={lang} onReview={start => {
           setListingStart(start);
           setIntakeTab("developer");

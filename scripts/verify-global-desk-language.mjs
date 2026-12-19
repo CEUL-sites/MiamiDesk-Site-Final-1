@@ -21,24 +21,39 @@ assert.match(source, /params\.get\("lang"\)/);
 assert.match(source, /params\.get\("desk"\)/);
 assert.match(source, /id="listing-request"/);
 
-// The redesigned proof strip intentionally keeps only the three verified signals
-// that can be understood at a glance.
-for (const figure of ["93,000", "World’s largest", "437+", "May 11, 2026"]) {
-  assert.ok(source.includes(figure), `missing verified proof signal: ${figure}`);
+// July 23 Martin County merger supersedes the May membership total.
+// Membership must remain explicitly separate from listing reach in both locales.
+for (const signal of [
+  "94,000 members do not represent the reach of a listing",
+  "94.000 miembros no representan el alcance de una ficha",
+  "https://www.miamirealtors.com/2026/07/23/worlds-largest-local-realtor-association-solidifies-southeast-florida-marketplace-with-martin-county-realtors-merger/",
+  "World’s largest", "437+",
+]) {
+  assert.ok(source.includes(signal), `missing association context: ${signal}`);
 }
+assert.doesNotMatch(source, /93[,.]000/);
 
-// One commercial hierarchy: activation first, private WhatsApp introduction second.
-assert.match(source, /cta_type: "explore_activation"/);
-assert.match(source, /cta_type: "private_discussion"/);
-assert.match(source, /cta_type: "whatsapp_private_discussion"/);
+// The editorial hero offers private registration, buyer search and comparison.
+// Paid campaign and exclusive inquiries remain separate from free matching.
+const entry = await readFile("src/components/PropertyWalkthrough.tsx", "utf8");
+const hero = entry.split("export function PropertyWalkthroughExample")[0];
+const routes = await readFile("src/components/CooperationRoutes.tsx", "utf8");
+assert.match(source, /<PropertyWalkthrough /);
+assert.match(source, /<CooperationRoutes lang=\{lang\} compact/);
+assert.match(hero, /href=\{COOPERATION_REGISTER_PATH\[lang\]\+"#register"\}/);
+assert.match(hero, /href=\{PORTAL_AGENT_HASH\}/);
+assert.match(hero, /href="#routes"/);
+assert.match(hero, /global_desk_cta_click/);
+for (const event of ["cooperation_register", "international_portal", "compare_options"]) {
+  assert.ok(hero.includes(`track("${event}")`), `missing hero event: ${event}`);
+}
+assert.doesNotMatch(hero, /mailto:/);
+assert.match(routes, /No public page or promotion/);
+assert.match(routes, /Miami MLS placement requires approval/);
+assert.match(routes, /#international-portal-submit/);
+assert.match(routes, /CONTACT\.whatsappBrokerSpain/);
 assert.match(source, /href="#listing-request"/);
 assert.match(source, /global_desk_cta_click/);
-const heroCtas = source.slice(source.indexOf('href="#how-it-works"'), source.indexOf('aria-label="Network proof"'));
-assert.doesNotMatch(
-  heroCtas,
-  /mailto:/,
-  "the hero secondary path must be the contextual WhatsApp introduction, not a competing email CTA",
-);
 
 // Brokerage-mediated, property-by-property language and outcome qualifications.
 for (const phrase of [
