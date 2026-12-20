@@ -168,8 +168,8 @@ export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }
               {professional ? <div id="professional-terms" className="scroll-mt-24">
                 <a className="mb-5 inline-block text-gold underline" href="#register">{lang==="es" ? "Sin condiciones escritas · Solicitar revisión privada" : "No written terms? Request a private review"}</a>
                 <CooperationRegisterForm lang={lang}/>
-              </div> : <div id={intent==="campaign" ? "campaign-review" : intent==="exclusive" ? "exclusive-strategy" : "private-review"}>
-                <PrivateMatchForm key={intent} lang={lang} intent={intent}/>
+              </div> : <div key={intent} id={intent==="campaign" ? "campaign-review" : intent==="exclusive" ? "exclusive-strategy" : "private-review"}>
+                <PrivateMatchForm lang={lang} intent={intent}/>
                 {intent==="property" ? <a href="#professional-terms" className="mt-4 block py-3 text-gold underline underline-offset-4">
                   {lang==="es" ? "¿Ya tiene condiciones escritas autorizadas? Abrir registro profesional" : "Already have authorized written terms? Open professional registration"}
                 </a> : <a className="mt-4 block py-3 text-gold underline" href="#register">{lang==="es"?"Volver a la revisión privada gratuita":"Return to free private review"}</a>}
