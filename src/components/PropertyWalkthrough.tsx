@@ -24,7 +24,7 @@ export function PropertyWalkthrough({lang, chooseLanguage}: {lang: Lang; chooseL
         </div>
       </div>
       <div className="global-desk-editorial-copy">
-        <h1 id="global-hero-heading">{t("Your prime properties.", "Sus inmuebles prime.")} <em>{t("A 90-day Florida campaign.", "90 días de difusión en Florida.")}</em></h1>
+        <h1 id="global-hero-heading">{t("International properties.", "Inmuebles internacionales.")} <em>{t("South Florida agents.", "Agentes del sur de Florida.")}</em></h1>
         <p className="advisory-summary">{t("For 3 or more authorized international properties for sale. Our paid campaign includes bilingual pages, outreach to South Florida agents and inquiries routed to your team. Miami MLS placement requires approval.", "Para 3 o más inmuebles internacionales en venta con autorización. La campaña de pago incluye fichas bilingües, contacto con agentes del sur de Florida y consultas dirigidas a su equipo. El alta en el MLS de Miami requiere aprobación.")}</p>
         <div className="advisory-actions">
           <a className="advisory-primary" href={COOPERATION_REGISTER_PATH[lang]+"#campaign-review"} onClick={() => track("campaign_review")}>{t("Request a Miami MLS campaign review","Evaluar campaña en el MLS de Miami")} <ArrowRight size={18} aria-hidden="true"/></a>
