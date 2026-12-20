@@ -72,9 +72,9 @@ export function AgentSearch({lang, reference, choose}: {
 
   return <div className="match-search">
     {preview && <p>{t("Local demo · Fictional properties only. Try Madrid, EUR and 2+ bedrooms. Blank filters are open. Timeline is for follow-up.","Demo local · Solo inmuebles ficticios. Pruebe Madrid, EUR y 2 o más dormitorios. Los campos vacíos no filtran. El plazo sirve para el seguimiento.")}</p>}
-    <button ref={button} className="match-send" type="button" disabled={state==="loading"} onClick={search}>
+    {preview && <button ref={button} className="match-send" type="button" disabled={state==="loading"} onClick={search}>
       <Search size={18} aria-hidden="true"/>{t("Search properties","Buscar inmuebles")}
-    </button>
+    </button>}
     <div role="status">
       {state==="loading" && t("Checking…","Consultando…")}
       {state==="locked" && t("Agent verification is required. Send the brief below so Carlos can verify your brokerage privately.","Se requiere verificación profesional. Envíe la búsqueda para que Carlos verifique su agencia en privado.")}
