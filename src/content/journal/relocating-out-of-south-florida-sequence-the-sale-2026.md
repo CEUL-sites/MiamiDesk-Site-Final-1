@@ -19,7 +19,7 @@ This is a strategy problem before it is a list-price problem. Here is how to thi
 
 The central tension is timing. Sell first and you have certainty about your proceeds but may face a gap before the new home is ready. Buy first and you have a place to land but may carry two properties — and two sets of costs — until the South Florida home closes.
 
-Neither is automatically right. The correct answer depends on your equity position, whether the new purchase needs the Florida proceeds to close, your job-start or school-start date, and how much carrying cost you can absorb if the timelines do not line up. The job is to choose the sequence deliberately rather than letting a moving date choose it for you.
+Neither is automatically right. The correct answer depends on your equity position, whether the new purchase needs the Florida proceeds to close, your job-start or school-start date, and how much carrying cost you can absorb if the timelines do not line up. The job is to choose the sequence deliberately rather than letting a moving date choose it for you. Moving the other way? Our guide for [buyers moving from New York to Miami Beach](/journal/moving-from-new-york-to-miami-beach-buying-primary-residence-2026) covers the residency and homestead timeline.
 
 ## What Actually Changes When You Leave Florida
 

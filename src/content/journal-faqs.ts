@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'moving-from-new-york-to-miami-beach-buying-primary-residence-2026': [
+    {
+      q: 'What is the Florida homestead exemption for new residents in 2027?',
+      a: 'Under Amendment 3, approved by Florida voters on November 3, 2026, owners who were permanent Florida residents by December 31, 2026 can qualify for a non-school homestead exemption of up to $150,000 for tax year 2027 and $250,000 for 2028, according to the Miami-Dade Property Appraiser. New residents who establish permanent residency on or after January 1, 2027 initially qualify for up to $50,000 and become eligible for the higher amount in their fifth year with the exemption. The school board exemption stays at $25,000. Confirm your position with a Florida tax professional.',
+    },
+    {
+      q: 'How do I prove Florida residency when moving from New York?',
+      a: 'The Miami-Dade Property Appraiser accepts evidence such as a Florida driver license or ID card, Florida vehicle registration, Florida voter registration, a recorded Declaration of Domicile, and records such as a prior-year tax return, bank statements or utility payments at the Florida address. New York applies its own residency tests, so a New York tax adviser should review the plan.',
+    },
+    {
+      q: 'Can I keep my New York apartment after moving to Florida?',
+      a: 'You can, but the New York State Department of Taxation and Finance treats you as a statutory resident if you keep a permanent place of abode in New York for substantially all of the year and spend 184 days or more in the state, and as a resident if you remain domiciled there. Review the plan with a New York tax adviser before you decide.',
+    },
+    {
+      q: 'What should I check before buying a condo in Miami Beach?',
+      a: 'Ask for the milestone structural inspection report where the building is subject to one (section 553.899, Florida Statutes), the structural integrity reserve study and reserve funding (section 718.112), 12 months of board minutes, rental and pet rules, the master insurance policy, and the FEMA flood zone with a flood insurance quote before the inspection period ends.',
+    },
+  ],
   'florida-real-estate-closing-process-sellers-2026': [
     {
       q: 'What happens at a real estate closing in Florida for the seller?',
