@@ -2,6 +2,7 @@ import { ArrowRight, LockKeyhole, MapPin, MessageCircle, Files } from "lucide-re
 import { COOPERATION_REGISTER_PATH } from "./CooperationRoutes";
 import { PORTAL_AGENT_HASH } from "./portal/PortalBrowser";
 import { pushEvent } from "../lib/analytics";
+import "./advisory-heroes.css";
 import "./property-walkthrough.css";
 
 type Lang = "en" | "es";
@@ -9,24 +10,46 @@ type Lang = "en" | "es";
 export function PropertyWalkthrough({lang, chooseLanguage}: {lang: Lang; chooseLanguage: (l: Lang) => void}) {
   const t = (en: string, es: string) => lang === "es" ? es : en;
   const track = (cta_type: string) => pushEvent("global_desk_cta_click", {cta_type, cta_location:"hero", language:lang});
-  return <section className="walk" data-hp-entry="GlobalDesk" data-sticky-cta-guard lang={lang} aria-labelledby="global-hero-heading">
-    <div className="walk-inner">
-      <div className="walk-bar">
-        Miami Global Desk
-        <div role="group" aria-label={t("Language","Idioma")}>
-          {(["en","es"] as const).map(l => <button key={l} aria-pressed={lang === l} onClick={() => chooseLanguage(l)} aria-label={l === "en" ? "English" : "Español"}>{l.toUpperCase()}</button>)}
+  return <section className="advisory-hero global-desk-editorial" data-hp-entry="GlobalDesk" data-sticky-cta-guard lang={lang} aria-labelledby="global-hero-heading">
+    <picture>
+      <source media="(max-width: 767px)" srcSet="/images/global-desk-panorama-mobile.webp" />
+      <img className="global-desk-editorial-image" src="/images/global-desk-panorama-desktop.webp" width="1920" height="800" alt="" fetchPriority="high" decoding="async" />
+    </picture>
+    <div className="global-desk-editorial-scrim" aria-hidden="true" />
+    <div className="global-desk-editorial-inner">
+      <div className="global-desk-editorial-top">
+        <p className="advisory-eyebrow">Miami Global Desk</p>
+        <div className="global-language" role="group" aria-label={t("Language","Idioma")}>
+          {(["en","es"] as const).map(l => <button key={l} type="button" aria-pressed={lang === l} onClick={() => chooseLanguage(l)} aria-label={l === "en" ? "English" : "Español"}>{l.toUpperCase()}</button>)}
         </div>
       </div>
-      <div className="walk-intro">
+      <div className="global-desk-editorial-copy">
+        <h1 id="global-hero-heading">{t("International property.", "Propiedad internacional.")} <em>{t("Miami agent connections.", "Conexiones con agentes de Miami.")}</em></h1>
+        <p className="advisory-summary">{t("Register an authorized property privately and for free. When it matches a South Florida agent’s buyer brief, we coordinate the introduction with your local team.", "Registre gratis y en privado un inmueble autorizado. Si encaja con la búsqueda de un agente del sur de Florida, coordinamos la presentación con su equipo local.")}</p>
+        <div className="advisory-actions">
+          <a className="advisory-primary" href={COOPERATION_REGISTER_PATH[lang]+"#register"} onClick={() => track("cooperation_register")}>{t("Register a property free","Registrar un inmueble gratis")} <ArrowRight size={18} aria-hidden="true"/></a>
+          <a className="global-desk-agent-link" href={PORTAL_AGENT_HASH} onClick={() => track("international_portal")}>{t("Florida agents · Find a property","Agentes de Florida · Buscar inmueble")}</a>
+        </div>
+        <a className="advisory-secondary" href="#routes" onClick={() => track("compare_options")}>{t("Compare the three options","Comparar las tres opciones")}</a>
+      </div>
+      <p className="global-desk-editorial-caption">{t("Illustrative image · Not a listing", "Imagen ilustrativa · No es un anuncio")}</p>
+    </div>
+  </section>;
+}
+
+export function PropertyWalkthroughExample({lang}: {lang: Lang}) {
+  const t = (en: string, es: string) => lang === "es" ? es : en;
+  return <section className="walk" data-sticky-cta-guard lang={lang} aria-labelledby="global-desk-example-heading">
+    <div className="walk-inner">
+      <div className="walk-example-header">
         <div>
-          <h1 id="global-hero-heading">{t("What will you actually do with my property?", "¿Qué harán con mi inmueble?")}</h1>
-          <p>{t("We verify your authority to market it and compare it with requests from Florida agents. Registration is private and free. You keep your client relationship.", "Verificamos su autorización y comparamos el inmueble con las búsquedas de agentes de Florida. El registro es privado y gratuito. Usted mantiene la relación con su cliente.")}</p>
-          <a className="walk-action" href={COOPERATION_REGISTER_PATH[lang]+"#register"} onClick={() => track("cooperation_register")}>{t("Register a property free","Registrar un inmueble gratis")} <ArrowRight size={18}/></a>
-          <a className="walk-agent" href={PORTAL_AGENT_HASH} onClick={() => track("international_portal")}>{t("Florida agents","Agentes de Florida")} · <u>{t("Find a property for a buyer","Buscar un inmueble para un comprador")}</u></a>
+          <p className="walk-example-kicker">{t("Fictional example · Not for sale","Ejemplo ficticio · No está en venta")}</p>
+          <h2 id="global-desk-example-heading">{t("From property brief to buyer inquiry.","De la ficha a la consulta del comprador.")}</h2>
+          <p>{t("The public-facing presentation and inquiry follow-up illustrate the paid campaign, not free registration.", "La ficha para el comprador y el seguimiento ilustran la campaña de pago, no el registro gratuito.")}</p>
         </div>
         <figure>
-          <img src="/images/hero/home.webp" fetchPriority="high" alt={t("Two-storey villa with a pool at dusk","Villa de dos plantas con piscina al atardecer")}/>
-          <figcaption><small>{t("Illustration · Not for sale","Ejemplo ficticio · No está en venta")}</small><MapPin size={18}/> Villa Oliva · Marbella</figcaption>
+          <img src="/images/hero/home.webp" loading="lazy" decoding="async" width="1280" height="720" alt={t("Illustration of a two-storey villa with a pool at dusk","Ilustración de una villa de dos plantas con piscina al atardecer")}/>
+          <figcaption><MapPin size={16} aria-hidden="true"/> Villa Oliva · Marbella</figcaption>
         </figure>
       </div>
       <nav aria-label={t("Property example","Ejemplo de inmueble")}>
@@ -36,7 +59,7 @@ export function PropertyWalkthrough({lang, chooseLanguage}: {lang: Lang; chooseL
         <article id="submission">
           <small><LockKeyhole/>01 · {t("Free · Private","Gratis · Privado")}</small>
           <h2>{t("What you submit","Lo que nos envía")}</h2>
-          <div className="walk-file" lang="es"><img src="/images/hero/home.webp" alt=""/><div><strong>Villa Oliva</strong><br/>Marbella, Málaga<br/>1.850.000 € · 320 m²<br/>4 dormitorios · 3 baños</div></div>
+          <div className="walk-file"><img src="/images/hero/home.webp" alt="" loading="lazy" decoding="async"/><div><strong>Villa Oliva</strong><br/>Marbella, Málaga<br/>{t("€1,850,000 · 3,444 sq ft", "1.850.000 € · 320 m²")}<br/>{t("4 beds · 3 baths", "4 dormitorios · 3 baños")}</div></div>
           <p>{t("Your agency sends the facts, photos and terms privately. We check the entry. No public page, MLS listing or outreach is included.","Su agencia envía datos, fotos y condiciones en privado. Revisamos la ficha. El registro no incluye página pública, alta en el MLS ni promoción.")}</p>
         </article>
         <article id="presentation">
@@ -44,7 +67,7 @@ export function PropertyWalkthrough({lang, chooseLanguage}: {lang: Lang; chooseL
           <h2>{t("What an agent can share","La ficha para el comprador")}</h2>
           <p>{t("With your approval, we prepare a bilingual page for South Florida agents.","Con su aprobación, preparamos una página bilingüe para los agentes del sur de Florida.")}</p>
           <div className="walk-sheet">
-            <img className="mb-3 h-28 w-full rounded object-cover" src="/images/hero/home.webp" alt=""/><strong>Villa Oliva · Marbella · €1,850,000</strong>
+            <img className="mb-3 h-28 w-full rounded object-cover" src="/images/hero/home.webp" alt="" loading="lazy" decoding="async"/><strong>Villa Oliva · Marbella · €1,850,000</strong>
             <div lang="en">4 beds · 3 baths · 3,444 sq ft</div>
             <div lang="es">4 dormitorios · 3 baños · 320 m²</div>
             <svg viewBox="0 0 300 119" role="img" aria-label={t("Ground floor with a terrace, living room and kitchen","Planta baja con terraza, salón y cocina")}>

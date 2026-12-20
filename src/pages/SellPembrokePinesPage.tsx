@@ -18,6 +18,7 @@ import { CONTACT } from "../constants";
 import figures from "../data/figures.json";
 import { PembrokePinesMarketReport } from "../components/PembrokePinesMarketReport";
 import { pembrokePinesReport } from "../data/pembrokePinesReport";
+import { CarlosOfficeCard } from "../components/CarlosOfficeCard";
 
 const ppLatest = pembrokePinesReport.years[pembrokePinesReport.years.length - 1];
 const ppThrough = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${pembrokePinesReport.dataThrough}T00:00:00Z`));
@@ -205,6 +206,14 @@ export default function SellPembrokePinesPage() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Office details (matches the Google Business Profile) */}
+        <section className="bg-ivory py-14 md:py-16">
+          <div className="mx-auto max-w-5xl px-6">
+            <p className="mb-6 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Office and brokerage</p>
+            <CarlosOfficeCard city="Pembroke Pines" officeId="pembroke-pines" />
           </div>
         </section>
 

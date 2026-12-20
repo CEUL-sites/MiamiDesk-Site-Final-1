@@ -310,7 +310,7 @@ export function AboutContact({
                 </a>
               </details>
               <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-white/60">
-                Carlos Uzcategui · United Realty Group · FL SL705771 · HQ: 1200 S Pine Island Rd, Suite 600, Plantation, FL 33324
+                Carlos Uzcategui · United Realty Group · FL SL705771 · Office: 15951 SW 41st St, Suite 700, Weston, FL 33331 · URG HQ: Plantation, FL
               </p>
             </div>
           </div>

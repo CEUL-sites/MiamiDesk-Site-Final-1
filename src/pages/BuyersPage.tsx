@@ -255,14 +255,14 @@ export default function BuyersPage() {
         {/* Section 1: Executive Buyer Representation Hero */}
         <section data-hp-entry="Buyers" className="advisory-hero advisory-hero--video" aria-labelledby="buyer-hero-heading">
           <HeroVideoBackdrop name="buyers" />
-          <div className="advisory-hero-inner">
+          <div className="advisory-hero-inner buyer-entry">
             <div>
               <p className="advisory-eyebrow">South Florida · Buyer representation</p>
               <h1 id="buyer-hero-heading">
                 Where would you <em>buy or invest?</em>
               </h1>
               <p className="advisory-summary">
-                Start in South Florida or choose another market. Preview your criteria, then register for a shortlist reviewed by Carlos and our team.
+                Choose a market and set your criteria. Register for a shortlist reviewed by Carlos and our team.
               </p>
               <div className="advisory-actions">
                 <a
@@ -291,6 +291,9 @@ export default function BuyersPage() {
                 </a>
 
               </div>
+            </div>
+            <BuyerSearchPanel />
+            <div className="buyer-support">
               <div className="hp-other"><a
                   href="/market-data"
                   className="advisory-secondary"
@@ -306,9 +309,11 @@ export default function BuyersPage() {
               <p className="advisory-note">
                 Florida licensed since 2001 · United Realty Group · English / Spanish
               </p>
-              <HouseBotHero variant="buyers" />
+              <details data-housebot-hero className="hp-other">
+                <summary>Ask the AI assistant</summary>
+                <HouseBotHero variant="buyers" />
+              </details>
             </div>
-            <BuyerSearchPanel />
           </div>
         </section>
 
