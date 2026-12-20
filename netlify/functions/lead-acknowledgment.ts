@@ -382,7 +382,15 @@ export const handler: Handler = async (event: HandlerEvent) => {
     formName === "global-desk-listing" || formName === "cooperation-register" || formName === "spain-seller" || formName === "ranch-listing" || gilmarBuyer
       ? language === "es"
       : isSpanishContext(country, name);
-  const { subject, html } = gilmarBuyer
+  const privateMatch = desk === "private-match" && ["global-desk-listing", "referral-intake", "referral-intake-es"].includes(formName);
+  const { subject, html } = privateMatch
+    ? {
+        subject: language === "es" ? "Miami Global Desk · Solicitud privada recibida" : "Miami Global Desk · Private request received",
+        html: language === "es"
+          ? "<p>Carlos Uzcategui revisará su solicitud y le escribirá sobre los próximos pasos. No se ha aprobado ninguna presentación, publicación ni campaña.</p><p>Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.</p>"
+          : "<p>Carlos Uzcategui will review your request and email you about next steps. No introduction, listing or campaign has been approved.</p><p>Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.</p>",
+      }
+    : gilmarBuyer
     ? buildGilmarBuyerEmail(useSpanish, name)
     : formName === "global-desk-listing"
     ? buildGlobalDeskEmail(useSpanish)
