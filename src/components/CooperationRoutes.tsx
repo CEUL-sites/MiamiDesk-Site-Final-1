@@ -14,9 +14,9 @@ export function CooperationRoutes({lang,registerHref,compact = false}: {lang:Lan
   const t = (en:string,es:string) => lang === "es" ? es : en;
   const offers = [
     {
-      Icon: BookOpenCheck, title:t("Free registration","Registro gratuito"),
+      Icon: BookOpenCheck, title:t("Free private review","Revisión privada gratuita"),
       body:t("Start with a private review of one property or a portfolio. Formal registration is separate. No call, payment or listing agreement required. No public page or promotion.","Empezamos con la revisión privada de un inmueble o una cartera. El registro formal es independiente. Sin llamada, pago ni encargo de venta. No incluye página pública ni promoción."),
-      label:t("Register a property free","Registrar un inmueble gratis"),
+      label:t("Request a free private review","Solicitar revisión privada gratuita"),
       href:registerHref ?? COOPERATION_REGISTER_PATH[lang]+"#register"
     },
     {
@@ -36,7 +36,7 @@ export function CooperationRoutes({lang,registerHref,compact = false}: {lang:Lan
   if (compact) {
     const offer = offers[selected];
     const tags = [t("Private", "Privado"), t("Non-exclusive", "No exclusiva"), t("Separate mandate", "Encargo aparte")];
-    const shortTitles = [t("Free registration", "Registro gratis"), t("90-day campaign", "Campaña de 90 días"), t("Exclusive", "Exclusiva")];
+    const shortTitles = [t("Free private review", "Revisión privada gratis"), t("90-day campaign", "Campaña de 90 días"), t("Exclusive", "Exclusiva")];
     return <section id="routes" lang={lang} data-sticky-cta-guard className="global-desk-choice scroll-mt-24 bg-ivory px-5 py-12 md:px-8 md:py-16" aria-labelledby="global-desk-choice-heading">
       <div className="mx-auto max-w-6xl">
         <div className="global-desk-choice-head">
