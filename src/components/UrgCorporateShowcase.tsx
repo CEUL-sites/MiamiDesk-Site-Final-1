@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import {
+  ArrowRight,
   ArrowUpRight,
   Building2,
   CheckCircle2,
@@ -315,6 +316,7 @@ export function UrgCorporateShowcase({
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const copy = VARIANT_COPY[variant];
+  const partnerContactHref = variant === "buyers" ? "/contact?intent=buyer#listing-request" : "/contact?intent=seller#listing-request";
 
 /** Filter-pill counts come from the directory itself so they can never drift from it. */
 function countBranches(predicate: (branch: OfficialBranchCard) => boolean): number {
@@ -820,12 +822,10 @@ function countBranches(predicate: (branch: OfficialBranchCard) => boolean): numb
                 Plantation · Davie · Pembroke Pines · Statewide FL
               </span>
               <a
-                href="https://sftafl.com/"
-                target="_blank"
-                rel="noopener noreferrer"
+                href={partnerContactHref}
                 className="inline-flex items-center gap-1.5 rounded border border-gold/45 bg-gold/10 px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold transition-colors hover:bg-gold hover:text-navy-deep"
               >
-                Visit SFTAFL.com <ArrowUpRight size={13} />
+                Ask Carlos about closing <ArrowRight size={13} />
               </a>
             </div>
           </div>
@@ -881,12 +881,10 @@ function countBranches(predicate: (branch: OfficialBranchCard) => boolean): numb
                 Pre-Qualification · Underwriting · Closing Execution
               </span>
               <a
-                href="https://certifiedhomeloans.com/"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/contact?intent=buyer#listing-request"
                 className="inline-flex items-center gap-1.5 rounded border border-gold/45 bg-gold/10 px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold transition-colors hover:bg-gold hover:text-navy-deep"
               >
-                Visit CertifiedHomeLoans.com <ArrowUpRight size={13} />
+                Ask Carlos about financing <ArrowRight size={13} />
               </a>
             </div>
           </div>
