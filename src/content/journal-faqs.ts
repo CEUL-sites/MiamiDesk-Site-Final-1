@@ -1053,16 +1053,20 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   ],
   'south-florida-market-by-market-what-buyers-verify-2026': [
     {
-      q: 'My city is not listed. Does the same approach apply?',
-      a: 'Yes. The method is the same in every South Florida market: identify the likely buyer, assemble the documents that buyer will ask for, and price against the specific neighborhood or building. The strategy review covers markets beyond the eleven described here.',
+      q: 'How Do Single-Family and Condo Supply Differ Across South Florida Entering 2027?',
+      a: 'In MIAMI REALTORS® November 2026 county reports (released December 15, 2026), single-family homes held 4.4 months of supply in Broward ($650,000 median), 4.9 months in Palm Beach ($673,000), and 5.5 months in Miami-Dade ($700,000), whereas condos carried 9.1 months in Palm Beach ($302,000), 10.9 months in Broward ($257,000), and 13.1 months in Miami-Dade ($397,490). At Q3 2026 city level, tight single-family markets like Boca Raton (3.4 months) and Plantation (3.6 months) contrast sharply with Brickell/Miami (16.8 months) and Sunny Isles Beach (18.9 months) condos.',
     },
     {
-      q: 'Should I fix every item on my market’s diligence list before listing?',
-      a: 'Not necessarily. Some items are better repaired, some are better documented and disclosed, and some are more sensibly priced in. That decision depends on the property and the likely buyer, and it is part of the strategy review.',
+      q: 'What Documents Should South Florida Sellers Assemble Before Going Live in 2027?',
+      a: 'Single-family sellers should assemble municipal permit records, recent surveys, elevation certificates, OIR-B1-1802 wind mitigation and 4-point roof/HVAC reports, HOA/CDD budgets, and Florida Realtors Form SPDR-5 (Rev. 12/26). Condominium sellers should compile Form RCD-9 (Rev. 12/26), HB 913 Structural Integrity Reserve Studies, milestone inspections, budgets, and Fannie Mae Form 1076 financing packages because only 21 of 2,397 (0.9%) tri-county condo buildings hold active FHA approval.',
     },
     {
-      q: 'Should legal, tax, or association questions be handled separately?',
-      a: 'Yes. Legal, tax, financing, insurance, association, and homestead questions belong with the appropriate licensed professionals before any binding decision is made.',
+      q: 'Should Sellers Fix Every Inspection Item Before Listing a South Florida Property?',
+      a: 'Not necessarily. Open permits, code violations, and roof or electrical issues that block buyer insurance underwriting should typically be cured or documented upfront, whereas cosmetic updates are often better priced into the Comparative Market Analysis. A pre-listing review determines which repairs protect net proceeds versus which items can be disclosed and priced cleanly.',
+    },
+    {
+      q: 'How Do the 2027 Conforming Loan Limit, Citizens Flood Mandate, and Amendment 3 Affect Negotiations?',
+      a: "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase threshold to $1,069,250, while Citizens personal wind policies (excluding HO-6 condo policies) require separate flood coverage. Owners establishing Florida residency by December 31, 2026 qualify for Amendment 3's expanded non-school homestead tiers ($150,000 in 2027; $250,000 in 2028) by filing Form DR-501 by March 1, 2027, and Fla. Stat. § 689.261 changes online portal tax displays on February 1, 2027.",
     },
   ],
   'selling-pembroke-pines-home-2026': [
