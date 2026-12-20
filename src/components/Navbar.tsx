@@ -66,9 +66,9 @@ export function Navbar() {
   const location = useLocation();
   const currentPath = location.pathname.replace(/\/+$/, "") || "/";
   const isGilmarSpain = currentPath === "/gilmar-spain";
-  const hasInlineLanguageSelector = currentPath === "/global-desk" || isGilmarSpain;
+  const hasInlineLanguageSelector = currentPath === "/global-desk" || isGilmarSpain || currentPath === "/es/registro-cooperacion" || currentPath === "/global-desk/cooperation-register";
   const hideNavbarLogo = isGilmarSpain && !pastHero;
-  const es = isSpanishLangRoute(currentPath);
+  const es = isSpanishLangRoute(currentPath) || (currentPath === "/global-desk" && docLang === "es");
   const navItems = es ? NAV_ITEMS_ES : NAV_ITEMS;
   const sellLabel = es ? "Vender mi casa" : "Sell My Home";
   const sellHref = currentPath === "/sell" ? "#contact" : currentPath === "/es/vender" ? "#informe" : es ? "/es#list-here" : "/#list-here";
