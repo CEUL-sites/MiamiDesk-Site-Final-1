@@ -66,11 +66,11 @@ export function PrivateMatchForm({lang, intent}: {lang:Lang; intent:Exclude<Matc
     trackLead(buyer ? "agent" : "seller",{form:formName,language:lang,intent:kind});
   }
 
-  const title = buyer ? t("Find a property for a buyer","Buscar un inmueble para un comprador") :
+  const title = buyer ? t("Tell us what your buyer needs","Indíquenos qué busca su comprador") :
     campaign ? t("90-day campaign review","Revisión de campaña de 90 días") :
     exclusive ? t("Discuss an exclusive mandate","Consultar una exclusiva") :
     t("Free private review","Revisión privada gratuita");
-  const intro = buyer ? t("For Florida agents, including buyer-only agents. Search by property fit or send a private brief. Leave out the buyer’s identity.","Para agentes de Florida, incluidos quienes solo representan a compradores. Busque por criterios o envíe una solicitud privada sin identificar al comprador.") :
+  const intro = buyer ? t("For Florida agents. Send your criteria privately and we will review them for a match. Do not include your buyer’s identity.","Para agentes de Florida. Envíe sus criterios de forma privada y valoraremos si hay un inmueble que encaje. No incluya la identidad del comprador.") :
     campaign ? t("For 3+ authorized international properties for sale. We review eligibility for a paid campaign with bilingual pages, Florida agent outreach and inquiry routing. Miami MLS placement requires approval. No payment at this step.","Para 3 o más inmuebles internacionales en venta con autorización. Evaluamos una campaña de pago con fichas bilingües, contacto con agentes y gestión de consultas. El alta en el MLS de Miami requiere aprobación. Sin pago en este paso.") :
     exclusive ? t("For owners considering a separate sales mandate. This request creates no agreement.","Para propietarios que estudian un encargo de venta por separado. Esta consulta no crea un contrato.") :
     t("Carlos reviews your property against Florida agents’ searches. No call, fee offer, public page or promotion.","Carlos compara su inmueble con las búsquedas de agentes de Florida. Sin llamada, oferta de honorarios, página pública ni promoción.");

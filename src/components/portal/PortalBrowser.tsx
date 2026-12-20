@@ -85,7 +85,7 @@ export function PortalBrowser({lang, onReview}: {lang: PortalLang; onReview: (st
       <div className="network-intro" data-mode={mode}>
         <p className="network-label">Miami Global Desk</p>
         <h2 id="international-portal-heading">{mode==="referrals" ? "Agent Pro" : buyer
-          ? t("A private search for your buyer", "Una búsqueda privada para su comprador")
+          ? t("Send a private buyer brief", "Envíe una solicitud de búsqueda privada")
           : t("Have a property?", "¿Tiene un inmueble?")}</h2>
         <p>{mode==="referrals" ? t("Referral-only directory · Local demonstration","Directorio de referidos · Demostración local") : buyer ? t("You keep the relationship. We check for a fit before any introduction.", "Usted conserva la relación. Comprobamos si hay coincidencias antes de presentar a las partes.") :
           t("Start with a free private review. No listing agreement required.", "Empiece con una revisión privada gratuita. Sin encargo de venta.")}</p>
@@ -101,7 +101,7 @@ export function PortalBrowser({lang, onReview}: {lang: PortalLang; onReview: (st
               choose(next);
               document.getElementById("portal-tab-"+next)?.focus();
             }}>
-            {item==="referrals" ? t("Agent Pro · Referrals","Agent Pro · Referidos") : item === "submit" ? t("Property review","Revisar inmueble") : t("Buyer search","Buscar inmueble")}
+            {item==="referrals" ? t("Agent Pro · Referrals","Agent Pro · Referidos") : item === "submit" ? t("Property review","Revisar inmueble") : t("Buyer brief","Solicitud de búsqueda")}
           </button>)}
       </div>
       <div role="tabpanel" id="portal-panel" aria-labelledby={"portal-tab-"+mode}>
@@ -109,7 +109,7 @@ export function PortalBrowser({lang, onReview}: {lang: PortalLang; onReview: (st
         {mode==="referrals" && <AgentPro lang={lang}/>}
         <div hidden={mode!=="submit"}>
           <a href={(es?"/es/registro-cooperacion":"/global-desk/cooperation-register")+"#register"} className="inline-flex items-center gap-2 bg-gold px-6 py-4 font-semibold text-navy-deep">
-            {t("Register a property free","Registrar un inmueble gratis")} <ArrowRight size={16}/>
+            {t("Request a free private review","Solicitar revisión privada gratuita")} <ArrowRight size={16}/>
           </a>
           <details className="mt-6">
           <summary className="cursor-pointer py-3">{t("Already preparing a full listing file with photos?", "¿Ya prepara un expediente completo con fotos?")}</summary>

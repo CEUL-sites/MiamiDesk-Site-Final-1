@@ -163,12 +163,12 @@ export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }
             <Link to={COOPERATION_REGISTER_PATH[other]+hash} hrefLang={other}>{t.toggle}</Link>
           </header>
           <h1 className="sr-only">{t.title}</h1>
-          <div id="register">
+          <div id="register" className="scroll-mt-24">
             <div className="mx-auto max-w-[790px]">
               {professional ? <div id="professional-terms" className="scroll-mt-24">
                 <a className="mb-5 inline-block text-gold underline" href="#register">{lang==="es" ? "Sin condiciones escritas · Solicitar revisión privada" : "No written terms? Request a private review"}</a>
                 <CooperationRegisterForm lang={lang}/>
-              </div> : <div key={intent} id={intent==="campaign" ? "campaign-review" : intent==="exclusive" ? "exclusive-strategy" : "private-review"}>
+              </div> : <div key={intent} id={intent==="campaign" ? "campaign-review" : intent==="exclusive" ? "exclusive-strategy" : "private-review"} className="scroll-mt-24">
                 <PrivateMatchForm lang={lang} intent={intent}/>
                 {intent==="property" ? <a href="#professional-terms" className="mt-4 block py-3 text-gold underline underline-offset-4">
                   {lang==="es" ? "¿Ya tiene condiciones escritas autorizadas? Abrir registro profesional" : "Already have authorized written terms? Open professional registration"}
