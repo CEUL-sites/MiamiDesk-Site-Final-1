@@ -84,6 +84,21 @@ export function makeDriveClient(url, fetchImpl = fetch) {
       const { ok, data } = await call({ method: 'GET' }, deadline);
       return Boolean(ok && data && data.photos === true);
     },
+    /** { version, photos, portal } from the deployed script, or null. Version 4 adds folders, deals and the portal. */
+    async info(deadline = Infinity) {
+      if (!url) return null;
+      const { ok, data } = await call({ method: 'GET' }, deadline);
+      return ok && data && typeof data === 'object' ? { ...data, version: Number(data.version) || 0 } : null;
+    },
+    async lookupProperty(payload, deadline = Infinity) {
+      const { ok, status, data } = await call({ method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'lookupProperty', ...payload }) }, deadline);
+      if (!ok || !data?.success) throw new Error(`Drive script lookup ${ok ? String(data?.error || 'failed').slice(0, 80) : 'HTTP ' + status}`);
+      return data;
+    },
+    async linkHubspot(payload, deadline = Infinity) {
+      const { ok, data } = await call({ method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'linkHubspot', ...payload }) }, deadline);
+      return Boolean(ok && data?.success);
+    },
     async savePhoto(payload, deadline = Infinity) {
       const { ok, status, data } = await call({ method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'savePhoto', ...payload }) }, deadline);
       if (!ok) throw Object.assign(new Error(`Drive script HTTP ${status}`), { driveStatus: status });
@@ -148,18 +163,26 @@ export async function attachLeadPhotos(job, api, store, save, owner = '', deadli
       const saved = await drive.savePhoto({ batch, index: Number(index), fileName: `${base}-${index}.${kind.ext}`, mimeType: kind.type, data: toBase64(new Uint8Array(bytes)), lead }, deadline);
       if (!DRIVE_FOLDER_RE.test(saved.folderUrl)) throw new Error('Drive script returned an unexpected folder link');
       job.photoFolderUrl = saved.folderUrl;
+      if (saved.folderName) job.photoFolderName = String(saved.folderName).slice(0, 160);
+      if (/^HP-\d{8}-[A-Z0-9]{5}$/.test(String(saved.propertyId || ''))) job.propertyId ||= saved.propertyId;
       job.photoDriveIds[index] = String(saved.fileId || 'saved');
       await save(job);
     }
     const count = Object.keys(job.photoDriveIds).length;
     if (count === 0 || !job.photoFolderUrl) { job.photos = 'none_readable'; await save(job); return; }
     if (!job.photosNoteId) {
-      const body = `<p><strong>Property photos</strong> · ${count} photo${count === 1 ? '' : 's'} sent with the website form (${escapeHtml(job.form)})${address ? ` · ${escapeHtml(address)}` : ''} · saved in Google Drive: <a href="${escapeHtml(job.photoFolderUrl)}">open the photo folder</a></p>`;
+      const folder = job.photoFolderName ? `Drive folder <strong>${escapeHtml(job.photoFolderName)}</strong>` : 'Google Drive';
+      const body = `<p><strong>Property photos</strong> · ${count} photo${count === 1 ? '' : 's'} sent with the website form (${escapeHtml(job.form)})${address ? ` · ${escapeHtml(address)}` : ''}${job.propertyId ? ` · Property ${escapeHtml(job.propertyId)}` : ''} · saved in ${folder}: <a href="${escapeHtml(job.photoFolderUrl)}">open the photo folder</a></p>`;
       const owned = owner ? { hubspot_owner_id: owner } : {};
       const note = await api.createNote({ hs_timestamp: new Date().toISOString(), hs_note_body: body, ...owned }, job.contactId, job.referredContactId);
       if (!note?.id) throw Object.assign(new Error('Photo note id missing'), { photoRetry: true });
       job.photosNoteId = String(note.id);
       await save(job);
+    }
+    // The property's deal (filed earlier in this sync) gets the folder link too.
+    if (job.dealId && !job.dealFolderSet) {
+      try { await api.updateDeal(job.dealId, { sp_drive_photos_folder: job.photoFolderUrl }); job.dealFolderSet = true; }
+      catch { /* the note on the contact already carries the link */ }
     }
     job.photos = 'saved_to_drive';
     await save(job);

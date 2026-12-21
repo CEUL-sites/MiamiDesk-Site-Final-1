@@ -191,6 +191,14 @@ export class HubSpotClient {
   try{return await res.json();}catch{throw new Error('HubSpot file response unreadable');}
  }
  createNote(properties,contactId,referredContactId){return this.request('/crm/v3/objects/notes','POST',{properties,associations:[...new Set([contactId,referredContactId].filter(Boolean))].map(id=>({to:{id},types:[{associationCategory:'HUBSPOT_DEFINED',associationTypeId:202}]}))});}
+ /** A deal linked to the contact (HubSpot-defined deal→contact association 3). */
+ createDeal(properties,contactId){return this.request('/crm/v3/objects/deals','POST',{properties,associations:contactId?[{to:{id:contactId},types:[{associationCategory:'HUBSPOT_DEFINED',associationTypeId:3}]}]:[]});}
+ updateDeal(id,properties){return this.request(`/crm/v3/objects/deals/${id}`,'PATCH',{properties});}
+ /** Account id and app host for record links; read once per client. */
+ async portalId(){
+  if(this._portal===undefined){const d=await this.request('/account-info/v3/details');this._portal=String(d?.portalId||'');this.appHost=/^app[\w-]*\.hubspot\.com$/.test(String(d?.uiDomain||''))?d.uiDomain:'app.hubspot.com';}
+  return this._portal;
+ }
  createTask(properties,contactId,referredContactId){return this.request('/crm/v3/objects/tasks','POST',{properties,associations:[...new Set([contactId,referredContactId].filter(Boolean))].map(id=>({to:{id},types:[{associationCategory:'HUBSPOT_DEFINED',associationTypeId:204}]}))});}
 }
 const reviewError = message => Object.assign(new Error(message),{review:true});

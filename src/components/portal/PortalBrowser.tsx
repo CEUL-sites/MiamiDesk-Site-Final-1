@@ -7,6 +7,7 @@ import type { ListingStart } from "../forms/GlobalDeskListingForm";
 import type { PortalLang } from "../../data/portalListings";
 import { pushEvent } from "../../lib/analytics";
 import "./portal.css";
+import { PortalShowcase, isPortalRegistered, markPortalRegistered } from "./PortalShowcase";
 
 export const PORTAL_ANCHOR = "international-portal";
 export const PORTAL_SUBMIT_HASH = "#international-portal-submit";
@@ -37,6 +38,9 @@ export function PortalBrowser({lang, onReview}: {lang: PortalLang; onReview: (st
   const t = (en: string, spanish: string) => es ? spanish : en;
   const [mode, setMode] = useState<Mode>("search");
   const [draft, setDraft] = useState(blank);
+  // Registered visitors (a buyer brief received on this device) see the photo frames.
+  const [registered, setRegistered] = useState(false);
+  useEffect(() => { setRegistered(isPortalRegistered()); }, []);
   const section = useRef<HTMLElement>(null);
   const buyer = mode === "search";
   useEffect(() => {
@@ -105,7 +109,11 @@ export function PortalBrowser({lang, onReview}: {lang: PortalLang; onReview: (st
           </button>)}
       </div>
       <div role="tabpanel" id="portal-panel" aria-labelledby={"portal-tab-"+mode}>
-        <div hidden={!buyer}><ReferralIntakeForm language={lang} buyerBrief sourcePage="global-desk-agent-search" /></div>
+        <div hidden={!buyer}>
+          <ReferralIntakeForm language={lang} buyerBrief sourcePage="global-desk-agent-search"
+            onRegistered={() => { markPortalRegistered(); setRegistered(true); pushEvent("portal_registered", {language: lang}); }} />
+          <PortalShowcase lang={lang} registered={registered} />
+        </div>
         {mode==="referrals" && <AgentPro lang={lang}/>}
         <div hidden={mode!=="submit"}>
           <a href={(es?"/es/registro-cooperacion":"/global-desk/cooperation-register")+"#register"} className="inline-flex items-center gap-2 bg-gold px-6 py-4 font-semibold text-navy-deep">

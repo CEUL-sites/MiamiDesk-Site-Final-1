@@ -135,7 +135,7 @@ export function SpainSellerForm({
   const [form, setForm] = useState(initial);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [error, setError] = useState("");
-  const photos = usePropertyPhotos();
+  const photos = usePropertyPhotos({ portalOption: true });
   const startFired = useRef(false);
   const renderedAt = useRef(Date.now());
 

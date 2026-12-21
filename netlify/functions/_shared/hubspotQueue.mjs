@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 import { makeJob, HubSpotClient, syncJob } from './hubspotSync.mjs';
 import { attachLeadPhotos, LEAD_PHOTO_STORE, makeDriveClient } from './leadPhotos.mjs';
+import { PROPERTY_FORMS, syncPropertyDeal } from './propertyDeal.mjs';
 export const HUBSPOT_STORE = 'hubspot-inquiries';
 const env = key => typeof Netlify!=='undefined'?Netlify.env.get(key):process.env[key];
 export const syncConfigured = () => env('HUBSPOT_SYNC_ENABLED')==='true' && !!env('HUBSPOT_PRIVATE_APP_TOKEN') && !!env('HUBSPOT_OWNER_ID');
@@ -185,6 +186,12 @@ export async function drainInquiries(store=inquiryStore(),api,owner=env('HUBSPOT
         console.error('WhatsApp notification abandoned after retries',{key:job.key,error:String(delivery?.detail||'unknown').slice(0,160)});
       }
       await save(job);
+    }
+    // A submitted property gets its own deal in the Submitted Properties
+    // pipeline, before the photos so the photo folder can be set on it.
+    if(PROPERTY_FORMS.has(job.form)&&!job.propertyDeal){
+      photoDrive ||= makeDriveClient(env('GOOGLE_SHEETS_WEBHOOK_URL'));
+      await syncPropertyDeal(job,api,photoDrive,save,owner,deadline);
     }
     // Optional photos come last: the lead, its task and the owner alert never
     // wait on them. A transient failure retries this job later (status stays
