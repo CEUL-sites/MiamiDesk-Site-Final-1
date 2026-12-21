@@ -389,7 +389,9 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
   const invalidIn = (i: number): HTMLElement | "photos" | null => {
     const box = stepRefs.current[i];
     if (box) {
-      for (const el of Array.from(box.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input,select,textarea"))) {
+      const controls = box.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input,select,textarea");
+      for (let k = 0; k < controls.length; k++) {
+        const el = controls[k];
         if (!el.checkValidity()) return el;
       }
     }
