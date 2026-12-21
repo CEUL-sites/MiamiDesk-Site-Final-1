@@ -8,12 +8,13 @@ import { PropertyPhotosField } from "./PropertyPhotosField";
 import { Invitation } from "./PrivateMatchForm";
 
 // Global Real Estate Agent Cooperation Registry: free registration of one
-// property per submission, with the commission offered to the Florida agent
-// who brings the buyer (buyer agent commission or referral fee). No call, no
+// property per submission, with the referral payment offered to the Florida agent
+// whose buyer purchases it, as a referral payment (a Florida agent cannot act
+// as buyer's agent for a property abroad). No call, no
 // payment and no signed agreement. The core form asks only for who is
 // registering, the property's link, location and price, 1 to 3 photos and the
-// commission. Everything else is optional under "More details". The paid Miami
-// MLS plan is an optional next step, never part of registering.
+// referral payment. Everything else is optional under "More details". Paid access to the
+// Miami REALTORS® MLS listing ecosystem is an optional next step, never part of registering.
 // Terms text is versioned so every entry records what it accepted.
 type Lang = "en" | "es";
 
@@ -34,7 +35,7 @@ const L = {
     kicker: "Global Real Estate Agent Cooperation Registry · Miami Global Desk",
     title: "Register a property free",
     intro:
-      "Offer your property to South Florida buyer agents and state the commission for the agent who brings the buyer. No call, no payment and no listing agreement. One form per property.",
+      "Selected international properties introduced to South Florida licensed real estate agents. Register yours and state the referral payment for the Florida agent whose buyer purchases it. No call, no payment and no listing agreement. One form per property.",
     whoBlock: "Who is registering",
     name: "Full name",
     role: "Your role",
@@ -70,15 +71,10 @@ const L = {
     ],
     askingPrice: "Asking price",
     currency: "Currency",
-    offerBlock: "Commission offered",
-    commissionType: "Type of commission",
-    commissionTypes: [
-      ["buyer_agent", "Buyer agent commission"],
-      ["referral", "Referral fee"],
-    ],
-    feePercent: "Commission (% of the final sale price)",
+    offerBlock: "Referral payment offered",
+    feePercent: "Referral payment (% of the final sale price)",
     paymentTerms:
-      "Paid broker to broker, by invoice, at completion of the sale, and only to a licensed brokerage. Confirmed in writing for this property before any buyer is introduced.",
+      "A Florida agent cannot act as buyer's agent for a property in Spain or elsewhere abroad, so what you offer is a referral payment to the Florida agent's licensed brokerage. Paid broker to broker, by invoice, at completion of the sale. Confirmed in writing for this property before any buyer is introduced.",
     moreBlock: "More details (optional)",
     moreHint: "Helps Florida agents match the property faster. You can also send these later.",
     builtArea: "Built area (m²)",
@@ -100,19 +96,19 @@ const L = {
     mandateDocHint: "In Spain, the nota de encargo. PDF or image.",
     chooseDoc: "Choose file",
     nDocs: (n: number) => `${n} file(s) selected`,
-    feeBasis: "Commission basis",
+    feeBasis: "Referral payment basis",
     bases: [["before_vat", "Before VAT"], ["vat_included", "VAT included"]],
-    feePayer: "Who pays the commission",
+    feePayer: "Who pays the referral payment",
     payers: [["agency", "The registering agency"], ["owner", "The owner directly"]],
     validUntil: "Offer valid until",
-    agentNotes: "Notes for buyer agents",
+    agentNotes: "Notes for Florida agents",
     agentNotesHint: "Showing rules, keys, preferred buyer profile.",
     nextBlock: "Optional next step",
     mlsPlan:
-      "Also send me the paid Miami MLS plan (minimum three properties). Placement through United Realty Group requires eligibility and approval.",
+      "Also send me the plan for paid access to the Miami REALTORS® MLS listing ecosystem (minimum three properties). Placement through United Realty Group requires eligibility and approval.",
     consentBlock: "Authority and consent",
     authority:
-      "I confirm that I own this property, or that its owner has authorized me in writing to market it and to offer the commission stated in this form.",
+      "I confirm that I own this property, or that its owner has authorized me in writing to market it and to offer the referral payment stated in this form.",
     termsLabel: "I accept the registration terms.",
     termsToggle: "Read the registration terms",
     privacyLabel: "I have read the privacy notice.",
@@ -123,20 +119,20 @@ const L = {
     submit: "Register this property",
     submitting: "Registering...",
     success:
-      "Registered. Your property and your commission offer are on file with the Miami Global Desk. Carlos reviews each entry for completeness and authority, and you will receive a copy of the terms you accepted by email.",
-    successMls: "The paid Miami MLS plan comes in the same email.",
+      "Registered. Your property and your referral payment offer are on file with the Miami Global Desk. Carlos reviews each entry for completeness and authority, and you will receive a copy of the terms you accepted by email.",
+    successMls: "The plan for paid MLS access comes in the same email.",
     addAnother: "Register another property",
     errAuth: "Please confirm your authority and accept the registration terms and privacy notice.",
     errMedia: "Please add at least one photo of the property.",
     errTooLarge: "The documents are larger than 8 MB in total. Please share a folder link instead.",
-    errFee: "Please enter a commission between 0.5% and 10%.",
+    errFee: "Please enter a referral payment between 0.5% and 10%.",
     errTimeout: "Sending is taking too long. Please try again, or write to contact@carlosre.com.",
     errGeneric: "Something went wrong. Please try again, or write to contact@carlosre.com.",
     terms: [
       "Registration is free. It creates no listing agreement and no exclusive, and nothing is owed to HomesProfessional.com, Carlos Uzcategui or United Realty Group for registering.",
-      "I make a standing offer to pay the commission stated in this form, as a buyer agent commission or a referral fee as selected, to the licensed brokerage of a Florida agent whose buyer completes the purchase of this property while the offer is valid. It is paid broker to broker, by invoice, at completion of the sale, and only to a licensed brokerage, never to an individual agent.",
-      "Before any buyer is introduced, the introduction and the commission are confirmed in writing by email between the brokerages involved. Compensation is specific to this property.",
-      "Registration does not place the property on the Miami MLS and does not guarantee exposure, enquiries or a sale. The paid Miami MLS plan is a separate, optional service. Property details may be shared privately with licensed agents and prospective buyers to arrange an introduction. They are not published publicly without my further consent.",
+      "I make a standing offer to pay the referral payment stated in this form to the licensed brokerage of a Florida agent whose buyer completes the purchase of this property while the offer is valid. It is a referral payment because the Florida agent does not act as buyer's agent where the property is located. It is paid broker to broker, by invoice, at completion of the sale, and only to a licensed brokerage, never to an individual agent.",
+      "Before any buyer is introduced, the introduction and the referral payment are confirmed in writing by email between the brokerages involved. Compensation is specific to this property.",
+      "Registration does not place the property on the Miami MLS and does not guarantee exposure, enquiries or a sale. Paid access to the Miami REALTORS® MLS listing ecosystem is a separate, optional service. Property details may be shared privately with licensed agents and prospective buyers to arrange an introduction. They are not published publicly without my further consent.",
       "I am responsible for the accuracy of the information, for holding the rights to the photos I provide, and for any disclosure the law requires where the property is located. Local representation, showings and negotiation stay with me or my local professional.",
       "I can update or withdraw this registration at any time by writing to contact@carlosre.com. Withdrawal does not affect an introduction already confirmed in writing.",
       "Real estate brokerage services in Florida are provided through United Realty Group. HomesProfessional.com does not imply licensure in any jurisdiction other than the State of Florida.",
@@ -154,7 +150,7 @@ const L = {
     kicker: "Registro Global de Cooperación entre Agentes Inmobiliarios · Miami Global Desk",
     title: "Registre su inmueble gratis",
     intro:
-      "Ofrezca su inmueble a los agentes del sur de Florida que representan compradores e indique la comisión para el agente que aporte el comprador. Sin llamada, sin pago y sin contrato de encargo. Un formulario por inmueble.",
+      "Inmuebles internacionales seleccionados, presentados a agentes inmobiliarios con licencia del sur de Florida. Registre el suyo e indique el pago de referido para el agente de Florida cuyo comprador lo adquiera. Sin llamada, sin pago y sin contrato de encargo. Un formulario por inmueble.",
     whoBlock: "Quién registra",
     name: "Nombre completo",
     role: "Su función",
@@ -190,15 +186,10 @@ const L = {
     ],
     askingPrice: "Precio de venta",
     currency: "Moneda",
-    offerBlock: "Comisión ofrecida",
-    commissionType: "Tipo de comisión",
-    commissionTypes: [
-      ["buyer_agent", "Comisión para el agente del comprador"],
-      ["referral", "Honorario de referido"],
-    ],
-    feePercent: "Comisión (% del precio final de venta)",
+    offerBlock: "Pago de referido ofrecido",
+    feePercent: "Pago de referido (% del precio final de venta)",
     paymentTerms:
-      "Se paga entre agencias, contra factura, al cierre de la venta y solo a una agencia con licencia. Se confirma por escrito para este inmueble antes de presentar a cualquier comprador.",
+      "Un agente de Florida no puede actuar como agente del comprador en un inmueble en España ni en otro país, por lo que lo que usted ofrece es un pago de referido a la agencia con licencia del agente de Florida. Se paga entre agencias, contra factura, al cierre de la venta. Se confirma por escrito para este inmueble antes de presentar a cualquier comprador.",
     moreBlock: "Más datos (opcional)",
     moreHint: "Ayudan a los agentes de Florida a encontrar el comprador adecuado. También puede enviarlos más adelante.",
     builtArea: "Superficie construida (m²)",
@@ -220,19 +211,19 @@ const L = {
     mandateDocHint: "PDF o imagen.",
     chooseDoc: "Elegir archivo",
     nDocs: (n: number) => `${n} archivo(s) seleccionado(s)`,
-    feeBasis: "Base de la comisión",
+    feeBasis: "Base del pago de referido",
     bases: [["before_vat", "Antes de IVA"], ["vat_included", "IVA incluido"]],
-    feePayer: "Quién paga la comisión",
+    feePayer: "Quién paga el pago de referido",
     payers: [["agency", "La agencia que registra"], ["owner", "El propietario directamente"]],
     validUntil: "Oferta válida hasta",
-    agentNotes: "Notas para agentes compradores",
+    agentNotes: "Notas para los agentes de Florida",
     agentNotesHint: "Normas de visita, llaves, perfil de comprador preferido.",
     nextBlock: "Paso siguiente opcional",
     mlsPlan:
-      "Envíenme también el plan de pago para el MLS de Miami (mínimo tres inmuebles). El alta a través de United Realty Group está sujeta a requisitos y aprobación.",
+      "Envíenme también el plan de acceso de pago al ecosistema de listados del MLS de Miami REALTORS® (mínimo tres inmuebles). El alta a través de United Realty Group está sujeta a requisitos y aprobación.",
     consentBlock: "Autorización y consentimiento",
     authority:
-      "Confirmo que soy propietario de este inmueble, o que su propietario me ha autorizado por escrito a comercializarlo y a ofrecer la comisión indicada en este formulario.",
+      "Confirmo que soy propietario de este inmueble, o que su propietario me ha autorizado por escrito a comercializarlo y a ofrecer el pago de referido indicado en este formulario.",
     termsLabel: "Acepto las condiciones del registro.",
     termsToggle: "Leer las condiciones del registro",
     privacyLabel: "He leído la información sobre protección de datos.",
@@ -243,20 +234,20 @@ const L = {
     submit: "Registrar este inmueble",
     submitting: "Registrando...",
     success:
-      "Registrado. Su inmueble y su oferta de comisión constan en el Miami Global Desk. Carlos revisa cada registro para comprobar que está completo y que existe autorización, y recibirá por correo una copia de las condiciones que ha aceptado.",
-    successMls: "El plan de pago para el MLS de Miami va en el mismo correo.",
+      "Registrado. Su inmueble y su oferta de pago de referido constan en el Miami Global Desk. Carlos revisa cada registro para comprobar que está completo y que existe autorización, y recibirá por correo una copia de las condiciones que ha aceptado.",
+    successMls: "El plan de acceso de pago al MLS va en el mismo correo.",
     addAnother: "Registrar otro inmueble",
     errAuth: "Confirme su autorización y acepte las condiciones del registro y la información sobre protección de datos.",
     errMedia: "Añada al menos una fotografía del inmueble.",
     errTooLarge: "Los documentos superan 8 MB en total. Comparta un enlace a una carpeta en su lugar.",
-    errFee: "Indique una comisión entre el 0,5 % y el 10 %.",
+    errFee: "Indique un pago de referido entre el 0,5 % y el 10 %.",
     errTimeout: "El envío está tardando demasiado. Inténtelo de nuevo o escriba a contact@carlosre.com.",
     errGeneric: "Algo no ha funcionado. Inténtelo de nuevo o escriba a contact@carlosre.com.",
     terms: [
       "El registro es gratuito. No crea un contrato de encargo ni una exclusiva, y no se debe nada a HomesProfessional.com, a Carlos Uzcategui ni a United Realty Group por registrarse.",
-      "Realizo una oferta permanente de pagar la comisión indicada en este formulario, como comisión para el agente del comprador o como honorario de referido según lo seleccionado, a la agencia con licencia del agente de Florida cuyo cliente complete la compra de este inmueble mientras la oferta esté vigente. Se paga entre agencias, contra factura, al cierre de la venta, y solo a una agencia con licencia, nunca a un agente a título personal.",
-      "Antes de presentar a cualquier comprador, la presentación y la comisión se confirman por escrito, por correo electrónico, entre las agencias que intervengan. La compensación es específica de este inmueble.",
-      "El registro no incorpora el inmueble al MLS de Miami y no garantiza exposición, consultas ni una venta. El plan de pago para el MLS de Miami es un servicio aparte y opcional. Los datos del inmueble pueden compartirse de forma privada con agentes con licencia y compradores potenciales para organizar una presentación. No se publican sin mi consentimiento adicional.",
+      "Realizo una oferta permanente de abonar el pago de referido indicado en este formulario a la agencia con licencia del agente de Florida cuyo cliente complete la compra de este inmueble mientras la oferta esté vigente. Es un pago de referido porque el agente de Florida no actúa como agente del comprador donde se encuentra el inmueble. Se paga entre agencias, contra factura, al cierre de la venta, y solo a una agencia con licencia, nunca a un agente a título personal.",
+      "Antes de presentar a cualquier comprador, la presentación y el pago de referido se confirman por escrito, por correo electrónico, entre las agencias que intervengan. La compensación es específica de este inmueble.",
+      "El registro no incorpora el inmueble al MLS de Miami y no garantiza exposición, consultas ni una venta. El acceso de pago al ecosistema de listados del MLS de Miami REALTORS® es un servicio aparte y opcional. Los datos del inmueble pueden compartirse de forma privada con agentes con licencia y compradores potenciales para organizar una presentación. No se publican sin mi consentimiento adicional.",
       "Soy responsable de la exactitud de la información, de tener los derechos sobre las fotografías que aporto y de la información que exija la ley del lugar donde se encuentra el inmueble. La representación local, las visitas y la negociación siguen a mi cargo o al de mi profesional local.",
       "Puedo actualizar o retirar este registro en cualquier momento escribiendo a contact@carlosre.com. La retirada no afecta a una presentación ya confirmada por escrito.",
       "Los servicios de intermediación inmobiliaria en Florida se prestan a través de United Realty Group. HomesProfessional.com no implica habilitación profesional en ninguna jurisdicción distinta del Estado de Florida.",
@@ -278,7 +269,7 @@ type Copy = (typeof L)[Lang];
 // Portal chrome: step names, navigation and the live agent-card preview.
 const UI = {
   en: {
-    steps: ["Your agency", "The property", "Commission"],
+    steps: ["Your agency", "The property", "Referral payment"],
     stepOf: (n: number) => `Step ${n} of 3`,
     next: "Continue",
     back: "Back",
@@ -289,12 +280,12 @@ const UI = {
     previewCity: "City, country",
     previewPrice: "Asking price",
     previewBy: "Registered by",
-    previewCommission: (pct: string, type: string) => pct ? `${pct}% ${type === "referral" ? "referral fee" : "to the buyer's agent"}` : "Your commission offer",
+    previewCommission: (pct: string) => pct ? `${pct}% referral payment` : "Your referral payment offer",
     previewLink: "Full listing online",
     types: { apartment: "Apartment", villa: "Villa", rural: "Rural estate", new_development: "New development", land: "Land", commercial: "Commercial", other: "Property" } as Record<string, string>,
   },
   es: {
-    steps: ["Su agencia", "El inmueble", "Comisión"],
+    steps: ["Su agencia", "El inmueble", "Pago de referido"],
     stepOf: (n: number) => `Paso ${n} de 3`,
     next: "Continuar",
     back: "Atrás",
@@ -305,7 +296,7 @@ const UI = {
     previewCity: "Ciudad, país",
     previewPrice: "Precio de venta",
     previewBy: "Registrado por",
-    previewCommission: (pct: string, type: string) => pct ? `${pct}% ${type === "referral" ? "honorario de referido" : "al agente del comprador"}` : "Su oferta de comisión",
+    previewCommission: (pct: string) => pct ? `${pct}% pago de referido` : "Su oferta de pago de referido",
     previewLink: "Anuncio completo en internet",
     types: { apartment: "Piso", villa: "Villa", rural: "Finca rústica", new_development: "Obra nueva", land: "Terreno", commercial: "Comercial", other: "Inmueble" } as Record<string, string>,
   },
@@ -341,7 +332,7 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
     init.preferredLanguage = lang;
     init.currency = "EUR";
     init.plotUnit = "m2";
-    init.commissionType = "buyer_agent";
+    init.commissionType = "referral";
     init.offerValidUntil = defaultValidUntil();
     return init;
   });
@@ -478,7 +469,7 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
     fd.append("photoCount", photoFields.photoCount);
     documents.forEach((file) => fd.append("documents", file, file.name));
 
-    const commissionLabel = form.commissionType === "referral" ? "referral fee" : "buyer agent commission";
+    const commissionLabel = "referral payment";
     const summary =
       `Cooperation Register · ${form.role || "-"} · ${form.company || "-"} · ${form.propertyType || "-"} · ${form.regionCity}, ${form.country} · ` +
       `${form.askingPrice} ${form.currency} · ${commissionLabel} ${form.feePercent}% · link ${form.listingLink || "-"} · ` +
@@ -554,7 +545,7 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
       <div className="rp-card-listing">
         <div className="rp-card-photo">
           {livePhotos[0] ? <img src={livePhotos[0].preview} alt="" /> : <span>{ui.previewPhoto}</span>}
-          <b className={fee ? "rp-badge" : "rp-badge rp-badge-empty"}>{ui.previewCommission(fee, form.commissionType)}</b>
+          <b className={fee ? "rp-badge" : "rp-badge rp-badge-empty"}>{ui.previewCommission(fee)}</b>
           {livePhotos.length > 1 && <small className="rp-count">1 / {livePhotos.length}</small>}
         </div>
         <div className="rp-card-body">
@@ -680,17 +671,9 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
             </div>
           </fieldset>
 
-          {/* Step 3 · The commission, then consent */}
+          {/* Step 3 · The referral payment, then consent */}
           <fieldset ref={(el) => { stepRefs.current[2] = el; }} hidden={step !== 2}>
             <legend><small>{ui.stepOf(3)}</small>{t.offerBlock}</legend>
-            <div className="rp-commission" role="radiogroup" aria-label={t.commissionType}>
-              {t.commissionTypes.map(([v, l]) => (
-                <label key={v} data-on={form.commissionType === v || undefined}>
-                  <input type="radio" name="commissionType" value={v} checked={form.commissionType === v} onChange={set("commissionType")} />
-                  <span>{l}</span>
-                </label>
-              ))}
-            </div>
             <div className="rp-grid">
               <Field label={t.feePercent} required full>
                 <div className="rp-pct">

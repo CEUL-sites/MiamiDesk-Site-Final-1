@@ -10,8 +10,8 @@ export function Invitation({lang}: {lang:Lang}) {
   const [copy,setCopy] = useState<"idle"|"done"|"manual">("idle");
   // Never derive this link from location, a form field or a submitted record.
   const link = "https://homesprofessional.com" + COOPERATION_REGISTER_PATH[lang] + "#register";
-  const invite = (es ? "Registre gratis su inmueble en el Registro Global de Cooperación de Miami Global Desk y ofrezca una comisión a los agentes del sur de Florida. " :
-    "Register your property free on the Miami Global Desk cooperation registry and offer a commission to South Florida agents. ") + link;
+  const invite = (es ? "Registre gratis su inmueble en el Registro Global de Cooperación de Miami Global Desk y ofrezca un pago de referido a los agentes inmobiliarios con licencia del sur de Florida. " :
+    "Register your property free on the Miami Global Desk cooperation registry and offer a referral payment to South Florida licensed real estate agents. ") + link;
   return <div className="match-invite">
     <strong>{es ? "Invitar a otro profesional" : "Invite a colleague"}</strong>
     <p>{es ? "Solo se comparte la invitación, sin datos de su solicitud." : "Only the invitation is shared. Your request stays private."}</p>
