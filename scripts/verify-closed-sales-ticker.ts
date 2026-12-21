@@ -5,11 +5,20 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
   closedSalesFilter,
   closedWindow,
+  monthWindow,
+  neighborhoodName,
+  parsePeriod,
+  selectCitySales,
+  tickerCity,
   selectClosedSales,
+  trailingWindow,
   type RawClosedSale,
 } from "../netlify/functions/_shared/closedSalesTicker";
-import { sourceNotice, usableSales, saleSpecs, tickerDurationSeconds } from "../src/components/closedSalesTickerModel";
+import { ownershipDisclosure, sourceNotice, usableSales, saleSpecs, tickerDurationSeconds, tickerTitle } from "../src/components/closedSalesTickerModel";
 import { ClosedSalesTickerView } from "../src/components/ClosedSalesTicker";
+import { CityClosedSalesView, CLOSED_SALES_CITIES } from "../src/components/CityClosedSales";
+import { CLOSED_TICKER_CITY_LIST } from "../netlify/functions/_shared/closedSalesTicker";
+import { salesSummary, periodLabel, pricePerSqft } from "../src/components/closedSalesTickerModel";
 
 /* ── Window + filter ───────────────────────────────────────────────────── */
 
@@ -81,5 +90,83 @@ assert.match(css, /prefers-reduced-motion: reduce\)\s*\{\s*\.closed-ticker \.clo
 
 const page = await readFile(new URL("../src/pages/HomeValuePage.tsx", import.meta.url), "utf8");
 assert.match(page, /<ClosedSalesTicker \/>/, "the ticker sits in the home value hero");
+
+/* ── Month-to-date mode ("Sold · December 2026") ──────────────────────── */
+
+const month = monthWindow(new Date("2026-12-18T13:00:00Z"));
+assert.deepEqual(month, { from: "2026-12-01", to: "2026-12-18" }, "month window runs from the 1st to today");
+assert.deepEqual(trailingWindow(new Date("2027-01-02T13:00:00Z")), { from: "2026-12-04", to: "2027-01-02" }, "early-month fallback is the trailing 30 days");
+assert.equal(parsePeriod("month"), "month");
+assert.deepEqual(
+  selectClosedSales(raw, { from: "2026-12-01", to: "2026-12-15" }, 40, "price").map((sale) => sale.key),
+  ["a9", "a8", "a4", "a1", "a2"],
+  "the month band leads with the month's top closings, alternating counties",
+);
+assert.equal(parsePeriod("anything"), "week", "unknown periods fall back to the week");
+assert.equal(tickerTitle(month, "month"), "Sold · December 2026");
+assert.equal(tickerTitle(month, "month", "es"), "Vendidas · diciembre de 2026");
+assert.equal(tickerTitle({ from: "2026-12-04", to: "2027-01-02" }, "month"), "Recently Sold", "a window that is not month-to-date never claims a month");
+assert.equal(tickerTitle(window, "week"), "Closed This Week");
+assert.match(ownershipDisclosure("en"), /does not mean Carlos Uzcategui listed or sold/);
+assert.doesNotMatch(ownershipDisclosure("en"), /United Realty Group/, "URG agents' sales can appear, so the band never says none are URG's");
+assert.match(ownershipDisclosure("es"), /no significa que Carlos Uzcategui haya listado o vendido/);
+
+const monthHtml = renderToStaticMarkup(createElement(ClosedSalesTickerView, { sales: sixSales, period: month, mode: "month" }));
+assert.match(monthHtml, /Sold · December 2026/);
+assert.match(monthHtml, /does not mean Carlos Uzcategui listed or sold/, "the band says these are not Carlos's sales");
+assert.match(monthHtml, /for the period Dec 1, 2026 through Dec 18, 2026/, "source notice prints the month-to-date window");
+const esHtml = renderToStaticMarkup(createElement(ClosedSalesTickerView, { sales: sixSales, period: month, mode: "month", lang: "es" }));
+assert.match(esHtml, /Vendidas · diciembre de 2026/);
+assert.match(esHtml, /Listado: Example Realty/);
+assert.match(esHtml, /Southeast Florida MLS \(SEFMLS\)/, "the official source notice stays verbatim on Spanish pages");
+
+for (const file of ["HomePage.tsx", "BuyersPage.tsx", "ListingsPage.tsx"]) {
+  const src = await readFile(new URL(`../src/pages/${file}`, import.meta.url), "utf8");
+  assert.match(src, /<ClosedSalesTicker period="month" \/>/, `${file} shows the month-to-date band`);
+}
+for (const file of ["EsHomePage.tsx", "EsComprarPage.tsx"]) {
+  const src = await readFile(new URL(`../src/pages/es/${file}`, import.meta.url), "utf8");
+  assert.match(src, /<ClosedSalesTicker period="month" lang="es" \/>/, `${file} shows the Spanish month-to-date band`);
+}
+
+/* ── City panels ("What homes sold for in <City>") ─────────────────────── */
+
+assert.deepEqual([...CLOSED_SALES_CITIES].sort(), [...CLOSED_TICKER_CITY_LIST].sort(), "the explorer offers exactly the cities the feed accepts");
+assert.deepEqual(tickerCity("weston"), { city: "Weston", county: "Broward" });
+assert.equal(tickerCity("Boca Raton"), null, "unknown cities are refused");
+assert.equal(neighborhoodName("BRICKELL KEY TWO", "Miami"), "Brickell Key Two");
+assert.equal(neighborhoodName("WESTON", "Weston"), "", "a subdivision equal to the city adds nothing");
+assert.equal(neighborhoodName("N/A", "Miami"), "");
+assert.equal(neighborhoodName("ISLES AT WESTON,ISLES OF WESTON", "Weston"), "Isles At Weston", "only the first of several names");
+assert.equal(neighborhoodName("Sector 5 Parcel 23,Laguna Springs", "Weston"), "Laguna Springs", "a community name beats a plat label");
+assert.equal(neighborhoodName("Sector 6", "Weston"), "Sector 6", "a plat label alone is still shown");
+assert.equal(neighborhoodName("HUNTERS POINTE II", "Weston"), "Hunters Pointe II");
+assert.equal(neighborhoodName("WESTON HILLS CC", "Weston"), "Weston Hills CC");
+assert.equal(neighborhoodName("SECTOR 5 -", "Weston"), "Sector 5", "trailing punctuation is trimmed");
+assert.equal(neighborhoodName("12345 SW 1 ST", "Miami"), "", "anything that looks like a street address is dropped");
+const cityRaw = [
+  { ...base, ListingKey: "c1", City: "Weston", ClosePrice: 900_000, CloseDate: "2026-12-03", SubdivisionName: "SAVANNA" },
+  { ...base, ListingKey: "c2", City: "Weston", ClosePrice: 1_200_000, CloseDate: "2026-12-14" },
+  { ...base, ListingKey: "c3", City: "Weston", ClosePrice: 700_000, CloseDate: "2026-12-14", PropertySubType: "Townhouse" },
+  { ...base, ListingKey: "c3", City: "Weston", ClosePrice: 700_000, CloseDate: "2026-12-14", PropertySubType: "Townhouse" },
+];
+const citySales = selectCitySales(cityRaw, month);
+assert.deepEqual(citySales.map((sale) => sale.key), ["c2", "c3", "c1"], "newest first, de-duplicated");
+assert.equal(citySales[2].area, "Savanna");
+assert.equal(pricePerSqft(citySales[0]), 429);
+assert.deepEqual(salesSummary(citySales), { count: 3, low: 700_000, high: 1_200_000, byType: { "Single-family": 2, Townhouse: 1 } });
+assert.equal(periodLabel(month), "December 2026");
+assert.equal(periodLabel({ from: "2026-12-04", to: "2027-01-02" }), "the last 30 days");
+
+const cityHtml = renderToStaticMarkup(createElement(CityClosedSalesView, { sales: citySales, window: month, place: "Weston" }));
+assert.match(cityHtml, /What homes sold for in Weston, December 2026/);
+assert.match(cityHtml, /Listing: Example Realty/, "every sale names its listing brokerage");
+assert.match(cityHtml, /does not mean Carlos Uzcategui listed or sold/, "ownership disclosure is printed");
+assert.match(cityHtml, /Southeast Florida MLS \(SEFMLS\)/, "source-and-period notice is printed");
+assert.match(cityHtml, /href="#contact"[^>]*>Request a private valuation/, "the panel ends in a valuation request");
+assert.doesNotMatch(cityHtml, /median|average/i, "no market statistic is derived from the IDX sample");
+const cityEs = renderToStaticMarkup(createElement(CityClosedSalesView, { sales: citySales, window: month, place: "Weston", lang: "es" }));
+assert.match(cityEs, /En cuánto se vendieron las casas en Weston, diciembre de 2026/);
+assert.match(cityEs, /Solicitar una valoración privada/);
 
 console.log("verify:closed-sales-ticker passed");

@@ -34,7 +34,7 @@ As is shifts the repair conversation. It does not shift the information conversa
 
 ## The Inspection Period: The Buyer's Exit, Not Yours
 
-The AS IS form gives the buyer an inspection period. If the parties leave the blank empty, the printed default is 15 days after the Effective Date, [as two independent Florida contract guides confirm](https://myclearpathrealty.com/guides/florida-as-is-contract-inspection-period). During that window the buyer may cancel for any reason, in the buyer's sole discretion, and recover the deposit, provided written notice is delivered before the period ends.
+The AS IS form gives the buyer an inspection period. If the parties leave the blank empty, the printed default is 15 days after the Effective Date, [as a Florida real estate law firm's contract guide confirms](https://kelleygrantlaw.com/the-florida-as-is-contract-inspection-period-deadlines-and-your-rights/). During that window the buyer may cancel for any reason, in the buyer's sole discretion, and recover the deposit, provided written notice is delivered before the period ends.
 
 That clause is where as is sales are actually decided. A buyer who finds a roof, a water heater or an electrical panel that worries them does not need the seller's agreement to leave. They can cancel, or they can come back with a lower number and the implicit option to cancel if the seller says no.
 
@@ -76,7 +76,7 @@ The solar questions matter most in South Florida, where leased and financed roof
 
 ## As Is or Standard Contract: How to Decide
 
-The as is form is a tool, not a verdict on the property. It fits some situations better than others.
+The as is form is a tool, not a verdict on the property. It fits some situations better than others. For a city example with current prices and cash-buyer data, see [selling a house as-is or needing repairs in North Miami](/journal/sell-house-as-is-needing-repairs-north-miami-2026).
 
 | Situation | Form that usually fits | Why |
 |---|---|---|
@@ -113,7 +113,7 @@ Prefer a direct conversation? WhatsApp +1 954-865-6622 (United States), WhatsApp
 
 ## Source and Compliance Notes
 
-Sources: [Johnson v. Davis, 480 So. 2d 625 (Fla. 1985)](https://law.justia.com/cases/florida/supreme-court/1985/65330-0.html) · [Florida Realtors, Florida real estate disclosure laws](https://www.floridarealtors.org/law-ethics/library/florida-real-estate-disclosure-laws) · [Florida Realtors, "Florida Realtors Updates Contracts and Forms," December 3, 2026](https://www.floridarealtors.org/news-media/news-articles/2026/12/florida-realtors-updates-contracts-and-forms) · [Florida Statutes, section 475.278 (2026)](https://www.flsenate.gov/Laws/Statutes/2026/475.278) · [Florida Statutes, section 689.302 (2026)](https://www.flsenate.gov/Laws/Statutes/2026/689.302) · [Florida Statutes, section 689.25](https://www.flsenate.gov/Laws/Statutes/2024/689.25) · [Florida Statutes, section 404.056](https://www.flsenate.gov/Laws/Statutes/2024/404.056) · [HUD, The Lead Disclosure Rule](https://hud.gov/program_offices/healthy_homes/enforcement/disclosure) · AS IS contract inspection period: [Kelley, Grant & Tanis, P.A.](https://kelleygrantlaw.com/the-florida-as-is-contract-inspection-period-deadlines-and-your-rights/) and [Clear Path Realty](https://myclearpathrealty.com/guides/florida-as-is-contract-inspection-period) · Association network and United Realty Group figures from the HomesProfessional verified figures register.
+Sources: [Johnson v. Davis, 480 So. 2d 625 (Fla. 1985)](https://law.justia.com/cases/florida/supreme-court/1985/65330-0.html) · [Florida Realtors, Florida real estate disclosure laws](https://www.floridarealtors.org/law-ethics/library/florida-real-estate-disclosure-laws) · [Florida Realtors, "Florida Realtors Updates Contracts and Forms," December 3, 2026](https://www.floridarealtors.org/news-media/news-articles/2026/12/florida-realtors-updates-contracts-and-forms) · [Florida Statutes, section 475.278 (2026)](https://www.flsenate.gov/Laws/Statutes/2026/475.278) · [Florida Statutes, section 689.302 (2026)](https://www.flsenate.gov/Laws/Statutes/2026/689.302) · [Florida Statutes, section 689.25](https://www.flsenate.gov/Laws/Statutes/2024/689.25) · [Florida Statutes, section 404.056](https://www.flsenate.gov/Laws/Statutes/2024/404.056) · [HUD, The Lead Disclosure Rule](https://hud.gov/program_offices/healthy_homes/enforcement/disclosure) · AS IS contract inspection period: [Kelley, Grant & Tanis, P.A.](https://kelleygrantlaw.com/the-florida-as-is-contract-inspection-period-deadlines-and-your-rights/) · Association network and United Realty Group figures from the HomesProfessional verified figures register.
 
 How this article was made: our AI research team gathers the day's market data and drafts the analysis, every statistic is traced to a primary source listed above, and Carlos Uzcategui reviews and approves each post before it is published. Questions or corrections: contact@carlosre.com.
 

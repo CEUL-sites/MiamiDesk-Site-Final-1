@@ -4,6 +4,7 @@ import { BadgeCheck } from "lucide-react";
 import { lazy, Suspense } from "react";
 import { Navbar } from "../../components/Navbar";
 import { Footer } from "../../components/Footer";
+import { ClosedSalesTicker } from "../../components/ClosedSalesTicker";
 import { MobileStickyCTA } from "../../components/MobileStickyCTA";
 import { HeroSellerForm } from "../../components/HeroSellerForm";
 import { HomeValueEntry } from "../../components/HomeValueEntry";
@@ -174,6 +175,8 @@ export default function EsHomePage() {
             </div>
           </div>
         </section>
+        {/* Ventas cerradas del mes (otras corredurías), en vivo desde el feed IDX del MLS. */}
+        <ClosedSalesTicker period="month" lang="es" />
 
         {/* ─── Enrutamiento Dual-Desk (Agencias Españolas y Agentes FL) ── */}
         <section

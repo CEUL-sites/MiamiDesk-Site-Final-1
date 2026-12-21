@@ -1,7 +1,9 @@
-import { useEffect } from "react";
+import "../components/forms/private-match.css";
+import { PrivateMatchForm } from "../components/forms/PrivateMatchForm";
+import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { BadgeCheck, ChevronRight } from "lucide-react";
+import { BadgeCheck } from "lucide-react";
 import { JsonLd } from "../components/SEO/JsonLd";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
@@ -18,14 +20,8 @@ const ORIGIN = "https://homesprofessional.com";
 const COPY = {
   en: {
     title: "Global Real Estate Agent Cooperation Registry · Miami Global Desk",
-    description:
-      "Register a property and the fee you offer a Florida buyer's brokerage. Free, with no call, no payment and no agreement to sign.",
-    eyebrow: "Miami Global Desk · Global Real Estate Agent Cooperation Registry",
-    h1a: "Register your property",
-    h1b: "for cooperation with Florida buyer agents.",
-    sub: "Owners, agents and agencies anywhere can record a property and the fee they offer a Florida buyer's brokerage. No call, no payment, no agreement to sign. When a Florida agent or buyer fits your property, the introduction is confirmed in writing between brokerages.",
-    primary: "Register a property",
-    secondary: "Compare the three routes",
+    description: "Request a free private property or portfolio review. No public listing or commitment.",
+    toggle: "Español",
     whyEyebrow: "Why Florida Agents",
     whyH2: "Miami and South Florida REALTORS®, the world's largest local REALTOR® association.",
     stats: [
@@ -35,42 +31,23 @@ const COPY = {
       { v: fig("globalWebsites"), l: `Global portals in ${fig("languages")} languages, for eligible listings` },
     ],
     whyBody:
-      "The register gives Florida agents a structured way to find properties whose owners have already stated a fee for them.",
+      "For eligible campaigns, reach depends on property approval and distribution rules. Private requests are not promoted.",
     sources:
       "Sources: Miami and South Florida REALTORS® merger announcement (April 2026) for the 93,000 members figure; MIAMI REALTORS® Global Council for 437+ international agreements; MIAMI REALTORS® for the 11 MLS data exchanges; MIAMI REALTORS® International Referral Network for 200+ global portals in 19 languages. Syndication applies to eligible MLS listings only.",
-    howEyebrow: "How the Register Works",
-    howH2: "Five steps. Your client stays yours.",
-    steps: [
-      { t: "Register", d: "One form per property, with its location, price, photos and the fee you offer the Florida buyer's brokerage." },
-      { t: "Review", d: "The Miami Global Desk checks the entry for completeness and authority." },
-      { t: "Match", d: "When a Florida agent's buyer fits the property, the desk connects the parties." },
-      { t: "Confirm", d: "The introduction and the fee are confirmed in writing between brokerages before any client is presented." },
-      { t: "Serve locally", d: "You, or your local professional, keep showings and negotiation. The fee is paid broker to broker at completion." },
-    ],
     faqEyebrow: "Common Questions",
     faqH2: "What registrants ask first.",
-    formEyebrow: "Register a Property",
-    formH2: "Free private registration",
     aboutEyebrow: "Who Runs the Desk",
     about: [
       "Carlos Uzcategui, CLHMS · Florida licensed real estate sales associate, licensed since 2001 · Bilingual English and Spanish",
-      `United Realty Group: ${fig("urgAgents")} agents and ${fig("urgOfficeNetwork")} Florida office locations. United Realty Group states on urgfl.com that it ranked in the top three by transactions every year from 2016 to 2022, and #1 in 2019 and 2020.`,
     ],
     disclaimer:
       "Registration does not create a listing agreement or guarantee MLS placement, exposure or a sale. Compensation between brokerages is negotiable and confirmed in writing per transaction. HomesProfessional.com does not imply licensure in any jurisdiction other than the State of Florida.",
-    toggle: "ES",
     breadcrumb: "Agent Cooperation Registry",
   },
   es: {
     title: "Registro Global de Cooperación entre Agentes Inmobiliarios · Miami Global Desk",
-    description:
-      "Registre un inmueble y los honorarios que ofrece a la agencia del comprador de Florida. Gratis, sin llamadas, sin pagos y sin contrato que firmar.",
-    eyebrow: "Miami Global Desk · Registro Global de Cooperación entre Agentes Inmobiliarios",
-    h1a: "Registre su inmueble",
-    h1b: "para colaborar con agentes compradores de Florida.",
-    sub: "Propietarios, agentes y agencias de cualquier país pueden registrar un inmueble y los honorarios que ofrecen a la agencia del agente comprador de Florida. Sin llamadas, sin pagos y sin contrato que firmar. Cuando un agente o un comprador de Florida encaja con su inmueble, la presentación se confirma por escrito entre agencias.",
-    primary: "Registrar un inmueble",
-    secondary: "Comparar las tres vías",
+    description: "Solicite una revisión privada y gratuita de un inmueble o una cartera. Sin publicación ni compromiso.",
+    toggle: "English",
     whyEyebrow: "Por Qué Agentes de Florida",
     whyH2: "Miami and South Florida REALTORS®, la mayor asociación local de REALTORS® del mundo.",
     stats: [
@@ -80,30 +57,17 @@ const COPY = {
       { v: fig("globalWebsites"), l: `Portales internacionales en ${fig("languages")} idiomas, para listados elegibles` },
     ],
     whyBody:
-      "El registro ofrece a los agentes de Florida una forma ordenada de encontrar inmuebles cuyos propietarios ya han fijado sus honorarios de colaboración.",
+      "En campañas aptas, la difusión depende de la aprobación de cada inmueble y de las normas aplicables. Las solicitudes privadas no se promocionan.",
     sources:
       "Fuentes: anuncio de fusión de Miami and South Florida REALTORS® (abril de 2026) para la cifra de 93.000 miembros; MIAMI REALTORS® Global Council para los más de 437 acuerdos internacionales; MIAMI REALTORS® para los 11 intercambios de datos MLS; MIAMI REALTORS® International Referral Network para los más de 200 portales internacionales en 19 idiomas. La sindicación se aplica solo a listados MLS elegibles.",
-    howEyebrow: "Cómo Funciona el Registro",
-    howH2: "Cinco pasos. Su cliente sigue siendo suyo.",
-    steps: [
-      { t: "Registro", d: "Un formulario por inmueble, con ubicación, precio, fotografías y los honorarios que ofrece a la agencia del comprador de Florida." },
-      { t: "Revisión", d: "El Miami Global Desk comprueba que la ficha esté completa y que exista autorización." },
-      { t: "Coincidencia", d: "Cuando el comprador de un agente de Florida encaja con el inmueble, el Desk pone en contacto a las partes." },
-      { t: "Confirmación", d: "La presentación y los honorarios se confirman por escrito entre agencias antes de presentar a ningún cliente." },
-      { t: "Servicio local", d: "Usted, o su profesional local, mantiene las visitas y la negociación. Los honorarios se pagan entre agencias al cierre." },
-    ],
     faqEyebrow: "Preguntas Frecuentes",
     faqH2: "Lo que preguntan primero quienes se registran.",
-    formEyebrow: "Registrar un Inmueble",
-    formH2: "Registro privado gratuito",
     aboutEyebrow: "Quién Dirige el Desk",
     about: [
       "Carlos Uzcategui, CLHMS · Florida licensed real estate sales associate desde 2001 · Bilingüe español e inglés",
-      `United Realty Group: más de 3.500 agentes y ${fig("urgOfficeNetwork")} oficinas en Florida. United Realty Group indica en urgfl.com que estuvo entre las tres primeras por número de operaciones cada año de 2016 a 2022, y en el n.º 1 en 2019 y 2020.`,
     ],
     disclaimer:
       "El registro no crea un contrato de encargo ni garantiza el alta en el MLS, la exposición ni la venta. La remuneración entre agencias es negociable y se confirma por escrito en cada operación. HomesProfessional.com no implica habilitación profesional en ninguna jurisdicción distinta del Estado de Florida.",
-    toggle: "EN",
     breadcrumb: "Registro de Cooperación entre Agentes",
   },
 } as const;
@@ -111,25 +75,34 @@ const COPY = {
 const FAQS: Record<Lang, { q: string; a: string }[]> = {
   en: [
     { q: "Does registering put my property on the MLS?", a: "No. Miami MLS placement requires eligibility and approval under a separate campaign or mandate." },
-    { q: "Do I sign anything?", a: "Not to register. The form records your fee offer and your authority. A written confirmation between brokerages follows only when a buyer is introduced." },
-    { q: "Who receives the fee?", a: "Only the licensed brokerage of the Florida buyer's agent, broker to broker, at completion." },
-    { q: "Is my property published?", a: "Not unless you choose it. By default, details are shared privately with licensed agents and prospective buyers when an introduction is arranged. For properties outside Florida you can request a separate portal review. Publication is not guaranteed." },
+    { q: "Do I need written cooperation terms?", a: "No. Request a private review first. Only use professional registration when you have authority to record terms. Brokerages confirm agreements in writing before an introduction." },
+    { q: "Is my property published?", a: "No. Carlos checks your authority and compares the property with private agent requests. Your local team retains the client relationship and handles visits." },
     { q: "Can I withdraw?", a: "Yes, at any time, by writing to contact@carlosre.com." },
   ],
   es: [
     { q: "¿Registrarme incluye el inmueble en el MLS?", a: "No. El alta en el MLS de Miami requiere una campaña o un mandato aparte y está sujeta a requisitos y aprobación." },
-    { q: "¿Tengo que firmar algo?", a: "No para registrarse. El formulario recoge su oferta de honorarios y su autorización. La confirmación escrita entre agencias llega solo cuando se presenta un comprador." },
-    { q: "¿Quién cobra los honorarios?", a: "Solo la agencia con licencia del agente comprador de Florida, entre agencias, al cierre." },
-    { q: "¿Se publica mi inmueble?", a: "Solo si usted lo elige. Por defecto, los datos se comparten en privado con agentes con licencia y compradores potenciales cuando se organiza una presentación. Para inmuebles fuera de Florida puede solicitar una revisión aparte para el portal. La publicación no está garantizada." },
+    { q: "¿Necesito condiciones de colaboración por escrito?", a: "No. Primero puede solicitar una revisión privada. Use el registro profesional solo con autorización para declarar las condiciones. Las agencias confirman el acuerdo por escrito antes de la presentación." },
+    { q: "¿Se publica mi inmueble?", a: "No. Carlos revisa la autorización y compara el inmueble con las búsquedas privadas de agentes. Su equipo local conserva la relación con el cliente y gestiona las visitas." },
     { q: "¿Puedo retirarlo?", a: "Sí, en cualquier momento, escribiendo a contact@carlosre.com." },
   ],
 };
 
 export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }) {
+  const [hash,setHash] = useState("");
+  useEffect(() => {
+    function sync() { setHash(window.location.hash); }
+    sync();
+    window.addEventListener("hashchange",sync);
+    return () => window.removeEventListener("hashchange",sync);
+  }, []);
+  const professional = hash === "#professional-terms";
+  const intent = hash === "#campaign-review" ? "campaign" : hash === "#exclusive-strategy" ? "exclusive" : "property";
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
   useEffect(() => {
     const form = document.getElementById("register");
     if (!form) return;
-    if (location.hash === "#register") form.scrollIntoView();
     if (!("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(([entry]) => {
       form.toggleAttribute("data-register-visible", entry.isIntersecting);
@@ -181,60 +154,33 @@ export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }
           "acceptedAnswer": { "@type": "Answer", "text": f.a },
         })),
       }} />
-      <style>{"body:has([data-register-visible]) [data-housebot-dock] {visibility:hidden}"}</style>\n      <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-20 lg:pb-0">
+      <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-20 lg:pb-0">
         <Navbar />
 
-        {/* ── Hero ── */}
-        <section className="relative overflow-hidden bg-[#060D18] px-6 pt-24 pb-14 md:pt-32 md:pb-20 text-white">
-          <div className="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[760px] -translate-x-1/2 rounded-full bg-gold/[0.05] blur-[120px]" />
-          <div className="relative mx-auto max-w-4xl">
-            <div className="flex items-center justify-between gap-4">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.eyebrow}</p>
-              <Link
-                to={COOPERATION_REGISTER_PATH[other]}
-                hrefLang={other}
-                className="flex-shrink-0 border border-white/15 px-3 py-1.5 font-mono text-xs uppercase tracking-[0.18em] text-white/70 transition-colors hover:text-white"
-              >
-                {t.toggle}
-              </Link>
-            </div>
-            <h1 className="mt-8 font-serif leading-tight" style={{ fontSize: "clamp(2rem, 5.5vw, 3.4rem)" }}>
-              {t.h1a}<br />
-              <em className="italic text-gold">{t.h1b}</em>
-            </h1>
-            <p className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/65">{t.sub}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="#register" className="group inline-flex items-center gap-2 bg-gold px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90">
-                {t.primary}
-                <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
-              </a>
-              <a href="#routes" className="inline-flex items-center gap-2 border border-white/20 px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white">
-                {t.secondary}
-              </a>
-            </div>
-            <p className="mt-6 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              {CONTACT.licenseDisplay} · United Realty Group
-            </p>
-          </div>
-        </section>
-
-        {/* ── How the register works ── */}
-        <section className="bg-white py-14 md:py-20 px-6">
-          <div className="mx-auto max-w-5xl">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{t.howEyebrow}</p>
-            <h2 className="mt-4 font-serif text-3xl leading-tight text-navy-deep md:text-4xl">{t.howH2}</h2>
-            <div className="mt-10 grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-5">
-              {t.steps.map((s, i) => (
-                <div key={s.t} className="bg-white p-6">
-                  <p className="font-serif text-3xl text-gold-ink">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="mt-3 font-serif text-xl text-navy-deep">{s.t}</h3>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-ink-primary/60">{s.d}</p>
-                </div>
-              ))}
+        <section className="match-register" lang={lang} data-sticky-cta-guard>
+          <header>
+            <a href={"/global-desk?lang="+lang}>← Miami Global Desk</a>
+            <Link to={COOPERATION_REGISTER_PATH[other]+hash} hrefLang={other}>{t.toggle}</Link>
+          </header>
+          <h1 className="sr-only">{t.title}</h1>
+          <div id="register" className="scroll-mt-24">
+            <div className="mx-auto max-w-[790px]">
+              {professional ? <div id="professional-terms" className="scroll-mt-24">
+                <a className="mb-5 inline-block text-gold underline" href="#register">{lang==="es" ? "Sin condiciones escritas · Solicitar revisión privada" : "No written terms? Request a private review"}</a>
+                <CooperationRegisterForm lang={lang}/>
+              </div> : <div key={intent} id={intent==="campaign" ? "campaign-review" : intent==="exclusive" ? "exclusive-strategy" : "private-review"} className="scroll-mt-24">
+                <PrivateMatchForm lang={lang} intent={intent}/>
+                {intent==="property" ? <a href="#professional-terms" className="mt-4 block py-3 text-gold underline underline-offset-4">
+                  {lang==="es" ? "¿Ya tiene condiciones escritas autorizadas? Abrir registro profesional" : "Already have authorized written terms? Open professional registration"}
+                </a> : <a className="mt-4 block py-3 text-gold underline" href="#register">{lang==="es"?"Volver a la revisión privada gratuita":"Return to free private review"}</a>}
+              </div>}
+              <p className="mt-4 text-sm text-white/85">Carlos Uzcategui · {lang==="es" ? "Licencia en Florida desde 2001" : "Licensed in Florida since 2001"}</p>
+              <p className="mt-2 text-sm text-white/85">Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.</p>
             </div>
           </div>
         </section>
 
+        <CooperationRoutes lang={lang} registerHref="#register" />
         {/* ── Why Florida agents: the association's network ── */}
         <section className="bg-navy-deep py-14 md:py-20 px-6 text-white">
           <div className="mx-auto max-w-5xl">
@@ -254,9 +200,6 @@ export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }
           </div>
         </section>
 
-        {/* ── Three routes ── */}
-        <CooperationRoutes lang={lang} registerHref="#register" />
-
         {/* ── FAQ ── */}
         <section className="bg-white py-14 md:py-20 px-6">
           <div className="mx-auto max-w-4xl">
@@ -270,17 +213,6 @@ export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* ── Register form ── */}
-        <section className="scroll-mt-16 bg-navy-deep py-10 md:py-16 px-6" id="register" data-sticky-cta-guard>
-          <div className="mx-auto max-w-4xl">
-            <div className="mb-10 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.formEyebrow}</p>
-              <h2 className="mx-auto mt-3 max-w-2xl font-serif text-3xl text-white">{t.formH2}</h2>
-            </div>
-            <CooperationRegisterForm lang={lang} />
           </div>
         </section>
 
@@ -304,7 +236,7 @@ export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }
         </section>
 
         <Footer />
-        <MobileStickyCTA />
+        <MobileStickyCTA lang={lang} />
       </main>
     </>
   );

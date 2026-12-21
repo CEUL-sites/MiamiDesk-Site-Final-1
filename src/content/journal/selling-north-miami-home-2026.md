@@ -51,7 +51,7 @@ Understanding which buyer profile is most active in your sub-area of North Miami
 
 ## What Sellers Should Know Before Listing
 
-North Miami's mid-market price points attract buyers who work with good buyer agents and approach due diligence seriously. The inspection is rarely perfunctory.
+North Miami's mid-market price points attract buyers who work with good buyer agents and approach due diligence seriously. The inspection is rarely perfunctory. If the house needs work, our guide to [selling a house as-is or needing repairs in North Miami](/journal/sell-house-as-is-needing-repairs-north-miami-2026) compares selling as-is, repairing first and offering a credit.
 
 **Property condition relative to age** is the most common source of post-inspection renegotiation. A home built in the 1960s with original electrical, an aging roof, or plumbing in need of update will generate an inspection report that creates buyer-side negotiation leverage. Sellers who address the most visible deferred maintenance before listing — or who price explicitly to reflect remaining work — avoid the most common outcome: an offer at or near asking price followed by an inspection-stage credit request that effectively discounts the home anyway.
 

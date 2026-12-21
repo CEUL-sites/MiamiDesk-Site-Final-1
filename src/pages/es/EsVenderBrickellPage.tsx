@@ -4,6 +4,7 @@ import { BadgeCheck, ChevronRight, Download, MessageSquare } from "lucide-react"
 import { Navbar } from "../../components/Navbar";
 import { HeroSellerForm } from "../../components/HeroSellerForm";
 import { Footer } from "../../components/Footer";
+import { CityClosedSales } from "../../components/CityClosedSales";
 import { MobileStickyCTA } from "../../components/MobileStickyCTA";
 import { DesktopStickyCTA } from "../../components/DesktopStickyCTA";
 import { ExitIntentModal } from "../../components/ExitIntentModal";
@@ -320,6 +321,8 @@ export default function EsVenderBrickellPage() {
         <SellerNetCalculator sourcePage="es-vender-brickell" lang="es" />
 
         {/* CTA Band — anchor target for MobileStickyCTA's Spanish "Vender mi casa" pill */}
+        <CityClosedSales city="Miami" label="la ciudad de Miami, incluido Brickell" lang="es" />
+
         <section id="contact" className="scroll-mt-24 bg-gold py-14">
           <div className="mx-auto max-w-3xl px-6 text-center">
             {/* TODO: native Madrid editor review */}

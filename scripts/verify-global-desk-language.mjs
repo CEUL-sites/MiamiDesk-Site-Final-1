@@ -50,8 +50,9 @@ for (const event of ["cooperation_register", "international_portal", "compare_op
 assert.doesNotMatch(hero, /mailto:/);
 assert.match(routes, /No public page or promotion/);
 assert.match(routes, /Miami MLS placement requires approval/);
-assert.match(routes, /#international-portal-submit/);
-assert.match(routes, /CONTACT\.whatsappBrokerSpain/);
+assert.match(routes, /#register/);
+assert.match(routes, /#campaign-review/);
+assert.match(routes, /#exclusive-strategy/);
 assert.match(source, /href="#listing-request"/);
 assert.match(source, /global_desk_cta_click/);
 

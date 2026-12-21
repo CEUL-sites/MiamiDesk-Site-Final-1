@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, BadgeCheck, Building2, Mail, MapPin, Phone, Scale, ShieldCheck } from "lucide-react";
+import { ArrowRight, BadgeCheck, Building2, Mail, MapPin, Phone, Scale, ShieldCheck } from "lucide-react";
 import { CONTACT, PUBLIC_COMPLIANCE } from "../constants";
 import {
   URG_FLORIDA_OFFICE_NAMES,
@@ -235,9 +235,7 @@ export function AboutContact({
                 </p>
                 <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                   <a
-                    href="https://sftafl.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="/contact?intent=seller#listing-request"
                     className="group flex items-center justify-between gap-2.5 border border-white/15 bg-white/[0.04] p-2.5 transition-colors hover:border-gold"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -254,17 +252,15 @@ export function AboutContact({
                           South Florida Title
                         </span>
                         <span className="block font-mono text-xs uppercase tracking-[0.12em] text-white/60">
-                          Title &amp; Escrow · sftafl.com
+                          Title &amp; Escrow · Ask Carlos
                         </span>
                       </div>
                     </div>
-                    <ArrowUpRight size={13} className="shrink-0 text-gold" />
+                    <ArrowRight size={13} className="shrink-0 text-gold" />
                   </a>
 
                   <a
-                    href="https://certifiedhomeloans.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="/contact?intent=buyer#listing-request"
                     className="group flex items-center justify-between gap-2.5 border border-white/15 bg-white/[0.04] p-2.5 transition-colors hover:border-gold"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -281,11 +277,11 @@ export function AboutContact({
                           Certified Home Loans
                         </span>
                         <span className="block font-mono text-xs uppercase tracking-[0.12em] text-white/60">
-                          Mortgage · CHL
+                          Mortgage · Ask Carlos
                         </span>
                       </div>
                     </div>
-                    <ArrowUpRight size={13} className="shrink-0 text-gold" />
+                    <ArrowRight size={13} className="shrink-0 text-gold" />
                   </a>
                 </div>
               </div>
@@ -333,12 +329,12 @@ export function AboutContact({
                   <a href="https://www.urgfl.com/office-locations/" target="_blank" rel="noreferrer" className="font-mono text-xs uppercase tracking-[0.12em] text-gold hover:text-white">
                     View official branch locations ↗
                   </a>
-                  <a href="https://sftafl.com/" target="_blank" rel="noreferrer" className="font-mono text-xs uppercase tracking-[0.12em] text-gold hover:text-white">
-                    South Florida Title Associates ↗
-                  </a>
-                  <a href="https://certifiedhomeloans.com/" target="_blank" rel="noreferrer" className="font-mono text-xs uppercase tracking-[0.12em] text-gold hover:text-white">
-                    Certified Home Loans ↗
-                  </a>
+                  <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
+                    South Florida Title Associates
+                  </span>
+                  <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
+                    Certified Home Loans
+                  </span>
                 </div>
                 <p className="font-mono mt-1 text-xs uppercase tracking-[0.12em] text-white/70">HQ: 1200 S Pine Island Rd, Suite 600 · Plantation, FL 33324</p>
               </div>

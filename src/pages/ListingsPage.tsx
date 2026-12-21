@@ -7,6 +7,7 @@ import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { MLSTicker } from "../components/MLSTicker";
 import { NeoListingsEmbed } from "../components/NeoListingsEmbed";
 import { PropertyMarketFeed } from "../components/PropertyMarketFeed";
+import { ClosedSalesTicker } from "../components/ClosedSalesTicker";
 import { ListingsBrowser } from "../components/listings/ListingsBrowser";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { CONTACT } from "../constants";
@@ -123,7 +124,10 @@ export default function ListingsPage() {
         {/* ── Searchable live MLS browser (Bridge IDX proxy) ─────── */}
         <ListingsBrowser />
 
-        {/* ── Weston market feed (weekly-cached Bridge API data) ── */}
+        {/* Month-to-date closed sales (other brokerages), live from the MLS IDX feed. */}
+        <ClosedSalesTicker period="month" />
+
+        {/* ── Weston market feed (live Bridge API data, 1h cache) ── */}
         <PropertyMarketFeed />
 
         {/* ── NEO new developments iframe ──────────────────────── */}

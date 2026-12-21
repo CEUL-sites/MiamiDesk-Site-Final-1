@@ -31,10 +31,10 @@ const NAV_ITEMS: NavItem[] = [
 const NAV_ITEMS_ES: NavItem[] = [
   { name: "Inicio",      href: "/es" },
   { name: "Vender",      href: "/es/vender" },
-  { name: "Valoración",  href: "/home-value" },
+  { name: "Valoración",  href: "/es/vender#informe" },
   { name: "Comprar",     href: "/es/comprar" },
   { name: "Agentes",     href: "/es/agentes" },
-  { name: "Global Desk", href: "/global-desk" },
+  { name: "Global Desk", href: "/global-desk?lang=es" },
   { name: "Journal",     href: "/journal" },
   { name: "Contacto",    href: "/contact" },
 ];
@@ -66,9 +66,9 @@ export function Navbar() {
   const location = useLocation();
   const currentPath = location.pathname.replace(/\/+$/, "") || "/";
   const isGilmarSpain = currentPath === "/gilmar-spain";
-  const hasInlineLanguageSelector = currentPath === "/global-desk" || isGilmarSpain;
+  const hasInlineLanguageSelector = currentPath === "/global-desk" || isGilmarSpain || currentPath === "/es/registro-cooperacion" || currentPath === "/global-desk/cooperation-register";
   const hideNavbarLogo = isGilmarSpain && !pastHero;
-  const es = isSpanishLangRoute(currentPath);
+  const es = isSpanishLangRoute(currentPath) || (currentPath === "/global-desk" && docLang === "es");
   const navItems = es ? NAV_ITEMS_ES : NAV_ITEMS;
   const isLightHeroRoute = currentPath === "/" || currentPath === "/es" || currentPath === "/es/vender";
   const isGlobalDeskRoute =
@@ -79,14 +79,15 @@ export function Navbar() {
   const sellLabel = isGlobalDeskRoute
     ? (docLang === "es" || es ? "Solicitar revisión" : "Request Review")
     : (es ? "Vender mi casa" : "Sell My Home");
-  const isSellerPage = currentPath === "/sell" || currentPath === "/es/vender";
   const sellHref = isGlobalDeskRoute
     ? (currentPath === "/global-desk" ? "#listing-request" : currentPath === "/es/spain-desk" ? "#enviar-listing" : "/global-desk#listing-request")
-    : isSellerPage
+    : currentPath === "/sell"
       ? "#contact"
-      : es
-        ? "/es#list-here"
-        : "/#list-here";
+      : currentPath === "/es/vender"
+        ? "#informe"
+        : es
+          ? "/es#list-here"
+          : "/#list-here";
   const showSeasonalTag = shouldShowSeasonalTag({
     enabled: SEASONAL_SNOW_ENABLED,
     inWindow: isSeasonalWindowActive(),
