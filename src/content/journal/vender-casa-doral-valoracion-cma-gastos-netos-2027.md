@@ -85,4 +85,4 @@ Fuentes: MIAMI REALTORS® (Doral Q3 2026 y Miami-Dade oct 2026) · FHFA Q3 2026 
 
 Contenido informativo; no constituye asesoría legal, fiscal ni hipotecaria. Consulte con un abogado de Florida, CPA y oficial hipotecario.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

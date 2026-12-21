@@ -85,4 +85,4 @@ Book a [Private Seller Strategy Review](/home-value) or explore [South Florida s
 
 Primary sources: MIAMI REALTORS® Q3 2026 City Reports and October 2026 Miami-Dade County Report; FHFA Q3 2026 HPI (November 24, 2026) and 50-year series; Freddie Mac PMMS (December 3, 2026); FHFA 2027 Conforming Loan Limits; Florida Statutes §§ 201.02, 201.031(1), 553.899, 689.261, 718.112, 718.116, and 718.503; Florida Realtors Form RCD-9 / SPDR-5 announcement (December 3, 2026); and the HomesProfessional figures register.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

@@ -148,12 +148,18 @@ assert.match(readFileSync("netlify/functions/ai-desk.ts", "utf8"), /thinkingBudg
 const maxTokensMatch = readFileSync("netlify/functions/ai-desk.ts", "utf8").match(/maxOutputTokens:\s*(\d+)/);
 assert.ok(maxTokensMatch && Number(maxTokensMatch[1]) <= 450, "maxOutputTokens must stay bounded to prevent essays");
 assert.match(readFileSync("src/components/IntelligenceDesk.tsx", "utf8"), /pagePath:\s*currentPagePath/);
-assert.match(readFileSync("src/components/IntelligenceDesk.tsx", "utf8"), /reviewingHistory/);
+// History stays visible above the form, limit and handoff panels (no hidden-history toggle).
+assert.match(readFileSync("src/components/IntelligenceDesk.tsx", "utf8"), /panelAnchorRef/);
 assert.match(readFileSync("src/components/housebot/MiamiDeskChatDialog.tsx", "utf8"), /<AiPanel\b[^>]*pagePath=\{pathname\}/);
 assert.match(JSON.parse(readFileSync("package.json", "utf8")).scripts.postbuild, /build-ai-desk-knowledge\.ts/);
 const prompt = readFileSync("netlify/functions/_shared/aiDeskSystemPrompt.ts", "utf8");
 assert.ok(!/Realtor\(R\)|REALTORS\(R\)|0705771/.test(prompt), "system prompt spelling/licence must match CLAUDE.md");
 assert.match(prompt, /2 to 4 short sentences/);
-assert.match(prompt, /at most ONE focused follow-up question/);
+assert.match(prompt, /exactly ONE question or ONE clear next step/);
+// Seller-first playbook: the review is offered, objections are handled, no listing is solicited from another agent.
+assert.match(prompt, /Seller playbook/);
+assert.match(prompt, /Private Seller Strategy Review/);
+assert.match(prompt, /do not solicit the listing/);
+assert.match(prompt, /never give a value/);
 
 console.log(`verify:ai-desk-knowledge ✓ ${p.docs.length} published docs, ${p.market.length} cities, ${p.journal.length} posts; retrieval + guardrails + router + formatter + history`);

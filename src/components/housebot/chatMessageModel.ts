@@ -13,6 +13,7 @@ export type InlineToken =
 
 export type MessageBlock =
   | { type: "paragraph"; tokens: InlineToken[] }
+  | { type: "note"; tokens: InlineToken[] }
   | { type: "list"; items: InlineToken[][] };
 
 const ALLOWED_HREF_RE = /^(?:https:\/\/[^\s<>()]+|mailto:[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})$/i;
@@ -88,6 +89,20 @@ export function parseInlineTokens(line: string): InlineToken[] {
   return tokens.length ? tokens : [{ type: "text", text: line }];
 }
 
+/** Disclaimers the model appends (MLS, tax/legal) render as small fine print, not body text. */
+const FINE_PRINT_RE =
+  /^\*?\s*(?:MLS information is deemed reliable|La información (?:del )?MLS se considera fiable|This is general information only|Esta es información general)/i;
+
+export function isFinePrint(paragraph: string): boolean {
+  const t = paragraph.trim();
+  return FINE_PRINT_RE.test(t) || /^\*[^*].*[^*]\*$/.test(t);
+}
+
+/** Remove single-asterisk italics (*text*) that the chat does not style, keeping **bold**. */
+export function stripItalics(text: string): string {
+  return text.replace(/(^|[^*])\*(?!\s)([^*\n]+?)\*(?!\*)/g, "$1$2");
+}
+
 const BULLET_LINE_RE = /^[ \t]*(?:[-*•]|\d+[.)])[ \t]+(.+)$/;
 
 /** Parse an assistant message into clean paragraphs and bullet lists. */
@@ -102,7 +117,9 @@ export function parseAssistantMessage(raw: string): MessageBlock[] {
 
   const flushParagraph = () => {
     if (!paragraphLines.length) return;
-    blocks.push({ type: "paragraph", tokens: parseInlineTokens(paragraphLines.join(" ")) });
+    const text = paragraphLines.join(" ");
+    const note = isFinePrint(text);
+    blocks.push({ type: note ? "note" : "paragraph", tokens: parseInlineTokens(stripItalics(text)) });
     paragraphLines = [];
   };
 
@@ -123,7 +140,7 @@ export function parseAssistantMessage(raw: string): MessageBlock[] {
     const bullet = line.match(BULLET_LINE_RE);
     if (bullet) {
       flushParagraph();
-      listItems.push(parseInlineTokens(bullet[1].trim()));
+      listItems.push(parseInlineTokens(stripItalics(bullet[1].trim())));
       continue;
     }
 

@@ -16,7 +16,7 @@ function page(title: string, body: string): string {
     <h1 style="font-size:24px;font-weight:400;margin:0 0 16px;">${title}</h1>
     <p style="font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.7;color:rgba(11,30,63,.7);">${body}</p>
     <p style="font-family:monospace;font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:rgba(11,30,63,.3);margin-top:28px;">
-      Carlos Uzcategui · Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity
+      Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity
     </p>
   </div>
 </body></html>`;

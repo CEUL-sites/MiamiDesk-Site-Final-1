@@ -92,7 +92,7 @@ In a segment with thousands of active listings, the buyer usually arrives throug
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed Realtor® since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
 
 Our team works in English and Spanish, including with owners who live abroad part or all of the year. For a luxury condo, we price against the building and its direct competition, gather the association records before listing, and manage showings so the owner does not need to be in Miami. Owners can also start with our [Brickell](/sell-brickell), [Downtown Miami](/sell-downtown-miami) or [Aventura](/sell-aventura) seller pages, or read our [Miami Beach condo guide](/journal/selling-miami-beach-condo-2026) and [Sunny Isles Beach condo guide](/journal/selling-sunny-isles-beach-condo-2026).
 
@@ -110,6 +110,6 @@ Sources: [Florida REALTORS®, Monthly Market Detail, October 2026, Miami-Dade Co
 
 How this article was made: our AI research team gathers the day's research and drafts the analysis, every statistic is traced to the primary sources listed above, and Carlos Uzcategui reviews and approves each post before it is published. Questions or corrections: contact@carlosre.com.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 Information is for general informational purposes only and does not constitute legal, tax or financial advice. Market figures are medians and counts for the periods stated and do not predict the result for any individual property. Condominium document and disclosure questions should be reviewed with a Florida real estate attorney.

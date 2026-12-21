@@ -46,7 +46,7 @@ Miami Beach has some of the most restrictive short-term rental regulations in So
 
 ## The International Buyer in Miami Beach
 
-Miami Beach draws buyers from other states and from abroad. What those buyers look for is consistent, wherever they come from:
+Miami Beach draws buyers from other states and from abroad; our guide for [buyers moving from New York to Miami Beach](/journal/moving-from-new-york-to-miami-beach-buying-primary-residence-2026) shows what they check before an offer. What those buyers look for is consistent, wherever they come from:
 
 - **Turnkey, ocean-fronting units** in well-managed buildings, especially for buyers purchasing from a distance
 - **Primary or seasonal residence** in the South Beach and Mid-Beach condo market

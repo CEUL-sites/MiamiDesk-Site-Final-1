@@ -126,7 +126,7 @@ Features describe a property. Distribution determines its price. Listing on the 
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed Realtor® since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
 
 Our team works in English and Spanish. When an owner is selling and buying at once, we map both transactions on one timeline before the listing goes live: the target closing date, the occupancy or extended-closing terms we will ask for, and the point at which the next purchase can be written. We coordinate with the owner's lender and closing attorney, and we say plainly when a question belongs with them rather than with us.
 
@@ -144,6 +144,6 @@ Sources: [Florida Statutes, section 201.08 (2026)](https://www.flsenate.gov/Laws
 
 How this article was made: our AI research team gathers the day's market data and drafts the analysis, every statistic is traced to a primary source listed above, and Carlos Uzcategui reviews and approves each post before it is published. Questions or corrections: contact@carlosre.com.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 Information is for general informational purposes only and does not constitute legal, tax, financial or lending advice. Tax amounts are statutory calculations on illustrative loan amounts; the charges on a specific loan appear in the lender's closing disclosure. Lending rules vary by loan program and lender. Past rates do not predict the cost of any future loan.

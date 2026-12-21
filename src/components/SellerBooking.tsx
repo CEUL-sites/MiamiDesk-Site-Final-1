@@ -16,7 +16,7 @@ function meetingUrl(value?: string) {
 
 export const sellerMeetingUrl = meetingUrl(import.meta.env?.VITE_SELLER_MEETING_URL);
 
-export function SellerBooking({ url }: { url: URL }) {
+export function SellerBooking({ url, service="seller", es=false }: { url: URL; service?:string; es?:boolean }) {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -31,17 +31,17 @@ export function SellerBooking({ url }: { url: URL }) {
       if (!frame.current || event.source !== frame.current.contentWindow || event.origin !== url.origin) return;
       if (booked.current || event.data?.meetingBookSucceeded !== true) return;
       booked.current = true;
-      pushEvent("consultation_booked", { form_name: "seller-hero", business_division: "sfl_seller" });
+      pushEvent("consultation_booked", { form_name: "seller-hero", service, business_division: "sfl_seller" });
     }
     window.addEventListener("message", handleBooking);
     return () => window.removeEventListener("message", handleBooking);
-  }, [open, url]);
+  }, [open, url, service]);
 
   return (
     <div className="mt-4">
       <p className="text-sm leading-relaxed text-white/90">
-        Reserve 20 minutes with Carlos to discuss your likely sale price, what you could keep after closing and when to move.
-        If you prefer, we’ll contact you to arrange a time.
+        {es ? "Reserve 20 minutos con Carlos para revisar el precio, los gastos y su próxima mudanza." : <>Reserve 20 minutes with Carlos to discuss your likely sale price, what you could keep after closing and when to move.
+        If you prefer, we’ll contact you to arrange a time.</>}
       </p>
       <button
         type="button"
@@ -49,10 +49,10 @@ export function SellerBooking({ url }: { url: URL }) {
         aria-haspopup="dialog"
         onClick={() => {
           setOpen(true);
-          pushEvent("consultation_calendar_open", { form_name: "seller-hero" });
+          pushEvent("consultation_calendar_open", { form_name: "seller-hero", service });
         }}
       >
-        Book My 20-Minute Seller Consultation
+        {es?"Reservar consulta de 20 minutos":"Book My 20-Minute Seller Consultation"}
       </button>
       <dialog
         ref={dialog}
@@ -63,10 +63,10 @@ export function SellerBooking({ url }: { url: URL }) {
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between gap-3 px-4 py-2 text-sm">
             <a className="underline" href={url.href} target="_blank" rel="noopener noreferrer">
-              Open calendar in a new tab
+              {es?"Abrir en otra pestaña":"Open calendar in a new tab"}
             </a>
             <button type="button" className="p-3 font-semibold" onClick={() => dialog.current?.close()}>
-              Close
+              {es?"Cerrar":"Close"}
             </button>
           </div>
           {open && (

@@ -183,4 +183,4 @@ If you represent an international luxury property, development or portfolio and 
 
 Learn more about the [Miami Global Desk](/global-desk) or [contact Carlos directly](/contact).
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

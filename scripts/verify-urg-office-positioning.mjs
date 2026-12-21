@@ -76,7 +76,7 @@ assert.match(logo, /urg-logo-original\.webp/);
 assert.doesNotMatch(logo, /<svg|<path|<text/, "URG logo must use the approved asset, not a redrawn SVG");
 
 const constants = fs.readFileSync(path.join(root, "src", "constants.ts"), "utf8");
-assert.match(constants, /Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity\./);
+assert.match(constants, /Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity\./);
 for (const rel of [
   "src/components/Footer.tsx",
   "src/components/LeadForm.tsx",

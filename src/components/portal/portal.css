@@ -1,0 +1,72 @@
+body:has([data-portal-visible]) [data-housebot-dock] {visibility:hidden}
+.network-portal {
+  position:relative;
+  isolation:isolate;
+  background:#061425;
+  color:white;
+  padding:clamp(36px,4vw,70px) 5%;
+  --accent:#f0cc85;
+}
+.network-portal,.network-portal>span,.network-agent {scroll-margin-top:110px}
+.network-portal>span {position:absolute;top:0}
+.network-portal:before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0 0 auto auto;
+  width:min(56%,930px);
+  aspect-ratio:865/450;
+  background:url(/images/desk-globe.webp) center/cover;
+  mask-image:linear-gradient(to right,transparent,#000 30%),linear-gradient(to top,transparent,#000 25%);
+  mask-composite:intersect;
+}
+.network-inner {max-width:1380px;margin:auto}
+.network-intro {max-width:60%}
+.network-label {color:var(--accent);letter-spacing:.23em;text-transform:uppercase;font:14px Georgia,serif}
+.network-label:after {content:"";display:inline-block;width:52px;border-top:1px solid;vertical-align:middle;margin-left:20px}
+.network-intro h2 {font:400 clamp(38px,4.35vw,76px)/1.02 Georgia,serif;letter-spacing:-.045em;text-wrap:balance;margin:22px 0 16px}
+.network-intro p:last-child {font-size:clamp(16px,1.22vw,20px);line-height:1.55;max-width:660px;color:#dee6ee}
+.network-tabs {display:flex;width:fit-content;gap:26px;margin:26px 0 20px;border-bottom:1px solid #ffffff50}
+.network-tabs button {padding:8px 3px 13px;border-bottom:3px solid transparent;font-size:clamp(15px,1.25vw,19px)}
+.network-tabs [aria-selected=true] {border-color:var(--accent);color:var(--accent)}
+.network-portal :is(button,select){cursor:pointer}
+.network-portal :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.network-bar {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;padding:10px;background:white;border-radius:6px;color:#0b1c31}
+.network-bar label,.network-bar button {display:flex;align-items:center;gap:12px;padding:0 18px;min-height:54px}
+.network-bar label {border-right:1px solid #d5d9de}
+.network-bar :is(input,select) {width:100%;min-width:0;background:white;color:inherit;font-size:16px;min-height:44px}
+.network-bar :focus-visible {outline-color:#326594}
+.network-bar input::placeholder {color:inherit}
+.network-bar svg {width:21px;flex-shrink:0;stroke-width:1.5}
+.network-bar button {background:linear-gradient(#f5db9d,#dcb36c);justify-content:center;margin-left:12px;border-radius:3px;font-weight:600}
+.network-bar button:hover{background:#ffdf9a}
+.network-note,.network-register {font-size:14px;line-height:1.5;color:#c3d0df}
+.network-note {margin:13px 0 24px}
+.network-categories {display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.network-categories button {font:clamp(19px,1.65vw,27px) Georgia,serif;text-align:left}
+.network-categories img {width:100%;aspect-ratio:1.85;object-fit:cover;margin-bottom:12px}
+.network-categories svg {display:inline;color:var(--accent);margin-left:7px}
+.network-categories button:is(:hover,[aria-pressed=true]) {color:var(--accent)}
+.network-categories [aria-pressed=true] img {outline:3px solid var(--accent);outline-offset:-3px}
+.network-register {display:inline-block;margin-top:26px;text-decoration:underline;text-underline-offset:4px}
+.network-agent {max-width:800px;margin:36px auto 0}
+.network-agent>p {padding:18px;background:white;color:#07192d;overflow-wrap:anywhere}
+@media(max-width:980px){
+  .network-bar {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .network-bar label {border:1px solid #dae1e7;padding:0 10px}
+  .network-bar button {margin:0}
+  .network-intro {max-width:75%}
+  .network-portal:before {opacity:.55}
+  .network-categories {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:5px 5px 15px}
+  .network-categories button {flex:0 0 37%;scroll-snap-align:start}
+}
+@media(max-width:640px){
+  .network-portal:before {width:88%;opacity:.4}
+  .network-intro {max-width:100%;text-shadow:0 1px 5px #061425}
+  .network-intro h2 {font-size:36px}
+  .network-tabs {gap:12px;width:100%}
+  .network-tabs button {flex:1}
+  .network-bar {grid-template-columns:1fr}
+  .network-bar label {min-height:46px}
+  .network-categories button {flex-basis:68%}
+}

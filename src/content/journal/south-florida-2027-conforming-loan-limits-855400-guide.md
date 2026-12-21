@@ -41,7 +41,7 @@ Loan limits cap the mortgage balance rather than the contract price. Raising the
 | **20% Down (80% LTV)** | $1,040,938 | **$1,069,250** | +$28,312 |
 | **25% Down (75% LTV)** | $1,110,333 | **$1,140,533** | +$30,200 |
 
-Comparing these ceilings against October 2026 MIAMI REALTORS® county medians—**$706,000** single-family and **$397,500** condo in Miami-Dade (5.4 and 12.7 months supply), **$610,000** single-family and **$240,300** condo in Broward (4.4 and 10.6 months supply), and **$682,500** single-family and **$300,000** condo in Palm Beach (3.9 and 7.1 months supply)—shows how directly this cutoff shapes South Florida contracts. In Q2 2026 municipal reports, move-up single-family medians in [Weston](/sell-weston) ($920,275) and [Doral](/sell-doral) ($1,022,500) sit inside the 10% to 20% down conforming window, alongside [Miami](/sell-miami) ($799,000), [Fort Lauderdale](/sell-fort-lauderdale) ($762,500), [Plantation](/sell-plantation) ($725,000), and Boca Raton condominiums ($578,000 median). Our [Palm Beach County market guide](/journal/palm-beach-county-real-estate-market-2026-2027-guide) carries the newer Q3 2026 city figures.
+Comparing these ceilings against October 2026 MIAMI REALTORS® county medians—**$706,000** single-family and **$397,500** condo in Miami-Dade (5.4 and 12.7 months supply), **$610,000** single-family and **$240,300** condo in Broward (4.4 and 10.6 months supply), and **$682,500** single-family and **$300,000** condo in Palm Beach (3.9 and 7.1 months supply)—shows how directly this cutoff shapes South Florida contracts. In Q3 2026 municipal reports (released October 16, 2026), move-up single-family medians in [Weston](/sell-weston) ($900,000) and [Doral](/sell-doral) ($1,010,000) sit inside the $1,069,250 conforming purchase ceiling at 20% down, alongside [Miami](/sell-miami) ($815,070), [Fort Lauderdale](/sell-fort-lauderdale) ($720,000), [Plantation](/sell-plantation) ($695,000), and Boca Raton condominiums ($569,000 median).
 
 ## Four Financing and Seller Rules Deciding Contracts Near $855,400
 
@@ -94,4 +94,4 @@ Sources: [FHFA 2027 Conforming Loan Limit Values Announcement](https://www.fhfa.
 
 Information is for general informational purposes only and does not constitute mortgage underwriting, tax, or legal advice. Loan limits, underwriting overlays, and program eligibility depend on lender guidelines and borrower qualification; consult a licensed mortgage loan officer, CPA, or Florida real estate attorney before executing a contract.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

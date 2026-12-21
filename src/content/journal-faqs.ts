@@ -27,6 +27,78 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
       a: 'Desde el 1 de enero de 2027, el límite conforme FHFA de $855,400 eleva el techo con 20% de inicial a $1,069,250, manteniendo la mediana unifamiliar de Doral ($1,010,000) y condominios ($489,000) dentro de financiamiento conforme con tasas de 7.23% (Freddie Mac PMMS, 10 de diciembre de 2026). También aplican el mandato de inundación de Citizens desde el 1 de enero (tras recortes de -8.6% en Miami-Dade), la ley § 689.261 en portales el 1 de febrero, los cortes de Amendment 3 (31 dic) y Form DR-501 (1 mar), y retenciones FIRPTA para propietarios extranjeros no residentes.',
     },
   ],
+  'moving-from-new-york-to-miami-beach-buying-primary-residence-2026': [
+    {
+      q: 'What is the Florida homestead exemption for new residents in 2027?',
+      a: 'Under Amendment 3, approved by Florida voters on November 3, 2026, owners who were permanent Florida residents by December 31, 2026 can qualify for a non-school homestead exemption of up to $150,000 for tax year 2027 and $250,000 for 2028, according to the Miami-Dade Property Appraiser. New residents who establish permanent residency on or after January 1, 2027 initially qualify for up to $50,000 and become eligible for the higher amount in their fifth year with the exemption. The school board exemption stays at $25,000. Confirm your position with a Florida tax professional.',
+    },
+    {
+      q: 'How do I prove Florida residency when moving from New York?',
+      a: 'The Miami-Dade Property Appraiser accepts evidence such as a Florida driver license or ID card, Florida vehicle registration, Florida voter registration, a recorded Declaration of Domicile, and records such as a prior-year tax return, bank statements or utility payments at the Florida address. New York applies its own residency tests, so a New York tax adviser should review the plan.',
+    },
+    {
+      q: 'Can I keep my New York apartment after moving to Florida?',
+      a: 'You can, but the New York State Department of Taxation and Finance treats you as a statutory resident if you keep a permanent place of abode in New York for substantially all of the year and spend 184 days or more in the state, and as a resident if you remain domiciled there. Review the plan with a New York tax adviser before you decide.',
+    },
+    {
+      q: 'What should I check before buying a condo in Miami Beach?',
+      a: 'Ask for the milestone structural inspection report where the building is subject to one (section 553.899, Florida Statutes), the structural integrity reserve study and reserve funding (section 718.112), 12 months of board minutes, rental and pet rules, the master insurance policy, and the FEMA flood zone with a flood insurance quote before the inspection period ends.',
+    },
+  ],
+  'florida-real-estate-closing-process-sellers-2026': [
+    {
+      q: 'What happens at a real estate closing in Florida for the seller?',
+      a: 'The seller signs the deed, the settlement statement and the closing affidavits, the closing agent receives the buyer\'s funds, pays off the seller\'s mortgage and other liens, records the deed and disburses the net proceeds. Most of the work, including the title search, payoff letters and any association estoppel, happens in the weeks before closing day.',
+    },
+    {
+      q: 'How long does it take to close on a house in South Florida?',
+      a: 'The contract sets the closing date, and financed sales take longer than cash sales. In the MIAMI REALTORS® + RWorld October 2026 Broward release, single-family homes took a median 41 days from listing to contract and 78 days from listing to sale.',
+    },
+    {
+      q: 'Does the seller have to be present at closing in Florida?',
+      a: 'Not always. Florida allows online notarization under section 117.265 of the Florida Statutes, and sellers can often sign in advance or through a power of attorney the title company accepts. The title company decides which method it will accept, so confirm it early.',
+    },
+    {
+      q: 'Who pays documentary stamp tax on the deed in Florida?',
+      a: 'The seller usually pays it, but the contract controls. Section 201.02 sets the state rate at 70 cents per $100 of consideration, and Miami-Dade County applies a different rate structure. The title company calculates the exact amount on the settlement statement.',
+    },
+  ],
+  'plantation-home-valuation-cma-net-proceeds-2027': [
+    {
+      q: 'What Are Plantation Home and Condo Prices Entering 2027?',
+      a: 'In MIAMI REALTORS® Q3 2026 official municipal reports, Plantation single-family homes recorded a $695,000 median sale price (+0.6% YoY) and an $888,122 average across 3.6 months of supply, 30 median days to contract, and a 95.6% list-to-sale ratio. Condominiums and townhouses posted a $266,000 median (-3.5% YoY) across 8.6 months of supply, 68 median days, and a 94.9% list-to-sale ratio, compared with Broward County October 2026 medians of $610,000 for single-family homes (4.4 months) and $240,300 for condos (10.6 months).',
+    },
+    {
+      q: 'Why Do Automated Valuation Models Misprice Plantation Homes?',
+      a: 'Automated valuation algorithms blend acreage estates in Plantation Acres, golf-course residences in Jacaranda, non-HOA parcels in Plantation Isles, and townhome communities near Central Park into a flat $490,000 to $550,000 average, masking the $193,122 spread between Plantation\'s Q3 2026 single-family median ($695,000) and average ($888,122). An accurate Comparative Market Analysis (CMA) isolates lot size, OIR-B1-1802 wind-mitigation credits, septic/BMAP and solar disclosures on December 7 Form SPDR-5, and condo SIRS compliance under Form RCD-9.',
+    },
+    {
+      q: 'What Closing Costs and Documentary Stamps Do Plantation Sellers Pay in Broward County?',
+      a: "Under Florida Statutes § 201.02, Broward County sellers pay state deed documentary stamps at $0.70 per $100 of consideration ($4,865 on a $695,000 single-family sale or $1,862 on a $266,000 condo). By Broward County FR/BAR closing custom, the buyer customarily selects the closing agent and pays for the owner's title insurance policy ($3,550 base on $695,000 under Florida Rule 69O-186.003) unless negotiated otherwise, while sellers pay prorated property taxes, municipal lien searches, HOA or condo estoppels, and negotiated brokerage compensation.",
+    },
+    {
+      q: 'How Do 2027 Loan Limits, Citizens Insurance, and Florida Tax Laws Affect Net Proceeds?',
+      a: "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Plantation's $695,000 single-family median inside conforming underwriting at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026) while higher-end Plantation Acres estates rely on jumbo financing or cash buyers. Sellers also navigate Citizens' 2026 Broward HO-3 rate cut (-12.6% average) alongside the January 1, 2027 flood mandate, December 31, 2026 Amendment 3 and condo SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and March 1, 2027 Form DR-501 homestead portability filing.",
+    },
+  ],
+  'sell-inherited-florida-home-from-abroad-2026': [
+    {
+      q: 'Can I sell an inherited house in Florida if I live in another country?',
+      a: 'Yes. Heirs who live in Spain, Latin America or elsewhere can sell an inherited Florida home without moving to Florida, but someone must first have legal authority to sign the deed. That is usually a personal representative appointed through Florida probate, or ancillary administration under section 734.102 when the deceased owner lived outside Florida. Once that authority is in place, the closing documents can be signed abroad or by power of attorney if the title company accepts the method.',
+    },
+    {
+      q: 'Can a nonresident be the personal representative of a Florida estate?',
+      a: 'Only if he or she is a close relative. Under section 733.304 of the Florida Statutes, a person not domiciled in Florida can serve only if he or she is a legally adopted child or adoptive parent of the deceased, is related by lineal consanguinity, is a spouse, brother, sister, uncle, aunt, nephew or niece of the deceased or related by lineal consanguinity to one of them, or is the spouse of a person who qualifies. A family friend abroad usually cannot serve.',
+    },
+    {
+      q: 'What is ancillary probate in Florida?',
+      a: 'Ancillary administration is the Florida court process used when a nonresident dies leaving property in Florida. Under section 734.102, the court appoints an ancillary personal representative, with preference for a person the will names for Florida property and then the foreign personal representative. The representative must give notice to creditors under chapter 733, may sell the Florida property, and the court can then order the remaining property distributed to the beneficiaries.',
+    },
+    {
+      q: 'Does FIRPTA apply when foreign heirs sell an inherited Florida home?',
+      a: 'Generally yes, when the sellers are foreign persons for U.S. tax purposes. The IRS sets the general FIRPTA withholding at 15% of the amount realized, with exceptions such as a buyer residence purchased for $300,000 or less. The withholding is a prepayment, not the final tax, and inherited property generally takes a basis equal to its fair market value at the date of death under IRS Publication 551. A seller can apply on Form 8288-B for reduced withholding. A U.S. tax professional should review each heir\'s filing.',
+    },
+  ],
   'sell-house-in-foreclosure-south-florida-2026': [
     {
       q: 'Can I sell my house if it is in foreclosure in Florida?',
@@ -246,7 +318,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'fort-lauderdale-home-valuation-cma-net-proceeds-2026-2027': [
     {
       q: 'What are Fort Lauderdale single-family and condo median prices entering 2027?',
-      a: 'In MIAMI REALTORS® Q2 2026 official city reports, Fort Lauderdale single-family homes posted a $762,500 median sale price (+13.8% YoY) and $1,684,815 average across 6.3 months of supply and 56 median days to contract, while condominiums posted a $483,263 median (+5.9% YoY) and $740,388 average across 10.4 months of supply and 85 median days.',
+      a: 'In MIAMI REALTORS® Q3 2026 official city reports, Fort Lauderdale single-family homes posted a $720,000 median sale price (+2.9% YoY) and $1,391,841 average across 6.0 months of supply and 50 median days to contract, while condominiums posted a $500,000 median (+23.5% YoY) and $754,746 average across 10.5 months of supply and 102 median days.',
     },
     {
       q: 'How does the FHFA Q3 2026 Fort Lauderdale index differ from MLS median prices?',
@@ -254,7 +326,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'What closing costs do Fort Lauderdale sellers pay in Broward County?',
-      a: "Broward County sellers typically pay Florida deed documentary stamps at $0.70 per $100 of sale price ($5,337.50 on a $762,500 sale), prorated property taxes through the closing date, HOA or condo estoppel fees, mortgage payoff release costs, and negotiated brokerage compensation. By Broward County custom, the buyer generally pays for the owner's title insurance policy unless negotiated otherwise in the FR/BAR contract.",
+      a: "Broward County sellers typically pay Florida deed documentary stamps at $0.70 per $100 of sale price ($5,040 on a $720,000 sale), prorated property taxes through the closing date, HOA or condo estoppel fees, mortgage payoff release costs, and negotiated brokerage compensation. By Broward County custom, the buyer generally pays for the owner's title insurance policy unless negotiated otherwise in the FR/BAR contract.",
     },
     {
       q: 'Which 2026–2027 Florida rules affect Fort Lauderdale home valuations and buyer budgets?',
@@ -1156,7 +1228,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: '¿La revisión confidencial del valor de la propiedad tiene costo o compromiso de listado?',
-      a: 'No. Carlos Uzcategui (Florida Licensed Realtor® SL705771, licenciado desde 2001) prepara cada revisión en español e inglés de forma confidencial y sin obligación de firmar contrato de listado ni garantía de precio o plazo.',
+      a: 'No. Carlos Uzcategui (Florida licensed real estate sales associate SL705771, licenciado desde 2001) prepara cada revisión en español e inglés de forma confidencial y sin obligación de firmar contrato de listado ni garantía de precio o plazo.',
     },
   ],
   'beyond-offer-price-south-florida-representation-2026': [
@@ -1232,7 +1304,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'international-luxury-properties-miami-buyer-agents-global-desk': [
     {
       q: 'What does the Miami Global Desk do for international property owners and agencies?',
-      a: 'Directed by Carlos Uzcategui (Florida Licensed Realtor® SL705771) within United Realty Group, the Global Desk provides a structured U.S. brokerage activation and buyer-agent cooperation layer while the local international agency retains its local mandate.',
+      a: 'Directed by Carlos Uzcategui (Florida licensed real estate sales associate SL705771) within United Realty Group, the Global Desk provides a structured U.S. brokerage activation and buyer-agent cooperation layer while the local international agency retains its local mandate.',
     },
     {
       q: 'Does the Global Desk replace the local agency or provide foreign brokerage licensing?',

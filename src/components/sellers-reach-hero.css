@@ -60,10 +60,10 @@
   margin-top: clamp(13px, 3vw, 35px);
 }
 .seller-entry__advisor { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.seller-entry__advisor img { width: 43px; height: 43px; border: 1px solid var(--sell-gold); border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.seller-entry__advisor img { width: 54px; height: 54px; border: 1px solid var(--sell-gold); border-radius: 50%; object-fit: cover; flex-shrink: 0; }
 .seller-entry__advisor p { margin: 0; }
 .seller-entry__advisor strong { display: block; color: var(--sell-ivory); font: 400 1.15rem/1.2 var(--font-serif, Georgia, serif); }
-.seller-entry__advisor span { display: block; margin-top: 2px; color: #d7dce2; font-size: .72rem; line-height: 1.35; }
+.seller-entry__advisor span { display: block; margin-top: 2px; color: #d7dce2; font-size: .82rem; line-height: 1.4; }
 .seller-entry__media-note { display: flex; align-items: center; gap: 8px; color: #d4dfe8; font-size: .69rem; }
 .seller-entry__motion {
   display: inline-grid; place-items: center; min-width: 44px; min-height: 44px;

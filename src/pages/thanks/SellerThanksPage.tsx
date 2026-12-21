@@ -1,10 +1,23 @@
+import { useEffect, useState } from "react";
+import { Consultation } from "../../components/Consultation";
 import { Helmet } from "react-helmet-async";
 import { Navbar } from "../../components/Navbar";
 import { Footer } from "../../components/Footer";
 import { BadgeCheck, Download } from "lucide-react";
 import { CONTACT, LEAD_MAGNETS } from "../../constants";
+import {
+  formatChannelLabel,
+  readSellerPlanContext,
+  type SellerPlanContext,
+} from "../../lib/sellerPlanContext";
 
 export default function SellerThanksPage() {
+  const [planContext, setPlanContext] = useState<SellerPlanContext | null>(null);
+
+  useEffect(() => {
+    setPlanContext(readSellerPlanContext());
+  }, []);
+
   return (
     <>
       <Helmet>
@@ -20,9 +33,47 @@ export default function SellerThanksPage() {
             </div>
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Confirmed</p>
             <h1 className="mt-4 font-serif text-4xl text-white">Strategy review requested.</h1>
-            <p className="mx-auto mt-6 max-w-lg font-sans text-base leading-relaxed text-white/60">
+            <p className="mx-auto mt-6 max-w-lg font-sans text-base leading-relaxed text-white/75">
               Our team reviews your property and selling priorities, then contacts you to arrange your private seller strategy conversation. No listing commitment is required.
             </p>
+            {planContext && (
+              <div
+                data-testid="attached-plan-context"
+                className="mx-auto mt-6 max-w-lg rounded-lg border border-gold/30 bg-white/[0.04] p-5 text-left text-white"
+              >
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+                  Attached to your private pricing review
+                </p>
+                <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+                  {planContext.city && (
+                    <div>
+                      <dt className="font-mono text-xs uppercase tracking-[0.08em] text-white/60">Market</dt>
+                      <dd className="text-white">{planContext.city}</dd>
+                    </div>
+                  )}
+                  {planContext.propertyType && (
+                    <div>
+                      <dt className="font-mono text-xs uppercase tracking-[0.08em] text-white/60">Property type</dt>
+                      <dd className="text-white">{planContext.propertyType}</dd>
+                    </div>
+                  )}
+                  <div>
+                    <dt className="font-mono text-xs uppercase tracking-[0.08em] text-white/60">Channel focus</dt>
+                    <dd className="text-white">{formatChannelLabel(planContext.focusChannel, "en")}</dd>
+                  </div>
+                  {planContext.timeline && (
+                    <div>
+                      <dt className="font-mono text-xs uppercase tracking-[0.08em] text-white/60">Timeline</dt>
+                      <dd className="text-white">{planContext.timeline}</dd>
+                    </div>
+                  )}
+                </dl>
+                <p className="mt-3 text-xs text-white/65">
+                  Carried forward locally without placing personal details in the URL.
+                </p>
+              </div>
+            )}
+            <Consultation initial="valuation" />
             <div className="mx-auto mt-8 max-w-md border border-gold/25 bg-gold/5 p-6 text-left">
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">While You Wait</p>
               <p className="mt-2 font-sans text-sm leading-relaxed text-white/70">

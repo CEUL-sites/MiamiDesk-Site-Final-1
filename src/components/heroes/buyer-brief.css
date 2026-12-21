@@ -1,0 +1,86 @@
+.hp-brief {
+  scroll-margin-top: 100px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hp-brief h2 {
+  margin: 8px 0 16px;
+}
+.hp-brief fieldset {
+  min-width: 0;
+  padding: 0;
+  border: none;
+}
+.hp-brief label {
+  display: block;
+  font: 500 14px/1.5 system-ui;
+  margin-top: 12px;
+  color: #f5f2e9;
+}
+.hp-brief input:not([hidden]),
+.hp-brief select {
+  display: block;
+  margin-top: 4px;
+  width: 100%;
+  border: 1px solid #717d88;
+  border-radius: 4px;
+  min-height: 46px;
+  background: #102338;
+  color: white;
+  padding: 8px;
+  font-size: 16px;
+}
+.hp-brief input::placeholder {
+  color: #bac6d1;
+}
+.hp-pair {
+  display: flex;
+  gap: 12px;
+}
+.hp-pair label {
+  flex: 1;
+  min-width: 0;
+}
+.hp-brief p {
+  margin-top: 14px;
+  line-height: 1.55;
+  font-size: 15px;
+}
+.hp-brief .hp-recap {
+  border-left: 2px solid #d7bc8b;
+  padding: 8px 14px;
+  background: #ffffff0d;
+  font-size: 18px;
+}
+.hp-brief small {
+  display: block;
+  color: #cad3dd;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 14px;
+}
+.hp-brief button {
+  cursor: pointer;
+}
+.hp-brief a {
+  text-decoration: underline;
+}
+.hp-brief .hero-panel-secondary {
+  margin-right: 16px;
+}
+@media (max-width: 480px) {
+  .hp-pair {
+    display: block;
+  }
+  .hp-brief .hero-pills button {
+    padding: 0 9px;
+    font-size: 13px;
+  }
+}
+
+.hp-objectives { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.hp-objectives button {position:relative; isolation:isolate; overflow:hidden; min-height:64px; border:1px solid #ffffff50; border-radius:5px; background:#061426; color:white; text-align:left; padding:10px; font-size:14px; font-weight:600;}
+.hp-objectives img {position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover; opacity:.38}
+.hp-objectives button[aria-pressed=true] {outline:2px solid #d7bc8b; outline-offset:-2px; color:#ffe3ae}
+.hp-brief input[type=checkbox]:not([hidden]) {display:inline-block;width:18px;min-height:18px;margin:0 10px 0 0;vertical-align:middle}
+.hp-brief .hero-panel-secondary {min-height:44px}

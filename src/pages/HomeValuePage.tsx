@@ -200,32 +200,22 @@ export default function HomeValuePage() {
             {/* Left Column: Editorial Positioning & Interactive 3-Step Process */}
             <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:pr-4">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold">
-                South Florida · Private home valuation
+                South Florida · Home value
               </p>
               <h1
                 className="mt-5 font-serif leading-[1.08] tracking-tight text-white"
                 style={{ fontSize: "clamp(2.25rem, 4.5vw, 3.6rem)" }}
               >
-                What Is Your South Florida{" "}
-                <em className="font-normal italic text-gold">Property Worth Today?</em>
+                What could you keep{" "}
+                <em className="font-normal italic text-gold">after the sale?</em>
               </h1>
               <p className="mt-5 max-w-xl font-sans text-base leading-relaxed text-white/75 sm:text-lg">
-                Request a price range based on nearby sales and an estimate of your proceeds. Carlos will follow up personally.
+                We’ll use nearby sales to estimate your price range and what you could keep after costs and mortgage payoff.
               </p>
-
-              {/* The form follows the main offer in the reading order. */}
-              <a
-                href="#valuation-form"
-                className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 bg-gold px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-navy lg:hidden"
-              >
-                  Start with my address
-                <ArrowDown size={14} aria-hidden="true" />
-              </a>
-
             </div>
 
             {/* Right Column: Immediate Address-First Valuation Form */}
-            <div id="valuation-form" className="mt-7 scroll-mt-24 lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:mt-0">
+            <div id="valuation-form" className="mt-4 scroll-mt-24 lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:mt-0">
               <div id="contact" className="shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
                 <SellerIntakeForm sourcePage="home-value" />
               </div>

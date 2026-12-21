@@ -1,4 +1,4 @@
-import { CONTACT, NAVIGATION, PUBLIC_COMPLIANCE, isSpainMarketRoute, isSpanishLangRoute } from "../constants";
+import { CONTACT, NAR_MEMBERSHIP_NOTICE, NAVIGATION, PUBLIC_COMPLIANCE, isSpainMarketRoute, isSpanishLangRoute } from "../constants";
 import { useLocation } from "react-router-dom";
 import { AuroraBackground } from "./AuroraBackground";
 
@@ -37,6 +37,7 @@ const SUBMARKETS: { headingEn: string; headingEs: string; cities: CityLink[] }[]
       { city: "Doral", href: "/sell-doral", es: "/es/vender-doral" },
       { city: "Kendall", href: "/sell-kendall" },
       { city: "North Miami", href: "/sell-north-miami" },
+      { city: "Hialeah", href: "/sell-hialeah" },
     ],
   },
   {
@@ -47,6 +48,7 @@ const SUBMARKETS: { headingEn: string; headingEs: string; cities: CityLink[] }[]
       { city: "Fort Lauderdale", href: "/sell-fort-lauderdale" },
       { city: "Plantation", href: "/sell-plantation" },
       { city: "Sunrise", href: "/sell-sunrise" },
+      { city: "Cooper City", href: "/sell-cooper-city" },
     ],
   },
   {
@@ -57,6 +59,20 @@ const SUBMARKETS: { headingEn: string; headingEs: string; cities: CityLink[] }[]
       { city: "Coral Springs", href: "/sell-coral-springs" },
       { city: "Pompano Beach", href: "/sell-pompano-beach" },
       { city: "Hallandale Beach", href: "/sell-hallandale-beach" },
+      { city: "Tamarac", href: "/sell-tamarac" },
+      { city: "Lighthouse Point", href: "/sell-lighthouse-point" },
+    ],
+  },
+  {
+    headingEn: "Palm Beach County",
+    headingEs: "Condado de Palm Beach",
+    cities: [
+      { city: "Boca Raton", href: "/sell-boca-raton" },
+      { city: "Delray Beach", href: "/sell-delray-beach" },
+      { city: "Boynton Beach", href: "/sell-boynton-beach" },
+      { city: "Wellington", href: "/sell-wellington" },
+      { city: "Royal Palm Beach", href: "/sell-royal-palm-beach" },
+      { city: "Palm Beach Gardens", href: "/sell-palm-beach-gardens" },
     ],
   },
 ];
@@ -108,8 +124,8 @@ const COPY = {
     ] as FooterLink[],
   },
   // TODO: native Madrid editor review — every Spanish string in this block.
-  // PUBLIC_COMPLIANCE is deliberately not translated: rule 7 mandates the exact
-  // English line on every public page, Spanish routes included.
+  // PUBLIC_COMPLIANCE and NAR_MEMBERSHIP_NOTICE are deliberately not translated:
+  // rule 7 mandates the exact English lines on every public page, Spanish routes included.
   es: {
     trustYears: "25 años de asesoría inmobiliaria con licencia en Florida",
     trustAssociation: "MIAMI & SOUTH FLORIDA REALTORS® · 93.000 MIEMBROS DE LA ASOCIACIÓN",
@@ -358,7 +374,7 @@ export function Footer() {
             </a>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
             {SUBMARKETS.map((group) => (
               <div key={group.headingEn}>
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/90 mb-2.5 font-medium">
@@ -383,6 +399,7 @@ export function Footer() {
         <div className="mx-auto max-w-7xl space-y-4 md:space-y-6">
           <div className="max-w-5xl space-y-2.5 font-sans text-xs font-light leading-relaxed text-white/70 md:space-y-3 md:leading-loose" data-nosnippet>
             <p className="font-semibold text-white/90">{PUBLIC_COMPLIANCE}</p>
+            <p className="text-white/80">{NAR_MEMBERSHIP_NOTICE}</p>
             <details><summary className="cursor-pointer py-3 text-white/90">{es ? "Información legal y fuentes" : "Disclosures and sources"}</summary>
               <p>{t.bio} {t.membership}</p>
             <p>{t.disclaimerAffiliation}</p>

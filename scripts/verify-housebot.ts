@@ -22,7 +22,7 @@ import {
 } from "../src/components/housebot/houseBotModel.ts";
 
 // Compliance footer is verbatim (CLAUDE.md rule 7).
-assert.equal(COMPLIANCE_FOOTER, "Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.");
+assert.equal(COMPLIANCE_FOOTER, "Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.");
 
 const allCopy = [
   ...Object.values(BUBBLE_COPY.en),
@@ -116,4 +116,28 @@ for (const asset of [HOUSEBOT_ASSETS.idle2D, HOUSEBOT_ASSETS.greet2D]) {
   assert.ok(webp.includes(Buffer.from("ANIM")), "mobile variant is animated");
 }
 assert.match(dialog, /src=\{HOUSEBOT_ASSETS.poster\}/, "chat header uses the shared character");
+// Miami Desk chat: guided buttons and copy follow the same rules.
+{
+  const { CHAT_COPY, START_OPTIONS, followUpChips, interestForVisitor } = await import("../src/components/housebot/miamiDeskChatCopy.ts");
+  const { parseAssistantMessage, stripItalics } = await import("../src/components/housebot/chatMessageModel.ts");
+  const chatLines: string[] = [];
+  for (const lang of ["en", "es"] as const) {
+    for (const v of Object.values(CHAT_COPY[lang])) if (typeof v === "string") chatLines.push(v);
+    for (const o of START_OPTIONS[lang]) chatLines.push(o.label, o.message);
+    for (const vt of ["south_florida_seller", "south_florida_buyer", "investor", "agent_referral_partner", "unknown"]) {
+      const chips = followUpChips(lang, vt);
+      assert.ok(chips.some((c) => c.kind === "lead"), `every chip set offers a path to Carlos (${lang}/${vt})`);
+      for (const c of chips) chatLines.push(c.label, c.kind === "ask" ? c.message : "");
+    }
+  }
+  for (const line of chatLines) assert.ok(!banned.test(line), `banned wording in chat copy: ${line}`);
+  assert.equal(START_OPTIONS.en.length, START_OPTIONS.es.length);
+  assert.equal(interestForVisitor("south_florida_seller"), "selling");
+  assert.equal(interestForVisitor(null), "other");
+  // Model disclaimers render as fine print; stray *italics* never show asterisks.
+  const blocks = parseAssistantMessage("Answer.\n\n*MLS information is deemed reliable but not guaranteed.*");
+  assert.equal(blocks[1].type, "note");
+  assert.equal(stripItalics("a *b* **c**"), "a b **c**");
+}
+
 console.log("verify:housebot ✓ copy, compliance footer, render gate, look throttle, lazy-load guards");

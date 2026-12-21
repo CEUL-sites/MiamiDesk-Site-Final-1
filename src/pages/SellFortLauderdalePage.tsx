@@ -18,6 +18,7 @@ import { FaqAccordion } from "../components/FaqAccordion";
 import { CONTACT, LEAD_MAGNETS } from "../constants";
 import { HeroTitle } from "../components/HeroTitle";
 import { ASSOCIATION_RANK_NOTE } from "../data/figures";
+import { CarlosOfficeCard } from "../components/CarlosOfficeCard";
 
 const FORT_LAUDERDALE_FAQS = [
   {
@@ -230,6 +231,14 @@ export default function SellFortLauderdalePage() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Office details (matches the Google Business Profile) */}
+        <section className="bg-ivory py-14 md:py-16">
+          <div className="mx-auto max-w-5xl px-6">
+            <p className="mb-6 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Office and brokerage</p>
+            <CarlosOfficeCard city="Fort Lauderdale" officeId="fort-lauderdale" />
           </div>
         </section>
 

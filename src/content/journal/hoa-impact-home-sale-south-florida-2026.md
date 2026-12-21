@@ -78,4 +78,4 @@ Before setting the launch date, [request a Pre-Listing HOA Risk Review](/sell#co
 
 *This article is for general informational purposes only and is not legal, tax, or financial advice. Florida condominium law references reflect statutes and requirements as of publication; consult a licensed Florida real estate attorney or community association manager for advice specific to your association. Carlos Uzcategui is licensed in Florida only. Individual results vary by property, association, and market conditions.*
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

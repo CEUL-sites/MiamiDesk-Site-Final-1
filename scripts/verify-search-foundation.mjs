@@ -55,7 +55,7 @@ for (const route of routes) {
 for (const name of ['llms.txt', 'llms-full.txt']) {
   const text = fs.readFileSync(path.join('dist', name), 'utf8');
   assert(!/[\uFFFD\x00-\x08\x0B\x0C\x0E-\x1F]/.test(text), `${name} contains damaged text`);
-  assert(text.includes('Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.'));
+  assert(text.includes('Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.'));
 }
 const llms = fs.readFileSync(path.join('dist', 'llms.txt'), 'utf8');
 for (const post of posts) {

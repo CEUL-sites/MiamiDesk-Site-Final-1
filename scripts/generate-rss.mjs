@@ -30,7 +30,7 @@ const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
   <channel>
     <title>HomesProfessional.com Journal</title>
     <link>${SITE_URL}/journal</link>
-    <description>South Florida seller strategy, dated market reports and transaction guides by Carlos Uzcategui. Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.</description>
+    <description>South Florida seller strategy, dated market reports and transaction guides by Carlos Uzcategui. Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.</description>
     <language>en-US</language>
     <lastBuildDate>${rfc822(posts[0].date)}</lastBuildDate>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>

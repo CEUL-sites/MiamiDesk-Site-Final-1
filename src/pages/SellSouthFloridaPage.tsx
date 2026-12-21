@@ -137,7 +137,7 @@ export default function SellSouthFloridaPage() {
 
             <div className="mt-6 flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
               <BadgeCheck size={14} className="text-gold" />
-              Confidential · Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity
+              Confidential · Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity
             </div>
           </div>
         </section>

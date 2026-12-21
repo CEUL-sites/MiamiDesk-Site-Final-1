@@ -61,10 +61,10 @@ Every benefit above starts with one number: what your current home actually nets
 
 If lowering your monthly cost of living is the goal, the place to start is a clear read on what your current home is worth and what it would net. Request a [confidential home value review](/home-value), then book a [Private Seller Strategy Review](/sell) and our team will help you map the sale, the proceeds, and the right-sized move as one plan. You can also [request a review directly](/contact).
 
-Carlos Uzcategui has been a Florida Licensed Realtor® since 2001, with 25 years of South Florida experience, the Certified Luxury Home Marketing Specialist designation, and a seat at United Realty Group. He reviews every seller request personally.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, with 25 years of South Florida experience, the Certified Luxury Home Marketing Specialist designation, and a seat at United Realty Group. He reviews every seller request personally.
 
 ## Source and Compliance Notes
 
 This article is general educational information and is **not** legal, tax, financial, or investment advice. Florida Homestead, the Save Our Homes assessment cap, and portability are governed by Florida law and administered by each county property appraiser; the federal home-sale exclusion is governed by IRC Section 121. Property-tax, insurance, HOA, and utility costs vary widely by property, community, and provider and should be verified for your specific situation. Consult a licensed CPA, tax attorney, and insurance professional. No sale price, savings figure, tax result, or timeline is guaranteed.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

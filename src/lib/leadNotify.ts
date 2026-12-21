@@ -69,14 +69,13 @@ export function notifyLeadDirect(lead: DirectLead, onAccepted?: () => void): Pro
       if (!res.ok) return false;
       // Spam handling deliberately returns a generic 200. Only a positive
       // receipt can count as a conversion. Keep delivery independent of analytics.
-      if (onAccepted) {
-        try {
-          const receipt = await res.json();
-          if (receipt.accepted === true) onAccepted();
-        } catch {
-          // A missing receipt or analytics error must not prompt a duplicate POST.
-        }
+      try {
+        const receipt = await res.json();
+        if (receipt?.accepted !== true) return false;
+      } catch {
+        return false;
       }
+      try { onAccepted?.(); } catch { /* Analytics cannot invalidate delivery. */ }
       return true;
     }, () => false);
   } catch {

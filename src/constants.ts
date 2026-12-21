@@ -1,7 +1,10 @@
 import { URG_FLORIDA_OFFICE_COUNT, URG_PUBLIC_OFFICE_NETWORK_LABEL } from "./data/urgOffices";
 
 export const PUBLIC_COMPLIANCE =
-  "Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.";
+  "Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.";
+
+/** NAR membership-mark notice, shown under PUBLIC_COMPLIANCE on every public page (approved by Carlos 2026-12-11). */
+export const NAR_MEMBERSHIP_NOTICE = "REALTORS® are members of the National Association of REALTORS®.";
 
 export const CONTACT = {
   name: "Carlos Uzcategui",
@@ -29,10 +32,11 @@ export const CONTACT = {
   whatsappBrokerUSEs: "https://wa.me/19548656622?text=Hola%20Carlos%2C%20soy%20un%20profesional%20inmobiliario%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20referido%20o%20una%20cooperaci%C3%B3n%20internacional.",
   whatsappBroker: "https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20am%20a%20licensed%20real%20estate%20professional%20and%20would%20like%20to%20schedule%20a%20broker-to-broker%20conversation%20about%20a%20referral%20or%20international%20cooperation%20opportunity.",
   whatsappBrokerSpain: "https://wa.me/34646853078?text=Hola%20Carlos%2C%20soy%20un%20profesional%20inmobiliario%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20referido%20o%20una%20cooperaci%C3%B3n%20internacional.",
-  address: "15951 SW 41 St #700, Weston, FL 33331",
+  address: "15951 SW 41st St, Suite 700, Weston, FL 33331",
   linkedin: "https://linkedin.com/in/carlosuz",
   youtube: "https://www.youtube.com/@homespros",
-  calendly: "https://calendly.com/carlosre",
+  agencyCallUS: "https://wa.me/19548656622?text=" + encodeURIComponent("Hello Carlos, could you send me available times for a brokerage cooperation call?"),
+  agencyCallSpain: "https://wa.me/34646853078?text=" + encodeURIComponent("Hola Carlos, ¿podría enviarme horarios para una llamada de colaboración entre agencias?"),
   web: "HomesProfessional.com",
   headshot: "/images/ceul-headshot-dec16.png",
   /** Shared approved portrait for cards and avatars. */
@@ -109,14 +113,13 @@ export const LEAD_MAGNETS = {
 
 // Where past clients are routed to leave a public review (Fix 17 funnel).
 // Realtor.com is Carlos's verified agent profile (direct review link).
-// GOOGLE: no Google Business Profile Place ID is on file, so this opens Maps
-// to his business listing where a review can be left. When the GBP Place ID is
-// known, replace `google` with the direct deep link:
-//   https://search.google.com/local/writereview?placeid=<PLACE_ID>
+// GOOGLE: direct review link for his Weston Google Business Profile
+// ("Carlos Uzcategui PA", 15951 SW 41st St #700, Weston). Place ID confirmed
+// 2026-12-19 from the Maps listing's name, address and phone.
+export const GOOGLE_PLACE_ID = "ChIJaxwCx48L2YgRplh6Ei49z30";
 export const REVIEW_PROFILES = {
   realtor: "https://www.realtor.com/realestateagents/56b2bc997e54f7010020ea51",
-  google:
-    "https://www.google.com/maps/search/?api=1&query=Carlos%20Uzcategui%20United%20Realty%20Group%20Weston%20FL",
+  google: `https://search.google.com/local/writereview?placeid=${GOOGLE_PLACE_ID}`,
 };
 
 export const NAVIGATION = [

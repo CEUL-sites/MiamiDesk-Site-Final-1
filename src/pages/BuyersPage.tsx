@@ -255,18 +255,18 @@ export default function BuyersPage() {
         {/* Section 1: Executive Buyer Representation Hero */}
         <section data-hp-entry="Buyers" className="advisory-hero advisory-hero--video" aria-labelledby="buyer-hero-heading">
           <HeroVideoBackdrop name="buyers" />
-          <div className="advisory-hero-inner">
+          <div className="advisory-hero-inner buyer-entry">
             <div>
               <p className="advisory-eyebrow">South Florida · Buyer representation</p>
               <h1 id="buyer-hero-heading">
-                Find the right home. <em>Know what to offer.</em>
+                Where would you <em>buy or invest?</em>
               </h1>
               <p className="advisory-summary">
-                Tell us where you want to live and what you plan to spend. We’ll narrow the search and compare recent sales before you make an offer.
+                Choose a market and set your criteria. Register for a shortlist reviewed by Carlos and our team.
               </p>
               <div className="advisory-actions">
                 <a
-                  href="#buyer-mandate"
+                  href="#buyer-brief"
                   className="advisory-primary"
                   onClick={() =>
                     trackMicroConversion("hp_cta_click", {
@@ -291,6 +291,9 @@ export default function BuyersPage() {
                 </a>
 
               </div>
+            </div>
+            <BuyerSearchPanel />
+            <div className="buyer-support">
               <div className="hp-other"><a
                   href="/market-data"
                   className="advisory-secondary"
@@ -306,9 +309,11 @@ export default function BuyersPage() {
               <p className="advisory-note">
                 Florida licensed since 2001 · United Realty Group · English / Spanish
               </p>
-              <HouseBotHero variant="buyers" />
+              <details data-housebot-hero className="hp-other">
+                <summary>Ask the AI assistant</summary>
+                <HouseBotHero variant="buyers" />
+              </details>
             </div>
-            <BuyerSearchPanel />
           </div>
         </section>
 

@@ -94,4 +94,4 @@ United Realty Group — Weston Office
 
 *Reviewed November 10, 2026. Some administrative details remain subject to implementing legislation and state guidance. This article provides general information, not legal, tax or investment advice. Confirm parcel-specific treatment with the county property appraiser and qualified advisers.*
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

@@ -91,7 +91,7 @@ A vacant home has one advantage over an occupied one: it can be shown on any day
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed Realtor® since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
 
 Our team works in English and Spanish, including with owners who have already moved abroad. For a vacant listing, we coordinate access, showings and presentation so the owner does not need to be in Florida, and we refer insurance, tax and legal questions to the right licensed professional. Owners in Weston can also start with our [Weston seller page](/sell-weston) or our [Weston market guide](/journal/selling-weston-florida-2026).
 
@@ -109,6 +109,6 @@ Sources: [Florida Statutes, section 196.031](https://www.flsenate.gov/Laws/Statu
 
 How this article was made: our AI research team gathers the day's research and drafts the analysis, every statistic and legal point is traced to a primary source listed above, and Carlos Uzcategui reviews and approves each post before it is published. Questions or corrections: contact@carlosre.com.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 Information is for general informational purposes only and does not constitute legal, insurance, tax or financial advice. Insurance coverage depends on the terms of each policy; confirm it with your insurer or a licensed agent. Homestead and portability questions should be confirmed with the county property appraiser and a tax adviser, and contract terms with a Florida real estate attorney. Market figures describe medians for the period stated and do not predict the result for any individual property.

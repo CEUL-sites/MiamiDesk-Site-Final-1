@@ -4,7 +4,7 @@ import { pushEvent, trackLead } from "../../lib/analytics";
 import { submitWithBackup } from "../../lib/leadNotify";
 import { usePropertyPhotos } from "../../lib/leadPhotos";
 import { PropertyPhotosField } from "./PropertyPhotosField";
-import { CONTACT } from "../../constants";
+import { Invitation } from "./PrivateMatchForm";
 
 // Global Real Estate Agent Cooperation Registry: one property per submission. Free, no call,
 // no payment and no signed agreement. The submission itself records the fee
@@ -106,18 +106,13 @@ const L = {
     marketing:
       "I would like to receive occasional updates from the Miami Global Desk about Florida buyer demand and cooperation opportunities.",
     portalOptIn:
-      "Optional: after review, show this property on the International Property Portal at homesprofessional.com. Only for properties outside Florida. My contact details and the fee percentage are never shown publicly.",
+      "I authorize optional publication, subject to separate approval, on the International Property Portal at homesprofessional.com. Only for properties outside Florida. My contact details and the fee percentage are never shown publicly.",
     select: "Select",
     required: "Required",
     submit: "Register this property",
     submitting: "Registering...",
     success:
       "Registered. Your property and fee offer are on file with the Miami Global Desk. We review each entry for completeness and authority, and you will receive a copy of the terms you accepted by email.",
-    planTitle: "Paid access to the Miami MLS Realtor network",
-    planBody:
-      "If you would also like Miami MLS placement through United Realty Group, where the property is eligible, plus an AI landing page per property: a minimum of three listings for three months, EUR 1,200 in total, renewable monthly for up to a year.",
-    planBreakdown: "EUR 200 per listing to activate, including the first month on the Miami MLS, then EUR 100 per listing for each further month. Three listings for three months come to EUR 1,200; after that, EUR 100 per listing per month, for up to a year.",
-    planCta: "Ask about paid access on WhatsApp",
     errAuth: "Please confirm your authority and accept the registration terms and privacy notice.",
     errMedia: "Please add a listing link, a photo folder link or at least one photo.",
     errTooMany: "Please choose up to 10 images.",
@@ -225,18 +220,13 @@ const L = {
     marketing:
       "Deseo recibir información periódica del Miami Global Desk sobre la demanda de compradores en Florida y oportunidades de colaboración.",
     portalOptIn:
-      "Opcional: tras la revisión, mostrar este inmueble en el Portal Internacional de Propiedades de homesprofessional.com. Solo para inmuebles fuera de Florida. Mis datos de contacto y el porcentaje de honorarios nunca se muestran públicamente.",
+      "Autorizo la publicación opcional, sujeta a aprobación independiente, en el Portal Internacional de Propiedades de homesprofessional.com. Solo para inmuebles fuera de Florida. Mis datos de contacto y el porcentaje de honorarios nunca se muestran públicamente.",
     select: "Seleccionar",
     required: "Obligatorio",
     submit: "Registrar este inmueble",
     submitting: "Registrando...",
     success:
       "Registrado. Su inmueble y su oferta de honorarios constan en el Miami Global Desk. Revisamos cada ficha para comprobar que está completa y que existe autorización, y recibirá por correo una copia de las condiciones que ha aceptado.",
-    planTitle: "Acceso de pago a la red de REALTORS® del MLS de Miami",
-    planBody:
-      "Si además desea el alta en el MLS de Miami a través de United Realty Group, cuando el inmueble es elegible, y una página de aterrizaje con IA por inmueble: un mínimo de tres inmuebles durante tres meses, 1.200 EUR en total, renovable mes a mes hasta un año.",
-    planBreakdown: "200 EUR por inmueble de activación, que incluye el primer mes en el MLS de Miami, y después 100 EUR por inmueble por cada mes adicional. Tres inmuebles durante tres meses suman 1.200 EUR; después, 100 EUR por inmueble al mes, hasta un año.",
-    planCta: "Consultar el acceso de pago por WhatsApp",
     errAuth: "Confirme su autorización y acepte las condiciones del registro y la información sobre protección de datos.",
     errMedia: "Añada un enlace al anuncio, un enlace a una carpeta de fotos o al menos una fotografía.",
     errTooMany: "Elija un máximo de 10 imágenes.",
@@ -417,19 +407,8 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
       <div className="border border-gold/30 bg-white/[0.04] p-10 text-center" role="status">
         <CheckCircle2 size={40} className="mx-auto text-gold" />
         <p className="mx-auto mt-5 max-w-xl font-serif text-xl leading-relaxed text-white">{t.success}</p>
-        <div className="mx-auto mt-8 max-w-xl border-t border-white/10 pt-6 text-left">
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.planTitle}</p>
-          <p className="mt-3 font-sans text-sm leading-relaxed text-white/75">{t.planBody}</p>
-          <p className="mt-2 font-sans text-sm leading-relaxed text-white/75">{t.planBreakdown}</p>
-          <a
-            href={CONTACT.whatsappBrokerSpain}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-block font-sans text-sm text-gold underline underline-offset-4"
-          >
-            {t.planCta}
-          </a>
-        </div>
+        <a className="mt-5 inline-block text-gold underline" href="#register">{lang==="es" ? "Añadir otro inmueble" : "Add another property"}</a>
+        <Invitation lang={lang} />
       </div>
     );
   }
@@ -570,7 +549,7 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
         {/* The cooperation offer */}
         <Block title={t.offerBlock}>
           <Field label={`${t.feePercent} *`} full>
-            <input name="feePercent" required inputMode="decimal" placeholder="3" className="form-input-dark w-full" value={form.feePercent} onChange={set("feePercent")} />
+            <input name="feePercent" required inputMode="decimal" className="form-input-dark w-full" value={form.feePercent} onChange={set("feePercent")} />
           </Field>
           <Field label={`${t.feeBasis} *`}>
             <select name="feeBasis" required className="form-input-dark w-full" value={form.feeBasis} onChange={set("feeBasis")}>

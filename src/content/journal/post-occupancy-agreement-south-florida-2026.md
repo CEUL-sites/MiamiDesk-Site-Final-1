@@ -83,4 +83,4 @@ Sources: Florida Realtors / Florida Bar Comprehensive Rider U ("Post-Closing Occ
 
 Information is for general informational purposes only and does not constitute legal, tax, lending, or insurance advice. Post-closing occupancy arrangements carry landlord-tenant, lender-covenant, association, and liability considerations; consult a Florida real estate attorney and insurance advisor before signing.
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

@@ -112,6 +112,17 @@ export function buildContactProperties(job, existing={}, owner='') {
  const submitted={hp_property_address:f.propertyAddress,hp_property_city:f.city||f.location,
  hp_selling_timeline:f.timeline,hp_value_band:f.valueBand||f.priceRange||f.askingPrice,
  hp_preferred_contact:f.preferredContact,hp_language:f.language||(/(?:^|\/)es(?:\/|$)|^es-|-es$/.test(page)?'es':'en')};
+ // An acquisition must never replace a seller's property profile.
+ // Existing buyer-only contacts may update the shared budget and timeline.
+ if(job.category==='buyer'){
+  delete submitted.hp_property_address;
+  if(existing.hp_property_city || existing.hp_property_address || /seller|owner/.test(existing.hp_inquiry_categories||''))delete submitted.hp_property_city;
+  const roles=(existing.hp_inquiry_categories||'').split(';');
+  if(!roles.includes('buyer') || roles.some(role=>role!=='buyer') || existing.hp_property_address){
+   if(existing.hp_selling_timeline)delete submitted.hp_selling_timeline;
+   if(existing.hp_value_band)delete submitted.hp_value_band;
+  }
+ }
  for(const [k,v] of Object.entries(submitted))if(v)p[k]=v;
  // No marketing status, subscription status, exclusion, or generic address writes.
  return p;

@@ -1,3 +1,4 @@
+import { Consultation } from "./Consultation";
 import { SellerBooking, sellerMeetingUrl } from "./SellerBooking";
 import { motion } from "motion/react";
 import { ArrowRight, MapPin, Loader2, CheckCircle2, Download } from "lucide-react";
@@ -142,6 +143,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
   const nameRef               = useRef<HTMLInputElement>(null);
   const formStartFired        = useRef(false);
   const renderedAt            = useRef(Date.now());
+  const submittingRef         = useRef(false);
   const lastTransferSeq       = useRef<number | null>(addressTransfer ? addressTransfer.seq : null);
 
   useEffect(() => {
@@ -227,7 +229,8 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
       setError(lang === "es" ? "Por favor ingrese su teléfono o WhatsApp" : "Please enter your phone or WhatsApp number");
       return;
     }
-    if (status === "submitting") return;
+    if (submittingRef.current || status === "submitting") return;
+    submittingRef.current = true;
     setStatus("submitting");
     setError("");
     setForm((f) => ({ ...f, propertyAddress: f.propertyAddress.trim() }));
@@ -268,6 +271,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
       photos.reset();
       setStep(1);
     } catch (err) {
+      submittingRef.current = false;
       setError(err instanceof DOMException && err.name === "AbortError" ? t.timeout : t.failed);
       setStatus("error");
     } finally {
@@ -294,6 +298,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
           <p className="mx-auto mt-3 max-w-sm font-sans text-sm leading-relaxed text-white/70">{t.successBody}</p>
         )}
 
+        {!bookingUrl && <Consultation initial="seller" es={lang==="es"} />}
         {/* Instant value at peak intent — deliver the Net Sheet now, not just "we'll get back to you" */}
         <div className="mt-6 border-t border-white/10 pt-5">
           <p className="mx-auto mb-3 max-w-sm font-sans text-[13px] leading-relaxed text-white/70">{t.netSheetIntro}</p>

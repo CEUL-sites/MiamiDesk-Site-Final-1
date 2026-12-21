@@ -36,6 +36,8 @@ const SellDowntownMiamiPage          = lazy(() => import('./pages/SellDowntownMi
 const SellNorthMiamiPage             = lazy(() => import('./pages/SellNorthMiamiPage'));
 const SellPompanoBeachPage           = lazy(() => import('./pages/SellPompanoBeachPage'));
 const SellHallandaleBeachPage        = lazy(() => import('./pages/SellHallandaleBeachPage'));
+const SellUrgCityPage                = lazy(() => import('./pages/SellUrgCityPage'));
+const ServiceAreasPage               = lazy(() => import('./pages/ServiceAreasPage'));
 const HomeValuePage                  = lazy(() => import('./pages/HomeValuePage'));
 const GlobalDeskPage                 = lazy(() => import('./pages/GlobalDeskPage'));
 const GilmarSpainPage                = lazy(() => import('./pages/GilmarPortal'));
@@ -118,6 +120,17 @@ if (rootElement) {
                 <Route path="/sell-north-miami"              element={<SellNorthMiamiPage />} />
                 <Route path="/sell-pompano-beach"            element={<SellPompanoBeachPage />} />
                 <Route path="/sell-hallandale-beach"         element={<SellHallandaleBeachPage />} />
+                <Route path="/sell-boca-raton"              element={<SellUrgCityPage slug="sell-boca-raton" />} />
+                <Route path="/sell-boynton-beach"           element={<SellUrgCityPage slug="sell-boynton-beach" />} />
+                <Route path="/sell-cooper-city"             element={<SellUrgCityPage slug="sell-cooper-city" />} />
+                <Route path="/sell-delray-beach"            element={<SellUrgCityPage slug="sell-delray-beach" />} />
+                <Route path="/sell-hialeah"                 element={<SellUrgCityPage slug="sell-hialeah" />} />
+                <Route path="/sell-lighthouse-point"        element={<SellUrgCityPage slug="sell-lighthouse-point" />} />
+                <Route path="/sell-palm-beach-gardens"      element={<SellUrgCityPage slug="sell-palm-beach-gardens" />} />
+                <Route path="/sell-royal-palm-beach"        element={<SellUrgCityPage slug="sell-royal-palm-beach" />} />
+                <Route path="/sell-tamarac"                 element={<SellUrgCityPage slug="sell-tamarac" />} />
+                <Route path="/sell-wellington"              element={<SellUrgCityPage slug="sell-wellington" />} />
+                <Route path="/service-areas"                 element={<ServiceAreasPage />} />
                 <Route path="/global-desk"                   element={<GlobalDeskPage />} />
                 <Route path="/gilmar-spain"                  element={<GilmarSpainPage />} />
                 <Route path="/gilmar-spain/dominican-republic" element={<GilmarSpainPage dr />} />

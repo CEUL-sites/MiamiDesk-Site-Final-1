@@ -379,7 +379,7 @@ export default function EsSpainDeskPage() {
               variants={heroItem}
               className="mt-6 font-mono text-xs uppercase tracking-[0.12em] text-white/70"
             >
-              Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+              Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
             </motion.p>
           </motion.div>
         </section>
@@ -669,12 +669,12 @@ export default function EsSpainDeskPage() {
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <a
-                href={CONTACT.calendly}
+                href={CONTACT.agencyCallSpain}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-gold px-7 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90"
               >
-                Agendar Llamada de Agencia
+                Solicitar horario para una llamada de agencia
                 <ChevronRight size={13} />
               </a>
               <a

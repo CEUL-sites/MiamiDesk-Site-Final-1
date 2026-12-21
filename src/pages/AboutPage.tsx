@@ -29,7 +29,7 @@ import figures from "../data/figures.json";
 const ABOUT_FAQS: readonly FaqItem[] = [
   {
     q: "Who is Carlos Uzcategui and what are his professional credentials?",
-    a: `Carlos Uzcategui is a Florida-licensed REALTOR® (SL705771) with United Realty Group. ${CARLOS_CREDENTIALS}`,
+    a: `Carlos Uzcategui is a REALTOR® and Florida licensed real estate sales associate (SL705771) with United Realty Group. ${CARLOS_CREDENTIALS}`,
   },
   {
     q: "Who manages my assignment from start to closing?",
@@ -210,7 +210,7 @@ export default function AboutPage() {
           areaServed: ["Miami-Dade County", "Broward County", "Palm Beach County"],
           address: {
             "@type": "PostalAddress",
-            streetAddress: "15951 SW 41 St #700",
+            streetAddress: "15951 SW 41st St, Suite 700",
             addressLocality: "Weston",
             addressRegion: "FL",
             postalCode: "33331",
@@ -270,7 +270,7 @@ export default function AboutPage() {
             <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                  Sales Associate &amp; Florida Licensed REALTOR® · Since 2001
+                  REALTOR® · Florida Licensed Real Estate Sales Associate · Since 2001
                 </p>
                 <h1 className="mt-4 font-serif text-4xl leading-tight text-white md:text-5xl lg:text-6xl">
                   Carlos Uzcategui
@@ -533,7 +533,7 @@ export default function AboutPage() {
                       <MapPin size={15} className="mt-0.5 shrink-0 text-gold" />
                       <div>
                         <span className="font-medium text-white">Weston Advisory Office:</span>{" "}
-                        15951 SW 41 St #700, Weston, FL 33331
+                        15951 SW 41st St, Suite 700, Weston, FL 33331
                       </div>
                     </div>
                     <div className="flex items-start gap-2.5 text-xs text-white/75">
