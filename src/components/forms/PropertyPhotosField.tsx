@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { AlertCircle, ImagePlus, Loader2, X } from "lucide-react";
-import { MAX_PHOTOS, type PropertyPhotos } from "../../lib/leadPhotos";
+import { type PropertyPhotos } from "../../lib/leadPhotos";
 
 type Lang = "en" | "es";
 
@@ -8,30 +8,30 @@ const COPY = {
   en: {
     label: "Property photos",
     optional: "optional",
-    hint: `Up to ${MAX_PHOTOS} photos (JPG, PNG, WebP or HEIC). They are stored privately with your request.`,
-    hintRequired: `Add 1 to ${MAX_PHOTOS} photos (JPG, PNG, WebP or HEIC). They are stored privately with your request.`,
+    hint: (m: number) => `Up to ${m} photos (JPG, PNG, WebP or HEIC). They are stored privately with your request.`,
+    hintRequired: (m: number) => `Add 1 to ${m} photos (JPG, PNG, WebP or HEIC). They are stored privately with your request.`,
     add: "Add photos",
     addMore: "Add more",
     remove: "Remove photo",
     uploading: "Uploading",
     failed: "This photo did not upload. Remove it and try again, or send it later by WhatsApp.",
-    full: `You can add up to ${MAX_PHOTOS} photos.`,
+    full: (m: number) => `You can add up to ${m} photos.`,
     notImage: "Only image files can be added.",
-    status: (n: number) => `${n} of ${MAX_PHOTOS} photos added`,
+    status: (n: number, m: number) => `${n} of ${m} photos added`,
   },
   es: {
     label: "Fotos de la propiedad",
     optional: "opcional",
-    hint: `Hasta ${MAX_PHOTOS} fotos (JPG, PNG, WebP o HEIC). Se guardan de forma privada junto con su solicitud.`,
-    hintRequired: `Agregue de 1 a ${MAX_PHOTOS} fotos (JPG, PNG, WebP o HEIC). Se guardan de forma privada junto con su solicitud.`,
+    hint: (m: number) => `Hasta ${m} fotos (JPG, PNG, WebP o HEIC). Se guardan de forma privada junto con su solicitud.`,
+    hintRequired: (m: number) => `Agregue de 1 a ${m} fotos (JPG, PNG, WebP o HEIC). Se guardan de forma privada junto con su solicitud.`,
     add: "Agregar fotos",
     addMore: "Agregar más",
     remove: "Quitar foto",
     uploading: "Subiendo",
     failed: "Esta foto no se subió. Quítela e intente de nuevo, o envíela luego por WhatsApp.",
-    full: `Puede agregar hasta ${MAX_PHOTOS} fotos.`,
+    full: (m: number) => `Puede agregar hasta ${m} fotos.`,
     notImage: "Solo se pueden agregar imágenes.",
-    status: (n: number) => `${n} de ${MAX_PHOTOS} fotos agregadas`,
+    status: (n: number, m: number) => `${n} de ${m} fotos agregadas`,
   },
 } as const;
 
@@ -63,12 +63,13 @@ export function PropertyPhotosField({
   const [dragging, setDragging] = useState(false);
   const dark = tone === "dark";
   const count = photos.photos.length;
-  const full = count >= MAX_PHOTOS;
+  const max = photos.max;
+  const full = count >= max;
 
   const take = (files: File[]) => {
     if (files.length === 0) return;
     const { added, skipped } = photos.add(files);
-    setNotice(skipped > 0 ? (added === 0 && !full ? t.notImage : t.full) : "");
+    setNotice(skipped > 0 ? (added === 0 && !full ? t.notImage : t.full(max)) : "");
   };
   const onPick = (e: ChangeEvent<HTMLInputElement>) => {
     take(Array.from(e.target.files ?? []));
@@ -103,7 +104,7 @@ export function PropertyPhotosField({
         onDrop={onDrop}
       >
         {count > 0 && (
-          <ul className="mb-2.5 grid grid-cols-5 gap-2" aria-label={t.status(count)}>
+          <ul className="mb-2.5 grid grid-cols-5 gap-2" aria-label={t.status(count, max)}>
             {photos.photos.map((p, n) => (
               <li key={p.preview} className="relative aspect-square overflow-hidden rounded-md bg-black/10">
                 <img src={p.preview} alt={`${t.label} ${n + 1}`} className="h-full w-full object-cover" />
@@ -143,7 +144,7 @@ export function PropertyPhotosField({
             </button>
           )}
           <p id={hintId} className={`flex-1 min-w-[12rem] font-sans text-xs leading-relaxed ${hintCls}`}>
-            {count > 0 ? t.status(count) : required ? t.hintRequired : t.hint}
+            {count > 0 ? t.status(count, max) : required ? t.hintRequired(max) : t.hint(max)}
           </p>
         </div>
         <input

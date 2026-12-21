@@ -20,7 +20,7 @@ const ORIGIN = "https://homesprofessional.com";
 const COPY = {
   en: {
     title: "Global Real Estate Agent Cooperation Registry · Miami Global Desk",
-    description: "Request a free private property or portfolio review. No public listing or commitment.",
+    description: "Register a property free and offer a commission to the South Florida agent who brings the buyer. No call, payment or listing agreement.",
     toggle: "Español",
     whyEyebrow: "Why Florida Agents",
     whyH2: "Miami and South Florida REALTORS®, the world's largest local REALTOR® association.",
@@ -31,7 +31,7 @@ const COPY = {
       { v: fig("globalWebsites"), l: `Global portals in ${fig("languages")} languages, for eligible listings` },
     ],
     whyBody:
-      "For eligible campaigns, reach depends on property approval and distribution rules. Private requests are not promoted.",
+      "Registered properties are shared privately with Florida agents who represent buyers. Miami MLS placement is the separate paid plan, and its reach depends on property approval and MLS rules.",
     sources:
       "Sources: Miami and South Florida REALTORS® merger announcement (April 2026) for the 93,000 members figure; MIAMI REALTORS® Global Council for 437+ international agreements; MIAMI REALTORS® for the 11 MLS data exchanges; MIAMI REALTORS® International Referral Network for 200+ global portals in 19 languages. Syndication applies to eligible MLS listings only.",
     faqEyebrow: "Common Questions",
@@ -43,12 +43,14 @@ const COPY = {
     disclaimer:
       "Registration does not create a listing agreement or guarantee MLS placement, exposure or a sale. Compensation between brokerages is negotiable and confirmed in writing per transaction. HomesProfessional.com does not imply licensure in any jurisdiction other than the State of Florida.",
     breadcrumb: "Agent Cooperation Registry",
+    compliance: "Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.",
+    backToRegister: "Back to the free registration",
   },
   es: {
     title: "Registro Global de Cooperación entre Agentes Inmobiliarios · Miami Global Desk",
-    description: "Solicite una revisión privada y gratuita de un inmueble o una cartera. Sin publicación ni compromiso.",
+    description: "Registre su inmueble gratis y ofrezca una comisión al agente del sur de Florida que aporte el comprador. Sin llamada, pago ni contrato de encargo.",
     toggle: "English",
-    whyEyebrow: "Por Qué Agentes de Florida",
+    whyEyebrow: "Por qué agentes de Florida",
     whyH2: "Miami and South Florida REALTORS®, la mayor asociación local de REALTORS® del mundo.",
     stats: [
       { v: fig("members").replace(",", "."), l: "Miembros de Miami and South Florida REALTORS®" },
@@ -57,32 +59,36 @@ const COPY = {
       { v: fig("globalWebsites"), l: `Portales internacionales en ${fig("languages")} idiomas, para listados elegibles` },
     ],
     whyBody:
-      "En campañas aptas, la difusión depende de la aprobación de cada inmueble y de las normas aplicables. Las solicitudes privadas no se promocionan.",
+      "Los inmuebles registrados se comparten de forma privada con agentes de Florida que representan compradores. El alta en el MLS de Miami es el plan de pago aparte, y su difusión depende de la aprobación del inmueble y de las normas del MLS.",
     sources:
       "Fuentes: anuncio de fusión de Miami and South Florida REALTORS® (abril de 2026) para la cifra de 93.000 miembros; MIAMI REALTORS® Global Council para los más de 437 acuerdos internacionales; MIAMI REALTORS® para los 11 intercambios de datos MLS; MIAMI REALTORS® International Referral Network para los más de 200 portales internacionales en 19 idiomas. La sindicación se aplica solo a listados MLS elegibles.",
-    faqEyebrow: "Preguntas Frecuentes",
+    faqEyebrow: "Preguntas frecuentes",
     faqH2: "Lo que preguntan primero quienes se registran.",
-    aboutEyebrow: "Quién Dirige el Desk",
+    aboutEyebrow: "Quién dirige el Desk",
     about: [
-      "Carlos Uzcategui, CLHMS · Florida licensed real estate sales associate desde 2001 · Bilingüe español e inglés",
+      "Carlos Uzcategui, CLHMS · Asociado de ventas inmobiliarias con licencia en Florida desde 2001 · Bilingüe español e inglés",
     ],
     disclaimer:
       "El registro no crea un contrato de encargo ni garantiza el alta en el MLS, la exposición ni la venta. La remuneración entre agencias es negociable y se confirma por escrito en cada operación. HomesProfessional.com no implica habilitación profesional en ninguna jurisdicción distinta del Estado de Florida.",
     breadcrumb: "Registro de Cooperación entre Agentes",
+    compliance: "Carlos Uzcategui, REALTOR® · Asociado de ventas inmobiliarias con licencia en Florida SL705771 · United Realty Group · Equal Housing Opportunity.",
+    backToRegister: "Volver al registro gratuito",
   },
 } as const;
 
 const FAQS: Record<Lang, { q: string; a: string }[]> = {
   en: [
-    { q: "Does registering put my property on the MLS?", a: "No. Miami MLS placement requires eligibility and approval under a separate campaign or mandate." },
-    { q: "Do I need written cooperation terms?", a: "No. Request a private review first. Only use professional registration when you have authority to record terms. Brokerages confirm agreements in writing before an introduction." },
-    { q: "Is my property published?", a: "No. Carlos checks your authority and compares the property with private agent requests. Your local team retains the client relationship and handles visits." },
+    { q: "What does registering cost?", a: "Nothing. Registration is free, with no call, payment or listing agreement. You state the commission you offer to the Florida agent who brings the buyer." },
+    { q: "Buyer agent commission or referral fee?", a: "Either. Choose the one you offer on the form. It is paid broker to broker at completion, only to a licensed brokerage, and confirmed in writing for the property before any buyer is introduced." },
+    { q: "Does registering put my property on the MLS?", a: "No. Miami MLS placement through United Realty Group is the separate paid plan, for a minimum of three properties, and requires eligibility and approval. You can ask for it on the form." },
+    { q: "Is my property published?", a: "No. Carlos shares registered properties privately with Florida agents who represent buyers. Your local team keeps the client relationship and handles visits and negotiation." },
     { q: "Can I withdraw?", a: "Yes, at any time, by writing to contact@carlosre.com." },
   ],
   es: [
-    { q: "¿Registrarme incluye el inmueble en el MLS?", a: "No. El alta en el MLS de Miami requiere una campaña o un mandato aparte y está sujeta a requisitos y aprobación." },
-    { q: "¿Necesito condiciones de colaboración por escrito?", a: "No. Primero puede solicitar una revisión privada. Use el registro profesional solo con autorización para declarar las condiciones. Las agencias confirman el acuerdo por escrito antes de la presentación." },
-    { q: "¿Se publica mi inmueble?", a: "No. Carlos revisa la autorización y compara el inmueble con las búsquedas privadas de agentes. Su equipo local conserva la relación con el cliente y gestiona las visitas." },
+    { q: "¿Cuánto cuesta registrarse?", a: "Nada. El registro es gratuito, sin llamada, pago ni contrato de encargo. Usted indica la comisión que ofrece al agente de Florida que aporte el comprador." },
+    { q: "¿Comisión para el agente del comprador u honorario de referido?", a: "Cualquiera de los dos. Elija en el formulario la que ofrece. Se paga entre agencias al cierre, solo a una agencia con licencia, y se confirma por escrito para el inmueble antes de presentar a cualquier comprador." },
+    { q: "¿Registrarme incluye el inmueble en el MLS?", a: "No. El alta en el MLS de Miami a través de United Realty Group es el plan de pago aparte, para un mínimo de tres inmuebles, y está sujeta a requisitos y aprobación. Puede solicitarlo en el formulario." },
+    { q: "¿Se publica mi inmueble?", a: "No. Carlos comparte los inmuebles registrados de forma privada con agentes de Florida que representan compradores. Su equipo local conserva la relación con el cliente y gestiona visitas y negociación." },
     { q: "¿Puedo retirarlo?", a: "Sí, en cualquier momento, escribiendo a contact@carlosre.com." },
   ],
 };
@@ -95,8 +101,9 @@ export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }
     window.addEventListener("hashchange",sync);
     return () => window.removeEventListener("hashchange",sync);
   }, []);
-  const professional = hash === "#professional-terms";
-  const intent = hash === "#campaign-review" ? "campaign" : hash === "#exclusive-strategy" ? "exclusive" : "property";
+  // The free registration is the front door. Only the paid campaign and the
+  // exclusive strategy keep their short request forms.
+  const intent = hash === "#campaign-review" ? "campaign" : hash === "#exclusive-strategy" ? "exclusive" : null;
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
   }, [hash]);
@@ -165,17 +172,15 @@ export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }
           <h1 className="sr-only">{t.title}</h1>
           <div id="register" className="scroll-mt-24">
             <div className="mx-auto max-w-[790px]">
-              {professional ? <div id="professional-terms" className="scroll-mt-24">
-                <a className="mb-5 inline-block text-gold underline" href="#register">{lang==="es" ? "Sin condiciones escritas · Solicitar revisión privada" : "No written terms? Request a private review"}</a>
-                <CooperationRegisterForm lang={lang}/>
-              </div> : <div key={intent} id={intent==="campaign" ? "campaign-review" : intent==="exclusive" ? "exclusive-strategy" : "private-review"} className="scroll-mt-24">
+              {intent ? <div key={intent} id={intent==="campaign" ? "campaign-review" : "exclusive-strategy"} className="scroll-mt-24">
                 <PrivateMatchForm lang={lang} intent={intent}/>
-                {intent==="property" ? <a href="#professional-terms" className="mt-4 block py-3 text-gold underline underline-offset-4">
-                  {lang==="es" ? "¿Ya tiene condiciones escritas autorizadas? Abrir registro profesional" : "Already have authorized written terms? Open professional registration"}
-                </a> : <a className="mt-4 block py-3 text-gold underline" href="#register">{lang==="es"?"Volver a la revisión privada gratuita":"Return to free private review"}</a>}
+                <a className="mt-4 block py-3 text-gold underline" href="#register">{t.backToRegister}</a>
+              </div> : <div id="professional-terms" className="scroll-mt-24">
+                <span id="private-review" className="block" aria-hidden="true" />
+                <CooperationRegisterForm lang={lang}/>
               </div>}
               <p className="mt-4 text-sm text-white/85">Carlos Uzcategui · {lang==="es" ? "Licencia en Florida desde 2001" : "Licensed in Florida since 2001"}</p>
-              <p className="mt-2 text-sm text-white/85">Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.</p>
+              <p className="mt-2 text-sm text-white/85">{t.compliance}</p>
             </div>
           </div>
         </section>
@@ -229,7 +234,7 @@ export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }
             </p>
             <div className="mt-6 flex items-start gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-primary/70">
               <BadgeCheck size={14} className="mt-0.5 flex-shrink-0 text-gold" />
-              <span>Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.</span>
+              <span>{t.compliance}</span>
             </div>
             <p className="mt-3 font-sans text-xs leading-relaxed text-ink-primary/55">{t.disclaimer}</p>
           </div>

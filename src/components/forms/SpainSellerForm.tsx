@@ -31,7 +31,7 @@ const encodeForm = (data: Record<string, string>) => new URLSearchParams(data).t
 
 const COPY = {
   es: {
-    eyebrow: "Consulta confidencial · Miami Global Listing Desk",
+    eyebrow: "Consulta confidencial · Miami Global Desk",
     badge: "Privada · Sin compromiso",
     title: "¿Su propiedad puede interesar a un comprador de Miami?",
     intro:
@@ -70,7 +70,7 @@ const COPY = {
     trust: "Carlos Uzcategui, REALTOR® · Licencia de Florida SL705771 · United Realty Group · Su representación local en España se preserva",
   },
   en: {
-    eyebrow: "Confidential enquiry · Miami Global Listing Desk",
+    eyebrow: "Confidential enquiry · Miami Global Desk",
     badge: "Private · No commitment",
     title: "Could your property interest a Miami buyer?",
     intro:

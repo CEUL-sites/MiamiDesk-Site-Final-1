@@ -107,7 +107,7 @@ export interface PhotoFields {
   photoCount: string;
 }
 
-export function usePropertyPhotos() {
+export function usePropertyPhotos(max: number = MAX_PHOTOS) {
   const [batch, setBatch] = useState(newPhotoBatch);
   const [photos, setPhotos] = useState<LeadPhoto[]>([]);
   const pending = useRef(new Map<number, Promise<boolean>>());
@@ -118,7 +118,7 @@ export function usePropertyPhotos() {
   useEffect(() => () => { photosRef.current.forEach((p) => URL.revokeObjectURL(p.preview)); }, []);
 
   const add = useCallback((files: File[]) => {
-    const room = Math.min(MAX_PHOTOS - photosRef.current.length, MAX_SLOTS + 1 - nextSlot.current);
+    const room = Math.min(max - photosRef.current.length, MAX_SLOTS + 1 - nextSlot.current);
     const images = files.filter((f) => !f.type || f.type.startsWith("image/") || /\.(heic|heif)$/i.test(f.name));
     const picked = images.slice(0, Math.max(0, room)).map((file) => ({ file, index: nextSlot.current++ }));
     if (picked.length === 0) return { added: 0, skipped: files.length };
@@ -139,7 +139,7 @@ export function usePropertyPhotos() {
       pending.current.set(index, job);
     });
     return { added: picked.length, skipped: files.length - picked.length };
-  }, [batch]);
+  }, [batch, max]);
 
   const remove = useCallback((index: number) => {
     const photo = photosRef.current.find((p) => p.index === index);
@@ -184,7 +184,7 @@ export function usePropertyPhotos() {
   }, []);
 
   const uploading = photos.some((p) => p.status === "uploading");
-  return { batch, photos, add, remove, finalize, reset, uploading };
+  return { batch, photos, add, remove, finalize, reset, uploading, max };
 }
 
 export type PropertyPhotos = ReturnType<typeof usePropertyPhotos>;

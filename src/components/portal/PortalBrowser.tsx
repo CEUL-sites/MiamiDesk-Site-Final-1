@@ -101,7 +101,7 @@ export function PortalBrowser({lang, onReview}: {lang: PortalLang; onReview: (st
               choose(next);
               document.getElementById("portal-tab-"+next)?.focus();
             }}>
-            {item==="referrals" ? t("Agent Pro · Referrals","Agent Pro · Referidos") : item === "submit" ? t("Property review","Revisar inmueble") : t("Buyer brief","Solicitud de búsqueda")}
+            {item==="referrals" ? t("Agent Pro · Referrals","Agent Pro · Referidos") : item === "submit" ? t("Register a property","Registrar inmueble") : t("Buyer brief","Solicitud de búsqueda")}
           </button>)}
       </div>
       <div role="tabpanel" id="portal-panel" aria-labelledby={"portal-tab-"+mode}>
@@ -109,7 +109,7 @@ export function PortalBrowser({lang, onReview}: {lang: PortalLang; onReview: (st
         {mode==="referrals" && <AgentPro lang={lang}/>}
         <div hidden={mode!=="submit"}>
           <a href={(es?"/es/registro-cooperacion":"/global-desk/cooperation-register")+"#register"} className="inline-flex items-center gap-2 bg-gold px-6 py-4 font-semibold text-navy-deep">
-            {t("Request a free private review","Solicitar revisión privada gratuita")} <ArrowRight size={16}/>
+            {t("Register a property free","Registrar un inmueble gratis")} <ArrowRight size={16}/>
           </a>
           <details className="mt-6">
           <summary className="cursor-pointer py-3">{t("Already preparing a full listing file with photos?", "¿Ya prepara un expediente completo con fotos?")}</summary>

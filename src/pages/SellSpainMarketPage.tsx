@@ -95,7 +95,7 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
             {
               "@type": "ListItem",
               position: 2,
-              name: "Miami Global Listing Desk",
+              name: "Miami Global Desk",
               item: "https://homesprofessional.com/global-desk",
             },
             { "@type": "ListItem", position: 3, name: market.name, item: pageUrl },
@@ -307,7 +307,7 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
           <div className="mx-auto max-w-5xl px-6">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-4">Más recursos</p>
             <a href="/global-desk" className="inline-flex items-center gap-1.5 font-serif text-lg text-navy-deep hover:text-gold">
-              Miami Global Listing Desk — el marco completo
+              Miami Global Desk — el marco completo
               <ChevronRight size={16} />
             </a>
             {otherMarkets.length > 0 && (
@@ -332,7 +332,7 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
             <p className="font-sans text-xs text-ink-primary/70">
               <a href="/" className="hover:text-gold">Home</a>
               {" · "}
-              <a href="/global-desk" className="hover:text-gold">Miami Global Listing Desk</a>
+              <a href="/global-desk" className="hover:text-gold">Miami Global Desk</a>
               {" · "}
               {market.name}
             </p>

@@ -10,33 +10,33 @@ type Lang = "en" | "es";
 export const COOPERATION_REGISTER_PATH = { en: "/global-desk/cooperation-register", es: "/es/registro-cooperacion" } as const;
 
 export function CooperationRoutes({lang,registerHref,compact = false}: {lang:Lang; registerHref?:string; compact?:boolean}) {
-  const [selected, setSelected] = useState(1);
+  const [selected, setSelected] = useState(0);
   const t = (en:string,es:string) => lang === "es" ? es : en;
   const offers = [
     {
-      Icon: BookOpenCheck, title:t("Free private review","Revisión privada gratuita"),
-      body:t("Start with a private review of one property or a portfolio. Formal registration is separate. No call, payment or listing agreement required. No public page or promotion.","Empezamos con la revisión privada de un inmueble o una cartera. El registro formal es independiente. Sin llamada, pago ni encargo de venta. No incluye página pública ni promoción."),
-      label:t("Request a free private review","Solicitar revisión privada gratuita"),
+      Icon: BookOpenCheck, title:t("Free registration","Registro gratuito"),
+      body:t("Register your property and the commission you offer to the Florida agent who brings the buyer: a buyer agent commission or a referral fee. No call, payment or listing agreement. No public page or promotion: you are ready to cooperate with South Florida agents.","Registre su inmueble y la comisión que ofrece al agente de Florida que aporte el comprador: comisión para el agente del comprador u honorario de referido. Sin llamada, pago ni contrato de encargo. Sin página pública ni promoción: queda listo para colaborar con agentes del sur de Florida."),
+      label:t("Register a property free","Registrar un inmueble gratis"),
       href:registerHref ?? COOPERATION_REGISTER_PATH[lang]+"#register"
     },
     {
-      Icon: Megaphone,title:t("Paid 90-day campaign","Campaña de pago de 90 días"),
-      body:t("For eligible portfolios of at least three properties. We build bilingual pages, contact South Florida agents and route inquiries. Miami MLS placement requires approval.","Para carteras de al menos tres inmuebles que cumplan los requisitos. Creamos páginas bilingües, contactamos con agentes del sur de Florida y canalizamos consultas. El alta en el MLS de Miami requiere aprobación."),
-      label:t("Request a campaign review","Solicitar revisión de campaña"),
+      Icon: Megaphone,title:t("Paid Miami MLS plan","Plan de pago en el MLS de Miami"),
+      body:t("An optional step after registering, for at least three properties over 90 days. Miami MLS placement through United Realty Group where the property is eligible, putting it in the working network of the association's 93,000 members, plus a bilingual page for each property and follow-up with South Florida agents. Miami MLS placement requires approval. Pricing comes with your registration confirmation.","Un paso opcional después del registro, para al menos tres inmuebles durante 90 días. Alta en el MLS de Miami a través de United Realty Group cuando el inmueble cumple los requisitos, dentro de la red de trabajo de los 93.000 miembros de la asociación, con una página bilingüe por inmueble y seguimiento con agentes del sur de Florida. El alta en el MLS de Miami requiere aprobación. Las condiciones llegan con la confirmación del registro."),
+      label:t("Ask about the MLS plan","Consultar el plan MLS"),
       href:COOPERATION_REGISTER_PATH[lang]+"#campaign-review"
     },
     {
       Icon:FileSignature,title:t("Exclusive representation","Representación en exclusiva"),
-      body:t("Owners can discuss a separate mandate with Carlos and a local agency. Minimum six months, or twelve for rural estates, farms and ranches. Terms agreed in writing.","Los propietarios pueden negociar un encargo aparte con Carlos y una agencia local. Mínimo seis meses, o doce para fincas rústicas, granjas y ranchos. Condiciones por escrito."),
+      body:t("No upfront payment. An exclusive right to sell for a minimum of six months, or twelve for rural estates, farms and ranches. Florida owners sign directly with Carlos. Outside the U.S., Carlos works the exclusive with an affiliated local agency and the commission is shared. Terms agreed in writing.","Sin pago inicial. Exclusiva de venta con un mínimo de seis meses, o doce para fincas rústicas, granjas y ranchos. En Florida, el propietario firma directamente con Carlos. Fuera de EE. UU., Carlos trabaja la exclusiva con una agencia local colaboradora y la comisión se comparte. Condiciones por escrito."),
       label:t("Request an exclusive strategy review","Solicitar estrategia en exclusiva"),
       href:COOPERATION_REGISTER_PATH[lang]+"#exclusive-strategy"
     }
   ];
-  const order = [1,0,2];
+  const order = [0,1,2];
   if (compact) {
     const offer = offers[selected];
-    const tags = [t("Private", "Privado"), t("Non-exclusive", "No exclusiva"), t("Separate mandate", "Encargo aparte")];
-    const shortTitles = [t("Free private review", "Revisión privada gratis"), t("90-day campaign", "Campaña de 90 días"), t("Exclusive", "Exclusiva")];
+    const tags = [t("Free", "Gratis"), t("Optional · paid", "Opcional · de pago"), t("No upfront payment", "Sin pago inicial")];
+    const shortTitles = [t("Free registration", "Registro gratuito"), t("Miami MLS plan", "Plan MLS de Miami"), t("Exclusive", "Exclusiva")];
     return <section id="routes" lang={lang} data-sticky-cta-guard className="global-desk-choice scroll-mt-24 bg-ivory px-5 py-12 md:px-8 md:py-16" aria-labelledby="global-desk-choice-heading">
       <div className="mx-auto max-w-6xl">
         <div className="global-desk-choice-head">
@@ -44,10 +44,10 @@ export function CooperationRoutes({lang,registerHref,compact = false}: {lang:Lan
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-gold-ink">{t("Three ways to work together", "Tres formas de colaborar")}</p>
             <h2 id="global-desk-choice-heading" className="mt-3 font-serif text-4xl leading-tight text-navy-deep md:text-5xl">{t("Choose your level of support.", "Elija el alcance que necesita.")}</h2>
           </div>
-          <p>{t("Request a campaign review directly or start with a free private review.", "Solicite la revisión de campaña directamente o empiece con la revisión privada gratuita.")}</p>
+          <p>{t("Start by registering your property free. The paid MLS plan and the exclusive are optional.", "Empiece registrando su inmueble gratis. El plan MLS de pago y la exclusiva son opcionales.")}</p>
         </div>
         <div className="global-desk-choice-buttons" role="group" aria-label={t("Compare the three options", "Compare las tres opciones")}>
-          {order.map(i => { const {Icon} = offers[i]; return <button key={i} type="button" aria-pressed={selected === i} aria-controls="global-desk-choice-detail" onClick={() => {setSelected(i); pushEvent("global_desk_option",{option:["private","campaign","exclusive"][i],language:lang});}}>
+          {order.map(i => { const {Icon} = offers[i]; return <button key={i} type="button" aria-pressed={selected === i} aria-controls="global-desk-choice-detail" onClick={() => {setSelected(i); pushEvent("global_desk_option",{option:["register","campaign","exclusive"][i],language:lang});}}>
             <span className="global-desk-choice-tag"><Icon size={16} aria-hidden="true"/>{tags[i]}</span>
             <span className="global-desk-choice-title">{shortTitles[i]}</span>
           </button>})}

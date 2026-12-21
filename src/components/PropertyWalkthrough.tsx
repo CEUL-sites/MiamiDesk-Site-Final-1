@@ -25,10 +25,10 @@ export function PropertyWalkthrough({lang, chooseLanguage}: {lang: Lang; chooseL
       </div>
       <div className="global-desk-editorial-copy">
         <h1 id="global-hero-heading">{t("International property.", "Propiedad internacional.")} <em>{t("Miami agent connections.", "Conexiones con agentes de Miami.")}</em></h1>
-        <p className="advisory-summary">{t("Connect your international property with South Florida agents. Start with a free private review, request a paid campaign for three or more eligible properties, or explore exclusive representation. Miami MLS placement requires approval.", "Acerque sus inmuebles internacionales a los agentes del sur de Florida. Empiece con una revisión privada gratuita, solicite una campaña de pago para tres o más inmuebles que cumplan los requisitos o valore la representación en exclusiva. El alta en el MLS de Miami requiere aprobación.")}</p>
+        <p className="advisory-summary">{t("Register your international property free and offer a commission to the South Florida agent who brings the buyer. The paid Miami MLS plan, for three or more eligible properties, and exclusive representation are optional. Miami MLS placement requires approval.", "Registre gratis su inmueble internacional y ofrezca una comisión al agente del sur de Florida que aporte el comprador. El plan de pago en el MLS de Miami, para tres o más inmuebles que cumplan los requisitos, y la representación en exclusiva son opcionales. El alta en el MLS de Miami requiere aprobación.")}</p>
         <div className="advisory-actions">
-          <a className="advisory-primary" href={COOPERATION_REGISTER_PATH[lang]+"#campaign-review"} onClick={() => track("campaign_review")}>{t("Request a Miami MLS campaign review","Evaluar campaña en el MLS de Miami")} <ArrowRight size={18} aria-hidden="true"/></a>
-          <a className="global-desk-agent-link" href={COOPERATION_REGISTER_PATH[lang]+"#register"} onClick={() => track("cooperation_register")}>{t("Request a free private review","Solicitar revisión privada gratuita")}</a>
+          <a className="advisory-primary" href={COOPERATION_REGISTER_PATH[lang]+"#register"} onClick={() => track("cooperation_register")}>{t("Register a property free","Registrar un inmueble gratis")} <ArrowRight size={18} aria-hidden="true"/></a>
+          <a className="global-desk-agent-link" href={COOPERATION_REGISTER_PATH[lang]+"#campaign-review"} onClick={() => track("campaign_review")}>{t("Ask about the paid Miami MLS plan","Consultar el plan de pago en el MLS de Miami")}</a>
         </div>
         <a className="advisory-secondary buyer-brief-link" href={PORTAL_AGENT_HASH} onClick={() => track("international_portal")}>{t("Florida agents · Send a buyer brief","Agentes de Florida · Enviar una solicitud de búsqueda")}</a>
         <a className="advisory-secondary" href="#routes" onClick={() => track("compare_options")}>{t("Compare the three options","Comparar las tres opciones")}</a>
@@ -46,7 +46,7 @@ export function PropertyWalkthroughExample({lang}: {lang: Lang}) {
         <div>
           <p className="walk-example-kicker">{t("Fictional example · Not for sale","Ejemplo ficticio · No está en venta")}</p>
           <h2 id="global-desk-example-heading">{t("From property brief to buyer inquiry.","De la ficha a la consulta del comprador.")}</h2>
-          <p>{t("The public-facing presentation and inquiry follow-up illustrate the paid campaign, not the free private review.", "La ficha para el comprador y el seguimiento ilustran la campaña de pago, no la revisión privada gratuita.")}</p>
+          <p>{t("The public-facing presentation and inquiry follow-up illustrate the paid Miami MLS plan, not the free registration.", "La ficha para el comprador y el seguimiento ilustran el plan de pago en el MLS de Miami, no el registro gratuito.")}</p>
         </div>
         <figure>
           <img src="/images/hero/home.webp" loading="lazy" decoding="async" width="1280" height="720" alt={t("Illustration of a two-storey villa with a pool at dusk","Ilustración de una villa de dos plantas con piscina al atardecer")}/>
@@ -54,14 +54,14 @@ export function PropertyWalkthroughExample({lang}: {lang: Lang}) {
         </figure>
       </div>
       <nav aria-label={t("Property example","Ejemplo de inmueble")}>
-        {["submission","presentation","inquiry"].map((id,i)=><a key={id} href={"#"+id}><b>0{i+1}</b>{[t("Private review","Revisión privada"),t("Presentation","Ficha"),t("Inquiry","Consulta")][i]}</a>)}
+        {["submission","presentation","inquiry"].map((id,i)=><a key={id} href={"#"+id}><b>0{i+1}</b>{[t("Free registration","Registro gratuito"),t("Presentation","Ficha"),t("Inquiry","Consulta")][i]}</a>)}
       </nav>
       <div className="walk-story">
         <article id="submission">
-          <small><LockKeyhole/>01 · {t("Free · Private","Gratis · Privado")}</small>
+          <small><LockKeyhole/>01 · {t("Free registration","Registro gratuito")}</small>
           <h2>{t("What you submit","Lo que nos envía")}</h2>
           <div className="walk-file"><img src="/images/hero/home.webp" alt="" loading="lazy" decoding="async"/><div><strong>Villa Oliva</strong><br/>Marbella, Málaga<br/>{t("€1,850,000 · 3,444 sq ft", "1.850.000 € · 320 m²")}<br/>{t("4 beds · 3 baths", "4 dormitorios · 3 baños")}</div></div>
-          <p>{t("Your agency sends the location, property type and price. Carlos checks your authority. No public page, MLS listing or outreach is included.","Su agencia envía la ubicación, el tipo de inmueble y el precio. Carlos verifica la autorización. La revisión no incluye página pública, alta en el MLS ni promoción.")}</p>
+          <p>{t("Your agency registers the link, location, price, a few photos and the commission offered to the Florida agent who brings the buyer. Carlos checks your authority. No public page or MLS listing is included.","Su agencia registra el enlace, la ubicación, el precio, unas fotos y la comisión que ofrece al agente de Florida que aporte el comprador. Carlos verifica la autorización. No incluye página pública ni alta en el MLS.")}</p>
         </article>
         <article id="presentation">
           <small><Files/>02 · {t("Paid campaign","Campaña de pago")}</small>

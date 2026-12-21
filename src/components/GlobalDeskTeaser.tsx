@@ -13,7 +13,7 @@ export function GlobalDeskTeaser() {
             Global Desk
           </p>
           <h2 className="mt-3 font-serif text-2xl leading-snug text-white md:mt-4 md:text-3xl">
-            Miami Global Listing Desk — buyer-agent activation for prime property
+            Miami Global Desk — buyer-agent activation for prime property
           </h2>
           <p className="mt-3 font-sans text-base leading-relaxed text-white/65 md:mt-4">
             For developers and agencies: prepare selected Spanish and international prime inventory for South Florida buyer-agent discovery through a professional brokerage framework.
