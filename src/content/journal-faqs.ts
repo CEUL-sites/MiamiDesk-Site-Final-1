@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'vender-vivienda-lujo-madrid-compradores-miami-eeuu-2027': [
+    {
+      q: '¿Cómo está el precio de la vivienda en Madrid y la demanda extranjera entrando en 2027?',
+      a: 'Según la Estadística Registral Inmobiliaria del Colegio de Registradores para el tercer trimestre (3T 2026), Madrid capital alcanzó 5.597 €/m² y la Comunidad de Madrid lideró España con 4.565 €/m² frente a 2.512 €/m² de media nacional, mientras la demanda extranjera marcó un récord histórico del 16,05% nacional. Tras la supresión de la Golden Visa inmobiliaria mediante la Ley Orgánica 1/2025, los compradores de Estados Unidos continúan adquiriendo en Salamanca, Chamberí y La Moraleja mediante NIE y recursos propios.',
+    },
+    {
+      q: '¿Cómo afectan el ITP del 6%, el Patrimonio y el ITSGF al comprador estadounidense en Madrid?',
+      a: 'En segunda mano en la Comunidad de Madrid se aplica el 6% general de ITP (frente al 10% IVA más 0.75% AJD en obra nueva), calculado sobre el mayor valor entre escritura y valor de referencia del Catastro. Madrid mantiene una bonificación del 100% en el Impuesto sobre el Patrimonio autonómico, pero superar €2,000,000 en bienes brutos exige presentar el Modelo 714 y el ITSGF estatal grava patrimonios netos desde €3,000,000 (€3,700,000 efectivos con el mínimo exento de €700,000).',
+    },
+    {
+      q: '¿Qué cambia el Plan RESIDE y el Decreto 27/2026 al vender un piso en Salamanca o Chamberí?',
+      a: 'En el perímetro del Centro Histórico (APE 00.01, que incluye Centro, casi todo Chamberí y zonas de Salamanca y Retiro), el Plan RESIDE prohíbe nuevas viviendas de uso turístico dispersas en edificios residenciales. Fuera de ese perímetro exige acceso independiente en planta baja o primera, certificado CIVUT conforme al Decreto 27/2026 y aprobación de 3/5 de la comunidad de propietarios bajo la Ley Orgánica 1/2025, con multas desde 30.001 € por incumplimiento.',
+    },
+    {
+      q: '¿Qué impuestos y trámites aplican si el propietario vendedor reside en Estados Unidos?',
+      a: 'El comprador retiene el 3% del precio de venta (Modelo 211 en el plazo de un mes) a cuenta del 19% sobre la ganancia patrimonial neta del no residente (art. 25.1.f LIRNR, Modelo 210 en cuatro meses), además de la Plusvalía municipal dentro de los 30 días hábiles siguientes en Madrid. Si el propietario no viaja a notaría, puede otorgar poder ante Notary Public en EE. UU. con Apostilla de La Haya y traducción jurada, sin ceder la agencia española su mandato ni el cierre local al cooperar con el Miami Global Desk.',
+    },
+  ],
   'sell-house-as-is-needing-repairs-north-miami-2026': [
     {
       q: 'Can I sell my house as-is in North Miami, FL?',
