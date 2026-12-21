@@ -390,7 +390,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'broward-county-real-estate-market-2026-2027-guide': [
     {
       q: 'What are Broward County median home and condo prices entering 2027?',
-      a: 'In MIAMI REALTORS® October 2026 county reports, Broward County single-family homes posted a $610,000 median sale price (-0.2% year-over-year) with 4.4 months of supply and 41 median days to contract, while condominiums and townhouses posted a $240,300 median (-7.2% YoY) across 10.6 months of supply, 65 median days, and a 52.7% all-cash share. In the Q3 2026 quarterly summary, Broward single-family homes posted a $645,000 median (+3.4% YoY) at 4.2 months of supply.',
+      a: 'In MIAMI REALTORS® November 2026 county reports, Broward County single-family homes posted a $650,000 median sale price (+8.3% year-over-year) with 4.4 months of supply and 40 median days to contract, while condominiums and townhouses posted a $257,000 median (-2.0% YoY) across 10.9 months of supply, 66 median days, and a 52.7% all-cash share. In the Q3 2026 quarterly summary, Broward single-family homes posted a $645,000 median (+3.4% YoY) at 4.2 months of supply.',
     },
     {
       q: 'How did Broward County perform in the FHFA Q3 2026 House Price Index?',
@@ -408,7 +408,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'miami-dade-county-real-estate-market-2026-2027-guide': [
     {
       q: 'What are Miami-Dade County median home and condo prices entering 2027?',
-      a: 'In MIAMI REALTORS® October 2026 county reports, Miami-Dade County single-family homes posted a $706,000 median sale price (+3.5% year-over-year) with 5.4 months of supply and 42 median days to contract, while condominiums and townhouses posted a $397,500 median (-0.6% YoY) across 12.7 months of supply and 70 median days to contract.',
+      a: 'In MIAMI REALTORS® November 2026 county reports, Miami-Dade County single-family homes posted a $700,000 median sale price (+4.3% year-over-year) with 5.5 months of supply and 43 median days to contract, while condominiums and townhouses posted a $397,490 median (+0.6% YoY) across 13.1 months of supply and 69 median days to contract.',
     },
     {
       q: 'How did Miami-Dade perform in the FHFA Q3 2026 House Price Index?',
@@ -426,7 +426,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'south-florida-spain-cross-border-real-estate-2027-guide': [
     {
       q: 'How much of South Florida real estate closes all-cash entering 2027?',
-      a: 'In MIAMI REALTORS® October 2026 county reports, all-cash buyers accounted for 37.9% of Miami-Dade closings, 38.8% in Broward, and 51.7% in Palm Beach. Across international residential transactions in South Florida, MIAMI REALTORS® International Report benchmarks show 51% close all-cash and 51% target condominiums.',
+      a: 'In MIAMI REALTORS® November 2026 county reports, all-cash buyers accounted for 37.3% of Miami-Dade closings, 40.2% in Broward, and 53.8% in Palm Beach. Across international residential transactions in South Florida, MIAMI REALTORS® International Report benchmarks show 51% close all-cash and 51% target condominiums.',
     },
     {
       q: 'How do FIRPTA and Florida Amendment 3 affect non-resident owners in 2027?',
@@ -444,11 +444,11 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'palm-beach-county-real-estate-market-2026-2027-guide': [
     {
       q: 'Is Palm Beach County a buyer\'s or seller\'s market in 2026?',
-      a: 'It depends on the property type. In October 2026, Palm Beach County single-family homes had 3.9 months of supply and a median 37 days to contract, which favors sellers, while condos and townhouses had 7.1 months of supply, which gives buyers more choice. Source: Florida REALTORS® October 2026 Palm Beach County reports.',
+      a: 'It depends on the property type. In November 2026, Palm Beach County single-family homes had 4.9 months of supply and a median 35 days to contract, which favors sellers, while condos and townhouses had 9.1 months of supply, which gives buyers more choice. Source: MIAMI REALTORS® November 2026 Palm Beach County report.',
     },
     {
       q: 'What are Palm Beach County median home and condo prices entering 2027?',
-      a: 'In Florida REALTORS® October 2026 county reports, Palm Beach County single-family homes posted a $682,500 median sale price (+6.1% year-over-year) with 3.9 months of supply and 37 median days to contract, while condos and townhouses posted a $300,000 median (-4.8% YoY) with 7.1 months of supply.',
+      a: 'In MIAMI REALTORS® November 2026 county reports, Palm Beach County single-family homes posted a $673,000 median sale price (+11.2% year-over-year) with 4.9 months of supply and 35 median days to contract, while condos and townhouses posted a $302,000 median (-5.6% YoY) with 9.1 months of supply.',
     },
     {
       q: 'How do Boca Raton, Delray Beach, Jupiter, and West Palm Beach compare?',
@@ -456,7 +456,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'Why is Palm Beach County more insulated from 7%-plus mortgage rates than other markets?',
-      a: 'In October 2026, all-cash buyers accounted for 45.9% of Palm Beach County single-family closings and 59.7% of condo closings. Combined with the 2027 conforming loan limit increasing to $855,400 on January 1, 2027, high cash liquidity supports well-priced single-family homes and reserve-compliant condos.',
+      a: 'In November 2026, all-cash buyers accounted for 46.9% of Palm Beach County single-family closings and 63.6% of condo closings. Combined with the 2027 conforming loan limit increasing to $855,400 on January 1, 2027, high cash liquidity supports well-priced single-family homes and reserve-compliant condos.',
     },
     {
       q: 'What must Palm Beach County home and condo sellers prepare before listing in 2027?',
