@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
-import { CheckCircle2, Loader2, Send, Upload } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2, Send, Upload } from "lucide-react";
+import "./registry-portal.css";
 import { pushEvent, trackLead } from "../../lib/analytics";
 import { submitWithBackup } from "../../lib/leadNotify";
 import { usePropertyPhotos } from "../../lib/leadPhotos";
@@ -271,7 +272,44 @@ const L = {
   },
 } as const;
 
+
 type Copy = (typeof L)[Lang];
+
+// Portal chrome: step names, navigation and the live agent-card preview.
+const UI = {
+  en: {
+    steps: ["Your agency", "The property", "Commission"],
+    stepOf: (n: number) => `Step ${n} of 3`,
+    next: "Continue",
+    back: "Back",
+    previewKicker: "What Florida agents see",
+    previewNote: "Carlos presents the property to agents with matching buyers. Your contact stays private until the brokerages confirm terms in writing.",
+    previewPlaceholder: "Your property",
+    previewPhoto: "Your first photo appears here",
+    previewCity: "City, country",
+    previewPrice: "Asking price",
+    previewBy: "Registered by",
+    previewCommission: (pct: string, type: string) => pct ? `${pct}% ${type === "referral" ? "referral fee" : "to the buyer's agent"}` : "Your commission offer",
+    previewLink: "Full listing online",
+    types: { apartment: "Apartment", villa: "Villa", rural: "Rural estate", new_development: "New development", land: "Land", commercial: "Commercial", other: "Property" } as Record<string, string>,
+  },
+  es: {
+    steps: ["Su agencia", "El inmueble", "Comisión"],
+    stepOf: (n: number) => `Paso ${n} de 3`,
+    next: "Continuar",
+    back: "Atrás",
+    previewKicker: "Lo que verán los agentes de Florida",
+    previewNote: "Carlos presenta el inmueble a agentes con compradores que encajan. Su contacto se mantiene privado hasta que las agencias confirman las condiciones por escrito.",
+    previewPlaceholder: "Su inmueble",
+    previewPhoto: "Aquí aparece su primera foto",
+    previewCity: "Ciudad, país",
+    previewPrice: "Precio de venta",
+    previewBy: "Registrado por",
+    previewCommission: (pct: string, type: string) => pct ? `${pct}% ${type === "referral" ? "honorario de referido" : "al agente del comprador"}` : "Su oferta de comisión",
+    previewLink: "Anuncio completo en internet",
+    types: { apartment: "Piso", villa: "Villa", rural: "Finca rústica", new_development: "Obra nueva", land: "Terreno", commercial: "Comercial", other: "Inmueble" } as Record<string, string>,
+  },
+} as const;
 
 const FIELDS = [
   "name", "role", "company", "license", "email", "phone", "website", "preferredLanguage",
@@ -282,8 +320,22 @@ const FIELDS = [
 ] as const;
 type FieldKey = (typeof FIELDS)[number];
 
+const STEP_COUNT = 3;
+
+function formatPrice(raw: string, currency: string, lang: Lang): string {
+  const n = Number(raw.replace(/[^\d.]/g, ""));
+  if (!raw.trim() || !Number.isFinite(n) || n <= 0) return "";
+  if (currency === "Other") return n.toLocaleString(lang === "es" ? "es-ES" : "en-US");
+  try {
+    return new Intl.NumberFormat(lang === "es" ? "es-ES" : "en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(n);
+  } catch {
+    return `${n.toLocaleString()} ${currency}`;
+  }
+}
+
 export function CooperationRegisterForm({ lang }: { lang: Lang }) {
   const t: Copy = L[lang];
+  const ui = UI[lang];
   const [form, setForm] = useState<Record<FieldKey, string>>(() => {
     const init = Object.fromEntries(FIELDS.map((k) => [k, ""])) as Record<FieldKey, string>;
     init.preferredLanguage = lang;
@@ -301,14 +353,18 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
   const [privacyRead, setPrivacyRead] = useState(false);
   const [marketing, setMarketing] = useState(false);
   const [mlsPlan, setMlsPlan] = useState(false);
+  const [step, setStep] = useState(0);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [err, setErr] = useState("");
   const [photoErr, setPhotoErr] = useState("");
   const startFired = useRef(false);
   const renderedAt = useRef(Date.now());
+  const stepRefs = useRef<(HTMLFieldSetElement | null)[]>([]);
+  const topRef = useRef<HTMLDivElement>(null);
 
   const isOwner = form.role === "owner";
   const isExclusive = form.listingStatus === "exclusive";
+  const livePhotos = photos.photos.filter((p) => p.status !== "error");
 
   const set = (k: FieldKey) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
@@ -329,6 +385,47 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
     setStatus("error");
   };
 
+  /** First invalid control in a step, or the photo field when step 2 has no photo. */
+  const invalidIn = (i: number): HTMLElement | "photos" | null => {
+    const box = stepRefs.current[i];
+    if (box) {
+      for (const el of Array.from(box.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input,select,textarea"))) {
+        if (!el.checkValidity()) return el;
+      }
+    }
+    if (i === 1 && livePhotos.length === 0) return "photos";
+    return null;
+  };
+
+  const showInvalid = (i: number, bad: HTMLElement | "photos") => {
+    setStep(i);
+    requestAnimationFrame(() => {
+      if (bad === "photos") {
+        setPhotoErr(t.errMedia);
+        stepRefs.current[1]?.querySelector<HTMLElement>("[data-photos] button")?.focus();
+      } else {
+        (bad as HTMLInputElement).reportValidity();
+      }
+    });
+  };
+
+  const go = (target: number) => {
+    setStep(target);
+    setErr("");
+    requestAnimationFrame(() => {
+      topRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+      stepRefs.current[target]?.querySelector<HTMLElement>("input,select,textarea")?.focus({ preventScroll: true });
+    });
+    pushEvent("cooperation_register_step", { step: target + 1, language: lang });
+  };
+
+  const next = () => {
+    const bad = invalidIn(step);
+    if (bad) return showInvalid(step, bad);
+    setPhotoErr("");
+    go(Math.min(step + 1, STEP_COUNT - 1));
+  };
+
   const reset = () => {
     setForm((f) => {
       const keep = { preferredLanguage: f.preferredLanguage, name: f.name, role: f.role, company: f.company, license: f.license, email: f.email, phone: f.phone, website: f.website };
@@ -337,6 +434,7 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
     });
     photos.reset();
     setDocuments([]);
+    setStep(1);
     setStatus("idle");
     setErr("");
     setPhotoErr("");
@@ -345,9 +443,9 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setPhotoErr("");
-    if (photos.photos.filter((p) => p.status !== "error").length === 0) {
-      setPhotoErr(t.errMedia);
-      return fail(t.errMedia);
+    for (let i = 0; i < STEP_COUNT; i++) {
+      const bad = invalidIn(i);
+      if (bad) return showInvalid(i, bad);
     }
     const fee = Number(form.feePercent.replace(",", ".").replace("%", "").trim());
     if (!Number.isFinite(fee) || fee < 0.5 || fee > 10) return fail(t.errFee);
@@ -442,243 +540,294 @@ export function CooperationRegisterForm({ lang }: { lang: Lang }) {
     }
   };
 
+  const price = formatPrice(form.askingPrice, form.currency, lang);
+  const place = [form.regionCity, form.country].filter((s) => s.trim()).join(", ");
+  const typeLabel = form.propertyType ? ui.types[form.propertyType] : "";
+  const by = isOwner ? "" : form.company.trim();
+  const fee = form.feePercent.replace(",", ".").replace("%", "").trim();
+
+  const preview = (
+    <aside className="rp-preview" aria-label={ui.previewKicker}>
+      <p className="rp-kicker">{ui.previewKicker}</p>
+      <div className="rp-card-listing">
+        <div className="rp-card-photo">
+          {livePhotos[0] ? <img src={livePhotos[0].preview} alt="" /> : <span>{ui.previewPhoto}</span>}
+          <b className={fee ? "rp-badge" : "rp-badge rp-badge-empty"}>{ui.previewCommission(fee, form.commissionType)}</b>
+          {livePhotos.length > 1 && <small className="rp-count">1 / {livePhotos.length}</small>}
+        </div>
+        <div className="rp-card-body">
+          <p className="rp-card-type">{[typeLabel, form.country.trim()].filter(Boolean).join(" · ") || ui.previewPlaceholder}</p>
+          <h3>{place || ui.previewCity}</h3>
+          <p className="rp-card-price">{price || ui.previewPrice}</p>
+          <dl>
+            {by && <div><dt>{ui.previewBy}</dt><dd>{by}</dd></div>}
+            <div><dt>Miami Global Desk</dt><dd>Carlos Uzcategui · United Realty Group</dd></div>
+          </dl>
+          {form.listingLink.trim() && <p className="rp-card-link">{ui.previewLink} ↗</p>}
+        </div>
+      </div>
+      <p className="rp-preview-note">{ui.previewNote}</p>
+    </aside>
+  );
+
   if (status === "success") {
     return (
-      <div className="border border-gold/30 bg-white/[0.04] p-10 text-center" role="status">
-        <CheckCircle2 size={40} className="mx-auto text-gold" />
-        <p className="mx-auto mt-5 max-w-xl font-serif text-xl leading-relaxed text-white">{t.success}</p>
-        <p className="mx-auto mt-3 max-w-xl font-sans text-sm leading-relaxed text-white/75">{t.successMls}</p>
-        <button type="button" className="mt-5 inline-block text-gold underline" onClick={reset}>{t.addAnother}</button>
-        <Invitation lang={lang} />
+      <div className="rp-workspace">
+        <div className="rp-panel rp-done" role="status">
+          <CheckCircle2 size={36} className="rp-done-icon" aria-hidden="true" />
+          <h2>{lang === "es" ? "Inmueble registrado" : "Property registered"}</h2>
+          <p>{t.success}</p>
+          <p className="rp-muted">{t.successMls}</p>
+          <button type="button" className="rp-next" onClick={reset}>{t.addAnother}</button>
+          <Invitation lang={lang} />
+        </div>
+        {preview}
       </div>
     );
   }
 
   return (
-    <div className="border border-white/10 bg-white/[0.02]">
-      <div className="border-b border-white/10 bg-white/[0.03] px-6 py-6 md:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.kicker}</p>
-        <h2 className="mt-2 font-serif text-2xl text-white md:text-3xl">{t.title}</h2>
-        <p className="mt-2 font-sans text-sm leading-relaxed text-white/70">{t.intro}</p>
-      </div>
+    <div className="rp-workspace" ref={topRef}>
+      <div className="rp-panel">
+        <ol className="rp-steps" aria-label={ui.stepOf(step + 1)}>
+          {ui.steps.map((label, i) => (
+            <li key={label} aria-current={i === step ? "step" : undefined} data-done={i < step || undefined}>
+              <button type="button" disabled={i > step} onClick={() => i < step && go(i)}>
+                <span>{String(i + 1).padStart(2, "0")}</span>{label}
+              </button>
+            </li>
+          ))}
+        </ol>
 
-      <form
-        name={FORM_NAME}
-        method="POST"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
-        encType="multipart/form-data"
-        onSubmit={handleSubmit}
-        onFocus={handleFocus}
-        className="space-y-10 p-6 md:p-8"
-      >
-        <input type="hidden" name="form-name" value={FORM_NAME} />
-        <div style={{ position: "absolute", left: "-9999px" }} aria-hidden="true">
-          <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" />
-        </div>
-
-        {/* Who is registering */}
-        <Block title={t.whoBlock}>
-          <Field label={`${t.name} *`}>
-            <input name="name" required autoComplete="name" className="form-input-dark w-full" value={form.name} onChange={set("name")} />
-          </Field>
-          <Field label={`${t.role} *`}>
-            <select name="role" required className="form-input-dark w-full" value={form.role} onChange={set("role")}>
-              <option value="">{t.select}</option>
-              {t.roles.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-            </select>
-          </Field>
-          {!isOwner && (
-            <Field label={`${t.company} *`}>
-              <input name="company" required autoComplete="organization" className="form-input-dark w-full" value={form.company} onChange={set("company")} />
-            </Field>
-          )}
-          <Field label={`${t.email} *`}>
-            <input name="email" type="email" required autoComplete="email" className="form-input-dark w-full" value={form.email} onChange={set("email")} />
-          </Field>
-          <Field label={`${t.phone} *`}>
-            <input name="phone" type="tel" required autoComplete="tel" placeholder="+34" className="form-input-dark w-full" value={form.phone} onChange={set("phone")} />
-          </Field>
-        </Block>
-
-        {/* The property */}
-        <Block title={t.propertyBlock}>
-          <Field label={t.listingLink} hint={t.listingLinkHint} full>
-            <input name="listingLink" type="url" placeholder="https://" className="form-input-dark w-full" value={form.listingLink} onChange={set("listingLink")} />
-          </Field>
-          <Field label={`${t.country} *`}>
-            <input name="country" required autoComplete="country-name" className="form-input-dark w-full" value={form.country} onChange={set("country")} />
-          </Field>
-          <Field label={`${t.regionCity} *`}>
-            <input name="regionCity" required className="form-input-dark w-full" value={form.regionCity} onChange={set("regionCity")} />
-          </Field>
-          <Field label={`${t.propertyType} *`}>
-            <select name="propertyType" required className="form-input-dark w-full" value={form.propertyType} onChange={set("propertyType")}>
-              <option value="">{t.select}</option>
-              {t.types.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-            </select>
-          </Field>
-          <div className="grid grid-cols-[1fr_auto] gap-3">
-            <Field label={`${t.askingPrice} *`}>
-              <input name="askingPrice" required inputMode="numeric" className="form-input-dark w-full" value={form.askingPrice} onChange={set("askingPrice")} />
-            </Field>
-            <Field label={`${t.currency} *`}>
-              <select name="currency" required className="form-input-dark w-full" value={form.currency} onChange={set("currency")}>
-                {["EUR", "USD", "GBP", "Other"].map((c) => <option key={c} value={c}>{c}</option>)}
-              </select>
-            </Field>
+        <form
+          name={FORM_NAME}
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          encType="multipart/form-data"
+          noValidate
+          onSubmit={handleSubmit}
+          onFocus={handleFocus}
+          className="rp-form"
+        >
+          <input type="hidden" name="form-name" value={FORM_NAME} />
+          <div style={{ position: "absolute", left: "-9999px" }} aria-hidden="true">
+            <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" />
           </div>
-          <PropertyPhotosField photos={photos} lang={lang} tone="dark" required error={photoErr} className="sm:col-span-2" />
-        </Block>
 
-        {/* The commission offered */}
-        <Block title={t.offerBlock}>
-          <Field label={`${t.commissionType} *`}>
-            <select name="commissionType" required className="form-input-dark w-full" value={form.commissionType} onChange={set("commissionType")}>
-              {t.commissionTypes.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-            </select>
-          </Field>
-          <Field label={`${t.feePercent} *`}>
-            <input name="feePercent" required inputMode="decimal" placeholder="3" className="form-input-dark w-full" value={form.feePercent} onChange={set("feePercent")} />
-          </Field>
-          <p className="font-sans text-sm leading-relaxed text-white/75 sm:col-span-2">{t.paymentTerms}</p>
-        </Block>
-
-        {/* Everything else is optional */}
-        <details className="border border-white/10 p-5">
-          <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.12em] text-gold hover:text-white">{t.moreBlock}</summary>
-          <p className="mt-3 font-sans text-xs leading-snug text-white/70">{t.moreHint}</p>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
-            {!isOwner && (
-              <Field label={t.license} hint={t.licenseHint}>
-                <input name="license" className="form-input-dark w-full" value={form.license} onChange={set("license")} />
+          {/* Step 1 · Who is registering */}
+          <fieldset ref={(el) => { stepRefs.current[0] = el; }} hidden={step !== 0}>
+            <legend><small>{ui.stepOf(1)}</small>{t.whoBlock}</legend>
+            <p className="rp-lede">{t.intro}</p>
+            <div className="rp-grid">
+              <Field label={t.name} required>
+                <input name="name" required autoComplete="name" value={form.name} onChange={set("name")} />
               </Field>
-            )}
-            <Field label={t.website}>
-              <input name="website" type="url" placeholder="https://" className="form-input-dark w-full" value={form.website} onChange={set("website")} />
-            </Field>
-            <Field label={t.preferredLanguage}>
-              <select name="preferredLanguage" className="form-input-dark w-full" value={form.preferredLanguage} onChange={set("preferredLanguage")}>
-                {t.languages.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-              </select>
-            </Field>
-            <Field label={t.builtArea}>
-              <input name="builtArea" inputMode="numeric" className="form-input-dark w-full" value={form.builtArea} onChange={set("builtArea")} />
-            </Field>
-            <div className="grid grid-cols-[1fr_auto] gap-3">
-              <Field label={t.plotArea}>
-                <input name="plotArea" inputMode="numeric" className="form-input-dark w-full" value={form.plotArea} onChange={set("plotArea")} />
-              </Field>
-              <Field label={t.plotUnit}>
-                <select name="plotUnit" className="form-input-dark w-full" value={form.plotUnit} onChange={set("plotUnit")}>
-                  <option value="m2">m²</option>
-                  <option value="ha">ha</option>
+              <Field label={t.role} required>
+                <select name="role" required value={form.role} onChange={set("role")}>
+                  <option value="">{t.select}</option>
+                  {t.roles.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                 </select>
               </Field>
+              {!isOwner && (
+                <Field label={t.company} required full>
+                  <input name="company" required autoComplete="organization" value={form.company} onChange={set("company")} />
+                </Field>
+              )}
+              <Field label={t.email} required>
+                <input name="email" type="email" required autoComplete="email" value={form.email} onChange={set("email")} />
+              </Field>
+              <Field label={t.phone} required>
+                <input name="phone" type="tel" required autoComplete="tel" placeholder="+34" value={form.phone} onChange={set("phone")} />
+              </Field>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <Field label={t.bedrooms}>
-                <input name="bedrooms" inputMode="numeric" className="form-input-dark w-full" value={form.bedrooms} onChange={set("bedrooms")} />
+          </fieldset>
+
+          {/* Step 2 · The property */}
+          <fieldset ref={(el) => { stepRefs.current[1] = el; }} hidden={step !== 1}>
+            <legend><small>{ui.stepOf(2)}</small>{t.propertyBlock}</legend>
+            <div className="rp-grid">
+              <Field label={t.listingLink} hint={t.listingLinkHint} full>
+                <input name="listingLink" type="url" placeholder="https://" value={form.listingLink} onChange={set("listingLink")} />
               </Field>
-              <Field label={t.bathrooms}>
-                <input name="bathrooms" inputMode="numeric" className="form-input-dark w-full" value={form.bathrooms} onChange={set("bathrooms")} />
+              <Field label={t.regionCity} required>
+                <input name="regionCity" required value={form.regionCity} onChange={set("regionCity")} />
+              </Field>
+              <Field label={t.country} required>
+                <input name="country" required autoComplete="country-name" value={form.country} onChange={set("country")} />
+              </Field>
+              <Field label={t.propertyType} required>
+                <select name="propertyType" required value={form.propertyType} onChange={set("propertyType")}>
+                  <option value="">{t.select}</option>
+                  {t.types.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                </select>
+              </Field>
+              <div className="rp-price">
+                <Field label={t.askingPrice} required>
+                  <input name="askingPrice" required inputMode="numeric" value={form.askingPrice} onChange={set("askingPrice")} />
+                </Field>
+                <Field label={t.currency}>
+                  <select name="currency" value={form.currency} onChange={set("currency")}>
+                    {["EUR", "USD", "GBP", "Other"].map((c) => <option key={c} value={c}>{c}</option>)}
+                  </select>
+                </Field>
+              </div>
+              <div className="rp-full" data-photos>
+                <PropertyPhotosField photos={photos} lang={lang} tone="light" required error={photoErr} />
+              </div>
+            </div>
+          </fieldset>
+
+          {/* Step 3 · The commission, then consent */}
+          <fieldset ref={(el) => { stepRefs.current[2] = el; }} hidden={step !== 2}>
+            <legend><small>{ui.stepOf(3)}</small>{t.offerBlock}</legend>
+            <div className="rp-commission" role="radiogroup" aria-label={t.commissionType}>
+              {t.commissionTypes.map(([v, l]) => (
+                <label key={v} data-on={form.commissionType === v || undefined}>
+                  <input type="radio" name="commissionType" value={v} checked={form.commissionType === v} onChange={set("commissionType")} />
+                  <span>{l}</span>
+                </label>
+              ))}
+            </div>
+            <div className="rp-grid">
+              <Field label={t.feePercent} required full>
+                <div className="rp-pct">
+                  <input name="feePercent" required inputMode="decimal" placeholder="3" value={form.feePercent} onChange={set("feePercent")} />
+                  <span aria-hidden="true">%</span>
+                </div>
               </Field>
             </div>
-            <Field label={t.description} hint={t.descriptionHint} full>
-              <textarea name="description" maxLength={600} rows={4} className="form-input-dark w-full" value={form.description} onChange={set("description")} />
-            </Field>
-            <Field label={t.photosLink}>
-              <input name="photosLink" type="url" placeholder="https://" className="form-input-dark w-full" value={form.photosLink} onChange={set("photosLink")} />
-            </Field>
-            <Field label={t.listingStatus}>
-              <select name="listingStatus" className="form-input-dark w-full" value={form.listingStatus} onChange={set("listingStatus")}>
-                <option value="">{t.select}</option>
-                {t.statuses.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-              </select>
-            </Field>
-            {isExclusive && (
-              <Field label={t.mandateEnd}>
-                <input name="mandateEnd" type="date" className="form-input-dark w-full" value={form.mandateEnd} onChange={set("mandateEnd")} />
-              </Field>
+            <p className="rp-note">{t.paymentTerms}</p>
+
+            <details className="rp-more">
+              <summary>{t.moreBlock}</summary>
+              <p className="rp-muted">{t.moreHint}</p>
+              <div className="rp-grid">
+                {!isOwner && (
+                  <Field label={t.license} hint={t.licenseHint}>
+                    <input name="license" value={form.license} onChange={set("license")} />
+                  </Field>
+                )}
+                <Field label={t.website}>
+                  <input name="website" type="url" placeholder="https://" value={form.website} onChange={set("website")} />
+                </Field>
+                <Field label={t.preferredLanguage}>
+                  <select name="preferredLanguage" value={form.preferredLanguage} onChange={set("preferredLanguage")}>
+                    {t.languages.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                  </select>
+                </Field>
+                <Field label={t.builtArea}>
+                  <input name="builtArea" inputMode="numeric" value={form.builtArea} onChange={set("builtArea")} />
+                </Field>
+                <div className="rp-price">
+                  <Field label={t.plotArea}>
+                    <input name="plotArea" inputMode="numeric" value={form.plotArea} onChange={set("plotArea")} />
+                  </Field>
+                  <Field label={t.plotUnit}>
+                    <select name="plotUnit" value={form.plotUnit} onChange={set("plotUnit")}>
+                      <option value="m2">m²</option>
+                      <option value="ha">ha</option>
+                    </select>
+                  </Field>
+                </div>
+                <div className="rp-price rp-even">
+                  <Field label={t.bedrooms}>
+                    <input name="bedrooms" inputMode="numeric" value={form.bedrooms} onChange={set("bedrooms")} />
+                  </Field>
+                  <Field label={t.bathrooms}>
+                    <input name="bathrooms" inputMode="numeric" value={form.bathrooms} onChange={set("bathrooms")} />
+                  </Field>
+                </div>
+                <Field label={t.description} hint={t.descriptionHint} full>
+                  <textarea name="description" maxLength={600} rows={4} value={form.description} onChange={set("description")} />
+                </Field>
+                <Field label={t.photosLink}>
+                  <input name="photosLink" type="url" placeholder="https://" value={form.photosLink} onChange={set("photosLink")} />
+                </Field>
+                <Field label={t.listingStatus}>
+                  <select name="listingStatus" value={form.listingStatus} onChange={set("listingStatus")}>
+                    <option value="">{t.select}</option>
+                    {t.statuses.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                  </select>
+                </Field>
+                {isExclusive && (
+                  <Field label={t.mandateEnd}>
+                    <input name="mandateEnd" type="date" value={form.mandateEnd} onChange={set("mandateEnd")} />
+                  </Field>
+                )}
+                <FileField
+                  label={t.mandateDoc} hint={t.mandateDocHint} chooseLabel={t.chooseDoc} countLabel={t.nDocs}
+                  accept="application/pdf,image/*" fieldName="documents" files={documents} onFiles={setDocuments} full
+                />
+                <Field label={t.feeBasis}>
+                  <select name="feeBasis" value={form.feeBasis} onChange={set("feeBasis")}>
+                    <option value="">{t.select}</option>
+                    {t.bases.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                  </select>
+                </Field>
+                <Field label={t.feePayer}>
+                  <select name="feePayer" value={form.feePayer} onChange={set("feePayer")}>
+                    <option value="">{t.select}</option>
+                    {t.payers.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                  </select>
+                </Field>
+                <Field label={t.validUntil}>
+                  <input name="offerValidUntil" type="date" value={form.offerValidUntil} onChange={set("offerValidUntil")} />
+                </Field>
+                <Field label={t.agentNotes} hint={t.agentNotesHint} full>
+                  <textarea name="agentNotes" rows={3} maxLength={600} value={form.agentNotes} onChange={set("agentNotes")} />
+                </Field>
+              </div>
+            </details>
+
+            <div className="rp-mls">
+              <p className="rp-kicker">{t.nextBlock}</p>
+              <Check name="mlsPlanInterest" checked={mlsPlan} onChange={setMlsPlan}>{t.mlsPlan}</Check>
+            </div>
+
+            <div className="rp-consent">
+              <p className="rp-kicker">{t.consentBlock}</p>
+              <Check name="authorization" checked={authorized} onChange={setAuthorized} required>{t.authority}</Check>
+              <div>
+                <Check name="termsAccepted" checked={termsAccepted} onChange={setTermsAccepted} required>{t.termsLabel}</Check>
+                <TextToggle label={t.termsToggle} items={t.terms} />
+              </div>
+              <div>
+                <Check name="privacyRead" checked={privacyRead} onChange={setPrivacyRead} required>{t.privacyLabel}</Check>
+                <TextToggle label={t.privacyToggle} items={t.privacy} />
+              </div>
+              <Check name="marketingOptIn" checked={marketing} onChange={setMarketing}>{t.marketing}</Check>
+            </div>
+          </fieldset>
+
+          {status === "error" && err && <p className="rp-error" role="alert">{err}</p>}
+
+          <div className="rp-actions">
+            {step > 0 && <button type="button" className="rp-back" onClick={() => go(step - 1)}>← {ui.back}</button>}
+            {step < STEP_COUNT - 1 ? (
+              <button type="button" className="rp-next" onClick={next}>{ui.next} <ArrowRight size={17} aria-hidden="true" /></button>
+            ) : (
+              <button type="submit" className="rp-next" disabled={status === "submitting"}>
+                {status === "submitting" ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Send size={16} aria-hidden="true" />}
+                {status === "submitting" ? t.submitting : t.submit}
+              </button>
             )}
-            <FileField
-              label={t.mandateDoc} hint={t.mandateDocHint} chooseLabel={t.chooseDoc} countLabel={t.nDocs}
-              accept="application/pdf,image/*" fieldName="documents" files={documents} onFiles={setDocuments} full
-            />
-            <Field label={t.feeBasis}>
-              <select name="feeBasis" className="form-input-dark w-full" value={form.feeBasis} onChange={set("feeBasis")}>
-                <option value="">{t.select}</option>
-                {t.bases.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-              </select>
-            </Field>
-            <Field label={t.feePayer}>
-              <select name="feePayer" className="form-input-dark w-full" value={form.feePayer} onChange={set("feePayer")}>
-                <option value="">{t.select}</option>
-                {t.payers.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-              </select>
-            </Field>
-            <Field label={t.validUntil}>
-              <input name="offerValidUntil" type="date" className="form-input-dark w-full" value={form.offerValidUntil} onChange={set("offerValidUntil")} />
-            </Field>
-            <Field label={t.agentNotes} hint={t.agentNotesHint} full>
-              <textarea name="agentNotes" rows={3} maxLength={600} className="form-input-dark w-full" value={form.agentNotes} onChange={set("agentNotes")} />
-            </Field>
           </div>
-        </details>
-
-        {/* Optional next step: the paid MLS plan, never part of registering */}
-        <fieldset className="space-y-3">
-          <legend className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.nextBlock}</legend>
-          <Check name="mlsPlanInterest" checked={mlsPlan} onChange={setMlsPlan}>{t.mlsPlan}</Check>
-        </fieldset>
-
-        {/* Authority and consent */}
-        <fieldset className="space-y-4">
-          <legend className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.consentBlock}</legend>
-          <Check name="authorization" checked={authorized} onChange={setAuthorized} required>{t.authority}</Check>
-          <div>
-            <Check name="termsAccepted" checked={termsAccepted} onChange={setTermsAccepted} required>{t.termsLabel}</Check>
-            <TextToggle label={t.termsToggle} items={t.terms} />
-          </div>
-          <div>
-            <Check name="privacyRead" checked={privacyRead} onChange={setPrivacyRead} required>{t.privacyLabel}</Check>
-            <TextToggle label={t.privacyToggle} items={t.privacy} />
-          </div>
-          <Check name="marketingOptIn" checked={marketing} onChange={setMarketing}>{t.marketing}</Check>
-        </fieldset>
-
-        {status === "error" && err && <p className="font-sans text-sm text-red-400" role="alert">{err}</p>}
-
-        <button
-          type="submit"
-          disabled={status === "submitting"}
-          className="group flex w-full items-center justify-center gap-3 bg-gold py-4 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-all hover:opacity-90 disabled:opacity-60"
-        >
-          {status === "submitting" ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
-          {status === "submitting" ? t.submitting : t.submit}
-        </button>
-      </form>
+        </form>
+      </div>
+      {preview}
     </div>
   );
 }
 
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <fieldset>
-      <legend className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{title}</legend>
-      <div className="mt-4 grid gap-5 sm:grid-cols-2">{children}</div>
-    </fieldset>
-  );
-}
-
 function Field({
-  label, hint, full, children,
-}: { label: string; hint?: string; full?: boolean; children: React.ReactNode }) {
+  label, hint, full, required, children,
+}: { label: string; hint?: string; full?: boolean; required?: boolean; children: React.ReactNode }) {
   return (
-    <label className={`flex flex-col gap-1.5 ${full ? "sm:col-span-2" : ""}`}>
-      <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">{label}</span>
+    <label className={`rp-field${full ? " rp-full" : ""}`}>
+      <span>{label}{required ? <i aria-hidden="true"> *</i> : null}</span>
       {children}
-      {hint && <p className="font-sans text-xs leading-snug text-white/70">{hint}</p>}
+      {hint && <small>{hint}</small>}
     </label>
   );
 }
@@ -687,14 +836,13 @@ function Check({
   name, checked, onChange, required, children,
 }: { name: string; checked: boolean; onChange: (v: boolean) => void; required?: boolean; children: React.ReactNode }) {
   return (
-    <label className="flex cursor-pointer items-start gap-3 font-sans text-sm leading-relaxed text-white/75">
+    <label className="rp-check">
       <input
         type="checkbox"
         name={name}
         required={required}
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-1 h-4 w-4 flex-shrink-0 accent-gold"
       />
       <span>{children}{required ? " *" : ""}</span>
     </label>
@@ -703,9 +851,9 @@ function Check({
 
 function TextToggle({ label, items }: { label: string; items: readonly string[] }) {
   return (
-    <details className="ml-7 mt-2">
-      <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.12em] text-gold hover:text-white">{label}</summary>
-      <ul className="mt-3 list-disc space-y-2 pl-5 font-sans text-xs leading-relaxed text-white/65">
+    <details className="rp-terms">
+      <summary>{label}</summary>
+      <ul>
         {items.map((item) => <li key={item}>{item}</li>)}
       </ul>
     </details>
@@ -721,29 +869,26 @@ function FileField({
 }) {
   const ref = useRef<HTMLInputElement>(null);
   return (
-    <Field label={label} hint={hint} full={full}>
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={() => ref.current?.click()}
-          className="inline-flex items-center gap-2 border border-white/20 px-5 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-gold/60 hover:text-white"
-        >
-          <Upload size={13} />
+    <div className={`rp-field${full ? " rp-full" : ""}`}>
+      <span>{label}</span>
+      <div className="rp-file">
+        <button type="button" onClick={() => ref.current?.click()}>
+          <Upload size={14} aria-hidden="true" />
           {chooseLabel}
         </button>
-        {files.length > 0 && (
-          <span className="font-mono text-xs uppercase tracking-[0.14em] text-gold">{countLabel(files.length)}</span>
-        )}
+        {files.length > 0 && <em>{countLabel(files.length)}</em>}
       </div>
+      {hint && <small>{hint}</small>}
       <input
         ref={ref}
         type="file"
         name={fieldName}
         accept={accept}
         multiple
+        aria-label={label}
         onChange={(e) => onFiles(Array.from(e.target.files ?? []))}
         className="hidden"
       />
-    </Field>
+    </div>
   );
 }

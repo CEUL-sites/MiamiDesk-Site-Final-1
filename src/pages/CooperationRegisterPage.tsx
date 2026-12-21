@@ -45,6 +45,19 @@ const COPY = {
     breadcrumb: "Agent Cooperation Registry",
     compliance: "Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.",
     backToRegister: "Back to the free registration",
+    eyebrow: "Miami Global Desk · Agent Cooperation Registry",
+    h1a: "Register your property.",
+    h1b: "Cooperate with Miami's agents.",
+    sub: "A free registry for international agencies, developers and owners. You set the commission for the agent who brings the buyer, and Carlos presents the property to South Florida agents whose buyers fit it.",
+    chips: ["Free", "You set the commission", "No listing agreement", "English · Español"],
+    routeFrom: "Spain · Europe · LATAM",
+    routeTo: "Miami",
+    howTitle: "How the registry works",
+    how: [
+      ["Register", "Link, location, price, up to three photos and the commission you offer. One form per property."],
+      ["Carlos presents it", "To Florida agents who represent buyers with that profile, through United Realty Group."],
+      ["The brokerages close", "The commission is confirmed in writing before any introduction. Your team handles visits and negotiation."],
+    ],
   },
   es: {
     title: "Registro Global de Cooperación entre Agentes Inmobiliarios · Miami Global Desk",
@@ -73,6 +86,19 @@ const COPY = {
     breadcrumb: "Registro de Cooperación entre Agentes",
     compliance: "Carlos Uzcategui, REALTOR® · Asociado de ventas inmobiliarias con licencia en Florida SL705771 · United Realty Group · Equal Housing Opportunity.",
     backToRegister: "Volver al registro gratuito",
+    eyebrow: "Miami Global Desk · Registro de cooperación entre agentes",
+    h1a: "Registre su inmueble.",
+    h1b: "Colabore con los agentes de Miami.",
+    sub: "Un registro gratuito para agencias, promotoras y propietarios internacionales. Usted fija la comisión para el agente que aporte el comprador, y Carlos presenta el inmueble a agentes del sur de Florida cuyos compradores encajan.",
+    chips: ["Gratis", "Usted fija la comisión", "Sin contrato de encargo", "Español · English"],
+    routeFrom: "España · Europa · LATAM",
+    routeTo: "Miami",
+    howTitle: "Cómo funciona el registro",
+    how: [
+      ["Registre", "Enlace, ubicación, precio, hasta tres fotos y la comisión que ofrece. Un formulario por inmueble."],
+      ["Carlos lo presenta", "A agentes de Florida que representan compradores con ese perfil, a través de United Realty Group."],
+      ["Las agencias cierran", "La comisión se confirma por escrito antes de cualquier presentación. Su equipo gestiona visitas y negociación."],
+    ],
   },
 } as const;
 
@@ -164,25 +190,40 @@ export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }
       <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-20 lg:pb-0">
         <Navbar />
 
-        <section className="match-register" lang={lang} data-sticky-cta-guard>
-          <header>
-            <a href={"/global-desk?lang="+lang}>← Miami Global Desk</a>
-            <Link to={COOPERATION_REGISTER_PATH[other]+hash} hrefLang={other}>{t.toggle}</Link>
-          </header>
-          <h1 className="sr-only">{t.title}</h1>
-          <div id="register" className="scroll-mt-24">
-            <div className="mx-auto max-w-[790px]">
-              {intent ? <div key={intent} id={intent==="campaign" ? "campaign-review" : "exclusive-strategy"} className="scroll-mt-24">
-                <PrivateMatchForm lang={lang} intent={intent}/>
-                <a className="mt-4 block py-3 text-gold underline" href="#register">{t.backToRegister}</a>
-              </div> : <div id="professional-terms" className="scroll-mt-24">
-                <span id="private-review" className="block" aria-hidden="true" />
-                <CooperationRegisterForm lang={lang}/>
-              </div>}
-              <p className="mt-4 text-sm text-white/85">Carlos Uzcategui · {lang==="es" ? "Licencia en Florida desde 2001" : "Licensed in Florida since 2001"}</p>
-              <p className="mt-2 text-sm text-white/85">{t.compliance}</p>
+        <section className="rp-hero" lang={lang} aria-labelledby="rp-title">
+          <div className="rp-hero-inner">
+            <div className="rp-hero-nav">
+              <a href={"/global-desk?lang="+lang}>← Miami Global Desk</a>
+              <Link to={COOPERATION_REGISTER_PATH[other]+hash} hrefLang={other}>{t.toggle}</Link>
             </div>
+            <p className="rp-eyebrow">{t.eyebrow}</p>
+            <h1 id="rp-title">{t.h1a} <em>{t.h1b}</em></h1>
+            <p className="rp-hero-sub">{t.sub}</p>
+            <ul className="rp-chips">{t.chips.map((c) => <li key={c}>{c}</li>)}</ul>
+            <p className="rp-route" aria-hidden="true"><span>{t.routeFrom}</span><i /><span>{t.routeTo}</span></p>
           </div>
+        </section>
+
+        <section id="register" className="rp-work scroll-mt-24" lang={lang} data-sticky-cta-guard>
+          <div className="rp-work-inner">
+            {intent ? <div key={intent} id={intent==="campaign" ? "campaign-review" : "exclusive-strategy"} className="scroll-mt-24">
+              <PrivateMatchForm lang={lang} intent={intent}/>
+              <a className="rp-back-link" href="#register">{t.backToRegister}</a>
+            </div> : <div id="professional-terms" className="scroll-mt-24">
+              <span id="private-review" className="block" aria-hidden="true" />
+              <CooperationRegisterForm lang={lang}/>
+            </div>}
+            <p className="rp-compliance">{t.compliance}</p>
+          </div>
+        </section>
+
+        <section className="rp-how" lang={lang} aria-labelledby="rp-how-title">
+          <h2 id="rp-how-title" className="sr-only">{t.howTitle}</h2>
+          <ol>
+            {t.how.map(([title, body], i) => (
+              <li key={title}><b>{String(i + 1).padStart(2, "0")}</b><h3>{title}</h3><p>{body}</p></li>
+            ))}
+          </ol>
         </section>
 
         <CooperationRoutes lang={lang} registerHref="#register" />
