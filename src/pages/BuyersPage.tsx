@@ -12,6 +12,7 @@ import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { BuyerMandateForm } from "../components/forms/BuyerMandateForm";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { ListingsBrowser } from "../components/listings/ListingsBrowser";
+import { ClosedSalesTicker } from "../components/ClosedSalesTicker";
 import { SpainPartnerPortal } from "../components/SpainPartnerPortal";
 import { RealtorAssociationVideoHub } from "../components/RealtorAssociationVideoHub";
 import { UrgCorporateShowcase } from "../components/UrgCorporateShowcase";
@@ -316,6 +317,9 @@ export default function BuyersPage() {
             </div>
           </div>
         </section>
+
+        {/* Month-to-date closed sales (other brokerages), live from the MLS IDX feed. */}
+        <ClosedSalesTicker period="month" />
 
         {/* Primary Live Bridge IDX Search Browser */}
         <ListingsBrowser

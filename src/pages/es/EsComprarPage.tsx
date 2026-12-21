@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "../../components/Navbar";
 import { Footer } from "../../components/Footer";
+import { ClosedSalesTicker } from "../../components/ClosedSalesTicker";
 import { MobileStickyCTA } from "../../components/MobileStickyCTA";
 import { RealtorAssociationVideoHub } from "../../components/RealtorAssociationVideoHub";
 import { CONTACT } from "../../constants";
@@ -266,6 +267,8 @@ export default function EsComprarPage() {
             </motion.div>
           </div>
         </section>
+        {/* Ventas cerradas del mes (otras corredurías), en vivo desde el feed IDX del MLS. */}
+        <ClosedSalesTicker period="month" lang="es" />
         <section className="bg-navy-deep px-4 py-10"><div className="mx-auto max-w-2xl"><BuyerSearchPanel es /></div></section>
 
         {/* ─── Buyer Profiles ───────────────────────────────────── */}

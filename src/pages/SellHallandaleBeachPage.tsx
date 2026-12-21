@@ -11,6 +11,7 @@ import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
 import { HeroSellerForm } from "../components/HeroSellerForm";
 import { NeighborhoodMarketStats } from "../components/NeighborhoodMarketStats";
 import { CityListingsSample } from "../components/CityListingsSample";
+import { CityClosedSales } from "../components/CityClosedSales";
 import { NearbyMarkets } from "../components/NearbyMarkets";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { CONTACT, LEAD_MAGNETS } from "../constants";
@@ -271,6 +272,7 @@ export default function SellHallandaleBeachPage() {
         {/* Market snapshot — MIAMI REALTORS® April 2026 city report (src/data/cityMarketStats.ts) */}
         <NeighborhoodMarketStats city="Hallandale Beach" />
         <CityListingsSample city="Hallandale Beach" />
+        <CityClosedSales city="Hallandale Beach" />
         <NearbyMarkets current="sell-hallandale-beach" />
 
         {/* Confidential intake */}
