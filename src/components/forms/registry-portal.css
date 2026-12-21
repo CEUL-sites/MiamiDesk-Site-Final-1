@@ -174,3 +174,7 @@
 .rp-work .match-box { margin: 0; }
 .rp-work .rp-back-link { display: inline-flex; min-height: 44px; align-items: center; margin-top: 12px; color: #8a6a35; text-decoration: underline; text-underline-offset: 4px; }
 body:has(.rp-work [data-register-visible]) [data-housebot-dock] { visibility: hidden; }
+
+/* Fine-tuning after the first preview review */
+.rp-grid { align-items: end; }
+@media (min-width: 1024px) { .rp-preview { padding-top: 76px; } }
