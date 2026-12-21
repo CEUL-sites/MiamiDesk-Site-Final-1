@@ -35,7 +35,7 @@ const L = {
     kicker: "Global Real Estate Agent Cooperation Registry · Miami Global Desk",
     title: "Register a property free",
     intro:
-      "State the referral payment for the Florida agent whose buyer purchases it. No call, no payment and no listing agreement. One form per property.",
+      "State the referral payment for the Florida agent whose buyer purchases your property. No call, no payment and no listing agreement. One form per property.",
     whoBlock: "Who is registering",
     name: "Full name",
     role: "Your role",
@@ -150,7 +150,7 @@ const L = {
     kicker: "Registro Global de Cooperación entre Agentes Inmobiliarios · Miami Global Desk",
     title: "Registre su inmueble gratis",
     intro:
-      "Indique el pago de referido para el agente de Florida cuyo comprador lo adquiera. Sin llamada, sin pago y sin contrato de encargo. Un formulario por inmueble.",
+      "Indique el pago de referido para el agente de Florida cuyo comprador adquiera su inmueble. Sin llamada, sin pago y sin contrato de encargo. Un formulario por inmueble.",
     whoBlock: "Quién registra",
     name: "Nombre completo",
     role: "Su función",
