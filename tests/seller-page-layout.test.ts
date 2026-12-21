@@ -168,3 +168,14 @@ test("the seller campaign has one review form directly after the personal hero a
   assert.match(page, /id="selling-system"><SellerSellingSystem/);
   assert.match(form, /"Not sure yet", "Under \$500K"/);
 });
+
+test("buyers page offers a private REO search without publishing listing data", async () => {
+  const page = await readFile("src/pages/BuyersPage.tsx", "utf8");
+  assert.match(page, /id="foreclosure-search"/);
+  assert.match(page, /Short Sales and Foreclosure Resource \(SFR®\)/);
+  assert.match(page, /REO_SEARCH_URL\.searchParams\.set/);
+  assert.match(page, /bank-owned single-family homes listed at \$1 million or more in Broward or Miami-Dade/);
+  assert.match(page, /type: "buyer_reo_search"/);
+  assert.doesNotMatch(page, /portal\.onehome\.com|A12016819/);
+  assert.ok(page.indexOf('id="foreclosure-search"') < page.indexOf("<ListingsBrowser"));
+});

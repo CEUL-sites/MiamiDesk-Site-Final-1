@@ -134,6 +134,12 @@ const UNDERWRITING_PILLARS = [
   },
 ] as const;
 
+const REO_SEARCH_URL = new URL(CONTACT.whatsappUS);
+REO_SEARCH_URL.searchParams.set(
+  "text",
+  "Hi Carlos, I’d like a current shortlist of bank-owned single-family homes listed at $1 million or more in Broward or Miami-Dade. My preferred area, budget, and purchase timeline are:",
+);
+
 const BUYER_FAQS = [
   {
     q: "Do I need a buyer's agent in South Florida?",
@@ -313,6 +319,49 @@ export default function BuyersPage() {
                 <summary>Ask the AI assistant</summary>
                 <HouseBotHero variant="buyers" />
               </details>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="foreclosure-search"
+          aria-labelledby="foreclosure-search-heading"
+          className="scroll-mt-24 border-b border-hairline bg-ivory px-5 py-8 sm:px-6 md:py-12"
+        >
+          <div className="mx-auto grid max-w-6xl gap-5 rounded-2xl border border-bone bg-white p-5 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10">
+            <div>
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-gold-ink">
+                Broward &amp; Miami-Dade · Single-family homes
+              </p>
+              <h2 id="foreclosure-search-heading" className="mt-2 font-serif text-2xl leading-tight text-navy-deep sm:text-3xl">
+                Bank-owned homes at $1 million and up
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-navy/80">
+                Request a current shortlist of bank-owned (REO) homes. Carlos checks availability
+                and helps you compare closed sales, flag repair questions, and coordinate title review
+                before you decide whether to make an offer.
+              </p>
+              <p className="mt-3 flex items-start gap-2 text-sm font-medium text-navy-deep">
+                <BadgeCheck size={17} className="mt-0.5 shrink-0 text-gold-ink" aria-hidden="true" />
+                Carlos Uzcategui · Short Sales and Foreclosure Resource (SFR®)
+              </p>
+            </div>
+            <div>
+              <a
+                href={REO_SEARCH_URL.toString()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-navy-deep px-4 py-3 text-center text-sm font-semibold text-white hover:bg-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy sm:w-auto"
+                onClick={() =>
+                  trackMicroConversion("hp_cta_click", {
+                    type: "buyer_reo_search",
+                    location: "buyers_foreclosure_search",
+                  })
+                }
+              >
+                Request a foreclosure shortlist <ArrowRight size={16} className="shrink-0" aria-hidden="true" />
+              </a>
+              <p className="mt-2 text-sm text-navy/70">Opens WhatsApp. You send the message.</p>
             </div>
           </div>
         </section>
