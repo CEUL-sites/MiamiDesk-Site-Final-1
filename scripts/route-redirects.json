@@ -1,5 +1,11 @@
 [
   {
+    "from": "/gilmar-miami-mls",
+    "to": "/gilmar-spain?lang=es",
+    "status": 302,
+    "force": true
+  },
+  {
     "from": "https://www.homesprofessional.com/*",
     "to": "https://homesprofessional.com/:splat",
     "status": 301,
