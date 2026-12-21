@@ -27,6 +27,24 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
       a: 'El comprador retiene el 3% del precio de venta (Modelo 211 en el plazo de un mes) a cuenta del 19% sobre la ganancia patrimonial neta del no residente (art. 25.1.f LIRNR, Modelo 210 en cuatro meses), además de la Plusvalía municipal dentro de los 30 días hábiles siguientes en Madrid. Si el propietario no viaja a notaría, puede otorgar poder ante Notary Public en EE. UU. con Apostilla de La Haya y traducción jurada, sin ceder la agencia española su mandato ni el cierre local al cooperar con el Miami Global Desk.',
     },
   ],
+  'sell-house-as-is-needing-repairs-north-miami-2026': [
+    {
+      q: 'Can I sell my house as-is in North Miami, FL?',
+      a: 'Yes. In a typical Florida as-is contract the seller does not agree to fund repairs, and the buyer has an inspection period in which to cancel if the results are not acceptable. The seller must still disclose known facts that materially affect the value and are not readily observable (Johnson v. Davis, 1985) and give the flood disclosure required by section 689.302, Florida Statutes.',
+    },
+    {
+      q: 'Who buys houses that need repairs in North Miami?',
+      a: 'Cash buyers, including investors and renovators, and financed buyers. In Q3 2026, 24 of the 59 single-family closings in the City of North Miami were paid in cash (MIAMI REALTORS® + RWorld, Q3 2026 Local Residential Market Metrics). Financed buyers usually pay more, but the lender and the insurer look at condition, so items such as an old roof or open permits can stop the loan until they are fixed.',
+    },
+    {
+      q: 'Should I repair my house before selling or sell it as-is?',
+      a: 'Compare the net proceeds of three paths: as-is, repair before listing, and offering a credit after the buyer inspection. Use real repair bids and recent sales of similar homes nearby. Fixing the items that block financing and insurance often reaches a larger pool of buyers; cosmetic work is usually better left to the buyer.',
+    },
+    {
+      q: 'How long does it take to sell a house in North Miami in 2026?',
+      a: 'In Q3 2026 the median time to contract for single-family homes was 59 days in the City of North Miami and 63 days in North Miami Beach, compared with 45 days across Miami-Dade County (MIAMI REALTORS® + RWorld). A house that needs work can take longer if it is priced above its condition.',
+    },
+  ],
   'moving-from-new-york-to-miami-beach-buying-primary-residence-2026': [
     {
       q: 'What is the Florida homestead exemption for new residents in 2027?',

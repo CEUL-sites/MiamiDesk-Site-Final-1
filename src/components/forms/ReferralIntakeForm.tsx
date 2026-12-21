@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Loader2, Send } from "lucide-react";
+import { PrivateMatchForm } from "./PrivateMatchForm";
 import { CONTACT } from "../../constants";
 import { trackLead, pushEvent, navigateAfterTracking } from "../../lib/analytics";
 import { getAttribution, getLeadSource } from "../../lib/attribution";
@@ -15,7 +16,12 @@ const INITIAL: Record<string, string> = {
   clientTimeline: "", clientLocation: "", clientPropertyAddress: "", clientSharingConsent: "",
 };
 
-export function ReferralIntakeForm({language = "en", initialPurpose = "agent_registration", sourcePage, requestNote, propertyContext}: {
+export function ReferralIntakeForm(props: Parameters<typeof FullReferralIntakeForm>[0] & { buyerBrief?: boolean } = {}) {
+  if (props.buyerBrief) return <PrivateMatchForm lang={props.language ?? "en"} intent="buyer" />;
+  return <FullReferralIntakeForm {...props} />;
+}
+
+function FullReferralIntakeForm({language = "en", initialPurpose = "agent_registration", sourcePage, requestNote, propertyContext}: {
   language?: "en" | "es"; initialPurpose?: Purpose;
   /** Optional context a page CTA can place in an empty message field (e.g. a resale portfolio access request). */
   requestNote?: string;

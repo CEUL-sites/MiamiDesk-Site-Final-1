@@ -1,6 +1,7 @@
 import type { Handler, HandlerEvent } from "@netlify/functions";
 import { connectBlobs } from "./_shared/connectBlobs";
-import { dedupKey, markAlerted } from "./_shared/leadDedup";
+import { dedupKey, markAlerted, wasAlerted } from "./_shared/leadDedup";
+import { privateMatchAlertKey } from "./_shared/privateMatchAlertKey.mjs";
 import { storeDeadLetter } from "./_shared/leadDeadLetter";
 import { corsHeaders as buildCorsHeaders, isForbiddenOrigin, rateLimit } from "./_shared/requestGuard";
 import { assessLeadSpam, storeQuarantine } from "./_shared/leadSpam";
@@ -175,7 +176,9 @@ export const handler: Handler = async (event: HandlerEvent) => {
   const marketContext = shouldFetchMarketContext(scored.tier) ? await getLeadMarketContext(lead) : null;
   const timestamp = new Date().toLocaleString("en-US", { timeZone: "America/New_York" });
   const results: Record<string, string> = {};
-  const alertKey = dedupKey(lead.email, lead.phone);
+  const contactKey = dedupKey(lead.email, lead.phone);
+  const requestKey = privateMatchAlertKey(inquiry.form || lead.formName, inquiry.fields, raw.formRenderedAt, contactKey);
+  const alertKey = requestKey ?? contactKey;
 
   // ── 0. HubSpot queue ────────────────────────────────────────────────────
   // Netlify fires submission-created only for submissions it does not spam-file,
@@ -191,7 +194,9 @@ export const handler: Handler = async (event: HandlerEvent) => {
   let alerted = false; // true only when Resend accepts an email to Carlos
 
   // ── 1. Google Sheets via Apps Script webhook ────────────────────────────
-  if (SHEET_WEBHOOK) {
+  if (requestKey && await wasAlerted(requestKey, "sheets")) {
+    results.sheets = "ok";
+  } else if (SHEET_WEBHOOK) {
     try {
       const res = await fetch(SHEET_WEBHOOK, {
         method: "POST",
@@ -227,7 +232,11 @@ export const handler: Handler = async (event: HandlerEvent) => {
   }
 
   // ── 2. Email notification via Resend ────────────────────────────────────
-  if (RESEND_API_KEY) {
+  const alreadyAlerted = !!requestKey && await wasAlerted(requestKey, "alert");
+  if (alreadyAlerted) {
+    alerted = true;
+    results.email = "already delivered";
+  } else if (RESEND_API_KEY) {
     const text = formatLeadEmail(lead, scored, {
       timestamp,
       via: "backup notifier (lead-notify)",
@@ -254,7 +263,7 @@ export const handler: Handler = async (event: HandlerEvent) => {
   }
 
   // Only suppress the primary path's alert if one actually reached Carlos.
-  if (alerted) {
+  if (alerted && !alreadyAlerted) {
     await markAlerted(alertKey, "alert");
   }
 
