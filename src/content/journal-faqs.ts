@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'boca-raton-home-valuation-cma-net-proceeds-2027': [
+    {
+      q: 'What Are Boca Raton Home and Condo Prices Entering 2027?',
+      a: 'In MIAMI REALTORS® and Florida REALTORS® Q3 2026 official city reports, Boca Raton single-family homes recorded a $1,410,000 median sale price (+24.8% YoY) and a $2,568,318 average across 3.4 months of supply, 26 median days to contract, and a 94.2% list-to-sale ratio. Condominiums and townhouses posted a $569,000 median (+45.9% YoY) across 7.4 months of supply, 79 median days, and a 92.4% list-to-sale ratio, compared with Palm Beach County November 2026 medians of $673,000 for single-family homes (4.9 months) and $302,000 for condos (9.1 months).',
+    },
+    {
+      q: 'Why Do Automated Valuation Models Misprice Boca Raton Homes?',
+      a: "Consumer portals frequently show blended Boca Raton figures near $780,000 to $800,000, obscuring the $1,158,318 spread between Boca Raton's Q3 2026 single-family median ($1,410,000) and average ($2,568,318). An institutional Comparative Market Analysis (CMA) separates Intracoastal and yacht-club estates from West Boca and downtown Mizner Park inventory, factors mandatory country-club equity contributions ($50,000 to $200,000+), isolates solar and BMAP/septic disclosures on December 7 Form SPDR-5, and verifies condo SIRS compliance under Form RCD-9.",
+    },
+    {
+      q: 'What Closing Costs, Title Insurance, and Documentary Stamps Do Boca Raton Sellers Pay?',
+      a: "Under Florida Statutes § 201.02, Palm Beach County sellers pay state deed documentary stamps at $0.70 per $100 of consideration ($9,870 on a $1,410,000 single-family sale or $3,983 on a $569,000 condo). Unlike Broward and Miami-Dade, Palm Beach County FR/BAR closing custom assigns owner's title insurance and closing-agent selection to the seller ($6,100 base on $1,410,000 or $2,920 base on $569,000 under Florida Rule 69O-186.003) unless negotiated otherwise, alongside tax prorations, HOA or condo estoppels, municipal lien searches, and negotiated brokerage compensation.",
+    },
+    {
+      q: 'How Do 2027 Loan Limits, Citizens Insurance, and Florida Tax Laws Affect Net Proceeds?',
+      a: "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Boca Raton's $569,000 condo median inside conforming underwriting at 7.15% 30-year fixed rates (Freddie Mac PMMS, December 17, 2026) while $1,410,000+ single-family estates rely on jumbo financing or cash. Sellers also navigate Citizens' 2026 Palm Beach County HO-3 rate cut (-11.7% average) alongside the January 1, 2027 flood mandate, December 31, 2026 Amendment 3 and condo SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and March 1, 2027 Form DR-501 homestead portability filing.",
+    },
+  ],
   'moving-from-new-york-to-miami-beach-buying-primary-residence-2026': [
     {
       q: 'What is the Florida homestead exemption for new residents in 2027?',

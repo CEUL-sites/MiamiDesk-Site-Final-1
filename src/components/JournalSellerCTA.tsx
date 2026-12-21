@@ -121,6 +121,7 @@ const SELL_PAGE_BY_MARKET: Record<string, string> = {
   'Pembroke Pines': '/sell-pembroke-pines',
   'Plantation': '/sell-plantation',
   'Sunrise': '/sell-sunrise',
+  'Boca Raton': '/sell-boca-raton',
 };
 
 function sellPageFor(post: PostMeta): string {
