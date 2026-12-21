@@ -1,9 +1,6 @@
 import { SellerIntakeForm } from "../../components/forms/SellerIntakeForm";
 import { Helmet } from "react-helmet-async";
-import { RanchDeskBadge } from "../../components/RanchDeskBadge";
-import { AssociationFilms } from "../../components/AssociationFilms";
 import { JsonLd } from "../../components/SEO/JsonLd";
-import { motion, type Variants } from "motion/react";
 import { ChevronRight, MessageSquare, BadgeCheck } from "lucide-react";
 import { Navbar } from "../../components/Navbar";
 import { HeroSellerForm } from "../../components/HeroSellerForm";
@@ -15,20 +12,10 @@ import { SellerNetCalculator } from "../../components/SellerNetCalculator";
 import { GlobalPartnerNetwork } from "../../components/GlobalPartnerNetwork";
 import { MiamiRealtorsBadge } from "../../components/MiamiRealtorsBadge";
 import { CONTACT } from "../../constants";
-import { HeroVideoBackdrop } from "../../components/heroes/HeroVideoBackdrop";
 import { HouseBotHero } from "../../components/housebot/HouseBotHero";
 import { EsCityLinks } from "../../components/es/EsCityLinks";
-
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-const containerVariants: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.11, delayChildren: 0.2 } },
-};
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.75, ease: EASE } },
-};
+import { SampleSellerReviewCard } from "../../components/SampleSellerReviewCard";
+import "../../components/homepage-seller-hero.css";
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -153,86 +140,101 @@ export default function EsVenderPage() {
       <main id="main-content" className="min-h-screen bg-white-soft pb-20 lg:pb-0">
         <Navbar />
 
-        {/* ─── Hero ─────────────────────────────────────────────── */}
-        <section className="relative isolate overflow-hidden bg-navy-deep py-20 md:py-28 text-center">
-          <HeroVideoBackdrop name="sellers" mobileCut={false} scrim="center" />
+        {/* ─── Hero (Daylight Proof-First) ───────────────────────── */}
+        <section
+          data-hp-entry="EsVenderHero"
+          className="hero-root hp-seller-hero"
+          aria-labelledby="es-vender-hero-heading"
+        >
+          <div className="hp-seller-utility">
+            <span>Asesoría de Venta · Sur de Florida</span>
+            <div className="hp-seller-utility-links">
+              <a href="/global-desk?lang=es">Miami Global Desk (España y LATAM) ↗</a>
+              <a href="/es">Inicio en Español ↗</a>
+            </div>
+          </div>
 
-          <div className="relative mx-auto max-w-4xl px-6">
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-            >
-              <motion.p
-                variants={itemVariants}
-                className="font-mono text-xs uppercase tracking-[0.12em] text-gold"
-              >
-                {/* TODO: native Madrid editor review */}
+          <div className="hp-seller-intro">
+            <div className="hp-seller-left">
+              <p className="hp-seller-kicker">
                 Estrategia de Venta · Sur de Florida · United Realty Group
-              </motion.p>
+              </p>
+              <h1 id="es-vender-hero-heading">
+                Vea su rango de precio, ingreso neto y calendario{" "}
+                <em>antes de publicar.</em>
+              </h1>
+              <p className="hp-seller-sub">
+                Precio, neteo estimado con impuestos documentales de Broward o Miami-Dade y estrategia de negociación dirigida por Carlos Uzcategui — 25 años en el Sur de Florida — antes de firmar exclusividad.
+              </p>
 
-              <motion.h1
-                variants={itemVariants}
-                className="mx-auto mt-6 max-w-4xl font-serif text-4xl leading-tight text-white md:text-5xl"
-              >
-                {/* TODO: native Madrid editor review */}
-                El precio final depende
-                <br />
-                {/* TODO: native Madrid editor review */}
-                <em className="italic text-gold">
-                  de quién ve el listado.
-                </em>
-              </motion.h1>
-
-              <motion.p
-                variants={itemVariants}
-                className="mx-auto mt-5 max-w-2xl font-sans text-base leading-relaxed text-white/80"
-              >
-                {/* TODO: native Madrid editor review */}
-                Precio, mercadeo y negociación con agentes de compradores: un
-                solo plan, dirigido por profesionales con 25 años en el Sur de Florida.
-              </motion.p>
-
-              <motion.div
-                variants={itemVariants}
-                className="mt-8 flex flex-wrap items-center justify-center gap-4"
-              >
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
-                  href="/contact"
-                  className="group inline-flex items-center gap-2 bg-gold px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90"
+                  href="#informe"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#0b1e3f] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#142d59]"
                 >
-                  {/* TODO: native Madrid editor review */}
-                  Solicitar una Revisión Privada de Estrategia de Venta
-                  <ChevronRight
-                    size={14}
-                    className="transition-transform group-hover:translate-x-1"
-                  />
+                  Solicitar Revisión Privada de Venta
+                  <ChevronRight size={15} />
                 </a>
                 <a
                   href={CONTACT.whatsappUSEs}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-white/20 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#d6cfc2] bg-white px-5 py-3 text-sm font-semibold text-[#0b1e3f] transition-colors hover:border-[#80663c]"
                 >
-                  <MessageSquare size={14} />
-                  {/* TODO: native Madrid editor review */}
-                  WhatsApp Carlos
+                  <MessageSquare size={15} className="text-[#80663c]" />
+                  WhatsApp directo
                 </a>
-              </motion.div>
+              </div>
 
-              <motion.p
-                variants={itemVariants}
-                className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-white/70"
-              >
-                United Realty Group · CLHMS · Certified Seller Rep · FL SL705771
-              </motion.p>
-              <div className="mt-4 flex justify-center"><RanchDeskBadge lang="es" tone="light" /></div>
-              <HouseBotHero variant="sellers" lang="es" className="justify-center" />
-              <AssociationFilms lang="es" initialFilm="broward" location="es_sellers_hero" />
-            </motion.div>
+              <ul className="hp-seller-benefits" aria-label="Qué incluye su revisión privada">
+                <li>
+                  <BadgeCheck size={14} aria-hidden="true" />
+                  Rango de precio sustentado
+                </li>
+                <li>
+                  <BadgeCheck size={14} aria-hidden="true" />
+                  Cálculo neto por condado
+                </li>
+                <li>
+                  <BadgeCheck size={14} aria-hidden="true" />
+                  Sin compromiso previo
+                </li>
+              </ul>
+
+              <div className="hp-seller-accountability">
+                <img
+                  src={CONTACT.headshotSmall}
+                  alt="Carlos Uzcategui, asociado de ventas licenciado en Florida SL705771"
+                  width={56}
+                  height={56}
+                  loading="eager"
+                />
+                <div>
+                  <p className="hp-seller-accountability-name">
+                    Carlos Uzcategui · FL REALTOR® SL705771
+                  </p>
+                  <p className="hp-seller-accountability-meta">
+                    United Realty Group · CLHMS · Certified Seller Rep · Licenciado desde 2001
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="hp-seller-right">
+              <SampleSellerReviewCard lang="es" ctaHref="#informe" />
+            </div>
+          </div>
+
+          <div className="hp-seller-shell hp-seller-lower">
+            <details>
+              <summary>Consultar al asistente de Miami Desk</summary>
+              <div className="pt-3">
+                <HouseBotHero variant="sellers" lang="es" />
+              </div>
+            </details>
           </div>
         </section>
-        <section id="informe" className="bg-ivory px-4 py-12">
+        <section id="informe" className="bg-ivory px-4 py-12 scroll-mt-24">
          <div className="mx-auto max-w-2xl"><h2 className="mb-5 font-serif text-3xl text-navy">¿En cuánto podría vender y cuánto le quedaría?</h2>
           <SellerIntakeForm sourcePage="es-vender" es />
          </div>

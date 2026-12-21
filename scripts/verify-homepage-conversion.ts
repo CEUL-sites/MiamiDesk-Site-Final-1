@@ -133,14 +133,14 @@ const [
 assert.match(hero, /Start with your property address/);
 assert.match(hero, /HERO_ADDRESS_PLACEHOLDER = "Property address"/);
 assert.doesNotMatch(hero, /inputEl\.value\s*=/);
-assert.match(hero, /Know what you could <em>keep when you sell\.<\/em>/);
+assert.match(hero, /See your price range, net proceeds, and move plan <em>before you list\.<\/em>/);
 assert.match(hero, /Start My Seller Review/);
 assert.doesNotMatch(hero, /<HomeHeroMotion \/>/);
 assert.match(hero, /aria-label="Miami and South Florida REALTORS® network figures"/, "the distribution figures stay visible in the hero, not folded away");
 assert.doesNotMatch(hero, /<summary>Listing network and reach<\/summary>/);
 assert.match(hero, /<summary>Ask the Miami Desk AI assistant<\/summary>/);
 assert.doesNotMatch(hero, /seller-hero-stats/);
-assert.match(hero, /<HeroVideoBackdrop name="markets"/, "the homepage hero carries the background clip moved from the retired /markets page");
+assert.match(hero, /<SampleSellerReviewCard[\s\S]*?lang="en"/, "the homepage hero displays the interactive sample seller review before contact capture");
 assert.ok(hero.indexOf("Start My Seller Review") < hero.indexOf('aria-label="Miami and South Florida REALTORS® network figures"'));
 assert.match(hero, /<button type="submit">Start My Seller Review/, "the primary CTA submits the address in one step");
 assert.match(hero, /trackContact\("whatsapp", "hero"\)/, "the hero direct line is tracked as a contact");
@@ -204,8 +204,9 @@ assert.match(consultation, /Meet Carlos · Private Consultation/);
 
 const sectionOrder = [
   "<Hero",
-  "<HomepageListingApproach />",
   "<HomepageConsultation",
+  'id="dual-desk-routing"',
+  "<HomepageListingApproach />",
   "<Proof />",
   "<HomepageObjectives />",
   "<ListingsBrowser compact />",

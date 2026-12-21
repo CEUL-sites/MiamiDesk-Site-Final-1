@@ -30,7 +30,10 @@ export function PropertyWalkthrough({lang, chooseLanguage}: {lang: Lang; chooseL
           <a className="advisory-primary" href={COOPERATION_REGISTER_PATH[lang]+"#register"} onClick={() => track("cooperation_register")}>{t("Register a property free","Registrar un inmueble gratis")} <ArrowRight size={18} aria-hidden="true"/></a>
           <a className="global-desk-agent-link" href={PORTAL_AGENT_HASH} onClick={() => track("international_portal")}>{t("Florida agents · Find a property","Agentes de Florida · Buscar inmueble")}</a>
         </div>
-        <a className="advisory-secondary" href="#routes" onClick={() => track("compare_options")}>{t("Compare the three options","Comparar las tres opciones")}</a>
+        <div className="global-desk-role-strip">
+          <a className="advisory-secondary" href="#agent-referral-demo" onClick={() => track("agent_referral_demo")}>{t("Florida agents · See 1 property & post-intro handoff","Agentes de Florida · Ver inmueble y protocolo de referido")}</a>
+          <a className="advisory-secondary" href="#routes" onClick={() => track("compare_options")}>{t("Agencies & developers · Compare 3 tracks","Agencias y promotores · Comparar las 3 opciones")}</a>
+        </div>
       </div>
       <p className="global-desk-editorial-caption">{t("Illustrative image · Not a listing", "Imagen ilustrativa · No es un anuncio")}</p>
     </div>

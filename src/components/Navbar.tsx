@@ -70,9 +70,23 @@ export function Navbar() {
   const hideNavbarLogo = isGilmarSpain && !pastHero;
   const es = isSpanishLangRoute(currentPath);
   const navItems = es ? NAV_ITEMS_ES : NAV_ITEMS;
-  const sellLabel = es ? "Vender mi casa" : "Sell My Home";
+  const isLightHeroRoute = currentPath === "/" || currentPath === "/es" || currentPath === "/es/vender";
+  const isGlobalDeskRoute =
+    currentPath === "/global-desk" ||
+    currentPath === "/es/spain-desk" ||
+    currentPath === "/global-desk/cooperation-register" ||
+    currentPath === "/es/registro-cooperacion";
+  const sellLabel = isGlobalDeskRoute
+    ? (docLang === "es" || es ? "Solicitar revisión" : "Request Review")
+    : (es ? "Vender mi casa" : "Sell My Home");
   const isSellerPage = currentPath === "/sell" || currentPath === "/es/vender";
-  const sellHref = isSellerPage ? "#contact" : es ? "/es#list-here" : "/#list-here";
+  const sellHref = isGlobalDeskRoute
+    ? (currentPath === "/global-desk" ? "#listing-request" : currentPath === "/es/spain-desk" ? "#enviar-listing" : "/global-desk#listing-request")
+    : isSellerPage
+      ? "#contact"
+      : es
+        ? "/es#list-here"
+        : "/#list-here";
   const showSeasonalTag = shouldShowSeasonalTag({
     enabled: SEASONAL_SNOW_ENABLED,
     inWindow: isSeasonalWindowActive(),
@@ -129,8 +143,21 @@ export function Navbar() {
     return () => { document.body.style.overflow = previous; };
   }, [isOpen]);
 
-  const onLight  = scrolled;
-  const navText  = onLight ? "text-navy/75 hover:text-gold" : "text-white/70 hover:text-white";
+  const onLight  = isLightHeroRoute || (scrolled && !isGlobalDeskRoute);
+  const navText  = onLight ? "text-navy/85 hover:text-gold-ink" : "text-white/80 hover:text-white";
+  const navSurfaceClass = isGlobalDeskRoute
+    ? scrolled
+      ? "bg-[#0A1628]/96 backdrop-blur-xl border-b border-gold/25 shadow-sm py-3"
+      : seasonalVisible
+        ? "bg-[#0A1628]/88 backdrop-blur-md border-b border-white/10 pt-0 pb-3.5"
+        : "bg-[#0A1628]/85 backdrop-blur-md border-b border-white/10 py-4"
+    : onLight
+      ? seasonalVisible
+        ? "bg-[#FAF8F4]/96 backdrop-blur-xl border-b border-[#E2DDD2] shadow-sm pt-0 pb-3"
+        : "bg-[#FAF8F4]/96 backdrop-blur-xl border-b border-[#E2DDD2] shadow-sm py-3"
+      : seasonalVisible
+        ? "bg-gradient-to-b from-navy-deep/75 to-transparent pt-0 pb-3.5"
+        : "bg-gradient-to-b from-navy-deep/75 to-transparent py-5";
 
   return (
     <>
@@ -153,13 +180,7 @@ export function Navbar() {
         {es ? "Saltar al contenido" : "Skip to content"}
       </a>
       <nav
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        onLight
-          ? "bg-white/97 backdrop-blur-xl border-b border-bone/60 shadow-sm py-3"
-          : seasonalVisible
-            ? "bg-gradient-to-b from-navy-deep/70 to-transparent pt-0 pb-3.5"
-            : "bg-gradient-to-b from-navy-deep/70 to-transparent py-5"
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${navSurfaceClass}`}
     >
       {seasonalVisible && (
         <p
