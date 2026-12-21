@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Loader2, Send } from "lucide-react";
 import { PrivateMatchForm } from "./PrivateMatchForm";
-import { CONTACT } from "../../constants";
 import { trackLead, pushEvent, navigateAfterTracking } from "../../lib/analytics";
 import { getAttribution, getLeadSource } from "../../lib/attribution";
 import { submitWithBackup } from "../../lib/leadNotify";
@@ -198,7 +197,7 @@ function FullReferralIntakeForm({language = "en", initialPurpose = "agent_regist
           {status === "submitting" ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
           {status === "submitting" ? t("Sending…", "Enviando…") : clientReferral ? t("Register client referral", "Registrar cliente referido") : t("Submit professional registration", "Enviar registro profesional")}
         </button>
-        <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-navy/70">{t("Confidential · Professional review · Written agreements", "Confidencial · Revisión profesional · Acuerdos escritos")} · {CONTACT.shortLicense}</p>
+        <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-navy/70">{t("Confidential · Professional review · Written agreements", "Confidencial · Revisión profesional · Acuerdos escritos")} · {t("REALTOR® · Florida licensed real estate sales associate SL705771", "REALTOR® · Asociado de ventas inmobiliarias con licencia en Florida SL705771")}</p>
       </form>
     </div>
   );
