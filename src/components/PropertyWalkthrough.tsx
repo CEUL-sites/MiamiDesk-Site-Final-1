@@ -30,11 +30,8 @@ export function PropertyWalkthrough({lang, chooseLanguage}: {lang: Lang; chooseL
           <a className="advisory-primary" href={COOPERATION_REGISTER_PATH[lang]+"#campaign-review"} onClick={() => track("campaign_review")}>{t("Request a Miami MLS campaign review","Evaluar campaña en el MLS de Miami")} <ArrowRight size={18} aria-hidden="true"/></a>
           <a className="global-desk-agent-link" href={COOPERATION_REGISTER_PATH[lang]+"#register"} onClick={() => track("cooperation_register")}>{t("Request a free private review","Solicitar revisión privada gratuita")}</a>
         </div>
-        <div className="global-desk-role-strip">
-          <a className="advisory-secondary buyer-brief-link" href={PORTAL_AGENT_HASH} onClick={() => track("international_portal")}>{t("Florida agents · Send a buyer brief","Agentes de Florida · Enviar una solicitud de búsqueda")}</a>
-          <a className="advisory-secondary" href="#agent-referral-demo" onClick={() => track("agent_referral_demo")}>{t("See 1 property & post-intro handoff","Ver inmueble y protocolo de referido")}</a>
-          <a className="advisory-secondary" href="#routes" onClick={() => track("compare_options")}>{t("Compare the three options","Comparar las tres opciones")}</a>
-        </div>
+        <a className="advisory-secondary buyer-brief-link" href={PORTAL_AGENT_HASH} onClick={() => track("international_portal")}>{t("Florida agents · Send a buyer brief","Agentes de Florida · Enviar una solicitud de búsqueda")}</a>
+        <a className="advisory-secondary" href="#routes" onClick={() => track("compare_options")}>{t("Compare the three options","Comparar las tres opciones")}</a>
       </div>
       <p className="global-desk-editorial-caption">{t("Illustrative image · Not a listing", "Imagen ilustrativa · No es un anuncio")}</p>
     </div>

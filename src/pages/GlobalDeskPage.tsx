@@ -1,7 +1,7 @@
 import { Explore } from "../components/PageGuide";
 import "../components/landing-entry.css";
 import { PropertyWalkthrough, PropertyWalkthroughExample } from "../components/PropertyWalkthrough";
-import { AgentReferralDemo } from "../components/AgentReferralDemo";
+import { RanchDeskBadge } from "../components/RanchDeskBadge";
 import { CARLOS_PROFILE } from "../content/carlosProfile";
 import { AssociationFilms } from "../components/AssociationFilms";
 import { GlobalResearchLinks } from "../components/GlobalResearchLinks";
@@ -336,10 +336,8 @@ export default function GlobalDeskPage() {
         <Navbar />
 
         <PropertyWalkthrough lang={lang} chooseLanguage={chooseLanguage} />
-        <PropertyWalkthrough lang={lang} chooseLanguage={chooseLanguage} />
         <PropertyWalkthroughExample lang={lang} />
         <CooperationRoutes lang={lang} compact />
-        <AgentReferralDemo lang={lang} />
         <PortalBrowser lang={lang} onReview={start => {
           setListingStart(start);
           setIntakeTab("developer");
@@ -355,14 +353,8 @@ export default function GlobalDeskPage() {
             <a className="block underline" href={lang === "es" ? "/gilmar-spain?lang=es#client-referral" : "/gilmar-spain#client-referral"} onClick={() => pushEvent("global_desk_cta_click", {cta_type:"florida_agent_spain_referral",cta_location:"portal",language:lang})}>
               {lang === "es" ? "Agentes de Florida · Referir un comprador a España" : "Florida agents · Refer a buyer to Spain"}
             </a>
-            <details className="rounded-lg border border-white/15 bg-white/[0.03] px-4 py-2">
-              <summary className="cursor-pointer py-2 font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                {lang === "es" ? "Consultar al asistente de información" : "Open information assistant"}
-              </summary>
-              <div className="pb-2">
-                <HouseBotHero variant="globalDesk" lang={lang} />
-              </div>
-            </details>
+            <RanchDeskBadge lang={lang} tone="light" />
+            <HouseBotHero variant="globalDesk" lang={lang} />
             <AssociationFilms lang={lang} location="global_desk_hero" />
           </div>
         </div>

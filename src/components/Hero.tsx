@@ -10,7 +10,7 @@ import "./hero-conversion.css";
 import "./homepage-seller-hero.css";
 import { HouseBotHero } from "./housebot/HouseBotHero";
 import { HomeFlagshipFilm } from "./HomeFlagshipFilm";
-import { SampleSellerReviewCard } from "./SampleSellerReviewCard";
+import { HeroVideoBackdrop } from "./heroes/HeroVideoBackdrop";
 
 const HERO_ADDRESS_PLACEHOLDER = "Property address";
 
@@ -58,16 +58,6 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
     );
   }
 
-  function focusAddressOrConsultation() {
-    const target = document.getElementById("list-here");
-    target?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      block: "start",
-    });
-    const inputEl = target?.querySelector<HTMLInputElement>('input[name="propertyAddress"]');
-    inputEl?.focus({ preventScroll: true });
-  }
-
   function handleQuickAddress(event: FormEvent) {
     event.preventDefault();
     const trimmed = quickAddress.trim();
@@ -79,37 +69,38 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
     setAddressError("");
     setQuickAddress(trimmed);
     onAddressSubmit?.(trimmed);
-    focusAddressOrConsultation();
+    const target = document.getElementById("list-here");
+    target?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start",
+    });
+    const inputEl = target?.querySelector<HTMLInputElement>('input[name="propertyAddress"]');
+    inputEl?.focus({ preventScroll: true });
     trackMicroConversion("hp_cta_click", { type: "quick_address_hero", location: "hero_quick_intake" });
   }
 
   return (
     <section data-hp-entry="Hero" className="hero-root hp-seller-hero" aria-labelledby="seller-hero-heading">
-      <div className="hp-seller-utility">
-        <span>South Florida Seller Advisory</span>
-        <div className="hp-seller-utility-links">
-          <a href="/global-desk">Miami Global Desk (Spain &amp; LATAM) ↗</a>
-          <a href="/global-desk#agent-referral-demo">Florida Agent Referrals ↗</a>
-        </div>
-      </div>
-
+      {/* Background clip (house to aerial, Florida map, globe network), moved here from the retired /markets hero.
+          Poster paints first; the clip loads only after page load, and never on data-saver, 2g or reduced motion. */}
+      <HeroVideoBackdrop name="markets" position="center 40%" />
       <div className="hp-seller-intro">
-        <div className="hp-seller-left">
-          <p className="hp-seller-kicker">Broward &amp; Miami-Dade · Private seller review</p>
-          <h1 id="seller-hero-heading">
-            See your price range, net proceeds, and move plan <em>before you list.</em>
-          </h1>
+        <div className="hp-seller-message">
+          <p className="hp-seller-kicker">South Florida · Private seller review</p>
+          <h1 id="seller-hero-heading">What could your <em>home sell for?</em></h1>
           <p className="hp-seller-promise">
-            Inspect the sample review first. Enter your address when ready—Carlos prepares the same written analysis for your home using closed local sales.
+            We’ll compare recent sales near you, estimate what you could keep and discuss when to list.
           </p>
 
+        </div>
+
+
+
+        <div className="hp-seller-actions">
           <div className="hp-seller-address" data-sticky-cta-guard>
             {/* action keeps a no-JavaScript visitor on course to the consultation intake. */}
             <form action="#list-here" onSubmit={handleQuickAddress} noValidate>
-              <div className="hp-seller-address-top">
-                <label htmlFor="hero-quick-address">Start with your property address</label>
-                <span className="hp-seller-address-badge">Confidential · No obligation</span>
-              </div>
+              <label htmlFor="hero-quick-address">Start with your property address</label>
               <div className="hp-seller-address-row">
                 <div className="hp-seller-address-field">
                   <MapPin size={17} aria-hidden="true" />
@@ -148,64 +139,40 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
               <MessageCircle size={14} aria-hidden="true" /> WhatsApp Carlos
             </a>
           </p>
-
-          <div className="hp-seller-accountability">
-            <img
-              src={CONTACT.headshotSmall}
-              alt="Carlos Uzcategui, Florida Licensed Realtor SL705771"
-              width={54}
-              height={54}
-              loading="eager"
-              decoding="async"
-            />
-            <div>
-              <strong>Prepared directly by Carlos Uzcategui · FL Realtor® SL705771</strong>
-              <p>
-                {figures.yearsLicensed.value} years in South Florida · Affiliated with United Realty Group · Licensed since 2001 · English &amp; Spanish
-              </p>
-            </div>
-          </div>
+          <p className="hp-seller-credentials">
+            Carlos Uzcategui <span>·</span> {figures.yearsLicensed.value} years in South Florida
+            <br />Affiliated with United Realty Group <span>·</span> Licensed since 2001 <span>·</span> English &amp; Spanish
+          </p>
         </div>
 
-        <div className="hp-seller-right">
-          <SampleSellerReviewCard
-            lang="en"
-            ctaHref="#list-here"
-            onRequestReview={() => {
-              trackMicroConversion("hp_cta_click", { type: "sample_review_cta", location: "hero_sample_card" });
-              focusAddressOrConsultation();
-            }}
-          />
-        </div>
-      </div>
-
-      <div className="hp-seller-shell">
+        <HomeFlagshipFilm />
         <ul className="hp-seller-benefits" aria-label="Your review includes">
           <li><ChartNoAxesCombined aria-hidden="true" /> Sale price range</li>
           <li><Wallet aria-hidden="true" /> Net after costs</li>
           <li><CalendarDays aria-hidden="true" /> Move timing</li>
         </ul>
+      </div>
 
-        <details className="hp-other">
-          <summary>Who can find your listing?</summary>
-          <div className="hp-seller-reach" aria-labelledby="hero-reach-heading">
-            <h2 id="hero-reach-heading" className="hp-seller-reach-title">How listing distribution works</h2>
-            <p className="hp-seller-reach-intro">Cooperating agents can discover eligible listings in the MLS of Miami and South Florida REALTORS® and share them with buyers.</p>
-            <ul aria-label="Miami and South Florida REALTORS® network figures">
-              {REACH_LAYERS.map((layer) => (
-                <li key={layer.label}><strong>{layer.value}</strong><span>{layer.label}</span></li>
-              ))}
-            </ul>
-            <p className="hp-seller-reach-note">
-              Distribution is subject to property eligibility, MLS rules and partner participation. Not all properties
-              appear on all websites and apps, and participating sites may change.
-            </p>
-            <p className="hp-seller-reach-source">
-              Sources: Miami and South Florida REALTORS® (members, post-merger May 11, 2026); Realtors Property Resource
-              (RPR) National MLS data exchange; MIAMI REALTORS® International Referral Network and MIAMI REALTORS®
-              syndication (global portals, languages); MIAMI REALTORS® Global Council (international agreements).
-            </p>
-          </div>
+      <div className="hp-seller-shell">
+        <details className="hp-other"><summary>Who can find your listing?</summary>
+        <div className="hp-seller-reach" aria-labelledby="hero-reach-heading">
+          <h2 id="hero-reach-heading" className="hp-seller-reach-title">How listing distribution works</h2>
+          <p className="hp-seller-reach-intro">Cooperating agents can discover eligible listings in the MLS of Miami and South Florida REALTORS® and share them with buyers.</p>
+          <ul aria-label="Miami and South Florida REALTORS® network figures">
+            {REACH_LAYERS.map((layer) => (
+              <li key={layer.label}><strong>{layer.value}</strong><span>{layer.label}</span></li>
+            ))}
+          </ul>
+          <p className="hp-seller-reach-note">
+            Distribution is subject to property eligibility, MLS rules and partner participation. Not all properties
+            appear on all websites and apps, and participating sites may change.
+          </p>
+          <p className="hp-seller-reach-source">
+            Sources: Miami and South Florida REALTORS® (members, post-merger May 11, 2026); Realtors Property Resource
+            (RPR) National MLS data exchange; MIAMI REALTORS® International Referral Network and MIAMI REALTORS®
+            syndication (global portals, languages); MIAMI REALTORS® Global Council (international agreements).
+          </p>
+        </div>
         </details>
 
         <div className="hp-seller-lower">
@@ -214,10 +181,6 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
             <a href="#search"><Search size={14} aria-hidden="true" /> Search homes</a>
             <a href="/global-desk">International property services</a>
           </nav>
-          <details>
-            <summary>Watch the 40-second overview film</summary>
-            <HomeFlagshipFilm />
-          </details>
           <details>
             <summary>Ask the Miami Desk AI assistant</summary>
             <HouseBotHero variant="home" />

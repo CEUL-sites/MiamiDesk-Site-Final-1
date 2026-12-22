@@ -15,9 +15,7 @@ section.global-desk-editorial[data-hp-entry] {
 .global-desk-editorial-inner {max-width:1320px;margin:auto}
 .global-desk-editorial-top {display:flex;align-items:center;justify-content:space-between;gap:12px}
 .global-desk-editorial-top .advisory-eyebrow,.global-desk-editorial-top .global-language {margin:0}
-.global-desk-editorial-top .global-language {background:rgba(10,22,40,0.88);padding:4px;border-radius:8px;border:1px solid rgba(197,168,128,0.4)}
-.global-desk-editorial-top button {flex:none;border-radius:5px}
-.global-desk-role-strip {display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:8px}
+.global-desk-editorial-top button {flex:none}
 .global-desk-editorial-copy {max-width:690px;padding:clamp(30px,5.5vw,85px) 0 42px}
 section.global-desk-editorial[data-hp-entry] h1 {margin:0;text-wrap:pretty}
 .global-desk-editorial .advisory-primary {gap:9px}
