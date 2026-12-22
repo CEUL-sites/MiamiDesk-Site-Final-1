@@ -25,3 +25,11 @@ Upload via GitHub: go to this folder → Add file → Upload files.
 - carlos-waterfront-editorial-20261012.jpg: derivative of the approved carlos-miami-river.webp photograph. Non-generative Adobe tone correction and proportional resize to 1600 × 901; used on the buyer and Global Desk pages.
 - carlos-media-team-editorial-20261012.jpg: derivative of the approved carlos-property-media-team.webp photograph. Same non-generative treatment and dimensions; used as documentary imagery in the homepage seller execution section. The other people are described as the property media team, without implying brokerage affiliation.
 - Carlos approved selection, photo treatment, implementation and publication on October 12, 2026. Original photographs are retained.
+
+## Global Desk and Agents films — December 22, 2026
+
+- `videos/property-journey-wide.mp4`, `videos/property-journey-phone.mp4` and their posters `property-journey-wide.webp`, `property-journey-phone.webp`: silent 21-second film beside the five Global Desk steps. Both cuts share the timing in `PropertyJourney.tsx`.
+  - AI-generated illustrations, already on the site unless noted: `madrid_piso_entrance.mp4`, `matterport_tour_global.mp4`, `matterport_tour_2.mp4`, `luxury_home_walkthrough.mp4`, and a handshake scene from Carlos's marketing folder. They are not listings or actual agents, and the note under the film says so.
+  - Real: `carlos-waterfront-editorial-20261012.jpg` (pan and zoom only) and Carlos's video of the United Realty Group office in Weston.
+  - Globe: rendered in Blender from Natural Earth outlines (public domain, via world-atlas). The 18 lights mark the South Florida office cities listed in `UrgCorporateShowcase.tsx`; positions are approximate.
+- `videos/urg-headquarters-tour.mp4`: silent loop cut from the brokerage's own headquarters video (exterior, entrance, elevator hall, reception). Real footage, slowed, no people shown. Used behind the Agents headline on wide screens.
