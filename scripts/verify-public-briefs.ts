@@ -39,6 +39,16 @@ for (const brief of [buyerBrief(""), spainBrief("")]) {
   assert.equal(pdf.subarray(0, 5).toString("latin1"), "%PDF-", `${brief.file}: not a PDF`);
 }
 
+// The seller net sheet has no source file, but its text is stored uncompressed (WinAnsi), so read the PDF itself.
+const netSheet = fs
+  .readFileSync(path.join(process.cwd(), "public", LEAD_MAGNETS.sellerNetSheet.url))
+  .toString("latin1")
+  .replace(/\\(\d{3})/g, (_, octal: string) => String.fromCharCode(parseInt(octal, 8)));
+for (const line of [PUBLIC_COMPLIANCE, NAR_MEMBERSHIP_NOTICE]) {
+  assert.ok(netSheet.includes(`(${line}) Tj`), `seller net sheet: missing "${line}"`);
+}
+assert.ok(!/Florida Licensed Realtor|\+34\b/i.test(netSheet), "seller net sheet: retired licence line or phone number");
+
 const linked = [LEAD_MAGNETS.buyerBrief.url, LEAD_MAGNETS.spainActivation.url];
 assert.deepEqual(linked, [`/${buyerBrief("").file}`, `/${spainBrief("").file}`], "LEAD_MAGNETS must point at the rendered files");
-console.log("Public briefs verification passed for 2 PDFs.");
+console.log("Public briefs verification passed for 3 PDFs.");
