@@ -2995,5 +2995,131 @@
         ]
       }
     ]
+  },
+  "south-florida-market-by-market-what-buyers-verify-2026": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/south-florida-market-by-market-what-buyers-verify-2026#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "inLanguage": "en-US",
+        "headline": "South Florida Market by Market: What Buyers Verify (2027)",
+        "datePublished": "2026-11-12T08:00:00-05:00",
+        "dateModified": "2026-12-19T07:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/south-florida-market-by-market-what-buyers-verify-2026.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#person",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida licensed real estate sales associate",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "11 South Florida cities by Q3 2026 supply, Nov 2026 county medians, 7.15% rates, Dec 31 SIRS & Amendment 3 cutoffs, and what buyers verify first.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/south-florida-market-by-market-what-buyers-verify-2026"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1200 S Pine Island Rd, Suite 600",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "South Florida Submarket Buyer Due Diligence and Seller Strategy",
+          "Miami-Dade Broward and Palm Beach Home Valuation and CMA Pricing",
+          "Florida Form SPDR-5 and Form RCD-9 Condo SIRS Disclosures",
+          "Certified Luxury Home Marketing Specialist",
+          "Certified Seller Representative",
+          "South Florida MLS Distribution and Bilateral Referrals"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/south-florida-market-by-market-what-buyers-verify-2026#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How Do Single-Family and Condo Supply Differ Across South Florida Entering 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In MIAMI REALTORS® November 2026 county reports (released December 15, 2026), single-family homes held 4.4 months of supply in Broward ($650,000 median), 4.9 months in Palm Beach ($673,000), and 5.5 months in Miami-Dade ($700,000), whereas condos carried 9.1 months in Palm Beach ($302,000), 10.9 months in Broward ($257,000), and 13.1 months in Miami-Dade ($397,490). At Q3 2026 city level, tight single-family markets like Boca Raton (3.4 months) and Plantation (3.6 months) contrast sharply with Brickell/Miami (16.8 months) and Sunny Isles Beach (18.9 months) condos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What Documents Should South Florida Sellers Assemble Before Going Live in 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Single-family sellers should assemble municipal permit records, recent surveys, elevation certificates, OIR-B1-1802 wind mitigation and 4-point roof/HVAC reports, HOA/CDD budgets, and Florida Realtors Form SPDR-5 (Rev. 12/26). Condominium sellers should compile Form RCD-9 (Rev. 12/26), HB 913 Structural Integrity Reserve Studies, milestone inspections, budgets, and Fannie Mae Form 1076 financing packages because only 21 of 2,397 (0.9%) tri-county condo buildings hold active FHA approval."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should Sellers Fix Every Inspection Item Before Listing a South Florida Property?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not necessarily. Open permits, code violations, and roof or electrical issues that block buyer insurance underwriting should typically be cured or documented upfront, whereas cosmetic updates are often better priced into the Comparative Market Analysis. A pre-listing review determines which repairs protect net proceeds versus which items can be disclosed and priced cleanly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How Do the 2027 Conforming Loan Limit, Citizens Flood Mandate, and Amendment 3 Affect Negotiations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase threshold to $1,069,250, while Citizens personal wind policies (excluding HO-6 condo policies) require separate flood coverage. Owners establishing Florida residency by December 31, 2026 qualify for Amendment 3's expanded non-school homestead tiers ($150,000 in 2027; $250,000 in 2028) by filing Form DR-501 by March 1, 2027, and Fla. Stat. § 689.261 changes online portal tax displays on February 1, 2027."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/south-florida-market-by-market-what-buyers-verify-2026#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "South Florida Market by Market: What Buyers Verify (2027)",
+            "item": "https://homesprofessional.com/journal/south-florida-market-by-market-what-buyers-verify-2026"
+          }
+        ]
+      }
+    ]
   }
 }
