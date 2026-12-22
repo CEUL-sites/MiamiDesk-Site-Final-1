@@ -1,235 +1,270 @@
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { Loader2 } from "lucide-react";
 import { Consultation } from "./Consultation";
-import React, { useId, useRef, useState } from "react";
-import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { CONTACT, PUBLIC_COMPLIANCE } from "../constants";
-import { trackLead, pushEvent } from "../lib/analytics";
+import { trackContact, trackLead, pushEvent } from "../lib/analytics";
 import { getAttribution, getLeadSource } from "../lib/attribution";
 import { submitWithBackup } from "../lib/leadNotify";
 import { usePropertyPhotos } from "../lib/leadPhotos";
 import { PropertyPhotosField } from "./forms/PropertyPhotosField";
+import { CONTACT_TOPICS, parseReach, topicFields, type ContactTopic } from "./contactFormModel";
 
-const INITIAL_FORM_DATA = {
-  name: "",
-  email: "",
-  phone: "",
-  propertyAddress: "",
-  city: "",
-  timeline: "30-90 days",
-  inquiryIntent: "",
-  message: ""
-};
+type Lang = "en" | "es";
 
-const encodeForm = (data: Record<string, string>) =>
-  new URLSearchParams(data).toString();
+const EMPTY = { name: "", reach: "", answer: "", timeline: "", message: "" };
+
+const COPY = {
+  en: {
+    title: "Write to Carlos",
+    topicsLabel: "What is it about?",
+    topics: { seller: "Selling", buyer: "Buying", international: "International property", referral: "Referring a client", other: "Something else" },
+    questions: {
+      seller: { label: "Which property are you thinking of selling?", hint: "Address, city or community" },
+      buyer: { label: "What are you looking for?", hint: "Area, type of home and budget" },
+      international: { label: "Where is the property, and what is your goal?", hint: "City, type of property and number of units" },
+      referral: { label: "What does your client need?", hint: "Buying or selling, area and timing" },
+      other: { label: "How can Carlos help?", hint: "A sentence is enough" },
+    },
+    name: "Your name", reach: "Phone or email", reachHint: "Whichever you prefer",
+    details: "Add timing, photos or notes (optional)", when: "When would you like to move?", whenEmpty: "Choose a time",
+    times: ["Immediately", "30-90 days", "3-6 months", "6+ months", "Exploring options"],
+    notes: "Anything else he should know?",
+    send: "Send to Carlos", sending: "Sending", note: "No commitment. Carlos replies personally, in English or Spanish.",
+    errors: {
+      name: "Please enter your name.",
+      reach: "Please enter a phone number with its area code, or an email address.",
+      timeout: "The request timed out. Please try again, or call or send a WhatsApp message.",
+      failed: "The message could not be sent. Please try again, or call or send a WhatsApp message.",
+    },
+    doneTitle: "Carlos has your message.",
+    doneBody: "He will reply to the phone or email you gave. If it cannot wait, call or send a WhatsApp message.",
+    whatsapp: "WhatsApp Carlos", again: "Send another message",
+  },
+  es: {
+    title: "Escriba a Carlos",
+    topicsLabel: "¿De qué se trata?",
+    topics: { seller: "Vender", buyer: "Comprar", international: "Propiedad internacional", referral: "Referir un cliente", other: "Otro tema" },
+    questions: {
+      seller: { label: "¿Qué propiedad piensa vender?", hint: "Dirección, ciudad o comunidad" },
+      buyer: { label: "¿Qué está buscando?", hint: "Zona, tipo de vivienda y presupuesto" },
+      international: { label: "¿Dónde está la propiedad y cuál es su objetivo?", hint: "Ciudad, tipo de propiedad y número de unidades" },
+      referral: { label: "¿Qué necesita su cliente?", hint: "Comprar o vender, zona y plazo" },
+      other: { label: "¿En qué puede ayudarle Carlos?", hint: "Una frase es suficiente" },
+    },
+    name: "Su nombre", reach: "Teléfono o correo", reachHint: "El que prefiera",
+    details: "Agregar plazo, fotos o notas (opcional)", when: "¿Cuándo le gustaría mudarse?", whenEmpty: "Elija un plazo",
+    times: ["De inmediato", "30-90 días", "3-6 meses", "6+ meses", "Explorando opciones"],
+    notes: "¿Algo más que deba saber?",
+    send: "Enviar a Carlos", sending: "Enviando", note: "Sin compromiso. Carlos responde personalmente, en español o inglés.",
+    errors: {
+      name: "Indique su nombre.",
+      reach: "Indique un teléfono con código de área o un correo electrónico.",
+      timeout: "La solicitud tardó demasiado. Inténtelo de nuevo, llame o escriba por WhatsApp.",
+      failed: "No se pudo enviar el mensaje. Inténtelo de nuevo, llame o escriba por WhatsApp.",
+    },
+    doneTitle: "Carlos tiene su mensaje.",
+    doneBody: "Responderá al teléfono o correo que indicó. Si no puede esperar, llame o escriba por WhatsApp.",
+    whatsapp: "WhatsApp con Carlos", again: "Enviar otro mensaje",
+  },
+} as const;
+
+const encodeForm = (data: Record<string, string>) => new URLSearchParams(data).toString();
 
 /**
- * @param desk Optional desk segment from the contact-page query string
- *   (e.g. "spain-developer", "spain-agency", "global"). When present it is
- *   submitted with the lead and attached to analytics so inbound requests
- *   arrive pre-segmented to the right desk.
+ * The short contact form: a topic, a name, a phone or email, and one question that fits the topic.
+ *
+ * @param topic Topic chosen by the link that brought the visitor (`?intent=`), if any.
+ * @param desk  Global Desk segment from `?desk=`. Sent only while the topic is international.
  */
-export type ContactIntent = "seller" | "buyer" | "international" | "referral";
-export function LeadForm({ desk: suppliedDesk, intent = "seller", compactHeading = false }: { desk?: string; intent?: ContactIntent; compactHeading?: boolean } = {}) {
+export function LeadForm({ lang = "en", topic: initialTopic, desk, compactHeading = false }: {
+  lang?: Lang; topic?: ContactTopic; desk?: string; compactHeading?: boolean;
+} = {}) {
+  const t = COPY[lang];
   const Heading = compactHeading ? "h2" : "h3";
-  const desk = suppliedDesk || (intent === "international" ? "global" : intent === "seller" ? undefined : intent);
-  const contactMode = intent !== "seller" || !!suppliedDesk;
-  const intentLabel = { seller: "Seller Strategy", buyer: "Buyer Consultation", international: "International Partnership", referral: "Professional Referral" }[intent];
-  const whatsapp = `https://wa.me/19548656622?text=${encodeURIComponent(`Hello Carlos, I would like to discuss a ${intentLabel.toLowerCase()}.`)}`;
-  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [errorMessage, setErrorMessage] = useState("");
+  const [topic, setTopic] = useState<ContactTopic | null>(initialTopic ?? null);
+  const [form, setForm] = useState(EMPTY);
+  const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
+  const [error, setError] = useState<{ field?: "name" | "reach"; text: string } | null>(null);
   const photos = usePropertyPhotos();
-  const formStartFired = useRef(false);
+  const started = useRef(false);
   const renderedAt = useRef(Date.now());
+  const nameRef = useRef<HTMLInputElement>(null);
+  const reachRef = useRef<HTMLInputElement>(null);
   const uid = useId();
-  const fid = (k: string) => `${uid}-${k}`;
+  const fid = (key: string) => `${uid}-${key}`;
+  useEffect(() => { if (initialTopic) setTopic(initialTopic); }, [initialTopic]);
 
-  const handleFormFocus = () => {
-    if (formStartFired.current || navigator.webdriver) return;
-    formStartFired.current = true;
-    pushEvent("form_start", {
-      form_name: "seller-consultation",
-      page_path: window.location.pathname,
-      funnel_stage: "bottom_funnel",
-    });
+  const question = t.questions[topic ?? "other"];
+  const askAddress = topic === "seller";
+  const askDetails = topic === "seller" || topic === "buyer" || topic === "international";
+  const set = (key: keyof typeof EMPTY, value: string) => {
+    setForm((current) => ({ ...current, [key]: value }));
+    if (error?.field === key) setError(null);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const onFocus = () => {
+    if (started.current || navigator.webdriver) return;
+    started.current = true;
+    pushEvent("form_start", { form_name: "seller-consultation", page_path: window.location.pathname, funnel_stage: "bottom_funnel" });
+  };
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (status === "submitting") return;
+    const name = form.name.trim();
+    const reach = parseReach(form.reach);
+    if (!name) { setError({ field: "name", text: t.errors.name }); nameRef.current?.focus(); return; }
+    if (!reach) { setError({ field: "reach", text: t.errors.reach }); reachRef.current?.focus(); return; }
     setStatus("submitting");
-    setErrorMessage("");
+    setError(null);
     // Optional photos upload as they are picked; wait briefly for any still sending.
     const photoFields = await photos.finalize(20000);
-
+    const route = topicFields(topic, desk);
+    const answer = form.answer.trim();
+    const lead = {
+      name, email: reach.email, phone: reach.phone,
+      propertyAddress: askAddress ? answer : "",
+      city: "",
+      timeline: askDetails ? form.timeline : "",
+      message: [askAddress ? "" : answer, askDetails ? form.message.trim() : ""].filter(Boolean).join("\n\n"),
+    };
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 12000);
-
     try {
       await submitWithBackup(
         () => fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        signal: controller.signal,
-        body: encodeForm({
-          "form-name": "seller-consultation",
-          "bot-field": "",
-          formRenderedAt: String(renderedAt.current),
-          ...formData,
-          ...photoFields,
-          ...(desk ? { desk } : {}),
-          sourcePage: "seller-consultation",
-          ...getAttribution()
-        })
-      }),
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          signal: controller.signal,
+          body: encodeForm({
+            "form-name": "seller-consultation",
+            "bot-field": "",
+            formRenderedAt: String(renderedAt.current),
+            ...lead,
+            inquiryIntent: route.inquiryIntent,
+            language: lang,
+            ...photoFields,
+            ...(route.desk ? { desk: route.desk } : {}),
+            sourcePage: "seller-consultation",
+            ...getAttribution(),
+          }),
+        }),
         {
-        name: formData.name, email: formData.email, phone: formData.phone,
-        propertyAddress: formData.propertyAddress, city: formData.city, timeline: formData.timeline,
-        message: formData.message, sourcePage: "seller-consultation", formName: "seller-consultation", leadSource: getLeadSource(),
-        botField: "", formRenderedAt: String(renderedAt.current),
-        ...(desk ? { desk } : {}),
-        crmFields: { inquiryIntent: formData.inquiryIntent, ...(photoFields.photoBatch ? photoFields : {}) },
-      },
+          ...lead, sourcePage: "seller-consultation", formName: "seller-consultation", leadSource: getLeadSource(),
+          botField: "", formRenderedAt: String(renderedAt.current),
+          ...(route.desk ? { desk: route.desk } : {}),
+          crmFields: { inquiryIntent: route.inquiryIntent, language: lang, ...(photoFields.photoBatch ? photoFields : {}) },
+        },
       );
-      trackLead(desk ? (desk === "buyer" ? "buyer" : "agent") : formData.inquiryIntent === "seller" ? "seller" : formData.inquiryIntent === "buyer" ? "buyer" : "inquiry", { form: "seller-consultation", form_location: window.location.pathname, ...(desk ? { desk } : {}) });
+      trackLead(topic === "seller" ? "seller" : topic === "buyer" ? "buyer" : route.desk ? "agent" : "inquiry", {
+        form: "seller-consultation", form_location: window.location.pathname, ...(route.desk ? { desk: route.desk } : {}),
+      });
       setStatus("success");
-      setFormData(INITIAL_FORM_DATA);
+      setForm(EMPTY);
       photos.reset();
-    } catch (error) {
-      const message =
-        error instanceof DOMException && error.name === "AbortError"
-          ? "The request timed out. Please use WhatsApp or try again."
-          : "The form could not be submitted. Please use WhatsApp or try again.";
-      setErrorMessage(message);
-      setStatus("error");
+    } catch (cause) {
+      setError({ text: cause instanceof DOMException && cause.name === "AbortError" ? t.errors.timeout : t.errors.failed });
+      setStatus("idle");
     } finally {
       window.clearTimeout(timeout);
     }
   };
 
+  const whatsapp = lang === "es" ? CONTACT.whatsappHelloEs : CONTACT.whatsappHello;
+
   if (status === "success") {
     return (
-      <div role="status" aria-live="polite" className="relative overflow-hidden border border-bone bg-gradient-to-b from-white to-ivory p-5 shadow-2xl md:p-8 lg:p-12">
-        <div className="absolute inset-x-0 top-0 h-1 bg-gold" />
-        <div className="relative z-10 py-7 text-center md:py-12">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-gold/10 text-gold md:mb-6">
-            <CheckCircle2 size={34} />
-          </div>
-          <div className="font-mono mb-3 text-xs uppercase tracking-[0.12em] text-gold-ink">Request Received</div>
-          <Heading className="font-serif text-2xl text-navy md:text-3xl">Our team will review your inquiry.</Heading>
-          <p className="mx-auto mt-4 max-w-md font-sans text-sm leading-relaxed text-navy/70">
-            Your request has been routed through HomesProfessional.com. For urgent timing, use WhatsApp at {CONTACT.phoneUS}.
-          </p>
-          {intent !== "referral" && <Consultation initial={intent} />}
-          <button type="button" onClick={() => setStatus("idle")} className="mt-8 bg-navy px-8 py-4 font-sans text-xs font-bold uppercase tracking-[0.2em] text-white transition-colors hover:bg-gold">
-            Send Another Request
-          </button>
-        </div>
+      <div className="cf" role="status" aria-live="polite">
+        <Heading className="cf-title">{t.doneTitle}</Heading>
+        <p>{t.doneBody}</p>
+        <p className="cf-links">
+          <a href={CONTACT.phoneUSLink} onClick={() => trackContact("phone", "contact_form")}>{CONTACT.phoneUSDisplay}</a>
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => trackContact("whatsapp", "contact_form")}>{t.whatsapp}</a>
+        </p>
+        {topic !== "referral" && topic !== "other" && topic && <Consultation initial={topic} es={lang === "es"} />}
+        <button type="button" className="cf-again" onClick={() => setStatus("idle")}>{t.again}</button>
       </div>
     );
   }
 
   return (
-    <div className="relative overflow-hidden border border-bone bg-white p-5 shadow-2xl md:p-8 lg:p-12">
-      <div className="absolute inset-x-0 top-0 h-1 bg-gold" />
-      <div className="absolute right-0 top-0 h-32 w-32 -translate-y-16 translate-x-16 -rotate-45 bg-ivory" />
-      <div className="relative z-10">
-        <div className={`${compactHeading ? "contact-form-heading " : ""}mb-5 md:mb-8`}>
-          <div className="font-mono mb-2 text-xs uppercase tracking-[0.12em] text-gold-ink">Private Access · Carlos Uzcategui</div>
-          <Heading className="font-serif text-2xl text-navy md:text-3xl">{contactMode ? intentLabel : "Request a Seller Strategy Review"}</Heading>
-          <p className="mt-3 font-sans text-[13px] font-light leading-relaxed text-navy/70">
-            {contactMode ? "Share your objectives and how Carlos can reach you. Property details are optional for buyers, partners and referrals." : "Share your property address, timing and objectives so Carlos can prepare for your conversation."}
-          </p>
-        </div>
-
-        <form name="seller-consultation" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleSubmit} onFocus={handleFormFocus} className="space-y-4 md:space-y-6">
-          <input type="hidden" name="form-name" value="seller-consultation" />
-          {desk && <input type="hidden" name="desk" value={desk} readOnly />}
-          {!desk && <div className="flex flex-col gap-2">
-            <label className="input-label" htmlFor={fid("inquiryIntent")}>What would you like to discuss? (optional)</label>
-            <select id={fid("inquiryIntent")} name="inquiryIntent" className="form-input" value={formData.inquiryIntent} onChange={(e) => setFormData({ ...formData, inquiryIntent: e.target.value })}>
-              <option value="">Please select</option><option value="seller">Selling a property</option><option value="buyer">Buying a property</option><option value="professional">Professional or business inquiry</option><option value="unsure">Something else / not sure</option>
-            </select>
-          </div>}
-          <div style={{ position: "absolute", left: "-9999px", top: "-9999px" }} aria-hidden="true">
-            <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" />
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-            <div className="flex flex-col gap-2">
-              <label className="input-label" htmlFor={fid("name")}>Full Name</label>
-              <input required id={fid("name")} name="name" type="text" autoComplete="name" placeholder="Name" className="form-input" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} />
-            </div>
-            <div className="flex flex-col gap-2">
-              <label className="input-label" htmlFor={fid("email")}>Email Address</label>
-              <input required id={fid("email")} name="email" type="email" autoComplete="email" placeholder="Email" className="form-input" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} />
-            </div>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-            <div className="flex flex-col gap-2">
-              <label className="input-label" htmlFor={fid("phone")}>Phone / WhatsApp</label>
-              <input required id={fid("phone")} name="phone" type="tel" autoComplete="tel" placeholder="+1..." className="form-input" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} />
-            </div>
-            <div className="flex flex-col gap-2">
-              <label className="input-label" htmlFor={fid("timeline")}>Timeline</label>
-              <div className="relative">
-                <select id={fid("timeline")} name="timeline" className="form-input w-full cursor-pointer appearance-none pr-9" value={formData.timeline} onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}>
-                  <option>Immediately</option>
-                  <option>30-90 days</option>
-                  <option>3-6 months</option>
-                  <option>6+ months</option>
-                  <option>Exploring options</option>
-                </select>
-                <span aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gold-ink">▾</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-            <div className="flex flex-col gap-2">
-              <label className="input-label" htmlFor={fid("propertyAddress")}>Property address{contactMode ? " (optional)" : ""}</label>
-              <input required={!contactMode} id={fid("propertyAddress")} name="propertyAddress" type="text" autoComplete="street-address" placeholder="Street address" className="form-input" value={formData.propertyAddress} onChange={(e) => setFormData({ ...formData, propertyAddress: e.target.value })} />
-            </div>
-            <div className="flex flex-col gap-2">
-              <label className="input-label" htmlFor={fid("city")}>City{contactMode ? " (optional)" : ""}</label>
-              <input required={!contactMode} id={fid("city")} name="city" type="text" autoComplete="address-level2" placeholder="Weston, Coral Gables, Brickell" className="form-input" value={formData.city} onChange={(e) => setFormData({ ...formData, city: e.target.value })} />
-            </div>
-          </div>
-
-          <PropertyPhotosField photos={photos} tone="light" />
-
-          <div className="flex flex-col gap-2">
-            <label className="input-label" htmlFor={fid("message")}>Message</label>
-            <textarea id={fid("message")} name="message" rows={4} placeholder="What would you like Carlos to help you decide?" className="form-input" value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} />
-          </div>
-
-          <p role="alert" aria-live="assertive" className="min-h-0">
-            {status === "error" && (
-              <span className="font-sans text-sm text-red-700 font-medium mt-2 inline-block">
-                {errorMessage}
-              </span>
-            )}
-          </p>
-
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
-            <span className="text-navy/70">Prefer to talk now?</span>
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center text-gold-ink underline hover:text-gold-deep">
-              WhatsApp US +1 954-865-6622
-            </a>
-            <a href={`mailto:${CONTACT.email}`} className="inline-flex min-h-6 items-center text-gold-ink underline hover:text-gold-deep">
-              {CONTACT.email}
-            </a>
-          </div>
-
-          <button type="submit" disabled={status === "submitting"} className="group flex w-full items-center justify-center gap-3 bg-navy py-5 font-sans text-xs font-bold uppercase tracking-[0.28em] text-white shadow-lg shadow-gold/10 transition-all hover:bg-gold disabled:opacity-60">
-            {status === "submitting" ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />}
-            {status === "submitting" ? "Sending…" : "Request a Private Conversation"}
-          </button>
-          <p className="font-mono text-center text-xs uppercase tracking-[0.12em] text-navy/70">
-            {PUBLIC_COMPLIANCE}
-          </p>
-        </form>
+    <form
+      className="cf" name="seller-consultation" method="POST" data-netlify="true" netlify-honeypot="bot-field"
+      onSubmit={submit} onFocus={onFocus} noValidate
+    >
+      <input type="hidden" name="form-name" value="seller-consultation" />
+      <div style={{ position: "absolute", left: "-9999px", top: "-9999px" }} aria-hidden="true">
+        <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" />
       </div>
-    </div>
+      <Heading className="cf-title">{t.title}</Heading>
+
+      <fieldset className="cf-topics">
+        <legend>{t.topicsLabel}</legend>
+        <div>
+          {CONTACT_TOPICS.map((value) => (
+            <label key={value}>
+              <input type="radio" name="inquiryTopic" value={value} checked={topic === value} onChange={() => setTopic(value)} />
+              <span>{t.topics[value]}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="cf-pair">
+        <div>
+          <label htmlFor={fid("name")}>{t.name}</label>
+          <input
+            ref={nameRef} id={fid("name")} name="name" type="text" autoComplete="name" required value={form.name}
+            aria-invalid={error?.field === "name"} aria-describedby={error?.field === "name" ? fid("error") : undefined}
+            onChange={(event) => set("name", event.target.value)}
+          />
+        </div>
+        <div>
+          <label htmlFor={fid("reach")}>{t.reach}</label>
+          <input
+            ref={reachRef} id={fid("reach")} name="reach" type="text" autoComplete="email" autoCapitalize="none" spellCheck={false} required
+            placeholder={t.reachHint} value={form.reach}
+            aria-invalid={error?.field === "reach"} aria-describedby={error?.field === "reach" ? fid("error") : undefined}
+            onChange={(event) => set("reach", event.target.value)}
+          />
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor={fid("answer")}>{question.label}</label>
+        {askAddress ? (
+          <input id={fid("answer")} name="propertyAddress" type="text" autoComplete="street-address" placeholder={question.hint} value={form.answer} onChange={(event) => set("answer", event.target.value)} />
+        ) : (
+          <textarea id={fid("answer")} name="message" rows={3} placeholder={question.hint} value={form.answer} onChange={(event) => set("answer", event.target.value)} />
+        )}
+      </div>
+
+      {askDetails && (
+        <details className="cf-more">
+          <summary>{t.details}</summary>
+          <div>
+            <label htmlFor={fid("timeline")}>{t.when}</label>
+            <select id={fid("timeline")} name="timeline" value={form.timeline} onChange={(event) => set("timeline", event.target.value)}>
+              <option value="">{t.whenEmpty}</option>
+              {/* The stored value stays in English so the CRM and lead score read one list. */}
+              {t.times.map((time, index) => <option key={time} value={COPY.en.times[index]}>{time}</option>)}
+            </select>
+          </div>
+          <div>
+            <label htmlFor={fid("notes")}>{t.notes}</label>
+            <textarea id={fid("notes")} name="notes" rows={3} value={form.message} onChange={(event) => set("message", event.target.value)} />
+          </div>
+          {topic !== "buyer" && <PropertyPhotosField photos={photos} lang={lang} tone="light" />}
+        </details>
+      )}
+
+      <p id={fid("error")} role="alert" className="cf-error">{error?.text}</p>
+      <button type="submit" className="cf-send" disabled={status === "submitting"}>
+        {status === "submitting" && <Loader2 size={18} className="animate-spin" aria-hidden="true" />}
+        {status === "submitting" ? t.sending : t.send}
+      </button>
+      <p className="cf-note">{t.note}</p>
+      <p className="cf-note">{lang === "es" ? "Carlos Uzcategui, REALTOR® · Agente asociado con licencia de Florida SL705771 · United Realty Group · Igualdad de Oportunidad en la Vivienda." : PUBLIC_COMPLIANCE}</p>
+    </form>
   );
 }

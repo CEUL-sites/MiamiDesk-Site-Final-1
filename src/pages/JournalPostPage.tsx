@@ -8,7 +8,7 @@ import { MobileStickyCTA } from '../components/MobileStickyCTA';
 import { DesktopStickyCTA } from '../components/DesktopStickyCTA';
 import { ExitIntentModal } from '../components/ExitIntentModal';
 import { HeroSellerForm } from '../components/HeroSellerForm';
-import { JournalSellerCTA } from '../components/JournalSellerCTA';
+import { ARTICLE_FORM_ID, hasSellerForm, JournalSellerCTA, offerFor } from '../components/JournalSellerCTA';
 import { AuthorBio } from '../components/AuthorBio';
 import { getPostBySlug, getAllPosts, loadPostHtml, getCachedPostHtml } from '../lib/markdown';
 import { JOURNAL_FAQS } from '../content/journal-faqs';
@@ -17,11 +17,29 @@ import { pushEvent } from '../lib/analytics';
 import { getAttribution } from '../lib/attribution';
 import { CONTACT } from '../constants';
 import { JsonLd } from '../components/SEO/JsonLd';
+import { isSpanishPost, topicFor, topicImage } from './journalTopics';
+import '../components/landing-entry.css';
+import '../components/home-hero.css';
+import '../components/service-pages.css';
+import '../components/journal-pages.css';
 
-function formatDate(iso: string): string {
+const COPY = {
+  en: {
+    by: 'By', role: 'Florida licensed real estate sales associate SL705771, United Realty Group', read: 'min read',
+    faq: 'Questions owners ask', related: 'Read next', all: 'All articles', picture: 'Picture for illustration. Not a listing.',
+    links: [['What is my home worth?', '/home-value'], ['How Carlos sells homes', '/sell'], ['Property outside Florida', '/global-desk']],
+  },
+  es: {
+    by: 'Por', role: 'Agente asociado con licencia de Florida SL705771, United Realty Group', read: 'min de lectura',
+    faq: 'Preguntas de propietarios', related: 'Siga leyendo', all: 'Todos los artículos', picture: 'Imagen ilustrativa. No es una propiedad en venta.',
+    links: [['¿Cuánto vale mi casa?', '/es/vender#informe'], ['Cómo vende Carlos', '/es/vender'], ['Propiedades fuera de Florida', '/es/spain-desk']],
+  },
+} as const;
+
+function formatDate(iso: string, locale = 'en-US'): string {
   if (!iso) return '';
   const d = new Date(iso + 'T00:00:00');
-  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  return d.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' });
 }
 
 export default function JournalPostPage() {
@@ -59,9 +77,11 @@ export default function JournalPostPage() {
   const relatedPosts = post
     ? (() => {
         const others = getAllPosts().filter((p) => p.slug !== post.slug);
-        const sameCategory = others.filter((p) => p.category === post.category);
-        const rest = others.filter((p) => p.category !== post.category);
-        return [...sameCategory, ...rest].slice(0, 3);
+        // Same language first, then the same subject, then the same category.
+        const spanish = isSpanishPost(post.slug);
+        const closeness = (p: typeof post) =>
+          (isSpanishPost(p.slug) === spanish ? 4 : 0) + (topicFor(p) === topicFor(post) ? 2 : 0) + (p.category === post.category ? 1 : 0);
+        return [...others].sort((a, b) => closeness(b) - closeness(a)).slice(0, 3);
       })()
     : [];
 
@@ -76,11 +96,10 @@ export default function JournalPostPage() {
 
   const dateModified = post.updated || post.date;
   const faqs = JOURNAL_FAQS[post.slug] ?? [];
-  const showInlineSellerForm =
-    post.content_goal !== 'international_listing' &&
-    post.content_goal !== 'buyer_lead' &&
-    post.slug !== 'weston-homebuyer-purchase-assistance-2026' &&
-    post.slug !== 'international-luxury-properties-miami-buyer-agents-global-desk';
+  const showSellerForm = hasSellerForm(post);
+  const offer = offerFor(post);
+  const lang = isSpanishPost(post.slug) ? 'es' : 'en';
+  const t = COPY[lang];
 
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -221,213 +240,85 @@ export default function JournalPostPage() {
       <JsonLd id={`journal-${post.slug}-breadcrumb`} data={breadcrumbSchema} />
       {faqSchema && <JsonLd id={`journal-${post.slug}-faq`} data={faqSchema} />}
 
-      <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-20 lg:pb-0">
+      <main id="main-content" className="sv jn min-h-screen pb-20 lg:pb-0" lang={lang === 'es' ? 'es' : undefined}>
         <Navbar />
 
-        {/* Article header — dark navy band */}
-        <header className="bg-navy-deep px-5 pt-32 pb-16 lg:px-8">
-          <div className="mx-auto max-w-3xl">
-            {/* Breadcrumb */}
-            <nav aria-label="Breadcrumb" className="mb-8">
-              <ol className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-                <li>
-                  <Link to="/journal" className="hover:text-gold transition-colors">
-                    Journal
-                  </Link>
-                </li>
-                <li aria-hidden="true">·</li>
-                <li className="text-gold truncate max-w-[240px]">{post.category}</li>
-              </ol>
-            </nav>
-
-            {/* Category badge */}
-            <span className="inline-block border border-gold/40 px-3 py-1 font-mono text-xs uppercase tracking-[0.12em] text-gold">
-              {post.category}
-            </span>
-
-            {/* Title */}
-            <h1 className="mt-5 font-serif text-3xl leading-snug text-white md:text-4xl lg:text-5xl">
-              {post.title}
-            </h1>
-
-            {/* Date + byline + read time */}
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              <span>{formatDate(post.date)}</span>
-              <span aria-hidden="true">·</span>
-              <span>Carlos Uzcategui · FL SL705771</span>
-              <span aria-hidden="true">·</span>
-              <span>United Realty Group</span>
-              {post.readTime > 0 && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span>{post.readTime} min read</span>
-                </>
-              )}
+        <header className="ja-head">
+          <div>
+            <nav aria-label="Breadcrumb"><Link to="/journal">Journal</Link></nav>
+            <h1>{post.title}</h1>
+            <p className="ja-dek">{post.excerpt}</p>
+            <div className="ja-by">
+              <img src={CONTACT.headshotSmall} alt="" width="56" height="56" decoding="async" />
+              <p>
+                <strong>{t.by} <Link to="/about">Carlos Uzcategui</Link></strong>
+                <span>{t.role}</span>
+                <span>{formatDate(post.date, lang === 'es' ? 'es-US' : 'en-US')}{post.readTime > 0 && ` · ${post.readTime} ${t.read}`}</span>
+              </p>
             </div>
-
-            {/* Excerpt */}
-            <p className="mt-8 max-w-2xl font-serif text-xl italic leading-relaxed text-white/65 border-l-2 border-gold/40 pl-6">
-              {post.excerpt}
-            </p>
           </div>
+          <figure>
+            <img src={topicImage(topicFor(post))} alt="" width="1200" height="800" loading="lazy" decoding="async" />
+            <figcaption>{t.picture}</figcaption>
+          </figure>
         </header>
 
-        {/* Top CTA — compact strip visible before reading */}
-        <JournalSellerCTA variant="top" post={post} />
+        <JournalSellerCTA variant="top" post={post} formOnPage={showSellerForm} />
 
-        {/* Article body */}
-        <article className="mx-auto max-w-3xl px-5 py-16 lg:px-8 lg:py-20">
-          <div
-            className="prose-journal"
-            dangerouslySetInnerHTML={{ __html: bodyHtml }}
-          />
+        <article className="ja-body">
+          <div className="prose-journal" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
         </article>
 
-        {/* Mid CTA — catches readers who finished the article */}
-        <JournalSellerCTA variant="mid" post={post} />
-
-        {/* Frequently asked questions — eligible for FAQ rich results */}
-        {faqs.length > 0 && (
-          <section className="mx-auto max-w-3xl px-5 pb-6 lg:px-8">
-            <h2 className="font-serif text-2xl text-navy mt-2 mb-7 border-b border-bone pb-3">
-              Frequently asked questions
-            </h2>
-            <div className="divide-y divide-bone border-t border-bone">
-              {faqs.map((faq) => (
-                <details key={faq.q} className="group py-6">
-                  <summary className="flex cursor-pointer items-start justify-between gap-5 font-serif text-lg leading-snug text-navy marker:content-['']">
-                    <span>{faq.q}</span>
-                    <span
-                      aria-hidden="true"
-                      className="mt-1 shrink-0 font-mono text-gold transition-transform group-open:rotate-45"
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-4 max-w-2xl font-sans text-[15px] leading-relaxed text-navy/70">
-                    {faq.a}
-                  </p>
-                </details>
-              ))}
+        {/* The next step comes straight after the last paragraph. */}
+        {showSellerForm ? (
+          <section id={ARTICLE_FORM_ID} className="ja-form" aria-labelledby="article-form-title">
+            <div>
+              <h2 id="article-form-title" className="sv-title">{offer.heading}</h2>
+              <p>{offer.body}</p>
             </div>
+            <div className="seller-form-on-dark">
+              <HeroSellerForm compact lang={lang} sourcePage={`journal-${post.slug}`} />
+            </div>
+          </section>
+        ) : (
+          <JournalSellerCTA variant="mid" post={post} />
+        )}
+
+        {faqs.length > 0 && (
+          <section className="ja-faq" aria-labelledby="article-faq-title">
+            <h2 id="article-faq-title" className="sv-title">{t.faq}</h2>
+            {faqs.map((faq) => (
+              <details key={faq.q}>
+                <summary>{faq.q}</summary>
+                <p>{faq.a}</p>
+              </details>
+            ))}
           </section>
         )}
 
-        {/* Divider */}
-        <div className="mx-auto max-w-3xl px-5 lg:px-8">
-          <hr className="border-bone" />
-        </div>
+        <AuthorBio lang={lang} />
 
-        {/* Author bio — E-E-A-T signal, rendered after article body and FAQ */}
-        <div className="mx-auto max-w-3xl px-5 py-10 lg:px-8">
-          <AuthorBio />
-        </div>
-
-        {/* Internal links — money pages */}
-        <section className="mx-auto max-w-3xl px-5 pb-10 lg:px-8">
-          <div className="border border-bone bg-ivory p-7">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-5">
-              Continue Your Research
-            </p>
-            <ul className="divide-y divide-bone">
-              <li className="py-3">
-                <Link
-                  to="/home-value"
-                  className="group flex items-start justify-between gap-4"
-                >
-                  <span className="font-serif text-[15px] leading-snug text-navy group-hover:text-gold transition-colors">
-                    Get a no-cost home valuation for your South Florida property
-                  </span>
-                  <span className="shrink-0 font-mono text-xs uppercase tracking-[0.12em] text-gold/60 group-hover:text-gold transition-colors mt-0.5">
-                    →
-                  </span>
-                </Link>
-              </li>
-              <li className="py-3">
-                <Link
-                  to="/sell"
-                  className="group flex items-start justify-between gap-4"
-                >
-                  <span className="font-serif text-[15px] leading-snug text-navy group-hover:text-gold transition-colors">
-                    How professional MLS positioning works for sellers
-                  </span>
-                  <span className="shrink-0 font-mono text-xs uppercase tracking-[0.12em] text-gold/60 group-hover:text-gold transition-colors mt-0.5">
-                    →
-                  </span>
-                </Link>
-              </li>
-              <li className="py-3">
-                <Link
-                  to="/global-desk"
-                  className="group flex items-start justify-between gap-4"
-                >
-                  <span className="font-serif text-[15px] leading-snug text-navy group-hover:text-gold transition-colors">
-                    International owners: list South Florida property through a licensed U.S. principal
-                  </span>
-                  <span className="shrink-0 font-mono text-xs uppercase tracking-[0.12em] text-gold/60 group-hover:text-gold transition-colors mt-0.5">
-                    →
-                  </span>
-                </Link>
-              </li>
-            </ul>
+        <section className="ja-next" aria-labelledby="article-next-title">
+          <h2 id="article-next-title" className="sv-title">{t.related}</h2>
+          <div className="jn-grid">
+            {relatedPosts.map((rp) => (
+              <article key={rp.slug}>
+                <img src={topicImage(topicFor(rp))} alt="" width="1200" height="800" loading="lazy" decoding="async" />
+                <h3><Link to={`/journal/${rp.slug}`}>{rp.title}</Link></h3>
+              </article>
+            ))}
           </div>
+          <p className="sv-links">
+            {t.links.map(([label, href]) => <Link key={href} className="sv-link" to={href}>{label}</Link>)}
+            <Link className="sv-link" to="/journal">{t.all}</Link>
+          </p>
         </section>
 
-        {showInlineSellerForm && (
-          <section id="contact" className="mx-auto max-w-3xl px-5 pb-10 lg:px-8">
-            <div className="seller-form-on-dark rounded-xl border border-gold/30 bg-navy-deep p-6 text-white shadow-lg sm:p-8">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-gold">
-                Private Seller Desk · South Florida
-              </p>
-              <h2 className="mt-3 font-serif text-2xl leading-snug text-white">
-                Request a property-specific strategy review
-              </h2>
-              <p className="mt-2 mb-6 max-w-2xl font-sans text-sm leading-relaxed text-white/75">
-                Enter your South Florida property address to review comparable sales, pricing posture, and net proceeds directly with Carlos Uzcategui. No listing commitment.
-              </p>
-              <HeroSellerForm compact sourcePage={`journal-${post.slug}`} />
-            </div>
-          </section>
-        )}
-
-        {/* Bottom CTA */}
-        <JournalSellerCTA variant="bottom" post={post} />
-
-        {/* More from the journal */}
-        {relatedPosts.length > 0 && (
-          <section className="bg-ivory py-14 md:py-20">
-            <div className="mx-auto max-w-3xl px-5 lg:px-8">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-8">More from the Journal</p>
-              <div className="grid gap-5 sm:grid-cols-3">
-                {relatedPosts.map((rp) => (
-                  <Link
-                    key={rp.slug}
-                    to={`/journal/${rp.slug}`}
-                    className="flex flex-col border border-hairline bg-white p-6 hover:border-gold/40 hover:shadow-sm transition-all"
-                  >
-                    <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">{rp.category}</p>
-                    <h3 className="font-serif text-base text-navy-deep leading-snug">{rp.title}</h3>
-                    <p className="mt-4 font-sans text-xs uppercase tracking-[0.14em] text-gold-ink">Read →</p>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Back link */}
-        <div className="mx-auto max-w-3xl px-5 pb-10 lg:px-8">
-          <Link
-            to="/journal"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-navy/70 transition-colors hover:text-gold"
-          >
-            <span aria-hidden="true">←</span> Back to Journal
-          </Link>
-        </div>
+        <JournalSellerCTA variant="bottom" post={post} formOnPage={showSellerForm} />
 
         <Footer />
-        <MobileStickyCTA />
-        <DesktopStickyCTA />
+        <MobileStickyCTA lang={lang} />
+        <DesktopStickyCTA lang={lang} />
         <ExitIntentModal />
       </main>
     </>

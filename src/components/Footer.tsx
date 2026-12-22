@@ -13,7 +13,7 @@ const NAVIGATION_ES: FooterLink[] = [
   { name: "Agentes",     href: "/es/agentes" },
   { name: "Global Desk", href: "/global-desk" },
   { name: "Journal",     href: "/journal" },
-  { name: "Contacto",    href: "/contact" },
+  { name: "Contacto",    href: "/es/contacto" },
 ];
 
 // Submarket directory. `es` is set only where a Spanish city page exists.
@@ -169,7 +169,7 @@ const COPY = {
       { name: "Global Desk", href: "/global-desk" },
       { name: "Agentes y referidos", href: "/es/agentes" },
       { name: "Journal", href: "/journal" },
-      { name: "Contacto", href: "/contact" },
+      { name: "Contacto", href: "/es/contacto" },
       { name: "Privacidad", href: "/privacy" },
       { name: "Términos", href: "/terms" },
     ] as FooterLink[],
@@ -296,7 +296,7 @@ export function Footer() {
                 {t.youtube}
               </a>
               <a
-                href="/contact"
+                href={es ? "/es/contacto" : "/contact"}
                 className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70 hover:text-gold transition-colors"
               >
                 {t.consultation}

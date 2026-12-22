@@ -3,7 +3,8 @@ import fs from "node:fs";
 import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
-import { JournalSellerCTA } from "../src/components/JournalSellerCTA";
+import { hasSellerForm, JournalSellerCTA, offerFor } from "../src/components/JournalSellerCTA";
+import journalIndex from "../src/data/journalIndex.json";
 import type { PostMeta } from "../src/lib/markdown";
 
 const targetSlug = "international-luxury-properties-miami-buyer-agents-global-desk";
@@ -59,14 +60,45 @@ test("all Global Desk article CTA variants preserve attribution and route to lis
   }
 });
 
-test("other journal articles retain the existing seller CTA route and copy", () => {
+test("Florida seller articles lead to the seller page of their city", () => {
   const otherPost = { ...post, slug: "unrelated-seller-article", market: "Weston" };
   const html = render("bottom", otherPost);
 
   assert.match(html, /Private Seller Desk · South Florida/);
-  assert.match(html, /Request a Seller Strategy Review/);
+  assert.match(html, /What could you keep from your sale\?/);
   assert.match(html, /href="\/sell-weston\?[^\"]*#contact"/);
   assert.match(html, /No listing commitment is required/);
+});
+
+test("with the seller form in the article, the strip jumps to it and the last band opens the city page", () => {
+  const cityPost = { ...post, slug: "unrelated-seller-article", market: "Weston" };
+  const markup = (variant: "top" | "bottom") => renderToStaticMarkup(
+    <MemoryRouter><JournalSellerCTA post={cityPost} variant={variant} formOnPage /></MemoryRouter>,
+  );
+  assert.match(markup("top"), /href="#contact"/);
+  assert.match(markup("bottom"), /href="\/sell-weston\?[^"#]*"/);
+});
+
+test("every article offers the next step that fits its reader", () => {
+  const bySlug = (slug: string) => {
+    const found = journalIndex.find((entry) => entry.slug === slug);
+    assert.ok(found, `${slug} is in the journal index`);
+    return found as unknown as PostMeta;
+  };
+  // Heirs and owners abroad who hold Florida property are sellers here.
+  for (const slug of ["sell-inherited-florida-home-from-abroad-2026", "international-owners-south-florida-mls-2026", "post-occupancy-agreement-south-florida-2026"]) {
+    assert.equal(hasSellerForm(bySlug(slug)), true, slug);
+  }
+  // Property outside Florida goes to the Global Desk, in the language of the article.
+  assert.equal(offerFor(bySlug("miami-listing-desk-spanish-prime-real-estate")).destination, "/global-desk");
+  assert.equal(offerFor(bySlug("vender-propiedad-espana-compradores-miami-eeuu-2027")).destination, "/es/spain-desk");
+  assert.equal(offerFor(bySlug("moving-from-new-york-to-miami-beach-buying-primary-residence-2026")).destination, "/buy");
+  for (const entry of journalIndex) {
+    const offer = offerFor(entry as unknown as PostMeta);
+    const spanish = /^(vender|valoracion|gastos)-/.test(entry.slug);
+    if (spanish) assert.match(offer.destination ?? "", /^\/es\//, entry.slug);
+    assert.doesNotMatch(offer.heading + offer.body + offer.ctaLabel, /!|\bbest\b|guarantee/i, entry.slug);
+  }
 });
 
 test("sitemap contains the approved Global Desk article URL and lastmod", () => {

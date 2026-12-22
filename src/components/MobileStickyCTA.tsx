@@ -26,7 +26,7 @@ export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
   const defaultActionHref = gilmarRoute ? "#register-desk" : globalDeskRoute ? "#listing-request" : agentRoute ? "#south-florida-referral" : buyerRoute
     ? normalizedPathname === "/buy"
       ? "#buyer-mandate"
-      : "/contact"
+      : "/es/contacto"
     : spanishLabels
       ? "/es/vender#contact"
       : "/sell#contact";

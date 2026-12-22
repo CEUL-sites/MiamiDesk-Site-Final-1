@@ -81,15 +81,20 @@ test("journal index paginates initial grid to 12 articles, elevates featured bri
   const page = await readFile("src/pages/JournalListPage.tsx", "utf8");
   assert.match(page, /pb-28 lg:pb-0/);
   assert.match(page, /const INITIAL_VISIBLE_COUNT = 12/);
-  assert.match(page, /Featured Briefing/);
+  assert.match(page, /\[sellerFeature, featuredPost\]/);
   assert.match(page, /id="journal-list-breadcrumb"/);
-  assert.match(page, /Complete Publication Index/);
+  assert.match(page, /See all \{posts\.length\} articles by title/);
+  assert.match(page, /\{posts\.map\(\(post\) => \(\s*<li key=\{post\.slug\}><Link/);
 });
 
 test("contact page surfaces direct advisory channels in top fold, renders FaqAccordion with FAQPage and BreadcrumbList schema, and reserves mobile sticky CTA space", async () => {
   const page = await readFile("src/pages/ContactPage.tsx", "utf8");
   assert.match(page, /pb-28 lg:pb-0/);
-  assert.match(page, /Direct Advisory Channels/);
+  const hero = await readFile("src/components/ContactSections.tsx", "utf8");
+  assert.match(page, /<ContactHero desk=\{desk\}>/);
+  assert.match(hero, /CONTACT\.phoneUSLink/);
+  assert.match(hero, /CONTACT\.whatsappHello/);
+  assert.match(hero, /mailto:/);
   assert.match(page, /<FaqAccordion faqs=\{CONTACT_FAQS\}/);
   assert.match(page, /id="contact-faq"/);
   assert.match(page, /id="contact-breadcrumb"/);
