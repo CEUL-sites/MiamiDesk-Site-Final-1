@@ -1,6 +1,6 @@
 import "./landing-entry.css";
 import "./home-hero.css";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
 import { MessageCircle } from "lucide-react";
 import { trackContact, trackMicroConversion } from "../lib/analytics";
 import { loadGooglePlaces } from "../lib/googlePlaces";
@@ -94,7 +94,7 @@ export function Hero({ lang = "en", onAddressSubmit }: { lang?: HomeLang; onAddr
     <>
       <section data-hp-entry="Hero" className="hh-hero" aria-labelledby="seller-hero-heading">
         {/* Poster paints first; the clip loads only after page load, and never on data-saver, 2g or reduced motion. */}
-        <HeroVideoBackdrop key={mode} name={HERO_SCENE[mode]} position="center 45%" />
+        <Fragment key={mode}><HeroVideoBackdrop name={HERO_SCENE[mode]} position="center 45%" /></Fragment>
         <div className="hh-copy">
           <h1 id="seller-hero-heading"><Title text={copy.title} /></h1>
           <p className="hh-summary">{copy.summary}</p>

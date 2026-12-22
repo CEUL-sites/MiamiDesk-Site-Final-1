@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { formatNumber, formatPrice } from "../lib/format";
 import { CLOSED_SALES_CITIES } from "./CityClosedSales";
 import { formatLongDay, sourceNotice, type TickerLang } from "./closedSalesTickerModel";
@@ -206,7 +206,7 @@ export function MarketReport({ lang = "en" }: { lang?: TickerLang }) {
           {state === "error" && <button type="button" className="mr-button" onClick={() => setAttempt((n) => n + 1)}>{t.retry}</button>}
           {rows.length > 0 && (
             <>
-              <PriceDots key={`${status}-${city}`} rows={rows} status={status} lang={lang} />
+              <Fragment key={`${status}-${city}`}><PriceDots rows={rows} status={status} lang={lang} /></Fragment>
               <ReportTable rows={rows} status={status} lang={lang} />
               {status === "pending" && <p className="mr-small">{t.pendingNote} {formatLongDay(report.window?.to ?? "")}.</p>}
               <p className="mr-small">{t.disclosure} {sourceNotice(report.window)} {t.reliable}</p>

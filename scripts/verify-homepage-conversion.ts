@@ -143,7 +143,7 @@ assert.match(heroCopy, /licensed since 2001/i);
 assert.match(heroCopy, /label: "Florida office locations"/);
 assert.match(heroCopy, /figures\.urgAgents\.value/, "the agent count comes from figures.json");
 assert.match(hero, /<button type="submit">\{copy\.button\}/, "the primary CTA submits the address in one step");
-assert.match(hero, /<HeroVideoBackdrop key=\{mode\}/, "the homepage hero keeps its background clip");
+assert.match(hero, /<HeroVideoBackdrop name=\{HERO_SCENE\[mode\]\}/, "the homepage hero keeps its background clip");
 assert.match(hero, /trackContact\("whatsapp", "hero"\)/, "the hero direct line is tracked as a contact");
 assert.doesNotMatch(hero, /inputEl\.value\s*=|Tilt3D|HeroPropertyAnimation|autoPlay|seller-hero-stats/);
 assert.match(below, /<HomeFlagshipFilm \/>/);
