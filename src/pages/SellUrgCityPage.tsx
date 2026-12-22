@@ -90,7 +90,7 @@ export default function SellUrgCityPage({ slug }: { slug: string }) {
         <Navbar />
 
         {/* Hero */}
-        <section className="relative overflow-hidden bg-navy-deep px-6 pt-20 pb-10 text-center sm:px-10 md:pt-28 md:pb-12">
+        <section className="relative overflow-hidden bg-navy-deep px-6 pt-32 pb-10 text-center sm:px-10 md:pt-36 md:pb-12">
           <div className="relative">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
               {page.city}, FL · {page.county} County · Sellers &amp; Buyers

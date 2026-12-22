@@ -139,7 +139,7 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
         <Navbar />
 
         {/* Hero */}
-        <section className="relative overflow-hidden bg-navy-deep px-6 pt-20 pb-10 md:pt-28 md:pb-12 text-center sm:px-10">
+        <section className="relative overflow-hidden bg-navy-deep px-6 pt-32 pb-10 md:pt-36 md:pb-12 text-center sm:px-10">
           <LazyVideo
             idle
             src="/videos/madrid_piso_entrance.mp4"
