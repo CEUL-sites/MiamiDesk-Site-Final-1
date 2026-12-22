@@ -3,7 +3,7 @@ title: "The Pre-Listing Checklist: 12 Things to Resolve Before Your South Florid
 seoTitle: "Pre-Listing Inspection & Checklist in Miami, FL (2026)"
 date: "2026-06-11"
 slug: "pre-listing-checklist-south-florida-2026"
-excerpt: "Should you get a pre-listing inspection in Miami in 2026? When it pays, what it obliges you to disclose, and 12 items to resolve before your home is listed."
+excerpt: "Should you get a pre-listing inspection in Miami in 2026? When it pays, what it obliges you to disclose, and 12 items to resolve before you list."
 updated: "2026-12-22"
 category: "Seller Strategy"
 image: "/images/journal/og/pre-listing-checklist-south-florida-2026.jpg"
