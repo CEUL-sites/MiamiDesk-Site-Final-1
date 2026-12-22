@@ -11,7 +11,13 @@ import { shouldRenderMobileSticky } from "./mobileStickyModel";
 // covers it, whatever the viewport height.
 const STICKY_CTA_RESERVED_PX = 96;
 
-export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
+type Props = {
+  lang?: "en" | "es";
+  /** For pages whose subject is not selling in Florida, such as Global Desk and buyer articles. */
+  action?: { label: string; href: string };
+};
+
+export function MobileStickyCTA({ lang, action }: Props = {}) {
   const { pathname } = useLocation();
   const normalizedPathname = pathname.replace(/\/+$/, "") || "/";
   const globalDeskRoute = normalizedPathname === "/global-desk" || normalizedPathname === "/es/spain-desk";
@@ -26,7 +32,7 @@ export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
   const defaultActionHref = gilmarRoute ? "#register-desk" : globalDeskRoute ? "#listing-request" : agentRoute ? "#south-florida-referral" : buyerRoute
     ? normalizedPathname === "/buy"
       ? "#buyer-mandate"
-      : "/contact"
+      : "/es/contacto"
     : spanishLabels
       ? "/es/vender#contact"
       : "/sell#contact";
@@ -153,7 +159,7 @@ export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
           WhatsApp
         </a>
         <a
-          href={actionHref}
+          href={action?.href ?? actionHref}
           onClick={() => {
             trackMicroConversion("hp_cta_click", {
               type: "mobile_sticky_action",
@@ -162,7 +168,7 @@ export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
           }}
           className="flex items-center gap-2 whitespace-nowrap rounded-full bg-gold px-4 py-3 font-sans text-xs font-bold uppercase tracking-[0.05em] text-navy transition-all duration-100 hover:bg-gold-soft active:scale-95"
         >
-          {actionLabel}
+          {action?.label ?? actionLabel}
         </a>
       </div>
     </div>

@@ -19,6 +19,7 @@ import { FAQ } from "../components/FAQ";
 import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
 import { SellerResearchLibrary } from "../components/SellerResearchLibrary";
 import { useHashScroll } from "../lib/useHashScroll";
+import { CarlosBand } from "../components/CarlosBand";
 
 const NEXT_STEPS = [
   { title: "See your options", body: "Enter the address to look at nearby closed sales and ways to reach buyers." },
@@ -159,6 +160,7 @@ export default function SellSouthFloridaPage() {
           <Explore title="Seller guides and checklists">
             <SellerResearchLibrary />
           </Explore>
+          <CarlosBand source="sellers_close" />
         </div>
 
         <Footer />

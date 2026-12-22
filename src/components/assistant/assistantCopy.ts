@@ -162,7 +162,7 @@ export const COPY = {
       global: ["Cómo funciona la Mesa España", "/es/spain-desk"],
       buy: ["Comprar en el sur de Florida", "/es/comprar"],
       refer: ["Trabajar con Carlos como agente", "/es/agentes"],
-      talk: ["Formulario de contacto", "/contact"],
+      talk: ["Formulario de contacto", "/es/contacto"],
     },
   },
 } as const;

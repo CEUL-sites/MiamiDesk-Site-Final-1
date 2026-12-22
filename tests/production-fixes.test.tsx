@@ -69,6 +69,7 @@ test('shared media supports a page-specific contact target', () => {
 
 
 test('contact inquiry uses a section heading directly below the page h1', () => {
- const html = renderToStaticMarkup(<LeadForm intent="buyer" compactHeading />);
- assert.match(html, /<h2[^>]*>Buyer Consultation<\/h2>/);
+ const html = renderToStaticMarkup(<LeadForm topic="buyer" compactHeading />);
+ assert.match(html, /<h2[^>]*>Write to Carlos<\/h2>/);
+ assert.match(html, /What are you looking for\?/);
 });
