@@ -35,8 +35,7 @@ export function SellerVideoExplainers() {
   return (
     <section className="seller-films" aria-labelledby="seller-quick-explainers">
       <div className="seller-films-shell">
-        <p className="seller-films-kicker">South Florida seller videos</p>
-        <h2 id="seller-quick-explainers">Two decisions to make before you sell</h2>
+        <h2 id="seller-quick-explainers">Two questions sellers ask first</h2>
         <a className="seller-films-cta" href="#contact" onClick={() => trackFunnelEvent("seller_strategy_cta", { source: "seller_video_section" })}>
           Talk through my sale <ArrowRight size={17} aria-hidden="true" />
         </a>
@@ -104,7 +103,7 @@ export function SellerVideoExplainers() {
             );
           })}
         </div>
-        <p className="seller-films-meta">English captions · Playing a video loads YouTube</p>
+        <p className="seller-films-meta">English captions. Playing a video loads YouTube.</p>
       </div>
     </section>
   );

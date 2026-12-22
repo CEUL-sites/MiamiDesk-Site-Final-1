@@ -28,6 +28,16 @@ const CITY: Record<string, CityMeta> = {
   "sell-pembroke-pines":   { slug: "sell-pembroke-pines",   label: "Pembroke Pines" },
   "sell-plantation":       { slug: "sell-plantation",       label: "Plantation" },
   "sell-sunrise":          { slug: "sell-sunrise",          label: "Sunrise" },
+  "sell-boca-raton":       { slug: "sell-boca-raton",       label: "Boca Raton" },
+  "sell-boynton-beach":    { slug: "sell-boynton-beach",    label: "Boynton Beach" },
+  "sell-cooper-city":      { slug: "sell-cooper-city",      label: "Cooper City" },
+  "sell-delray-beach":     { slug: "sell-delray-beach",     label: "Delray Beach" },
+  "sell-hialeah":          { slug: "sell-hialeah",          label: "Hialeah" },
+  "sell-lighthouse-point": { slug: "sell-lighthouse-point", label: "Lighthouse Point" },
+  "sell-palm-beach-gardens": { slug: "sell-palm-beach-gardens", label: "Palm Beach Gardens" },
+  "sell-royal-palm-beach": { slug: "sell-royal-palm-beach", label: "Royal Palm Beach" },
+  "sell-tamarac":          { slug: "sell-tamarac",          label: "Tamarac" },
+  "sell-wellington":       { slug: "sell-wellington",       label: "Wellington" },
 };
 
 // Geographic adjacency — each market links to 3-4 nearby markets.
@@ -36,18 +46,28 @@ const ADJACENCY: Record<string, string[]> = {
   "sell-brickell":         ["sell-downtown-miami", "sell-miami", "sell-coral-gables", "sell-north-miami"],
   "sell-downtown-miami":   ["sell-brickell", "sell-miami", "sell-north-miami", "sell-coral-gables"],
   "sell-coral-gables":     ["sell-miami", "sell-brickell", "sell-kendall", "sell-doral"],
-  "sell-doral":            ["sell-miami", "sell-coral-gables", "sell-kendall", "sell-weston"],
+  "sell-doral":            ["sell-hialeah", "sell-miami", "sell-coral-gables", "sell-kendall", "sell-weston"],
   "sell-kendall":          ["sell-miami", "sell-coral-gables", "sell-doral", "sell-brickell"],
   "sell-aventura":         ["sell-north-miami", "sell-hallandale-beach", "sell-miami", "sell-fort-lauderdale"],
   "sell-north-miami":      ["sell-aventura", "sell-miami", "sell-downtown-miami", "sell-hallandale-beach"],
   "sell-hallandale-beach": ["sell-aventura", "sell-fort-lauderdale", "sell-pompano-beach", "sell-north-miami"],
-  "sell-weston":           ["sell-plantation", "sell-sunrise", "sell-pembroke-pines", "sell-coral-springs"],
+  "sell-weston":           ["sell-cooper-city", "sell-plantation", "sell-sunrise", "sell-pembroke-pines", "sell-coral-springs"],
   "sell-fort-lauderdale":  ["sell-plantation", "sell-sunrise", "sell-pompano-beach", "sell-hallandale-beach"],
-  "sell-pompano-beach":    ["sell-fort-lauderdale", "sell-coral-springs", "sell-hallandale-beach"],
-  "sell-coral-springs":    ["sell-sunrise", "sell-plantation", "sell-pompano-beach", "sell-weston"],
-  "sell-pembroke-pines":   ["sell-weston", "sell-plantation", "sell-hallandale-beach", "sell-fort-lauderdale"],
+  "sell-pompano-beach":    ["sell-lighthouse-point", "sell-fort-lauderdale", "sell-coral-springs", "sell-boca-raton"],
+  "sell-coral-springs":    ["sell-tamarac", "sell-sunrise", "sell-plantation", "sell-pompano-beach", "sell-boca-raton"],
+  "sell-pembroke-pines":   ["sell-weston", "sell-cooper-city", "sell-plantation", "sell-hallandale-beach", "sell-fort-lauderdale"],
   "sell-plantation":       ["sell-sunrise", "sell-weston", "sell-fort-lauderdale", "sell-coral-springs"],
   "sell-sunrise":          ["sell-plantation", "sell-weston", "sell-coral-springs", "sell-fort-lauderdale"],
+  "sell-boca-raton":       ["sell-delray-beach", "sell-boynton-beach", "sell-lighthouse-point", "sell-coral-springs"],
+  "sell-boynton-beach":    ["sell-delray-beach", "sell-boca-raton", "sell-wellington", "sell-royal-palm-beach"],
+  "sell-cooper-city":      ["sell-weston", "sell-pembroke-pines", "sell-plantation", "sell-tamarac"],
+  "sell-delray-beach":     ["sell-boca-raton", "sell-boynton-beach", "sell-wellington", "sell-lighthouse-point"],
+  "sell-hialeah":          ["sell-doral", "sell-miami", "sell-kendall", "sell-pembroke-pines"],
+  "sell-lighthouse-point": ["sell-pompano-beach", "sell-boca-raton", "sell-fort-lauderdale", "sell-coral-springs"],
+  "sell-palm-beach-gardens": ["sell-royal-palm-beach", "sell-wellington", "sell-boynton-beach", "sell-delray-beach"],
+  "sell-royal-palm-beach": ["sell-wellington", "sell-palm-beach-gardens", "sell-boynton-beach", "sell-delray-beach"],
+  "sell-tamarac":          ["sell-coral-springs", "sell-sunrise", "sell-plantation", "sell-lighthouse-point"],
+  "sell-wellington":       ["sell-royal-palm-beach", "sell-palm-beach-gardens", "sell-boynton-beach", "sell-delray-beach"],
 };
 
 export function NearbyMarkets({ current }: { current: string }) {
@@ -73,6 +93,12 @@ export function NearbyMarkets({ current }: { current: string }) {
               Sell in {n.label} →
             </Link>
           ))}
+          <Link
+            to="/service-areas"
+            className="border border-hairline px-5 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-ink-primary/60 hover:border-gold/50 hover:text-gold transition-colors"
+          >
+            All service areas →
+          </Link>
           <Link
             to="/sell"
             className="border border-gold/40 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink hover:bg-gold/5 transition-colors"

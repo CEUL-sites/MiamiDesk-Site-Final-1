@@ -143,6 +143,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
   const nameRef               = useRef<HTMLInputElement>(null);
   const formStartFired        = useRef(false);
   const renderedAt            = useRef(Date.now());
+  const submittingRef         = useRef(false);
   const lastTransferSeq       = useRef<number | null>(addressTransfer ? addressTransfer.seq : null);
 
   useEffect(() => {
@@ -228,7 +229,8 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
       setError(lang === "es" ? "Por favor ingrese su teléfono o WhatsApp" : "Please enter your phone or WhatsApp number");
       return;
     }
-    if (status === "submitting") return;
+    if (submittingRef.current || status === "submitting") return;
+    submittingRef.current = true;
     setStatus("submitting");
     setError("");
     setForm((f) => ({ ...f, propertyAddress: f.propertyAddress.trim() }));
@@ -269,6 +271,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
       photos.reset();
       setStep(1);
     } catch (err) {
+      submittingRef.current = false;
       setError(err instanceof DOMException && err.name === "AbortError" ? t.timeout : t.failed);
       setStatus("error");
     } finally {

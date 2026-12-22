@@ -75,7 +75,7 @@ function buildLeadMagnetEmail(guide: string, name: string, useSpanish: boolean):
             Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity
           </p>
           <p style="font-family: monospace; font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(11,30,63,0.25); margin: 6px 0 0;">
-            15951 SW 41 St #700, Weston, FL 33331 · ${WHATSAPP_US} · ${CARLOS_EMAIL}
+            15951 SW 41st St, Suite 700, Weston, FL 33331 · ${WHATSAPP_US} · ${CARLOS_EMAIL}
           </p>
         </div>
       </div>
@@ -118,7 +118,7 @@ function buildGlobalDeskEmail(useSpanish: boolean): { subject: string; html: str
         ${useSpanish ? bodyES : bodyEN}
         <div style="border-top: 1px solid #e8e3da; margin-top: 32px; padding-top: 16px;">
           <p style="font-family: monospace; font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(11,30,63,0.25); margin: 0;">
-            15951 SW 41 St #700, Weston, FL 33331 · ${WHATSAPP_US} · ${CARLOS_EMAIL}
+            15951 SW 41st St, Suite 700, Weston, FL 33331 · ${WHATSAPP_US} · ${CARLOS_EMAIL}
           </p>
         </div>
       </div>
@@ -162,7 +162,7 @@ function buildCooperationRegisterEmail(useSpanish: boolean): { subject: string; 
         ${useSpanish ? bodyES : bodyEN}
         <div style="border-top: 1px solid #e8e3da; margin-top: 32px; padding-top: 16px;">
           <p style="font-family: monospace; font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(11,30,63,0.25); margin: 0;">
-            15951 SW 41 St #700, Weston, FL 33331 · ${WHATSAPP_US} · ${CARLOS_EMAIL}
+            15951 SW 41st St, Suite 700, Weston, FL 33331 · ${WHATSAPP_US} · ${CARLOS_EMAIL}
           </p>
         </div>
       </div>
@@ -382,7 +382,15 @@ export const handler: Handler = async (event: HandlerEvent) => {
     formName === "global-desk-listing" || formName === "cooperation-register" || formName === "spain-seller" || formName === "ranch-listing" || gilmarBuyer
       ? language === "es"
       : isSpanishContext(country, name);
-  const { subject, html } = gilmarBuyer
+  const privateMatch = desk === "private-match" && ["global-desk-listing", "referral-intake", "referral-intake-es"].includes(formName);
+  const { subject, html } = privateMatch
+    ? {
+        subject: language === "es" ? "Miami Global Desk · Solicitud privada recibida" : "Miami Global Desk · Private request received",
+        html: language === "es"
+          ? "<p>Carlos Uzcategui revisará su solicitud y le escribirá sobre los próximos pasos. No se ha aprobado ninguna presentación, publicación ni campaña.</p><p>Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.</p>"
+          : "<p>Carlos Uzcategui will review your request and email you about next steps. No introduction, listing or campaign has been approved.</p><p>Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.</p>",
+      }
+    : gilmarBuyer
     ? buildGilmarBuyerEmail(useSpanish, name)
     : formName === "global-desk-listing"
     ? buildGlobalDeskEmail(useSpanish)

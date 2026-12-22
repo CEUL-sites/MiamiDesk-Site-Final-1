@@ -98,7 +98,7 @@ export default function PrivacyPage() {
             <section>
               <h2 className="font-serif text-2xl text-navy">11. Contact</h2>
               <p className="mt-4">Carlos Uzcategui, REALTOR® · Florida License SL705771<br />
-              United Realty Group · 15951 SW 41 St #700, Weston, FL 33331<br />
+              United Realty Group · 15951 SW 41st St, Suite 700, Weston, FL 33331<br />
               <a href={`mailto:${CONTACT_EMAIL}`} className="text-gold-ink underline">{CONTACT_EMAIL}</a><br />
               +1 954-865-6622</p>
             </section>

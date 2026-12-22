@@ -292,6 +292,9 @@ export default function AgentsPage() {
                   <ChevronRight size={16} aria-hidden="true" />
                 </a>
 
+                <a className="agent-partner-secondary" href="/global-desk#international-portal-agent">
+                  Find international property for a buyer
+                </a>
                 <a
                   href={CONTACT.whatsappBroker}
                   target="_blank"
@@ -312,7 +315,10 @@ export default function AgentsPage() {
                 Carlos Uzcategui · Licensed since 2001 · United Realty Group · English / Español
               </p>
               <div className="mt-4"><RanchDeskBadge tone="light" /></div>
-              <HouseBotHero variant="agents" />
+              <details data-housebot-hero className="hp-other">
+                <summary>Ask the AI assistant</summary>
+                <HouseBotHero variant="agents" />
+              </details>
             </div>
             <div className="agent-partner-film" data-sticky-cta-guard>
               <AssociationFilms location="agents_hero" variant="feature" />

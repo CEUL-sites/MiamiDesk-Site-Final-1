@@ -3,6 +3,7 @@ import { classifyInquiry, eligibleForSellerNurture } from "./_shared/hubspotSync
 import { enqueueSubmission } from "./_shared/hubspotQueue.mjs";
 import { NURTURE_STORE, type NurtureLead } from "./_shared/nurture";
 import { dedupKey, wasAlerted, markAlerted } from "./_shared/leadDedup";
+import { privateMatchAlertKey } from "./_shared/privateMatchAlertKey.mjs";
 import { storeDeadLetter } from "./_shared/leadDeadLetter";
 import { scoreLead, formatLeadEmail, formatLeadEmailSubject } from "./_shared/leadScore";
 import { assessLeadSpam, storeQuarantine } from "./_shared/leadSpam";
@@ -79,8 +80,9 @@ export default async (request: Request) => {
     const spainContext = [fields.role, fields.propertyType, fields.valueBand]
       .filter((v) => v && v.trim() !== "")
       .join(" · ");
+    const matchSummary = formName === "global-desk-listing" && /^private_(?:property|portfolio|campaign|exclusive)$/.test(fields.listPath || "") ? fields.description : "";
     const message =
-      fields.message || fields.priorListing || fields.clientSummary || spainContext || fields.valueBand || "";
+      fields.message || matchSummary || fields.priorListing || fields.clientSummary || spainContext || fields.valueBand || "";
 
     // ── Lead source attribution (first-touch UTM / referrer) ─────────────
     // Captured client-side on landing and attached to every submission, so
@@ -136,7 +138,8 @@ export default async (request: Request) => {
     // some of these channels. Each channel is deduped independently so that, for
     // example, a backup run that logged to Sheets but failed to email Carlos
     // doesn't block the email here (and never produces a duplicate Sheets row).
-    const alertKey = dedupKey(email, phone);
+    const contactKey = dedupKey(email, phone);
+    const alertKey = privateMatchAlertKey(formName, fields, fields.formRenderedAt, contactKey) ?? contactKey;
     let sheetsOk = false;   // true once a Sheets row exists for this lead (this run or the backup)
     let alerted = false;    // true once the email notification was delivered
 

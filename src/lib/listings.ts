@@ -23,6 +23,11 @@ export interface BridgeListing {
   StandardStatus?: string;
   DaysOnMarket?: number;
   ListOfficeName?: string;
+  /** Listing side's phone or email. IDX displays show it beside the firm name. */
+  ListOfficeContact?: string;
+  /** Absent when the seller asked for the address not to be shown. */
+  Latitude?: number;
+  Longitude?: number;
   ModificationTimestamp?: string;
   Media?: { MediaURL?: string }[];
 }
@@ -66,11 +71,11 @@ export function mostRecentModification(listings: BridgeListing[]): string | null
   return latest > 0 ? new Date(latest).toISOString() : null;
 }
 
-export function formatListingDate(iso: string | null | undefined): string {
+export function formatListingDate(iso: string | null | undefined, lang: "en" | "es" = "en"): string {
   if (!iso) return "";
   const t = Date.parse(iso);
   if (Number.isNaN(t)) return "";
-  return new Date(t).toLocaleDateString("en-US", {
+  return new Date(t).toLocaleDateString(lang === "es" ? "es-US" : "en-US", {
     month: "long",
     day: "numeric",
     year: "numeric",

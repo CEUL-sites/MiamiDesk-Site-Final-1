@@ -199,13 +199,13 @@ export default function JournalListPage() {
         <Navbar />
 
         {/* ── SECTION 1: Editorial Hero ─────────────────────────────── */}
-        <section className="relative overflow-hidden bg-navy-deep pt-32 pb-9 text-center">
+        <section className="relative overflow-hidden bg-navy-deep pt-28 pb-6 text-center md:pt-32 md:pb-9">
           <AuroraBackground />
           <div className="relative z-10 mx-auto max-w-4xl px-6">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold font-semibold">
             HomesProfessional · Carlos Uzcategui
             </p>
-            <h1 className="mt-4 font-serif text-4xl leading-tight text-white md:text-6xl tracking-tight">
+            <h1 className="mt-3 font-serif text-4xl leading-tight text-white md:text-6xl tracking-tight">
               South Florida Market Journal
             </h1>
           <p className="mt-4 text-base text-white/80">Local sales, pricing decisions and practical guides for your next move.</p>

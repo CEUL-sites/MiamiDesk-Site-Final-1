@@ -1,5 +1,5 @@
 import { useLocation } from "react-router-dom";
-import { ASSOCIATION_STATS, CONTACT, isSpainMarketRoute } from "../../constants";
+import { ASSOCIATION_STATS, CONTACT, GOOGLE_PLACE_ID, isSpainMarketRoute } from "../../constants";
 import { JsonLd } from "./JsonLd";
 
 type JsonLdSchema = Record<string, unknown> & {
@@ -119,16 +119,19 @@ const sitewideSchema: JsonLdSchema[] = [
     ],
     address: {
       "@type": "PostalAddress",
-      streetAddress: "15951 SW 41 St #700",
+      streetAddress: "15951 SW 41st St, Suite 700",
       addressLocality: "Weston",
       addressRegion: "FL",
       postalCode: "33331",
       addressCountry: "US",
     },
+    // The Weston Google Business Profile, so search engines join the site and
+    // the Maps listing into one entity.
+    hasMap: `https://www.google.com/maps/place/?q=place_id:${GOOGLE_PLACE_ID}`,
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 26.1003,
-      longitude: -80.3998,
+      latitude: 26.0692218,
+      longitude: -80.3615951,
     },
     // areaServed states where this agent serves, and search engines and AI
     // answer engines lift it verbatim. It must not exceed the licence this same
@@ -159,6 +162,15 @@ const sitewideSchema: JsonLdSchema[] = [
       "North Miami",
       "Pompano Beach",
       "Hallandale Beach",
+      "Cooper City",
+      "Tamarac",
+      "Lighthouse Point",
+      "Hialeah",
+      "Delray Beach",
+      "Boynton Beach",
+      "Wellington",
+      "Royal Palm Beach",
+      "Palm Beach Gardens",
     ],
     openingHours: ["Mo-Fr 09:00-18:00", "Sa 10:00-16:00"],
     contactPoint: [

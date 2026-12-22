@@ -12,12 +12,14 @@ import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
 import { HeroSellerForm } from "../components/HeroSellerForm";
 import { NeighborhoodMarketStats } from "../components/NeighborhoodMarketStats";
 import { CityListingsSample } from "../components/CityListingsSample";
+import { CityClosedSales } from "../components/CityClosedSales";
 import { NearbyMarkets } from "../components/NearbyMarkets";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { CONTACT } from "../constants";
 import figures from "../data/figures.json";
 import { PembrokePinesMarketReport } from "../components/PembrokePinesMarketReport";
 import { pembrokePinesReport } from "../data/pembrokePinesReport";
+import { CarlosOfficeCard } from "../components/CarlosOfficeCard";
 
 const ppLatest = pembrokePinesReport.years[pembrokePinesReport.years.length - 1];
 const ppThrough = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${pembrokePinesReport.dataThrough}T00:00:00Z`));
@@ -208,6 +210,14 @@ export default function SellPembrokePinesPage() {
           </div>
         </section>
 
+        {/* Office details (matches the Google Business Profile) */}
+        <section className="bg-ivory py-14 md:py-16">
+          <div className="mx-auto max-w-5xl px-6">
+            <p className="mb-6 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Office and brokerage</p>
+            <CarlosOfficeCard city="Pembroke Pines" officeId="pembroke-pines" />
+          </div>
+        </section>
+
         {/* FAQ */}
         <section className="border-t border-gold/20 bg-navy py-12 md:py-20 text-white">
           <div className="mx-auto max-w-4xl px-6">
@@ -241,6 +251,7 @@ export default function SellPembrokePinesPage() {
         {/* Full city snapshot from the period recorded in cityMarketStats.ts. */}
         <NeighborhoodMarketStats city="Pembroke Pines" />
         <CityListingsSample city="Pembroke Pines" />
+        <CityClosedSales city="Pembroke Pines" />
         <NearbyMarkets current="sell-pembroke-pines" />
 
         {/* Confidential intake */}

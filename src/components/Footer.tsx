@@ -37,6 +37,7 @@ const SUBMARKETS: { headingEn: string; headingEs: string; cities: CityLink[] }[]
       { city: "Doral", href: "/sell-doral", es: "/es/vender-doral" },
       { city: "Kendall", href: "/sell-kendall" },
       { city: "North Miami", href: "/sell-north-miami" },
+      { city: "Hialeah", href: "/sell-hialeah" },
     ],
   },
   {
@@ -47,6 +48,7 @@ const SUBMARKETS: { headingEn: string; headingEs: string; cities: CityLink[] }[]
       { city: "Fort Lauderdale", href: "/sell-fort-lauderdale" },
       { city: "Plantation", href: "/sell-plantation" },
       { city: "Sunrise", href: "/sell-sunrise" },
+      { city: "Cooper City", href: "/sell-cooper-city" },
     ],
   },
   {
@@ -57,6 +59,20 @@ const SUBMARKETS: { headingEn: string; headingEs: string; cities: CityLink[] }[]
       { city: "Coral Springs", href: "/sell-coral-springs" },
       { city: "Pompano Beach", href: "/sell-pompano-beach" },
       { city: "Hallandale Beach", href: "/sell-hallandale-beach" },
+      { city: "Tamarac", href: "/sell-tamarac" },
+      { city: "Lighthouse Point", href: "/sell-lighthouse-point" },
+    ],
+  },
+  {
+    headingEn: "Palm Beach County",
+    headingEs: "Condado de Palm Beach",
+    cities: [
+      { city: "Boca Raton", href: "/sell-boca-raton" },
+      { city: "Delray Beach", href: "/sell-delray-beach" },
+      { city: "Boynton Beach", href: "/sell-boynton-beach" },
+      { city: "Wellington", href: "/sell-wellington" },
+      { city: "Royal Palm Beach", href: "/sell-royal-palm-beach" },
+      { city: "Palm Beach Gardens", href: "/sell-palm-beach-gardens" },
     ],
   },
 ];
@@ -99,6 +115,7 @@ const COPY = {
       { name: "Sell in South Florida", href: "/sell" },
       { name: "Free Home Valuation", href: "/home-value" },
       { name: "Buy in South Florida", href: "/buy" },
+      { name: "Closed and Pending Homes", href: "/market-report" },
       { name: "Global Desk", href: "/global-desk" },
       { name: "Agents & Referrals", href: "/agents" },
       { name: "Journal", href: "/journal" },
@@ -147,6 +164,8 @@ const COPY = {
       { name: "Vender en el sur de Florida", href: "/es/vender" },
       { name: "Valoración gratuita de su vivienda", href: "/home-value" },
       { name: "Comprar en el sur de Florida", href: "/es/comprar" },
+      { name: "Buscar propiedades", href: "/es/propiedades" },
+      { name: "Ventas cerradas y bajo contrato", href: "/es/informe-de-mercado" },
       { name: "Global Desk", href: "/global-desk" },
       { name: "Agentes y referidos", href: "/es/agentes" },
       { name: "Journal", href: "/journal" },
@@ -358,7 +377,7 @@ export function Footer() {
             </a>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
             {SUBMARKETS.map((group) => (
               <div key={group.headingEn}>
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/90 mb-2.5 font-medium">

@@ -13,11 +13,13 @@ import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
 import { HeroSellerForm } from "../components/HeroSellerForm";
 import { NeighborhoodMarketStats } from "../components/NeighborhoodMarketStats";
 import { CityListingsSample } from "../components/CityListingsSample";
+import { CityClosedSales } from "../components/CityClosedSales";
 import { NearbyMarkets } from "../components/NearbyMarkets";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { CONTACT, LEAD_MAGNETS } from "../constants";
 import { HeroTitle } from "../components/HeroTitle";
 import { ASSOCIATION_RANK_NOTE } from "../data/figures";
+import { CarlosOfficeCard } from "../components/CarlosOfficeCard";
 
 const CORAL_SPRINGS_FAQS = [
   {
@@ -232,6 +234,14 @@ export default function SellCoralSpringsPage() {
           </div>
         </section>
 
+        {/* Office details (matches the Google Business Profile) */}
+        <section className="bg-ivory py-14 md:py-16">
+          <div className="mx-auto max-w-5xl px-6">
+            <p className="mb-6 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Office and brokerage</p>
+            <CarlosOfficeCard city="Coral Springs" officeId="coral-springs" />
+          </div>
+        </section>
+
         {/* FAQ */}
         <section className="border-t border-gold/20 bg-navy py-12 md:py-20 text-white">
           <div className="mx-auto max-w-4xl px-6">
@@ -265,6 +275,7 @@ export default function SellCoralSpringsPage() {
         {/* Market snapshot — MIAMI REALTORS® April 2026 city report (src/data/cityMarketStats.ts) */}
         <NeighborhoodMarketStats city="Coral Springs" />
         <CityListingsSample city="Coral Springs" />
+        <CityClosedSales city="Coral Springs" />
         <NearbyMarkets current="sell-coral-springs" />
 
         {/* Confidential intake */}

@@ -74,7 +74,7 @@ function wrap(bodyHtml: string, email: string, language: "en" | "es" = "en"): st
           Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity
         </p>
         <p style="font-family: monospace; font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(11,30,63,0.25); margin: 6px 0 0;">
-          15951 SW 41 St #700, Weston, FL 33331 · ${WHATSAPP_US} · ${CARLOS_EMAIL}
+          15951 SW 41st St, Suite 700, Weston, FL 33331 · ${WHATSAPP_US} · ${CARLOS_EMAIL}
         </p>
         <p style="font-family: Helvetica, Arial, sans-serif; font-size: 11px; color: rgba(11,30,63,0.35); margin: 12px 0 0;">
           ${footerDisclaimer}

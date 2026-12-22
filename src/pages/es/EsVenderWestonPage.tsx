@@ -4,6 +4,7 @@ import { BadgeCheck, ChevronRight, Download, MessageSquare } from "lucide-react"
 import { Navbar } from "../../components/Navbar";
 import { HeroSellerForm } from "../../components/HeroSellerForm";
 import { Footer } from "../../components/Footer";
+import { CityClosedSales } from "../../components/CityClosedSales";
 import { MobileStickyCTA } from "../../components/MobileStickyCTA";
 import { DesktopStickyCTA } from "../../components/DesktopStickyCTA";
 import { ExitIntentModal } from "../../components/ExitIntentModal";
@@ -139,7 +140,7 @@ export default function EsVenderWestonPage() {
             <p className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/65">
               Desde Weston Hills y The Ridges hasta Windmill Ranch Estates y Savanna, cada comunidad cerrada
               tiene su propia banda de precios y tiempo de absorción. Carlos Uzcategui dirige la estrategia desde
-              nuestra oficina en Weston (15951 SW 41 St #700) con precisión contractual en inglés y español.
+              nuestra oficina en Weston (15951 SW 41st St, Suite 700) con precisión contractual en inglés y español.
             </p>
             <ul className="mx-auto mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2.5">
               {[
@@ -251,7 +252,7 @@ export default function EsVenderWestonPage() {
                 },
                 {
                   label: "Escritorio Local",
-                  value: "SW 41 St #700",
+                  value: "SW 41st St, Suite 700",
                   sub: "United Realty Group opera 19 ubicaciones de oficinas en Florida con más de 3.500 agentes",
                 },
               ].map((stat) => (
@@ -335,6 +336,8 @@ export default function EsVenderWestonPage() {
         <SellerNetCalculator sourcePage="es-vender-weston" lang="es" />
 
         {/* CTA Band */}
+        <CityClosedSales city="Weston" lang="es" />
+
         <section id="contact" className="scroll-mt-24 bg-gold py-14">
           <div className="mx-auto max-w-3xl px-6 text-center">
             <h2 className="font-serif text-3xl text-navy-deep">

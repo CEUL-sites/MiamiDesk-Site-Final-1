@@ -13,11 +13,13 @@ import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
 import { HeroSellerForm } from "../components/HeroSellerForm";
 import { NeighborhoodMarketStats } from "../components/NeighborhoodMarketStats";
 import { CityListingsSample } from "../components/CityListingsSample";
+import { CityClosedSales } from "../components/CityClosedSales";
 import { NearbyMarkets } from "../components/NearbyMarkets";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { CONTACT, LEAD_MAGNETS } from "../constants";
 import { HeroTitle } from "../components/HeroTitle";
 import { ASSOCIATION_RANK_NOTE } from "../data/figures";
+import { CarlosOfficeCard } from "../components/CarlosOfficeCard";
 
 const PLANTATION_FAQS = [
   {
@@ -153,7 +155,7 @@ export default function SellPlantationPage() {
               </a>
             </div>
             <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              United Realty Group · CLHMS · FL SL705771 · 25 Years Licensed in Florida · Broward Office: Plantation, FL 33324
+              United Realty Group · CLHMS · FL SL705771 · 25 Years Licensed in Florida · Office: Weston, FL 33331
             </p>
             <HeroReachBar />
           </div>
@@ -233,6 +235,14 @@ export default function SellPlantationPage() {
           </div>
         </section>
 
+        {/* Office details (matches the Google Business Profile) */}
+        <section className="bg-ivory py-14 md:py-16">
+          <div className="mx-auto max-w-5xl px-6">
+            <p className="mb-6 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Office and brokerage</p>
+            <CarlosOfficeCard city="Plantation" officeId="corporate-plantation" />
+          </div>
+        </section>
+
         {/* FAQ */}
         <section className="border-t border-gold/20 bg-navy py-12 md:py-20 text-white">
           <div className="mx-auto max-w-4xl px-6">
@@ -266,6 +276,7 @@ export default function SellPlantationPage() {
         {/* Market snapshot — MIAMI REALTORS® April 2026 city report (src/data/cityMarketStats.ts) */}
         <NeighborhoodMarketStats city="Plantation" />
         <CityListingsSample city="Plantation" />
+        <CityClosedSales city="Plantation" />
         <NearbyMarkets current="sell-plantation" />
 
         {/* Confidential intake */}

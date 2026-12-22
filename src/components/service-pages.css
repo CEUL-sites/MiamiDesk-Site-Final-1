@@ -1,0 +1,124 @@
+/* Sellers, Home Value and Buyers pages (EN and ES). Builds on home-hero.css. */
+.sv { background: #fff; color: #0b1e3f; font-weight: 500; font-variant-numeric: lining-nums; }
+
+/* Shared forms and tools were drawn for the earlier capitals-and-monospace look; here they read as plain text. */
+.sv .font-mono { font-family: var(--font-sans); font-size: 15px; letter-spacing: 0; line-height: 1.5; text-transform: none; }
+.sv button.font-mono, .sv a.font-mono { font-weight: 700; }
+.sv button[type="submit"].font-mono { min-height: 52px; font-size: 16px; }
+.sv .font-sans.text-xs, .sv .font-sans.text-sm { font-size: 15px; }
+.sv .form-input { border: 1px solid #aab3c4; border-radius: 4px; background: #fff; color: #0b1e3f; }
+.sv .form-input::placeholder { color: #53617a; opacity: 1; }
+.sv .faq-accordion h3 span[aria-hidden].font-mono { display: none; }
+.sv .faq-accordion button { padding-inline: 0; }
+.sv .faq-panel-body { padding-left: 0; color: #35425a; font-size: 17px; }
+
+/* Heading and what happens next, beside a form. */
+.sv-ask { padding: clamp(44px, 6vw, 84px) clamp(20px, 2.25vw, 32px); background: var(--color-ivory); }
+.sv-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; gap: clamp(28px, 5vw, 80px); max-width: 1536px; margin: auto; }
+.sv h2.sv-title { margin: 0 0 14px; font: 400 clamp(28px, 3vw, 42px)/1.15 var(--font-serif); text-wrap: balance; }
+.sv-lead { max-width: 38em; font-size: 17px; line-height: 1.6; }
+.sv-steps { margin-top: 26px; }
+.sv-steps li { padding: 15px 0; border-top: 1px solid rgba(11, 30, 63, .18); }
+.sv-steps strong { display: block; font: 400 21px/1.3 var(--font-serif); }
+.sv-steps span { display: block; margin-top: 3px; font-size: 16px; line-height: 1.55; }
+.sv-source { margin-top: 18px; color: #53617a; font-size: 14px; line-height: 1.55; }
+.sv-link { display: inline-flex; align-items: center; min-height: 44px; color: #6f5630; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.sv-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 14px; }
+.sv :is(a, button, input, select, summary):focus-visible { outline: 3px solid #b08d57; outline-offset: 2px; }
+
+/* A photograph beside plain steps. */
+.sv .sv-method--navy { background: #0b1e3f; color: #f9f7f2; }
+.sv .sv-method--ivory { background: var(--color-ivory); }
+.sv-method--navy .sv-steps { margin-top: 0; }
+.sv-method--navy .sv-steps li { border-color: rgba(255, 255, 255, .24); }
+.sv-method--navy .sv-link { color: #e6c88f; margin-top: 12px; }
+.sv-method { padding: clamp(48px, 7vw, 96px) clamp(20px, 2.25vw, 32px); background: #fff; }
+.sv-photo { position: relative; margin: 0; }
+.sv-photo img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+.sv-photo figcaption { margin-top: 10px; color: #53617a; font-size: 14px; }
+.sv-photo--tall img { aspect-ratio: 4 / 5; max-height: 620px; object-position: 50% 60%; }
+
+.sv-faq { padding: clamp(48px, 7vw, 96px) clamp(20px, 2.25vw, 32px); background: var(--color-ivory); }
+.sv-faq .sv-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); }
+
+/* Small utility links near the foot of a page. */
+.sv-more { padding: 28px clamp(20px, 2.25vw, 32px) 44px; background: var(--color-ivory); }
+.sv-more > * { max-width: 1536px; margin-inline: auto; }
+.sv-more ul { display: flex; flex-wrap: wrap; gap: 4px 32px; border-top: 1px solid var(--color-line); padding-top: 18px; }
+.sv .hp-explore > summary { width: auto; max-width: 1536px; margin: 0 clamp(20px, 2.25vw, 32px); }
+
+/* Spanish city guides. */
+.sv-cities { padding: clamp(44px, 6vw, 84px) clamp(20px, 2.25vw, 32px); background: var(--color-ivory); color: #0b1e3f; font-weight: 500; }
+.sv-cities > * { max-width: 1536px; margin-inline: auto; }
+.sv-cities h2 { font: 400 clamp(28px, 3vw, 42px)/1.15 var(--font-serif); }
+.sv-cities ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 32px; margin-block: 24px 14px; }
+.sv-cities li { padding: 16px 0; border-top: 1px solid rgba(11, 30, 63, .18); }
+.sv-cities li a { display: flex; align-items: center; min-height: 44px; font: 400 22px/1.3 var(--font-serif); text-decoration: underline; text-decoration-color: #b08d57; text-underline-offset: 5px; }
+.sv-cities p { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.sv-cities p a { display: inline-flex; align-items: center; min-height: 44px; color: #6f5630; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.sv-cities a:focus-visible { outline: 3px solid #b08d57; outline-offset: 2px; }
+
+/* Sellers hero: a real photograph of Carlos over the bay. */
+.hh-hero .sv-hero-photo { position: absolute; inset: 0; z-index: -1; }
+.hh-hero .sv-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
+.hh-hero .sv-hero-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(6, 17, 31, .72), rgba(6, 17, 31, 0) 24%),
+    linear-gradient(90deg, rgba(6, 17, 31, .92) 18%, rgba(6, 17, 31, .72) 38%, rgba(6, 17, 31, 0) 60%),
+    linear-gradient(0deg, rgba(6, 17, 31, .62), rgba(6, 17, 31, 0) 22%);
+}
+.sv-hero-seller .hh-copy { max-width: min(660px, 50vw); }
+.sv-hero-seller .hh-copy, .sv-hero-buyer .hh-copy, .sv-hero-value .hh-copy { margin-left: 0; }
+.sv .hh-hero h1 em { display: block; color: #e6c88f; font-style: normal; }
+.sv-hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; }
+.sv-hero-links a:not(.hh-button) { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Home value hero: the question on the left, the address form on the right. */
+section.sv-hero-value[data-hp-entry] { min-height: 0; padding-bottom: 20px; }
+.sv-hero-value .hero-video-scrim { background: linear-gradient(180deg, rgba(6, 17, 31, .76), rgba(6, 17, 31, .5) 40%, rgba(6, 17, 31, .82)); }
+.sv-hero-value .sv-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; width: 100%; padding: clamp(24px, 4vw, 56px) clamp(20px, 2.25vw, 32px) 36px; }
+.sv-hero-value .hh-copy { padding: 0; }
+.sv-hero-value .sv-steps li { border-color: rgba(255, 255, 255, .28); }
+
+.sv .hp-brief { border: 0; border-radius: 4px; background: #0b1e3f; }
+.sv .hp-brief label { font-family: var(--font-sans); font-size: 15px; font-weight: 600; }
+.sv .hp-brief small { font-size: 14px; }
+.sv .hero-panel-kicker { font-size: 15px; letter-spacing: 0; text-transform: none; }
+.sv .hero-panel-primary { font-size: 16px; letter-spacing: 0; background: #e6c88f; }
+
+/* Newest homes with quick areas (Home and Buyers pages). */
+.nh { padding: clamp(44px, 6vw, 84px) clamp(20px, 2.25vw, 32px); background: #fff; color: #0b1e3f; font-size: 16px; font-weight: 500; font-variant-numeric: lining-nums; scroll-margin-top: 72px; }
+.nh > * { max-width: 1536px; margin-inline: auto; }
+.nh-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 28px; }
+.nh-head h2 { font: 400 clamp(28px, 3vw, 42px)/1.15 var(--font-serif); }
+.nh .ps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nh-areas { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-block: 14px 22px; }
+.nh-areas button { min-height: 44px; border-bottom: 2px solid transparent; font-size: 16px; font-weight: 600; cursor: pointer; }
+.nh-areas button:hover { border-color: rgba(176, 141, 87, .5); }
+.nh-areas button[aria-pressed="true"] { border-color: #b08d57; color: #6f5630; }
+.nh :is(a, button):focus-visible { outline: 3px solid #b08d57; outline-offset: 2px; }
+
+@media (max-width: 900px) {
+  .sv-cols, .sv-hero-value .sv-cols, .sv-faq .sv-cols { grid-template-columns: minmax(0, 1fr); }
+  .sv-hero-seller .hh-copy { max-width: none; }
+  /* One column: heading, then the form, then what happens next. */
+  .sv-cols--form > div:first-child { display: contents; }
+  .sv-cols--form > div:first-child > div:last-child { order: 3; }
+}
+@media (max-width: 820px) {
+  /* Phones: the photograph sits above the words, so neither covers the other. */
+  section.sv-hero-seller[data-hp-entry] { min-height: 0; padding-top: 0; }
+  .hh-hero .sv-hero-photo { position: relative; aspect-ratio: 1 / 1; max-height: 46svh; width: 100%; }
+  .hh-hero .sv-hero-photo img { object-position: 53% 100%; }
+  .hh-hero .sv-hero-photo::after { background: linear-gradient(180deg, rgba(6, 17, 31, .7), rgba(6, 17, 31, 0) 40%, rgba(6, 17, 31, 0) 74%, #06111f); }
+  .sv-hero-seller .hh-copy { padding-top: 8px; }
+  .sv-photo--tall img { aspect-ratio: 5 / 4; }
+  section.sv-hero-value[data-hp-entry] { padding-top: 112px; }
+  .nh .ps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  /* Phones start with a short list; the button under it opens the rest. */
+  .nh .ps-grid { grid-template-columns: minmax(0, 1fr); }
+  .nh .ps-card:nth-child(n + 4) { display: none; }
+}

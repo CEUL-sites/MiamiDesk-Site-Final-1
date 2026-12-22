@@ -1,17 +1,6 @@
 import { useState } from "react";
 import { ArrowRight, CalendarClock, Calculator, KeyRound } from "lucide-react";
-import { REVIEWS, REALTOR_PROFILE_URL } from "../data/reviews";
-import { ReviewSpotlight } from "./reviews/ReviewSpotlight";
 import { ReviewMarquee } from "./reviews/ReviewMarquee";
-import { Tilt3D } from "./Tilt3D";
-
-// Keep the original review records as the authority; the carousel labels these
-// contiguous first-sentence selections as excerpts and links to the full source.
-const SELLER_REVIEWS = ["Diego Tolotto", "Maria Isabel Onate", "A. Martinez"]
-  .flatMap((name) => {
-    const review = REVIEWS.find((item) => item.name === name && item.verified);
-    return review ? [{ ...review, text: review.text.match(/^[\s\S]*?[.!?](?=\s|$)/)?.[0] ?? review.text }] : [];
-  });
 
 const TRANSITION_MODES = {
   en: [
@@ -75,9 +64,9 @@ export function Proof({ lang = "en" }: { lang?: "en" | "es" } = {}) {
       aria-labelledby={`seller-transition-title-${lang}`}
       className="scroll-mt-24 overflow-hidden border-b border-hairline bg-white-soft pt-12 text-navy-deep md:pt-16"
     >
-      <div className="mx-auto grid max-w-7xl gap-x-12 gap-y-8 px-6 pb-12 lg:grid-cols-12 md:pb-14 items-center">
-        {/* Left Column: Interactive Transition Planner (6 cols) */}
-        <div className="lg:col-span-6" data-sticky-cta-guard>
+      <div className="mx-auto max-w-7xl px-6 pb-12 md:pb-14">
+        {/* Interactive Transition Planner; the review feed below carries the client reviews. */}
+        <div className="max-w-3xl" data-sticky-cta-guard>
           <p className="story-eyebrow text-gold-ink">
             {es ? "Su venta · Su próxima etapa" : "Your sale · Your next move"}
           </p>
@@ -151,34 +140,6 @@ export function Proof({ lang = "en" }: { lang?: "en" | "es" } = {}) {
             </details>
           </div>
         </div>
-
-        {/* Right Column: Verified Client Spotlight (6 cols) */}
-        <Tilt3D maxTilt={3} className="min-w-0 lg:col-span-6">
-          <div
-            className="min-w-0 rounded-xl bg-[#0b1a30] p-5 text-white shadow-xl sm:p-7"
-            data-sticky-cta-guard
-          >
-            <div className="flex items-center justify-between gap-2">
-              <p className="story-eyebrow text-gold-soft">
-                {es ? "Experiencias de clientes" : "Client experiences"}
-              </p>
-              <span className="font-mono text-xs uppercase tracking-[0.14em] text-white/60">
-                {es ? "Verificado en Realtor.com®" : "Verified Realtor.com®"}
-              </span>
-            </div>
-            <ReviewSpotlight reviews={SELLER_REVIEWS} compact sellerLayout lang={lang} />
-            <a
-              href={REALTOR_PROFILE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex min-h-11 items-center text-sm text-gold-soft underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-gold-soft"
-            >
-              {es
-                ? "Leer las reseñas completas en Realtor.com® →"
-                : "Read the full reviews on Realtor.com® →"}
-            </a>
-          </div>
-        </Tilt3D>
       </div>
       <ReviewMarquee lang={lang} tone="light" />
     </section>

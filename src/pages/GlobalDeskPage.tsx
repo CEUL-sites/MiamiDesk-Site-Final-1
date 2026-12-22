@@ -1,6 +1,6 @@
 import { Explore } from "../components/PageGuide";
 import "../components/landing-entry.css";
-import { PropertyWalkthrough } from "../components/PropertyWalkthrough";
+import { PropertyWalkthrough, PropertyWalkthroughExample } from "../components/PropertyWalkthrough";
 import { RanchDeskBadge } from "../components/RanchDeskBadge";
 import { CARLOS_PROFILE } from "../content/carlosProfile";
 import { AssociationFilms } from "../components/AssociationFilms";
@@ -99,7 +99,7 @@ const COPY = {
     compliance: "Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.",
     pageTitle: "Miami Global Desk | International Listing Activation",
     pageDescription: "Miami Global Desk activates selected international property for South Florida buyer agents while the local mandate stays with the originating team.",
-    summary: "Carlos Uzcategui is a REALTOR® and Florida licensed real estate sales associate (SL705771) with United Realty Group, a brokerage with 3,500+ agents and 19 Florida office locations; licensed since 2001, he works in English and Spanish. Miami Global Desk introduces selected international listings to South Florida buyer agents through professional cooperation, and the local mandate stays with the originating team. Local activity sits within a market served by MIAMI REALTORS® + RWorld (approximately 94,000 association members); activation is subject to brokerage, platform and eligibility requirements, and no exposure or buyer is guaranteed.",
+    summary: "Carlos Uzcategui is a REALTOR® and Florida licensed real estate sales associate (SL705771) with United Realty Group, a brokerage with 3,500+ agents. Licensed since 2001, he works in English and Spanish. Miami Global Desk introduces selected international listings to South Florida buyer agents through professional cooperation, and the local mandate stays with the originating team. Local activity sits within a market served by MIAMI REALTORS® + RWorld (approximately 94,000 association members); activation is subject to brokerage, platform and eligibility requirements, and no exposure or buyer is guaranteed.",
     summarySource: "Source: United Realty Group (urgfl.com); MIAMI REALTORS® + RWorld, July 2026 regional expansion; Florida DBPR; Carlos Uzcategui, licensed since 2001.",
   },
   es: {
@@ -171,7 +171,7 @@ const COPY = {
     compliance: "Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.",
     pageTitle: "Miami Global Desk | Activación Internacional de Propiedades",
     pageDescription: "Miami Global Desk activa propiedades internacionales seleccionadas para agentes compradores del sur de Florida, preservando el mandato local.",
-    summary: "Carlos Uzcategui es REALTOR® y asociado de ventas inmobiliarias con licencia en Florida (SL705771) de United Realty Group, una correduría con 3.500+ agentes y 19 ubicaciones de oficinas en Florida; con licencia desde 2001, trabaja en inglés y español. Miami Global Desk presenta propiedades internacionales seleccionadas a agentes compradores del sur de Florida mediante cooperación profesional, y el mandato local permanece con el equipo de origen. La actividad local se sitúa en un mercado atendido por MIAMI REALTORS® + RWorld (unos 94.000 miembros de la asociación); la activación está sujeta a los requisitos de la correduría, la plataforma y la elegibilidad, y no se garantiza exposición ni comprador alguno.",
+    summary: "Carlos Uzcategui es REALTOR® y asociado de ventas inmobiliarias con licencia en Florida (SL705771) de United Realty Group, una correduría con 3.500+ agentes. Con licencia desde 2001, trabaja en inglés y español. Miami Global Desk presenta propiedades internacionales seleccionadas a agentes compradores del sur de Florida mediante cooperación profesional, y el mandato local permanece con el equipo de origen. La actividad local se sitúa en un mercado atendido por MIAMI REALTORS® + RWorld (unos 94.000 miembros de la asociación); la activación está sujeta a los requisitos de la correduría, la plataforma y la elegibilidad, y no se garantiza exposición ni comprador alguno.",
     summarySource: "Fuente: United Realty Group (urgfl.com); MIAMI REALTORS® + RWorld, ampliación regional de julio de 2026; Florida DBPR; Carlos Uzcategui, con licencia desde 2001.",
   },
 } as const;
@@ -217,6 +217,9 @@ export default function GlobalDeskPage() {
 
   const chooseLanguage = (next: Lang) => {
     setLang(next);
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", next);
+    history.replaceState(history.state, "", url);
     try { localStorage.setItem("gd-lang", next); } catch { /* Visible selection still works. */ }
   };
 
@@ -333,7 +336,8 @@ export default function GlobalDeskPage() {
         <Navbar />
 
         <PropertyWalkthrough lang={lang} chooseLanguage={chooseLanguage} />
-        <CooperationRoutes lang={lang} />
+        <PropertyWalkthroughExample lang={lang} />
+        <CooperationRoutes lang={lang} compact />
         <PortalBrowser lang={lang} onReview={start => {
           setListingStart(start);
           setIntakeTab("developer");
@@ -400,7 +404,7 @@ export default function GlobalDeskPage() {
                     </a>
                   </div>
                   <figcaption className="flex min-h-14 flex-wrap items-center justify-between gap-2 bg-navy-deep px-5 py-4 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold sm:px-6 sm:text-xs">
-                    <span>{t.teamVideoLabel} · Plantation HQ &amp; 19 FL Office Locations</span>
+                    <span>{t.teamVideoLabel} · Plantation, FL</span>
                     <div className="flex flex-wrap items-center gap-3">
                       <span className="text-white/60">3,500+ FL Agents</span>
                       <a
@@ -409,7 +413,7 @@ export default function GlobalDeskPage() {
                         rel="noopener noreferrer"
                         className="border border-white/20 px-2.5 py-1 text-xs text-white/80 transition-colors hover:border-gold hover:text-gold"
                       >
-                        {lang === "es" ? "19 Oficinas en FL ↗" : "19 FL Office Locations ↗"}
+                        {lang === "es" ? "Oficinas en Florida ↗" : "Florida offices ↗"}
                       </a>
                       <a
                         href="https://www.youtube.com/watch?v=M8Hx5D5ghag"
@@ -794,8 +798,8 @@ export default function GlobalDeskPage() {
           <div className="mx-auto max-w-6xl">
             <dl className="grid grid-cols-3 divide-x divide-bone text-center">
               {(lang === "es"
-                ? [["Desde 2001", "Licencia en Florida"], ["3.500+", "Agentes de URG"], ["19", "Oficinas en Florida"]]
-                : [["Since 2001", "Florida license"], ["3,500+", "URG agents"], ["19", "Florida offices"]]
+                ? [["Desde 2001", "Licencia en Florida"], ["3.500+", "Agentes de URG"], ["EN / ES", "Atención bilingüe"]]
+                : [["Since 2001", "Florida license"], ["3,500+", "URG agents"], ["EN / ES", "Bilingual service"]]
               ).map(([figure, label]) => (
                 <div key={label} className="flex flex-col items-center gap-1 px-1.5 sm:px-3">
                   <dt className="order-2 text-xs leading-snug text-navy/80 sm:text-sm">{label}</dt>
@@ -914,6 +918,7 @@ export default function GlobalDeskPage() {
           </div>
         </section>
 
+        <p className="p-5 text-center text-sm">Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.</p>
         <Footer />
         <MobileStickyCTA lang={lang} />
       </main>

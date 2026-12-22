@@ -210,7 +210,7 @@ export function PropertyMarketFeed() {
         {/* Header */}
         <div className="mb-10">
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-            Weekly Feed · Weston, FL · Single-Family Residences
+            Live MLS Feed · Weston, FL · Single-Family Residences
           </p>
           <h2
             className="mt-4 font-serif text-white leading-tight"

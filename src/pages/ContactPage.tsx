@@ -170,13 +170,13 @@ export default function ContactPage() {
             </nav>
             <p className="advisory-eyebrow">{deskCtx?.eyebrow ?? "English · Español"}</p>
             <h1>{deskCtx?.heading ?? "Talk with Carlos."}</h1>
-            <p className="advisory-summary">{deskCtx?.intro ?? "Choose a topic and leave your details. Carlos will follow up personally. Prefer to speak now? Call or send a WhatsApp message."}</p>
+            <p className="advisory-summary">{deskCtx?.intro ?? "Choose a topic and Carlos will follow up personally."}</p>
             <div className="hp-direct-links">
               <a
                 href="#listing-request"
                 className="inline-flex min-h-11 w-full items-center justify-center bg-gold px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-navy"
               >
-                Send an inquiry
+                Choose an inquiry topic
               </a>
               <a
                 href={CONTACT.whatsappUS}
@@ -201,7 +201,10 @@ export default function ContactPage() {
                 <span>Florida licensed since 2001 · SL705771<br />United Realty Group · English / Spanish</span>
               </p>
             </div>
-            <HouseBotHero variant="contact" />
+            <details data-housebot-hero className="hp-other">
+              <summary>Ask the AI assistant</summary>
+              <HouseBotHero variant="contact" />
+            </details>
 
             <details className="hp-other"><summary>What happens next and other ways to connect</summary>
             {/* Dynamic Intent Briefing Card (updates live with form selection) */}
@@ -264,7 +267,7 @@ export default function ContactPage() {
                   <MapPin size={15} className="mt-0.5 shrink-0 text-gold" />
                   <div>
                     <span className="font-medium text-white">Weston Advisory Office:</span>{" "}
-                    15951 SW 41 St #700, Weston, FL 33331
+                    15951 SW 41st St, Suite 700, Weston, FL 33331
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5 text-xs text-white/75">

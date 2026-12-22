@@ -22,7 +22,7 @@
 .hp-journal-card a:hover{text-decoration:underline;text-underline-offset:.18em}
 .hp-journal-card img{aspect-ratio:16/9;width:100%;object-fit:cover;margin-bottom:4px}
 .hp-journal-card p{font-size:.84rem;color:#506070}
-.hp-topic-bar{display:flex;overflow-x:auto;gap:.5rem;padding:4px;scrollbar-width:thin}
-.hp-topic-bar button{min-height:44px;flex:none}
+.hp-topic-bar{display:flex;flex-wrap:wrap;gap:.5rem;padding:4px;scrollbar-width:thin}
+.hp-topic-bar button{min-height:44px;max-width:100%;white-space:normal}
 @media(max-width:760px){.hp-guide{grid-template-columns:1fr}.hp-guide>div:first-child{aspect-ratio:2/1}.hp-explore>summary{min-height:62px}.hp-journal-art{min-height:0;max-height:180px}.hp-journal-card{gap:8px;padding-top:16px}}
 @media print{.hp-explore>*{display:block}}

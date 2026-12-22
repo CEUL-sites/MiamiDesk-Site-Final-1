@@ -19,7 +19,7 @@ This is a strategy problem before it is a list-price problem. Here is how to thi
 
 The central tension is timing. Sell first and you have certainty about your proceeds but may face a gap before the new home is ready. Buy first and you have a place to land but may carry two properties — and two sets of costs — until the South Florida home closes.
 
-Neither is automatically right. The correct answer depends on your equity position, whether the new purchase needs the Florida proceeds to close, your job-start or school-start date, and how much carrying cost you can absorb if the timelines do not line up. The job is to choose the sequence deliberately rather than letting a moving date choose it for you.
+Neither is automatically right. The correct answer depends on your equity position, whether the new purchase needs the Florida proceeds to close, your job-start or school-start date, and how much carrying cost you can absorb if the timelines do not line up. The job is to choose the sequence deliberately rather than letting a moving date choose it for you. Moving the other way? Our guide for [buyers moving from New York to Miami Beach](/journal/moving-from-new-york-to-miami-beach-buying-primary-residence-2026) covers the residency and homestead timeline.
 
 ## What Actually Changes When You Leave Florida
 
@@ -28,7 +28,7 @@ Relocating sellers often underestimate two things that are specific to leaving t
 - **Portability does not leave Florida.** The Save Our Homes assessment benefit that kept your property taxes low is a *Florida* benefit. It can be transferred to another Florida homestead, but it does not follow you to another state. When you establish residency elsewhere, that accumulated benefit is left behind. (If there is any chance you stay in Florida, the math is different — see [the downsizing portability example](/journal/downsizing-south-florida-homestead-portability-example-2026).)
 - **You may be leaving a no-income-tax state.** Florida has no state income tax. Depending on where you are moving, your overall tax picture can shift in ways that have nothing to do with the home sale itself. That is a conversation for a CPA who can model both states — well worth having before you sign anything.
 
-Naming these early keeps them from becoming surprises at closing.
+Naming these early keeps them from becoming surprises at closing. Our guide to [what happens at a Florida real estate closing](/journal/florida-real-estate-closing-process-sellers-2026) lists the title, payoff and estoppel steps that set the date.
 
 ## The Capital Gains Question Still Applies
 
