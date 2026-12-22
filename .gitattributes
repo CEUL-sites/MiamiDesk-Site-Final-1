@@ -1,0 +1,2 @@
+# Git can mistake these PDFs for text, and a line-ending change breaks them.
+*.pdf binary

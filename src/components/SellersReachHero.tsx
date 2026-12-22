@@ -6,6 +6,7 @@ import { CONTACT } from "../constants";
 import { RATING_VALUE, REALTOR_PROFILE_URL } from "../data/reviews";
 import figures from "../data/figures.json";
 import type { HomeLang } from "./homeHeroCopy";
+import { useHomeTour } from "./HeroFilm";
 
 const COPY = {
   en: {
@@ -13,8 +14,7 @@ const COPY = {
     summary: "Carlos compares the sales near you, shows what you could keep after costs and mortgage payoff, and plans the sale around your move.",
     button: "Plan my sale", note: "No commitment to list. Carlos replies personally.", whatsapp: "WhatsApp Carlos",
     video: "Watch: sell first, move once",
-    photo: "Carlos Uzcategui on a Miami waterfront balcony", licence: "Florida licensed real estate sales associate SL705771, United Realty Group",
-    caption: "Carlos Uzcategui, Miami",
+    licence: "Florida licensed real estate sales associate SL705771, United Realty Group",
     proofLabel: "Experience and reviews",
     proof: ["Licensed in Florida since 2001", "Average of verified Realtor.com® reviews", "United Realty Group agents"], years: "years",
     source: "Sources: Florida DBPR;", profile: "Realtor.com® profile", brokerage: "; United Realty Group.",
@@ -24,23 +24,21 @@ const COPY = {
     summary: "Carlos compara las ventas cercanas, le muestra cuánto podría quedarle después de costos e hipoteca y organiza la venta según su mudanza.",
     button: "Planificar mi venta", note: "Sin compromiso de listar. Carlos responde personalmente.", whatsapp: "WhatsApp con Carlos",
     video: "",
-    photo: "Carlos Uzcategui en un balcón frente a la bahía de Miami", licence: "Agente asociado con licencia de Florida SL705771, United Realty Group",
-    caption: "Carlos Uzcategui, Miami",
+    licence: "Agente asociado con licencia de Florida SL705771, United Realty Group",
     proofLabel: "Experiencia y reseñas",
     proof: ["Con licencia de Florida desde 2001", "Promedio de reseñas verificadas en Realtor.com®", "Agentes de United Realty Group"], years: "años",
     source: "Fuentes: Florida DBPR;", profile: "perfil en Realtor.com®", brokerage: "; United Realty Group.",
   },
 };
 
-/** Sellers hero (EN and ES): a real photograph, one promise and one action. */
+/** Sellers hero (EN and ES): the home-tour film, one promise and one action. */
 export function SellersReachHero({ lang = "en" }: { lang?: HomeLang } = {}) {
   const t = COPY[lang];
+  const { film, controls } = useHomeTour(lang, "sv-hero-photo sv-hero-photo--film");
   return (
     <>
       <section data-hp-entry="SellersReachHero" className="hh-hero sv-hero-seller" aria-labelledby="seller-reach-title">
-        <div className="sv-hero-photo">
-          <img src="/images/carlos-waterfront-editorial-20261012.jpg" alt={t.photo} width="1600" height="901" fetchPriority="high" decoding="async" />
-        </div>
+        {film}
         <div className="hh-copy">
           <h1 id="seller-reach-title">{t.title} <em>{t.second}</em></h1>
           <p className="hh-summary">{t.summary}</p>
@@ -51,7 +49,7 @@ export function SellersReachHero({ lang = "en" }: { lang?: HomeLang } = {}) {
           </div>
           <p className="hh-note">{t.note}</p>
         </div>
-        <div className="hh-foot"><span>{t.licence}</span><span>{t.caption}</span></div>
+        <div className="hh-foot"><span>{t.licence}</span>{controls}</div>
       </section>
       <ProofStrip lang={lang} />
     </>

@@ -326,6 +326,8 @@ https://www.homesprofessional.com/* https://homesprofessional.com/:splat 301!
 /es/informe-de-mercado/ /es/informe-de-mercado 301!
 /es/agentes /es/agentes/index.html 200!
 /es/agentes/ /es/agentes 301!
+/es/contacto /es/contacto/index.html 200!
+/es/contacto/ /es/contacto 301!
 /es/gracias/agente /es/gracias/agente/index.html 200!
 /es/gracias/agente/ /es/gracias/agente 301!
 /es/spain-desk /es/spain-desk/index.html 200!

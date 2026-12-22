@@ -1,4 +1,4 @@
-import { CONTACT, NAR_MEMBERSHIP_NOTICE, NAVIGATION, PUBLIC_COMPLIANCE, isSpainMarketRoute, isSpanishLangRoute } from "../constants";
+import { CONTACT, NAR_MEMBERSHIP_NOTICE, NAVIGATION, PUBLIC_COMPLIANCE, isSpainLineRoute, isSpanishLangRoute } from "../constants";
 import { useLocation } from "react-router-dom";
 import { AuroraBackground } from "./AuroraBackground";
 
@@ -13,7 +13,7 @@ const NAVIGATION_ES: FooterLink[] = [
   { name: "Agentes",     href: "/es/agentes" },
   { name: "Global Desk", href: "/global-desk" },
   { name: "Journal",     href: "/journal" },
-  { name: "Contacto",    href: "/contact" },
+  { name: "Contacto",    href: "/es/contacto" },
 ];
 
 // Submarket directory. `es` is set only where a Spanish city page exists.
@@ -169,7 +169,7 @@ const COPY = {
       { name: "Global Desk", href: "/global-desk" },
       { name: "Agentes y referidos", href: "/es/agentes" },
       { name: "Journal", href: "/journal" },
-      { name: "Contacto", href: "/contact" },
+      { name: "Contacto", href: "/es/contacto" },
       { name: "Privacidad", href: "/privacy" },
       { name: "Términos", href: "/terms" },
     ] as FooterLink[],
@@ -178,9 +178,9 @@ const COPY = {
 
 export function Footer() {
   const { pathname } = useLocation();
-  const showSpainContact = isSpainMarketRoute(pathname);
+  const showSpainContact = isSpainLineRoute(pathname);
   // Language follows the rendered page (isSpanishLangRoute), not the Spain
-  // market routing (isSpainMarketRoute), which only decides the phone line.
+  // line routing (isSpainLineRoute), which only decides the phone line.
   const es = isSpanishLangRoute(pathname);
   const t = es ? COPY.es : COPY.en;
   const navigation: FooterLink[] = es ? NAVIGATION_ES : NAVIGATION;
@@ -296,7 +296,7 @@ export function Footer() {
                 {t.youtube}
               </a>
               <a
-                href="/contact"
+                href={es ? "/es/contacto" : "/contact"}
                 className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70 hover:text-gold transition-colors"
               >
                 {t.consultation}

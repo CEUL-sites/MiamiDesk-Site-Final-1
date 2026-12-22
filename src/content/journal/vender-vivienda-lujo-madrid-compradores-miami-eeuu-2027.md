@@ -71,7 +71,7 @@ La distribución profesional no garantiza ofertas, precios ni plazos de venta.
 
 ### 3. Siguiente Paso: Private Seller Strategy Review
 
-Solicite un **Private Seller Strategy Review** para evaluar su vivienda en Salamanca, Chamberí, Justicia, El Viso o La Moraleja y definir cooperación por escrito. Visite [vender en Madrid](/vender-madrid) o [Spain Desk](/es/spain-desk); para activos en Florida, consulte [vender en el sur de Florida](/es/vender) o su [valoración](/home-value). Contacto: [WhatsApp España (+34 646 85 30 78)](https://wa.me/34646853078), [WhatsApp EE. UU. (+1 954-865-6622)](https://wa.me/19548656622) o [contact@carlosre.com](mailto:contact@carlosre.com).
+Solicite un **Private Seller Strategy Review** para evaluar su vivienda en Salamanca, Chamberí, Justicia, El Viso o La Moraleja y definir cooperación por escrito. Visite [vender en Madrid](/vender-madrid) o [Spain Desk](/es/spain-desk); para activos en Florida, consulte [vender en el sur de Florida](/es/vender) o su [valoración](/home-value). Contacto: [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622) o [contact@carlosre.com](mailto:contact@carlosre.com).
 
 ## Fuentes y Notas de Cumplimiento
 

@@ -15,6 +15,7 @@ import { SellerNetCalculator } from "../../components/SellerNetCalculator";
 import { SellerSellingSystem } from "../../components/SellerSellingSystem";
 import { SellersReachHero } from "../../components/SellersReachHero";
 import { useHashScroll } from "../../lib/useHashScroll";
+import { CarlosBand } from "../../components/CarlosBand";
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -113,6 +114,7 @@ export default function EsVenderPage() {
           <Explore title="La red internacional de la asociación">
             <GlobalPartnerNetwork lang="es" />
           </Explore>
+          <CarlosBand lang="es" source="sellers_close" />
         </div>
 
         <Footer />

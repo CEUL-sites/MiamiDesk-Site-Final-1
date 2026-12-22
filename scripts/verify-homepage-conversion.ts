@@ -148,7 +148,7 @@ assert.match(hero, /trackContact\("whatsapp", "hero"\)/, "the hero direct line i
 assert.doesNotMatch(hero, /inputEl\.value\s*=|Tilt3D|HeroPropertyAnimation|autoPlay|seller-hero-stats/);
 assert.match(below, /<HomeFlagshipFilm \/>/);
 assert.match(below, /aria-label="Miami and South Florida REALTORS® network figures"/, "the distribution figures stay visible, not folded away");
-assert.match(below, /<summary>Ask the Miami Desk AI assistant<\/summary>/);
+assert.match(below, /<summary>Ask Carlos’s AI assistant<\/summary>/);
 assert.match(below, /Cooperating agents can discover eligible listings/);
 assert.doesNotMatch(below, /agents work from (?:this MLS )?daily/);
 assert.match(below, /Sources: Miami and South Florida REALTORS®/, "network figures carry a displayed source line");

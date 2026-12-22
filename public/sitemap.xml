@@ -305,6 +305,9 @@
     <lastmod>2026-06-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.82</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homesprofessional.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://homesprofessional.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/contacto"/>
   </url>
 <url>
     <loc>https://homesprofessional.com/listings</loc>
@@ -416,6 +419,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://homesprofessional.com/agents"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://homesprofessional.com/agents"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/agentes"/>
+  </url>
+<url>
+    <loc>https://homesprofessional.com/es/contacto</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homesprofessional.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://homesprofessional.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/contacto"/>
   </url>
 <url>
     <loc>https://homesprofessional.com/es/spain-desk</loc>

@@ -265,10 +265,13 @@ export const handler: Handler = async (event: HandlerEvent) => {
     // fail validation, and lock the visitor out of the conversation.
     const text = guardAiDeskResponse(cleanedText) || (intent.language === "spanish" ? EMPTY_REPLY_ES : EMPTY_REPLY_EN);
 
-    // A registered visitor's lead was already delivered by the chat form. An
+    // A registered visitor's lead was already delivered by the registration. An
     // unregistered one who typed contact details goes to HubSpot + email here.
+    // leadSaved tells the browser whether it may say the details were received.
+    let leadSaved = false;
     if (handoffReady && !session.registered) {
       const delivery = await deliverChatHandoffLead(intent, messages, pagePath, isSpainMarketRoute(pagePath ?? "/"));
+      leadSaved = delivery !== "no_contact" && delivery !== "dropped";
       console.log(`[ai-desk] Handoff lead: ${delivery}`);
     }
 
@@ -280,6 +283,7 @@ export const handler: Handler = async (event: HandlerEvent) => {
         visitorType: intent.visitorType,
         mlsContextUsed: mlsContext.used,
         handoffReady,
+        leadSaved,
         sessionToken: token,
         turnsLeft: turnsLeft(session),
         registered: session.registered,

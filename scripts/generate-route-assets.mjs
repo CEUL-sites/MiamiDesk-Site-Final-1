@@ -20,6 +20,7 @@ const HREFLANG_PAIRS = [
   { en: '/listings', es: '/es/propiedades' },
   { en: '/market-report', es: '/es/informe-de-mercado' },
   { en: '/agents', es: '/es/agentes' },
+  { en: '/contact', es: '/es/contacto' },
   { en: '/global-desk', es: '/es/spain-desk' },
   { en: '/global-desk/cooperation-register', es: '/es/registro-cooperacion' },
   { en: '/sell-doral', es: '/es/vender-doral' },

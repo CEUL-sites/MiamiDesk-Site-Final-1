@@ -1,12 +1,12 @@
-// Miami Desk chat handoff → HubSpot. Asserts on the pure parts of
+// AI assistant chat handoff → HubSpot. Asserts on the pure parts of
 // netlify/functions/_shared/aiDeskHandoffLead.ts and on how ai-desk.ts uses it.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   CHAT_LEAD_FORM,
+  chatLeadFields,
   chatTranscript,
   extractChatContact,
-  interestFor,
   sourcePageFor,
 } from "../netlify/functions/_shared/aiDeskHandoffLead.ts";
 import { classifyInquiry, makeJob } from "../netlify/functions/_shared/hubspotSync.mjs";
@@ -39,19 +39,25 @@ assert.equal(extractChatContact([a("WhatsApp +1 954-865-6622"), u("thanks")]).ph
 // The latest mention wins.
 assert.equal(extractChatContact([u("a@b.co"), u("use c@d.co instead")]).email, "c@d.co");
 
-assert.equal(interestFor("south_florida_seller"), "selling");
-assert.equal(interestFor("spanish_property_owner"), "selling");
-assert.equal(interestFor("south_florida_buyer"), "buying");
-assert.equal(interestFor("investor"), "investing");
-assert.equal(interestFor("agent_referral_partner"), "referral");
-assert.equal(interestFor("general_real_estate_question"), "other");
+// The need and the place come from the visitor's own words. A property abroad is
+// a Global Desk owner, never a South Florida seller.
+assert.equal(chatLeadFields("south_florida_seller", [u("Sell my home in Weston")]).interest, "selling");
+assert.deepEqual(chatLeadFields("spanish_property_owner", [u("I want to sell my villa in Marbella")]), {
+  interest: "global", city: "Marbella", country: "Spain", propertyRegion: "international", submitterType: "Owner",
+});
+assert.equal(chatLeadFields("south_florida_buyer", [u("Buying in Doral")]).interest, "buying");
+assert.equal(chatLeadFields("investor", [u("cap rate in Miami")]).interest, "investing");
+assert.equal(chatLeadFields("agent_referral_partner", [u("refer a client")]).interest, "referral");
+assert.equal(chatLeadFields("general_real_estate_question", [u("How is the market?")]).interest, "other");
+assert.equal(chatLeadFields("spanish_property_owner", [a("Marbella"), u("quiero vender")]).city, undefined, "the assistant's own words are not a place");
 
 assert.equal(sourcePageFor("/sell-weston"), "ai-desk-chat-sell-weston");
 assert.equal(sourcePageFor("/"), "ai-desk-chat");
 assert.ok(chatTranscript([u("x".repeat(3000))]).length <= 1500);
 assert.ok(!chatTranscript([u("q1"), a("secret reply")]).includes("secret reply"), "transcript holds only visitor questions");
 
-// HubSpot accepts the chat lead and routes it like the chat registration form.
+// HubSpot accepts the chat lead and routes it like a registration.
+assert.equal(classifyInquiry(CHAT_LEAD_FORM, chatLeadFields("spanish_property_owner", [u("vender mi piso en Madrid")])), "international_owner");
 assert.equal(classifyInquiry(CHAT_LEAD_FORM, { interest: "selling" }), "south_florida_seller");
 assert.equal(classifyInquiry(CHAT_LEAD_FORM, { interest: "buying" }), "buyer");
 assert.ok(makeJob(CHAT_LEAD_FORM, { name: "", email: "", phone: "+13055550142", interest: "selling" }, "t"), "phone-only chat lead is a valid HubSpot job");

@@ -11,8 +11,7 @@ const FROM_ADDRESS = process.env.RESEND_FROM ?? "Carlos Uzcategui <no-reply@home
 const CARLOS_EMAIL = "contact@carlosre.com";
 const WHATSAPP_US = "+1 954-865-6622";
 const WHATSAPP_LINK = "https://wa.me/19548656622";
-// Spain-desk leads convert on the +34 line — routing them to the US number
-// adds an international call barrier at the exact moment they are warmest.
+// GILMAR Spain desk confirmation only. Every other lead gets the US line.
 const WHATSAPP_ES = "+34 646 85 30 78";
 const SITE = "https://homesprofessional.com";
 
@@ -26,7 +25,7 @@ function resolveGuide(guide: string): { title: string; path: string } {
     return { title: "Miami Buyer Brief Q3 2026", path: "/miami-buyer-brief-q3-2026.pdf" };
   }
   if (g.includes("spain") || g.includes("activation")) {
-    return { title: "Activating Spanish Inventory in the Miami MLS", path: "/spain-mls-activation-methodology-brief.pdf" };
+    return { title: "Activating Spanish Inventory Through South Florida", path: "/spain-mls-activation-methodology-brief.pdf" };
   }
   return { title: "South Florida Seller's Net Sheet 2026", path: "/south-florida-sellers-net-sheet-2026.pdf" };
 }
@@ -96,7 +95,7 @@ function buildGlobalDeskEmail(useSpanish: boolean): { subject: string; html: str
         <p style="${P}">Tras la revisión, recibirá una propuesta de cooperación y colocación a medida. La cooperación de referidos se formaliza operación por operación mediante los formularios de Miami and South Florida REALTORS®, vía United Realty Group. Todos los términos comerciales se tratan de forma privada.</p>
         <p style="${P}">Carlos Uzcategui<br>
           REALTOR® · Asociado de ventas inmobiliarias con licencia en Florida SL705771 · United Realty Group<br>
-          WhatsApp España +34 646 85 30 78 · EE. UU. +1 954-865-6622<br>
+          WhatsApp ${WHATSAPP_US}<br>
           <a href="mailto:${CARLOS_EMAIL}" style="color:#B08D57;">${CARLOS_EMAIL}</a><br>
           Equal Housing Opportunity</p>`;
   const bodyEN = `
@@ -105,7 +104,7 @@ function buildGlobalDeskEmail(useSpanish: boolean): { subject: string; html: str
         <p style="${P}">After review, you will receive a tailored cooperation and placement proposal. Referral cooperation is formalized transaction by transaction on Miami REALTORS® Association forms, via United Realty Group. All commercial terms are handled privately.</p>
         <p style="${P}">Carlos Uzcategui<br>
           Florida licensed real estate sales associate SL705771 · United Realty Group<br>
-          WhatsApp Spain +34 646 85 30 78 · USA +1 954-865-6622<br>
+          WhatsApp ${WHATSAPP_US}<br>
           <a href="mailto:${CARLOS_EMAIL}" style="color:#B08D57;">${CARLOS_EMAIL}</a><br>
           Equal Housing Opportunity</p>`;
   return {
@@ -141,7 +140,7 @@ function buildCooperationRegisterEmail(useSpanish: boolean): { subject: string; 
         <p style="${P}"><strong>Acceso de pago a la red de REALTORS® del MLS de Miami.</strong> Si además desea el alta en el MLS de Miami a través de United Realty Group, cuando el inmueble es elegible, y una página de aterrizaje con IA por inmueble: un mínimo de tres inmuebles durante tres meses, 1.200 EUR en total, renovable mes a mes hasta un año. 200 EUR por inmueble de activación, que incluye el primer mes en el MLS de Miami, y después 100 EUR por inmueble por cada mes adicional. Tres inmuebles durante tres meses suman 1.200 EUR; después, 100 EUR por inmueble al mes, hasta un año. Para consultarlo, responda a este correo o escriba por WhatsApp.</p>
         <p style="${P}">Carlos Uzcategui<br>
           Florida licensed real estate sales associate SL705771 · United Realty Group<br>
-          WhatsApp España +34 646 85 30 78 · EE. UU. +1 954-865-6622<br>
+          WhatsApp ${WHATSAPP_US}<br>
           Equal Housing Opportunity</p>`;
   const bodyEN = `
         <h1 style="font-size: 22px; font-weight: 400; line-height: 1.25; margin: 0 0 16px;">Your property is on the Global Real Estate Agent Cooperation Registry.</h1>
@@ -150,7 +149,7 @@ function buildCooperationRegisterEmail(useSpanish: boolean): { subject: string; 
         <p style="${P}"><strong>Paid access to the Miami MLS Realtor network.</strong> If you would also like Miami MLS placement through United Realty Group, where the property is eligible, plus an AI landing page per property: a minimum of three listings for three months, EUR 1,200 in total, renewable monthly for up to a year. EUR 200 per listing to activate, including the first month on the Miami MLS, then EUR 100 per listing for each further month. Three listings for three months come to EUR 1,200; after that, EUR 100 per listing per month, for up to a year. To ask about it, reply to this email or write on WhatsApp.</p>
         <p style="${P}">Carlos Uzcategui<br>
           Florida licensed real estate sales associate SL705771 · United Realty Group<br>
-          WhatsApp Spain +34 646 85 30 78 · USA +1 954-865-6622<br>
+          WhatsApp ${WHATSAPP_US}<br>
           Equal Housing Opportunity</p>`;
   return {
     subject,
@@ -237,10 +236,6 @@ function buildEmailEN(formName: string, name: string): { subject: string; html: 
 }
 
 function buildEmailES(formName: string, name: string): { subject: string; html: string } {
-  // Spain-desk forms reach Carlos on the +34 line. A Spanish-speaking seller in
-  // Miami (seller-hero / seller-intake in Spanish) still belongs on the US line.
-  const isSpainDesk = formName === "spain-seller" || formName === "global-desk-listing" || formName === "ranch-listing";
-  const contactNumber = isSpainDesk ? WHATSAPP_ES : WHATSAPP_US;
   const intro = formName === "seller-hero"
     ? "Su solicitud de valoración de propiedad ha sido recibida. Carlos preparará su valoración basada en el MLS personalmente y le responderá directamente."
     : formName === "seller-intake"
@@ -280,7 +275,7 @@ function buildEmailES(formName: string, name: string): { subject: string; html: 
           ${intro}
         </p>
         <p style="font-family: Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.7; color: rgba(11,30,63,0.7);">
-          Para preguntas inmediatas, comuníquese con Carlos por WhatsApp al <strong>${contactNumber}</strong> o responda a este correo en <a href="mailto:${CARLOS_EMAIL}" style="color: #B08D57;">${CARLOS_EMAIL}</a>.
+          Para preguntas inmediatas, comuníquese con Carlos por WhatsApp al <strong>${WHATSAPP_US}</strong> o responda a este correo en <a href="mailto:${CARLOS_EMAIL}" style="color: #B08D57;">${CARLOS_EMAIL}</a>.
         </p>
         <div style="border-top: 1px solid #e8e3da; margin-top: 32px; padding-top: 16px;">
           <p style="font-family: monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(11,30,63,0.35); margin: 0;">

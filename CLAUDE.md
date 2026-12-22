@@ -34,6 +34,8 @@ npm run verify:global-desk          # GlobalDeskPage language-toggle contract
 npm run verify:visitor-tracking     # index.html pixel guards + privacy page disclosure
 npm run verify:lead-score           # lead triage model + both notifier paths
 npm run verify:lead-backup          # backup path is independent of the Netlify Forms POST
+npm run verify:public-briefs        # wording of the two PDFs built from scripts/public-briefs/, and the net sheet licence line
+npm run render:briefs               # rebuild those two PDFs into public/ (needs Chrome); never edit the PDFs by hand
 ```
 
 There is no test runner. The `verify:*` scripts are the test suite — plain
@@ -153,21 +155,25 @@ Spanish pages live under `/es/*` and get their locale from the URL prefix
 (`src/i18n/index.ts` reads `window.location.pathname`). `src/components/SEO/HtmlLang.tsx`
 keeps `<html lang>` in sync.
 
-Two separate predicates in `constants.ts` — do not conflate them:
+Every page, article, email and PDF shows one phone and WhatsApp number, the US
+line +1 954-865-6622 (Carlos, December 22, 2026). The only exception is
+`/gilmar-spain` with its form, thank-you page and confirmation email, which keep
++34. `tests/one-whatsapp-number.test.tsx` guards the
+pages, articles and email.
+
+Three separate predicates in `constants.ts` — do not conflate them:
 
 - `isSpanishLangRoute(path)` — the page is *rendered* in Spanish, so sticky-CTA
   labels must be Spanish.
-- `isSpainMarketRoute(path)` — Spain-market pages whose audience converts on the
-  Spain WhatsApp line (+34): `/es/spain-desk`, `/spain-desk`, `/madrid`,
-  `/spain-mls-listing`, `/gilmar-spain`, and the `/vender-<spain-market>` pages
-  (Marbella, Madrid, Costa Blanca, Ibiza, Barcelona, Valencia). Everything else
-  answers on the US line (+1), including the Spanish-language Miami pages
-  (`/es`, `/es/vender*`, `/es/comprar`, `/es/agentes`, `/la-comision-secreta`) and
-  `/global-desk` (which offers +34 in-page for Spain-based owners).
+- `isSpainMarketRoute(path)` — pages for owners and agencies in Spain:
+  `/spain-mls-listing`, `/es/venta-de-fincas-rusticas`, `/gilmar-spain` and the
+  `/vender-<spain-market>` pages (Marbella, Madrid, Costa Blanca, Ibiza,
+  Barcelona, Valencia). It picks the services in the page's search data, how the
+  AI desk reads a lead's country, and the WhatsApp message (`spainMarketWhatsapp`).
+  It does not pick the phone line.
+- `isSpainLineRoute(path)` — `/gilmar-spain` only: the page that shows +34.
 
-Spanish-language is not the same as Spain-market: a Spanish-language Miami page
-routes to +1, a Spain-market page routes to +34. Keep the predicate in
-`src/constants.ts` as the single source of truth.
+Keep these in `src/constants.ts` as the single source of truth.
 
 Spanish copy is held to **identical** compliance rules as English. `src/i18n/index.ts`
 carries a standing TODO: all `es.json` copy needs native Castilian review.

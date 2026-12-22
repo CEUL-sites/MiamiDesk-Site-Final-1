@@ -1,22 +1,15 @@
-// verify:housebot — House Bot copy, compliance and behaviour model.
+// verify:housebot — the House Bot figure lives only in the older GILMAR page
+// file, which no route uses; every live page shows Carlos's AI assistant with his photograph.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   BUBBLE_COPY,
   HOUSEBOT_ASSETS,
-  MAX_TIPS_PER_PAGE,
-  TIP_COPY,
-  TIP_LABEL,
   shouldAnimate2D,
-  tipTargetsFor,
-  travelLift,
   COMPLIANCE_FOOTER,
   UI_COPY,
-  bubbleLine,
   canLookAgain,
   clipForLook,
-  isDockSuppressedRoute,
-  langForPath,
   lookDirectionFor,
   shouldRender3D,
 } from "../src/components/housebot/houseBotModel.ts";
@@ -25,30 +18,17 @@ import {
 assert.equal(COMPLIANCE_FOOTER, "Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.");
 
 const allCopy = [
-  ...Object.values(BUBBLE_COPY.en),
-  ...Object.values(BUBBLE_COPY.es),
+  ...Object.values(BUBBLE_COPY),
   ...Object.values(UI_COPY.en),
   ...Object.values(UI_COPY.es),
-  ...Object.values(TIP_COPY.en),
-  ...Object.values(TIP_COPY.es),
-  ...Object.values(TIP_LABEL),
 ] as string[];
 const banned = /\b(dream|passionate|best|stunning|amazing|world-class|excited)\b|rare gem|!|\$69|69 billion|#1|largest|within 24|same day|guarantee|broker\b|Realtor\(R\)/i;
 for (const line of allCopy) assert.ok(!banned.test(line), `banned wording in: ${line}`);
 // No statistics in bubbles (rule 9 would require a displayed source).
-for (const line of [...Object.values(BUBBLE_COPY.en), ...Object.values(BUBBLE_COPY.es)] as string[]) {
+for (const line of Object.values(BUBBLE_COPY)) {
   assert.ok(!/\d/.test(line), `bubble line carries a figure without a displayed source: ${line}`);
 }
-// Every EN hero has a line; ES exists for every ES hero we mount.
-for (const v of ["home", "sellers", "buyers", "globalDesk", "agents", "markets", "contact"] as const) assert.ok(bubbleLine(v, "en"));
-for (const v of ["home", "sellers", "buyers", "globalDesk", "agents"] as const) assert.ok(bubbleLine(v, "es"));
 assert.equal(UI_COPY.en.openLabel, "Open the Miami Desk AI assistant");
-
-// Routing.
-assert.equal(langForPath("/es/vender/"), "es");
-assert.equal(langForPath("/sell-weston"), "en");
-assert.ok(isDockSuppressedRoute("/thanks/seller"));
-assert.ok(!isDockSuppressedRoute("/"));
 
 // Rendering gate: poster unless desktop + motion + real browser + WebGL.
 const ok = { desktop: true, reducedMotion: false, automated: false, webgl: true };
@@ -58,22 +38,13 @@ assert.ok(!shouldRender3D({ ...ok, reducedMotion: true }));
 assert.ok(!shouldRender3D({ ...ok, automated: true }));
 assert.ok(!shouldRender3D({ ...ok, webgl: false }));
 
-// Section guide: bounded, never a numeric claim, targets exist per route.
-assert.ok(MAX_TIPS_PER_PAGE <= 3, "the guide must not nag");
-for (const line of [...Object.values(TIP_COPY.en), ...Object.values(TIP_COPY.es)]) assert.ok(!/\d/.test(line), `tip carries a figure: ${line}`);
-assert.ok(tipTargetsFor("/").length >= 3);
-assert.deepEqual(tipTargetsFor("/thanks/seller"), []);
-// Phones aim below the headline; desktop level with it; never under the header.
-assert.equal(travelLift(700, 100, 844, 72, true), 700 - 124);
-assert.equal(travelLift(700, 100, 844, 72, false), 700 - Math.min(844 - 72 - 200, 100 + Math.round(844 * 0.4)));
-assert.equal(travelLift(700, -500, 844, 72, true), 700 - 88);
 // Phones animate with the rendered image; reduced motion and prerender stay still.
 assert.ok(shouldAnimate2D({ desktop: false, reducedMotion: false, automated: false, webgl: true }));
 assert.ok(!shouldAnimate2D({ desktop: false, reducedMotion: true, automated: false, webgl: true }));
 assert.ok(!shouldAnimate2D({ desktop: false, reducedMotion: false, automated: true, webgl: true }));
 assert.ok(!shouldAnimate2D({ desktop: true, reducedMotion: false, automated: false, webgl: true }));
 const css = readFileSync("src/index.css", "utf8");
-assert.match(css, /prefers-reduced-motion: reduce\)\s*\{\s*\.housebot-float, \.housebot-pop, \.housebot-tip-in \{ animation: none; \}/);
+assert.match(css, /prefers-reduced-motion: reduce\)\s*\{\s*\.housebot-float \{ animation: none; \}/);
 
 // Look gesture: far-left/right only, throttled to once per 4s.
 assert.equal(lookDirectionFor(100, 800, 900), "left");
@@ -90,9 +61,32 @@ assert.match(stage, /lazy\(\(\) => import\("\.\/HouseBotCanvas"\)\)/);
 const canvas = readFileSync("src/components/housebot/HouseBotCanvas.tsx", "utf8");
 assert.match(canvas, /dpr=\{\[1, DPR_CAP\]\}/);
 assert.ok(!/preset=/.test(canvas), "Environment presets fetch HDRs from a third-party CDN");
-const dialog = readFileSync("src/components/housebot/MiamiDeskChatDialog.tsx", "utf8");
-assert.match(dialog, /import\("\.\.\/IntelligenceDesk"\)/);
-assert.ok(!/fetch\(/.test(dialog), "dialog must reuse AiPanel, not call ai-desk itself");
+
+// One chat window, opened from everywhere. Carlos's own photograph, resized and
+// cropped only, replaces the figure on every live page.
+const read = (f: string) => readFileSync(f, "utf8");
+const dialog = read("src/components/assistant/AssistantDialog.tsx");
+assert.match(dialog, /import\("\.\/AssistantPanel"\)/, "the conversation loads only when the window opens");
+assert.ok(!/fetch\(/.test(dialog), "the window must reuse AssistantPanel, not call ai-desk itself");
+assert.match(dialog, /e\.key === "Escape"/);
+assert.match(dialog, /aria-modal=\{sheet\}/);
+assert.match(dialog, /t\.disclosure\} \{COMPLIANCE_FOOTER\}/, "AI disclosure and compliance line stay in the window");
+const main = read("src/main.tsx");
+assert.match(main, /<AssistantLauncher\/>/);
+assert.match(main, /<AssistantDialog \/>/);
+const identity = read("src/components/assistant/assistantIdentity.ts");
+const photo = identity.match(/ASSISTANT_PHOTO = "([^"]+)"/)?.[1];
+assert.ok(photo?.startsWith("/images/ceul-headshot"), "the assistant shows Carlos's own headshot");
+const photoFile = readFileSync(`public${photo}`);
+assert.equal(photoFile.toString("ascii", 8, 12), "WEBP");
+assert.ok(photoFile.length < 20_000, "the photograph loads on every page and must stay small");
+for (const f of ["AssistantLauncher", "AssistantDialog", "AssistantCard", "AssistantPanel"]) {
+  assert.ok(!/HOUSEBOT_ASSETS|HouseBotStage/.test(read(`src/components/assistant/${f}.tsx`)), `${f} must not draw the house figure`);
+}
+assert.match(read("src/components/housebot/HouseBotHero.tsx"), /props\.variant === "globalDesk" \? <HouseFigure/);
+const assistantCss = read("src/components/assistant/assistant.css");
+assert.match(assistantCss, /prefers-reduced-motion: reduce\) \{\s*\.ca-spin \{ animation: none; \}/);
+assert.match(assistantCss, /\.ca-launcher\[data-resting\], \.ca-launcher:focus-within/, "the launcher shows only on free space, and always for keyboard users");
 for (const f of ["src/pages/HomePage.tsx", "src/main.tsx"]) {
   assert.ok(!/from ["'](three|@react-three)/.test(readFileSync(f, "utf8")), `${f} must not import three.js eagerly`);
 }
@@ -115,29 +109,13 @@ for (const asset of [HOUSEBOT_ASSETS.idle2D, HOUSEBOT_ASSETS.greet2D]) {
   assert.equal(webp.toString("ascii", 8, 12), "WEBP");
   assert.ok(webp.includes(Buffer.from("ANIM")), "mobile variant is animated");
 }
-assert.match(dialog, /src=\{HOUSEBOT_ASSETS.poster\}/, "chat header uses the shared character");
-// Miami Desk chat: guided buttons and copy follow the same rules.
+// Model replies: disclaimers render as fine print; stray *italics* never show
+// asterisks. The assistant's own copy is checked in tests/assistant-registration.test.ts.
 {
-  const { CHAT_COPY, START_OPTIONS, followUpChips, interestForVisitor } = await import("../src/components/housebot/miamiDeskChatCopy.ts");
-  const { parseAssistantMessage, stripItalics } = await import("../src/components/housebot/chatMessageModel.ts");
-  const chatLines: string[] = [];
-  for (const lang of ["en", "es"] as const) {
-    for (const v of Object.values(CHAT_COPY[lang])) if (typeof v === "string") chatLines.push(v);
-    for (const o of START_OPTIONS[lang]) chatLines.push(o.label, o.message);
-    for (const vt of ["south_florida_seller", "south_florida_buyer", "investor", "agent_referral_partner", "unknown"]) {
-      const chips = followUpChips(lang, vt);
-      assert.ok(chips.some((c) => c.kind === "lead"), `every chip set offers a path to Carlos (${lang}/${vt})`);
-      for (const c of chips) chatLines.push(c.label, c.kind === "ask" ? c.message : "");
-    }
-  }
-  for (const line of chatLines) assert.ok(!banned.test(line), `banned wording in chat copy: ${line}`);
-  assert.equal(START_OPTIONS.en.length, START_OPTIONS.es.length);
-  assert.equal(interestForVisitor("south_florida_seller"), "selling");
-  assert.equal(interestForVisitor(null), "other");
-  // Model disclaimers render as fine print; stray *italics* never show asterisks.
+  const { parseAssistantMessage, stripItalics } = await import("../src/components/assistant/chatMessageModel.ts");
   const blocks = parseAssistantMessage("Answer.\n\n*MLS information is deemed reliable but not guaranteed.*");
   assert.equal(blocks[1].type, "note");
   assert.equal(stripItalics("a *b* **c**"), "a b **c**");
 }
 
-console.log("verify:housebot ✓ copy, compliance footer, render gate, look throttle, lazy-load guards");
+console.log("verify:housebot ✓ copy, compliance footer, headshot assistant, render gate, lazy-load guards");

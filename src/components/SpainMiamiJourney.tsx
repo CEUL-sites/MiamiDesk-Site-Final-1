@@ -480,7 +480,7 @@ export function SpainMiamiJourney() {
           </p>
           <div className="flex flex-wrap gap-4 justify-center mb-10">
             <a
-              href={CONTACT.whatsappSpain}
+              href={CONTACT.whatsappSpainOwner}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center bg-gold px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90"

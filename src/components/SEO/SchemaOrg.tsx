@@ -1,5 +1,5 @@
 import { useLocation } from "react-router-dom";
-import { ASSOCIATION_STATS, CONTACT, GOOGLE_PLACE_ID, isGlobalDeskRoute, isSpainMarketRoute } from "../../constants";
+import { ASSOCIATION_STATS, CONTACT, GOOGLE_PLACE_ID, isGlobalDeskRoute, isSpainLineRoute, isSpainMarketRoute } from "../../constants";
 import { JsonLd } from "./JsonLd";
 
 type JsonLdSchema = Record<string, unknown> & {
@@ -292,7 +292,7 @@ export function SchemaOrg() {
       ? {
           ...schema,
           contactPoint: (schema.contactPoint as { areaServed: string }[]).filter(
-            (point) => allowSpain || point.areaServed !== "ES",
+            (point) => isSpainLineRoute(normPath) || point.areaServed !== "ES",
           ),
         }
       : schema,
