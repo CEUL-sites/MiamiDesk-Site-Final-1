@@ -218,7 +218,7 @@ export default function SpainMlsListingPage() {
         <Navbar />
 
         {/* ── Hero ── */}
-        <section className="relative overflow-hidden bg-[#060D18] px-6 pt-24 pb-14 md:pt-32 md:pb-20 text-white">
+        <section className="relative overflow-hidden bg-[#060D18] px-6 pt-32 pb-14 md:pt-36 md:pb-20 text-white">
           <div className="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[760px] -translate-x-1/2 rounded-full bg-gold/[0.05] blur-[120px]" />
           <div className="relative mx-auto max-w-4xl">
             <div className="flex items-center justify-between gap-4">
