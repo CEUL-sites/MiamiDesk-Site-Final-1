@@ -46,6 +46,8 @@ interface Props {
   onAsk: () => void;
   onExit: () => void;
   onSaved: (flow: SavedFlow, record: Record<string, string>, result: SaveResult) => void;
+  /** The build server has no React types, so a keyed component names its key. */
+  key?: string;
 }
 
 export function AssistantRegistration({ lang, start, pagePath, history, visitorType, sessionToken, turnstileToken, onProgress, onAsk, onExit, onSaved }: Props) {

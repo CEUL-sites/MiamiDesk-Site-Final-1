@@ -5,7 +5,7 @@
 // server enforcing how many. Registrations go through saveRegistration.ts.
 
 import { ArrowRight, Check, ClipboardCheck, Loader2, Send } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type RefObject } from "react";
 import { trackMicroConversion } from "../../lib/analytics";
 import { assistantStart } from "../../lib/miamiDeskChat";
 import { turnstileConfigured, useTurnstile } from "../../lib/turnstile";
@@ -468,7 +468,7 @@ function Composer(p: {
   input: string;
   setInput: (v: string) => void;
   loading: boolean;
-  inputRef: React.RefObject<HTMLInputElement | null>;
+  inputRef: RefObject<HTMLInputElement | null>;
   onSend: () => void;
 }) {
   const t = COPY[p.lang];
@@ -507,7 +507,7 @@ function Composer(p: {
 function Receipt({ lang, saved, headingRef, onAsk, onAnother }: {
   lang: AssistantLang;
   saved: Saved;
-  headingRef: React.RefObject<HTMLHeadingElement | null>;
+  headingRef: RefObject<HTMLHeadingElement | null>;
   onAsk: () => void;
   onAnother: () => void;
 }) {
