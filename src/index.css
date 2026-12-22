@@ -64,6 +64,8 @@
 
   #root {
     overflow-x: hidden;
+    /* clip hides the same overflow without becoming a scroll box, so position: sticky works. */
+    @supports (overflow: clip) { overflow-x: clip; }
   }
 
   h1, h2, h3, h4 {

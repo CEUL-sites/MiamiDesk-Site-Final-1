@@ -1,32 +1,30 @@
 import "./landing-entry.css";
+import "./home-hero.css";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, CalendarDays, ChartNoAxesCombined, Wallet, MapPin, MessageCircle, Search } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { trackContact, trackMicroConversion } from "../lib/analytics";
 import { loadGooglePlaces } from "../lib/googlePlaces";
 import { restoreManualAddressEntry } from "./heroSellerFormModel";
 import { CONTACT } from "../constants";
-import figures from "../data/figures.json";
-import "./hero-conversion.css";
-import "./homepage-seller-hero.css";
-import { HouseBotHero } from "./housebot/HouseBotHero";
-import { HomeFlagshipFilm } from "./HomeFlagshipFilm";
 import { HeroVideoBackdrop } from "./heroes/HeroVideoBackdrop";
+import { HERO_MODES, HERO_SCENE, HOME_COPY, type HeroMode, type HomeLang } from "./homeHeroCopy";
 
-const HERO_ADDRESS_PLACEHOLDER = "Property address";
+/** REALTOR® in a display headline: the mark is set small so it does not outweigh the words. */
+function Title({ text }: { text: string }) {
+  const [before, after] = text.split("®");
+  return after === undefined ? <>{text}</> : <>{before}<sup>®</sup>{after}</>;
+}
 
-const REACH_LAYERS = [
-  { value: figures.members.value, label: "Association members" },
-  { value: figures.usMls.value, label: "U.S. MLSs in the RPR data exchange" },
-  { value: figures.globalWebsites.value, label: `Global portals · ${figures.languages.value} languages` },
-  { value: figures.internationalAgreements.value, label: "International agreements" },
-];
-
-export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) => void } = {}) {
+export function Hero({ lang = "en", onAddressSubmit }: { lang?: HomeLang; onAddressSubmit?: (address: string) => void } = {}) {
+  const t = HOME_COPY[lang];
+  const [mode, setMode] = useState<HeroMode>("sell");
   const [quickAddress, setQuickAddress] = useState("");
   const [addressError, setAddressError] = useState("");
   const quickAddressRef = useRef<HTMLInputElement>(null);
   const placesInitialized = useRef(false);
   const placesListener = useRef<google.maps.MapsEventListener | null>(null);
+  const copy = t.modes[mode];
+
   useEffect(() => () => {
     placesListener.current?.remove();
   }, []);
@@ -35,6 +33,7 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
     const field = quickAddressRef.current;
     if (!field || placesInitialized.current) return;
     placesInitialized.current = true;
+    const placeholder = t.modes.sell.field;
     loadGooglePlaces(
       () => {
         if (quickAddressRef.current !== field || !window.google?.maps?.places) return;
@@ -51,18 +50,30 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
             setAddressError("");
           });
         } catch {
-          restoreManualAddressEntry(field, HERO_ADDRESS_PLACEHOLDER);
+          restoreManualAddressEntry(field, placeholder);
         }
       },
-      () => requestAnimationFrame(() => restoreManualAddressEntry(quickAddressRef.current, HERO_ADDRESS_PLACEHOLDER)),
+      () => requestAnimationFrame(() => restoreManualAddressEntry(quickAddressRef.current, placeholder)),
     );
+  }
+
+  function chooseMode(next: HeroMode) {
+    setMode(next);
+    setAddressError("");
+    // The sell field unmounts with its autocomplete; attach a new one when it returns.
+    if (next !== "sell") {
+      placesListener.current?.remove();
+      placesListener.current = null;
+      placesInitialized.current = false;
+    }
+    trackMicroConversion("hp_cta_click", { type: `hero_mode_${next}`, location: "hero_modes" });
   }
 
   function handleQuickAddress(event: FormEvent) {
     event.preventDefault();
     const trimmed = quickAddress.trim();
     if (!trimmed) {
-      setAddressError("Please enter your South Florida property address.");
+      setAddressError(t.addressError);
       quickAddressRef.current?.focus();
       return;
     }
@@ -80,114 +91,81 @@ export function Hero({ onAddressSubmit }: { onAddressSubmit?: (address: string) 
   }
 
   return (
-    <section data-hp-entry="Hero" className="hero-root hp-seller-hero" aria-labelledby="seller-hero-heading">
-      {/* Background clip (house to aerial, Florida map, globe network), moved here from the retired /markets hero.
-          Poster paints first; the clip loads only after page load, and never on data-saver, 2g or reduced motion. */}
-      <HeroVideoBackdrop name="markets" position="center 40%" />
-      <div className="hp-seller-intro">
-        <div className="hp-seller-message">
-          <p className="hp-seller-kicker">South Florida · Private seller review</p>
-          <h1 id="seller-hero-heading">What could your <em>home sell for?</em></h1>
-          <p className="hp-seller-promise">
-            We’ll compare recent sales near you, estimate what you could keep and discuss when to list.
-          </p>
+    <>
+      <section data-hp-entry="Hero" className="hh-hero" aria-labelledby="seller-hero-heading">
+        {/* Poster paints first; the clip loads only after page load, and never on data-saver, 2g or reduced motion. */}
+        <HeroVideoBackdrop key={mode} name={HERO_SCENE[mode]} position="center 45%" />
+        <div className="hh-copy">
+          <h1 id="seller-hero-heading"><Title text={copy.title} /></h1>
+          <p className="hh-summary">{copy.summary}</p>
 
-        </div>
-
-
-
-        <div className="hp-seller-actions">
-          <div className="hp-seller-address" data-sticky-cta-guard>
-            {/* action keeps a no-JavaScript visitor on course to the consultation intake. */}
-            <form action="#list-here" onSubmit={handleQuickAddress} noValidate>
-              <label htmlFor="hero-quick-address">Start with your property address</label>
-              <div className="hp-seller-address-row">
-                <div className="hp-seller-address-field">
-                  <MapPin size={17} aria-hidden="true" />
-                  <input
-                    ref={quickAddressRef}
-                    id="hero-quick-address"
-                    name="heroPropertyAddress"
-                    type="text"
-                    value={quickAddress}
-                    onFocus={initQuickPlaces}
-                    onChange={(e) => {
-                      setQuickAddress(e.target.value);
-                      if (addressError) setAddressError("");
-                    }}
-                    placeholder={HERO_ADDRESS_PLACEHOLDER}
-                    autoComplete="street-address"
-                    aria-invalid={Boolean(addressError)}
-                    aria-describedby={addressError ? "hero-quick-address-error" : "hero-quick-address-next"}
-                  />
-                </div>
-                <button type="submit">Start My Seller Review <ArrowRight size={16} aria-hidden="true" /></button>
-              </div>
-              {addressError && <p id="hero-quick-address-error" role="alert">{addressError}</p>}
-              <p id="hero-quick-address-next">Next, tell Carlos how to reach you. No commitment to list.</p>
-            </form>
+          <div className="hh-modes" role="group" aria-label={t.modesLabel}>
+            {HERO_MODES.map((name) => (
+              <button key={name} type="button" aria-pressed={mode === name} onClick={() => chooseMode(name)}>
+                {t.modes[name].label}
+              </button>
+            ))}
           </div>
 
-          <p className="hp-seller-direct">
-            Prefer to speak first?{" "}
+          <div data-sticky-cta-guard>
+            {mode === "sell" && (
+              /* action keeps a no-JavaScript visitor on course to the consultation intake. */
+              <form className="hh-ask" action="#list-here" onSubmit={handleQuickAddress} noValidate>
+                <label className="sr-only" htmlFor="hero-quick-address">{copy.field}</label>
+                <input
+                  ref={quickAddressRef}
+                  id="hero-quick-address"
+                  name="heroPropertyAddress"
+                  type="text"
+                  value={quickAddress}
+                  onFocus={initQuickPlaces}
+                  onChange={(e) => {
+                    setQuickAddress(e.target.value);
+                    if (addressError) setAddressError("");
+                  }}
+                  placeholder={copy.field}
+                  autoComplete="street-address"
+                  aria-invalid={Boolean(addressError)}
+                  aria-describedby={addressError ? "hero-quick-address-error" : "hero-quick-address-next"}
+                />
+                <button type="submit">{copy.button}</button>
+                {addressError && <p id="hero-quick-address-error" role="alert">{addressError}</p>}
+              </form>
+            )}
+            {mode === "buy" && (
+              <form className="hh-ask" action={t.searchHref} method="get">
+                <label className="sr-only" htmlFor="hero-home-search">{copy.field}</label>
+                <input id="hero-home-search" name="q" type="search" placeholder={copy.field} autoComplete="off" />
+                <button type="submit">{copy.button}</button>
+              </form>
+            )}
+            {mode === "international" && <a className="hh-button" href={t.globalHref}>{copy.button}</a>}
+          </div>
+
+          <p id="hero-quick-address-next" className="hh-note">
+            {copy.note}{" "}
             <a
-              href={CONTACT.whatsappUS}
+              href={lang === "es" ? CONTACT.whatsappUSEs : CONTACT.whatsappUS}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackContact("whatsapp", "hero")}
             >
-              <MessageCircle size={14} aria-hidden="true" /> WhatsApp Carlos
+              <MessageCircle size={15} aria-hidden="true" /> {t.whatsapp}
             </a>
           </p>
-          <p className="hp-seller-credentials">
-            Carlos Uzcategui <span>·</span> {figures.yearsLicensed.value} years in South Florida
-            <br />Affiliated with United Realty Group <span>·</span> Licensed since 2001 <span>·</span> English &amp; Spanish
-          </p>
         </div>
-
-        <HomeFlagshipFilm />
-        <ul className="hp-seller-benefits" aria-label="Your review includes">
-          <li><ChartNoAxesCombined aria-hidden="true" /> Sale price range</li>
-          <li><Wallet aria-hidden="true" /> Net after costs</li>
-          <li><CalendarDays aria-hidden="true" /> Move timing</li>
+        <div className="hh-foot">
+          <span>{t.licence}</span>
+          {mode === "sell" && <span>{t.ranking}</span>}
+          <span>{t.imageNote}</span>
+        </div>
+      </section>
+      <section className="hh-proof" aria-label={t.proofLabel}>
+        <ul>
+          {t.proof.map((item) => <li key={item.label}><strong>{item.value}</strong>{item.label}</li>)}
         </ul>
-      </div>
-
-      <div className="hp-seller-shell">
-        <details className="hp-other"><summary>Who can find your listing?</summary>
-        <div className="hp-seller-reach" aria-labelledby="hero-reach-heading">
-          <h2 id="hero-reach-heading" className="hp-seller-reach-title">How listing distribution works</h2>
-          <p className="hp-seller-reach-intro">Cooperating agents can discover eligible listings in the MLS of Miami and South Florida REALTORS® and share them with buyers.</p>
-          <ul aria-label="Miami and South Florida REALTORS® network figures">
-            {REACH_LAYERS.map((layer) => (
-              <li key={layer.label}><strong>{layer.value}</strong><span>{layer.label}</span></li>
-            ))}
-          </ul>
-          <p className="hp-seller-reach-note">
-            Distribution is subject to property eligibility, MLS rules and partner participation. Not all properties
-            appear on all websites and apps, and participating sites may change.
-          </p>
-          <p className="hp-seller-reach-source">
-            Sources: Miami and South Florida REALTORS® (members, post-merger May 11, 2026); Realtors Property Resource
-            (RPR) National MLS data exchange; MIAMI REALTORS® International Referral Network and MIAMI REALTORS®
-            syndication (global portals, languages); MIAMI REALTORS® Global Council (international agreements).
-          </p>
-        </div>
-        </details>
-
-        <div className="hp-seller-lower">
-          <nav aria-label="More ways to explore">
-            <a href="#listing-approach">See how we market homes</a>
-            <a href="#search"><Search size={14} aria-hidden="true" /> Search homes</a>
-            <a href="/global-desk">International property services</a>
-          </nav>
-          <details>
-            <summary>Ask the Miami Desk AI assistant</summary>
-            <HouseBotHero variant="home" />
-          </details>
-          <p>Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.</p>
-        </div>
-      </div>
-    </section>
+        <p>{t.proofSource}</p>
+      </section>
+    </>
   );
 }

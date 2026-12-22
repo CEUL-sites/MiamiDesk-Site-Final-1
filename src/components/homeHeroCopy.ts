@@ -1,0 +1,142 @@
+/**
+ * Homepage hero, proof line and "9 of 10" copy, English and Spanish.
+ * Approved by Carlos 2026-12-22. Figures come from figures.json; the
+ * superlative carries its source in `why.source`, shown on the page.
+ */
+import figures from "../data/figures.json";
+
+export type HomeLang = "en" | "es";
+export type HeroMode = "sell" | "buy" | "international";
+
+interface ModeCopy {
+  label: string;
+  title: string;
+  summary: string;
+  /** Empty when the mode has no field, only a button. */
+  field: string;
+  button: string;
+  note: string;
+}
+
+export interface HomeCopy {
+  modesLabel: string;
+  modes: Record<HeroMode, ModeCopy>;
+  licence: string;
+  /** Shown in the hero whenever the association ranking is in the headline. */
+  ranking: string;
+  imageNote: string;
+  whatsapp: string;
+  addressError: string;
+  searchHref: string;
+  globalHref: string;
+  proofLabel: string;
+  proof: { value: string; label: string }[];
+  proofSource: string;
+  why: { figure: string; title: string; body: string; source: string };
+}
+
+export const HERO_MODES: HeroMode[] = ["sell", "buy", "international"];
+
+/** Background clip per mode (public/images/hero, public/videos/hero). */
+export const HERO_SCENE = { sell: "home", buy: "markets", international: "global" } as const;
+
+export const HOME_COPY: Record<HomeLang, HomeCopy> = {
+  en: {
+    modesLabel: "What would you like to do?",
+    modes: {
+      sell: {
+        label: "Sell",
+        title: "Sell with the reach of the world’s largest local REALTOR® association.",
+        summary: `Carlos is a member of Miami and South Florida REALTORS®, with ${figures.yearsLicensed.value} years of experience connecting properties to the Florida agents who represent buyers.`,
+        field: "Your property address",
+        button: "Plan my sale",
+        note: "No commitment to list. Carlos replies personally.",
+      },
+      buy: {
+        label: "Buy",
+        title: "Find the right home in South Florida.",
+        summary: "Search active homes in Miami-Dade, Broward and Palm Beach from the Miami MLS.",
+        field: "City, neighborhood or ZIP",
+        button: "Search homes",
+        note: "Live MLS data, with the listing brokerage shown on every home.",
+      },
+      international: {
+        label: "International",
+        title: "Connect Spain and South Florida.",
+        summary: "A bilingual desk for agencies, developers and Florida agents working across both markets.",
+        field: "",
+        button: "See how it works",
+        note: "Carlos is licensed in Florida. Local professionals lead in each country.",
+      },
+    },
+    ranking: "Association ranking per its April 2026 merger announcement.",
+    licence: "Florida licensed real estate sales associate SL705771, United Realty Group",
+    imageNote: "Illustrative image. Not a listing.",
+    whatsapp: "WhatsApp Carlos",
+    addressError: "Please enter your South Florida property address.",
+    searchHref: "/listings",
+    globalHref: "/global-desk",
+    proofLabel: "United Realty Group and Carlos Uzcategui",
+    proof: [
+      { value: figures.urgAgents.value, label: "United Realty Group agents" },
+      { value: figures.urgOfficeNetwork.value, label: "Florida office locations" },
+      { value: `${figures.yearsLicensed.value} years`, label: "Carlos Uzcategui, licensed since 2001" },
+    ],
+    proofSource: "Sources: United Realty Group; Florida DBPR.",
+    why: {
+      figure: "9 of 10",
+      title: "Your buyer will probably come with an agent.",
+      body: "Nearly 9 of 10 U.S. buyers purchase through an agent or broker. So your sale plan starts with the agents who represent them: how your home is presented, priced and introduced to them.",
+      source: "Source: NAR 2025 Profile of Home Buyers and Sellers. Largest local REALTOR® association per its April 2026 merger announcement. Network reach does not guarantee a price or a sale.",
+    },
+  },
+  es: {
+    modesLabel: "¿Qué desea hacer?",
+    modes: {
+      sell: {
+        label: "Vender",
+        title: "Venda con el alcance de la mayor asociación local de REALTORS® del mundo.",
+        summary: `Carlos es miembro de Miami and South Florida REALTORS®, con ${figures.yearsLicensed.value} años de experiencia conectando propiedades con los agentes de Florida que representan a compradores.`,
+        field: "Dirección de su propiedad",
+        button: "Planificar mi venta",
+        note: "Sin compromiso de listar. Carlos responde personalmente.",
+      },
+      buy: {
+        label: "Comprar",
+        title: "Encuentre su casa en el sur de Florida.",
+        summary: "Busque propiedades activas en Miami-Dade, Broward y Palm Beach desde el Miami MLS.",
+        field: "Ciudad, zona o código postal",
+        button: "Buscar propiedades",
+        note: "Datos en vivo del MLS, con la correduría de cada propiedad.",
+      },
+      international: {
+        label: "Internacional",
+        title: "España y el sur de Florida, conectados.",
+        summary: "Una mesa bilingüe para agencias, promotores y agentes de Florida que trabajan en ambos mercados.",
+        field: "",
+        button: "Ver cómo funciona",
+        note: "Carlos tiene licencia en Florida. En cada país dirigen los profesionales locales.",
+      },
+    },
+    ranking: "Clasificación de la asociación según su anuncio de fusión de abril de 2026.",
+    licence: "Agente asociado con licencia de Florida SL705771, United Realty Group",
+    imageNote: "Imagen ilustrativa. No es una propiedad en venta.",
+    whatsapp: "WhatsApp con Carlos",
+    addressError: "Escriba la dirección de su propiedad en el sur de Florida.",
+    searchHref: "/es/propiedades",
+    globalHref: "/global-desk?lang=es",
+    proofLabel: "United Realty Group y Carlos Uzcategui",
+    proof: [
+      { value: figures.urgAgents.value, label: "agentes de United Realty Group" },
+      { value: figures.urgOfficeNetwork.value, label: "ubicaciones de oficinas en Florida" },
+      { value: `${figures.yearsLicensed.value} años`, label: "Carlos Uzcategui, con licencia desde 2001" },
+    ],
+    proofSource: "Fuentes: United Realty Group; Florida DBPR.",
+    why: {
+      figure: "9 de 10",
+      title: "Su comprador probablemente llegará con un agente.",
+      body: "Casi 9 de cada 10 compradores en EE. UU. compran a través de un agente. Por eso su plan de venta empieza por los agentes que los representan: cómo se presenta su propiedad, a qué precio y cómo la conocen.",
+      source: "Fuente: NAR 2025 Profile of Home Buyers and Sellers. Mayor asociación local de REALTORS® según su anuncio de fusión de abril de 2026. El alcance de la red no garantiza un precio ni una venta.",
+    },
+  },
+};

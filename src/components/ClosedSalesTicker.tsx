@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState, type CSSProperties } from "react";
 import { Pause, Play } from "lucide-react";
 import {
   ownershipDisclosure,
+  saleFirm,
   saleLabel,
   saleType,
   tickerTitle,
@@ -24,15 +25,15 @@ function SaleItem({ sale, hidden, lang }: { sale: TickerClosedSale; hidden?: boo
   const es = lang === "es";
   return (
     <li
-      className="flex shrink-0 items-center gap-3 whitespace-nowrap border-r border-white/10 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-white/75 sm:text-xs"
+      className="flex shrink-0 items-center gap-3 whitespace-nowrap border-r border-white/10 px-6 py-3.5 font-sans text-[15px] font-medium lining-nums text-white/85"
       aria-label={hidden ? undefined : saleLabel(sale, lang)}
     >
       <span className="font-semibold text-white">{sale.city}</span>
-      <span className="text-white/55">{saleType(sale, lang)}</span>
+      <span>{saleType(sale, lang)}</span>
       {specs && <span>{specs}</span>}
-      <span className="font-serif text-sm normal-case tracking-normal text-gold sm:text-base">{salePrice(sale)}</span>
-      <span className="text-white/55">{es ? "Cerrada" : "Closed"} {formatShortDay(sale.closeDate, lang)}</span>
-      <span className="normal-case tracking-normal text-white/50">{es ? "Listado:" : "Listing:"} {sale.listOffice}</span>
+      <span className="font-serif text-lg text-gold-soft">{salePrice(sale)}</span>
+      <span>{es ? "Cerrada" : "Closed"} {formatShortDay(sale.closeDate, lang)}</span>
+      <span>{es ? "Listado:" : "Listing:"} {saleFirm(sale)}</span>
     </li>
   );
 }
@@ -52,14 +53,14 @@ export function ClosedSalesTickerView({ sales, period, mode = "week", lang = "en
 
   return (
     <section
-      className="closed-ticker relative border-y border-white/10 bg-[#0A1628]/85"
+      className="closed-ticker relative border-y border-white/10 bg-[#0A1628]"
       aria-labelledby={titleId}
       data-paused={paused ? "true" : "false"}
       style={style}
     >
       <div className="flex items-stretch">
         <div className="flex shrink-0 items-center gap-3 border-r border-gold/30 bg-[#060D18] px-4 sm:px-5">
-          <h2 id={titleId} className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-gold sm:text-[11px]">
+          <h2 id={titleId} className="max-w-[8.5rem] font-sans text-[15px] font-semibold leading-snug text-gold-soft sm:max-w-none">
             {title}<span className="hidden sm:inline"> · Broward &amp; Miami-Dade</span>
           </h2>
           <button
@@ -69,9 +70,9 @@ export function ClosedSalesTickerView({ sales, period, mode = "week", lang = "en
             aria-label={es
               ? (paused ? "Reanudar la cinta de ventas cerradas" : "Pausar la cinta de ventas cerradas")
               : (paused ? "Play closed sales ticker" : "Pause closed sales ticker")}
-            className="closed-ticker-toggle flex h-8 w-8 items-center justify-center border border-white/15 text-white/70 transition-colors hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+            className="closed-ticker-toggle flex h-11 w-11 shrink-0 items-center justify-center border border-white/15 text-white/70 transition-colors hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
           >
-            {paused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
+            {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
           </button>
         </div>
         <div className="closed-ticker-viewport marquee-container min-w-0 flex-1">
@@ -85,8 +86,11 @@ export function ClosedSalesTickerView({ sales, period, mode = "week", lang = "en
           </div>
         </div>
       </div>
-      <p className="border-t border-white/5 px-4 py-1.5 font-mono text-[9px] leading-snug text-white/50 sm:px-5 sm:text-[10px]">
-        <span className="text-white/70">{ownershipDisclosure(lang)}</span>{" "}
+      <p className="border-t border-white/5 px-4 py-2.5 font-sans text-[13px] leading-relaxed text-white/75 sm:px-5">
+        <a href={es ? "/es/informe-de-mercado" : "/market-report"} className="mr-2 inline-block py-1 font-semibold text-gold-soft underline underline-offset-4">
+          {es ? "Ver el informe completo" : "See the full report"}
+        </a>
+        {ownershipDisclosure(lang)}{" "}
         {notice} {es
           ? "Cada venta, cortesía de su correduría de listado. Información considerada confiable pero no garantizada."
           : "Each sale courtesy of its listing brokerage. Information deemed reliable but not guaranteed."}
@@ -133,7 +137,7 @@ export function ClosedSalesTicker({ period: mode = "week", lang = "en" }: { peri
 
   if (status === "unavailable") return null;
   if (status === "loading") {
-    return <div className="h-[142px] sm:h-[88px] border-y border-white/10 bg-[#0A1628]/60" aria-hidden="true" />;
+    return <div className="h-[212px] sm:h-[132px] border-y border-white/10 bg-[#0A1628]/60" aria-hidden="true" />;
   }
   return <ClosedSalesTickerView sales={sales} period={period} mode={mode} lang={lang} />;
 }

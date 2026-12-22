@@ -17,6 +17,8 @@ const HREFLANG_PAIRS = [
   { en: '/', es: '/es' },
   { en: '/sell', es: '/es/vender' },
   { en: '/buy', es: '/es/comprar' },
+  { en: '/listings', es: '/es/propiedades' },
+  { en: '/market-report', es: '/es/informe-de-mercado' },
   { en: '/agents', es: '/es/agentes' },
   { en: '/global-desk', es: '/es/spain-desk' },
   { en: '/global-desk/cooperation-register', es: '/es/registro-cooperacion' },
