@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { CONTACT } from "../constants";
 import { trackContact, trackMicroConversion } from "../lib/analytics";
 import { FormTabs } from "./FormTabs";
+import { HeroFootage } from "./HeroFootage";
 import { HOME_COPY, type HomeLang } from "./homeHeroCopy";
 import { NextSteps } from "./NextSteps";
 
@@ -149,6 +150,7 @@ export function AgentHero({ lang = "en" }: { lang?: HomeLang }) {
     <section data-hp-entry="Agents" className="hh-hero sv-hero-seller sv-hero-agents" aria-labelledby="agent-hero-heading">
       <div className="sv-hero-photo sv-hero-photo--office">
         <img src="/images/home-urg-headquarters.webp" alt={t.photo} width="1400" height="788" fetchPriority="high" decoding="async" />
+        <HeroFootage src="/videos/urg-headquarters-tour.mp4" lang={lang} />
       </div>
       <div className="hh-copy">
         <h1 id="agent-hero-heading">{t.title} <em>{t.second}</em></h1>

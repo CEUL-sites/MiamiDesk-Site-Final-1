@@ -6,8 +6,8 @@ import { CONTACT } from "../constants";
 import { pushEvent, trackContact } from "../lib/analytics";
 import { COOPERATION_REGISTER_PATH } from "./CooperationRoutes";
 import { HOME_COPY, type HomeLang } from "./homeHeroCopy";
-import { NextSteps } from "./NextSteps";
 import { PORTAL_AGENT_HASH } from "./portal/PortalBrowser";
+import { PropertyJourney } from "./PropertyJourney";
 
 const COPY = {
   en: {
@@ -22,7 +22,6 @@ const COPY = {
       title: "You run the sale. Carlos works Miami.",
       lead: "Five steps from your property to a buyer inquiry, agreed in writing and handled property by property.",
       label: "How Miami Global Desk works",
-      photo: "United Realty Group office in Weston, Florida",
       steps: [
         { title: "You send the property", body: "Location, price, documents and your written authority to offer it." },
         { title: "Carlos reviews it", body: "How it fits South Florida buyers, and whether it can go in the Miami MLS." },
@@ -44,7 +43,6 @@ const COPY = {
       title: "Usted dirige la venta. Carlos trabaja Miami.",
       lead: "Cinco pasos desde su inmueble hasta la consulta de un comprador, acordados por escrito e inmueble por inmueble.",
       label: "Cómo funciona Miami Global Desk",
-      photo: "Oficina de United Realty Group en Weston, Florida",
       steps: [
         { title: "Usted envía el inmueble", body: "Ubicación, precio, documentos y su autorización escrita para ofrecerlo." },
         { title: "Carlos lo revisa", body: "Cómo encaja con los compradores del sur de Florida y si puede entrar en el MLS de Miami." },
@@ -88,20 +86,12 @@ export function GlobalDeskWork({ lang, children }: { lang: HomeLang; children: R
   const t = COPY[lang].work;
   return (
     <section id="how-it-works" className="sv-method scroll-mt-16" lang={lang} aria-labelledby="global-desk-work-title">
-      <div className="sv-cols">
-        <div>
-          <h2 id="global-desk-work-title" className="sv-title">{t.title}</h2>
-          <p className="sv-lead">{t.lead}</p>
-          <figure className="sv-photo sv-photo--desk">
-            <img src="/images/urg-weston-office-960.webp" alt={t.photo} width={960} height={1280} loading="lazy" decoding="async" />
-            <figcaption>{t.photo}</figcaption>
-          </figure>
-        </div>
-        <div>
-          <NextSteps steps={t.steps} label={t.label} />
-          {children}
-        </div>
+      <div className="sv-film-head">
+        <h2 id="global-desk-work-title" className="sv-title">{t.title}</h2>
+        <p className="sv-lead">{t.lead}</p>
       </div>
+      <PropertyJourney lang={lang} steps={t.steps} label={t.label} />
+      <div className="sv-film-more">{children}</div>
     </section>
   );
 }
