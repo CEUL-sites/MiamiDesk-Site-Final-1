@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [form, hero, animation, figures] = await Promise.all([
+const [form, hero, heroCopy, below, animation, figures] = await Promise.all([
   readFile("src/components/HeroSellerForm.tsx", "utf8"),
   readFile("src/components/Hero.tsx", "utf8"),
+  readFile("src/components/homeHeroCopy.ts", "utf8"),
+  readFile("src/components/HomeBelowTicker.tsx", "utf8"),
   readFile("src/components/HeroPropertyAnimation.tsx", "utf8"),
   readFile("src/data/figures.json", "utf8"),
 ]);
@@ -21,30 +23,27 @@ assert.match(
   /fetchPriority="high"/,
   "the preserved property-animation poster must remain prioritized",
 );
-assert.match(hero, /Start with your property address/);
-assert.match(hero, /What could your <em>home sell for\?<\/em>/);
-assert.match(hero, /Start My Seller Review/);
-assert.doesNotMatch(hero, /<HomeHeroMotion \/>/);
-assert.match(hero, /aria-label="Miami and South Florida REALTORS® network figures"/, "the distribution figures stay visible in the hero, not folded away");
-assert.doesNotMatch(hero, /<summary>Listing network and reach<\/summary>/);
-assert.match(hero, /<summary>Ask the Miami Desk AI assistant<\/summary>/);
-assert.doesNotMatch(hero, /seller-hero-stats/);
-assert.match(hero, /<HeroVideoBackdrop name="markets"/, "the homepage hero carries the background clip moved from the retired /markets page");
-assert.ok(hero.indexOf("Start My Seller Review") < hero.indexOf('aria-label="Miami and South Florida REALTORS® network figures"'));
-assert.match(hero, /<button type="submit">Start My Seller Review/, "the primary CTA submits the address in one step");
+assert.match(heroCopy, /Sell with the reach of the world’s largest local REALTOR® association\./);
+assert.match(heroCopy, /Association ranking per its April 2026 merger announcement/, "the ranking always carries its source");
+assert.match(hero, /mode === "sell" && <span>\{t\.ranking\}/, "the ranking's source shows in the hero with the claim");
+assert.match(heroCopy, /button: "Plan my sale"/);
+assert.match(heroCopy, /field: "Your property address"/);
+assert.match(heroCopy, /licensed since 2001/i);
+assert.match(heroCopy, /label: "Florida office locations"/);
+assert.match(heroCopy, /figures\.urgAgents\.value/, "the agent count comes from figures.json");
+assert.match(hero, /<button type="submit">\{copy\.button\}/, "the primary CTA submits the address in one step");
+assert.match(hero, /<HeroVideoBackdrop name=\{HERO_SCENE\[mode\]\}/, "the homepage hero keeps its background clip");
 assert.match(hero, /trackContact\("whatsapp", "hero"\)/, "the hero direct line is tracked as a contact");
-assert.doesNotMatch(hero, /Tilt3D/);
-assert.match(hero, /Licensed Since 2001/i);
-assert.match(hero, /Cooperating agents can discover eligible listings/);
-assert.doesNotMatch(hero, /agents work from (?:this MLS )?daily/);
-assert.match(hero, /Sources: Miami and South Florida REALTORS®/, "hero figures carry a displayed source line");
-assert.doesNotMatch(hero, /HeroPropertyAnimation/);
-assert.doesNotMatch(hero, /autoPlay/, "motion stays isolated in the homepage media component");
-assert.match(hero, /<HomeFlagshipFilm \/>/);
+assert.doesNotMatch(hero, /inputEl\.value\s*=|Tilt3D|HeroPropertyAnimation|autoPlay|seller-hero-stats/);
+assert.match(below, /<HomeFlagshipFilm \/>/);
+assert.match(below, /aria-label="Miami and South Florida REALTORS® network figures"/, "the distribution figures stay visible, not folded away");
+assert.match(below, /<summary>Ask the Miami Desk AI assistant<\/summary>/);
+assert.match(below, /Cooperating agents can discover eligible listings/);
+assert.doesNotMatch(below, /agents work from (?:this MLS )?daily/);
+assert.match(below, /Sources: Miami and South Florida REALTORS®/, "network figures carry a displayed source line");
 assert.equal((hero.match(/<motion\.h1|<h1/g) ?? []).length, 1, "the hero must render one H1");
 assert.match(hero, /getElementById\("list-here"\)/, "the primary hero cta hands the address to the private consultation intake");
-assert.match(hero, /United Realty Group/);
-assert.doesNotMatch(hero, /urgOfficeNetwork|Florida Office Locations/);
+assert.match(heroCopy, /United Realty Group/);
 const heroFigures = JSON.parse(figures);
 assert.equal(heroFigures.yearsLicensed.value, "25");
 assert.equal(heroFigures.members.value, "93,000");
@@ -66,7 +65,8 @@ assert.match(animation, /aria-describedby=\{captionId\}/);
 const film = await readFile("src/components/HomeFlagshipFilm.tsx", "utf8");
 assert.doesNotMatch(film, /autoPlay|<dialog/);
 assert.match(film, /preload="none"/, "inline film does not preload the video stream");
-assert.ok(hero.indexOf('className="hp-seller-address"') < hero.indexOf("<HomeFlagshipFilm />"), "address entry appears above the inline film");
+const home = await readFile("src/pages/HomePage.tsx", "utf8");
+assert.ok(home.indexOf("<Hero ") < home.indexOf("<HomeNetwork />"), "address entry appears above the inline film");
 assert.match(film, /kind="captions"/);
 assert.match(film, /<img className="hp-flagship-house" src=\{HOUSEBOT_ASSETS.poster\} alt=""/);
 const heroCss = await readFile("src/components/homepage-seller-hero.css", "utf8");

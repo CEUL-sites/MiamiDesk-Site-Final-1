@@ -5,6 +5,7 @@ import {
   ownershipDisclosure,
   periodLabel,
   pricePerSqft,
+  saleFirm,
   salePrice,
   saleSpecs,
   saleType,
@@ -126,8 +127,8 @@ function SaleRow({ sale, lang }: { sale: TickerClosedSale; lang: TickerLang }) {
       <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/65">
         {[specs, ppsf ? `${formatPrice(ppsf)}${t.sqft}` : ""].filter(Boolean).join(" · ")}
       </p>
-      <p className="mt-auto border-t border-white/10 pt-2 font-sans text-[11px] text-white/55">
-        {t.listing}: {sale.listOffice}
+      <p className="mt-auto border-t border-white/10 pt-2 font-sans text-sm text-white/85">
+        {t.listing}: {saleFirm(sale)}
       </p>
     </li>
   );
@@ -223,7 +224,7 @@ export function CityClosedSalesView({
           </a>
         </div>
 
-        <p className="mt-6 font-mono text-[10px] leading-relaxed text-white/50">
+        <p className="mt-6 font-sans text-[13px] leading-relaxed text-white/75">
           <span className="text-white/70">{ownershipDisclosure(lang)}</span> {sourceNotice(window)}{" "}
           {lang === "es"
             ? "Cada venta, cortesía de su correduría de listado. Información considerada confiable pero no garantizada; verifique de forma independiente."

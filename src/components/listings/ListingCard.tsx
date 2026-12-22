@@ -5,6 +5,7 @@ import {
   listingLocality,
 } from "../../lib/listings";
 import { Tilt3D } from "../Tilt3D";
+import { listedBy } from "./propertySearchModel";
 
 function StatusBadge({ status }: { status: string | undefined }) {
   const isActive = status?.toLowerCase() === "active";
@@ -92,6 +93,8 @@ export function ListingCard({
               </p>
             )}
           </div>
+
+          <p className="font-sans text-sm leading-snug text-white/85">{listedBy(listing, "en")}</p>
 
           <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/10 pt-3">
             {listing.BedroomsTotal != null && (

@@ -14,6 +14,7 @@ import {
   type ClosedSaleCounty,
   type RawClosedSale,
 } from "./_shared/closedSalesTicker";
+import { CONTACT_FIELDS, OPT_OUT_FIELDS, bridgeQuery } from "./_shared/bridgeQuery";
 import { TtlResponseCache } from "./_shared/tickerInventory";
 
 const BRIDGE_TOKEN = process.env.BRIDGE_API_TOKEN ?? "";
@@ -31,13 +32,12 @@ const caches: Record<ClosedTickerPeriod, TtlResponseCache> = {
   month: new TtlResponseCache(),
 };
 
-const SELECT = [
+const REQUIRED = [
   "ListingKey", "ListingId", "City", "CountyOrParish", "ClosePrice", "CloseDate",
   "BedroomsTotal", "BathroomsTotalDecimal", "LivingArea", "PropertyType",
   "PropertySubType", "StandardStatus", "ListOfficeName",
-].join(",");
-// Neighborhood name for the city panels; dropped and retried without if the dataset rejects it.
-const SELECT_WITH_AREA = `${SELECT},SubdivisionName`;
+];
+const OPTIONAL = [...OPT_OUT_FIELDS, ...CONTACT_FIELDS];
 
 export interface ClosedSalesPayload {
   value: ClosedSale[];
@@ -55,22 +55,19 @@ async function fetchCounty(
   window: { from: string; to: string },
   orderby = "CloseDate desc",
   cities: readonly string[] = CLOSED_TICKER_CITIES[county],
-  select = SELECT,
+  extra: readonly string[] = [],
 ) {
   // One request per county so the busier county cannot crowd the other out of $top.
-  const filter = closedSalesFilter(window, cities);
-  const params = new URLSearchParams({
-    $filter: filter,
-    $orderby: orderby,
-    $top: "200",
-    $select: select,
+  const { rows } = await bridgeQuery(fetchImpl, {
+    base: BRIDGE_BASE,
+    token: BRIDGE_TOKEN,
+    filter: closedSalesFilter(window, cities),
+    orderby,
+    top: 200,
+    required: REQUIRED,
+    optional: [...OPTIONAL, ...extra],
   });
-  const response = await fetchImpl(`${BRIDGE_BASE}?${params.toString()}`, {
-    headers: { Authorization: `Bearer ${BRIDGE_TOKEN}` },
-  });
-  if (!response.ok) throw Object.assign(new Error(`Bridge IDX responded ${response.status}`), { status: response.status });
-  const data = await response.json();
-  return (data?.value ?? []) as RawClosedSale[];
+  return rows as RawClosedSale[];
 }
 
 async function salesIn(fetchImpl: typeof fetch, window: { from: string; to: string }, period: ClosedTickerPeriod) {
@@ -115,13 +112,8 @@ async function citySalesIn(
   place: { city: string; county: ClosedSaleCounty },
   window: { from: string; to: string },
 ) {
-  let raw;
-  try {
-    raw = await fetchCounty(fetchImpl, place.county, window, "CloseDate desc", [place.city], SELECT_WITH_AREA);
-  } catch (error) {
-    if ((error as { status?: number }).status !== 400) throw error;
-    raw = await fetchCounty(fetchImpl, place.county, window, "CloseDate desc", [place.city], SELECT);
-  }
+  // The neighborhood name is optional: it is dropped if the dataset rejects it.
+  const raw = await fetchCounty(fetchImpl, place.county, window, "CloseDate desc", [place.city], ["SubdivisionName"]);
   return selectCitySales(raw, window);
 }
 

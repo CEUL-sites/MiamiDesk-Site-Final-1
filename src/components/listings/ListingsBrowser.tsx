@@ -1,17 +1,16 @@
 import { Fragment, useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
-import { ChevronLeft, ChevronRight, Loader2, Search, Sparkles, X } from "lucide-react";
+import { Loader2, Search, Sparkles } from "lucide-react";
 import { CONTACT } from "../../constants";
-import { formatPrice } from "../../lib/format";
 import {
   type BridgeListing,
   type ListingsSearchResponse,
   listingKey,
-  listingLocality,
   mostRecentModification,
   formatListingDate,
   IDX_DISCLAIMER,
 } from "../../lib/listings";
 import { ListingCard, ListingSkeletonCard } from "./ListingCard";
+import { ListingDetail } from "./ListingDetail";
 
 // Mirrors the server-side whitelists in netlify/functions/listings-search.ts —
 // the proxy rejects anything outside these, so the UI only offers valid values.
@@ -30,7 +29,7 @@ const TYPES = [
   { value: "", label: "All property types" },
   { value: "Single Family Residence", label: "Single Family" },
   { value: "Condominium", label: "Condominium" },
-  { value: "Residential", label: "Residential" },
+  { value: "Townhouse", label: "Townhouse" },
 ];
 
 const STATUSES = [
@@ -52,6 +51,8 @@ const PRICE_STEPS = [
   { value: "1000000", label: "$1M" },
   { value: "2000000", label: "$2M" },
   { value: "5000000", label: "$5M" },
+  { value: "10000000", label: "$10M" },
+  { value: "20000000", label: "$20M" },
 ];
 
 const BEDS = [
@@ -116,139 +117,6 @@ function selectClass() {
   return "w-full appearance-none border border-white/15 bg-navy/60 px-3 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-white/80 focus:border-gold focus:outline-none";
 }
 
-// ── Detail modal with photo gallery ────────────────────────────────────────
-function DetailRow({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-white/10 py-2.5">
-      <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">{label}</span>
-      <span className="text-right font-sans text-sm text-white/85">{value}</span>
-    </div>
-  );
-}
-
-function DetailModal({ listing, onClose }: { listing: BridgeListing; onClose: () => void }) {
-  const photos = (listing.Media ?? []).map((m) => m.MediaURL).filter(Boolean).slice(0, 12) as string[];
-  const [idx, setIdx] = useState(0);
-  const closeRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowRight" && photos.length > 1) setIdx((i) => (i + 1) % photos.length);
-      if (e.key === "ArrowLeft" && photos.length > 1) setIdx((i) => (i - 1 + photos.length) % photos.length);
-    };
-    document.addEventListener("keydown", onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [onClose, photos.length]);
-
-  const locality = listingLocality(listing);
-  const psf =
-    listing.ListPrice && listing.LivingArea && listing.LivingArea > 0
-      ? `${formatPrice(Math.round(listing.ListPrice / listing.LivingArea))}/sqft`
-      : null;
-
-  return (
-    <div
-      className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-navy-deep/85 p-4 backdrop-blur-sm sm:items-center"
-      role="dialog"
-      aria-modal="true"
-      aria-label={listing.UnparsedAddress ?? "Listing detail"}
-      onClick={onClose}
-    >
-      <div
-        className="relative my-8 w-full max-w-3xl border border-gold/35 bg-navy-deep shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          ref={closeRef}
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center bg-navy/80 text-white/70 transition-colors hover:text-gold focus:outline-none focus:ring-2 focus:ring-gold"
-        >
-          <X size={18} />
-        </button>
-
-        {/* Gallery */}
-        {photos.length > 0 && (
-          <div className="relative h-64 w-full bg-navy/40 sm:h-80">
-            <img src={photos[idx]} alt={`${listing.UnparsedAddress ?? "Property"} — photo ${idx + 1}`} className="h-full w-full object-cover" />
-            {photos.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  aria-label="Previous photo"
-                  onClick={() => setIdx((i) => (i - 1 + photos.length) % photos.length)}
-                  className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center bg-navy/70 text-white/80 transition-colors hover:text-gold"
-                >
-                  <ChevronLeft size={18} />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next photo"
-                  onClick={() => setIdx((i) => (i + 1) % photos.length)}
-                  className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center bg-navy/70 text-white/80 transition-colors hover:text-gold"
-                >
-                  <ChevronRight size={18} />
-                </button>
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-navy/70 px-2.5 py-1 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-                  {idx + 1} / {photos.length}
-                </div>
-              </>
-            )}
-          </div>
-        )}
-
-        <div className="p-6 sm:p-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <p className="font-serif text-3xl font-semibold text-white">
-              {listing.ListPrice != null ? formatPrice(listing.ListPrice) : "Price on request"}
-            </p>
-            {psf && <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{psf}</p>}
-          </div>
-          <p className="mt-2 font-sans text-sm text-white/80">{listing.UnparsedAddress ?? "Address on request"}</p>
-          {locality && <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold">{locality}</p>}
-
-          <div className="mt-6">
-            {listing.PropertyType && <DetailRow label="Type" value={listing.PropertyType} />}
-            {listing.StandardStatus && <DetailRow label="Status" value={listing.StandardStatus} />}
-            {listing.BedroomsTotal != null && <DetailRow label="Bedrooms" value={String(listing.BedroomsTotal)} />}
-            {listing.BathroomsTotalDecimal != null && <DetailRow label="Bathrooms" value={String(listing.BathroomsTotalDecimal)} />}
-            {listing.LivingArea != null && listing.LivingArea > 0 && (
-              <DetailRow label="Living area" value={`${listing.LivingArea.toLocaleString()} sqft`} />
-            )}
-            {listing.DaysOnMarket != null && <DetailRow label="Days on market" value={String(listing.DaysOnMarket)} />}
-            {listing.ListingId && <DetailRow label="MLS #" value={listing.ListingId} />}
-            {listing.ListOfficeName && <DetailRow label="Listing brokerage" value={listing.ListOfficeName} />}
-            {listing.ModificationTimestamp && <DetailRow label="Last updated" value={formatListingDate(listing.ModificationTimestamp)} />}
-          </div>
-
-          <a
-            href={CONTACT.whatsappUS}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-7 inline-flex w-full items-center justify-center gap-2 bg-gold px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy transition-opacity hover:opacity-90"
-          >
-            Ask Carlos About This Property
-          </a>
-          <p className="mt-3 font-mono text-xs uppercase tracking-[0.14em] leading-relaxed text-white/70">
-            {listing.ListOfficeName && !/united realty/i.test(listing.ListOfficeName)
-              ? "Listed by a cooperating brokerage and displayed via IDX. "
-              : ""}
-            Information deemed reliable but not guaranteed.
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 // ── Main browser ───────────────────────────────────────────────────────────
 type Status = "loading" | "loadingMore" | "ready" | "empty" | "error";
 
@@ -284,23 +152,8 @@ export function ListingsBrowser({
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = (await res.json()) as ListingsSearchResponse;
       if (id !== reqId.current) return;
-      let value = json.value ?? [];
-      let totalCount = json.totalCount ?? value.length;
-
-      // Fallback to bridge-listings if default search returns empty
-      if (!append && value.length === 0 && !f.q.trim()) {
-        const fallbackCity = f.zone || "Weston";
-        const fbRes = await fetch(`/.netlify/functions/bridge-listings?city=${encodeURIComponent(fallbackCity)}&top=24&status=${encodeURIComponent(f.status)}`);
-        if (fbRes.ok) {
-          const fbJson = (await fbRes.json()) as ListingsSearchResponse;
-          if (fbJson.value && fbJson.value.length > 0) {
-            value = fbJson.value;
-            totalCount = fbJson.totalCount ?? value.length;
-          }
-        }
-      }
-
-      if (id !== reqId.current) return;
+      const value = json.value ?? [];
+      const totalCount = json.totalCount ?? value.length;
       setTotal(totalCount);
       setPage(nextPage);
       setListings((prev) => (append ? [...prev, ...value] : value));
@@ -327,7 +180,7 @@ export function ListingsBrowser({
   const canRevealMoreInLoadedBatch = status === "ready" && visibleLimit < listings.length;
   const hasMoreFromServer = status === "ready" && listings.length < total;
   const hasActiveFilters = (Object.keys(DEFAULTS) as (keyof Filters)[]).some((k) => filters[k] !== DEFAULTS[k]);
-  const lastUpdated = mostRecentModification(listings);
+  const lastUpdated = formatListingDate(mostRecentModification(listings));
 
   return (
     <section className="scroll-mt-20 border-y border-gold/20 bg-navy-deep py-14 md:py-20" id="search">
@@ -596,7 +449,7 @@ export function ListingsBrowser({
         </p>
       </div>
 
-      {selected && <DetailModal listing={selected} onClose={() => setSelected(null)} />}
+      {selected && <ListingDetail listing={selected} onClose={() => setSelected(null)} />}
     </section>
   );
 }

@@ -84,8 +84,8 @@ assert.match(html, /reliable but not guaranteed/);
 assert.match(html, /Listing: Example Realty/);
 
 const css = await readFile(new URL("../src/index.css", import.meta.url), "utf8");
-assert.match(css, /\.closed-ticker:hover \.closed-ticker-track/, "pauses on hover");
-assert.match(css, /\.closed-ticker:focus-within \.closed-ticker-track/, "pauses on keyboard focus");
+assert.match(css, /\.closed-ticker-viewport:hover \.closed-ticker-track/, "pauses on hover");
+assert.match(css, /\.closed-ticker-viewport:focus-visible \.closed-ticker-track/, "pauses on keyboard focus");
 assert.match(css, /prefers-reduced-motion: reduce\)\s*\{\s*\.closed-ticker \.closed-ticker-track\s*\{\s*animation: none/, "stops under reduced motion");
 
 const page = await readFile(new URL("../src/pages/HomeValuePage.tsx", import.meta.url), "utf8");

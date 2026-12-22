@@ -15,6 +15,8 @@ export interface TickerClosedSale {
   closePrice: number;
   closeDate: string;
   listOffice: string;
+  /** Listing side's phone or email. IDX rules want it beside the firm name. */
+  listContact?: string;
   /** MLS subdivision / neighborhood name, when present. */
   area?: string;
 }
@@ -70,6 +72,11 @@ export function saleSpecs(sale: TickerClosedSale, lang: TickerLang = "en"): stri
   return parts.join(" · ");
 }
 
+/** Listing firm with its phone or email (MLS Rules 30.6.12). */
+export function saleFirm(sale: TickerClosedSale): string {
+  return [sale.listOffice, sale.listContact].filter(Boolean).join(", ");
+}
+
 export function salePrice(sale: TickerClosedSale): string {
   return formatPrice(sale.closePrice);
 }
@@ -82,14 +89,14 @@ export function saleLabel(sale: TickerClosedSale, lang: TickerLang = "en"): stri
       `${saleType(sale, "es")} en ${sale.city}`,
       specs,
       `cerrada el ${formatShortDay(sale.closeDate, "es")} en ${salePrice(sale)}`,
-      `listado por cortesía de ${sale.listOffice}`,
+      `listado por cortesía de ${saleFirm(sale)}`,
     ].filter(Boolean).join(", ");
   }
   return [
     `${sale.propertyType} in ${sale.city}`,
     specs,
     `closed ${formatShortDay(sale.closeDate)} at ${salePrice(sale)}`,
-    `listing courtesy of ${sale.listOffice}`,
+    `listing courtesy of ${saleFirm(sale)}`,
   ].filter(Boolean).join(", ");
 }
 

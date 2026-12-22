@@ -6,14 +6,17 @@
  * server-side. Display rules this model enforces:
  *   - Every item carries the listing brokerage name (IDX attribution). An item
  *     without one is dropped rather than shown unattributed.
+ *   - The listing side's phone or email travels with the firm name (30.6.12), and
+ *     a seller who opted out of internet display is dropped (30.6.3).
  *   - No street address or MLS number is shown — city, type, beds, baths,
  *     living area, closed price and close date only.
  *   - The payload states the exact close-date window so the page can print the
  *     SEFMLS source-and-period notice (MLS Rules §15.4).
  * Pure functions only, so `npm run verify:closed-sales-ticker` can assert on it.
  */
+import { displayable, listingContact, type Row } from "./bridgeQuery";
 
-export interface RawClosedSale {
+export interface RawClosedSale extends Row {
   ListingKey?: unknown;
   ListingId?: unknown;
   City?: unknown;
@@ -43,6 +46,8 @@ export interface ClosedSale {
   closePrice: number;
   closeDate: string; // YYYY-MM-DD
   listOffice: string;
+  /** Listing side's phone or email, when the feed supplies one. */
+  listContact?: string;
   /** MLS subdivision / neighborhood name, when the record has one. Never a street address. */
   area?: string;
 }
@@ -184,7 +189,7 @@ export function normalizeClosedSale(raw: RawClosedSale, window: { from: string; 
   const area = finite(raw.LivingArea);
   const listOffice = text(raw.ListOfficeName);
 
-  if (!key || !county || !subtype || !listOffice) return null;
+  if (!key || !county || !subtype || !listOffice || !displayable(raw)) return null;
   if (text(raw.StandardStatus) !== "Closed" || text(raw.PropertyType) !== "Residential") return null;
   if (price === null || price < MIN_CLOSE_PRICE || price > MAX_CLOSE_PRICE) return null;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(closeDate) || closeDate < window.from || closeDate > window.to) return null;
@@ -195,6 +200,7 @@ export function normalizeClosedSale(raw: RawClosedSale, window: { from: string; 
   const beds = finite(raw.BedroomsTotal);
   const baths = finite(raw.BathroomsTotalDecimal);
   const neighborhood = neighborhoodName(raw.SubdivisionName, city);
+  const listContact = listingContact(raw);
 
   return {
     key,
@@ -207,6 +213,7 @@ export function normalizeClosedSale(raw: RawClosedSale, window: { from: string; 
     closePrice: price,
     closeDate,
     listOffice,
+    ...(listContact ? { listContact } : {}),
     ...(neighborhood ? { area: neighborhood } : {}),
   };
 }
@@ -276,4 +283,54 @@ export function selectClosedSales(
     if (!added) break;
   }
   return selected;
+}
+
+/* ── Homes under contract ───────────────────────────────────────────────── */
+
+export interface PendingHome extends Omit<ClosedSale, "closePrice" | "closeDate"> {
+  /** Asking price. The contract price stays private until closing. */
+  askingPrice: number;
+  /** YYYY-MM-DD the home went under contract, or "" when the feed does not say. */
+  contractDate: string;
+}
+
+/** Fields that may carry the under-contract date; which exist varies by dataset. */
+export const CONTRACT_DATE_FIELDS = ["PurchaseContractDate", "PendingTimestamp", "StatusChangeTimestamp"] as const;
+
+/** OData filter for homes the MLS lists as pending. */
+export function pendingFilter(cities: readonly string[] = CLOSED_TICKER_CITY_LIST): string {
+  return [
+    "StandardStatus eq 'Pending'",
+    "PropertyType eq 'Residential'",
+    "(PropertySubType eq 'Single Family Residence' or PropertySubType eq 'Condominium' or PropertySubType eq 'Townhouse')",
+    `ListPrice ge ${MIN_CLOSE_PRICE}`,
+    `(${cities.map((city) => `City eq '${city.replace(/'/g, "''")}'`).join(" or ")})`,
+  ].join(" and ");
+}
+
+export function normalizePending(raw: RawClosedSale, today: string): PendingHome | null {
+  if (text(raw.StandardStatus) !== "Pending") return null;
+  // Reuse every closed-sale check (city, type, attribution, opt-out, price sanity) on the asking price.
+  const checked = normalizeClosedSale(
+    { ...raw, StandardStatus: "Closed", ClosePrice: raw.ListPrice, CloseDate: today },
+    { from: today, to: today },
+  );
+  if (!checked) return null;
+  const { closePrice, closeDate: _unused, ...home } = checked;
+  const contractDate = CONTRACT_DATE_FIELDS
+    .map((field) => text(raw[field]).slice(0, 10))
+    .find((day) => /^\d{4}-\d{2}-\d{2}$/.test(day) && day <= today) ?? "";
+  return { ...home, askingPrice: closePrice, contractDate };
+}
+
+/** Newest contracts first; homes without a date go last. */
+export function selectPending(raw: RawClosedSale[], today: string, limit: number): PendingHome[] {
+  const byKey = new Map<string, PendingHome>();
+  for (const item of raw) {
+    const home = normalizePending(item, today);
+    if (home && !byKey.has(home.key.toLowerCase())) byKey.set(home.key.toLowerCase(), home);
+  }
+  return [...byKey.values()]
+    .sort((a, b) => (a.contractDate === b.contractDate ? b.askingPrice - a.askingPrice : a.contractDate < b.contractDate ? 1 : -1))
+    .slice(0, limit);
 }
