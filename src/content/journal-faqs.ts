@@ -1059,6 +1059,10 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   ],
   'pre-listing-checklist-south-florida-2026': [
     {
+      q: 'Should I get a pre-listing inspection in Miami, FL?',
+      a: 'It usually pays when the roof, A/C or water heater is near the end of its life, the home is older or has had water intrusion, or you do not know what a buyer\'s inspector will find. Under Johnson v. Davis (Fla. 1985), a seller who knows of a defect that materially affects value and is not readily observable must disclose it, so plan with your agent and a Florida real estate attorney whether to repair, credit or price each finding.',
+    },
+    {
       q: 'What should I do before listing my South Florida home?',
       a: 'Typical pre-listing steps include addressing deferred maintenance and visible repairs, deep cleaning and decluttering, completing required disclosures, gathering HOA or condo documents where applicable, and preparing the property for professional photography ahead of the MLS launch.',
     },
