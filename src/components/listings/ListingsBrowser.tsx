@@ -4,7 +4,7 @@ import { trackMicroConversion } from "../../lib/analytics";
 import { formatListingDate, mostRecentModification, type BridgeListing, type ListingsSearchResponse } from "../../lib/listings";
 import { ListingDetail } from "./ListingDetail";
 import { PropertyCards } from "./PropertyCards";
-import type { SearchLang } from "./propertySearchModel";
+import { isSouthFloridaZip, type SearchLang } from "./propertySearchModel";
 import "./property-search.css";
 import "../service-pages.css";
 
@@ -53,7 +53,7 @@ export function ListingsBrowser({ compact = false, lang = "en" }: { compact?: bo
     const query = new URLSearchParams({ status: "Active", sort: "newest", page: "1", ...(area && { zone: area }) });
     fetch(`/.netlify/functions/listings-search?${query}`, { signal: controller.signal })
       .then((response) => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json() as Promise<ListingsSearchResponse>; })
-      .then((data) => { setListings(data.value ?? []); setStatus("ready"); })
+      .then((data) => { const homes = data.value ?? []; setListings(area ? homes : homes.filter((home) => isSouthFloridaZip(home.PostalCode))); setStatus("ready"); })
       .catch(() => { if (!controller.signal.aborted) setStatus("error"); });
     return () => controller.abort();
   }, [area, attempt, near]);

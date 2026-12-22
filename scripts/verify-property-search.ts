@@ -5,7 +5,7 @@ import { bridgeQuery, listingContact, resetRejectedFields } from "../netlify/fun
 import { NEIGHBORHOOD_ZIPS, SEARCH_CITIES, parseSearch, publicListing } from "../netlify/functions/_shared/listingSearch";
 import { pendingFilter, selectPending } from "../netlify/functions/_shared/closedSalesTicker";
 import {
-  AREA_ZIPS, DEFAULT_FILTERS, SEARCH_AREAS, activeFilterCount, filtersFromSearch, filtersToSearch, listedBy, pinPrice, sizeLine,
+  AREA_ZIPS, DEFAULT_FILTERS, SEARCH_AREAS, activeFilterCount, filtersFromSearch, filtersToSearch, isSouthFloridaZip, listedBy, pinPrice, sizeLine,
 } from "../src/components/listings/propertySearchModel";
 import { dotLanes, pricePosition, priceTicks, publishedFigures, reportRows } from "../src/components/marketReportModel";
 import { ReportTable } from "../src/components/MarketReport";
@@ -66,6 +66,8 @@ assert.equal(shown?.ListOfficeContact, "(305) 555-1234");
 const filters = { ...DEFAULT_FILTERS, zone: "Doral", minPrice: "500000" };
 assert.deepEqual(filtersFromSearch(`?${filtersToSearch(filters)}`), filters, "a shared link restores the search");
 assert.equal(filtersToSearch(DEFAULT_FILTERS), "");
+// The default home list says South Florida, so homes farther north stay out of it.
+assert.deepEqual(["33326", "33131", "33480", "33040", "32960", "34986", undefined].map(isSouthFloridaZip), [true, true, true, true, false, false, false]);
 assert.equal(activeFilterCount({ ...filters, sort: "price-asc" }), 2, "sorting is not a filter");
 assert.equal(filtersFromSearch("?q=coral+gables").zone, "Coral Gables", "a typed place name selects the area");
 assert.equal(filtersFromSearch("?type=Condominium").type, "condo", "old links keep working");
