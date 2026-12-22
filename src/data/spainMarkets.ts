@@ -54,14 +54,14 @@ export interface SpainMarket {
 
 /** Shared across every Spain page — the licensing boundary, stated plainly. */
 export const SPAIN_STRUCTURE =
-  "Miami Global Listing Desk es un servicio de distribución internacional operado por Carlos Uzcategui, REALTOR® y titular de la licencia de Florida SL705771, a través de United Realty Group. Carlos está colegiado en Florida — no en España. La representación local en España (visitas, negociación y cualificación del comprador) la mantiene su agencia española con licencia. Toda actividad de MLS, portal, corretaje o cooperación está sujeta a requisitos de corretaje, plataforma y cumplimiento. No se garantiza colocación, comprador, precio ni venta.";
+  "Miami Global Desk es un servicio de distribución internacional operado por Carlos Uzcategui, REALTOR® y titular de la licencia de Florida SL705771, a través de United Realty Group. Carlos está colegiado en Florida — no en España. La representación local en España (visitas, negociación y cualificación del comprador) la mantiene su agencia española con licencia. Toda actividad de MLS, portal, corretaje o cooperación está sujeta a requisitos de corretaje, plataforma y cumplimiento. No se garantiza colocación, comprador, precio ni venta.";
 
 export const SPAIN_MARKETS: SpainMarket[] = [
   {
     slug: "vender-marbella",
     name: "Marbella",
     region: "Costa del Sol, Málaga",
-    title: "Vender una Propiedad en Marbella | Miami Global Listing Desk",
+    title: "Vender una Propiedad en Marbella | Miami Global Desk",
     description:
       "Prepare su villa o ático de Marbella para agentes compradores del área de Miami. Su agencia española sigue siendo la suya. Carlos Uzcategui, FL SL705771.",
     keywords:

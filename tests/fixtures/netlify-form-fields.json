@@ -436,6 +436,7 @@
       "fields": [
         "authorization",
         "bot-field",
+        "commissionType",
         "country",
         "description",
         "email",
@@ -446,6 +447,7 @@
         "images",
         "language",
         "listingLink",
+        "mlsPlanInterest",
         "name",
         "offerValidUntil",
         "phone",

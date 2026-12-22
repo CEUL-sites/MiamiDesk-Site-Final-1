@@ -20,12 +20,12 @@ import { HouseBotHero } from "../components/housebot/HouseBotHero";
 // dropping the visitor onto the generic seller desk.
 const DESK_CONTEXT: Record<string, { eyebrow: string; heading: string; intro: string }> = {
   "spain-developer": {
-    eyebrow: "Miami Global Listing Desk · Developer Brief",
+    eyebrow: "Miami Global Desk · Developer Brief",
     heading: "Request a Developer Activation Brief",
     intro: "For Spanish developers evaluating South Florida buyer-agent activation for selected new-build or prime units through Carlos Uzcategui, REALTOR® and Florida real estate licensee SL705771, and United Realty Group. Share the development, market, and unit count — our team reviews every submission.",
   },
   "spain-agency": {
-    eyebrow: "Miami Global Listing Desk · Agency Cooperation Proposal",
+    eyebrow: "Miami Global Desk · Agency Cooperation Proposal",
     heading: "Request an Agency Cooperation Proposal",
     intro: "For established Spanish agencies seeking South Florida-facing buyer-agent activation while keeping the local mandate. Written cooperation is subject to brokerage, platform, and compliance requirements. Our team reviews every submission.",
   },

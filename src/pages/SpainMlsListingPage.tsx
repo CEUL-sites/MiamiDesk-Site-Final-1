@@ -18,7 +18,7 @@ const COPY = {
     h1a: "Your Spanish listings,",
     h1b: "inside the Miami MLS ecosystem.",
     heroSub:
-      "Spanish prime is overwhelmingly an international buyer market — Americans are its fastest-growing, highest-spending cohort and Latin American capital leads in Madrid. Miami Global Listing Desk helps selected inventory become easier for South Florida buyer agents to understand, share, and evaluate through a professional brokerage framework.",
+      "Spanish prime is overwhelmingly an international buyer market — Americans are its fastest-growing, highest-spending cohort and Latin American capital leads in Madrid. Miami Global Desk helps selected inventory become easier for South Florida buyer agents to understand, share, and evaluate through a professional brokerage framework.",
     ctaPrimary: "Request a Partnership Conversation",
     ctaWhatsApp: "WhatsApp — Spain Desk",
     ctaBrief: "Download the Activation Methodology Brief",
@@ -29,7 +29,7 @@ const COPY = {
       "Your inventory is prepared for the buyer's own agent: clear facts, bilingual materials, and buyer-agent cooperation pathways through United Realty Group where appropriate. A professional activation channel — not another listing site.",
     winTitle: "Win more mandates — in your own listing presentations",
     winBody:
-      "\"Your property can be prepared for South Florida buyer-agent activation through Miami Global Listing Desk\" is a concrete distribution argument. Use it to explain a professional cooperation path before you ever need to find the buyer.",
+      "\"Your property can be prepared for South Florida buyer-agent activation through Miami Global Desk\" is a concrete distribution argument. Use it to explain a professional cooperation path before you ever need to find the buyer.",
     whyEyebrow: "Why Miami",
     whyH2: "The world's largest local REALTOR® association — built on Latin American demand.",
     stats: [
@@ -69,7 +69,7 @@ const COPY = {
     h1a: "Sus propiedades en España,",
     h1b: "dentro del ecosistema MLS de Miami.",
     heroSub:
-      "El prime español es mayoritariamente un mercado de compradores internacionales — los americanos son la cohorte de mayor crecimiento y gasto, y el capital latinoamericano lidera en Madrid. Miami Global Listing Desk ayuda a que inventario seleccionado sea más fácil de entender, compartir y evaluar para agentes compradores del sur de Florida dentro de un marco profesional de corretaje.",
+      "El prime español es mayoritariamente un mercado de compradores internacionales — los americanos son la cohorte de mayor crecimiento y gasto, y el capital latinoamericano lidera en Madrid. Miami Global Desk ayuda a que inventario seleccionado sea más fácil de entender, compartir y evaluar para agentes compradores del sur de Florida dentro de un marco profesional de corretaje.",
     ctaPrimary: "Solicitar una Conversación de Alianza",
     ctaWhatsApp: "WhatsApp — Global Desk",
     ctaBrief: "Descargar el informe metodológico de activación",
@@ -80,7 +80,7 @@ const COPY = {
       "Su inventario se prepara para el agente del comprador: datos claros, materiales bilingües y rutas de cooperación para agentes compradores a través de United Realty Group cuando corresponda. Un canal profesional de activación — no otro portal.",
     winTitle: "Gane más mandatos — en sus propias presentaciones de captación",
     winBody:
-      "\"Su propiedad puede prepararse para activación con agentes compradores del sur de Florida a través de Miami Global Listing Desk\" es un argumento concreto de distribución. Úselo para explicar una vía profesional de cooperación antes de necesitar al comprador.",
+      "\"Su propiedad puede prepararse para activación con agentes compradores del sur de Florida a través de Miami Global Desk\" es un argumento concreto de distribución. Úselo para explicar una vía profesional de cooperación antes de necesitar al comprador.",
     whyEyebrow: "Por Qué Miami",
     whyH2: "La asociación local de REALTORS® más grande del mundo — construida sobre demanda latinoamericana.",
     stats: [

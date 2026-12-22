@@ -19,7 +19,7 @@ const CAPABILITIES = [
   }
 ];
 
-const SPAIN_COPY = "For Spain agencies, developers, and ownership teams, Miami Global Listing Desk creates a South Florida-facing presentation channel for selected prime inventory, with bilingual materials, buyer-agent activation, and a professional brokerage cooperation framework.";
+const SPAIN_COPY = "For Spain agencies, developers, and ownership teams, Miami Global Desk creates a South Florida-facing presentation channel for selected prime inventory, with bilingual materials, buyer-agent activation, and a professional brokerage cooperation framework.";
 const OWNER_COPY = "For South Florida owners, the same Miami and Madrid presence can add international buyer awareness, referral pathways, and a more sophisticated property narrative for listings with global appeal, without guaranteeing leads, buyers, commissions, or sales.";
 
 export function InternationalBridge() {
@@ -50,7 +50,7 @@ export function InternationalBridge() {
             transition={{ duration: 0.6 }}
             className="font-mono text-xs uppercase tracking-[0.12em] text-gold"
           >
-            Miami Global Listing Desk
+            Miami Global Desk
           </motion.p>
           <motion.h2
             initial={{ opacity: 0, y: 24 }}
@@ -68,7 +68,7 @@ export function InternationalBridge() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="mx-auto mt-7 max-w-3xl font-sans text-lg leading-[1.9] text-white/65"
           >
-            Miami Global Listing Desk is a South Florida-based international property distribution and buyer-agent activation service operated by Carlos Uzcategui, REALTOR® and Florida real estate licensee SL705771, through United Realty Group. The service helps selected Spanish and international prime properties enter the South Florida professional real estate ecosystem so qualified inventory is easier for Miami-area buyer agents to discover, understand, share with U.S. and Latin American clients, and cooperate through a professional brokerage framework.
+            Miami Global Desk is a South Florida-based international property distribution and buyer-agent activation service operated by Carlos Uzcategui, REALTOR® and Florida real estate licensee SL705771, through United Realty Group. The service helps selected Spanish and international prime properties enter the South Florida professional real estate ecosystem so qualified inventory is easier for Miami-area buyer agents to discover, understand, share with U.S. and Latin American clients, and cooperate through a professional brokerage framework.
           </motion.p>
 
           {/* Location tags */}
