@@ -4,7 +4,7 @@ import { JsonLd } from "../components/SEO/JsonLd";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
-import { ContactHero, ContactNext, ContactShortcuts } from "../components/ContactSections";
+import { ContactClose, ContactHero, ContactNext, ContactShortcuts } from "../components/ContactSections";
 import { ProofStrip } from "../components/SellersReachHero";
 import { AboutContact } from "../components/AboutContact";
 import { Explore } from "../components/PageGuide";
@@ -117,6 +117,7 @@ export default function ContactPage() {
           <Explore title="About Carlos and United Realty Group">
             <AboutContact showForm={false} compact />
           </Explore>
+          <ContactClose />
         </div>
         <Footer />
         <MobileStickyCTA />

@@ -8,7 +8,7 @@ import { MobileStickyCTA } from '../components/MobileStickyCTA';
 import { DesktopStickyCTA } from '../components/DesktopStickyCTA';
 import { ExitIntentModal } from '../components/ExitIntentModal';
 import { HeroSellerForm } from '../components/HeroSellerForm';
-import { ARTICLE_FORM_ID, hasSellerForm, JournalSellerCTA, offerFor } from '../components/JournalSellerCTA';
+import { ARTICLE_FORM_ID, barActionFor, hasSellerForm, JournalSellerCTA, offerFor } from '../components/JournalSellerCTA';
 import { AuthorBio } from '../components/AuthorBio';
 import { getPostBySlug, getAllPosts, loadPostHtml, getCachedPostHtml } from '../lib/markdown';
 import { JOURNAL_FAQS } from '../content/journal-faqs';
@@ -317,7 +317,7 @@ export default function JournalPostPage() {
         <JournalSellerCTA variant="bottom" post={post} formOnPage={showSellerForm} />
 
         <Footer />
-        <MobileStickyCTA lang={lang} />
+        <MobileStickyCTA lang={lang} action={barActionFor(post)} />
         <DesktopStickyCTA lang={lang} />
         <ExitIntentModal />
       </main>

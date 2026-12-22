@@ -3,7 +3,7 @@ import fs from "node:fs";
 import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
-import { hasSellerForm, JournalSellerCTA, offerFor } from "../src/components/JournalSellerCTA";
+import { barActionFor, hasSellerForm, JournalSellerCTA, offerFor } from "../src/components/JournalSellerCTA";
 import journalIndex from "../src/data/journalIndex.json";
 import type { PostMeta } from "../src/lib/markdown";
 
@@ -136,4 +136,12 @@ test("Global Desk article states the verified professional infrastructure and sa
   assert.match(article, /does not mean that every international property is automatically accepted/);
   assert.match(article, /not direct access to an MLS/);
   assert.match(article, /compensation arrangements are established separately in writing/);
+});
+
+test("the phone bar only offers to sell on articles for Florida sellers", () => {
+  for (const post of journalIndex as PostMeta[]) {
+    const action = barActionFor(post);
+    if (hasSellerForm(post)) assert.equal(action, undefined, post.slug);
+    else assert.match(action?.href ?? "", /^\/(global-desk|es\/spain-desk|buy|contact)(#|$)/, post.slug);
+  }
 });

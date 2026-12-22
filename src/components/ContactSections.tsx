@@ -7,6 +7,7 @@ import { trackContact } from "../lib/analytics";
 import { CONTACT } from "../constants";
 import { HOME_COPY, type HomeLang } from "./homeHeroCopy";
 import { NextSteps } from "./NextSteps";
+import { useHeroFilm } from "./HeroFilm";
 
 const COPY = {
   en: {
@@ -20,6 +21,12 @@ const COPY = {
     } as Record<string, string>,
     channels: "Call, WhatsApp or email", call: "Call", email: "Email",
     photo: "Carlos Uzcategui on a Miami waterfront balcony",
+    film: {
+      alt: "Waterfront homes in South Florida with the skyline behind them",
+      note: "Silent film. South Florida from the air, with scenes for illustration, some made with AI. It does not show listings or clients.",
+      play: "Play the film", pause: "Pause the film",
+    },
+    closeTitle: "Would you rather talk first?", closeBody: "Call Carlos or send him a WhatsApp message, in English or Spanish.",
     licence: "Florida licensed real estate sales associate SL705771, United Realty Group",
     nextTitle: "What happens after you write",
     next: [
@@ -48,6 +55,12 @@ const COPY = {
     } as Record<string, string>,
     channels: "Llamada, WhatsApp o correo", call: "Llamar", email: "Correo",
     photo: "Carlos Uzcategui en un balcón frente a la bahía de Miami",
+    film: {
+      alt: "Casas frente al agua en el sur de Florida, con los edificios al fondo",
+      note: "Video sin sonido. El sur de Florida desde el aire y escenas ilustrativas, algunas hechas con IA. No muestra propiedades en venta ni clientes.",
+      play: "Reproducir el video", pause: "Pausar el video",
+    },
+    closeTitle: "¿Prefiere hablar primero?", closeBody: "Llame a Carlos o escríbale por WhatsApp, en español o inglés.",
     licence: "Agente asociado con licencia de Florida SL705771, United Realty Group",
     nextTitle: "Qué pasa después de escribir",
     next: [
@@ -70,15 +83,14 @@ const COPY = {
 
 const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`United Realty Group, ${CONTACT.address}`)}`;
 
-/** First screen: Carlos and his direct lines on one side, the form (children) on the other. */
+/** First screen: a home tour behind the headline and direct lines, with the form (children) beside them. */
 export function ContactHero({ lang = "en", desk = "", children }: { lang?: HomeLang; desk?: string; children: ReactNode }) {
   const t = COPY[lang];
   const whatsapp = lang === "es" ? CONTACT.whatsappHelloEs : CONTACT.whatsappHello;
+  const { film, controls } = useHeroFilm({ name: "home-tour", ...t.film });
   return (
     <section data-hp-entry="ContactHero" className="hh-hero ct-hero" aria-labelledby="contact-title">
-      <div className="ct-photo">
-        <img src="/images/carlos-miami-river.webp" alt={t.photo} width="1600" height="901" fetchPriority="high" decoding="async" />
-      </div>
+      {film}
       <div className="ct-words">
         <h1 id="contact-title">{t.title} <em>{t.second}</em></h1>
         <p className="hh-summary">{t.desk[desk] ?? t.summary}</p>
@@ -88,6 +100,7 @@ export function ContactHero({ lang = "en", desk = "", children }: { lang?: HomeL
           <li><a className="ct-line" href={`mailto:${CONTACT.email}`}>{t.email}</a></li>
         </ul>
         <p className="ct-licence">{t.licence}</p>
+        {controls}
       </div>
       <div className="ct-form">{children}</div>
     </section>
@@ -132,6 +145,24 @@ export function ContactShortcuts({ lang = "en" }: { lang?: HomeLang }) {
           <li key={item.href}><h3>{item.title}</h3><p>{item.body}</p><a className="sv-link" href={item.href}>{item.link}</a></li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/** Last band: Carlos himself, with the two direct lines. */
+export function ContactClose({ lang = "en" }: { lang?: HomeLang }) {
+  const t = COPY[lang];
+  return (
+    <section className="ct-close" aria-labelledby="contact-close-title">
+      <img src="/images/carlos-miami-river.webp" alt={t.photo} width="1600" height="901" loading="lazy" decoding="async" />
+      <div>
+        <h2 id="contact-close-title">{t.closeTitle}</h2>
+        <p>{t.closeBody}</p>
+        <div className="ct-close-lines" data-sticky-cta-guard>
+          <a className="hh-button" href={CONTACT.phoneUSLink} onClick={() => trackContact("phone", "contact_close")}>{t.call} {CONTACT.phoneUSDisplay}</a>
+          <a className="ct-line" href={lang === "es" ? CONTACT.whatsappHelloEs : CONTACT.whatsappHello} target="_blank" rel="noopener noreferrer" onClick={() => trackContact("whatsapp", "contact_close")}>WhatsApp</a>
+        </div>
+      </div>
     </section>
   );
 }

@@ -41,17 +41,19 @@ export function AboutContact({
   compact = false,
   title = "Carlos Uzcategui",
   eyebrow = "Meet the Principal",
+  id = "contact",
 }: {
   showForm?: boolean;
   compact?: boolean;
   title?: string;
   eyebrow?: string;
+  id?: string;
 } = {}) {
   const [activeLensIndex, setActiveLensIndex] = useState(0);
   const [brokerageMediaMode, setBrokerageMediaMode] = useState<"video" | "hq" | "weston">("video");
 
   return (
-    <section id="contact" className={`bg-ivory ${compact ? "py-12 md:py-16" : "py-10 md:py-24"}`}>
+    <section id={id} className={`bg-ivory ${compact ? "py-12 md:py-16" : "py-10 md:py-24"}`}>
       <div className={`mx-auto grid gap-7 px-6 ${showForm ? "max-w-7xl lg:grid-cols-[1.1fr_0.9fr] lg:gap-16" : "max-w-5xl"}`}>
         <div>
           <div className={compact ? "" : "grid gap-4 md:grid-cols-[280px_1fr] md:items-start md:gap-10"}>
@@ -152,7 +154,7 @@ export function AboutContact({
                       key={tab.id}
                       type="button"
                       onClick={() => setBrokerageMediaMode(tab.id)}
-                      className={`px-2.5 py-1.5 font-mono text-xs uppercase tracking-[0.12em] transition-all ${
+                      className={`min-h-11 px-2.5 py-1.5 font-mono text-xs uppercase tracking-[0.12em] transition-all ${
                         selected
                           ? "bg-gold text-navy-deep font-bold"
                           : "border border-white/15 bg-white/[0.04] text-white/80 hover:border-gold/50 hover:text-white"
@@ -301,7 +303,7 @@ export function AboutContact({
                   href="https://www.urgfl.com/office-locations/"
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-4 inline-block font-mono text-xs uppercase tracking-[0.14em] text-white/55 transition-colors hover:text-gold"
+                  className="inline-flex min-h-11 items-center mt-4 font-mono text-xs uppercase tracking-[0.14em] text-white/55 transition-colors hover:text-gold"
                 >
                   United Realty Group office directory
                 </a>
@@ -327,7 +329,7 @@ export function AboutContact({
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">United Realty Group · 3,500+ agents</p>
                 <p className="font-mono mt-0.5 text-xs uppercase tracking-[0.12em] text-white/70">19 Florida office locations · Carlos Uzcategui, REALTOR® · Florida License SL705771</p>
                 <div className="mt-1.5 flex flex-wrap items-center gap-4">
-                  <a href="https://www.urgfl.com/office-locations/" target="_blank" rel="noreferrer" className="font-mono text-xs uppercase tracking-[0.12em] text-gold hover:text-white">
+                  <a href="https://www.urgfl.com/office-locations/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-[0.12em] text-gold hover:text-white">
                     View official branch locations ↗
                   </a>
                   <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">

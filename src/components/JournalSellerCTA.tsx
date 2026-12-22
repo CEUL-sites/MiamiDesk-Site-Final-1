@@ -207,6 +207,17 @@ export function hasSellerForm(post: PostMeta): boolean {
   return offerFor(post).sellerForm !== false;
 }
 
+const BAR_LABELS: Record<string, string> = {
+  '/global-desk': 'Discuss property', '/es/spain-desk': 'Consultar', '/buy': 'Start my search', '/contact': 'Ask Carlos',
+};
+
+/** The phone bar's action when the article is not about selling in Florida. */
+export function barActionFor(post: PostMeta): { label: string; href: string } | undefined {
+  const { sellerForm, destination = '', anchor } = offerFor(post);
+  const label = BAR_LABELS[destination];
+  return sellerForm === false && label ? { label, href: anchor ? `${destination}#${anchor}` : destination } : undefined;
+}
+
 export function offerFor(post: PostMeta): JournalOffer {
   return OFFERS_BY_SLUG[post.slug] ?? (isSpanishPost(post.slug) ? SPANISH_OFFER : DEFAULT_OFFER);
 }
