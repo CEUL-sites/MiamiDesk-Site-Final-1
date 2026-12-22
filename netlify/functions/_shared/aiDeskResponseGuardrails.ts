@@ -43,6 +43,13 @@ const RESTRICTED_PATTERNS: Array<{ pattern: RegExp; replacement: string }> = [
     replacement: "SL705771",
   },
   {
+    // One phone and WhatsApp number everywhere. Older site pages still show this
+    // Spanish line, so the model may quote it. Only this line: a visitor's own
+    // Spanish number must be read back to them unchanged.
+    pattern: /(?:(?:\+|\b00)\s?34[\s.()-]*|\b)6[\s.()-]*4[\s.()-]*6[\s.()-]*8[\s.()-]*5[\s.()-]*3[\s.()-]*0[\s.()-]*7[\s.()-]*8\b/g,
+    replacement: "+1 954-865-6622",
+  },
+  {
     pattern: /\bRealtor\s?\(R\)/gi,
     replacement: "Realtor®",
   },

@@ -397,7 +397,19 @@
         "messagingConsent",
         "message",
         "sourcePage",
-        "language"
+        "language",
+        "propertyAddress",
+        "city",
+        "country",
+        "propertyRegion",
+        "timeline",
+        "submitterType",
+        "clientNeed",
+        "clientLocation",
+        "registrationPurpose",
+        "preferredContact",
+        "listingUrl",
+        "pagePath"
       ]
     },
     {

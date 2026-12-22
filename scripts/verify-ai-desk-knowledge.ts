@@ -6,8 +6,8 @@ import pack from "../netlify/functions/_shared/aiDeskKnowledge.generated.json" w
 import { buildKnowledgeContext, citiesIn, normalizePagePath, rankDocs } from "../netlify/functions/_shared/aiDeskKnowledge.ts";
 import { classifyAiDeskIntent } from "../netlify/functions/_shared/aiDeskIntentRouter.ts";
 import { guardAiDeskResponse } from "../netlify/functions/_shared/aiDeskResponseGuardrails.ts";
-import { parseAssistantMessage, sanitizePersistedChatState } from "../src/components/housebot/chatMessageModel.ts";
-import { CHAT_COPY } from "../src/components/housebot/miamiDeskChatCopy.ts";
+import { parseAssistantMessage, sanitizePersistedChatState } from "../src/components/assistant/chatMessageModel.ts";
+import { COPY as CHAT_COPY } from "../src/components/assistant/assistantCopy.ts";
 
 const p = pack as { docs: { kind: string; lang: string; url: string; title: string; text: string }[]; market: unknown[]; journal: unknown[]; marketPeriod: string };
 
@@ -136,7 +136,7 @@ assert.equal(sanitizePersistedChatState({ sessionToken: "tok_old", history: [{ r
 const bannedChatCopy = /\b(dream|passionate|best|stunning|amazing|world-class|excited|fastest)\b|rare gem|!|\$69|69 billion|#1|within 24|same day/i;
 for (const langCopy of [CHAT_COPY.en, CHAT_COPY.es]) {
   for (const val of Object.values(langCopy)) {
-    const sample = typeof val === "function" ? val(3) : Array.isArray(val) ? val.map((x) => x.join(" ")).join(" ") : String(val);
+    const sample = typeof val === "function" ? val(3) : typeof val === "string" ? val : JSON.stringify(val);
     assert.ok(!bannedChatCopy.test(sample), `banned wording in CHAT_COPY: ${sample}`);
   }
 }
@@ -147,10 +147,11 @@ assert.match(readFileSync("netlify/functions/ai-desk.ts", "utf8"), /classifyAiDe
 assert.match(readFileSync("netlify/functions/ai-desk.ts", "utf8"), /thinkingBudget:\s*0/);
 const maxTokensMatch = readFileSync("netlify/functions/ai-desk.ts", "utf8").match(/maxOutputTokens:\s*(\d+)/);
 assert.ok(maxTokensMatch && Number(maxTokensMatch[1]) <= 450, "maxOutputTokens must stay bounded to prevent essays");
-assert.match(readFileSync("src/components/IntelligenceDesk.tsx", "utf8"), /pagePath:\s*currentPagePath/);
-// History stays visible above the form, limit and handoff panels (no hidden-history toggle).
-assert.match(readFileSync("src/components/IntelligenceDesk.tsx", "utf8"), /panelAnchorRef/);
-assert.match(readFileSync("src/components/housebot/MiamiDeskChatDialog.tsx", "utf8"), /<AiPanel\b[^>]*pagePath=\{pathname\}/);
+const panel = readFileSync("src/components/assistant/AssistantPanel.tsx", "utf8");
+assert.match(panel, /messages: messagesToSend\(next\),[\s\S]{0,200}pagePath,/);
+// History stays visible above the registration offer, limit and handoff panels.
+assert.ok(panel.indexOf('role="log"') < panel.indexOf("{blocked && ("), "the conversation is shown above the panels");
+assert.match(readFileSync("src/components/assistant/AssistantDialog.tsx", "utf8"), /<AssistantPanel\b[^>]*pagePath=\{pathname\}/);
 assert.match(JSON.parse(readFileSync("package.json", "utf8")).scripts.postbuild, /build-ai-desk-knowledge\.ts/);
 const prompt = readFileSync("netlify/functions/_shared/aiDeskSystemPrompt.ts", "utf8");
 assert.ok(!/Realtor\(R\)|REALTORS\(R\)|0705771/.test(prompt), "system prompt spelling/licence must match CLAUDE.md");

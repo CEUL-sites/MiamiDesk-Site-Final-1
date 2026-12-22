@@ -9,8 +9,8 @@ import { HtmlLang } from './components/SEO/HtmlLang';
 import { CookieBanner } from './components/CookieBanner';
 import { Analytics } from './components/Analytics';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
-import { HouseBotDock } from './components/housebot/HouseBotDock';
-import { MiamiDeskChatDialog } from './components/housebot/MiamiDeskChatDialog';
+import { AssistantLauncher } from './components/assistant/AssistantLauncher';
+import { AssistantDialog } from './components/assistant/AssistantDialog';
 import { SeasonalSnow } from './components/SeasonalSnow';
 import './index.css';
 import './components/page-guide.css';
@@ -198,7 +198,7 @@ if (rootElement) {
 
   function SiteExtras() {
     const {pathname} = useLocation();
-    return pathname.startsWith('/gilmar-spain') ? null : <><SeasonalSnow/><WhatsAppFloat/><HouseBotDock/></>;
+    return pathname.startsWith('/gilmar-spain') ? null : <><SeasonalSnow/><WhatsAppFloat/><AssistantLauncher/></>;
   }
   const app = (
     <StrictMode>
@@ -212,7 +212,7 @@ if (rootElement) {
             </Suspense>
             <Analytics />
             <SiteExtras />
-            <MiamiDeskChatDialog />
+            <AssistantDialog />
             <CookieBanner />
           </BrowserRouter>
         </>

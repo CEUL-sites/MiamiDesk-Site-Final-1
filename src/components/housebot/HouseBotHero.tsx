@@ -1,18 +1,19 @@
 // No router hooks here: tests/hero-address-transfer.test.ts renders Hero
 // through a minimal hook dispatcher without context support.
 //
-// In-flow House Bot for a page hero: figure + one-line speech bubble.
+// Only src/pages/GilmarSpainPage.tsx, which no route uses today, still draws the
+// House Bot figure and its speech bubble.
+// Any other caller gets the card for Carlos's AI assistant.
 //
 // It sits in normal document flow below the hero CTAs (never absolutely
 // positioned), so it cannot overlap a headline or CTA at any width.
-// data-housebot-hero is what HouseBotDock watches to know when the visitor
-// has scrolled past the hero.
 
 import { useEffect, useState, type KeyboardEvent } from "react";
 import { openMiamiDeskChat } from "../../lib/miamiDeskChat";
 import { trackMicroConversion } from "../../lib/analytics";
+import { AssistantCard } from "../assistant/AssistantCard";
 import { HouseBotStage } from "./HouseBotStage";
-import { COMPLIANCE_FOOTER, DESKTOP_MIN_WIDTH, UI_COPY, bubbleLine, type HouseBotLang, type HouseBotVariant } from "./houseBotModel";
+import { BUBBLE_COPY, COMPLIANCE_FOOTER, DESKTOP_MIN_WIDTH, UI_COPY, type HouseBotLang, type HouseBotVariant } from "./houseBotModel";
 
 export function activateOnKey(e: KeyboardEvent<HTMLElement>, fn: () => void) {
   if (e.key === "Enter" || e.key === " ") {
@@ -21,19 +22,20 @@ export function activateOnKey(e: KeyboardEvent<HTMLElement>, fn: () => void) {
   }
 }
 
-export function HouseBotHero({
-  variant,
-  lang = "en",
-  tone = "dark",
-  className = "",
-}: {
+interface HouseBotHeroProps {
   variant: HouseBotVariant;
   /** Page language. Spanish pages pass "es"; Global Desk passes its in-page toggle. */
   lang?: HouseBotLang;
   tone?: "dark" | "light";
   className?: string;
-}) {
-  const line = bubbleLine(variant, lang);
+}
+
+export function HouseBotHero(props: HouseBotHeroProps) {
+  return props.variant === "globalDesk" ? <HouseFigure {...props} /> : <AssistantCard lang={props.lang} location={props.variant} />;
+}
+
+function HouseFigure({ variant, lang = "en", tone = "dark", className = "" }: HouseBotHeroProps) {
+  const line = BUBBLE_COPY[lang];
   const ui = UI_COPY[lang];
   const [unavailable, setUnavailable] = useState(false);
   const [size, setSize] = useState(112);
@@ -60,7 +62,7 @@ export function HouseBotHero({
     };
   }, []);
 
-  if (!line || unavailable) return null;
+  if (unavailable) return null;
 
   const open = () => {
     trackMicroConversion("housebot_open", { location: `hero_${variant}`, lang });

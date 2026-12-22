@@ -64,6 +64,8 @@ assert.ok(!/detail: message/.test(desk), "model errors must not be echoed to the
 const reg = readFileSync("netlify/functions/ai-desk-register.ts", "utf8");
 assert.match(reg, /assessLeadSpam\(/);
 assert.match(reg, /verdict === "quarantine"[\s\S]*unlocked: false/);
+assert.match(reg, /sessions >= IP_DAILY_SESSIONS/, "registering first cannot dodge the daily session cap");
+assert.match(reg, /storeQuarantine\("ai-desk-register", \{ \.\.\.registrationFields\(body\)/, "a held registration keeps its property");
 
 // Gemini fallback + Vertex AI config + safe error categories.
 const { classifyGeminiError, geminiModels, resolveVertexAiConfig, supportsThinkingBudget, vertexModels } = await import("../netlify/functions/_shared/aiDeskGemini.ts");
@@ -141,9 +143,9 @@ assert.doesNotMatch(prompt, /After 8 or more user messages/);
 // An empty model reply must never reach the browser (it would lock the chat).
 const deskSrc = readFileSync("netlify/functions/ai-desk.ts", "utf8");
 assert.match(deskSrc, /guardAiDeskResponse\(cleanedText\) \|\| /, "empty replies fall back to a contact message");
-assert.match(readFileSync("src/components/IntelligenceDesk.tsx", "utf8"), /if \(!aiResponse\)/, "the chat never stores an empty assistant turn");
+assert.match(readFileSync("src/components/assistant/AssistantPanel.tsx", "utf8"), /if \(!res\.ok \|\| data\.error \|\| !answer\)/, "the chat never stores an empty assistant turn");
 // Chat registration delivers the lead even when the unlock call fails.
-const regPanel = readFileSync("src/components/housebot/ChatRegistrationPanel.tsx", "utf8");
+const regPanel = readFileSync("src/components/assistant/saveRegistration.ts", "utf8");
 assert.match(regPanel, /submitWithBackup\(/, "chat registration uses the standard two-path delivery");
 assert.match(regPanel, /rejected = res\.status === 400 && data\.expired !== true/, "only a real rejection withholds the lead");
 
