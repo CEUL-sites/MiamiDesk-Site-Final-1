@@ -61,6 +61,9 @@ const JournalPostPage    = lazy(() => import('./pages/JournalPostPage'));
 const EsHomePage         = lazy(() => import('./pages/es/EsHomePage'));
 const EsVenderPage       = lazy(() => import('./pages/es/EsVenderPage'));
 const EsComprarPage      = lazy(() => import('./pages/es/EsComprarPage'));
+const EsPropiedadesPage  = lazy(() => import('./pages/es/EsPropiedadesPage'));
+const MarketReportPage   = lazy(() => import('./pages/MarketReportPage'));
+const EsInformeMercadoPage = lazy(() => import('./pages/es/EsInformeMercadoPage'));
 const EsAgentesPage      = lazy(() => import('./pages/es/EsAgentesPage'));
 const EsGraciasAgentePage = lazy(() => import('./pages/es/EsGraciasAgentePage'));
 const EsSpainDeskPage    = lazy(() => import('./pages/es/EsSpainDeskPage'));
@@ -177,6 +180,9 @@ if (rootElement) {
                 <Route path="/es/vender"          element={<EsVenderPage />} />
                 <Route path="/es/registro-cooperacion" element={<CooperationRegisterPage lang="es" />} />
                 <Route path="/es/comprar"         element={<EsComprarPage />} />
+                <Route path="/es/propiedades"     element={<EsPropiedadesPage />} />
+                <Route path="/market-report"      element={<MarketReportPage />} />
+                <Route path="/es/informe-de-mercado" element={<EsInformeMercadoPage />} />
                 <Route path="/es/agentes"         element={<EsAgentesPage />} />
                 <Route path="/es/gracias/agente"  element={<EsGraciasAgentePage />} />
                 <Route path="/es/spain-desk"      element={<EsSpainDeskPage />} />

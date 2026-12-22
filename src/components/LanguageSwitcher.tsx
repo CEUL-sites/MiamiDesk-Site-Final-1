@@ -14,6 +14,8 @@ const ES_TO_EN: Record<string, string> = {
   "/es/agentes": "/agents",
   "/es/spain-desk": "/global-desk",
   "/es/gracias/agente": "/thanks/agent",
+  "/es/propiedades": "/listings",
+  "/es/informe-de-mercado": "/market-report",
   "/es/vender-doral": "/sell-doral",
   "/es/vender-brickell": "/sell-brickell",
   "/es/vender-coral-gables": "/sell-coral-gables",
@@ -27,6 +29,8 @@ const EN_TO_ES: Record<string, string> = {
   "/agents": "/es/agentes",
   "/global-desk": "/es/spain-desk",
   "/thanks/agent": "/es/gracias/agente",
+  "/listings": "/es/propiedades",
+  "/market-report": "/es/informe-de-mercado",
   "/sell-doral": "/es/vender-doral",
   "/sell-brickell": "/es/vender-brickell",
   "/sell-coral-gables": "/es/vender-coral-gables",
@@ -48,11 +52,11 @@ export function LanguageSwitcher({ onLight = false }: { onLight?: boolean }) {
     : (EN_TO_ES[path] ?? "/es");
 
   const baseClass =
-    "inline-flex min-h-11 min-w-11 items-center justify-center font-mono text-xs uppercase tracking-[0.12em] transition-colors duration-200 xl:min-h-0 xl:min-w-0 xl:px-2 xl:py-1";
-  const activeClass = "text-gold font-semibold";
+    "inline-flex min-h-11 min-w-11 items-center justify-center font-sans text-[15px] font-semibold transition-colors duration-200 xl:min-w-0 xl:px-1.5";
+  const activeClass = onLight ? "text-gold-ink" : "text-gold-soft";
   const inactiveClass = onLight
-    ? "text-navy/70 hover:text-gold"
-    : "text-white/60 hover:text-gold";
+    ? "text-navy hover:text-gold-ink"
+    : "text-white hover:text-gold-soft";
   const dividerClass = onLight ? "text-navy/70 text-xs" : "text-white/70 text-xs";
 
   return (

@@ -11,6 +11,7 @@ import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
 import { HeroSellerForm } from "../components/HeroSellerForm";
 import { NeighborhoodMarketStats } from "../components/NeighborhoodMarketStats";
 import { CityListingsSample } from "../components/CityListingsSample";
+import { CityClosedSales } from "../components/CityClosedSales";
 import { NearbyMarkets } from "../components/NearbyMarkets";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { CONTACT } from "../constants";
@@ -204,6 +205,7 @@ export default function SellDoralPage() {
         {/* Full city snapshot from the period recorded in cityMarketStats.ts. */}
         <NeighborhoodMarketStats city="Doral" />
         <CityListingsSample city="Doral" />
+        <CityClosedSales city="Doral" />
         <NearbyMarkets current="sell-doral" />
 
         {/* Confidential intake */}

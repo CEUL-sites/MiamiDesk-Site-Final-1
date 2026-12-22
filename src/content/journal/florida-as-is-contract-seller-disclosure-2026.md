@@ -76,7 +76,7 @@ The solar questions matter most in South Florida, where leased and financed roof
 
 ## As Is or Standard Contract: How to Decide
 
-The as is form is a tool, not a verdict on the property. It fits some situations better than others.
+The as is form is a tool, not a verdict on the property. It fits some situations better than others. For a city example with current prices and cash-buyer data, see [selling a house as-is or needing repairs in North Miami](/journal/sell-house-as-is-needing-repairs-north-miami-2026).
 
 | Situation | Form that usually fits | Why |
 |---|---|---|

@@ -2,9 +2,9 @@
 title: "Palm Beach County Real Estate Market 2026–2027: Boca Raton, Delray & West Palm Guide"
 seoTitle: "Palm Beach County Housing Market 2026: Prices by City"
 date: "2026-11-27"
-updated: "2026-12-11"
+updated: "2026-12-18"
 slug: "palm-beach-county-real-estate-market-2026-2027-guide"
-excerpt: "Palm Beach County real estate market 2026: $682,500 single-family median in October, 3.9 months supply, and Q3 prices for Boca Raton, Jupiter and more."
+excerpt: "Palm Beach County real estate market 2026: $673,000 single-family median in November, 4.9 months supply, and Q3 prices for Boca Raton, Jupiter and more."
 category: "Market Analysis"
 image: "/images/journal/og/palm-beach-county-real-estate-market-2026-2027-guide.jpg"
 created_by: "claude"
@@ -13,21 +13,21 @@ funnel_stage: "consideration"
 content_goal: "seller_lead"
 ---
 
-The Palm Beach County real estate market in 2026 favors sellers of single-family homes and buyers of condos, judged by months of supply. In October 2026, the county's single-family median sale price was **$682,500** (+6.1% year-over-year) with **3.9 months of supply** and a median **37 days** to contract, while condos and townhouses posted a **$300,000** median (-4.8% YoY) with **7.1 months of supply**, according to Florida REALTORS®. At city level, Q3 2026 single-family medians ran from **$428,500** in Boynton Beach to **$1,410,000** in Boca Raton. Navigating **2027** across Boca Raton, Delray Beach, Jupiter, and West Palm Beach requires separating single-family scarcity from condo warrantability.
+The Palm Beach County real estate market in 2026 favors sellers of single-family homes and buyers of condos, judged by months of supply. In November 2026, the county's single-family median sale price was **$673,000** (+11.2% year-over-year) with **4.9 months of supply** and a median **35 days** to contract, while condos and townhouses posted a **$302,000** median (-5.6% YoY) with **9.1 months of supply**, according to MIAMI REALTORS® + RWorld. At city level, Q3 2026 single-family medians ran from **$428,500** in Boynton Beach to **$1,410,000** in Boca Raton. Navigating **2027** across Boca Raton, Delray Beach, Jupiter, and West Palm Beach requires separating single-family scarcity from condo warrantability.
 
-> Research note from The Miami Desk: cross-verified against Florida REALTORS® October 2026 County Reports and Q3 2026 Local Residential Market Metrics (updated December 11, 2026), Freddie Mac PMMS (December 10, 2026), FHFA 2027 Conforming Loan Limits, Florida OIR Citizens filings, and FHFA 50-year repeat-sales indices; reviewed by Carlos Uzcategui.
+> Research note from The Miami Desk: cross-verified against MIAMI REALTORS® + RWorld November 2026 County Reports (December 15, 2026) and Q3 2026 Local Residential Market Metrics (updated December 18, 2026), Freddie Mac PMMS (December 10, 2026), FHFA 2027 Conforming Loan Limits, Florida OIR Citizens filings, and FHFA 50-year repeat-sales indices; reviewed by Carlos Uzcategui.
 
-## Palm Beach County vs. Miami-Dade and Broward (October 2026)
+## Palm Beach County vs. Miami-Dade and Broward (November 2026)
 
-With Freddie Mac's 30-year fixed average at **7.23%** on December 10, 2026 (7.21% the week before), cash liquidity decides which South Florida submarkets absorb supply cleanly. Palm Beach County's **45.9% single-family** and **59.7% condo** cash shares helped it post the tightest single-family inventory and the only positive year-over-year condo sales growth (+0.5%) in the tri-county area during October 2026:
+With Freddie Mac's 30-year fixed average at **7.23%** on December 10, 2026 (7.21% the week before), cash liquidity decides which South Florida submarkets absorb supply cleanly. Palm Beach County's **46.9% single-family** and **63.6% condo** cash shares (53.8% overall, the highest in the tri-county area) helped it post the fastest single-family pace, a median 35 days to contract, during November 2026:
 
-| County (Oct 2026, Florida REALTORS®) | SFH Median | SFH Supply | SFH Days | Condo Median | Condo Supply | Condo Sales YoY |
+| County (Nov 2026, MIAMI REALTORS®) | SFH Median | SFH Supply | SFH Days | Condo Median | Condo Supply | Condo Sales YoY |
 |---|---|---|---|---|---|---|
-| **Palm Beach County** | **$682,500 (+6.1% YoY)** | **3.9 mos** | **37 days** | **$300,000 (-4.8% YoY)** | **7.1 mos** | **+0.5% (772)** |
-| **Miami-Dade County** | $706,000 (+3.5% YoY) | 5.4 mos | 42 days | $397,500 (-0.6% YoY) | 12.7 mos | -9.6% (907) |
-| **Broward County** | $610,000 (-0.2% YoY) | 4.4 mos | 41 days | $240,300 (-7.2% YoY) | 10.6 mos | -11.9% (858) |
+| **Palm Beach County** | **$673,000 (+11.2% YoY)** | **4.9 mos** | **35 days** | **$302,000 (-5.6% YoY)** | **9.1 mos** | **-13.5% (610)** |
+| **Miami-Dade County** | $700,000 (+4.3% YoY) | 5.5 mos | 43 days | $397,490 (+0.6% YoY) | 13.1 mos | +3.1% (788) |
+| **Broward County** | $650,000 (+8.3% YoY) | 4.4 mos | 40 days | $257,000 (-2.0% YoY) | 10.9 mos | -14.5% (699) |
 
-At the same time, Palm Beach County single-family closings fell 13.8% year-over-year (1,080 vs. 1,253 in October 2025) as financed buyers pushed back against overpricing, while 1,731 new single-family listings and 1,505 new condo listings entered the market. Single-family sellers received **94.2%** of original list price versus **93.0%** for condominiums.
+At the same time, Palm Beach County single-family closings fell 12.6% year-over-year (875 vs. 1,001 in November 2025) as financed buyers pushed back against overpricing, while active listings fell 12.4% to 11,320 (4,933 single-family, 6,387 condo). Single-family sellers received a median **95%** of original list price versus **93%** for condominiums.
 
 ## Palm Beach County Home Prices by City (Q3 2026)
 
@@ -50,7 +50,7 @@ Ultra-luxury coastal enclaves trade on thin volume where mix shifts drive median
 ## Four Forces Reshaping Palm Beach County Closings in 2027
 
 1. **$855,400 Conforming Loan Ceiling:** Effective January 1, 2027, FHFA raised the Palm Beach County 1-unit conforming limit to **$855,400**, lifting the 20%-down purchase ceiling to **$1,069,250** (see our [2027 conforming loan limits guide](/journal/south-florida-2027-conforming-loan-limits-855400-guide)). That reduces jumbo reserve friction across West Palm Beach, Wellington, Boynton Beach, and Delray Beach.
-2. **Condo Reserve Cutoff and Warrantability:** Although Palm Beach County's **7.1 months** condo supply beats Miami-Dade (12.7) and Broward (10.6), only 21 of 2,397 tri-county condo buildings (0.9%) hold active FHA approval. Associations facing the **December 31, 2026** SIRS deadline need clean reserves and Fannie Mae Form 1076 documentation, or sellers must price for the **59.7%** all-cash condo pool covered in our [South Florida condo warrantability guide](/journal/south-florida-condo-warrantability-fannie-mae-full-review-2026).
+2. **Condo Reserve Cutoff and Warrantability:** Although Palm Beach County's **9.1 months** condo supply beats Miami-Dade (13.1) and Broward (10.9), only 21 of 2,397 tri-county condo buildings (0.9%) hold active FHA approval. Associations facing the **December 31, 2026** SIRS deadline need clean reserves and Fannie Mae Form 1076 documentation, or sellers must price for the **63.6%** all-cash condo pool covered in our [South Florida condo warrantability guide](/journal/south-florida-condo-warrantability-fannie-mae-full-review-2026).
 3. **Citizens Flood Mandate vs. 2026 Rate Relief:** Florida OIR-approved 2026 filings cut Citizens HO-3 renewal rates by an average **11.7%** in Palm Beach County. Starting **January 1, 2027**, remaining Citizens personal wind policies (excluding HO-6 condo policies) require separate flood coverage even in Zone X—details in our [Citizens 2027 flood mandate guide](/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers).
 4. **February 1, 2027 Portal Property Tax Rule:** Under amended Florida Statutes § 689.261, portals cannot use a seller's Save Our Homes-capped tax bill in payment calculators starting **February 1, 2027**—see our [Florida 2027 online listing tax law guide](/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida).
 
@@ -86,7 +86,7 @@ Message Carlos on [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622?text=He
 
 ## Source and Compliance Notes
 
-Sources: Florida REALTORS® Monthly Market Detail, Palm Beach County, October 2026 (released November 16, 2026) · Florida REALTORS® Palm Beach County Local Residential Market Metrics, Q3 2026, Single-Family Homes and Townhouses and Condos (released October 16, 2026) · Freddie Mac PMMS (Dec 10, 2026: 7.23%) · FHFA 2027 Conforming Limits ($855,400 1-unit) · Florida OIR 2026 Citizens Filings & Fla. Stat. § 627.351(6) / § 689.261 · FHFA HPI via FRED (`ATNHPIUS12099A`, `ATNHPIUS12011A`, `ATNHPIUS12086A`, `ATNHPIUS33124Q`, `FLSTHPI`, `USSTHPI`).
+Sources: MIAMI REALTORS® + RWorld Palm Beach County report, November 2026 (released December 15, 2026) · Florida REALTORS® Palm Beach County Local Residential Market Metrics, Q3 2026, Single-Family Homes and Townhouses and Condos (released October 16, 2026) · Freddie Mac PMMS (Dec 10, 2026: 7.23%) · FHFA 2027 Conforming Limits ($855,400 1-unit) · Florida OIR 2026 Citizens Filings & Fla. Stat. § 627.351(6) / § 689.261 · FHFA HPI via FRED (`ATNHPIUS12099A`, `ATNHPIUS12011A`, `ATNHPIUS12086A`, `ATNHPIUS33124Q`, `FLSTHPI`, `USSTHPI`).
 
 Information is for general informational purposes only and is not legal, tax, or appraisal advice. Consult a Florida real estate attorney, CPA, or licensed loan officer for property-specific guidance.
 

@@ -1,7 +1,11 @@
-import { Fragment, useEffect, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Pause, Play } from "lucide-react";
 import {
+  ownershipDisclosure,
+  saleFirm,
   saleLabel,
+  saleType,
+  tickerTitle,
   salePrice,
   saleSpecs,
   formatShortDay,
@@ -10,77 +14,108 @@ import {
   usableSales,
   type ClosedSalesResponse,
   type TickerClosedSale,
+  type TickerLang,
+  type TickerPeriod,
 } from "./closedSalesTickerModel";
 
 const CLOSED_SALES_API = "/.netlify/functions/closed-sales-ticker";
 
-function SaleItem({ sale, hidden }: { sale: TickerClosedSale; hidden?: boolean }) {
-  const specs = saleSpecs(sale);
+/** Keeps "(305) 555-0100" on one line. */
+const keepPhone = (text: string) => text.replace(/\) (?=\d)/g, ")\u00a0").replace(/(\d)-(?=\d)/g, "$1\u2011");
+
+function SaleItem({ sale, hidden, lang }: { sale: TickerClosedSale; hidden?: boolean; lang: TickerLang }) {
+  const specs = saleSpecs(sale, lang);
+  const es = lang === "es";
   return (
-    <li
-      className="flex shrink-0 items-center gap-3 whitespace-nowrap border-r border-white/10 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-white/75 sm:text-xs"
-      aria-label={hidden ? undefined : saleLabel(sale)}
-    >
-      <span className="font-semibold text-white">{sale.city}</span>
-      <span className="text-white/55">{sale.propertyType}</span>
-      {specs && <span>{specs}</span>}
-      <span className="font-serif text-sm normal-case tracking-normal text-gold sm:text-base">{salePrice(sale)}</span>
-      <span className="text-white/55">Closed {formatShortDay(sale.closeDate)}</span>
-      <span className="normal-case tracking-normal text-white/50">Listing: {sale.listOffice}</span>
+    <li className="closed-sale" aria-label={hidden ? undefined : saleLabel(sale, lang)}>
+      <p className="closed-sale-top">
+        <strong>{salePrice(sale)}</strong>
+        <span>{es ? "Cerrada" : "Closed"} {formatShortDay(sale.closeDate, lang)}</span>
+      </p>
+      <p><b>{sale.city}</b> · {saleType(sale, lang)}</p>
+      {specs && <p>{specs}</p>}
+      <p>{es ? "Listado:" : "Listing:"} {keepPhone(saleFirm(sale))}</p>
     </li>
   );
 }
 
-export function ClosedSalesTickerView({ sales, period }: {
+export function ClosedSalesTickerView({ sales, period, mode = "week", lang = "en" }: {
   sales: TickerClosedSale[];
   period: ClosedSalesResponse["window"];
+  mode?: TickerPeriod;
+  lang?: TickerLang;
 }) {
   const [paused, setPaused] = useState(false);
+  const viewport = useRef<HTMLDivElement>(null);
+  const toggle = () => {
+    if (paused && viewport.current) viewport.current.scrollLeft = 0; // back to the moving loop after a manual swipe
+    setPaused(!paused);
+  };
+  const es = lang === "es";
   const notice = sourceNotice(period);
+  const title = tickerTitle(period, mode, lang);
+  const titleId = `closed-sales-ticker-title-${mode}`;
   const style = { "--closed-ticker-duration": `${tickerDurationSeconds(sales.length)}s` } as CSSProperties;
 
   return (
     <section
-      className="closed-ticker relative border-y border-white/10 bg-[#0A1628]/85"
-      aria-labelledby="closed-sales-ticker-title"
+      className="closed-ticker relative border-y border-white/10 bg-[#0A1628]"
+      aria-labelledby={titleId}
       data-paused={paused ? "true" : "false"}
       style={style}
     >
-      <div className="flex items-stretch">
-        <div className="flex shrink-0 items-center gap-3 border-r border-gold/30 bg-[#060D18] px-4 sm:px-5">
-          <h2 id="closed-sales-ticker-title" className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-gold sm:text-[11px]">
-            Closed This Week<span className="hidden sm:inline"> · Broward &amp; Miami-Dade</span>
-          </h2>
-          <button
-            type="button"
-            onClick={() => setPaused((value) => !value)}
-            aria-pressed={paused}
-            aria-label={paused ? "Play closed sales ticker" : "Pause closed sales ticker"}
-            className="closed-ticker-toggle flex h-8 w-8 items-center justify-center border border-white/15 text-white/70 transition-colors hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
-          >
-            {paused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
-          </button>
+      <div className="closed-ticker-head">
+        <div>
+          <h2 id={titleId}>{title}</h2>
+          <p>{es ? "Broward y Miami-Dade" : "Broward and Miami-Dade"}</p>
         </div>
-        <div className="closed-ticker-viewport marquee-container min-w-0 flex-1">
-          <div className="closed-ticker-track">
-            <ul className="flex" aria-label="Closed residential sales">
-              {sales.map((sale) => <Fragment key={sale.key}><SaleItem sale={sale} /></Fragment>)}
-            </ul>
-            <ul className="closed-ticker-dup flex" aria-hidden="true">
-              {sales.map((sale) => <Fragment key={`dup-${sale.key}`}><SaleItem sale={sale} hidden /></Fragment>)}
-            </ul>
-          </div>
+        <a href={es ? "/es/informe-de-mercado" : "/market-report"}>
+          {es ? "Ver el informe completo" : "See the full report"}
+        </a>
+        <button
+          type="button"
+          onClick={toggle}
+          aria-pressed={paused}
+          aria-label={es
+            ? (paused ? "Reanudar la cinta de ventas cerradas" : "Pausar la cinta de ventas cerradas")
+            : (paused ? "Play closed sales ticker" : "Pause closed sales ticker")}
+          className="closed-ticker-toggle"
+        >
+          {paused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
+        </button>
+      </div>
+      <div
+        ref={viewport}
+        className="closed-ticker-viewport"
+        role="group"
+        aria-label={es ? "Ventas cerradas, desplazable" : "Closed sales, scrollable"}
+        tabIndex={0}
+      >
+        <div className="closed-ticker-track">
+          <ul className="flex" aria-label={es ? "Ventas residenciales cerradas" : "Closed residential sales"}>
+            {sales.map((sale) => <Fragment key={sale.key}><SaleItem sale={sale} lang={lang} /></Fragment>)}
+          </ul>
+          <ul className="closed-ticker-dup flex" aria-hidden="true">
+            {sales.map((sale) => <Fragment key={`dup-${sale.key}`}><SaleItem sale={sale} lang={lang} hidden /></Fragment>)}
+          </ul>
         </div>
       </div>
-      <p className="border-t border-white/5 px-4 py-1.5 font-mono text-[9px] leading-snug text-white/50 sm:px-5 sm:text-[10px]">
-        {notice} Each sale courtesy of its listing brokerage. Information deemed reliable but not guaranteed.
+      <p className="closed-ticker-note">
+        {ownershipDisclosure(lang)}{" "}
+        {notice} {es
+          ? "Cada venta, cortesía de su correduría de listado. Información considerada confiable pero no garantizada."
+          : "Each sale courtesy of its listing brokerage. Information deemed reliable but not guaranteed."}
       </p>
     </section>
   );
 }
 
-/** Week's closed sales across Broward and Miami-Dade. Renders nothing unless live MLS data loads. */
-export function ClosedSalesTicker() {
+/**
+ * Closed sales across Broward and Miami-Dade, live from the MLS IDX feed.
+ * `period="week"` is the /home-value band; `period="month"` is "Sold · <Month YYYY>".
+ * Renders nothing unless live MLS data loads.
+ */
+export function ClosedSalesTicker({ period: mode = "week", lang = "en" }: { period?: TickerPeriod; lang?: TickerLang } = {}) {
   const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
   const [sales, setSales] = useState<TickerClosedSale[]>([]);
   const [period, setPeriod] = useState<ClosedSalesResponse["window"]>(undefined);
@@ -91,7 +126,7 @@ export function ClosedSalesTicker() {
       return;
     }
     let cancelled = false;
-    fetch(CLOSED_SALES_API)
+    fetch(mode === "month" ? `${CLOSED_SALES_API}?period=month` : CLOSED_SALES_API)
       .then((response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.json() as Promise<ClosedSalesResponse>;
@@ -109,11 +144,11 @@ export function ClosedSalesTicker() {
       })
       .catch(() => { if (!cancelled) setStatus("unavailable"); });
     return () => { cancelled = true; };
-  }, []);
+  }, [mode]);
 
   if (status === "unavailable") return null;
   if (status === "loading") {
-    return <div className="h-[74px] border-y border-white/10 bg-[#0A1628]/60" aria-hidden="true" />;
+    return <div className="h-[506px] sm:h-[350px] border-y border-white/10 bg-[#0A1628]/60" aria-hidden="true" />;
   }
-  return <ClosedSalesTickerView sales={sales} period={period} />;
+  return <ClosedSalesTickerView sales={sales} period={period} mode={mode} lang={lang} />;
 }

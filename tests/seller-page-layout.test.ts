@@ -158,11 +158,10 @@ test("the seller campaign has one review form directly after the personal hero a
   assert.ok(page.indexOf("<SellersReachHero />") < page.indexOf('id="contact"'));
   assert.ok(page.indexOf('id="contact"') < page.indexOf("<SellerVideoExplainers />"));
   assert.match(hero, /href="#contact"/);
-  assert.match(hero, /seller-entry__primary seller-reach-primary/, "keep CookieBanner’s desktop CTA visibility observer");
-  assert.match(hero, /carlos-headshot-320\.webp/);
-  assert.match(hero, /<LazyVideo src=\{media.src\} poster=\{media.poster\} idle/);
-  assert.match(hero, /prefers-reduced-motion/);
-  assert.match(hero, /Pause background video/);
+  assert.match(hero, /hh-button seller-reach-primary/, "keep CookieBanner’s desktop CTA visibility observer");
+  // A real photograph of Carlos replaced the generated house video.
+  assert.match(hero, /carlos-waterfront-editorial-20261012\.jpg/);
+  assert.doesNotMatch(hero, /<LazyVideo|<video/);
   assert.match(hero, /href="#post-occupancy-video"/);
   assert.doesNotMatch(hero, /<HouseBotHero|role="tab"/);
   assert.match(page, /id="selling-system"><SellerSellingSystem/);

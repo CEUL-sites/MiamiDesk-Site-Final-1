@@ -308,9 +308,12 @@
   </url>
 <url>
     <loc>https://homesprofessional.com/listings</loc>
-    <lastmod>2026-06-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homesprofessional.com/listings"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://homesprofessional.com/listings"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/propiedades"/>
   </url>
 <url>
     <loc>https://homesprofessional.com/about</loc>
@@ -379,6 +382,33 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/comprar"/>
   </url>
 <url>
+    <loc>https://homesprofessional.com/es/propiedades</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homesprofessional.com/listings"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://homesprofessional.com/listings"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/propiedades"/>
+  </url>
+<url>
+    <loc>https://homesprofessional.com/market-report</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homesprofessional.com/market-report"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://homesprofessional.com/market-report"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/informe-de-mercado"/>
+  </url>
+<url>
+    <loc>https://homesprofessional.com/es/informe-de-mercado</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homesprofessional.com/market-report"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://homesprofessional.com/market-report"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/informe-de-mercado"/>
+  </url>
+<url>
     <loc>https://homesprofessional.com/es/agentes</loc>
     <lastmod>2026-06-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -437,6 +467,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://homesprofessional.com/sell-weston"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://homesprofessional.com/sell-weston"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/vender-weston"/>
+  </url>
+<url>
+    <loc>https://homesprofessional.com/journal/sell-house-as-is-needing-repairs-north-miami-2026</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://homesprofessional.com/journal/vender-vivienda-lujo-madrid-compradores-miami-eeuu-2027</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
   </url>
 <url>
     <loc>https://homesprofessional.com/journal/moving-from-new-york-to-miami-beach-buying-primary-residence-2026</loc>
@@ -554,13 +596,13 @@
   </url>
 <url>
     <loc>https://homesprofessional.com/journal/broward-county-real-estate-market-2026-2027-guide</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
 <url>
     <loc>https://homesprofessional.com/journal/miami-dade-county-real-estate-market-2026-2027-guide</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -584,7 +626,7 @@
   </url>
 <url>
     <loc>https://homesprofessional.com/journal/palm-beach-county-real-estate-market-2026-2027-guide</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>

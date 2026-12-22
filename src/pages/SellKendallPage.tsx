@@ -12,6 +12,7 @@ import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
 import { HeroSellerForm } from "../components/HeroSellerForm";
 import { NeighborhoodMarketStats } from "../components/NeighborhoodMarketStats";
 import { CityListingsSample } from "../components/CityListingsSample";
+import { CityClosedSales } from "../components/CityClosedSales";
 import { NearbyMarkets } from "../components/NearbyMarkets";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { CONTACT, LEAD_MAGNETS } from "../constants";
@@ -279,6 +280,7 @@ export default function SellKendallPage() {
         {/* Market snapshot — MIAMI REALTORS® April 2026 city report (src/data/cityMarketStats.ts) */}
         <NeighborhoodMarketStats city="Kendall" />
         <CityListingsSample city="Kendall" />
+        <CityClosedSales city="Kendall" />
         <NearbyMarkets current="sell-kendall" />
 
         {/* Confidential intake */}

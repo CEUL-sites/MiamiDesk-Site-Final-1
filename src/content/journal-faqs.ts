@@ -27,6 +27,42 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
       a: 'Desde el 1 de enero de 2027, el límite conforme FHFA de $855,400 eleva el techo con 20% de inicial a $1,069,250, manteniendo la mediana unifamiliar de Doral ($1,010,000) y condominios ($489,000) dentro de financiamiento conforme con tasas de 7.23% (Freddie Mac PMMS, 10 de diciembre de 2026). También aplican el mandato de inundación de Citizens desde el 1 de enero (tras recortes de -8.6% en Miami-Dade), la ley § 689.261 en portales el 1 de febrero, los cortes de Amendment 3 (31 dic) y Form DR-501 (1 mar), y retenciones FIRPTA para propietarios extranjeros no residentes.',
     },
   ],
+  'vender-vivienda-lujo-madrid-compradores-miami-eeuu-2027': [
+    {
+      q: '¿Cómo está el precio de la vivienda en Madrid y la demanda extranjera entrando en 2027?',
+      a: 'Según la Estadística Registral Inmobiliaria del Colegio de Registradores para el tercer trimestre (3T 2026), Madrid capital alcanzó 5.597 €/m² y la Comunidad de Madrid lideró España con 4.565 €/m² frente a 2.512 €/m² de media nacional, mientras la demanda extranjera marcó un récord histórico del 16,05% nacional. Tras la supresión de la Golden Visa inmobiliaria mediante la Ley Orgánica 1/2025, los compradores de Estados Unidos continúan adquiriendo en Salamanca, Chamberí y La Moraleja mediante NIE y recursos propios.',
+    },
+    {
+      q: '¿Cómo afectan el ITP del 6%, el Patrimonio y el ITSGF al comprador estadounidense en Madrid?',
+      a: 'En segunda mano en la Comunidad de Madrid se aplica el 6% general de ITP (frente al 10% IVA más 0.75% AJD en obra nueva), calculado sobre el mayor valor entre escritura y valor de referencia del Catastro. Madrid mantiene una bonificación del 100% en el Impuesto sobre el Patrimonio autonómico, pero superar €2,000,000 en bienes brutos exige presentar el Modelo 714 y el ITSGF estatal grava patrimonios netos desde €3,000,000 (€3,700,000 efectivos con el mínimo exento de €700,000).',
+    },
+    {
+      q: '¿Qué cambia el Plan RESIDE y el Decreto 27/2026 al vender un piso en Salamanca o Chamberí?',
+      a: 'En el perímetro del Centro Histórico (APE 00.01, que incluye Centro, casi todo Chamberí y zonas de Salamanca y Retiro), el Plan RESIDE prohíbe nuevas viviendas de uso turístico dispersas en edificios residenciales. Fuera de ese perímetro exige acceso independiente en planta baja o primera, certificado CIVUT conforme al Decreto 27/2026 y aprobación de 3/5 de la comunidad de propietarios bajo la Ley Orgánica 1/2025, con multas desde 30.001 € por incumplimiento.',
+    },
+    {
+      q: '¿Qué impuestos y trámites aplican si el propietario vendedor reside en Estados Unidos?',
+      a: 'El comprador retiene el 3% del precio de venta (Modelo 211 en el plazo de un mes) a cuenta del 19% sobre la ganancia patrimonial neta del no residente (art. 25.1.f LIRNR, Modelo 210 en cuatro meses), además de la Plusvalía municipal dentro de los 30 días hábiles siguientes en Madrid. Si el propietario no viaja a notaría, puede otorgar poder ante Notary Public en EE. UU. con Apostilla de La Haya y traducción jurada, sin ceder la agencia española su mandato ni el cierre local al cooperar con el Miami Global Desk.',
+    },
+  ],
+  'sell-house-as-is-needing-repairs-north-miami-2026': [
+    {
+      q: 'Can I sell my house as-is in North Miami, FL?',
+      a: 'Yes. In a typical Florida as-is contract the seller does not agree to fund repairs, and the buyer has an inspection period in which to cancel if the results are not acceptable. The seller must still disclose known facts that materially affect the value and are not readily observable (Johnson v. Davis, 1985) and give the flood disclosure required by section 689.302, Florida Statutes.',
+    },
+    {
+      q: 'Who buys houses that need repairs in North Miami?',
+      a: 'Cash buyers, including investors and renovators, and financed buyers. In Q3 2026, 24 of the 59 single-family closings in the City of North Miami were paid in cash (MIAMI REALTORS® + RWorld, Q3 2026 Local Residential Market Metrics). Financed buyers usually pay more, but the lender and the insurer look at condition, so items such as an old roof or open permits can stop the loan until they are fixed.',
+    },
+    {
+      q: 'Should I repair my house before selling or sell it as-is?',
+      a: 'Compare the net proceeds of three paths: as-is, repair before listing, and offering a credit after the buyer inspection. Use real repair bids and recent sales of similar homes nearby. Fixing the items that block financing and insurance often reaches a larger pool of buyers; cosmetic work is usually better left to the buyer.',
+    },
+    {
+      q: 'How long does it take to sell a house in North Miami in 2026?',
+      a: 'In Q3 2026 the median time to contract for single-family homes was 59 days in the City of North Miami and 63 days in North Miami Beach, compared with 45 days across Miami-Dade County (MIAMI REALTORS® + RWorld). A house that needs work can take longer if it is priced above its condition.',
+    },
+  ],
   'moving-from-new-york-to-miami-beach-buying-primary-residence-2026': [
     {
       q: 'What is the Florida homestead exemption for new residents in 2027?',
@@ -372,7 +408,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'broward-county-real-estate-market-2026-2027-guide': [
     {
       q: 'What are Broward County median home and condo prices entering 2027?',
-      a: 'In MIAMI REALTORS® October 2026 county reports, Broward County single-family homes posted a $610,000 median sale price (-0.2% year-over-year) with 4.4 months of supply and 41 median days to contract, while condominiums and townhouses posted a $240,300 median (-7.2% YoY) across 10.6 months of supply, 65 median days, and a 52.7% all-cash share. In the Q3 2026 quarterly summary, Broward single-family homes posted a $645,000 median (+3.4% YoY) at 4.2 months of supply.',
+      a: 'In MIAMI REALTORS® November 2026 county reports, Broward County single-family homes posted a $650,000 median sale price (+8.3% year-over-year) with 4.4 months of supply and 40 median days to contract, while condominiums and townhouses posted a $257,000 median (-2.0% YoY) across 10.9 months of supply, 66 median days, and a 52.7% all-cash share. In the Q3 2026 quarterly summary, Broward single-family homes posted a $645,000 median (+3.4% YoY) at 4.2 months of supply.',
     },
     {
       q: 'How did Broward County perform in the FHFA Q3 2026 House Price Index?',
@@ -390,7 +426,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'miami-dade-county-real-estate-market-2026-2027-guide': [
     {
       q: 'What are Miami-Dade County median home and condo prices entering 2027?',
-      a: 'In MIAMI REALTORS® October 2026 county reports, Miami-Dade County single-family homes posted a $706,000 median sale price (+3.5% year-over-year) with 5.4 months of supply and 42 median days to contract, while condominiums and townhouses posted a $397,500 median (-0.6% YoY) across 12.7 months of supply and 70 median days to contract.',
+      a: 'In MIAMI REALTORS® November 2026 county reports, Miami-Dade County single-family homes posted a $700,000 median sale price (+4.3% year-over-year) with 5.5 months of supply and 43 median days to contract, while condominiums and townhouses posted a $397,490 median (+0.6% YoY) across 13.1 months of supply and 69 median days to contract.',
     },
     {
       q: 'How did Miami-Dade perform in the FHFA Q3 2026 House Price Index?',
@@ -408,7 +444,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'south-florida-spain-cross-border-real-estate-2027-guide': [
     {
       q: 'How much of South Florida real estate closes all-cash entering 2027?',
-      a: 'In MIAMI REALTORS® October 2026 county reports, all-cash buyers accounted for 37.9% of Miami-Dade closings, 38.8% in Broward, and 51.7% in Palm Beach. Across international residential transactions in South Florida, MIAMI REALTORS® International Report benchmarks show 51% close all-cash and 51% target condominiums.',
+      a: 'In MIAMI REALTORS® November 2026 county reports, all-cash buyers accounted for 37.3% of Miami-Dade closings, 40.2% in Broward, and 53.8% in Palm Beach. Across international residential transactions in South Florida, MIAMI REALTORS® International Report benchmarks show 51% close all-cash and 51% target condominiums.',
     },
     {
       q: 'How do FIRPTA and Florida Amendment 3 affect non-resident owners in 2027?',
@@ -426,11 +462,11 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'palm-beach-county-real-estate-market-2026-2027-guide': [
     {
       q: 'Is Palm Beach County a buyer\'s or seller\'s market in 2026?',
-      a: 'It depends on the property type. In October 2026, Palm Beach County single-family homes had 3.9 months of supply and a median 37 days to contract, which favors sellers, while condos and townhouses had 7.1 months of supply, which gives buyers more choice. Source: Florida REALTORS® October 2026 Palm Beach County reports.',
+      a: 'It depends on the property type. In November 2026, Palm Beach County single-family homes had 4.9 months of supply and a median 35 days to contract, which favors sellers, while condos and townhouses had 9.1 months of supply, which gives buyers more choice. Source: MIAMI REALTORS® November 2026 Palm Beach County report.',
     },
     {
       q: 'What are Palm Beach County median home and condo prices entering 2027?',
-      a: 'In Florida REALTORS® October 2026 county reports, Palm Beach County single-family homes posted a $682,500 median sale price (+6.1% year-over-year) with 3.9 months of supply and 37 median days to contract, while condos and townhouses posted a $300,000 median (-4.8% YoY) with 7.1 months of supply.',
+      a: 'In MIAMI REALTORS® November 2026 county reports, Palm Beach County single-family homes posted a $673,000 median sale price (+11.2% year-over-year) with 4.9 months of supply and 35 median days to contract, while condos and townhouses posted a $302,000 median (-5.6% YoY) with 9.1 months of supply.',
     },
     {
       q: 'How do Boca Raton, Delray Beach, Jupiter, and West Palm Beach compare?',
@@ -438,7 +474,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'Why is Palm Beach County more insulated from 7%-plus mortgage rates than other markets?',
-      a: 'In October 2026, all-cash buyers accounted for 45.9% of Palm Beach County single-family closings and 59.7% of condo closings. Combined with the 2027 conforming loan limit increasing to $855,400 on January 1, 2027, high cash liquidity supports well-priced single-family homes and reserve-compliant condos.',
+      a: 'In November 2026, all-cash buyers accounted for 46.9% of Palm Beach County single-family closings and 63.6% of condo closings. Combined with the 2027 conforming loan limit increasing to $855,400 on January 1, 2027, high cash liquidity supports well-priced single-family homes and reserve-compliant condos.',
     },
     {
       q: 'What must Palm Beach County home and condo sellers prepare before listing in 2027?',
