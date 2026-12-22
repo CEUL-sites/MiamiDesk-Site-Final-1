@@ -146,7 +146,7 @@ export const HOME_COPY: Record<HomeLang, HomeCopy> = {
     whatsapp: "WhatsApp con Carlos",
     addressError: "Escriba la dirección de su propiedad en el sur de Florida.",
     searchHref: "/es/propiedades",
-    globalHref: "/global-desk?lang=es",
+    globalHref: "/es/spain-desk",
     proofLabel: "United Realty Group y Carlos Uzcategui",
     proof: [
       { value: figures.urgAgents.value, label: "agentes de United Realty Group" },

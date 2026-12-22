@@ -12,10 +12,10 @@ const FORM_NAME = "global-desk-listing";
 // Bilingual labels. Spanish is primary; English mirrors via toggle.
 const L = {
   es: {
-    kicker: "Solicitud · Miami Global Listing Desk",
-    title: "Presente una oportunidad inmobiliaria internacional cualificada",
+    kicker: "Miami Global Desk",
+    title: "Datos del inmueble o la promoción",
     intro:
-      "Para agentes, agencias, promotores y otros profesionales inmobiliarios que representan propiedades en su mercado local. Presente un inmueble, solicite materiales para el propietario o proponga una relación profesional con Miami Global Listing Desk.",
+      "Para agentes, agencias, promotores y propietarios. Dos respuestas abren las preguntas adecuadas.",
     // Q1
     q1: "¿Cómo representa esta oportunidad?",
     q1opts: [
@@ -120,10 +120,10 @@ const L = {
     select: "Seleccione…",
   },
   en: {
-    kicker: "Request · Miami Global Listing Desk",
-    title: "Present a Qualified International Real Estate Opportunity",
+    kicker: "Miami Global Desk",
+    title: "Property or project details",
     intro:
-      "For agents, agencies, developers, and other real estate professionals representing property in their local markets. Present a listing, request owner-facing materials, or propose a professional relationship with Miami Global Listing Desk.",
+      "For agents, agencies, developers and owners. Two answers open the right questions.",
     q1: "How do you represent this opportunity?",
     q1opts: [
       ["agent", "Individual real estate agent"],
@@ -356,9 +356,9 @@ export function GlobalDeskListingForm({ lang, start }: { lang: Lang; start?: Lis
 
   if (status === "success") {
     return (
-      <div className="border border-gold/30 bg-white/[0.04] p-10 text-center">
+      <div className="border border-gold/40 bg-white p-10 text-center">
         <CheckCircle2 size={40} className="mx-auto text-gold" />
-        <p className="mx-auto mt-5 max-w-xl font-serif text-xl leading-relaxed text-white">
+        <p className="mx-auto mt-5 max-w-xl font-serif text-xl leading-relaxed text-navy">
           {isOwner ? t.ownerSuccess : t.success}
         </p>
       </div>
@@ -366,11 +366,11 @@ export function GlobalDeskListingForm({ lang, start }: { lang: Lang; start?: Lis
   }
 
   return (
-    <div className="border border-white/10 bg-white/[0.02]">
-      <div className="border-b border-white/10 bg-white/[0.03] px-6 py-6 md:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.kicker}</p>
+    <div className="border border-line bg-white">
+      <div className="bg-navy-deep px-6 py-6 md:px-8">
+        <p className="font-sans text-sm text-gold-soft">{t.kicker}</p>
         <h3 className="mt-2 font-serif text-2xl text-white md:text-3xl">{isOwner ? t.ownerTitle : t.title}</h3>
-        <p className="mt-2 font-sans text-sm leading-relaxed text-white/55">{isOwner ? t.ownerIntro : t.intro}</p>
+        <p className="mt-2 font-sans text-sm leading-relaxed text-white/80">{isOwner ? t.ownerIntro : t.intro}</p>
       </div>
 
       <form
@@ -390,7 +390,7 @@ export function GlobalDeskListingForm({ lang, start }: { lang: Lang; start?: Lis
 
         {/* Q1 — Submitter type (routes the rest) */}
         <fieldset>
-          <legend className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+          <legend className="font-mono text-xs uppercase tracking-[0.12em] text-navy">
             {t.q1} *
           </legend>
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -399,8 +399,8 @@ export function GlobalDeskListingForm({ lang, start }: { lang: Lang; start?: Lis
                 key={val}
                 className={`flex cursor-pointer items-center gap-3 border px-4 py-3 font-sans text-sm transition-colors ${
                   submitterType === val
-                    ? "border-gold bg-gold/10 text-white"
-                    : "border-white/12 text-white/65 hover:border-gold/40"
+                    ? "border-gold bg-gold/10 text-navy"
+                    : "border-line text-navy/80 hover:border-gold"
                 }`}
               >
                 <input
@@ -423,7 +423,7 @@ export function GlobalDeskListingForm({ lang, start }: { lang: Lang; start?: Lis
 
         {/* Q2 — Engagement path */}
         <fieldset>
-          <legend className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
+          <legend className="font-mono text-xs uppercase tracking-[0.12em] text-navy">
             {t.q2} *
           </legend>
           <div className="mt-4 space-y-2">
@@ -432,8 +432,8 @@ export function GlobalDeskListingForm({ lang, start }: { lang: Lang; start?: Lis
                 key={val}
                 className={`flex cursor-pointer items-center gap-3 border px-4 py-3 font-sans text-sm transition-colors ${
                   listPath === val
-                    ? "border-gold bg-gold/10 text-white"
-                    : "border-white/12 text-white/65 hover:border-gold/40"
+                    ? "border-gold bg-gold/10 text-navy"
+                    : "border-line text-navy/80 hover:border-gold"
                 }`}
               >
                 <input
@@ -452,36 +452,36 @@ export function GlobalDeskListingForm({ lang, start }: { lang: Lang; start?: Lis
         </fieldset>
 
         {/* Submitter block */}
-        <div className="border-t border-white/10 pt-7">
-          <p className="mb-5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
+        <div className="border-t border-line pt-7">
+          <p className="mb-5 font-mono text-xs uppercase tracking-[0.12em] text-navy/75">
             {t.submitterBlock}
           </p>
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label={`${t.name} *`}>
-              <input required name="name" type="text" className="form-input-dark" value={form.name || ""} onChange={set("name")} />
+              <input required name="name" type="text" className="form-input" value={form.name || ""} onChange={set("name")} />
             </Field>
             <Field label={t.company}>
-              <input name="company" type="text" className="form-input-dark" value={form.company || ""} onChange={set("company")} />
+              <input name="company" type="text" className="form-input" value={form.company || ""} onChange={set("company")} />
             </Field>
             <Field label={`${t.email} *`}>
-              <input required name="email" type="email" className="form-input-dark" value={form.email || ""} onChange={set("email")} />
+              <input required name="email" type="email" className="form-input" value={form.email || ""} onChange={set("email")} />
             </Field>
             <Field label={`${t.phone} *`}>
-              <input required name="phone" type="tel" placeholder="+34 600 000 000" className="form-input-dark" value={form.phone || ""} onChange={set("phone")} />
+              <input required name="phone" type="tel" placeholder="+34 600 000 000" className="form-input" value={form.phone || ""} onChange={set("phone")} />
             </Field>
             <Field label={`${t.jurisdiction} *`} full>
-              <input required name="jurisdiction" type="text" placeholder="España · Madrid" className="form-input-dark" value={form.jurisdiction || ""} onChange={set("jurisdiction")} />
+              <input required name="jurisdiction" type="text" placeholder="España · Madrid" className="form-input" value={form.jurisdiction || ""} onChange={set("jurisdiction")} />
             </Field>
           </div>
         </div>
 
         {/* Conditional: agent, agency, or other qualified real estate professional */}
         {isRepresentingProfessional && (
-          <div className="border-t border-white/10 pt-7">
+          <div className="border-t border-line pt-7">
             <div className="grid gap-5 sm:grid-cols-2">
               {/* License number keeps referral cooperation broker-to-broker. */}
               <Field label={`${t.license} *`} hint={t.licenseHint} full>
-                <input required name="license" type="text" className="form-input-dark" value={form.license || ""} onChange={set("license")} />
+                <input required name="license" type="text" className="form-input" value={form.license || ""} onChange={set("license")} />
               </Field>
               <YesNo label={t.existingMandate} name="existingMandate" t={t} value={form.existingMandate || ""} onChange={set("existingMandate")} />
               <YesNo label={t.exclusiveAvailable} name="exclusiveAvailable" t={t} value={form.exclusiveAvailable || ""} onChange={set("exclusiveAvailable")} />
@@ -491,13 +491,13 @@ export function GlobalDeskListingForm({ lang, start }: { lang: Lang; start?: Lis
 
         {/* Conditional: developer */}
         {isDeveloper && (
-          <div className="border-t border-white/10 pt-7">
+          <div className="border-t border-line pt-7">
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label={t.projectName}>
-                <input name="projectName" type="text" className="form-input-dark" value={form.projectName || ""} onChange={set("projectName")} />
+                <input name="projectName" type="text" className="form-input" value={form.projectName || ""} onChange={set("projectName")} />
               </Field>
               <Field label={`${t.units} *`}>
-                <input required name="units" type="text" className="form-input-dark" value={form.units || ""} onChange={set("units")} />
+                <input required name="units" type="text" className="form-input" value={form.units || ""} onChange={set("units")} />
               </Field>
             </div>
           </div>
@@ -505,14 +505,14 @@ export function GlobalDeskListingForm({ lang, start }: { lang: Lang; start?: Lis
 
         {/* Property count is needed only for activation or a portfolio partnership. */}
         {(needsPropertyDetails || listPath === "partner") && (
-          <div className="border-t border-white/10 pt-7">
+          <div className="border-t border-line pt-7">
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label={t.propertyCount} hint={t.propertyCountHint}>
-              <input name="propertyCount" type="text" placeholder="1, 3–5, 10+" className="form-input-dark" value={form.propertyCount || ""} onChange={set("propertyCount")} />
+              <input name="propertyCount" type="text" placeholder="1, 3–5, 10+" className="form-input" value={form.propertyCount || ""} onChange={set("propertyCount")} />
             </Field>
             {showPlanInterest && (
               <Field label={t.planInterest}>
-                <select name="planInterest" className="form-input-dark w-full" value={form.planInterest || ""} onChange={set("planInterest")}>
+                <select name="planInterest" className="form-input w-full" value={form.planInterest || ""} onChange={set("planInterest")}>
                   {t.planOpts.map(([val, label]) => (
                     <option key={label} value={val}>{label}</option>
                   ))}
@@ -524,23 +524,23 @@ export function GlobalDeskListingForm({ lang, start }: { lang: Lang; start?: Lis
         )}
 
         {offersOptionalProperty && (
-          <div className="border-t border-white/10 pt-7">
-          <p className="mb-5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
+          <div className="border-t border-line pt-7">
+          <p className="mb-5 font-mono text-xs uppercase tracking-[0.12em] text-navy/75">
             {t.optionalPropertyBlock}
           </p>
           <div className="grid gap-5 sm:grid-cols-2">
             {isOwner && <Field label={t.type} full>
-              <select name="type" className="form-input-dark w-full" value={form.type || ""} onChange={set("type")}>
+              <select name="type" className="form-input w-full" value={form.type || ""} onChange={set("type")}>
                 {t.typeOpts.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
             </Field>}
             <Field label={t.optionalLocation} full>
-              <input name="location" type="text" className="form-input-dark" value={form.location || ""} onChange={set("location")} />
+              <input name="location" type="text" className="form-input" value={form.location || ""} onChange={set("location")} />
             </Field>
             <PropertyPhotosField
               photos={photos}
               lang={lang}
-              tone="dark"
+              tone="light"
               className="sm:col-span-2"
             />
           </div>
@@ -549,53 +549,53 @@ export function GlobalDeskListingForm({ lang, start }: { lang: Lang; start?: Lis
 
         {/* Property details are requested only for an actual mandate activation. */}
         {needsPropertyDetails && (
-          <div className="border-t border-white/10 pt-7">
-          <p className="mb-5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
+          <div className="border-t border-line pt-7">
+          <p className="mb-5 font-mono text-xs uppercase tracking-[0.12em] text-navy/75">
             {t.propertyBlock}
           </p>
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label={`${t.location} *`} full>
-              <input required name="location" type="text" className="form-input-dark" value={form.location || ""} onChange={set("location")} />
+              <input required name="location" type="text" className="form-input" value={form.location || ""} onChange={set("location")} />
             </Field>
             <Field label={`${t.type} *`}>
-              <select required name="type" className="form-input-dark w-full" value={form.type || ""} onChange={set("type")}>
+              <select required name="type" className="form-input w-full" value={form.type || ""} onChange={set("type")}>
                 {t.typeOpts.map(([val, label]) => (
                   <option key={label} value={val}>{label}</option>
                 ))}
               </select>
             </Field>
             <Field label={t.condition}>
-              <select name="condition" className="form-input-dark w-full" value={form.condition || ""} onChange={set("condition")}>
+              <select name="condition" className="form-input w-full" value={form.condition || ""} onChange={set("condition")}>
                 {t.conditionOpts.map(([val, label]) => (
                   <option key={label} value={val}>{label}</option>
                 ))}
               </select>
             </Field>
             <Field label={`${t.askingPrice} *`} hint={t.askingPriceHint} full>
-              <input required name="askingPrice" type="text" placeholder="€ / $ / £" className="form-input-dark" value={form.askingPrice || ""} onChange={set("askingPrice")} />
+              <input required name="askingPrice" type="text" placeholder="€ / $ / £" className="form-input" value={form.askingPrice || ""} onChange={set("askingPrice")} />
             </Field>
             <Field label={t.bedrooms}>
-              <input name="bedrooms" type="text" inputMode="numeric" className="form-input-dark" value={form.bedrooms || ""} onChange={set("bedrooms")} />
+              <input name="bedrooms" type="text" inputMode="numeric" className="form-input" value={form.bedrooms || ""} onChange={set("bedrooms")} />
             </Field>
             <Field label={t.bathrooms}>
-              <input name="bathrooms" type="text" inputMode="numeric" className="form-input-dark" value={form.bathrooms || ""} onChange={set("bathrooms")} />
+              <input name="bathrooms" type="text" inputMode="numeric" className="form-input" value={form.bathrooms || ""} onChange={set("bathrooms")} />
             </Field>
             <Field label={`${t.builtArea} *`}>
-              <input required name="builtArea" type="text" inputMode="numeric" className="form-input-dark" value={form.builtArea || ""} onChange={set("builtArea")} />
+              <input required name="builtArea" type="text" inputMode="numeric" className="form-input" value={form.builtArea || ""} onChange={set("builtArea")} />
             </Field>
             <Field label={t.plotArea}>
-              <input name="plotArea" type="text" inputMode="numeric" className="form-input-dark" value={form.plotArea || ""} onChange={set("plotArea")} />
+              <input name="plotArea" type="text" inputMode="numeric" className="form-input" value={form.plotArea || ""} onChange={set("plotArea")} />
             </Field>
             <Field label={t.features} full>
-              <input name="features" type="text" className="form-input-dark" value={form.features || ""} onChange={set("features")} />
+              <input name="features" type="text" className="form-input" value={form.features || ""} onChange={set("features")} />
             </Field>
             <Field label={`${t.description} *`} full>
-              <textarea required name="description" rows={5} className="form-input-dark" value={form.description || ""} onChange={set("description")} />
+              <textarea required name="description" rows={5} className="form-input" value={form.description || ""} onChange={set("description")} />
             </Field>
             <PropertyPhotosField
               photos={photos}
               lang={lang}
-              tone="dark"
+              tone="light"
               required
               className="sm:col-span-2"
             />
@@ -611,14 +611,14 @@ export function GlobalDeskListingForm({ lang, start }: { lang: Lang; start?: Lis
               full
             />
             <Field label={t.timeline} full>
-              <input name="timeline" type="text" className="form-input-dark" value={form.timeline || ""} onChange={set("timeline")} />
+              <input name="timeline" type="text" className="form-input" value={form.timeline || ""} onChange={set("timeline")} />
             </Field>
           </div>
           </div>
         )}
 
         {/* Authorization + consent */}
-        <div className="space-y-4 border-t border-white/10 pt-7">
+        <div className="space-y-4 border-t border-line pt-7">
           <label className="flex items-start gap-3">
             <input
               type="checkbox"
@@ -627,7 +627,7 @@ export function GlobalDeskListingForm({ lang, start }: { lang: Lang; start?: Lis
               checked={authorized}
               onChange={(e) => setAuthorized(e.target.checked)}
             />
-            <span className="font-sans text-xs leading-relaxed text-white/55">{isOwner ? t.ownerAuthorization : t.authorization} *</span>
+            <span className="font-sans text-xs leading-relaxed text-navy/75">{isOwner ? t.ownerAuthorization : t.authorization} *</span>
           </label>
           <label className="flex items-start gap-3">
             <input
@@ -637,16 +637,16 @@ export function GlobalDeskListingForm({ lang, start }: { lang: Lang; start?: Lis
               checked={consented}
               onChange={(e) => setConsented(e.target.checked)}
             />
-            <span className="font-sans text-xs leading-relaxed text-white/55">{t.consent} *</span>
+            <span className="font-sans text-xs leading-relaxed text-navy/75">{t.consent} *</span>
           </label>
         </div>
 
-        {status === "error" && err && <p className="font-sans text-sm text-red-400">{err}</p>}
+        {status === "error" && err && <p className="font-sans text-sm text-red-700">{err}</p>}
 
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="group flex w-full items-center justify-center gap-3 bg-gold py-4 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-all hover:opacity-90 disabled:opacity-60"
+          className="group flex w-full items-center justify-center gap-3 bg-navy py-4 font-sans text-base font-bold text-white transition-all hover:opacity-90 disabled:opacity-60"
         >
           {status === "submitting" ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
           {status === "submitting" ? t.submitting : t.submit}
@@ -663,9 +663,9 @@ function Field({
   // programmatic label (implicit association) without needing per-field ids.
   return (
     <label className={`flex flex-col gap-1.5 ${full ? "sm:col-span-2" : ""}`}>
-      <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">{label}</span>
+      <span className="font-mono text-xs uppercase tracking-[0.12em] text-navy/75">{label}</span>
       {children}
-      {hint && <p className="font-sans text-xs leading-snug text-white/70">{hint}</p>}
+      {hint && <p className="font-sans text-xs leading-snug text-navy/75">{hint}</p>}
     </label>
   );
 }
@@ -679,7 +679,7 @@ function YesNo({
 }) {
   return (
     <Field label={label}>
-      <select name={name} className="form-input-dark w-full" value={value} onChange={onChange}>
+      <select name={name} className="form-input w-full" value={value} onChange={onChange}>
         <option value="">{t.select}</option>
         <option value="yes">{t.yes}</option>
         <option value="no">{t.no}</option>
@@ -702,13 +702,13 @@ function FileField({
         <button
           type="button"
           onClick={() => ref.current?.click()}
-          className="inline-flex items-center gap-2 border border-white/20 px-5 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-gold/60 hover:text-white"
+          className="inline-flex items-center gap-2 border border-navy/25 px-5 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy/75 transition-colors hover:border-gold/60 hover:text-navy"
         >
           <Upload size={13} />
           {chooseLabel}
         </button>
         {files.length > 0 && (
-          <span className="font-mono text-xs uppercase tracking-[0.14em] text-gold">
+          <span className="font-mono text-xs uppercase tracking-[0.14em] text-gold-ink">
             {countLabel(files.length)}
           </span>
         )}

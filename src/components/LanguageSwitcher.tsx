@@ -37,11 +37,14 @@ const EN_TO_ES: Record<string, string> = {
   "/sell-weston": "/es/vender-weston",
 };
 
-export function LanguageSwitcher({ onLight = false }: { onLight?: boolean }) {
+/** `spanish` marks the language on screen when the address alone does not, as on /global-desk?lang=es. */
+export function LanguageSwitcher({ onLight = false, spanish }: { onLight?: boolean; spanish?: boolean }) {
   const path =
     typeof window !== "undefined" ? window.location.pathname : "/";
 
   const isEs = path.startsWith("/es");
+
+  const showsSpanish = spanish ?? isEs;
 
   const enHref = isEs
     ? (ES_TO_EN[path] ?? "/")
@@ -63,8 +66,8 @@ export function LanguageSwitcher({ onLight = false }: { onLight?: boolean }) {
     <div className="flex items-center gap-1" aria-label="Language selector">
       <a
         href={enHref}
-        aria-current={!isEs ? "page" : undefined}
-        className={`${baseClass} ${!isEs ? activeClass : inactiveClass}`}
+        aria-current={!showsSpanish ? "page" : undefined}
+        className={`${baseClass} ${!showsSpanish ? activeClass : inactiveClass}`}
       >
         EN<span className="sr-only"> — Switch to English</span>
       </a>
@@ -73,8 +76,8 @@ export function LanguageSwitcher({ onLight = false }: { onLight?: boolean }) {
       </span>
       <a
         href={esHref}
-        aria-current={isEs ? "page" : undefined}
-        className={`${baseClass} ${isEs ? activeClass : inactiveClass}`}
+        aria-current={showsSpanish ? "page" : undefined}
+        className={`${baseClass} ${showsSpanish ? activeClass : inactiveClass}`}
       >
         ES<span className="sr-only" lang="es"> — Cambiar a Español</span>
       </a>

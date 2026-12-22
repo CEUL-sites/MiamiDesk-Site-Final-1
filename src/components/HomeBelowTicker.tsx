@@ -9,7 +9,7 @@ import "./homepage-seller-hero.css";
 import "./home-hero.css";
 
 /** "9 of 10": why the sale plan starts with buyers' agents. */
-export function HomeWhyAgents({ lang = "en" }: { lang?: HomeLang }) {
+export function HomeWhyAgents({ lang = "en", plan }: { lang?: HomeLang; plan?: string }) {
   const { why } = HOME_COPY[lang];
   return (
     <section className="hh-why" aria-labelledby="home-why-agents">
@@ -22,7 +22,7 @@ export function HomeWhyAgents({ lang = "en" }: { lang?: HomeLang }) {
           <p className="hh-figure">{why.figure}</p>
           <h2 id="home-why-agents">{why.title}</h2>
           <p>{why.body}</p>
-          <p>{why.plan}</p>
+          <p>{plan ?? why.plan}</p>
           <p className="hh-source">{why.source}</p>
         </div>
       </div>
