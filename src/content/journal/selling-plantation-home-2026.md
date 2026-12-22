@@ -47,7 +47,7 @@ All three segments are typically buyer-agent represented, which means the listin
 
 > A Plantation home that enters at a credible price — supported by current MLS comparables at the neighborhood level — generates interest from buyers who are actively evaluating the market. One that enters above comparable sales accumulates days on market, and that accumulation is visible to every agent working the area.
 
-A later price reduction in an established neighborhood market often reads as a signal about condition or hidden issues — not simply a pricing adjustment. The clearing price typically settles below where a correctly priced listing would have.
+A later price reduction in an established neighborhood market often reads as a signal about condition or hidden issues — not simply a pricing adjustment. The clearing price typically settles below where a correctly priced listing would have. For a current example of how buyers read that history, see our [Westport lakefront listing measured against twelve recent 33324 sales](/journal/available-now-plantation-westport-lakefront-home-2026).
 
 ## Distribution for a Plantation seller
 
