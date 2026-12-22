@@ -1,5 +1,5 @@
 import { useLocation } from "react-router-dom";
-import { ASSOCIATION_STATS, CONTACT, GOOGLE_PLACE_ID, isSpainMarketRoute } from "../../constants";
+import { ASSOCIATION_STATS, CONTACT, GOOGLE_PLACE_ID, isGlobalDeskRoute, isSpainMarketRoute } from "../../constants";
 import { JsonLd } from "./JsonLd";
 
 type JsonLdSchema = Record<string, unknown> & {
@@ -268,7 +268,7 @@ function schemaIdSlug(schema: JsonLdSchema): string {
 export function SchemaOrg() {
   const { pathname } = useLocation();
   const normPath = pathname.replace(/\/+$/, "") || "/";
-  const allowSpain = normPath === "/global-desk" || isSpainMarketRoute(normPath);
+  const allowSpain = isSpainMarketRoute(normPath);
 
   const routeServices: JsonLdSchema[] = [];
   if (
@@ -280,7 +280,7 @@ export function SchemaOrg() {
   ) {
     routeServices.push(sellerServiceSchema);
   }
-  if (allowSpain) {
+  if (allowSpain || isGlobalDeskRoute(normPath)) {
     routeServices.push(globalDeskServiceSchema);
   }
   if (normPath === "/agents" || normPath === "/es/agentes") {

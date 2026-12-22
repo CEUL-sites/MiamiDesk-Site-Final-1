@@ -63,18 +63,13 @@ const normalizePath = (path: string): string => path.replace(/\/+$/, "") || "/";
 export const isSpainMarketRoute = (path: string): boolean => {
   const p = normalizePath(path);
   return (
-    p === "/es/spain-desk" ||
     p === "/es/venta-de-fincas-rusticas" ||
     [
       "/madrid",
       "/spain-desk",
-      // NOTE: /global-desk is deliberately absent. The desk sells Miami
-      // exposure through a Florida brokerage to owners in any market, so its
-      // page chrome answers on the US line. The Spain line is not gone from
-      // that page — the Spain section still offers +34 in-page, which is the
-      // right number for a Spanish-speaking owner and the wrong one for a
-      // developer in São Paulo or Dubai. Path-based routing cannot read the
-      // page's EN/ES toggle, so the section-level link is what carries it.
+      // NOTE: the Global Desk pages (/global-desk and /es/spain-desk) are
+      // deliberately absent. They show one number, the US line, in both
+      // languages (Carlos, December 22, 2026). See isGlobalDeskRoute.
       "/spain-mls-listing",
       "/gilmar-spain",
       "/vender-marbella",
@@ -86,6 +81,10 @@ export const isSpainMarketRoute = (path: string): boolean => {
     ].includes(p)
   );
 };
+
+// The Global Desk page in English and Spanish.
+export const isGlobalDeskRoute = (path: string): boolean =>
+  ["/global-desk", "/es/spain-desk"].includes(normalizePath(path));
 
 // Routes rendered in Spanish — controls the language of sticky-CTA labels.
 export const isSpanishLangRoute = (path: string): boolean => {

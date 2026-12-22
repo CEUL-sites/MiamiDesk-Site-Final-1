@@ -178,7 +178,7 @@ const COPY = {
 
 export function Footer() {
   const { pathname } = useLocation();
-  const showSpainContact = pathname.replace(/\/+$/, "") === "/global-desk" || isSpainMarketRoute(pathname);
+  const showSpainContact = isSpainMarketRoute(pathname);
   // Language follows the rendered page (isSpanishLangRoute), not the Spain
   // market routing (isSpainMarketRoute), which only decides the phone line.
   const es = isSpanishLangRoute(pathname);
