@@ -1,7 +1,7 @@
 import { MessageSquare } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { CONTACT, isSpainMarketRoute, isSpanishLangRoute } from "../constants";
+import { CONTACT, isGlobalDeskRoute, isSpainMarketRoute, isSpanishLangRoute } from "../constants";
 import { trackContact, trackMicroConversion } from "../lib/analytics";
 
 // Section 15 — floating WhatsApp CTA, language/route-aware.
@@ -14,7 +14,9 @@ export function WhatsAppFloat() {
   const spanish = isSpainMarketRoute(pathname);
   // Spanish-language Miami pages stay on the US line (+1), with a Spanish prefill.
   const spanishLang = isSpanishLangRoute(pathname);
-  const href = spanish ? CONTACT.whatsappSpain : spanishLang ? CONTACT.whatsappUSEs : CONTACT.whatsappUS;
+  // Global Desk visitors are agencies and developers, so the message says so, as on phones.
+  const desk = isGlobalDeskRoute(pathname);
+  const href = desk ? (spanishLang ? CONTACT.whatsappBrokerUSEs : CONTACT.whatsappBroker) : spanish ? CONTACT.whatsappSpain : spanishLang ? CONTACT.whatsappUSEs : CONTACT.whatsappUS;
   const label = spanish ? "WhatsApp España" : spanishLang ? "WhatsApp a Carlos" : "WhatsApp Carlos";
 
   // Every page opens with a hero that carries its own WhatsApp/contact path,

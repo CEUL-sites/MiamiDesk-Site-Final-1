@@ -3,6 +3,7 @@ import "./home-hero.css";
 import "./service-pages.css";
 import type { ReactNode } from "react";
 import { CONTACT } from "../constants";
+import figures from "../data/figures.json";
 import { pushEvent, trackContact } from "../lib/analytics";
 import { COOPERATION_REGISTER_PATH } from "./CooperationRoutes";
 import { HOME_COPY, type HomeLang } from "./homeHeroCopy";
@@ -12,15 +13,15 @@ import { PropertyJourney } from "./PropertyJourney";
 const COPY = {
   en: {
     hero: {
-      title: "Reach Miami agents.", second: "Keep your mandate.",
-      summary: "Carlos presents eligible international properties to South Florida agents who represent buyers. Your agency keeps the client, the negotiation and the closing.",
+      title: "Reach South Florida’s agents.", second: <>And their <span className="sv-keep">high-net-worth</span> buyers.</>,
+      summary: `Eligible properties can get the exposure South Florida owners count on: the Miami MLS, where agents in an association of more than ${figures.members.value} members find, share and record sales. More agents can bring more buyers to compete for yours.`,
       campaign: "Request a campaign review", review: "Get a free private review",
       buyer: "Florida agent with a buyer?", buyerLink: "Send a buyer brief",
       photo: "Carlos Uzcategui on a balcony over the Miami waterfront, with PortMiami behind him", caption: "Carlos Uzcategui, Miami waterfront",
     },
     work: {
       title: "You run the sale. Carlos works Miami.",
-      lead: "Five steps from your property to a buyer inquiry, agreed in writing and handled property by property.",
+      lead: "Your agency keeps the mandate and the client. Five steps, agreed in writing, take your property to a buyer inquiry.",
       label: "How Miami Global Desk works",
       steps: [
         { title: "You send the property", body: "Location, price, documents and your written authority to offer it." },
@@ -33,15 +34,15 @@ const COPY = {
   },
   es: {
     hero: {
-      title: "Llegue a los agentes de Miami.", second: "Conserve su encargo.",
-      summary: "Carlos presenta inmuebles internacionales que cumplen los requisitos a agentes del sur de Florida que representan a compradores. Su agencia conserva el cliente, la negociación y el cierre.",
+      title: "Llegue a los agentes del sur de Florida.", second: "Y a sus compradores de alto patrimonio.",
+      summary: `Si cumple los requisitos, su inmueble puede entrar donde venden los propietarios del sur de Florida: el MLS de Miami, donde agentes de una asociación de más de ${figures.members.value.replace(",", ".")} miembros buscan, comparten y registran ventas. Más agentes pueden traer más compradores que compitan por él.`,
       campaign: "Solicitar revisión de campaña", review: "Revisión privada gratuita",
       buyer: "¿Es agente en Florida y tiene un comprador?", buyerLink: "Envíe su búsqueda",
       photo: "Carlos Uzcategui en un balcón frente al mar en Miami, con PortMiami al fondo", caption: "Carlos Uzcategui, Miami",
     },
     work: {
       title: "Usted dirige la venta. Carlos trabaja Miami.",
-      lead: "Cinco pasos desde su inmueble hasta la consulta de un comprador, acordados por escrito e inmueble por inmueble.",
+      lead: "Su agencia conserva el encargo y el cliente. Cinco pasos, acordados por escrito, llevan su inmueble hasta la consulta de un comprador.",
       label: "Cómo funciona Miami Global Desk",
       steps: [
         { title: "Usted envía el inmueble", body: "Ubicación, precio, documentos y su autorización escrita para ofrecerlo." },

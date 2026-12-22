@@ -9,16 +9,20 @@ import { HeroSellerForm } from '../src/components/HeroSellerForm';
 import { MarketPulse } from '../src/components/MarketPulse';
 import { Distribution } from '../src/components/Distribution';
 import { MarketingReel3D } from '../src/components/MarketingReel3D';
+import { WhatsAppFloat } from '../src/components/WhatsAppFloat';
 import { isSpainMarketRoute } from '../src/constants';
 
-test('Florida footer excludes Spain contact while Spain desk retains it', () => {
- for (const route of ['/', '/sell-weston', '/es/vender-doral']) {
+test('Florida and Global Desk pages show only the US line; Spain listing pages keep the Spain line', () => {
+ for (const route of ['/', '/sell-weston', '/es/vender-doral', '/global-desk', '/es/spain-desk']) {
   const html = renderToStaticMarkup(<MemoryRouter initialEntries={[route]}><Footer /></MemoryRouter>);
   assert(!html.includes('34646853078'), route);
   assert(html.includes('SL705771') && html.includes('Equal Housing Opportunity'));
  }
- const html = renderToStaticMarkup(<MemoryRouter initialEntries={['/global-desk']}><Footer /></MemoryRouter>);
+ const html = renderToStaticMarkup(<MemoryRouter initialEntries={['/spain-mls-listing']}><Footer /></MemoryRouter>);
  assert(html.includes('34646853078'));
+ for (const route of ['/global-desk', '/es/spain-desk']) {
+  assert.match(renderToStaticMarkup(<MemoryRouter initialEntries={[route]}><WhatsAppFloat /></MemoryRouter>), /wa\.me\/19548656622/);
+ }
  assert(!isSpainMarketRoute('/es/vender-brickell'));
 });
 

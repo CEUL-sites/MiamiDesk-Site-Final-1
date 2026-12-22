@@ -18,14 +18,14 @@ const COPY = {
     ],
     rowsLabel: "How a listing travels",
     rows: [
-      { title: "Miami MLS", body: "Where South Florida buyer agents search eligible listings." },
+      { title: "Miami MLS", body: "The system where South Florida agents find, share and record sales. Eligible listings enter here." },
       { title: "Shared MLS access", body: "Partner MLSs in California, Georgia, Michigan, Colorado and Mexico." },
       { title: "Websites and apps", body: "Realtor.com®, Homes.com, Juwai and others. Through ListHub, the brokerage chooses where listings appear." },
       { title: "New development", body: "NEO, the association’s showcase for pre-construction and projects under construction." },
       { title: "Referrals from abroad", body: "The Referral Network and Global Property Exchange connect members with partner organizations in other countries." },
     ],
     note: "Placement depends on the property, MLS rules and each site. Not every property appears everywhere, and participating sites change. Wider exposure does not guarantee a buyer, a price or a date.",
-    source: "Sources: Miami and South Florida REALTORS®, “Link to the World” (2025),", exposure: "Global Exposure", and: "and", partners: "Global Partners", tail: "pages, December 2026; Realtors Property Resource (RPR).",
+    source: "Sources: Miami and South Florida REALTORS®, membership (May 2026), “Link to the World” (2025),", exposure: "Global Exposure", and: "and", partners: "Global Partners", tail: "pages, December 2026; Realtors Property Resource (RPR).",
   },
   es: {
     title: "Más agentes ven la propiedad.",
@@ -39,14 +39,14 @@ const COPY = {
     ],
     rowsLabel: "Cómo se difunde una propiedad",
     rows: [
-      { title: "MLS de Miami", body: "Donde los agentes de compradores del sur de Florida buscan propiedades que cumplen los requisitos." },
+      { title: "MLS de Miami", body: "El sistema donde los agentes del sur de Florida buscan, comparten y registran ventas. Las propiedades que cumplen los requisitos entran aquí." },
       { title: "Acceso compartido entre MLS", body: "MLS asociados en California, Georgia, Michigan, Colorado y México." },
       { title: "Sitios web y aplicaciones", body: "Realtor.com®, Homes.com, Juwai y otros. Con ListHub, la firma elige dónde aparecen sus propiedades." },
       { title: "Obra nueva", body: "NEO, el escaparate de la asociación para proyectos en preventa y en construcción." },
       { title: "Referidos desde el extranjero", body: "La red de referidos y Global Property Exchange conectan a los miembros con organizaciones asociadas de otros países." },
     ],
     note: "La publicación depende de la propiedad, de las reglas del MLS y de cada sitio. No todas las propiedades aparecen en todos los sitios, y los participantes cambian. Una mayor difusión no garantiza un comprador, un precio ni una fecha.",
-    source: "Fuentes: Miami and South Florida REALTORS®, “Link to the World” (2025), páginas", exposure: "Global Exposure", and: "y", partners: "Global Partners", tail: ", diciembre de 2026; Realtors Property Resource (RPR).",
+    source: "Fuentes: Miami and South Florida REALTORS®, número de miembros (mayo de 2026), “Link to the World” (2025), páginas", exposure: "Global Exposure", and: "y", partners: "Global Partners", tail: ", diciembre de 2026; Realtors Property Resource (RPR).",
   },
 };
 
