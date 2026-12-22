@@ -64,8 +64,8 @@ export function GlobalDeskVideo({ lang, onSubmitProperty }: { lang: "en" | "es";
             </p>
             <p className="mt-2">
               {lang === "es"
-                ? "El mapa muestra los cinco condados de la asociación: Miami-Dade, Broward, Palm Beach, Martin y St. Lucie. Los aproximadamente 94.000 miembros no representan el alcance de una ficha."
-                : "The map shows the association's five counties: Miami-Dade, Broward, Palm Beach, Martin and St. Lucie. The approximately 94,000 members do not represent the reach of a listing."}{" "}
+                ? "El mapa muestra los cinco condados de la asociación: Miami-Dade, Broward, Palm Beach, Martin y St. Lucie. El total de miembros de la asociación no representa el alcance de una ficha."
+                : "The map shows the association's five counties: Miami-Dade, Broward, Palm Beach, Martin and St. Lucie. The association's total membership does not represent the reach of a listing."}{" "}
               <a className="underline" href="https://www.miamirealtors.com/2026/07/23/worlds-largest-local-realtor-association-solidifies-southeast-florida-marketplace-with-martin-county-realtors-merger/">{lang === "es" ? "Fuente oficial" : "Official source"}</a>.
             </p>
             <p className="mt-2">

@@ -32,8 +32,8 @@ for (const anchor of ["listing-request", "agency-cooperation", "enviar-listing",
 // July 23 Martin County merger supersedes the May membership total.
 // Membership must remain explicitly separate from listing reach in both locales.
 for (const signal of [
-  "94,000 members do not represent the reach of a listing",
-  "94.000 miembros no representan el alcance de una ficha",
+  "total membership does not represent the reach of a listing",
+  "total de miembros de la asociación no representa el alcance de una ficha",
   "https://www.miamirealtors.com/2026/07/23/worlds-largest-local-realtor-association-solidifies-southeast-florida-marketplace-with-martin-county-realtors-merger/",
   "world’s largest local REALTOR® association per its April 2026 merger announcement",
 ]) {
