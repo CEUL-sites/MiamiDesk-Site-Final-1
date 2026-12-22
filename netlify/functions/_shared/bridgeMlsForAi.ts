@@ -117,6 +117,20 @@ const statusesForIntent = (intent: AiDeskIntent) => {
 };
 
 export const getBridgeMlsContextForAi = async (intent: AiDeskIntent): Promise<AiMlsContext> => {
+  // Sellers are never shown other owners' active or pending listing prices
+  // (the prompt rule alone did not hold when the context carried them). The
+  // desk answers sellers from the published, sourced city figures instead.
+  if (intent.mlsNeed === "seller_context") {
+    return {
+      used: false,
+      available: false,
+      contextType: intent.mlsNeed,
+      city: intent.city,
+      records: [],
+      summary: "Seller conversation: no listing lookup. Use the sourced city figures in the website knowledge and offer the Private Seller Strategy Review.",
+      disclaimer: DISCLAIMER,
+    };
+  }
   if (intent.mlsNeed === "none" || !intent.city) {
     return { used: false, available: false, contextType: intent.mlsNeed, city: intent.city, records: [], summary: "No MLS lookup needed yet.", disclaimer: DISCLAIMER };
   }
