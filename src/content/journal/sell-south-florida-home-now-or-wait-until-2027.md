@@ -58,7 +58,7 @@ Three structural forces make late November through January distinct from prior c
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed since 2001 (License SL705771), Carlos Uzcategui brings 25 years of South Florida transaction leadership across average-priced homes, condominiums, and estates in [Weston](/sell-weston), [Coral Gables](/sell-coral-gables), [Fort Lauderdale](/sell-fort-lauderdale), [Brickell](/sell-brickell), and [Aventura](/sell-aventura). As a Certified Luxury Home Marketing Specialist (CLHMS) and Certified Seller Representative, Carlos advises domestic owners, family offices, and international principals bilingually in English and Spanish, including bilateral Spain-Miami listings positioned on the Miami MLS for U.S. buyer exposure, subject to eligibility, brokerage approval, and applicable rules.
+Licensed since 2001 (License SL705771), Carlos Uzcategui brings 25 years of South Florida transaction leadership across average-priced homes, condominiums, and estates in [Weston](/sell-weston), [Coral Gables](/sell-coral-gables), [Fort Lauderdale](/sell-fort-lauderdale), [Brickell](/sell-brickell), and [Aventura](/sell-aventura). As a Certified Luxury Home Marketing Specialist (CLHMS) and Seller Representative Specialist (SRS), Carlos advises domestic owners, family offices, and international principals bilingually in English and Spanish, including bilateral Spain-Miami listings positioned on the Miami MLS for U.S. buyer exposure, subject to eligibility, brokerage approval, and applicable rules.
 
 ### 2. The Structural Distribution Advantage
 

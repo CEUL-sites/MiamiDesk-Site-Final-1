@@ -99,7 +99,7 @@ An as is sale is still a market sale, and price is set by how many qualified buy
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Seller Representative Specialist (SRS).
 
 Our team works in English and Spanish. Before an owner chooses between the as is and standard contracts, we review the property's condition, the documents a buyer will ask for and the disclosure forms, so the price and the paperwork tell the same story. When a question is legal rather than commercial, we say so and refer it to the owner's Florida real estate attorney.
 

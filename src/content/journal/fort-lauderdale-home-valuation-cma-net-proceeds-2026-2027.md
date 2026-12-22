@@ -65,7 +65,7 @@ Unlike most Florida counties outside Miami-Dade, Broward custom assigns owner's 
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation as a Sales Associate with United Realty Group. Holding CLHMS and Certified Seller Representative credentials, Carlos advises Fort Lauderdale owners bilingually in English and Spanish with verified CMA pricing and net-proceeds modeling.
+Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation as a Sales Associate with United Realty Group. Holding CLHMS and Seller Representative Specialist (SRS) credentials, Carlos advises Fort Lauderdale owners bilingually in English and Spanish with verified CMA pricing and net-proceeds modeling.
 
 ### 2. The Structural Distribution Advantage
 

@@ -74,7 +74,7 @@ If your building satisfies Full Review, assemble the completed SIRS, Milestone I
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida residential and condominium representation across [Brickell](/sell-brickell), [Aventura](/sell-aventura), [Fort Lauderdale](/sell-fort-lauderdale), [Coral Gables](/sell-coral-gables), [Weston](/sell-weston), [Hallandale Beach](/sell-hallandale-beach), and [Pompano Beach](/sell-pompano-beach). As a Certified Luxury Home Marketing Specialist (CLHMS) and Certified Seller Representative, Carlos advises domestic owners, relocating buyers, family offices, and international principals bilingually in English and Spanish.
+Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida residential and condominium representation across [Brickell](/sell-brickell), [Aventura](/sell-aventura), [Fort Lauderdale](/sell-fort-lauderdale), [Coral Gables](/sell-coral-gables), [Weston](/sell-weston), [Hallandale Beach](/sell-hallandale-beach), and [Pompano Beach](/sell-pompano-beach). As a Certified Luxury Home Marketing Specialist (CLHMS) and Seller Representative Specialist (SRS), Carlos advises domestic owners, relocating buyers, family offices, and international principals bilingually in English and Spanish.
 
 ### 2. The Structural Distribution Advantage
 

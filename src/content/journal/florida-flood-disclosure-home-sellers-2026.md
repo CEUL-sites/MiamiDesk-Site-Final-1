@@ -72,7 +72,7 @@ For tenant-occupied sales, cooperating buyer agents who review the lease file co
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida residential and luxury representation as a Sales Associate with United Realty Group. Holding CLHMS and Certified Seller Representative credentials, Carlos advises homeowners bilingually in English and Spanish with complete pre-listing disclosure and net-proceeds preparation.
+Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida residential and luxury representation as a Sales Associate with United Realty Group. Holding CLHMS and Seller Representative Specialist (SRS) credentials, Carlos advises homeowners bilingually in English and Spanish with complete pre-listing disclosure and net-proceeds preparation.
 
 ### 2. The Structural Distribution Advantage
 

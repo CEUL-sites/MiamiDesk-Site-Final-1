@@ -29,7 +29,7 @@ Keep association scale, MLS availability, consumer syndication and targeted outr
 
 ## Public footer
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
 ## Publication check
 

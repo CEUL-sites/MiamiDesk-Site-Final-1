@@ -92,7 +92,7 @@ In a segment with thousands of active listings, the buyer usually arrives throug
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Seller Representative Specialist (SRS).
 
 Our team works in English and Spanish, including with owners who live abroad part or all of the year. For a luxury condo, we price against the building and its direct competition, gather the association records before listing, and manage showings so the owner does not need to be in Miami. Owners can also start with our [Brickell](/sell-brickell), [Downtown Miami](/sell-downtown-miami) or [Aventura](/sell-aventura) seller pages, or read our [Miami Beach condo guide](/journal/selling-miami-beach-condo-2026) and [Sunny Isles Beach condo guide](/journal/selling-sunny-isles-beach-condo-2026).
 

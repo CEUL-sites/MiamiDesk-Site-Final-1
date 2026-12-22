@@ -71,7 +71,7 @@ Constant-quality FHFA repeat-sales indices (never to be conflated with monthly M
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed since 2001 (Florida License **SL705771**), Carlos Uzcategui brings 25 years of South Florida representation across Miami-Dade, Broward, and Palm Beach. As a Certified Luxury Home Marketing Specialist (CLHMS) and Certified Seller Representative, Carlos advises homeowners and estates bilingually in English and Spanish.
+Licensed since 2001 (Florida License **SL705771**), Carlos Uzcategui brings 25 years of South Florida representation across Miami-Dade, Broward, and Palm Beach. As a Certified Luxury Home Marketing Specialist (CLHMS) and Seller Representative Specialist (SRS), Carlos advises homeowners and estates bilingually in English and Spanish.
 
 ### 2. The Structural Distribution Advantage
 

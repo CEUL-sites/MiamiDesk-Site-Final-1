@@ -91,7 +91,7 @@ A vacant home has one advantage over an occupied one: it can be shown on any day
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Seller Representative Specialist (SRS).
 
 Our team works in English and Spanish, including with owners who have already moved abroad. For a vacant listing, we coordinate access, showings and presentation so the owner does not need to be in Florida, and we refer insurance, tax and legal questions to the right licensed professional. Owners in Weston can also start with our [Weston seller page](/sell-weston) or our [Weston market guide](/journal/selling-weston-florida-2026).
 

@@ -103,7 +103,7 @@ Features describe a property. Distribution determines its price. Listing on the 
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions through several full market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative. Our team is based in Weston and works in English and Spanish.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions through several full market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Seller Representative Specialist (SRS). Our team is based in Weston and works in English and Spanish.
 
 For a Broward single-family sale, our team builds the list price from current closed sales in the subdivision, prepares the inspection and insurance documents before the first showing, and agrees the review point with the owner before launch. We do not give legal or tax advice, and we say so when a question belongs with an attorney or accountant.
 

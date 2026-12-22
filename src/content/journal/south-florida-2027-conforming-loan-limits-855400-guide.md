@@ -66,7 +66,7 @@ Review county benchmarks on our [dated South Florida market data](/market-data) 
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across single-family homes, warrantable and luxury condominiums, and 2–4 unit residential properties in [Weston](/sell-weston), [Coral Gables](/sell-coral-gables), [Doral](/sell-doral), [Fort Lauderdale](/sell-fort-lauderdale), [Brickell](/sell-brickell), [Aventura](/sell-aventura), and Palm Beach corridors. As a Certified Luxury Home Marketing Specialist (CLHMS) and Certified Seller Representative, Carlos advises domestic owners and international principals bilingually in English and Spanish.
+Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across single-family homes, warrantable and luxury condominiums, and 2–4 unit residential properties in [Weston](/sell-weston), [Coral Gables](/sell-coral-gables), [Doral](/sell-doral), [Fort Lauderdale](/sell-fort-lauderdale), [Brickell](/sell-brickell), [Aventura](/sell-aventura), and Palm Beach corridors. As a Certified Luxury Home Marketing Specialist (CLHMS) and Seller Representative Specialist (SRS), Carlos advises domestic owners and international principals bilingually in English and Spanish.
 
 ### 2. The Structural Distribution Advantage
 

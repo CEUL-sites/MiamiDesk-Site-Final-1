@@ -78,7 +78,7 @@ A resolved permit record lets the listing compete on the property, not on its pa
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Seller Representative Specialist (SRS).
 
 Our team works in English and Spanish. Before a property is listed, we check the permit history against what is actually built, so the owner decides how to handle any open item while there is still time to close it. Technical and legal questions go to the right professional: the building department, a licensed contractor or engineer, or the owner's Florida real estate attorney.
 

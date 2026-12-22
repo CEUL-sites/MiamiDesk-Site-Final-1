@@ -75,7 +75,7 @@ Explore verified historical datasets on our [South Florida market data](/market-
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed in Florida since 2001 (License SL705771), Carlos Uzcategui brings 25 years of Broward, Miami-Dade, and Palm Beach representation. Operating from United Realty Group's Broward offices in Plantation and Weston, Carlos advises homeowners bilingually in English and Spanish as a Certified Luxury Home Marketing Specialist (CLHMS) and Certified Seller Representative.
+Licensed in Florida since 2001 (License SL705771), Carlos Uzcategui brings 25 years of Broward, Miami-Dade, and Palm Beach representation. Operating from United Realty Group's Broward offices in Plantation and Weston, Carlos advises homeowners bilingually in English and Spanish as a Certified Luxury Home Marketing Specialist (CLHMS) and Seller Representative Specialist (SRS).
 
 ### 2. The Structural Distribution Advantage
 

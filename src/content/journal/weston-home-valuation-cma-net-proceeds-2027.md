@@ -93,7 +93,7 @@ County property appraisers state that **Amendment 3**, approved by voters on Nov
 
 ## Why Carlos Uzcategui
 
-**Carlos Uzcategui** has been licensed in Florida since 2001 (Sales Associate, License **SL705771**) and brings 25 years of South Florida experience to pricing and negotiation. He holds the CLHMS and Certified Seller Representative designations, works with **United Realty Group** (**3,500+** agents across **19 Florida office locations**), and advises owners in English and Spanish.
+**Carlos Uzcategui** has been licensed in Florida since 2001 (Sales Associate, License **SL705771**) and brings 25 years of South Florida experience to pricing and negotiation. He holds the CLHMS and Seller Representative Specialist (SRS) designations, works with **United Realty Group** (**3,500+** agents across **19 Florida office locations**), and advises owners in English and Spanish.
 
 An eligible Weston listing enters the Miami and South Florida REALTORS® MLS, the system its **93,000 members** work from daily. It is also syndicated to **260+** U.S. MLSs through RPR, reaches **437+** international association agreements and **11** MLS data exchanges, and appears on **200+** global portals in **19 languages**. Distribution does not guarantee a sale price, inquiries or timing. It puts a documented price and complete disclosures in front of the buyer agents already working Weston.
 
