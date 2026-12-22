@@ -34,7 +34,7 @@ npm run verify:global-desk          # GlobalDeskPage language-toggle contract
 npm run verify:visitor-tracking     # index.html pixel guards + privacy page disclosure
 npm run verify:lead-score           # lead triage model + both notifier paths
 npm run verify:lead-backup          # backup path is independent of the Netlify Forms POST
-npm run verify:public-briefs        # wording of the two PDFs built from scripts/public-briefs/
+npm run verify:public-briefs        # wording of the two PDFs built from scripts/public-briefs/, and the net sheet licence line
 npm run render:briefs               # rebuild those two PDFs into public/ (needs Chrome); never edit the PDFs by hand
 ```
 
