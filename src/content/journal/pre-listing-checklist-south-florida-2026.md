@@ -90,7 +90,7 @@ Book a Private Seller Strategy Review. You receive a written valuation built on 
 
 [Book a Private Seller Strategy Review](/home-value)
 
-Prefer a direct conversation? WhatsApp +1 954-865-6622 (United States), WhatsApp +34 646 85 30 78 (Spain), or email contact@carlosre.com. Related guides: [open and expired permits](/journal/florida-open-expired-permits-home-sellers-2026), [as-is contracts and disclosure](/journal/florida-as-is-contract-seller-disclosure-2026), [roof and wind mitigation](/journal/insurability-roof-wind-mitigation-south-florida-sale-2026), and the [South Florida seller page](/sell).
+Prefer a direct conversation? WhatsApp +1 954-865-6622 or email contact@carlosre.com. Related guides: [open and expired permits](/journal/florida-open-expired-permits-home-sellers-2026), [as-is contracts and disclosure](/journal/florida-as-is-contract-seller-disclosure-2026), [roof and wind mitigation](/journal/insurability-roof-wind-mitigation-south-florida-sale-2026), and the [South Florida seller page](/sell).
 
 ## Source and Compliance Notes
 
