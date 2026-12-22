@@ -120,7 +120,7 @@ export const LEAD_MAGNETS = {
   buyerBrief: {
     url: "/miami-buyer-brief-q3-2026.pdf",
     title: "Miami Buyer Brief Q3 2026",
-    description: "Neighbourhood profiles, foreign-national financing, FIRPTA, and the typical closing timeline — for buyers relocating from Latin America and Spain into South Florida.",
+    description: "Eight South Florida markets with sourced prices, questions for your lender, the FIRPTA withholding rule, and the steps from accepted offer to recorded deed.",
   },
   spainActivation: {
     url: "/spain-mls-activation-methodology-brief.pdf",

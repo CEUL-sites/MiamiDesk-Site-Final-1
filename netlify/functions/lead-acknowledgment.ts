@@ -25,7 +25,7 @@ function resolveGuide(guide: string): { title: string; path: string } {
     return { title: "Miami Buyer Brief Q3 2026", path: "/miami-buyer-brief-q3-2026.pdf" };
   }
   if (g.includes("spain") || g.includes("activation")) {
-    return { title: "Activating Spanish Inventory in the Miami MLS", path: "/spain-mls-activation-methodology-brief.pdf" };
+    return { title: "Activating Spanish Inventory Through South Florida", path: "/spain-mls-activation-methodology-brief.pdf" };
   }
   return { title: "South Florida Seller's Net Sheet 2026", path: "/south-florida-sellers-net-sheet-2026.pdf" };
 }
