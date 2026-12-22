@@ -8,7 +8,6 @@ import {
   Film,
   Landmark,
   MapPin,
-  Phone,
   ShieldCheck,
   Volume2,
   VolumeX,
@@ -700,9 +699,7 @@ function countBranches(predicate: (branch: OfficialBranchCard) => boolean): numb
                 return (
                   <a
                     key={branch.id}
-                    href={branch.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={partnerContactHref}
                     hidden={!visible}
                     className="group flex flex-col justify-between overflow-hidden rounded-lg border border-white/12 bg-white/[0.03] transition-all hover:border-gold/60 hover:bg-white/[0.06]"
                   >
@@ -737,12 +734,9 @@ function countBranches(predicate: (branch: OfficialBranchCard) => boolean): numb
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-white/10 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-white/60">
-                      <span className="inline-flex items-center gap-1">
-                        <Phone size={10} className="text-gold" /> {branch.phone}
-                      </span>
+                    <div className="flex items-center justify-end border-t border-white/10 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-white/60">
                       <span className="inline-flex items-center gap-1 text-gold group-hover:text-white">
-                        Branch Page <ArrowUpRight size={11} />
+                        Talk with Carlos <ArrowRight size={11} />
                       </span>
                     </div>
                   </a>
