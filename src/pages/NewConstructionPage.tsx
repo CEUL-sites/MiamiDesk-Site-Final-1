@@ -33,7 +33,7 @@ export default function NewConstructionPage() {
         <Navbar />
 
         {/* ── Positioning hero ─────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-navy-deep py-20 md:py-28 text-center">
+        <section className="relative overflow-hidden bg-navy-deep pt-32 pb-20 md:pt-36 md:pb-28 text-center">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_15%_20%,rgba(11,30,63,0.95),rgba(6,17,31,1))]" />
           <div className="relative mx-auto max-w-4xl px-6">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Pre-Construction · South Florida</p>
