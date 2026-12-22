@@ -54,6 +54,11 @@ assert.match(reach, /Wider exposure does not guarantee a buyer, a price or a dat
 const hero = sections.split("export function GlobalDeskWork")[0];
 const routes = await readFile("src/components/CooperationRoutes.tsx", "utf8");
 const portal = await readFile("src/components/portal/PortalBrowser.tsx", "utf8");
+// The headline may speak of exposure and competing buyers, never of a price or a sure sale. The
+// membership total comes from figures.json and is a floor ("more than"), as later notices are higher.
+assert.match(hero, /more than \$\{figures\.members\.value\} members/);
+assert.match(hero, /más de \$\{figures\.members\.value\.replace/);
+assert.doesNotMatch(hero, /highest price|higher price|top dollar|mejor precio|precio más alto|garantiza/i);
 assert.match(page, /<GlobalDeskHero lang=\{lang\} \/>\s*<CooperationRoutes lang=\{lang\} compact/);
 assert.match(hero, /href=\{COOPERATION_REGISTER_PATH\[lang\]\+"#campaign-review"\}/);
 assert.match(hero, /href=\{COOPERATION_REGISTER_PATH\[lang\]\+"#register"\}/);
