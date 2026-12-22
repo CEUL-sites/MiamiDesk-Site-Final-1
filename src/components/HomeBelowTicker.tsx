@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { formatPrice } from "../lib/format";
 import figures from "../data/figures.json";
-import { HouseBotHero } from "./housebot/HouseBotHero";
+import { AssistantCard } from "./assistant/AssistantCard";
 import { HomeFlagshipFilm } from "./HomeFlagshipFilm";
 import { HOME_COPY, type HomeLang } from "./homeHeroCopy";
 import { deedTax, type DeedCounty } from "./saleNumbersModel";
@@ -87,8 +87,8 @@ export function HomeNetwork() {
             syndication (global portals, languages); MIAMI REALTORS® Global Council (international agreements).
           </p>
           <details>
-            <summary>Ask the Miami Desk AI assistant</summary>
-            <HouseBotHero variant="home" />
+            <summary>Ask Carlos’s AI assistant</summary>
+            <AssistantCard location="home" />
           </details>
         </div>
       </div>

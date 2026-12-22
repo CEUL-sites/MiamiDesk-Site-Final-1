@@ -37,7 +37,7 @@ assert.match(hero, /trackContact\("whatsapp", "hero"\)/, "the hero direct line i
 assert.doesNotMatch(hero, /inputEl\.value\s*=|Tilt3D|HeroPropertyAnimation|autoPlay|seller-hero-stats/);
 assert.match(below, /<HomeFlagshipFilm \/>/);
 assert.match(below, /aria-label="Miami and South Florida REALTORS® network figures"/, "the distribution figures stay visible, not folded away");
-assert.match(below, /<summary>Ask the Miami Desk AI assistant<\/summary>/);
+assert.match(below, /<summary>Ask Carlos’s AI assistant<\/summary>/);
 assert.match(below, /Cooperating agents can discover eligible listings/);
 assert.doesNotMatch(below, /agents work from (?:this MLS )?daily/);
 assert.match(below, /Sources: Miami and South Florida REALTORS®/, "network figures carry a displayed source line");
@@ -68,8 +68,7 @@ assert.match(film, /preload="none"/, "inline film does not preload the video str
 const home = await readFile("src/pages/HomePage.tsx", "utf8");
 assert.ok(home.indexOf("<Hero ") < home.indexOf("<HomeNetwork />"), "address entry appears above the inline film");
 assert.match(film, /kind="captions"/);
-assert.match(film, /<img className="hp-flagship-house" src=\{HOUSEBOT_ASSETS.poster\} alt=""/);
-const heroCss = await readFile("src/components/homepage-seller-hero.css", "utf8");
-assert.match(heroCss, /prefers-reduced-motion: no-preference[\s\S]*animation: hp-flagship-house-greet/);
-assert.match(film, /openMiamiDeskChat\(\)/, "film chat button opens the existing Miami Desk");
+assert.match(film, /<img className="hp-flagship-photo" src=\{ASSISTANT_PHOTO\} alt=""/);
+assert.match(film, /Ask Carlos’s AI assistant/, "the film button says it opens an AI assistant");
+assert.match(film, /openMiamiDeskChat\(\)/, "film chat button opens the assistant");
 console.log("Mobile hero regression checks passed.");

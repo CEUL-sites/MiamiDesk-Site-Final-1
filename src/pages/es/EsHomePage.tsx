@@ -17,7 +17,7 @@ import { CONTACT } from "../../constants";
 import figures from "../../data/figures.json";
 import { Hero } from "../../components/Hero";
 import { HomeSaleNumbers, HomeWhyAgents } from "../../components/HomeBelowTicker";
-import { HouseBotHero } from "../../components/housebot/HouseBotHero";
+import { AssistantCard } from "../../components/assistant/AssistantCard";
 
 const MarketingReel3D = lazy(() => import("../../components/MarketingReel3D").then((m) => ({ default: m.MarketingReel3D })));
 const SellerPathfinder = lazy(() => import("../../components/SellerPathfinder").then((m) => ({ default: m.SellerPathfinder })));
@@ -94,7 +94,7 @@ export default function EsHomePage() {
               <p className="mt-5 max-w-lg text-sm leading-relaxed text-white/70">
                 Fuentes: anuncio de fusión de Miami and South Florida REALTORS® (abril de 2026); intercambio nacional de datos MLS de RPR; Global Council de MIAMI REALTORS®. La distribución depende de la elegibilidad de la propiedad, las normas del MLS y la participación de los socios.
               </p>
-              <HouseBotHero variant="home" lang="es" />
+              <AssistantCard lang="es" location="es_home" />
               <AssociationFilms lang="es" location="es_home_hero" />
             </div>
             <div id="list-here" data-sticky-cta-guard className="scroll-mt-28">
