@@ -36,6 +36,7 @@ export interface HomeCopy {
     figure: string; title: string; body: string; plan: string; source: string;
     credentialsTitle: string; credentials: { name: string; short: string; about: string }[];
     officesTitle: string; offices: string[]; photo: string;
+    standingTitle: string; standing: { value: string; label: string }[]; standingSource: string;
   };
 }
 
@@ -98,7 +99,14 @@ export const HOME_COPY: Record<HomeLang, HomeCopy> = {
         { short: "CLHMS", name: "Certified Luxury Home Marketing Specialist", about: "Marketing luxury homes" },
         { short: "SFR", name: "Short Sales and Foreclosure Resource", about: "Short sales and foreclosures" },
       ],
-      officesTitle: "United Realty Group offices",
+      standingTitle: "The brokerage behind your sale",
+      standing: [
+        { value: figures.urgTransactionRank.value, label: "for most transactions every year from 2016 to 2022, and first in 2019 and 2020" },
+        { value: figures.urgBrowardVolumeRank.value, label: "in Broward County by closed sales volume, August 2017 to July 2018" },
+        { value: figures.urgFounded.value, label: "the year United Realty Group began. It is still family owned" },
+      ],
+      standingSource: "Sources: United Realty Group, “Most Transactions” table on urgfl.com; The Real Deal, September 2018, from MLS data. Rankings describe the brokerage, not Carlos or the result of any sale.",
+      officesTitle: `${figures.urgOfficeNetwork.value} Florida office locations`,
       offices: ["Weston", "Aventura", "Fort Lauderdale", "Boca Raton"],
       photo: "United Realty Group headquarters, Plantation, Florida",
       source: "Source: NAR 2025 Profile of Home Buyers and Sellers. Largest local REALTOR® association per its April 2026 merger announcement. Network reach does not guarantee a price or a sale.",
@@ -157,7 +165,14 @@ export const HOME_COPY: Record<HomeLang, HomeCopy> = {
         { short: "CLHMS", name: "Certified Luxury Home Marketing Specialist", about: "Marketing de propiedades de lujo" },
         { short: "SFR", name: "Short Sales and Foreclosure Resource", about: "Ventas cortas y ejecuciones hipotecarias" },
       ],
-      officesTitle: "Oficinas de United Realty Group",
+      standingTitle: "La firma que respalda su venta",
+      standing: [
+        { value: figures.urgTransactionRank.value, label: "en número de transacciones cada año de 2016 a 2022, y primera en 2019 y 2020" },
+        { value: "2.ª", label: "en el condado de Broward por volumen de ventas cerradas, de agosto de 2017 a julio de 2018" },
+        { value: figures.urgFounded.value, label: "año en que comenzó United Realty Group. Sigue siendo una empresa familiar" },
+      ],
+      standingSource: "Fuentes: United Realty Group, tabla “Most Transactions” en urgfl.com; The Real Deal, septiembre de 2018, con datos del MLS. Las clasificaciones describen a la firma, no a Carlos ni el resultado de una venta.",
+      officesTitle: `${figures.urgOfficeNetwork.value} ubicaciones de oficinas en Florida`,
       offices: ["Weston", "Aventura", "Fort Lauderdale", "Boca Raton"],
       photo: "Sede de United Realty Group, Plantation, Florida",
       source: "Fuente: NAR 2025 Profile of Home Buyers and Sellers. Mayor asociación local de REALTORS® según su anuncio de fusión de abril de 2026. El alcance de la red no garantiza un precio ni una venta.",

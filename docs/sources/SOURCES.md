@@ -73,3 +73,15 @@ Verified facts:
   or broker"** (`figures.buyerAgentShare`). It is a national figure; never
   restate it as "more than 90%" or as a share of South Florida MLS sales.
   `npm run verify:banned-figures` fails on the retired ">90%" wording.
+
+## United Realty Group transaction rankings — read December 22, 2026
+
+- Brokerage table "Most Transactions" (`https://www.urgfl.com/` and `/join-the-family/`):
+  2016 #3, 2017 #2, 2018 #2, 2019 #1, 2020 #1, 2021 #2, 2022 #2. The table does **not** state
+  the ranking area, the publisher or any year after 2022. Approved wording: "top 3 for most
+  transactions every year from 2016 to 2022, and first in 2019 and 2020", credited to the brokerage.
+- The site's undated headline "Ranked #1 Most Closed Homes" is **not** used: it has no year or source.
+- Independent support: The Real Deal, September 2018, ranked the brokerage second in Broward County
+  by closed sales volume (about $690 million, August 2017 to July 2018, MLS data) and dates its start to 2002.
+  https://therealdeal.com/magazine/miami-september-2018/ranking-the-top-residential-brokerages-of-south-florida/
+- Not the same company as United Real Estate (Dallas). Never use that firm's rankings.

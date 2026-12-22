@@ -70,6 +70,11 @@ export function filtersToSearch(filters: SearchFilters): string {
   return params.toString();
 }
 
+/** The MLS also covers counties farther north. ZIP codes 330 to 334 are Miami-Dade, Broward, Palm Beach and the Keys. */
+export function isSouthFloridaZip(zip: string | null | undefined): boolean {
+  return /^33[0-4]/.test(zip ?? "");
+}
+
 export function activeFilterCount(filters: SearchFilters): number {
   return KEYS.filter((key) => key !== "sort" && filters[key].trim() !== DEFAULT_FILTERS[key]).length;
 }

@@ -26,6 +26,11 @@ export function HomeWhyAgents({ lang = "en" }: { lang?: HomeLang }) {
           <p className="hh-source">{why.source}</p>
         </div>
       </div>
+      <div className="hh-standing">
+        <h3>{why.standingTitle}</h3>
+        <ul>{why.standing.map((item) => <li key={item.value}><strong>{item.value}</strong><span>{item.label}</span></li>)}</ul>
+        <p className="hh-source">{why.standingSource}</p>
+      </div>
       <div className="hh-why-more">
         <div>
           <h3>{why.credentialsTitle}</h3>

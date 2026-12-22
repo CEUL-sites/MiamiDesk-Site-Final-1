@@ -138,6 +138,8 @@ export const NAVIGATION = [
 // Do NOT add unverifiable brokerage superlatives ("#1 Florida", "Most Closed Homes",
 // "leading transactional brokerage"): no independent authority supports them and they
 // create Fla. Admin. Code R. 61J2-10.025(1) deceptive-advertising exposure.
+// The one allowed form is the dated, sourced ranking in figures.json (urgTransactionRank,
+// urgBrowardVolumeRank): always with its years and source, and about the brokerage only.
 export const ASSOCIATION_STATS = {
   memberCount: 93000,
   mlsRank: "third-largest MLS in the United States",

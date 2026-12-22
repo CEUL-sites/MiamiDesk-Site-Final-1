@@ -210,7 +210,8 @@ export function BuyerSearchPanel({es=false}:{es?:boolean}={}) {
     if (locked.current) return;
     const data = new FormData(e.currentTarget),
       name = String(data.get("name") || "").trim(),
-      email = String(data.get("email") || "").trim();
+      email = String(data.get("email") || "").trim(),
+      phone = String(data.get("phone") || "").trim();
     if (!name || !email || data.get("bot-field")) {
       setError(t("Please check your contact details.","Revise sus datos de contacto."));
       return;
@@ -227,6 +228,7 @@ export function BuyerSearchPanel({es=false}:{es?:boolean}={}) {
     const common = {
       name,
       email,
+      phone,
       formRenderedAt: String(started.current),
       sourcePage: world ? "buyer-global-brief" : "buyer-florida-brief",
     };
@@ -287,8 +289,7 @@ export function BuyerSearchPanel({es=false}:{es?:boolean}={}) {
   return (
     <div ref={guard} id="buyer-brief" className="hero-panel hp-brief" data-sticky-cta-guard>
       <div className="hero-panel-kicker">
-        {t("Private buyer desk","Asesoría de compra")} ·{" "}
-        {step < 3 ? "0" + (step + 1) + " / 03" : t("Received","Recibido")}
+        {step < 3 ? t(`Step ${step + 1} of 3`,`Paso ${step + 1} de 3`) : t("Received","Recibido")}
       </div>
       <h2 ref={heading} tabIndex={-1}>
         {
@@ -494,9 +495,13 @@ export function BuyerSearchPanel({es=false}:{es?:boolean}={}) {
                         maxLength={180}
                       />
                     </label>
+                    <label>
+                      {t("Phone or WhatsApp (optional)","Teléfono o WhatsApp (opcional)")}
+                      <input type="tel" autoComplete="tel" name="phone" maxLength={40} />
+                    </label>
                     <TimeRequest es={es} checked={time} onChange={requestTime} />
                     <p>
-                      {t("By registering, you ask Carlos and United Realty Group to email you about this search.","Al registrarse, solicita que Carlos y United Realty Group le escriban sobre esta búsqueda.")}{" "}
+                      {t("By registering, you ask Carlos and United Realty Group to email you about this search, or to call or message you if you add a phone number.","Al registrarse, solicita que Carlos y United Realty Group le escriban sobre esta búsqueda, o le llamen o envíen mensajes si indica un teléfono.")}{" "}
                       <a href="/privacy" target="_blank" rel="noreferrer">
                         {t("Privacy","Privacidad")}
                       </a>

@@ -120,3 +120,15 @@ section.hh-hero[data-hp-entry] h1 {
   .hh-proof strong { font-size: 25px; }
 }
 @media (prefers-reduced-motion: reduce) { .hh-hero .hero-video-backdrop { animation: none; } }
+
+/* The brokerage's dated, sourced rankings, between "9 of 10" and the offices. */
+.hh-standing { padding: clamp(36px, 4vw, 56px) clamp(20px, 2.25vw, 32px) 0; }
+.hh-standing .hh-source { color: #cbd5e0; font-size: 14px; line-height: 1.55; }
+.hh-standing ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 20px 0 18px; padding: 0; list-style: none; }
+.hh-standing li { padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .22); }
+.hh-standing strong { display: block; margin-bottom: 6px; color: #e6c88f; font-family: var(--font-serif); font-size: clamp(34px, 3.4vw, 48px); font-weight: 500; line-height: 1.1; }
+.hh-standing li span { display: block; max-width: 34ch; font-size: 17px; line-height: 1.5; }
+@media (max-width: 760px) {
+  .hh-standing ul { grid-template-columns: 1fr; gap: 18px; }
+  .hh-standing li span { max-width: none; }
+}

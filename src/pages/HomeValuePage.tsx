@@ -1,8 +1,8 @@
-import { Explore } from "../components/PageGuide";
-import { useState } from "react";
+import "../components/landing-entry.css";
+import "../components/home-hero.css";
+import "../components/service-pages.css";
 import { Helmet } from "react-helmet-async";
 import { JsonLd } from "../components/SEO/JsonLd";
-import { ArrowDown, ArrowRight, BadgeCheck, Clock, Layers, Scale, ShieldCheck, Target, TrendingUp } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
@@ -11,70 +11,23 @@ import { SellerNetCalculator } from "../components/SellerNetCalculator";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { ClosedSalesTicker } from "../components/ClosedSalesTicker";
 import { ClosedSalesExplorer } from "../components/CityClosedSales";
-import { CONTACT } from "../constants";
+import { HeroVideoBackdrop } from "../components/heroes/HeroVideoBackdrop";
+import { ProofStrip } from "../components/SellersReachHero";
+import { NextSteps } from "../components/NextSteps";
+import { useHashScroll } from "../lib/useHashScroll";
 
-const HOW_IT_WORKS = [
-  {
-    id: "step-1",
-    num: "01",
-    icon: Target,
-    title: "Your address",
-    shortLabel: "01 · Address Intake",
-    body: "Tell us about improvements a listing photo might miss.",
-  },
-  {
-    id: "step-2",
-    num: "02",
-    icon: TrendingUp,
-    title: "Local comparisons",
-    shortLabel: "02 · Live MLS Comps",
-    body: "We compare recent sales and homes competing for the same buyers.",
-  },
-  {
-    id: "step-3",
-    num: "03",
-    icon: Clock,
-    title: "Your price range",
-    shortLabel: "03 · Pricing Brief",
-    body: "Carlos will discuss the range, likely costs and next steps with you.",
-  },
-] as const;
-
-const WHAT_YOU_GET = [
-  "Active, pending, and closed MLS comparables for your specific submarket",
-  "Current absorption rate—how quickly comparable properties are going under contract",
-  "Price-per-square-foot adjustments for condition, floor height, view, impact glass, and lot",
-  "Competitive positioning strategy against current active inventory in your price band",
-  "Days-on-market and appraisal risk assessment across pricing scenarios",
-  "Private review with Carlos Uzcategui—no obligation to list, no sales pressure",
+const NEXT_STEPS = [
+  { title: "Your address", body: "Add the improvements that a listing photo might miss." },
+  { title: "Local comparisons", body: "Recent sales nearby and the homes competing for the same buyers." },
+  { title: "Your price range", body: "Carlos goes over the range, the likely costs and your options with you." },
 ];
 
-const METHODOLOGY_LENSES = [
-  {
-    id: "variance",
-    label: "01 · Property-Specific Variance",
-    icon: Layers,
-    stat: "Condition & Features",
-    headline: "Why Neighboring South Florida Addresses Trade at Different Prices",
-    body: "Online algorithms offer a broad starting point, but they cannot inspect interior condition, impact-glass upgrades, roof age, waterfront exposure, condo floor height, or special-assessment reserves. In South Florida luxury and residential submarkets, those property-specific factors can separate the value of two neighboring addresses in ways an automated estimate does not capture.",
-  },
-  {
-    id: "cma",
-    label: "02 · Verified MLS CMA",
-    icon: Scale,
-    stat: "Live MLS Data",
-    headline: "Verified Closed Sales, Active Competition & Pending Absorption",
-    body: "A property-specific Comparative Market Analysis (CMA) evaluates verified closed sales, active competing listings, and pending absorption so you can establish a defensible asking-price range before going to market. Estimates depend on available data and are not formal appraisals or guarantees of sale price.",
-  },
-  {
-    id: "execution",
-    label: "03 · Buyer-Agent Activation",
-    icon: ShieldCheck,
-    stat: "93,000 Members",
-    headline: "From Pricing Precision to Cooperating Buyer-Agent Execution",
-    body: "Accurate pricing is the foundation of listing performance. When you decide to sell, your price position connects with structured presentation on the Miami and South Florida REALTORS® MLS, supported by MLS reverse prospecting for matched buyer searches and 25 years of South Florida contract and escrow negotiation. Nationally, nearly 9 of 10 buyers purchase through an agent or broker (NAR 2025 Profile of Home Buyers and Sellers).",
-  },
-] as const;
+const PRICE_STEPS = [
+  { title: "Homes that closed nearby", body: "Recent MLS closings of the same type and size, in the same area." },
+  { title: "Homes you would compete with", body: "What a buyer can choose today, and what is already under contract." },
+  { title: "What makes yours different", body: "Condition, roof age, impact glass, view, floor, lot and association reserves." },
+  { title: "What you would keep", body: "Estimated costs and mortgage payoff, so the price fits your next move." },
+];
 
 const HOME_VALUE_FAQS = [
   {
@@ -96,7 +49,7 @@ const HOME_VALUE_FAQS = [
 ];
 
 export default function HomeValuePage() {
-  const [activeLensIndex, setActiveLensIndex] = useState(0);
+  useHashScroll();
 
   return (
     <>
@@ -181,300 +134,64 @@ export default function HomeValuePage() {
         }}
       />
 
-      <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-28 lg:pb-0">
+      <main id="main-content" className="min-h-screen pb-28 lg:pb-0">
         <Navbar />
-
-        {/* Section 1: Address-First Split-Screen Valuation Hero */}
-        <section className="relative overflow-hidden bg-[#060D18] pt-32 pb-10 md:pt-40 md:pb-14 text-white">
-          <div
-            className="pointer-events-none absolute right-0 top-0 h-[480px] w-[480px] rounded-full bg-gold/[0.05] blur-[110px]"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute left-0 bottom-0 h-[380px] w-[380px] rounded-full bg-[#16449E]/[0.08] blur-[100px]"
-            aria-hidden="true"
-          />
-
-
-
-          <div className="relative mx-auto max-w-7xl px-6 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-12">
-            {/* Left Column: Editorial Positioning & Interactive 3-Step Process */}
-            <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:pr-4">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold">
-                South Florida · Home value
-              </p>
-              <h1
-                className="mt-5 font-serif leading-[1.08] tracking-tight text-white"
-                style={{ fontSize: "clamp(2.25rem, 4.5vw, 3.6rem)" }}
-              >
-                What could you keep{" "}
-                <em className="font-normal italic text-gold">after the sale?</em>
-              </h1>
-              <p className="mt-5 max-w-xl font-sans text-base leading-relaxed text-white/75 sm:text-lg">
-                We’ll use nearby sales to estimate your price range and what you could keep after costs and mortgage payoff.
-              </p>
-            </div>
-
-            {/* Right Column: Immediate Address-First Valuation Form */}
-            <div id="valuation-form" className="mt-4 scroll-mt-24 lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:mt-0">
-              <div id="contact" className="shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-                <SellerIntakeForm sourcePage="home-value" />
-              </div>
-              <div className="mt-4 flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/65">
-                <BadgeCheck size={14} className="text-gold" />
-                Confidential Review · No Commitment Required · Equal Housing Opportunity
-              </div>
-            </div>
-            <div className="lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:pr-4">
-              {/* What happens after you submit — a plain list, not a second control beside the form */}
-              <ol className="mt-8 space-y-4 border-t border-white/10 pt-6" aria-label="What happens after you submit">
-                {HOW_IT_WORKS.map((step) => (
-                  <li key={step.id} className="flex gap-4">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-gold/40 bg-gold/10 font-mono text-xs text-gold">
-                      {step.num}
-                    </span>
-                    <div>
-                      <h2 className="font-serif text-lg leading-snug text-white">{step.title}</h2>
-                      <p className="mt-1 font-sans text-sm leading-relaxed text-white/75">{step.body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-
-              {/* Secondary Navigation to Net Calculator & Seller System */}
-              <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-white/10 pt-6">
-                <a
-                  href="#net-calculator"
-                  className="inline-flex min-h-11 items-center gap-2 border border-white/20 bg-white/[0.03] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:border-gold hover:text-gold"
-                >
-                  Estimate my proceeds
-                  <ArrowDown size={14} className="text-gold" />
-                </a>
-                <a
-                  href="/sell"
-                  className="inline-flex min-h-11 items-center gap-2 px-2 py-3 font-mono text-xs uppercase tracking-[0.12em] text-gold/90 transition-colors hover:text-white"
-                >
-                  See the selling plan
-                  <ArrowRight size={14} />
-                </a>
-              </div>
-
-
-            </div>
-          </div>
-        </section>
-
-        {/* Section 2: Interactive Valuation Methodology Comparator & Deliverables */}
-        <ClosedSalesTicker />
-        {/* Filterable month-to-date MLS closings by city, for sellers comparing their home. */}
-        <ClosedSalesExplorer />
-        <Explore title="How we evaluate your home">
-        <section className="border-b border-hairline bg-white py-20 md:py-28">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
-              {/* Left Column: Interactive 3-Lens Valuation Comparator */}
-              <div className="lg:col-span-6">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                  Valuation Methodology
-                </p>
-                <h2 className="mt-4 font-serif text-3xl leading-tight text-navy-deep sm:text-4xl">
-                  Why an automated estimate is not enough for a South Florida sale.
-                </h2>
-                <p className="mt-3 font-sans text-sm leading-relaxed text-navy/70">
-                  Select a valuation factor below to compare automated estimates against a principal-prepared MLS review.
-                </p>
-
-                <div
-                  role="tablist"
-                  aria-label="Valuation Methodology Factors"
-                  className="mt-6 grid gap-2 sm:grid-cols-3"
-                >
-                  {METHODOLOGY_LENSES.map((lens, idx) => {
-                    const isSelected = activeLensIndex === idx;
-                    return (
-                      <button
-                        key={lens.id}
-                        type="button"
-                        role="tab"
-                        id={`hv-method-tab-${lens.id}`}
-                        aria-selected={isSelected}
-                        aria-controls={`hv-method-panel-${lens.id}`}
-                        onClick={() => setActiveLensIndex(idx)}
-                        className={`border px-3.5 py-3 text-left transition-all ${
-                          isSelected
-                            ? "border-navy-deep bg-navy-deep text-white"
-                            : "border-bone bg-ivory/60 text-navy hover:border-gold/60"
-                        }`}
-                      >
-                        <span
-                          className={`block font-mono text-xs uppercase tracking-[0.12em] ${
-                            isSelected ? "text-gold" : "text-gold-ink"
-                          }`}
-                        >
-                          {lens.label}
-                        </span>
-                      </button>
-                    );
-                  })}
+        <div className="sv">
+          <section data-hp-entry="HomeValue" className="hh-hero sv-hero-value" aria-labelledby="home-value-title">
+            <HeroVideoBackdrop name="markets" position="center 45%" />
+            <div className="sv-cols sv-cols--form">
+              <div>
+                <div>
+                  <h1 id="home-value-title">What could you keep <em>after the sale?</em></h1>
+                  <p className="hh-summary">Carlos compares the sales near you, estimates your price range and shows what could be left after costs and mortgage payoff.</p>
                 </div>
-
-                {METHODOLOGY_LENSES.map((lens, idx) => {
-                  const Icon = lens.icon;
-                  const isSelected = activeLensIndex === idx;
-                  return (
-                    <div
-                      key={lens.id}
-                      id={`hv-method-panel-${lens.id}`}
-                      role="tabpanel"
-                      aria-labelledby={`hv-method-tab-${lens.id}`}
-                      hidden={!isSelected}
-                      className="border border-t-0 border-bone bg-ivory/40 p-6"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="inline-flex items-center gap-2">
-                          <Icon size={16} className="text-gold-ink" />
-                          <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                            {lens.stat}
-                          </span>
-                        </div>
-                      </div>
-                      <h3 className="mt-3 font-serif text-xl text-navy-deep">
-                        {lens.headline}
-                      </h3>
-                      <p className="mt-3 font-sans text-sm leading-relaxed text-navy/75">
-                        {lens.body}
-                      </p>
-                      <a
-                        href="/sell"
-                        className="mt-5 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-navy-deep underline decoration-gold underline-offset-4 transition-colors hover:text-gold-ink"
-                      >
-                        See how the South Florida selling system works
-                        <ArrowRight size={13} />
-                      </a>
-                    </div>
-                  );
-                })}
+                <div><NextSteps steps={NEXT_STEPS} label="What happens after you submit" /></div>
               </div>
-
-              {/* Right Column: What Carlos Provides Card */}
-              <div className="border border-bone bg-ivory p-8 md:p-10 lg:col-span-6">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                  What Your Review Includes
-                </p>
-                <h3 className="mt-3 font-serif text-2xl text-navy-deep">
-                  Prepared by our team from live MLS data.
-                </h3>
-                <ul className="mt-6 space-y-3.5">
-                  {WHAT_YOU_GET.map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <BadgeCheck size={16} className="mt-0.5 shrink-0 text-gold" />
-                      <span className="font-sans text-sm leading-relaxed text-navy/75">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-8 border-t border-bone pt-6">
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                    Tri-County Coverage · Miami-Dade · Broward · Palm Beach
-                  </p>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-navy/65">
-                    Weston · Coral Gables · Brickell · Miami Beach · Pinecrest · Coconut Grove · Aventura · Sunny Isles Beach · Key Biscayne · Doral · Fort Lauderdale · Plantation · Boca Raton
-                  </p>
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-bone pt-5">
-                  <span className="font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
-                    No listing commitment · No obligation
-                  </span>
-                  <a
-                    href="#valuation-form"
-                    className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold-ink transition-colors hover:text-navy-deep"
-                  >
-                    Start Address Review ↑
-                  </a>
-                </div>
+              <div id="valuation-form" className="scroll-mt-24">
+                <div id="contact"><SellerIntakeForm sourcePage="home-value" /></div>
               </div>
             </div>
-          </div>
-        </section>
-        </Explore>
+            <div className="hh-foot"><span>Florida licensed real estate sales associate SL705771, United Realty Group</span><span>Illustrative image</span></div>
+          </section>
 
-        {/* Section 3: Interactive Seller Net Proceeds Calculator */}
-        <SellerNetCalculator sourcePage="home-value" />
+          <ClosedSalesTicker />
+          {/* Filterable month-to-date MLS closings by city, for sellers comparing their home. */}
+          <ClosedSalesExplorer />
 
-        {/* Section 4: Valuation FAQ & Seller Research Guides */}
-        <section className="border-t border-bone bg-ivory py-20 md:py-24">
-          <div className="mx-auto max-w-4xl px-6">
-            <div className="text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                Common Questions
-              </p>
-              <h2 className="mt-4 font-serif text-3xl text-navy-deep">
-                Frequently asked about South Florida home valuations
-              </h2>
+          <section className="sv-method sv-method--ivory" aria-labelledby="price-method-title">
+            <div className="sv-cols">
+              <figure className="sv-photo sv-photo--tall">
+                <img src="/images/urg-weston-office-960.webp" alt="Reception of the United Realty Group office in Weston" width={960} height={1280} loading="lazy" decoding="async" />
+                <figcaption>United Realty Group office, Weston</figcaption>
+              </figure>
+              <div>
+                <h2 id="price-method-title" className="sv-title">How Carlos sets your price range</h2>
+                <p className="sv-lead">An online estimate cannot see inside your home. A review by someone who knows the area can.</p>
+                <NextSteps steps={PRICE_STEPS} />
+                <p className="sv-source">This is a comparative market analysis based on MLS data. It is an estimate, not an appraisal or a guarantee of sale price.</p>
+                <a className="sv-link" href="/sell#selling-system">See how Carlos sells your home</a>
+              </div>
             </div>
+          </section>
 
-            <div className="mt-10 border border-bone bg-white px-6 py-2 md:px-10">
+          <ProofStrip />
+          <SellerNetCalculator sourcePage="home-value" />
+
+          <section className="sv-faq" aria-labelledby="home-value-faq-title">
+            <div className="sv-cols">
+              <h2 id="home-value-faq-title" className="sv-title">Questions about your home’s value</h2>
               <FaqAccordion faqs={HOME_VALUE_FAQS} tone="light" defaultOpen={-1} />
             </div>
+          </section>
 
-            {/* Valuation & Timing Research Guides */}
-        <Explore title="Pricing and timing guides">
-            <div className="mt-16 border-t border-bone pt-12">
-              <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                    Seller Advisory Research
-                  </p>
-                  <h3 className="mt-2 font-serif text-2xl text-navy-deep">
-                    South Florida Pricing & Timing Guides
-                  </h3>
-                </div>
-                <a
-                  href="/journal"
-                  className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink hover:text-navy-deep transition-colors"
-                >
-                  View All Articles →
-                </a>
-              </div>
-
-              <div className="grid gap-5 sm:grid-cols-2">
-                <a
-                  href="/journal/what-is-my-home-worth-south-florida-2026"
-                  className="group block border border-bone bg-white p-6 transition-all hover:border-gold/50 hover:shadow-sm"
-                >
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">
-                    Valuation Methodology
-                  </p>
-                  <h4 className="font-serif text-lg leading-snug text-navy-deep group-hover:text-gold-ink transition-colors">
-                    What Is My South Florida Home Worth? A Seller's Pricing Guide for 2026
-                  </h4>
-                  <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-navy/70 group-hover:text-navy-deep">
-                    Read the valuation guide
-                    <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
-                  </p>
-                </a>
-
-                <a
-                  href="/journal/when-to-list-south-florida-home-2026"
-                  className="group block border border-bone bg-white p-6 transition-all hover:border-gold/50 hover:shadow-sm"
-                >
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">
-                    Market Timing
-                  </p>
-                  <h4 className="font-serif text-lg leading-snug text-navy-deep group-hover:text-gold-ink transition-colors">
-                    When to List Your South Florida Home - Timing, Pricing, and the Cost of Waiting
-                  </h4>
-                  <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-navy/70 group-hover:text-navy-deep">
-                    Read the timing guide
-                    <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
-                  </p>
-                </a>
-              </div>
-            </div>
-        </Explore>
-          </div>
-        </section>
+          <section className="sv-more" aria-label="More about pricing">
+            <ul>
+              <li><a className="sv-link" href="/market-report">Sold and pending homes report</a></li>
+              <li><a className="sv-link" href="/journal/what-is-my-home-worth-south-florida-2026">A seller’s pricing guide for 2026</a></li>
+              <li><a className="sv-link" href="/journal/when-to-list-south-florida-home-2026">When to list your home</a></li>
+            </ul>
+          </section>
+        </div>
 
         <Footer />
         <MobileStickyCTA />
