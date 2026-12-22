@@ -165,6 +165,11 @@ assert.match(cityHtml, /does not mean Carlos Uzcategui listed or sold/, "ownersh
 assert.match(cityHtml, /Southeast Florida MLS \(SEFMLS\)/, "source-and-period notice is printed");
 assert.match(cityHtml, /href="#contact"[^>]*>Request a private valuation/, "the panel ends in a valuation request");
 assert.doesNotMatch(cityHtml, /median|average/i, "no market statistic is derived from the IDX sample");
+// Phones show five sales first, so six or more always need the button that opens the rest.
+const cityButton = (count: number) => renderToStaticMarkup(createElement(CityClosedSalesView, {
+  sales: Array.from({ length: count }, (_, index) => ({ ...citySales[0], key: `s${index}` })), window: month, place: "Weston",
+})).match(/class="(cs-more[^"]*)"/)?.[1];
+assert.deepEqual([5, 6, 9, 10].map(cityButton), [undefined, "cs-more cs-more--phone", "cs-more cs-more--phone", "cs-more"]);
 const cityEs = renderToStaticMarkup(createElement(CityClosedSalesView, { sales: citySales, window: month, place: "Weston", lang: "es" }));
 assert.match(cityEs, /En cuánto se vendieron las casas en Weston, diciembre de 2026/);
 assert.match(cityEs, /Solicitar una valoración privada/);

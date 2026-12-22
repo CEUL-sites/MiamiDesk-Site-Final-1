@@ -26,6 +26,8 @@
   .cs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cs-cta a { width: 100%; }
 }
+/* Six to nine sales all fit on wider screens, so only phones need the button. */
+@media (min-width: 621px) { .cs .cs-more--phone { display: none; } }
 @media (max-width: 620px) {
   /* Phones start with five sales; the button under the list opens the rest. */
   .cs-list { grid-template-columns: minmax(0, 1fr); }

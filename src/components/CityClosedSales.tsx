@@ -174,8 +174,8 @@ export function CityClosedSalesView({
           <ul className={expanded ? "cs-list" : "cs-list cs-list--short"}>
             {visible.map((sale) => <Fragment key={sale.key}><SaleRow sale={sale} lang={lang} /></Fragment>)}
           </ul>
-          {sales.length > 9 && (
-            <button type="button" className="cs-more" onClick={() => setExpanded((v) => !v)}>{expanded ? t.less : t.more(sales.length)}</button>
+          {sales.length > 5 && (
+            <button type="button" className={sales.length > 9 ? "cs-more" : "cs-more cs-more--phone"} onClick={() => setExpanded((v) => !v)}>{expanded ? t.less : t.more(sales.length)}</button>
           )}
         </div>
       ) : (
