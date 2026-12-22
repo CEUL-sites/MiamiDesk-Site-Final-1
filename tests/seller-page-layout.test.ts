@@ -165,8 +165,9 @@ test("the seller campaign has one review form directly after the personal hero a
   assert.ok(page.indexOf('id="contact"') < page.indexOf("<SellerVideoExplainers />"));
   assert.match(hero, /href="#contact"/);
   assert.match(hero, /hh-button seller-reach-primary/, "keep CookieBanner’s desktop CTA visibility observer");
-  // A real photograph of Carlos replaced the generated house video.
-  assert.match(hero, /carlos-waterfront-editorial-20261012\.jpg/);
+  // Carlos asked for a home-tour film here (2026-12-22). His photograph closes the page.
+  assert.match(hero, /useHomeTour\(lang, "sv-hero-photo sv-hero-photo--film"\)/);
+  assert.match(page, /<CarlosBand source="sellers_close" \/>/);
   assert.doesNotMatch(hero, /<LazyVideo|<video/);
   assert.match(hero, /href="#post-occupancy-video"/);
   assert.doesNotMatch(hero, /<HouseBotHero|role="tab"/);

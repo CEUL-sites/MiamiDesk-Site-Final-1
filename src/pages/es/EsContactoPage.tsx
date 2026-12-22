@@ -4,7 +4,8 @@ import { JsonLd } from "../../components/SEO/JsonLd";
 import { Navbar } from "../../components/Navbar";
 import { Footer } from "../../components/Footer";
 import { MobileStickyCTA } from "../../components/MobileStickyCTA";
-import { ContactClose, ContactHero, ContactNext, ContactShortcuts } from "../../components/ContactSections";
+import { CarlosBand } from "../../components/CarlosBand";
+import { ContactHero, ContactNext, ContactShortcuts } from "../../components/ContactSections";
 import { ProofStrip } from "../../components/SellersReachHero";
 import { LeadForm } from "../../components/LeadForm";
 import { contactArrival } from "../../components/contactFormModel";
@@ -114,7 +115,7 @@ export default function EsContactoPage() {
               <FaqAccordion faqs={CONTACT_FAQS} tone="light" defaultOpen={-1} />
             </div>
           </section>
-          <ContactClose lang="es" />
+          <CarlosBand lang="es" source="contact_close" />
         </div>
         <Footer />
         <MobileStickyCTA />
