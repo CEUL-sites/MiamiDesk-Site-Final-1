@@ -1,4 +1,16 @@
+// The chat shows Carlos's photograph, so a reply may never read as if he wrote it
+// or were there. "Carlos’s ..." and "Carlos Uzcategui’s ..." are left alone.
+const AS_CARLOS = "Carlos\\b(?:\\s+Uzc[aá]tegui\\b)?(?!\\s+Uzc[aá]tegui|['’])(?:,\\s*(?:realtor|your|an?|the|florida|su|tu|un|el|agente|asesor)\\b[^.!?\\n]*)?";
+const PRESENT_EN = "(?:(?:currently|now|right here)\\s+)?(?:typing|writing to you|online|available(?: right)? now|here now|reading (?:this|along))(?:\\s+(?:right )?now)?";
+const PRESENT_ES = "(?:ahora\\s+)?(?:escribiendo|escribiéndole|en línea|conectado(?!\\s+(?:con|a)\\b)|disponible ahora|leyendo(?: esto)?)(?:\\s+ahora(?: mismo)?)?";
+
 const RESTRICTED_PATTERNS: Array<{ pattern: RegExp; replacement: string }> = [
+  { pattern: new RegExp(`\\b(I am|I['’]m|this is)\\s+${AS_CARLOS}`, "gi"), replacement: "$1 Carlos’s AI assistant" },
+  { pattern: new RegExp(`\\bmy name is\\s+${AS_CARLOS}`, "gi"), replacement: "I am Carlos’s AI assistant" },
+  { pattern: new RegExp(`\\b(soy)\\s+${AS_CARLOS}`, "gi"), replacement: "$1 el asistente de IA de Carlos" },
+  { pattern: new RegExp(`\\b(?:me llamo|mi nombre es|le habla)\\s+${AS_CARLOS}`, "gi"), replacement: "Soy el asistente de IA de Carlos" },
+  { pattern: new RegExp(`\\bCarlos is\\s+${PRESENT_EN}(?![\\p{L}])`, "giu"), replacement: "Carlos will follow up" },
+  { pattern: new RegExp(`\\bCarlos está\\s+${PRESENT_ES}(?![\\p{L}])`, "giu"), replacement: "Carlos le dará seguimiento" },
   {
     pattern: /\b(this is legal advice|as legal advice|you should sue|you should file a lawsuit)\b/gi,
     replacement: "This is general information only and should be reviewed with a qualified attorney",

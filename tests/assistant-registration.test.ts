@@ -20,6 +20,7 @@ import {
   type Answers,
   type Topic,
 } from "../src/components/assistant/registrationModel";
+import { classifyAiDeskIntent } from "../netlify/functions/_shared/aiDeskIntentRouter";
 import { CHAT_LEAD_FORM, chatLeadFields } from "../netlify/functions/_shared/aiDeskHandoffLead";
 import { backupInquiryInput } from "../netlify/functions/_shared/hubspotQueue.mjs";
 import {
@@ -116,6 +117,36 @@ test("contact details typed in the chat follow the same rules on the server", ()
   assert.equal(category("south_florida_buyer", "I am looking to buy in Doral"), "buyer");
   assert.equal(category("agent_referral_partner", "I want to refer a client in Brickell"), "referral_partner");
   assert.equal(category("general_real_estate_question", "How is the market?"), "needs_review");
+});
+
+test("someone who wants to buy is a buyer, even when they mention new construction or Spain", () => {
+  // The type comes from the server's own reading of the words, not from this test.
+  const read = (text: string) => {
+    const messages = [{ role: "user" as const, content: text }];
+    const type = classifyAiDeskIntent(messages).visitorType;
+    return { type, category: classifyInquiry(CHAT_LEAD_FORM, chatLeadFields(type, messages)), topic: topicForVisitor(type, [text]) };
+  };
+  for (const text of [
+    "I want to buy new construction in Miami",
+    "What new construction is there in Brickell?",
+    "Busco comprar obra nueva en Doral",
+    "I want to buy directly from the developer",
+    "I'm a software developer looking for a condo in Brickell",
+    "I am interested in a property in Madrid",
+    "Me interesa una casa en Marbella",
+    "Quiero invertir en España",
+  ]) {
+    const got = read(text);
+    assert.match(got.type, /^(developer_new_construction|spain_investment_inquiry)$/, text);
+    assert.deepEqual([got.category, got.topic], ["buyer", "buy"], text);
+  }
+  for (const text of ["I am a developer with new construction in Mexico", "Somos promotores en Marbella", "We are a residential developer in Spain with an investment project"]) {
+    assert.deepEqual([read(text).category, read(text).topic], ["agency_developer", "global"], text);
+  }
+  // An owner is still an owner, and a question about the desk is not a purchase.
+  assert.equal(read("I want to sell my new construction home in Weston").category, "south_florida_seller");
+  assert.equal(read("I want to sell my villa in Marbella").category, "international_owner");
+  assert.equal(read("How does the Global Desk work?").category, "needs_review");
 });
 
 test("every field sent is declared for Netlify and survives the backup path", () => {

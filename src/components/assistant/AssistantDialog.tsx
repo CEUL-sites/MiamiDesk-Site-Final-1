@@ -12,12 +12,30 @@ import { closeMiamiDeskChat, subscribeMiamiDeskChat } from "../../lib/miamiDeskC
 import { ASSISTANT_PHOTO, COMPLIANCE_FOOTER, IDENTITY } from "./assistantIdentity";
 import { LAUNCHER_DISMISS_KEY } from "./launcherModel";
 import { LAUNCHER_HIDE_EVENT } from "./AssistantLauncher";
+import type { AssistantLang } from "./registrationModel";
 import { usePageLang } from "./usePageLang";
 import "./assistant.css";
 
 const AssistantPanel = lazy(() => import("./AssistantPanel").then((m) => ({ default: m.AssistantPanel })));
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([tabindex="-1"]),textarea:not([disabled]),select:not([disabled]),summary,[tabindex="0"]';
+
+/** Always in view while the window is open: the photograph, the name, and that it is not Carlos in person. */
+export function AssistantHeader({ lang, onClose }: { lang: AssistantLang; onClose: () => void }) {
+  const t = IDENTITY[lang];
+  return (
+    <header className="ca-header">
+      <img src={ASSISTANT_PHOTO} alt="" width="44" height="44" />
+      <div>
+        <h2 id="ca-title">{t.title}</h2>
+        <p id="ca-subtitle">{t.subtitle}</p>
+      </div>
+      <button type="button" className="ca-close" onClick={onClose} aria-label={t.close}>
+        <X size={20} aria-hidden="true" />
+      </button>
+    </header>
+  );
+}
 
 export function AssistantDialog() {
   const { pathname } = useLocation();
@@ -114,16 +132,7 @@ export function AssistantDialog() {
       className="ca-dialog"
       onKeyDown={keepFocusInside}
     >
-      <header className="ca-header">
-        <img src={ASSISTANT_PHOTO} alt="" width="44" height="44" />
-        <div>
-          <h2 id="ca-title">{t.title}</h2>
-          <p id="ca-subtitle">{t.subtitle}</p>
-        </div>
-        <button type="button" className="ca-close" onClick={closeMiamiDeskChat} aria-label={t.close}>
-          <X size={20} aria-hidden="true" />
-        </button>
-      </header>
+      <AssistantHeader lang={lang} onClose={closeMiamiDeskChat} />
       <Suspense fallback={<div className="ca-body" aria-busy="true" />}>
         <AssistantPanel key={lang} lang={lang} pagePath={pathname} />
       </Suspense>

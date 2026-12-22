@@ -134,7 +134,6 @@ const VISITOR_INTEREST: Record<string, Interest> = {
   south_florida_seller: "selling",
   spanish_property_owner: "global",
   spanish_real_estate_agency: "global",
-  developer_new_construction: "global",
   south_florida_buyer: "buying",
   relocation_inquiry: "buying",
   investor: "investing",
@@ -143,11 +142,19 @@ const VISITOR_INTEREST: Record<string, Interest> = {
 };
 const VISITOR_ROLE: Record<string, string> = {
   spanish_real_estate_agency: "Agent or agency",
-  developer_new_construction: "Developer",
 };
 
 const SELL_RE = /(?:^|[^\p{L}])(?:sell|selling|list|listing|vender|vendo|venderla|venta)(?![\p{L}])/iu;
 const BUY_RE = /(?:^|[^\p{L}])(?:buy|buying|purchase|invest|investing|investment|comprar|compra|invertir|inversi[oó]n)(?![\p{L}])/iu;
+
+// The server says "developer" for anyone who writes "new construction", and "Spain
+// investment" for most questions that name Spain. The visitor's own words decide.
+const DEVELOPER_RE =
+  /(?:^|[^\p{L}])(?:i am|i['’]m|we are|we['’]re|as|soy|somos|como)\s+(?:(?:an?|the|una?|unos|el|la)\s+)?(?:(?!software|web|app|game|mobile|data|full|front|back)[\p{L}-]+\s+){0,2}?(?:developers?|builders?|desarrollador(?:a|es|as)?|promotor(?:a|es|as)?)(?![\p{L}])/iu;
+const SEARCHING_RE =
+  /(?:want|looking|like|need|hoping|planning|quiero|queremos|busco|buscamos)\s+(?:to\s+)?(?:buy|purchase|comprar)|(?:looking for|interested in|busco|buscamos|me interesa)\s+(?:an?|my|una?|mi)\s+(?:[\p{L}-]+\s+){0,2}?(?:home|house|condo|apartment|property|place|villa|casa|piso|apartamento|propiedad)(?![\p{L}])/iu;
+const NEW_BUILD_RE = /new construction|pre-?construction|obra nueva/i;
+const DESK_RE = /global desk|mesa españa/i;
 
 export interface ConversationNeed {
   interest: Interest;
@@ -158,11 +165,16 @@ export interface ConversationNeed {
 /** What someone who only chatted wants, and where, from their own words. The server uses it too. */
 export function conversationNeed(visitorType: string | null | undefined, userTexts: string[]): ConversationNeed {
   const place = readPlace(placeInConversation(userTexts));
-  const role = VISITOR_ROLE[visitorType ?? ""] ?? "";
-  let interest = VISITOR_INTEREST[visitorType ?? ""];
+  const text = userTexts.join("\n");
+  const known = VISITOR_INTEREST[visitorType ?? ""];
+  const searching = SEARCHING_RE.test(text);
+  const developer = !known && !searching && DEVELOPER_RE.test(text);
+  const role = developer ? "Developer" : VISITOR_ROLE[visitorType ?? ""] ?? "";
+  let interest: Interest | undefined = developer ? "global" : known;
   if (!interest) {
-    const text = userTexts.join("\n");
-    interest = SELL_RE.test(text) ? "selling" : BUY_RE.test(text) ? "buying" : "other";
+    const investing =
+      (visitorType === "developer_new_construction" && NEW_BUILD_RE.test(text)) || (visitorType === "spain_investment_inquiry" && !DESK_RE.test(text));
+    interest = SELL_RE.test(text) ? "selling" : searching || BUY_RE.test(text) ? "buying" : investing ? "investing" : "other";
   }
   if (!role && (interest === "selling" || interest === "global")) {
     if (place.region === "florida") interest = "selling";

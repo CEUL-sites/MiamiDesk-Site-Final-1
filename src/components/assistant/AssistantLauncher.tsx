@@ -11,6 +11,7 @@ import { trackMicroConversion } from "../../lib/analytics";
 import { openMiamiDeskChat, subscribeMiamiDeskChat } from "../../lib/miamiDeskChat";
 import { ASSISTANT_PHOTO, IDENTITY } from "./assistantIdentity";
 import { LAUNCHER_DISMISS_KEY, bottomReserve, freeTop, isLauncherSuppressedRoute, type Box } from "./launcherModel";
+import type { AssistantLang } from "./registrationModel";
 import { usePageLang } from "./usePageLang";
 import "./assistant.css";
 
@@ -97,10 +98,24 @@ function obstaclesIn(column: Box, self: HTMLElement): Box[] {
   return boxes;
 }
 
+/** The photograph and, in plain sight beside it, the words that say it is an AI assistant. */
+export function AssistantLauncherButton({ lang, onOpen }: { lang: AssistantLang; onOpen: () => void }) {
+  const t = IDENTITY[lang];
+  return (
+    <button type="button" className="ca-launcher-button" aria-label={t.launcherLabel} aria-haspopup="dialog" onClick={onOpen}>
+      <img src={ASSISTANT_PHOTO} alt="" width="40" height="40" />
+      <span>
+        {t.launcherTop}
+        <br />
+        {t.launcherBottom}
+      </span>
+    </button>
+  );
+}
+
 export function AssistantLauncher() {
   const { pathname } = useLocation();
   const lang = usePageLang();
-  const t = IDENTITY[lang];
   const ref = useRef<HTMLDivElement>(null);
   const [hidden, setHidden] = useState(true);
   const [chatOpen, setChatOpen] = useState(false);
@@ -202,23 +217,13 @@ export function AssistantLauncher() {
       data-resting={spot?.shown || undefined}
       style={spot ? { top: spot.top, bottom: "auto" } : undefined}
     >
-      <button
-        type="button"
-        className="ca-launcher-button"
-        aria-label={t.launcherLabel}
-        aria-haspopup="dialog"
-        onClick={() => {
+      <AssistantLauncherButton
+        lang={lang}
+        onOpen={() => {
           trackMicroConversion("assistant_open", { location: "launcher", lang });
           openMiamiDeskChat();
         }}
-      >
-        <img src={ASSISTANT_PHOTO} alt="" width="40" height="40" />
-        <span>
-          {t.launcherTop}
-          <br />
-          {t.launcherBottom}
-        </span>
-      </button>
+      />
     </div>
   );
 }

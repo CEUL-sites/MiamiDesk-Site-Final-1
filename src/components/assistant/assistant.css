@@ -78,6 +78,10 @@
 .ca-message a { color: var(--color-navy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .ca-mine { justify-content: flex-end; }
 .ca-mine > div { background: var(--color-navy); border-color: var(--color-navy); color: #fff; border-radius: 14px 4px 14px 14px; white-space: pre-wrap; }
+.ca-mine > div > p { margin-top: 0; }
+/* Who is speaking, above every reply. Never hidden: see AssistantTurn.tsx. */
+.ca-by { font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--color-navy); }
+.ca-message > div > .ca-by + * { margin-top: 3px; }
 .ca-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex: none; }
 .ca-note { font-size: 13px; color: #44505f; }
 .ca-thinking { display: flex; align-items: center; gap: 8px; color: #44505f; }

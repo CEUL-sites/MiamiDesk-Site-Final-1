@@ -11,7 +11,7 @@ import { assistantStart } from "../../lib/miamiDeskChat";
 import { turnstileConfigured, useTurnstile } from "../../lib/turnstile";
 import { AssistantRegistration } from "./AssistantRegistration";
 import { ContactLinks } from "./ContactLinks";
-import { ASSISTANT_PHOTO } from "./assistantIdentity";
+import { AssistantTurn } from "./AssistantTurn";
 import { COPY, MENU, OPTION_LABEL, REGION_NOTE, ROLE_LABEL, TOPIC_LABEL, followUps } from "./assistantCopy";
 import {
   parseAssistantMessage,
@@ -106,8 +106,6 @@ function AssistantText({ content }: { content: string }) {
     ),
   );
 }
-
-const Avatar = () => <img className="ca-avatar" src={ASSISTANT_PHOTO} alt="" width="32" height="32" />;
 
 // ── Panel ─────────────────────────────────────────────────────────────────
 
@@ -329,12 +327,9 @@ export function AssistantPanel({ lang, pagePath }: { lang: AssistantLang; pagePa
       <div ref={turnstile.ref} />
       <div ref={bodyRef} className="ca-body">
         {(view === "menu" || history.length === 0) && (
-          <div className="ca-message">
-            <Avatar />
-            <div>
-              <p>{t.opening}</p>
-            </div>
-          </div>
+          <AssistantTurn lang={lang}>
+            <p>{t.opening}</p>
+          </AssistantTurn>
         )}
 
         {view === "menu" ? (
@@ -364,22 +359,27 @@ export function AssistantPanel({ lang, pagePath }: { lang: AssistantLang; pagePa
         ) : (
           <>
             <div role="log" aria-live="polite" aria-relevant="additions" className="ca-log">
-              {history.map((m, i) => (
-                <div key={i} ref={i === history.length - 1 ? newestRef : undefined} className={m.role === "user" ? "ca-message ca-mine" : "ca-message"}>
-                  {m.role === "assistant" && <Avatar />}
-                  <div>
-                    <span className="sr-only">{m.role === "user" ? t.you : t.assistant}: </span>
-                    {m.role === "assistant" ? <AssistantText content={m.content} /> : <p>{m.content}</p>}
+              {history.map((m, i) => {
+                const newest = i === history.length - 1 ? newestRef : undefined;
+                return m.role === "assistant" ? (
+                  <AssistantTurn key={i} ref={newest} lang={lang}>
+                    <AssistantText content={m.content} />
+                  </AssistantTurn>
+                ) : (
+                  <div key={i} ref={newest} className="ca-message ca-mine">
+                    <div>
+                      <span className="sr-only">{t.you}: </span>
+                      <p>{m.content}</p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
               {loading && (
-                <div className="ca-message">
-                  <Avatar />
-                  <div className="ca-thinking">
+                <AssistantTurn lang={lang}>
+                  <p className="ca-thinking">
                     <Loader2 size={16} className="ca-spin" aria-hidden="true" /> {t.thinking}
-                  </div>
-                </div>
+                  </p>
+                </AssistantTurn>
               )}
             </div>
 
