@@ -350,7 +350,6 @@ Florida licensed real estate sales associate SL705771
 United Realty Group  
 Email: contact@carlosre.com  
 WhatsApp USA: +1 954-865-6622  
-WhatsApp Spain: +34 646 85 30 78  
 South Florida Office: 15951 SW 41 Street, Suite 700, Weston, Florida 33331
 
 ## Compliance Notes

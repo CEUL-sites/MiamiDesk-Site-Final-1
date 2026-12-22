@@ -225,7 +225,7 @@ export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }
             ))}
             <p className="mt-4 font-sans text-sm leading-relaxed text-ink-primary/70">
               <a href={`mailto:${CONTACT.email}`} className="text-gold-ink hover:underline">{CONTACT.email}</a>
-              {" · WhatsApp USA +1 954-865-6622 · WhatsApp Spain +34 646 85 30 78 · 15951 SW 41 St. #700, Weston, FL 33331 · 1-954-450-2000"}
+              {" · WhatsApp +1 954-865-6622 · 15951 SW 41 St. #700, Weston, FL 33331 · 1-954-450-2000"}
             </p>
             <div className="mt-6 flex items-start gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-primary/70">
               <BadgeCheck size={14} className="mt-0.5 flex-shrink-0 text-gold" />

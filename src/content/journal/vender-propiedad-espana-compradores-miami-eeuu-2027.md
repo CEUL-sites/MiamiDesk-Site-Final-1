@@ -72,7 +72,7 @@ La distribución profesional no garantiza colocación, consultas, compradores, p
 
 ### 3. Siguiente Paso: Private Seller Strategy Review
 
-Solicite un **Private Seller Strategy Review** para evaluar su cartera en Madrid, Marbella, la Costa del Sol, Barcelona, Valencia o Ibiza y definir el acuerdo escrito de cooperación. Visite [Spain Desk](/es/spain-desk) o [Miami Global Desk](/global-desk), o escriba por [WhatsApp España (+34 646 85 30 78)](https://wa.me/34646853078), [WhatsApp EE. UU. (+1 954-865-6622)](https://wa.me/19548656622) o [contact@carlosre.com](mailto:contact@carlosre.com).
+Solicite un **Private Seller Strategy Review** para evaluar su cartera en Madrid, Marbella, la Costa del Sol, Barcelona, Valencia o Ibiza y definir el acuerdo escrito de cooperación. Visite [Spain Desk](/es/spain-desk) o [Miami Global Desk](/global-desk), o escriba por [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622) o [contact@carlosre.com](mailto:contact@carlosre.com).
 
 ## Fuentes y Notas de Cumplimiento
 

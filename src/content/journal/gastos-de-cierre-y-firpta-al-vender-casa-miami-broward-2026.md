@@ -76,7 +76,7 @@ La distribución no garantiza un precio final, consultas ni plazo de cierre; pos
 
 ### 3. Siguiente Paso: Private Seller Strategy Review
 
-Solicite un **Private Seller Strategy Review** confidencial para proyectar su hoja neta real por condado, revisar documentación HOA o calendario FIRPTA con su CPA y estructurar la distribución en el MLS. Visite nuestra [página para vendedores en español](/es/vender) o solicite su [valoración de propiedad](/home-value), o contacte directamente por [WhatsApp EE. UU. (+1 954-865-6622)](https://wa.me/19548656622), [WhatsApp España (+34 646 85 30 78)](https://wa.me/34646853078) o [contact@carlosre.com](mailto:contact@carlosre.com).
+Solicite un **Private Seller Strategy Review** confidencial para proyectar su hoja neta real por condado, revisar documentación HOA o calendario FIRPTA con su CPA y estructurar la distribución en el MLS. Visite nuestra [página para vendedores en español](/es/vender) o solicite su [valoración de propiedad](/home-value), o contacte directamente por [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622) o [contact@carlosre.com](mailto:contact@carlosre.com).
 
 ## Fuentes y Notas de Cumplimiento
 

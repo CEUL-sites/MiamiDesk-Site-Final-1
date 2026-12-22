@@ -20,7 +20,7 @@ const COPY = {
     heroSub:
       "Spanish prime is overwhelmingly an international buyer market — Americans are its fastest-growing, highest-spending cohort and Latin American capital leads in Madrid. Miami Global Listing Desk helps selected inventory become easier for South Florida buyer agents to understand, share, and evaluate through a professional brokerage framework.",
     ctaPrimary: "Request a Partnership Conversation",
-    ctaWhatsApp: "WhatsApp — Spain Desk",
+    ctaWhatsApp: "WhatsApp — Global Desk",
     ctaBrief: "Download the Activation Methodology Brief",
     twoSidedEyebrow: "The Two-Sided Case",
     twoSidedH2: "Sell more. Win more mandates.",
@@ -247,7 +247,7 @@ export default function SpainMlsListingPage() {
                 {t.ctaPrimary}
                 <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
               </a>
-              <a href={CONTACT.whatsappBrokerSpain} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-white/20 px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white">
+              <a href={lang === "es" ? CONTACT.whatsappBrokerUSEs : CONTACT.whatsappBroker} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-white/20 px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white">
                 {t.ctaWhatsApp}
               </a>
             </div>
@@ -265,7 +265,7 @@ export default function SpainMlsListingPage() {
               {t.ctaBrief}
             </a>
             <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              {CONTACT.licenseDisplay} · United Realty Group · Madrid Desk +34 646 85 30 78
+              {CONTACT.licenseDisplay} · United Realty Group · WhatsApp {CONTACT.phoneUS}
             </p>
           </div>
         </section>
@@ -382,8 +382,8 @@ export default function SpainMlsListingPage() {
               <h2 className="mt-3 font-serif text-3xl text-white">{t.contactH2}</h2>
               <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/60">{t.contactSub}</p>
               <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.12em]">
-                <a href={CONTACT.whatsappBrokerSpain} target="_blank" rel="noopener noreferrer" className="text-gold hover:text-white transition-colors">WhatsApp ES +34 646 85 30 78</a>
-                <a href={lang === "es" ? CONTACT.agencyCallSpain : CONTACT.agencyCallUS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-gold hover:text-white transition-colors">{t.requestCall} <ArrowRight size={11} /></a>
+                <a href={lang === "es" ? CONTACT.whatsappBrokerUSEs : CONTACT.whatsappBroker} target="_blank" rel="noopener noreferrer" className="text-gold hover:text-white transition-colors">WhatsApp {CONTACT.phoneUS}</a>
+                <a href={lang === "es" ? CONTACT.agencyCallUSEs : CONTACT.agencyCallUS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-gold hover:text-white transition-colors">{t.requestCall} <ArrowRight size={11} /></a>
               </div>
             </div>
             <AgencyPartnerForm />

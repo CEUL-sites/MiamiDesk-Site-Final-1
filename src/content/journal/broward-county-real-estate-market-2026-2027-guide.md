@@ -95,7 +95,7 @@ Distribution does not guarantee sale price, inquiries, or timing; it places veri
 - **Sellers:** Request a [Private Seller Strategy Review](/home-value) or explore [South Florida seller representation](/sell) to benchmark Q3 2026 comparables, Broward net proceeds, wind mitigation, and condo reserve filings.
 - **Buyers:** Schedule a [buyer consultation](/buy) or search [live MLS inventory](/listings) across Fort Lauderdale, Weston, Plantation, and Coral Springs.
 
-Message Carlos on [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20read%20your%20HomesProfessional%20Journal%20Broward%20County%202026-2027%20market%20guide%20and%20would%20like%20to%20request%20a%20Private%20Seller%20Strategy%20Review.), Spain WhatsApp [+34 646 85 30 78](https://wa.me/34646853078), or email [contact@carlosre.com](mailto:contact@carlosre.com).
+Message Carlos on [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20read%20your%20HomesProfessional%20Journal%20Broward%20County%202026-2027%20market%20guide%20and%20would%20like%20to%20request%20a%20Private%20Seller%20Strategy%20Review.) or email [contact@carlosre.com](mailto:contact@carlosre.com).
 
 ## Source and Compliance Notes
 

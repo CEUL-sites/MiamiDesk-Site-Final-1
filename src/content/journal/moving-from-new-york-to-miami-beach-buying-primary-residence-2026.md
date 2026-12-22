@@ -104,7 +104,7 @@ Book a Buyer Strategy Consultation. We review your timeline, your budget and the
 
 [Book a Buyer Strategy Consultation](/buy)
 
-Prefer a direct conversation? WhatsApp +1 954-865-6622 (United States), WhatsApp +34 646 85 30 78 (Spain), or email contact@carlosre.com.
+Prefer a direct conversation? WhatsApp +1 954-865-6622 or email contact@carlosre.com.
 
 ## What This Means If You Are Selling
 

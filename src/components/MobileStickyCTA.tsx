@@ -1,7 +1,7 @@
 import { MessageSquare } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { CONTACT, isSpainMarketRoute, isSpanishLangRoute } from "../constants";
+import { CONTACT, isSpainMarketRoute, isSpanishLangRoute, spainMarketWhatsapp } from "../constants";
 import { trackContact, trackMicroConversion } from "../lib/analytics";
 import { getConsent } from "../lib/consent";
 import { shouldRenderMobileSticky } from "./mobileStickyModel";
@@ -24,7 +24,7 @@ export function MobileStickyCTA({ lang, action }: Props = {}) {
   const spanishLabels = lang ? lang === "es" : isSpanishLangRoute(pathname);
   // Agents and Global Desk answer on the U.S. line in both languages.
   const agentRoute = normalizedPathname === "/agents" || normalizedPathname === "/es/agentes";
-  const spainLine = !globalDeskRoute && !agentRoute && isSpainMarketRoute(pathname);
+  const spainMarket = !globalDeskRoute && !agentRoute && isSpainMarketRoute(pathname);
   const buyerRoute = normalizedPathname === "/buy" || normalizedPathname === "/es/comprar";
   // The GILMAR desk converts agents and Spain-portfolio buyers, not sellers:
   // the action must open its own registration desk, never the Miami /sell form.
@@ -126,16 +126,16 @@ export function MobileStickyCTA({ lang, action }: Props = {}) {
 
   if (!shouldRenderMobileSticky({ formVisible: hidden, consentPending, guardVisible })) return null;
 
-  // Spain-market routes answer on +34; Spanish-language Miami pages stay on the
-  // US line (+1) with a Spanish prefill.
-  const whatsappHref = agentRoute || globalDeskRoute ? (spanishLabels ? CONTACT.whatsappBrokerUSEs : CONTACT.whatsappBroker) : spainLine ? CONTACT.whatsappSpain : spanishLabels ? CONTACT.whatsappUSEs : CONTACT.whatsappUS;
+  // One US line (+1) for every page except the GILMAR Spain desk. Spanish pages
+  // get a Spanish prefill, and Spain pages a message about Spain.
+  const whatsappHref = agentRoute || globalDeskRoute ? (spanishLabels ? CONTACT.whatsappBrokerUSEs : CONTACT.whatsappBroker) : spainMarket ? spainMarketWhatsapp(pathname) : spanishLabels ? CONTACT.whatsappUSEs : CONTACT.whatsappUS;
   const actionLabel = gilmarRoute ? (spanishLabels ? "Registrarse" : "Register") : globalDeskRoute ? (spanishLabels ? "Consultar" : "Discuss property") : agentRoute ? (spanishLabels ? "Referir cliente" : "Refer a client") : buyerRoute
     ? spanishLabels
       ? "Iniciar búsqueda"
       : "Start My Search"
     : spanishLabels
       ? "Vender mi casa"
-      : spainLine
+      : spainMarket
         ? "List My Property"
         : "Sell My Home";
 
@@ -149,7 +149,7 @@ export function MobileStickyCTA({ lang, action }: Props = {}) {
           onClick={() => {
             trackContact("whatsapp", "mobile_sticky");
             trackMicroConversion("hp_cta_click", {
-              type: spainLine ? "whatsapp_es" : "whatsapp_us",
+              type: gilmarRoute ? "whatsapp_es" : "whatsapp_us",
               location: "mobile_sticky",
             });
           }}

@@ -195,9 +195,8 @@ export function SellerPathfinder({
   /** Overrides the seller route. Defaults to the in-page hero form anchor. */
   sellerHref?: string;
   /**
-   * Spain-market routes must answer on +34 and US routes on +1 — never the
-   * other way round. Defaults to the US line; pass CONTACT.whatsappSpain on
-   * any route isSpainMarketRoute() covers.
+   * Defaults to the US line, which every page uses except the GILMAR Spain
+   * desk. Pass a Spanish-language version of the message on Spanish pages.
    */
   whatsappHref?: string;
   className?: string;
