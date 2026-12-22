@@ -101,7 +101,7 @@ Book a Private Seller Strategy Review. Carlos Uzcategui and our team review your
 
 [Book a Private Seller Strategy Review](/home-value)
 
-Prefer a direct conversation? WhatsApp +1 954-865-6622 (United States), WhatsApp +34 646 85 30 78 (Spain), or email contact@carlosre.com. Owners in North Miami can start with our [North Miami seller page](/sell-north-miami).
+Prefer a direct conversation? WhatsApp +1 954-865-6622 or email contact@carlosre.com. Owners in North Miami can start with our [North Miami seller page](/sell-north-miami).
 
 ## Source and Compliance Notes
 

@@ -522,7 +522,6 @@ const VERIFIED_FIGURE_PHRASES = [
   'since 2001',
   '25 years',
   '+1 954-865-6622',
-  '+34 646 85 30 78',
   // Dates, not statistics: today's date reaches the body through the utm_campaign
   // slug on the fallback path, when a month's whole angle x market matrix is used up.
   today,
@@ -747,9 +746,7 @@ Request a ${reviewName} before making a public decision.
 
 [Start the strategy review](${ctaUrl})${sellerLinkLine}
 
-USA WhatsApp: +1 954-865-6622
-
-Spain WhatsApp: +34 646 85 30 78
+WhatsApp: +1 954-865-6622
 
 Email: contact@carlosre.com
 

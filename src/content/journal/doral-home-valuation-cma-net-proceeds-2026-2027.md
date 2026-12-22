@@ -84,7 +84,7 @@ Distribution does not guarantee sale price, buyer inquiries, or closing timeline
 
 Request a confidential **Private Seller Strategy Review** to benchmark your Doral property against active community comparables, confirm CDD and estoppel items, and model your Miami-Dade net proceeds. Visit [Doral seller representation](/sell-doral), our Spanish page [vender en Doral](/es/vender-doral), our [South Florida seller hub](/sell), browse [live MLS inventory](/listings), or request your [home value CMA](/home-value).
 
-Message Carlos on [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20read%20your%20Doral%20home%20valuation%20guide%20and%20would%20like%20a%20Private%20Seller%20Strategy%20Review.), Spain WhatsApp [+34 646 85 30 78](https://wa.me/34646853078), or email [contact@carlosre.com](mailto:contact@carlosre.com).
+Message Carlos on [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20read%20your%20Doral%20home%20valuation%20guide%20and%20would%20like%20a%20Private%20Seller%20Strategy%20Review.) or email [contact@carlosre.com](mailto:contact@carlosre.com).
 
 ## Source and Compliance Notes
 

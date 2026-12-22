@@ -77,7 +77,7 @@ Las propiedades elegibles ingresadas en el MLS de Miami and South Florida REALTO
 
 ### 3. Siguiente Paso: Private Seller Strategy Review
 
-Solicite un **Private Seller Strategy Review** confidencial para evaluar comparables en Doral, cuotas HOA/CDD y hoja neta. Visite [vender en Doral](/es/vender-doral), [vender en español](/es/vender), [representación en Doral](/sell-doral), [vender en el Sur de Florida](/sell) o su [valoración](/home-value), o contacte vía [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622), WhatsApp España **+34 646 85 30 78** o **contact@carlosre.com**.
+Solicite un **Private Seller Strategy Review** confidencial para evaluar comparables en Doral, cuotas HOA/CDD y hoja neta. Visite [vender en Doral](/es/vender-doral), [vender en español](/es/vender), [representación en Doral](/sell-doral), [vender en el Sur de Florida](/sell) o su [valoración](/home-value), o contacte vía [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622) o **contact@carlosre.com**.
 
 ## Fuentes y Notas de Cumplimiento
 

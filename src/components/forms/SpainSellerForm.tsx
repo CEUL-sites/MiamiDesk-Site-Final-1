@@ -256,7 +256,7 @@ export function SpainSellerForm({
         </div>
 
         <a
-          href={CONTACT.whatsappSpain}
+          href={lang === "es" ? CONTACT.whatsappSpainOwnerEs : CONTACT.whatsappSpainOwner}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold/80 transition-colors hover:text-gold"
@@ -437,7 +437,7 @@ export function SpainSellerForm({
       <p className="mt-3 text-center font-mono text-xs uppercase tracking-[0.14em] text-white/70">
         {t.prefer}{" "}
         <a
-          href={CONTACT.whatsappSpain}
+          href={lang === "es" ? CONTACT.whatsappSpainOwnerEs : CONTACT.whatsappSpainOwner}
           target="_blank"
           rel="noopener noreferrer"
           className="text-gold underline underline-offset-2 transition-colors hover:text-gold"

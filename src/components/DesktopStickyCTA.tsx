@@ -1,7 +1,7 @@
 import { ArrowRight, MessageSquare, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { CONTACT, isSpainMarketRoute } from "../constants";
+import { CONTACT, isSpainLineRoute, isSpainMarketRoute, spainMarketWhatsapp } from "../constants";
 import { trackContact, trackFunnelEvent, trackMicroConversion } from "../lib/analytics";
 
 // Desktop counterpart to MobileStickyCTA — a slim bottom bar that appears
@@ -41,14 +41,14 @@ export function DesktopStickyCTA({
   ctaHref = "/home-value",
 }: {
   lang?: Lang;
-  /** Defaults to the Spain line on Spain-market routes, else the US line (Spanish prefill when lang is "es") — matches MobileStickyCTA's routing. */
+  /** Defaults to the Spain-owner message on Spain-market routes, else the US line (Spanish prefill when lang is "es") — matches MobileStickyCTA's routing. */
   whatsappHref?: string;
   /** No Spanish /home-value equivalent exists yet, so this defaults to the English route for both langs. */
   ctaHref?: string;
 } = {}) {
   const t = COPY[lang];
   const { pathname } = useLocation();
-  const resolvedWhatsappHref = whatsappHref ?? (isSpainMarketRoute(pathname) ? CONTACT.whatsappSpain : lang === "es" ? CONTACT.whatsappUSEs : CONTACT.whatsappUS);
+  const resolvedWhatsappHref = whatsappHref ?? (isSpainMarketRoute(pathname) ? spainMarketWhatsapp(pathname) : lang === "es" ? CONTACT.whatsappUSEs : CONTACT.whatsappUS);
   const [scrolled, setScrolled] = useState(false);
   const [formVisible, setFormVisible] = useState(false);
   const [dismissed, setDismissed] = useState(true);
@@ -114,7 +114,7 @@ export function DesktopStickyCTA({
               onClick={() => {
                 trackContact("whatsapp", lang === "es" ? "desktop_sticky_es" : "desktop_sticky");
                 trackMicroConversion("hp_cta_click", {
-                  type: isSpainMarketRoute(pathname) ? "whatsapp_es" : "whatsapp_us",
+                  type: isSpainLineRoute(pathname) ? "whatsapp_es" : "whatsapp_us",
                   location: "desktop_sticky",
                 });
               }}

@@ -99,7 +99,7 @@ An eligible Weston listing enters the Miami and South Florida REALTORS® MLS, th
 
 ## First Step: Request a Weston Home Valuation
 
-Request a [Weston home valuation](/home-value). You receive a written CMA with the closed comparables and adjustments behind the price range, and a Broward net sheet for your home. No listing commitment is required. You can also review [Weston seller representation](/sell-weston), or write on WhatsApp at **+1 954-865-6622** (owners living in Spain: **+34 646 85 30 78**) or to **contact@carlosre.com**.
+Request a [Weston home valuation](/home-value). You receive a written CMA with the closed comparables and adjustments behind the price range, and a Broward net sheet for your home. No listing commitment is required. You can also review [Weston seller representation](/sell-weston), or write on WhatsApp at **+1 954-865-6622** or to **contact@carlosre.com**.
 
 ## Source and Compliance Notes
 

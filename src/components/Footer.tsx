@@ -1,4 +1,4 @@
-import { CONTACT, NAR_MEMBERSHIP_NOTICE, NAVIGATION, PUBLIC_COMPLIANCE, isSpainMarketRoute, isSpanishLangRoute } from "../constants";
+import { CONTACT, NAR_MEMBERSHIP_NOTICE, NAVIGATION, PUBLIC_COMPLIANCE, isSpainLineRoute, isSpanishLangRoute } from "../constants";
 import { useLocation } from "react-router-dom";
 import { AuroraBackground } from "./AuroraBackground";
 
@@ -178,9 +178,9 @@ const COPY = {
 
 export function Footer() {
   const { pathname } = useLocation();
-  const showSpainContact = isSpainMarketRoute(pathname);
+  const showSpainContact = isSpainLineRoute(pathname);
   // Language follows the rendered page (isSpanishLangRoute), not the Spain
-  // market routing (isSpainMarketRoute), which only decides the phone line.
+  // line routing (isSpainLineRoute), which only decides the phone line.
   const es = isSpanishLangRoute(pathname);
   const t = es ? COPY.es : COPY.en;
   const navigation: FooterLink[] = es ? NAVIGATION_ES : NAVIGATION;
