@@ -32,7 +32,11 @@ export interface HomeCopy {
   proofLabel: string;
   proof: { value: string; label: string }[];
   proofSource: string;
-  why: { figure: string; title: string; body: string; source: string };
+  why: {
+    figure: string; title: string; body: string; plan: string; source: string;
+    credentialsTitle: string; credentials: { name: string; short: string; about: string }[];
+    officesTitle: string; offices: string[]; photo: string;
+  };
 }
 
 export const HERO_MODES: HeroMode[] = ["sell", "buy", "international"];
@@ -86,7 +90,17 @@ export const HOME_COPY: Record<HomeLang, HomeCopy> = {
     why: {
       figure: "9 of 10",
       title: "Your buyer will probably come with an agent.",
-      body: "Nearly 9 of 10 U.S. buyers purchase through an agent or broker. So your sale plan starts with the agents who represent them: how your home is presented, priced and introduced to them.",
+      body: "Carlos has seen it across 25 years of South Florida listings: buyers arrive with their own agent. National research agrees. Nearly 9 of 10 U.S. buyers purchase through an agent or broker.",
+      plan: "So your sale plan starts with those agents: how your home is presented, priced and introduced to them.",
+      credentialsTitle: "Trained for your kind of sale",
+      credentials: [
+        { short: "SRS", name: "Seller Representative Specialist", about: "Representing home sellers" },
+        { short: "CLHMS", name: "Certified Luxury Home Marketing Specialist", about: "Marketing luxury homes" },
+        { short: "SFR", name: "Short Sales and Foreclosure Resource", about: "Short sales and foreclosures" },
+      ],
+      officesTitle: "United Realty Group offices",
+      offices: ["Weston", "Aventura", "Fort Lauderdale", "Boca Raton"],
+      photo: "United Realty Group headquarters, Plantation, Florida",
       source: "Source: NAR 2025 Profile of Home Buyers and Sellers. Largest local REALTOR® association per its April 2026 merger announcement. Network reach does not guarantee a price or a sale.",
     },
   },
@@ -135,7 +149,17 @@ export const HOME_COPY: Record<HomeLang, HomeCopy> = {
     why: {
       figure: "9 de 10",
       title: "Su comprador probablemente llegará con un agente.",
-      body: "Casi 9 de cada 10 compradores en EE. UU. compran a través de un agente. Por eso su plan de venta empieza por los agentes que los representan: cómo se presenta su propiedad, a qué precio y cómo la conocen.",
+      body: "Carlos lo ha visto en 25 años de propiedades en venta en el sur de Florida: el comprador llega con su propio agente. Los datos nacionales coinciden. Casi 9 de cada 10 compradores en EE. UU. compran a través de un agente.",
+      plan: "Por eso su plan de venta empieza por esos agentes: cómo se presenta su propiedad, a qué precio y cómo la conocen.",
+      credentialsTitle: "Formación para su tipo de venta",
+      credentials: [
+        { short: "SRS", name: "Seller Representative Specialist", about: "Representación de vendedores" },
+        { short: "CLHMS", name: "Certified Luxury Home Marketing Specialist", about: "Marketing de propiedades de lujo" },
+        { short: "SFR", name: "Short Sales and Foreclosure Resource", about: "Ventas cortas y ejecuciones hipotecarias" },
+      ],
+      officesTitle: "Oficinas de United Realty Group",
+      offices: ["Weston", "Aventura", "Fort Lauderdale", "Boca Raton"],
+      photo: "Sede de United Realty Group, Plantation, Florida",
       source: "Fuente: NAR 2025 Profile of Home Buyers and Sellers. Mayor asociación local de REALTORS® según su anuncio de fusión de abril de 2026. El alcance de la red no garantiza un precio ni una venta.",
     },
   },

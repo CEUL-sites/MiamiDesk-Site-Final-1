@@ -12,13 +12,39 @@ import "./home-hero.css";
 export function HomeWhyAgents({ lang = "en" }: { lang?: HomeLang }) {
   const { why } = HOME_COPY[lang];
   return (
-    <section className="hh-band" aria-labelledby="home-why-agents">
-      <div className="hh-two">
-        <p className="hh-figure">{why.figure}</p>
-        <div>
+    <section className="hh-why" aria-labelledby="home-why-agents">
+      <div className="hh-why-main">
+        <figure>
+          <img src="/images/home-urg-headquarters.webp" alt={why.photo} width={1400} height={788} loading="lazy" decoding="async" />
+          <figcaption>{why.photo}</figcaption>
+        </figure>
+        <div className="hh-why-copy">
+          <p className="hh-figure">{why.figure}</p>
           <h2 id="home-why-agents">{why.title}</h2>
           <p>{why.body}</p>
+          <p>{why.plan}</p>
           <p className="hh-source">{why.source}</p>
+        </div>
+      </div>
+      <div className="hh-why-more">
+        <div>
+          <h3>{why.credentialsTitle}</h3>
+          <ul className="hh-creds">
+            {why.credentials.map((item) => (
+              <li key={item.short}><strong>{item.about}</strong><span lang="en">{item.name} ({item.short})</span></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3>{why.officesTitle}</h3>
+          <ul className="hh-offices">
+            {why.offices.map((city) => (
+              <li key={city}>
+                <img src={`/images/home-urg-${city.toLowerCase().replace(" ", "-")}.webp`} alt="" width={640} height={440} loading="lazy" decoding="async" />
+                <span>{city}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

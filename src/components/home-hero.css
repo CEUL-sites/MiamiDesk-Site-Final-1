@@ -56,7 +56,27 @@ section.hh-hero[data-hp-entry] h1 {
 .hh-band, .hh-proof, .hh-foot, .hh-summary, .hh-note { font-weight: 500; font-variant-numeric: lining-nums; }
 .hh-band p { max-width: 38em; font-size: 17px; line-height: 1.6; }
 .hh-band .hh-source { margin-top: 18px; color: #53617a; font-size: 14px; line-height: 1.55; }
-.hh-band .hh-figure { color: #8c6d3f; font: 400 clamp(64px, 9vw, 128px)/1 var(--font-serif); }
+
+/* "9 of 10" over the real headquarters, then credentials and offices. */
+.hh-why { background: #06111f; color: #f9f7f2; font-weight: 500; font-variant-numeric: lining-nums; }
+.hh-why-main { position: relative; display: flex; align-items: center; min-height: 680px; padding: 64px clamp(20px, 2.25vw, 32px); overflow: hidden; }
+.hh-why figure { position: absolute; inset: 0; margin: 0; }
+.hh-why figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.hh-why figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 17, 31, .95) 30%, rgba(6, 17, 31, .8) 46%, rgba(6, 17, 31, .1) 74%); }
+.hh-why figcaption { position: absolute; right: clamp(20px, 2.25vw, 32px); bottom: 20px; z-index: 1; padding: 6px 12px; background: rgba(6, 17, 31, .8); font-size: 14px; }
+.hh-why-copy { position: relative; max-width: 580px; }
+.hh-why .hh-figure { margin-bottom: 18px; color: #e6c88f; font: 400 clamp(72px, 9vw, 132px)/1 var(--font-serif); }
+.hh-why h2 { margin: 0 0 16px; font: 400 clamp(28px, 3vw, 42px)/1.15 var(--font-serif); text-wrap: balance; }
+.hh-why-copy p:not(.hh-figure) { margin-top: 12px; font-size: 17px; line-height: 1.6; }
+.hh-why-copy p.hh-source { margin-top: 20px; color: #cbd5e0; font-size: 14px; line-height: 1.55; }
+.hh-why-more { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(32px, 5vw, 80px); padding: clamp(36px, 4vw, 56px) clamp(20px, 2.25vw, 32px); }
+.hh-why h3 { margin: 0 0 18px; font: 400 25px/1.2 var(--font-serif); }
+.hh-creds li { padding: 13px 0; border-top: 1px solid rgba(255, 255, 255, .2); }
+.hh-creds strong { display: block; font-size: 17px; }
+.hh-creds span { color: #cbd5e0; font-size: 15px; }
+.hh-offices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.hh-offices img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.hh-offices span { display: block; margin-top: 8px; font-size: 15px; }
 
 /* Film and network figures keep the dark hp-flagship and hp-seller-reach styling. */
 .hh-network {
@@ -87,6 +107,14 @@ section.hh-hero[data-hp-entry] h1 {
   .hh-summary { margin-bottom: 14px; font-size: 17px; }
   .hh-ask input { flex: 1 0 100%; }
   .hh-ask button, .hh-button { width: 100%; }
+  .hh-why-main { display: block; min-height: 0; padding: 0; }
+  .hh-why figure { position: relative; aspect-ratio: 4 / 3; }
+  .hh-why figure::after { background: linear-gradient(180deg, transparent 60%, #06111f); }
+  .hh-why figcaption { right: auto; left: 0; bottom: 14px; padding-left: 20px; background: none; }
+  .hh-why-copy { max-width: none; padding: 14px 20px 8px; }
+  .hh-why-more { grid-template-columns: minmax(0, 1fr); }
+  .hh-offices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hh-offices img { aspect-ratio: 4 / 3; }
   .hh-proof ul, .hh-two { grid-template-columns: minmax(0, 1fr); }
   .hh-proof ul { gap: 12px; }
   .hh-proof strong { font-size: 25px; }
