@@ -16,12 +16,14 @@ export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
   const normalizedPathname = pathname.replace(/\/+$/, "") || "/";
   const globalDeskRoute = normalizedPathname === "/global-desk" || normalizedPathname === "/es/spain-desk";
   const spanishLabels = lang ? lang === "es" : isSpanishLangRoute(pathname);
-  const spainLine = globalDeskRoute ? spanishLabels : isSpainMarketRoute(pathname);
+  // Agents and Global Desk answer on the U.S. line in both languages.
+  const agentRoute = normalizedPathname === "/agents" || normalizedPathname === "/es/agentes";
+  const spainLine = !globalDeskRoute && !agentRoute && isSpainMarketRoute(pathname);
   const buyerRoute = normalizedPathname === "/buy" || normalizedPathname === "/es/comprar";
   // The GILMAR desk converts agents and Spain-portfolio buyers, not sellers:
   // the action must open its own registration desk, never the Miami /sell form.
   const gilmarRoute = normalizedPathname === "/gilmar-spain";
-  const defaultActionHref = gilmarRoute ? "#register-desk" : globalDeskRoute ? "#listing-request" : buyerRoute
+  const defaultActionHref = gilmarRoute ? "#register-desk" : globalDeskRoute ? "#listing-request" : agentRoute ? "#south-florida-referral" : buyerRoute
     ? normalizedPathname === "/buy"
       ? "#buyer-mandate"
       : "/contact"
@@ -40,11 +42,11 @@ export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
   useEffect(() => {
     const el = buyerRoute
       ? document.getElementById("buyer-mandate") ?? document.getElementById("contact")
-      : document.getElementById("register-desk") ??
+      : agentRoute ? document.getElementById("agent-intake") : document.getElementById("register-desk") ??
         document.getElementById("list-here") ??
         document.getElementById("listing-request") ??
         document.getElementById("contact");
-    setActionHref(el ? `#${el.id}` : defaultActionHref);
+    setActionHref(el && !agentRoute ? `#${el.id}` : defaultActionHref);
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => setHidden(entry.isIntersecting),
@@ -52,7 +54,7 @@ export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [buyerRoute, defaultActionHref]);
+  }, [agentRoute, buyerRoute, defaultActionHref]);
 
   // Elements marked data-sticky-cta-guard (e.g. the review spotlight card)
   // must never sit under the pill. The observer root is shrunk to the bottom
@@ -120,8 +122,8 @@ export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
 
   // Spain-market routes answer on +34; Spanish-language Miami pages stay on the
   // US line (+1) with a Spanish prefill.
-  const whatsappHref = spainLine ? CONTACT.whatsappSpain : spanishLabels ? CONTACT.whatsappUSEs : CONTACT.whatsappUS;
-  const actionLabel = gilmarRoute ? (spanishLabels ? "Registrarse" : "Register") : globalDeskRoute ? (spanishLabels ? "Consultar" : "Discuss property") : buyerRoute
+  const whatsappHref = agentRoute || globalDeskRoute ? (spanishLabels ? CONTACT.whatsappBrokerUSEs : CONTACT.whatsappBroker) : spainLine ? CONTACT.whatsappSpain : spanishLabels ? CONTACT.whatsappUSEs : CONTACT.whatsappUS;
+  const actionLabel = gilmarRoute ? (spanishLabels ? "Registrarse" : "Register") : globalDeskRoute ? (spanishLabels ? "Consultar" : "Discuss property") : agentRoute ? (spanishLabels ? "Referir cliente" : "Refer a client") : buyerRoute
     ? spanishLabels
       ? "Iniciar búsqueda"
       : "Start My Search"

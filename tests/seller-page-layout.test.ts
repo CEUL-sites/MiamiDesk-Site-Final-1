@@ -58,7 +58,8 @@ test("agents page renders visible FaqAccordion matching FAQPage schema, 2-tab in
   const page = await readFile("src/pages/AgentsPage.tsx", "utf8");
   assert.match(page, /pb-28 lg:pb-0/);
   assert.match(page, /<FaqAccordion faqs=\{AGENTS_FAQS\}/);
-  assert.match(page, /<ReferralIntakeForm \/>/);
+  // The tab says "Refer a client", so the form opens on that purpose, not on agent registration.
+  assert.match(page, /<ReferralIntakeForm initialPurpose="client_referral" \/>/);
   assert.match(page, /<AgencyPartnerForm \/>/);
   assert.doesNotMatch(page, /<RevealText/);
   assert.doesNotMatch(page, /<SectionTabs/);

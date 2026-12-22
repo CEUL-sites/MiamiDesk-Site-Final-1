@@ -13,7 +13,7 @@ test("Spanish navbar routes Valoración and Global Desk in Spanish without alter
     </MemoryRouter>,
   );
   assert.match(esHomeHtml, /href="\/es\/vender#informe"[^>]*>Valoración</);
-  assert.match(esHomeHtml, /href="\/global-desk\?lang=es"[^>]*>Global Desk</);
+  assert.match(esHomeHtml, /href="\/es\/spain-desk"[^>]*>Global Desk</);
   assert.match(esHomeHtml, /href="\/es#list-here"/);
   assert.doesNotMatch(esHomeHtml, /href="\/home-value"[^>]*>Valoración</);
 

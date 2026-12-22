@@ -34,7 +34,7 @@ const NAV_ITEMS_ES: NavItem[] = [
   { name: "Valoración",  href: "/es/vender#informe" },
   { name: "Comprar",     href: "/es/comprar" },
   { name: "Agentes",     href: "/es/agentes" },
-  { name: "Global Desk", href: "/global-desk?lang=es" },
+  { name: "Global Desk", href: "/es/spain-desk" },
   { name: "Journal",     href: "/journal" },
   { name: "Contacto",    href: "/contact", menuOnly: true },
 ];
@@ -76,7 +76,9 @@ export function Navbar() {
   const location = useLocation();
   const currentPath = location.pathname.replace(/\/+$/, "") || "/";
   const isGilmarSpain = currentPath === "/gilmar-spain";
-  const hasInlineLanguageSelector = currentPath === "/global-desk" || isGilmarSpain || currentPath === "/es/registro-cooperacion" || currentPath === "/global-desk/cooperation-register";
+  const hasInlineLanguageSelector = isGilmarSpain || currentPath === "/es/registro-cooperacion" || currentPath === "/global-desk/cooperation-register";
+  // These pages can change language without changing address, so the header follows <html lang>.
+  const followsPageLanguage = hasInlineLanguageSelector || currentPath === "/global-desk";
   const hideNavbarLogo = isGilmarSpain && !pastHero;
   const es = isSpanishLangRoute(currentPath) || (currentPath === "/global-desk" && docLang === "es");
   const navItems = es ? NAV_ITEMS_ES : NAV_ITEMS;
@@ -108,7 +110,7 @@ export function Navbar() {
   useEffect(() => {
     if (typeof document === "undefined") return;
     setDocLang(document.documentElement.lang || "en");
-    if (!hasInlineLanguageSelector || typeof MutationObserver === "undefined") return;
+    if (!followsPageLanguage || typeof MutationObserver === "undefined") return;
     const observer = new MutationObserver(() => {
       setDocLang(document.documentElement.lang || "en");
     });
@@ -117,7 +119,7 @@ export function Navbar() {
       attributeFilter: ["lang"],
     });
     return () => observer.disconnect();
-  }, [currentPath, hasInlineLanguageSelector]);
+  }, [currentPath, followsPageLanguage]);
 
   useEffect(() => {
     drawer.current?.close();
@@ -228,7 +230,7 @@ export function Navbar() {
 
         {/* ── Desktop right actions ─────────────────────────── */}
         <div className="hidden shrink-0 items-center gap-3 lg:flex">
-          {hasInlineLanguageSelector ? null : <LanguageSwitcher onLight={onLight} />}
+          {hasInlineLanguageSelector ? null : <LanguageSwitcher onLight={onLight} spanish={es} />}
 
           <a
             href={CONTACT.phoneUSLink}
@@ -340,7 +342,7 @@ export function Navbar() {
 
               {/* Drawer footer */}
               <div className="mt-auto space-y-4 border-t border-gold/20 pt-8">
-                <LanguageSwitcher />
+                <LanguageSwitcher spanish={es} />
                 <p className="font-sans text-sm leading-relaxed text-white/80">
                   United Realty Group · FL SL705771 · {es ? "Desde 2001 · Igualdad de Acceso a la Vivienda" : "Since 2001 · Equal Housing Opportunity"}
                 </p>
