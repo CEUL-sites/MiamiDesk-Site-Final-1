@@ -2,13 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } fro
 import { Loader2, Map as MapIcon, Search, SlidersHorizontal } from "lucide-react";
 import { CONTACT } from "../../constants";
 import { trackMicroConversion } from "../../lib/analytics";
-import { formatPrice } from "../../lib/format";
-import { formatListingDate, listingKey, listingLocality, listingPhoto, mostRecentModification, type BridgeListing, type ListingsSearchResponse } from "../../lib/listings";
+import { formatListingDate, mostRecentModification, type BridgeListing, type ListingsSearchResponse } from "../../lib/listings";
 import { ListingDetail } from "./ListingDetail";
+import { PropertyCards } from "./PropertyCards";
 import { SearchMap } from "./SearchMap";
 import {
   AREA_ZIPS, DEFAULT_FILTERS, PRICE_STEPS, SEARCH_AREAS, SQFT_STEPS, activeFilterCount, filtersFromSearch, filtersToSearch,
-  hasPin, listedBy, pinPrice, sizeLine, typeLabel, type SearchFilters, type SearchLang,
+  hasPin, pinPrice, type SearchFilters, type SearchLang,
 } from "./propertySearchModel";
 import "./property-search.css";
 
@@ -22,8 +22,7 @@ const TEXT = {
     sort: "Sort by", sorts: [["newest", "Recently updated"], ["price-desc", "Highest price"], ["price-asc", "Lowest price"]],
     loading: "Searching the MLS", home: "home", homes: "homes", zip: "Matched by ZIP code", clear: "Clear filters", showMap: "Show map", hideMap: "Hide map",
     none: "No homes match. Try a wider price range or another area.", ask: "Ask Carlos to search for you", askHref: "/buy#buyer-mandate",
-    error: "The MLS search is not responding right now.", retry: "Try again", more: "Show more homes", noPhoto: "No photo supplied",
-    noPrice: "Price on request", noAddress: "Address not shown", pending: "Pending", open: "View details",
+    error: "The MLS search is not responding right now.", retry: "Try again", more: "Show more homes",
     legal: "Listing information is provided through the IDX program of Miami and South Florida REALTORS®, exclusively for consumers' personal, non-commercial use, to identify properties they may be interested in purchasing. Information is deemed reliable but not guaranteed and should be verified. Homes shown may be listed by other brokerages.",
     current: "Data current as of", licence: "Equal Housing Opportunity",
   },
@@ -35,9 +34,8 @@ const TEXT = {
     sqft: "Superficie", from: "pies² o más", status: "Estado", statuses: [["Active", "En venta"], ["Pending", "Bajo contrato"]],
     sort: "Ordenar por", sorts: [["newest", "Actualizadas recientemente"], ["price-desc", "Precio más alto"], ["price-asc", "Precio más bajo"]],
     loading: "Buscando en el MLS", home: "propiedad", homes: "propiedades", zip: "Según código postal", clear: "Borrar filtros", showMap: "Ver mapa", hideMap: "Ocultar mapa",
-    none: "Ninguna propiedad coincide. Pruebe un rango de precio más amplio u otra zona.", ask: "Pedir a Carlos que busque por usted", askHref: "/es/comprar",
-    error: "La búsqueda del MLS no responde en este momento.", retry: "Intentar de nuevo", more: "Ver más propiedades", noPhoto: "Sin foto",
-    noPrice: "Precio a consultar", noAddress: "Dirección no mostrada", pending: "Bajo contrato", open: "Ver detalles",
+    none: "Ninguna propiedad coincide. Pruebe un rango de precio más amplio u otra zona.", ask: "Pedir a Carlos que busque por usted", askHref: "/es/comprar#buyer-mandate",
+    error: "La búsqueda del MLS no responde en este momento.", retry: "Intentar de nuevo", more: "Ver más propiedades",
     legal: "La información se ofrece mediante el programa IDX de Miami and South Florida REALTORS®, exclusivamente para uso personal y no comercial de los consumidores, con el fin de identificar propiedades que puedan interesarles comprar. Se considera confiable pero no está garantizada y debe verificarse. Las propiedades pueden estar listadas por otras corredurías.",
     current: "Datos actualizados al", licence: "Igualdad de Oportunidades de Vivienda",
   },
@@ -199,34 +197,10 @@ export function PropertySearch({ lang = "en" }: { lang?: SearchLang }) {
           {status === "ready" && listings.length === 0 && <div className="ps-empty"><p>{t.none}</p><a className="ps-primary" href={t.askHref}>{t.ask}</a></div>}
 
           {status !== "loading" && listings.length > 0 && (
-            <ul className="ps-grid">
-              {listings.map((listing, index) => {
-                const key = listingKey(listing, index);
-                const photo = listingPhoto(listing);
-                return (
-                  <li
-                    key={key}
-                    className={`ps-card${active === key ? " is-on" : ""}`}
-                    ref={(element) => { if (element) cards.current.set(key, element); else cards.current.delete(key); }}
-                    onMouseEnter={() => setActive(key)}
-                  >
-                    <button type="button" onClick={() => setSelected(listing)} onFocus={() => setActive(key)}>
-                      <span className="ps-photo">
-                        {photo ? <img src={photo} alt="" loading={index < 4 ? "eager" : "lazy"} decoding="async" /> : <span>{t.noPhoto}</span>}
-                        {listing.StandardStatus === "Pending" && <em>{t.pending}</em>}
-                      </span>
-                      <span className="ps-text-block">
-                        <strong>{listing.ListPrice != null ? formatPrice(listing.ListPrice) : t.noPrice}</strong>
-                        <span>{[sizeLine(listing, lang), typeLabel(listing, lang)].filter(Boolean).join(", ")}</span>
-                        <span>{listing.UnparsedAddress ?? `${t.noAddress}, ${listingLocality(listing)}`}</span>
-                        <span className="ps-by">{listedBy(listing, lang).replace(/\((\d{3})\) (\d{3})-(\d{4})$/, "($1)\u00a0$2\u2011$3")}</span>
-                        <span className="sr-only">{t.open}</span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+            <PropertyCards
+              listings={listings} lang={lang} active={active} eager={4} onOpen={setSelected} onActive={setActive}
+              cardRef={(key, element) => { if (element) cards.current.set(key, element); else cards.current.delete(key); }}
+            />
           )}
 
           {hasMore && listings.length > 0 && status !== "error" && (

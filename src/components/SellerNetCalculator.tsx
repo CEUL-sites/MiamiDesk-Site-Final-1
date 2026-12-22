@@ -1,9 +1,11 @@
 import { useMemo, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, Calculator, CheckCircle2, Loader2, Lock } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2, Lock } from "lucide-react";
 import { LEAD_MAGNETS } from "../constants";
 import { trackLead } from "../lib/analytics";
 import { getAttribution, getLeadSource } from "../lib/attribution";
 import { submitWithBackup } from "../lib/leadNotify";
+import { deedTax, type DeedCounty } from "./saleNumbersModel";
+import "./service-pages.css";
 
 // Interactive seller net-proceeds estimator — the highest-intent artifact a
 // "considering selling" homeowner can engage with. Sliders update live; the
@@ -20,10 +22,6 @@ const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD",
 // suggested in public copy. The seller types the rate they want to model.
 const COMMISSION_MAX = 10;
 
-// Florida documentary stamp tax on the deed — $0.70 per $100 statewide
-// ($0.60 in Miami-Dade for single-family; we use the conservative statewide
-// rate and label it an estimate).
-const DOC_STAMP_RATE = 0.007;
 // Owner's title policy (FL promulgated rates ≈ 0.5–0.55%) + settlement,
 // lien search, estoppel and recording — rolled into one labeled estimate.
 const TITLE_CLOSING_RATE = 0.0075;
@@ -34,10 +32,9 @@ type Lang = "en" | "es";
 
 const COPY = {
   en: {
-    eyebrow: "Seller Net Proceeds · Estimator",
-    headline: "What would you actually walk away with?",
+    headline: "Estimate what you could keep",
     intro:
-      "Move the sliders to model your sale. Selling costs in Florida are knowable in advance — sellers who see the full math early make better listing decisions.",
+      "Move the sliders to match your home. The costs update as you go, so you can weigh the decision with the numbers in front of you.",
     priceLabel: "Estimated sale price",
     priceMin: "$200K",
     priceMax: "$5M",
@@ -50,7 +47,8 @@ const COPY = {
     rowCommission: (commission: number | null) => (commission === null ? "Commission (enter your rate)" : `Commission (${commission}%)`),
     commissionPlaceholder: "Your rate %",
     commissionMissing: "Before commission. Enter a rate above to include it.",
-    rowDocStamps: "Documentary stamps (est.)",
+    countyLabel: "County", counties: [["Broward", "Broward or Palm Beach"], ["Miami-Dade", "Miami-Dade"]],
+    rowDocStamps: "Florida deed tax (est.)",
     rowTitleClosing: "Title & closing costs (est.)",
     rowPayoff: "Mortgage payoff",
     netLabel: "Estimated net proceeds",
@@ -66,7 +64,7 @@ const COPY = {
     phonePlaceholder: "WhatsApp / phone (optional)",
     phoneAriaLabel: "WhatsApp or phone (optional)",
     errorMessage: "Could not send — please try again.",
-    submitLabel: "Email Me My Net Sheet",
+    submitLabel: "Email me my net sheet",
     submittingLabel: "Sending…",
     confidentialLine: "Confidential · No listing commitment · No spam",
     disclaimer:
@@ -77,12 +75,10 @@ const COPY = {
   },
   es: {
     // TODO: native Madrid editor review
-    eyebrow: "Estimador de Ganancias Netas del Vendedor",
-    // TODO: native Madrid editor review
-    headline: "¿Cuánto se quedaría realmente?",
+    headline: "Calcule cuánto podría quedarle",
     // TODO: native Madrid editor review
     intro:
-      "Mueva los controles para simular su venta. Los costos de venta en Florida se pueden conocer de antemano — los vendedores que ven los números completos desde el principio toman mejores decisiones de listado.",
+      "Mueva los controles según su propiedad. Los costos se actualizan al momento, para que decida con los números delante.",
     // TODO: native Madrid editor review
     priceLabel: "Precio de venta estimado",
     priceMin: "$200K",
@@ -102,7 +98,8 @@ const COPY = {
     commissionPlaceholder: "Su tasa %",
     commissionMissing: "Antes de comisión. Indique una tasa arriba para incluirla.",
     // TODO: native Madrid editor review
-    rowDocStamps: "Timbres documentales (est.)",
+    countyLabel: "Condado", counties: [["Broward", "Broward o Palm Beach"], ["Miami-Dade", "Miami-Dade"]],
+    rowDocStamps: "Impuesto de la escritura en Florida (est.)",
     // TODO: native Madrid editor review
     rowTitleClosing: "Título y costos de cierre (est.)",
     // TODO: native Madrid editor review
@@ -133,7 +130,7 @@ const COPY = {
     // TODO: native Madrid editor review
     errorMessage: "No se pudo enviar — inténtelo de nuevo.",
     // TODO: native Madrid editor review
-    submitLabel: "Enviarme Mi Hoja de Ganancias",
+    submitLabel: "Enviarme mi desglose",
     // TODO: native Madrid editor review
     submittingLabel: "Enviando…",
     // TODO: native Madrid editor review
@@ -152,6 +149,7 @@ export function SellerNetCalculator({ sourcePage, lang = "en" }: { sourcePage: s
   const t = COPY[lang];
   const [price, setPrice] = useState(750_000);
   const [payoff, setPayoff] = useState(0);
+  const [county, setCounty] = useState<DeedCounty>("Broward");
   const [commissionInput, setCommissionInput] = useState("");
   const parsedCommission = Number.parseFloat(commissionInput.replace(",", "."));
   const commission: number | null =
@@ -164,18 +162,18 @@ export function SellerNetCalculator({ sourcePage, lang = "en" }: { sourcePage: s
 
   const rows = useMemo(() => {
     const commissionAmt = price * ((commission ?? 0) / 100);
-    const docStamps = price * DOC_STAMP_RATE;
+    const docStamps = deedTax(price, county);
     const titleClosing = price * TITLE_CLOSING_RATE;
     const net = price - commissionAmt - docStamps - titleClosing - payoff;
     return { commissionAmt, docStamps, titleClosing, net };
-  }, [price, payoff, commission]);
+  }, [price, payoff, commission, county]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (status === "submitting") return;
     setStatus("submitting");
     const summary =
-      `Net sheet request — est. value ${usd.format(price)}, payoff ${usd.format(payoff)}, ` +
+      `Net sheet request — ${county === "Broward" ? "Broward or Palm Beach" : county}, est. value ${usd.format(price)}, payoff ${usd.format(payoff)}, ` +
       `commission ${commission === null ? "not entered" : `${commission}%`}, est. net ${usd.format(rows.net)}`;
     try {
       await submitWithBackup(
@@ -211,25 +209,27 @@ export function SellerNetCalculator({ sourcePage, lang = "en" }: { sourcePage: s
     "w-full border border-hairline bg-ivory px-4 py-3 font-sans text-base text-navy outline-none transition-colors placeholder:text-navy/70 focus:border-gold/50";
 
   return (
-    <section className="bg-white border-t border-hairline py-10 md:py-24" id="net-calculator">
-      <div className="mx-auto max-w-5xl px-6">
-        <div className="flex items-center gap-2">
-          <Calculator size={14} className="text-gold" />
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{t.eyebrow}</p>
-        </div>
-        <h2 className="mt-3 max-w-3xl font-serif text-2xl leading-tight text-navy-deep md:mt-5 md:text-4xl">
+    <section className="bg-white py-11 md:py-20 scroll-mt-16" id="net-calculator">
+      <div className="mx-auto max-w-[1536px] px-[clamp(20px,2.25vw,32px)]">
+        <h2 className="max-w-3xl font-serif text-[28px] leading-tight text-navy-deep md:text-[42px]">
           {t.headline}
         </h2>
-        <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-ink-primary/60 md:mt-4">
+        <p className="mt-3 max-w-2xl font-sans text-[17px] leading-relaxed text-navy">
           {t.intro}
         </p>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-2 lg:gap-10 md:mt-10">
           {/* Controls */}
           <div className="space-y-5 md:space-y-7">
+            <label className="block font-sans text-[15px] font-semibold text-navy">
+              {t.countyLabel}
+              <select value={county} onChange={(e) => setCounty(e.target.value as DeedCounty)} className="mt-2 block min-h-12 w-full max-w-xs rounded border border-[#aab3c4] bg-white px-3 text-base">
+                {t.counties.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+            </label>
             <div>
               <div className="flex items-baseline justify-between">
-                <label htmlFor="calc-price" className="font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
+                <label htmlFor="calc-price" className="font-sans text-[15px] font-semibold text-navy">
                   {t.priceLabel}
                 </label>
                 <span className="font-serif text-2xl text-navy-deep">{usd.format(price)}</span>
@@ -239,14 +239,14 @@ export function SellerNetCalculator({ sourcePage, lang = "en" }: { sourcePage: s
                 value={price} onChange={(e) => setPrice(Number(e.target.value))}
                 className="mt-3 w-full accent-[#B08D57]"
               />
-              <div className="mt-1 flex justify-between font-mono text-xs uppercase tracking-[0.14em] text-navy/70">
+              <div className="mt-1 flex justify-between font-sans text-[15px] font-semibold text-navy">
                 <span>{t.priceMin}</span><span>{t.priceMax}</span>
               </div>
             </div>
 
             <div>
               <div className="flex items-baseline justify-between">
-                <label htmlFor="calc-payoff" className="font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
+                <label htmlFor="calc-payoff" className="font-sans text-[15px] font-semibold text-navy">
                   {t.payoffLabel}
                 </label>
                 <span className="font-serif text-2xl text-navy-deep">{usd.format(payoff)}</span>
@@ -256,13 +256,13 @@ export function SellerNetCalculator({ sourcePage, lang = "en" }: { sourcePage: s
                 value={payoff} onChange={(e) => setPayoff(Number(e.target.value))}
                 className="mt-3 w-full accent-[#B08D57]"
               />
-              <div className="mt-1 flex justify-between font-mono text-xs uppercase tracking-[0.14em] text-navy/70">
+              <div className="mt-1 flex justify-between font-sans text-[15px] font-semibold text-navy">
                 <span>{t.payoffMin}</span><span>{t.payoffMax}</span>
               </div>
             </div>
 
             <div>
-              <label htmlFor="net-commission-rate" className="font-mono text-xs uppercase tracking-[0.12em] text-navy/75">
+              <label htmlFor="net-commission-rate" className="font-sans text-[15px] font-semibold text-navy">
                 {t.commissionLabel}
               </label>
               <div className="mt-3 flex max-w-[12rem] items-center border border-hairline bg-white focus-within:border-gold">
@@ -283,8 +283,8 @@ export function SellerNetCalculator({ sourcePage, lang = "en" }: { sourcePage: s
 
           {/* Live breakdown */}
           <div className="border border-hairline bg-ivory p-5 md:p-8">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{t.breakdownHeading}</p>
-            <dl className="mt-4 space-y-2 font-sans text-sm md:mt-5 md:space-y-3">
+            <p className="font-sans text-[15px] font-semibold text-gold-ink">{t.breakdownHeading}</p>
+            <dl className="mt-4 space-y-2 font-sans text-base md:mt-5 md:space-y-3">
               {[
                 [t.rowSalePrice, usd.format(price), false],
                 [t.rowCommission(commission), `− ${usd.format(rows.commissionAmt)}`, false],
@@ -293,13 +293,13 @@ export function SellerNetCalculator({ sourcePage, lang = "en" }: { sourcePage: s
                 [t.rowPayoff, `− ${usd.format(payoff)}`, false],
               ].map(([label, value]) => (
                 <div key={label as string} className="flex items-baseline justify-between gap-4">
-                  <dt className="text-navy/70">{label}</dt>
-                  <dd className="font-mono text-[13px] text-navy-deep whitespace-nowrap">{value}</dd>
+                  <dt className="text-navy/85">{label}</dt>
+                  <dd className="font-sans text-base font-semibold lining-nums text-navy-deep whitespace-nowrap">{value}</dd>
                 </div>
               ))}
             </dl>
             <div className="mt-4 border-t border-gold/30 pt-3 flex items-baseline justify-between gap-4 md:mt-5 md:pt-4">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-navy/70">{t.netLabel}</p>
+              <p className="font-sans text-[15px] font-semibold text-navy">{t.netLabel}</p>
               <p className="font-serif text-3xl text-navy-deep">{usd.format(Math.max(0, rows.net))}</p>
             </div>
             {commission === null && (
@@ -309,23 +309,23 @@ export function SellerNetCalculator({ sourcePage, lang = "en" }: { sourcePage: s
             {/* Email gate */}
             {status === "success" ? (
               <div className="mt-4 border border-gold/30 bg-white p-4 md:mt-6 md:p-5">
-                <p className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
+                <p className="inline-flex items-center gap-1.5 font-sans text-[15px] font-semibold text-gold-ink">
                   <CheckCircle2 size={13} /> {t.successOnItsWay}
                 </p>
-                <p className="mt-2 font-sans text-sm leading-relaxed text-navy/65">
+                <p className="mt-2 font-sans text-sm leading-relaxed text-navy/80">
                   {t.successBody}
                 </p>
                 <a
                   href={LEAD_MAGNETS.sellerNetSheet.url}
                   download
-                  className="mt-3 inline-flex items-center gap-2 bg-navy-deep px-5 py-3 font-mono text-xs uppercase tracking-[0.12em] text-white transition-opacity hover:opacity-90"
+                  className="mt-3 inline-flex items-center gap-2 bg-navy-deep px-5 py-3 font-sans text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
                 >
                   {t.downloadLabel} <ArrowRight size={13} />
                 </a>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="mt-4 md:mt-6">
-                <p className="font-sans text-[13px] leading-relaxed text-navy/65">
+                <p className="font-sans text-[15px] leading-relaxed text-navy/80">
                   {t.formIntro}
                 </p>
                 <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
@@ -350,13 +350,13 @@ export function SellerNetCalculator({ sourcePage, lang = "en" }: { sourcePage: s
                 )}
                 <button
                   type="submit" disabled={status === "submitting"}
-                  className="mt-3 flex w-full items-center justify-center gap-2 bg-gold px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90 disabled:opacity-60"
+                  className="mt-3 flex w-full items-center justify-center gap-2 min-h-[52px] bg-gold px-6 py-3.5 font-sans text-base font-bold text-navy-deep transition-opacity hover:opacity-90 disabled:opacity-60"
                 >
                   {status === "submitting"
                     ? <><Loader2 size={14} className="animate-spin" /> {t.submittingLabel}</>
                     : <>{t.submitLabel} <ArrowRight size={14} /></>}
                 </button>
-                <p className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-navy/70">
+                <p className="mt-2.5 inline-flex items-center gap-1.5 font-sans text-[15px] font-semibold text-navy">
                   <Lock size={9} className="text-gold-ink" /> {t.confidentialLine}
                 </p>
               </form>
