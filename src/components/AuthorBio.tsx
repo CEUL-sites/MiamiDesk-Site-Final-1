@@ -1,75 +1,35 @@
 import { Link } from 'react-router-dom';
 import { CONTACT } from '../constants';
+import figures from '../data/figures.json';
 
-/**
- * AuthorBio — E-E-A-T author card for Carlos Uzcategui.
- * Rendered on every journal post after the article body and FAQ.
- * No props required; all data sourced from CONTACT constants.
- */
-export function AuthorBio() {
+const COPY = {
+  en: {
+    label: 'About the author',
+    alt: 'Carlos Uzcategui, Florida licensed real estate sales associate',
+    body: `Licensed in Florida since 2001, ${figures.yearsLicensed.value} years. Carlos sells homes in Miami-Dade, Broward and Palm Beach with United Realty Group, in English and Spanish, and holds the SRS, CLHMS and SFR designations.`,
+    more: 'More about Carlos', talk: 'Talk with Carlos', talkHref: '/contact#listing-request',
+  },
+  es: {
+    label: 'Sobre el autor',
+    alt: 'Carlos Uzcategui, agente asociado con licencia de Florida',
+    body: `Con licencia en Florida desde 2001, ${figures.yearsLicensed.value} años. Carlos vende viviendas en Miami-Dade, Broward y Palm Beach con United Realty Group, en español e inglés, y tiene las certificaciones SRS, CLHMS y SFR.`,
+    more: 'Más sobre Carlos', talk: 'Hable con Carlos', talkHref: '/es/contacto#listing-request',
+  },
+} as const;
+
+/** Who wrote the article, with his licence history and direct links. Shown under every journal post. */
+export function AuthorBio({ lang = 'en' }: { lang?: 'en' | 'es' }) {
+  const t = COPY[lang];
   return (
-    <aside
-      aria-label="About the author"
-      className="border border-hairline bg-ivory p-7 md:p-9"
-    >
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-        {/* Headshot */}
-        <div className="shrink-0">
-          <img
-            src={CONTACT.headshotSmall}
-            alt="Carlos Uzcategui, REALTOR®, Florida license SL705771"
-            width={96}
-            height={96}
-            className="h-24 w-24 rounded-full object-cover border border-bone"
-            loading="lazy"
-          />
-        </div>
-
-        {/* Text block */}
-        <div className="min-w-0">
-          {/* Label */}
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-2">
-            About the Author
-          </p>
-
-          {/* Name */}
-          <h3 className="font-serif text-xl text-navy-deep leading-snug">
-            Carlos Uzcategui
-          </h3>
-
-          {/* Credential line */}
-          <p className="mt-1 font-mono text-xs uppercase tracking-[0.14em] text-navy/70 leading-relaxed">
-            REALTOR® · Florida License SL705771 · Licensed since 2001 · CLHMS · Certified Seller Representative · United Realty Group
-          </p>
-
-          {/* E-E-A-T bio */}
-          <p className="mt-4 font-sans text-sm leading-relaxed text-navy/70">
-            Carlos Uzcategui has been active in South Florida residential real estate
-            since 2001, accumulating transactional experience across Miami-Dade, Broward,
-            and Palm Beach Counties on the Miami and South Florida REALTORS® MLS. His
-            bilingual English and Spanish practice serves both domestic clients and
-            internationally based owners — including those evaluating their position in
-            the current market before deciding to list. As an associate of United Realty
-            Group and its Florida office network, Carlos coordinates directly
-            with the buyer-agent community throughout South Florida.
-          </p>
-
-          {/* Internal links */}
-          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-            <Link
-              to="/about"
-              className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink hover:text-gold transition-colors"
-            >
-              More about Carlos →
-            </Link>
-            <Link
-              to="/contact"
-              className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink hover:text-gold transition-colors"
-            >
-              Request a private seller strategy review →
-            </Link>
-          </div>
-        </div>
+    <aside className="ja-author" aria-label={t.label}>
+      <img src={CONTACT.headshotSmall} alt={t.alt} width="96" height="96" loading="lazy" decoding="async" />
+      <div>
+        <h2>Carlos Uzcategui</h2>
+        <p>{t.body}</p>
+        <p className="sv-links">
+          <Link className="sv-link" to="/about">{t.more}</Link>
+          <Link className="sv-link" to={t.talkHref}>{t.talk}</Link>
+        </p>
       </div>
     </aside>
   );

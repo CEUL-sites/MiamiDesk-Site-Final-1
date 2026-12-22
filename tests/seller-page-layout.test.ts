@@ -81,15 +81,20 @@ test("journal index paginates initial grid to 12 articles, elevates featured bri
   const page = await readFile("src/pages/JournalListPage.tsx", "utf8");
   assert.match(page, /pb-28 lg:pb-0/);
   assert.match(page, /const INITIAL_VISIBLE_COUNT = 12/);
-  assert.match(page, /Featured Briefing/);
+  assert.match(page, /\[sellerFeature, featuredPost\]/);
   assert.match(page, /id="journal-list-breadcrumb"/);
-  assert.match(page, /Complete Publication Index/);
+  assert.match(page, /See all \{posts\.length\} articles by title/);
+  assert.match(page, /\{posts\.map\(\(post\) => \(\s*<li key=\{post\.slug\}><Link/);
 });
 
 test("contact page surfaces direct advisory channels in top fold, renders FaqAccordion with FAQPage and BreadcrumbList schema, and reserves mobile sticky CTA space", async () => {
   const page = await readFile("src/pages/ContactPage.tsx", "utf8");
   assert.match(page, /pb-28 lg:pb-0/);
-  assert.match(page, /Direct Advisory Channels/);
+  const hero = await readFile("src/components/ContactSections.tsx", "utf8");
+  assert.match(page, /<ContactHero desk=\{desk\}>/);
+  assert.match(hero, /CONTACT\.phoneUSLink/);
+  assert.match(hero, /CONTACT\.whatsappHello/);
+  assert.match(hero, /mailto:/);
   assert.match(page, /<FaqAccordion faqs=\{CONTACT_FAQS\}/);
   assert.match(page, /id="contact-faq"/);
   assert.match(page, /id="contact-breadcrumb"/);
@@ -160,8 +165,9 @@ test("the seller campaign has one review form directly after the personal hero a
   assert.ok(page.indexOf('id="contact"') < page.indexOf("<SellerVideoExplainers />"));
   assert.match(hero, /href="#contact"/);
   assert.match(hero, /hh-button seller-reach-primary/, "keep CookieBanner’s desktop CTA visibility observer");
-  // A real photograph of Carlos replaced the generated house video.
-  assert.match(hero, /carlos-waterfront-editorial-20261012\.jpg/);
+  // Carlos asked for a home-tour film here (2026-12-22). His photograph closes the page.
+  assert.match(hero, /useHomeTour\(lang, "sv-hero-photo sv-hero-photo--film"\)/);
+  assert.match(page, /<CarlosBand source="sellers_close" \/>/);
   assert.doesNotMatch(hero, /<LazyVideo|<video/);
   assert.match(hero, /href="#post-occupancy-video"/);
   assert.doesNotMatch(hero, /<HouseBotHero|role="tab"/);

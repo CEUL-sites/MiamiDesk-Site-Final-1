@@ -36,7 +36,7 @@ const NAV_ITEMS_ES: NavItem[] = [
   { name: "Agentes",     href: "/es/agentes" },
   { name: "Global Desk", href: "/es/spain-desk" },
   { name: "Journal",     href: "/journal" },
-  { name: "Contacto",    href: "/contact", menuOnly: true },
+  { name: "Contacto",    href: "/es/contacto", menuOnly: true },
 ];
 
 /** Brokerage first and larger; Carlos beneath it. Text, so it stays sharp and readable at every size. */
@@ -84,7 +84,8 @@ export function Navbar() {
   const navItems = es ? NAV_ITEMS_ES : NAV_ITEMS;
   const talkLabel = es ? "Hable con Carlos" : "Talk with Carlos";
   // Seller pages go to the seller form; other English pages go to the contact page, whose form asks what the visitor needs.
-  const talkHref = currentPath === "/sell" ? "#contact"
+  const talkHref = currentPath === "/contact" || currentPath === "/es/contacto" ? "#listing-request"
+    : currentPath === "/sell" ? "#contact"
     : currentPath === "/es/vender" ? "#informe"
     : es ? "/es#list-here"
     : currentPath === "/" || currentPath.startsWith("/sell-") ? "/#list-here"

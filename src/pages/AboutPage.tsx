@@ -467,6 +467,7 @@ export default function AboutPage() {
 
         {/* Section 3: Professional Background & Institutional Brokerage Proof */}
         <AboutContact
+          id="background"
           showForm={false}
           compact
           title="Professional Background & Infrastructure"

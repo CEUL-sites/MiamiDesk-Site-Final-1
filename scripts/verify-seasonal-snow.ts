@@ -51,6 +51,7 @@ for (const inactiveRoute of [
   "/es/gracias/agente",
   "/leave-a-review",
   "/contact",
+  "/es/contacto",
   "/about",
   "/reviews",
   "/listings",

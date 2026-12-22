@@ -1,16 +1,32 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, type FormEvent } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { JsonLd } from '../components/SEO/JsonLd';
 import { Link } from 'react-router-dom';
-import { Search, X, BookOpen, Clock, ArrowRight, ChevronDown } from 'lucide-react';
-import { AuroraBackground } from '../components/AuroraBackground';
+import '../components/landing-entry.css';
+import '../components/home-hero.css';
+import '../components/service-pages.css';
+import '../components/journal-pages.css';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { MobileStickyCTA } from '../components/MobileStickyCTA';
 import { getAllPosts, type PostMeta } from '../lib/markdown';
 import { FEATURED_JOURNAL_SLUG, getJournalListPosts } from './journalListModel';
+import { cardImages, inTopic, JOURNAL_TOPICS, SELLER_QUESTIONS, topicImage, topicLabel, type TopicKey } from './journalTopics';
 
 const INITIAL_VISIBLE_COUNT = 12;
+const SELLER_FEATURE_SLUG = 'post-occupancy-agreement-south-florida-2026';
+
+/** Short, plain titles for the two large pieces; the articles keep their own headlines. */
+const FEATURE_COPY: Record<string, { title: string; body: string }> = {
+  [SELLER_FEATURE_SLUG]: {
+    title: 'Sell first, move later',
+    body: 'How a post-occupancy agreement lets you close your sale and stay in the home while you find the next one.',
+  },
+  [FEATURED_JOURNAL_SLUG]: {
+    title: 'Your property abroad, in front of Miami agents',
+    body: 'How the Miami Global Listings Desk presents international property to South Florida buyer agents, and what has to be verified first.',
+  },
+};
 
 function formatDate(iso: string): string {
   if (!iso) return '';
@@ -55,52 +71,48 @@ function diversifyPostsForFeed(posts: PostMeta[]): PostMeta[] {
 
 export default function JournalListPage() {
   const posts = useMemo(() => getJournalListPosts(getAllPosts()), []);
-  const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [activeTopic, setActiveTopic] = useState<TopicKey>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_VISIBLE_COUNT);
-
-  const categories = useMemo(() => {
-    const set = new Set<string>();
-    getAllPosts().forEach((p) => {
-      if (p.category) set.add(p.category);
-    });
-    return ['All', ...Array.from(set)];
-  }, []);
 
   const featuredPost = useMemo(
     () => posts.find((p) => p.slug === FEATURED_JOURNAL_SLUG) ?? posts[0],
     [posts],
   );
 
-  const isDefaultUnfilteredView = activeCategory === 'All' && !searchQuery.trim();
+  const sellerFeature = useMemo(() => posts.find((p) => p.slug === SELLER_FEATURE_SLUG), [posts]);
+
+  const isDefaultUnfilteredView = activeTopic === 'all' && !searchQuery.trim();
 
   const filteredPosts = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
     const matching = posts.filter((post) => {
-      const matchesCategory = activeCategory === 'All' || post.category === activeCategory;
+      const matchesTopic = inTopic(post, activeTopic);
       const matchesSearch =
         !q ||
         post.title.toLowerCase().includes(q) ||
         post.excerpt.toLowerCase().includes(q) ||
         post.slug.toLowerCase().includes(q);
-      return matchesCategory && matchesSearch;
+      return matchesTopic && matchesSearch;
     });
 
-    if (activeCategory === 'All' && !q) {
-      const withoutFeatured = matching.filter((p) => p.slug !== featuredPost?.slug);
+    if (activeTopic === 'all' && !q) {
+      const withoutFeatured = matching.filter((p) => p.slug !== featuredPost?.slug && p.slug !== SELLER_FEATURE_SLUG);
       return diversifyPostsForFeed(withoutFeatured);
     }
 
     return matching;
-  }, [posts, activeCategory, searchQuery, featuredPost]);
+  }, [posts, activeTopic, searchQuery, featuredPost]);
 
   const visiblePosts = useMemo(
     () => filteredPosts.slice(0, visibleCount),
     [filteredPosts, visibleCount],
   );
 
-  const handleCategoryChange = (cat: string) => {
-    setActiveCategory(cat);
+  const images = useMemo(() => cardImages(visiblePosts), [visiblePosts]);
+
+  const handleTopicChange = (topic: TopicKey) => {
+    setActiveTopic(topic);
     setVisibleCount(INITIAL_VISIBLE_COUNT);
   };
 
@@ -109,8 +121,13 @@ export default function JournalListPage() {
     setVisibleCount(INITIAL_VISIBLE_COUNT);
   };
 
+  const showResults = (event: FormEvent) => {
+    event.preventDefault();
+    document.getElementById('articles')?.scrollIntoView();
+  };
+
   const resetFilters = () => {
-    setActiveCategory('All');
+    setActiveTopic('all');
     setSearchQuery('');
     setVisibleCount(INITIAL_VISIBLE_COUNT);
   };
@@ -172,13 +189,13 @@ export default function JournalListPage() {
         <title>South Florida Real Estate Journal | Carlos Uzcategui</title>
         <meta
           name="description"
-          content="South Florida real estate analysis and seller guides — HOA financials, closing costs, timing strategy, and capital flows. Carlos Uzcategui."
+          content="Plain guides for South Florida owners: what you could keep from a sale, closing costs, condo assessments, selling from abroad and local market reports."
         />
         <link rel="canonical" href="https://homesprofessional.com/journal" />
         <meta property="og:title" content="South Florida Market Journal | Carlos Uzcategui" />
         <meta
           property="og:description"
-          content="Quarterly market analysis and seller insights for South Florida real estate. Absorption rates, international capital flows, and positioning strategy."
+          content="Plain guides for South Florida owners: what you could keep from a sale, closing costs, condo assessments, selling from abroad and local market reports."
         />
         <meta property="og:url" content="https://homesprofessional.com/journal" />
         <meta property="og:type" content="website" />
@@ -187,7 +204,7 @@ export default function JournalListPage() {
         <meta name="twitter:title" content="South Florida Market Journal | Carlos Uzcategui" />
         <meta
           name="twitter:description"
-          content="Quarterly market analysis and seller insights for South Florida real estate. Absorption rates, international capital flows, and positioning strategy."
+          content="Plain guides for South Florida owners: what you could keep from a sale, closing costs, condo assessments, selling from abroad and local market reports."
         />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
       </Helmet>
@@ -195,232 +212,114 @@ export default function JournalListPage() {
       <JsonLd id="journal-list-itemlist" data={itemListSchema} />
       <JsonLd id="journal-list-blog" data={blogSchema} />
 
-      <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-28 lg:pb-0">
+      <main id="main-content" className="sv jn min-h-screen pb-28 lg:pb-0">
         <Navbar />
 
-        {/* ── SECTION 1: Editorial Hero ─────────────────────────────── */}
-        <section className="relative overflow-hidden bg-navy-deep pt-28 pb-6 text-center md:pt-32 md:pb-9">
-          <AuroraBackground />
-          <div className="relative z-10 mx-auto max-w-4xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold font-semibold">
-            HomesProfessional · Carlos Uzcategui
-            </p>
-            <h1 className="mt-3 font-serif text-4xl leading-tight text-white md:text-6xl tracking-tight">
-              South Florida Market Journal
-            </h1>
-          <p className="mt-4 text-base text-white/80">Local sales, pricing decisions and practical guides for your next move.</p>
-          </div>
-        </section>
-
-        {/* ── SECTION 3: Search, Filter & Paginated Intelligence Feed ─ */}
-        <section className="border-b border-hairline bg-white py-5">
-          <div className="mx-auto max-w-7xl px-5 lg:px-8 space-y-4">
-            <div className="relative max-w-xl mx-auto">
-              <Search size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-navy/70" />
+        <section data-hp-entry="JournalHero" className="hh-hero jn-hero" aria-labelledby="journal-title">
+          <picture className="jn-hero-photo">
+            <source media="(max-width: 820px)" srcSet="/images/brickell-bay-sunset-phone.webp" />
+            <img src="/images/brickell-bay-sunset.webp" alt="Sunset over Biscayne Bay and Brickell, Miami" width="1920" height="1080" fetchPriority="high" decoding="async" />
+          </picture>
+          <div className="hh-copy">
+            <h1 id="journal-title">Read this before you sell. <em>South Florida Market Journal</em></h1>
+            <p className="hh-summary">Local sales, costs and contract choices in plain words, by Carlos Uzcategui.</p>
+            <form className="hh-ask" role="search" onSubmit={showResults}>
               <input
-                type="text"
+                type="search"
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder="Search by city or topic"
+                placeholder="Search a city or topic"
                 aria-label="Search market journal articles"
-                className="w-full rounded-full border border-bone bg-ivory/60 pl-11 pr-10 py-3 font-sans text-sm text-navy placeholder:text-navy/65 outline-none transition-all focus:border-gold focus:bg-white focus:ring-2 focus:ring-gold/20"
               />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => handleSearchChange('')}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-navy/70 hover:text-navy"
-                  aria-label="Clear search"
-                >
-                  <X size={15} />
-                </button>
-              )}
-            </div>
-
-            <div className="hp-topic-bar">
-              {categories.map((cat) => {
-                const active = activeCategory === cat;
-                return (
-                  <button
-                    key={cat} aria-pressed={active}
-                    type="button"
-                    onClick={() => handleCategoryChange(cat)}
-                    className={`rounded-full px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.12em] transition-all duration-200 ${
-                      active
-                        ? 'bg-gold text-navy-deep font-bold shadow-sm'
-                        : 'border border-bone bg-ivory/50 text-navy/70 hover:border-gold/60 hover:text-navy'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
+              <button type="submit">Search</button>
+            </form>
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-5 py-12 lg:px-8">
-          {/* Featured Flagship Briefing Banner (shown on default All view) */}
-          {isDefaultUnfilteredView && featuredPost && (
-              <article className="mb-10 overflow-hidden bg-navy-deep text-white">
-                <div className="grid items-center lg:grid-cols-2">
-                  <img className="hp-journal-art" src="/images/hero/global.webp" alt="" />
-                  <div className="p-6 lg:p-10">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="rounded bg-gold px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep">
-                      Featured Briefing
-                    </span>
-                    <span className="rounded border border-gold/35 bg-white/[0.06] px-2.5 py-1 font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                      {featuredPost.category || 'International'}
-                    </span>
-                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-white/60">
-                      {formatDate(featuredPost.date)}
-                      {featuredPost.readTime ? ` · ${featuredPost.readTime} min read` : ''}
-                    </span>
-                  </div>
-                  <h2 className="mt-4 font-serif text-2xl leading-snug text-white sm:text-3xl lg:text-4xl">
-                    {featuredPost.title}
-                  </h2>
-                    <p className="my-5 line-clamp-2 text-sm leading-relaxed text-white/80">{featuredPost.excerpt}</p>
-                  <Link
-                    to={`/journal/${featuredPost.slug}`}
-                    className="inline-flex min-h-11 items-center gap-2 bg-gold px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep transition-colors hover:bg-white"
-                  >
-                    Read Featured Briefing
-                    <ArrowRight size={14} />
-                  </Link>
-                </div>
-              </div>
-            </article>
-          )}
+        <section className="jn-questions" aria-labelledby="questions-title">
+          <h2 id="questions-title" className="sv-title">Start with your question</h2>
+          <ul>
+            {SELLER_QUESTIONS.map(({ question, slug }) => (
+              <li key={slug}><Link to={`/journal/${slug}`}>{question}</Link></li>
+            ))}
+          </ul>
+        </section>
 
-          {/* Filter status bar */}
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-navy/65">
-              {isDefaultUnfilteredView
-                  ? `Latest articles · ${posts.length} in the archive`
-                  : `${visiblePosts.length} of ${filteredPosts.length} matches`}
-            </p>
-            {(activeCategory !== 'All' || searchQuery) && (
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="font-mono text-xs uppercase tracking-[0.14em] text-gold-ink underline hover:text-gold"
-              >
-                Reset filters
-              </button>
-            )}
+        {isDefaultUnfilteredView && (
+          <section className="jn-features" aria-label="Featured articles">
+            {[sellerFeature, featuredPost].map((post) => post && (
+              <article key={post.slug}>
+                <img src={topicImage(post.slug === SELLER_FEATURE_SLUG ? 'moving' : 'abroad')} alt="" width="1200" height="800" loading="lazy" decoding="async" />
+                <div>
+                  <h2><Link to={`/journal/${post.slug}`}>{FEATURE_COPY[post.slug]?.title ?? post.title}</Link></h2>
+                  <p>{FEATURE_COPY[post.slug]?.body ?? post.excerpt}</p>
+                  <span className="sv-link" aria-hidden="true">Read the guide</span>
+                </div>
+              </article>
+            ))}
+          </section>
+        )}
+
+        <section id="articles" className="jn-list" aria-labelledby="articles-title">
+          <div className="jn-list-head">
+            <h2 id="articles-title" className="sv-title">
+              {isDefaultUnfilteredView ? 'Latest articles' : searchQuery.trim() ? `Results for “${searchQuery.trim()}”` : topicLabel(activeTopic)}
+            </h2>
+            <p role="status">{isDefaultUnfilteredView ? `${posts.length} articles` : `${filteredPosts.length} ${filteredPosts.length === 1 ? 'article' : 'articles'}`}</p>
+          </div>
+          <div className="jn-topics" role="group" aria-label="Choose a topic">
+            {JOURNAL_TOPICS.map(({ key, label }) => (
+              <button key={key} type="button" lang={key === 'spanish' ? 'es' : undefined} aria-pressed={activeTopic === key} onClick={() => handleTopicChange(key)}>{label}</button>
+            ))}
           </div>
 
           {filteredPosts.length === 0 ? (
-            <div className="rounded-2xl border border-bone bg-white py-16 text-center shadow-xs">
-              <BookOpen size={32} className="mx-auto text-gold/60 mb-3" />
-              <p className="font-serif text-2xl text-navy">No matching analyses found</p>
-              <p className="mx-auto mt-2 max-w-md font-sans text-sm text-navy/60">
-                Try searching for another neighborhood or resetting the category filter.
+            <div className="jn-empty">
+              <p>No article matches that search yet.</p>
+              <p>
+                <button type="button" className="sv-link" onClick={resetFilters}>Show all articles</button>{' '}
+                <Link className="sv-link" to="/contact#listing-request">Ask Carlos your question</Link>
               </p>
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="mt-5 rounded-full bg-navy px-6 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-white hover:bg-gold hover:text-navy transition-colors"
-              >
-                Show All Articles
-              </button>
             </div>
           ) : (
             <>
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {visiblePosts.map((post,index) => (
-                  <article key={post.slug} className="hp-journal-card">
-                    {index < 3 && <img src={["/images/hero/markets.webp", "/images/hero/buyers.webp", "/images/posters/luxury_home_walkthrough-20261012.jpg"][index]} alt="" loading="lazy" decoding="async" />}
-                    <span className="hp-section-label">{post.category || "Market insight"}</span>
-                    <h2><Link to={`/journal/${post.slug}`}>{post.title}</Link></h2>
-                    <p className="flex flex-wrap items-center gap-2">{formatDate(post.date)}
-                      {post.readTime && <><Clock size={13} aria-hidden="true" />{post.readTime} min read</>}
-                    </p>
+              <div className="jn-grid">
+                {visiblePosts.map((post, index) => (
+                  <article key={post.slug}>
+                    <img src={images[index]} alt="" width="1200" height="800" loading="lazy" decoding="async" />
+                    <h3><Link to={`/journal/${post.slug}`}>{post.title}</Link></h3>
+                    <p>{formatDate(post.date)}{post.readTime ? ` · ${post.readTime} min read` : ''}</p>
                   </article>
                 ))}
               </div>
-
-              {/* Progressive Pagination Controls */}
+              <p className="sv-source">Article pictures are for illustration, some made with AI. They do not show listings.</p>
               {visibleCount < filteredPosts.length && (
-                <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-                  <button
-                    type="button"
-                    onClick={() => setVisibleCount((prev) => prev + INITIAL_VISIBLE_COUNT)}
-                    className="inline-flex min-h-12 items-center gap-2 bg-navy-deep px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-gold hover:text-navy-deep"
-                  >
-                    Load 12 More Analyses ({filteredPosts.length - visibleCount} remaining)
-                    <ChevronDown size={15} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setVisibleCount(filteredPosts.length)}
-                    className="inline-flex min-h-12 items-center gap-2 border border-navy/25 bg-white px-6 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-gold hover:text-gold-ink"
-                  >
-                    View All ({filteredPosts.length})
-                  </button>
-                </div>
+                <button type="button" className="hh-button jn-load" onClick={() => setVisibleCount((prev) => prev + INITIAL_VISIBLE_COUNT)}>
+                  Show {Math.min(INITIAL_VISIBLE_COUNT, filteredPosts.length - visibleCount)} more articles
+                </button>
               )}
             </>
           )}
 
-          {/* Collapsible Complete SEO Archive Directory (keeps all 123 internal links in static DOM) */}
-          <details className="group mt-12 rounded-xl border border-bone bg-white p-6 shadow-2xs">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg text-navy-deep marker:hidden">
-              <div>
-                <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink block">
-                  Complete Publication Index
-                </span>
-                <span className="mt-1 block font-serif text-xl text-navy-deep">
-                  Browse All {posts.length} Published Market Analyses &amp; City Guides
-                </span>
-              </div>
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-bone text-navy transition-transform group-open:rotate-180">
-                <ChevronDown size={16} />
-              </span>
-            </summary>
-            <div className="mt-6 border-t border-bone pt-6 grid gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Every article stays linked in the page, open or closed. */}
+          <details className="jn-index">
+            <summary>See all {posts.length} articles by title</summary>
+            <ul>
               {posts.map((post) => (
-                <Link
-                  key={post.slug}
-                  to={`/journal/${post.slug}`}
-                  className="font-sans text-xs leading-snug text-navy/75 hover:text-gold-ink hover:underline py-1"
-                >
-                  {post.title}
-                </Link>
+                <li key={post.slug}><Link to={`/journal/${post.slug}`}>{post.title}</Link></li>
               ))}
-            </div>
+            </ul>
           </details>
         </section>
 
-        {/* ── SECTION 4: Bottom Consultation CTA Band ───────────────── */}
-        <section className="bg-navy-deep py-16">
-          <div className="mx-auto max-w-3xl px-6 text-center">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-              South Florida · Private Seller Desk
-            </p>
-            <h2 className="mx-auto mt-4 max-w-xl font-serif text-2xl leading-snug text-white md:text-3xl">
-              What would these numbers mean for your home?
-            </h2>
-            <p className="mx-auto mt-3 max-w-xl font-sans text-sm leading-relaxed text-white/70">
-              Ask Carlos to compare recent sales near you.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <Link
-                to="/sell#contact"
-                className="inline-flex min-h-12 items-center gap-2 bg-gold px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.12em] text-navy-deep transition-colors hover:bg-white"
-              >
-                Request a Strategy Review
-                <ArrowRight size={14} />
-              </Link>
-              <Link
-                to="/home-value"
-                className="inline-flex min-h-12 items-center border border-gold/60 px-7 py-4 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-gold hover:text-navy-deep"
-              >
-                Request a Home Valuation
-              </Link>
-            </div>
+        <section className="jn-close" aria-labelledby="journal-close-title">
+          <div>
+            <h2 id="journal-close-title" className="sv-title">What would these numbers mean for your home?</h2>
+            <p>Give Carlos your address. He compares recent sales near you and shows what you could keep. No listing commitment.</p>
+          </div>
+          <div className="sv-hero-links">
+            <Link className="hh-button" to="/home-value">Get my home value</Link>
+            <Link to="/contact">Talk with Carlos</Link>
           </div>
         </section>
 

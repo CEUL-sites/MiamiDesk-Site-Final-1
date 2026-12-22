@@ -65,6 +65,7 @@ const EsPropiedadesPage  = lazy(() => import('./pages/es/EsPropiedadesPage'));
 const MarketReportPage   = lazy(() => import('./pages/MarketReportPage'));
 const EsInformeMercadoPage = lazy(() => import('./pages/es/EsInformeMercadoPage'));
 const EsAgentesPage      = lazy(() => import('./pages/es/EsAgentesPage'));
+const EsContactoPage     = lazy(() => import('./pages/es/EsContactoPage'));
 const EsGraciasAgentePage = lazy(() => import('./pages/es/EsGraciasAgentePage'));
 const EsSpainDeskPage    = lazy(() => import('./pages/es/EsSpainDeskPage'));
 const EsVenderDoralPage       = lazy(() => import('./pages/es/EsVenderDoralPage'));
@@ -184,6 +185,7 @@ if (rootElement) {
                 <Route path="/market-report"      element={<MarketReportPage />} />
                 <Route path="/es/informe-de-mercado" element={<EsInformeMercadoPage />} />
                 <Route path="/es/agentes"         element={<EsAgentesPage />} />
+                <Route path="/es/contacto"        element={<EsContactoPage />} />
                 <Route path="/es/gracias/agente"  element={<EsGraciasAgentePage />} />
                 <Route path="/es/spain-desk"      element={<EsSpainDeskPage />} />
                 <Route path="/es/venta-de-fincas-rusticas" element={<RanchDeskPage lang="es" />} />
