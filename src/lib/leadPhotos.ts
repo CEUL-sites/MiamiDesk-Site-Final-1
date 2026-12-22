@@ -105,9 +105,16 @@ function deletePhoto(batch: string, index: number) {
 export interface PhotoFields {
   photoBatch: string;
   photoCount: string;
+  /** Only on forms that offer the portal option: "yes" when the owner agreed to show the photos to registered visitors. */
+  portalOptIn?: string;
 }
 
-export function usePropertyPhotos() {
+/**
+ * `portalOption`: the form offers "show these photos on the Miami Global Desk
+ * portal" (properties outside Florida, reviewed before anything is shown).
+ */
+export function usePropertyPhotos({ portalOption = false }: { portalOption?: boolean } = {}) {
+  const [portal, setPortal] = useState(false);
   const [batch, setBatch] = useState(newPhotoBatch);
   const [photos, setPhotos] = useState<LeadPhoto[]>([]);
   const pending = useRef(new Map<number, Promise<boolean>>());
@@ -155,7 +162,8 @@ export function usePropertyPhotos() {
   /** Wait (bounded) for uploads still in flight, then return the fields to submit. */
   const finalize = useCallback(async (maxWaitMs = 25_000): Promise<PhotoFields> => {
     const jobs = [...pending.current.values()];
-    if (jobs.length === 0) return { photoBatch: "", photoCount: "" };
+    const portalField = portalOption ? { portalOptIn: portal && jobs.length > 0 ? "yes" : "no" } : {};
+    if (jobs.length === 0) return { photoBatch: "", photoCount: "", ...portalField };
     // A photo still uploading after the wait is left out of the count; the lead goes anyway.
     const late = Symbol("late");
     const settled = await Promise.race([
@@ -171,20 +179,21 @@ export function usePropertyPhotos() {
     }
     // Send the batch even at count 0 when uploads were still running: late arrivals still attach.
     return count > 0 || settled === late
-      ? { photoBatch: batch, photoCount: String(count) }
-      : { photoBatch: "", photoCount: "" };
-  }, [batch]);
+      ? { photoBatch: batch, photoCount: String(count), ...portalField }
+      : { photoBatch: "", photoCount: "", ...(portalOption ? { portalOptIn: "no" } : {}) };
+  }, [batch, portal, portalOption]);
 
   const reset = useCallback(() => {
     photosRef.current.forEach((p) => URL.revokeObjectURL(p.preview));
     pending.current.clear();
     nextSlot.current = 1;
     setPhotos([]);
+    setPortal(false);
     setBatch(newPhotoBatch());
   }, []);
 
   const uploading = photos.some((p) => p.status === "uploading");
-  return { batch, photos, add, remove, finalize, reset, uploading };
+  return { batch, photos, add, remove, finalize, reset, uploading, portalOption, portal, setPortal };
 }
 
 export type PropertyPhotos = ReturnType<typeof usePropertyPhotos>;

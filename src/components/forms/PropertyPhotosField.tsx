@@ -18,6 +18,8 @@ const COPY = {
     full: `You can add up to ${MAX_PHOTOS} photos.`,
     notImage: "Only image files can be added.",
     status: (n: number) => `${n} of ${MAX_PHOTOS} photos added`,
+    portal:
+      "Show these photos to registered buyers and agents on the Miami Global Desk portal, after review. Only for properties outside Florida. My name, contact details and any fee are never shown.",
   },
   es: {
     label: "Fotos de la propiedad",
@@ -32,6 +34,8 @@ const COPY = {
     full: `Puede agregar hasta ${MAX_PHOTOS} fotos.`,
     notImage: "Solo se pueden agregar imágenes.",
     status: (n: number) => `${n} de ${MAX_PHOTOS} fotos agregadas`,
+    portal:
+      "Mostrar estas fotos a compradores y agentes registrados en el portal del Miami Global Desk, tras su revisión. Solo para inmuebles fuera de Florida. Mi nombre, mis datos de contacto y los honorarios nunca se muestran.",
   },
 } as const;
 
@@ -162,6 +166,17 @@ export function PropertyPhotosField({
         {notice && <p className={`mt-1.5 ${hintCls}`}>{notice}</p>}
         {error && <p className={`mt-1.5 ${dark ? "text-red-300" : "text-red-700"}`}>{error}</p>}
       </div>
+      {photos.portalOption && count > 0 && (
+        <label className={`mt-2.5 flex items-start gap-2.5 font-sans text-xs leading-relaxed ${hintCls}`}>
+          <input
+            type="checkbox"
+            checked={photos.portal}
+            onChange={(e) => photos.setPortal(e.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-[#C9A84C]"
+          />
+          <span>{t.portal}</span>
+        </label>
+      )}
     </div>
   );
 }

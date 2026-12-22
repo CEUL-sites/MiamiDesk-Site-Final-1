@@ -24,7 +24,7 @@ export function Invitation({lang}: {lang:Lang}) {
   </div>;
 }
 
-export function PrivateMatchForm({lang, intent}: {lang:Lang; intent:Exclude<MatchKind,"portfolio">}) {
+export function PrivateMatchForm({lang, intent, onRegistered}: {lang:Lang; intent:Exclude<MatchKind,"portfolio">; /** Called once a buyer brief is received (the portal unlocks its frames). */ onRegistered?: () => void}) {
   const t = (en:string,es:string) => lang === "es" ? es : en;
   const [reference,chooseReference] = useState("");
   const [portfolio,setPortfolio] = useState(false);
@@ -63,6 +63,7 @@ export function PrivateMatchForm({lang, intent}: {lang:Lang; intent:Exclude<Matc
     }
     setStatus("success");
     event("received");
+    if (buyer) onRegistered?.();
     trackLead(buyer ? "agent" : "seller",{form:formName,language:lang,intent:kind});
   }
 

@@ -16,8 +16,8 @@ const INITIAL: Record<string, string> = {
   clientTimeline: "", clientLocation: "", clientPropertyAddress: "", clientSharingConsent: "",
 };
 
-export function ReferralIntakeForm(props: Parameters<typeof FullReferralIntakeForm>[0] & { buyerBrief?: boolean } = {}) {
-  if (props.buyerBrief) return <PrivateMatchForm lang={props.language ?? "en"} intent="buyer" />;
+export function ReferralIntakeForm(props: Parameters<typeof FullReferralIntakeForm>[0] & { buyerBrief?: boolean; onRegistered?: () => void } = {}) {
+  if (props.buyerBrief) return <PrivateMatchForm lang={props.language ?? "en"} intent="buyer" onRegistered={props.onRegistered} />;
   return <FullReferralIntakeForm {...props} />;
 }
 

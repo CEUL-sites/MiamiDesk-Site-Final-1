@@ -241,7 +241,7 @@ export function GlobalDeskListingForm({ lang, start }: { lang: Lang; start?: Lis
     setForm(previous => ({ ...previous, location: start.location, type: start.type }));
   }, [start]);
   // Up to 5 property photos, uploaded on pick and attached to the CRM contact.
-  const photos = usePropertyPhotos();
+  const photos = usePropertyPhotos({ portalOption: true });
   const [documents, setDocuments] = useState<File[]>([]);
   const [authorized, setAuthorized] = useState(false);
   const [consented, setConsented] = useState(false);
@@ -303,6 +303,7 @@ export function GlobalDeskListingForm({ lang, start }: { lang: Lang; start?: Lis
     fd.append("sourcePage", window.location.pathname);
     fd.append("photoBatch", photoFields.photoBatch);
     fd.append("photoCount", photoFields.photoCount);
+    fd.append("portalOptIn", photoFields.portalOptIn ?? "no");
     documents.forEach((file) => fd.append("documents", file, file.name));
 
     const ctrl = new AbortController();
