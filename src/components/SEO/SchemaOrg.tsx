@@ -102,7 +102,7 @@ const sitewideSchema: JsonLdSchema[] = [
       {
         "@type": "EducationalOccupationalCredential",
         credentialCategory: "certification",
-        name: "Certified Seller Representative",
+        name: "Seller Representative Specialist (SRS)",
       },
     ],
     knowsAbout: [

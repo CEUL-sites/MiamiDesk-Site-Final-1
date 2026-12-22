@@ -65,7 +65,7 @@ Two Doral-specific items govern the settlement statement. Individual single-fami
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation as a Sales Associate with United Realty Group. Holding CLHMS and Certified Seller Representative credentials, Carlos advises Doral owners bilingually in English and Spanish with community-level CMA pricing and itemized Miami-Dade net sheets.
+Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation as a Sales Associate with United Realty Group. Holding CLHMS and Seller Representative Specialist (SRS) credentials, Carlos advises Doral owners bilingually in English and Spanish with community-level CMA pricing and itemized Miami-Dade net sheets.
 
 ### 2. The Structural Distribution Advantage
 

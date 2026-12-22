@@ -76,7 +76,7 @@ export function HomepageConsultation({
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2 text-white/85">
                     <span className="inline-flex items-center gap-1 rounded bg-white/[0.06] border border-white/10 px-2.5 py-1 font-mono text-xs uppercase tracking-[0.12em]">
-                      <BadgeCheck size={12} className="text-gold" /> Certified Seller Rep
+                      <BadgeCheck size={12} className="text-gold" /> Seller Representative Specialist (SRS)
                     </span>
                     <span className="inline-flex items-center gap-1 rounded bg-white/[0.06] border border-white/10 px-2.5 py-1 font-mono text-xs uppercase tracking-[0.12em]">
                       <Building2 size={12} className="text-gold" /> United Realty Group

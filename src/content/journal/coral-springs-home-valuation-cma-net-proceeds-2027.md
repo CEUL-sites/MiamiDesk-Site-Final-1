@@ -68,7 +68,7 @@ Four confirmed shifts from late December 2026 through March 2027 shape buyer bud
 
 ## Why Carlos Uzcategui
 
-Licensed since 2001 (Florida License **SL705771**), **Carlos Uzcategui** brings 25 years of South Florida experience as a Sales Associate with **United Realty Group** (**3,500+** agents across **19 Florida office locations**), a CLHMS, and a Certified Seller Representative advising owners in English and Spanish.
+Licensed since 2001 (Florida License **SL705771**), **Carlos Uzcategui** brings 25 years of South Florida experience as a Sales Associate with **United Realty Group** (**3,500+** agents across **19 Florida office locations**), a CLHMS, and a Seller Representative Specialist (SRS) advising owners in English and Spanish.
 
 Through the Miami and South Florida REALTORS® MLS, eligible Coral Springs listings enter the daily working ecosystem of **93,000 members**, **260+** U.S. MLSs via RPR, **437+** international bilateral agreements per the MIAMI REALTORS® Global Council, **11** direct MLS data exchanges, and **200+** global consumer portals in **19 languages**. Distribution does not guarantee sale price, inquiries, or timing; it puts documented pricing and disclosures before active buyer agents.
 

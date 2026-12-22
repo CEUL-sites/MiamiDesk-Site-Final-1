@@ -59,7 +59,7 @@ Before choosing a price, examine recent comparable closings, competing active li
 
 ## Private Seller Strategy Review: experience, distribution and execution
 
-Carlos Uzcategui has been licensed in Florida since 2001, bringing 25 years of experience, CLHMS and Certified Seller Representative credentials, and bilingual English–Spanish coordination. We connect property-level pricing and preparation with cooperating-agent outreach and negotiation through United Realty Group.
+Carlos Uzcategui has been licensed in Florida since 2001, bringing 25 years of experience, CLHMS and Seller Representative Specialist (SRS) credentials, and bilingual English–Spanish coordination. We connect property-level pricing and preparation with cooperating-agent outreach and negotiation through United Realty Group.
 
 The distribution infrastructure has distinct layers:
 

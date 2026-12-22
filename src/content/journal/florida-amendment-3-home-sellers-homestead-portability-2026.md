@@ -114,7 +114,7 @@ Tax preparation makes a listing easier to underwrite. Distribution determines wh
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has held a Florida real estate license since 2001 and brings 25 years of South Florida transactions as a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has held a Florida real estate license since 2001 and brings 25 years of South Florida transactions as a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Seller Representative Specialist (SRS).
 
 Our team works in English and Spanish. We do not give tax or legal advice. We prepare the property side of the file, which means the assessment record, the tax questions a buyer's agent will raise, and a pricing analysis against current MLS comparables, and we coordinate with the owner's CPA and attorney so the sale and the next purchase are planned as one move.
 

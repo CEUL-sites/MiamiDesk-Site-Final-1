@@ -69,7 +69,7 @@ Cuatro fechas entre diciembre de 2026 y marzo de 2027 definen liquidez y neto en
 
 ### 1. Por Qué Carlos Uzcategui Específicamente
 
-Licenciado en Florida desde 2001 (**SL705771**), **Carlos Uzcategui** suma 25 años como Sales Associate en **United Realty Group** (**3,500+ agentes** en **19 Florida office locations** / **19 ubicaciones de oficina en Florida**), con acreditaciones **CLHMS** y **Certified Seller Representative**, asesorando en español e inglés a dueños en Doral y propietarios internacionales vía [Miami Global Desk](/global-desk).
+Licenciado en Florida desde 2001 (**SL705771**), **Carlos Uzcategui** suma 25 años como Sales Associate en **United Realty Group** (**3,500+ agentes** en **19 Florida office locations** / **19 ubicaciones de oficina en Florida**), con acreditaciones **CLHMS** y **Seller Representative Specialist (SRS)**, asesorando en español e inglés a dueños en Doral y propietarios internacionales vía [Miami Global Desk](/global-desk).
 
 ### 2. Ventaja Estructural de Distribución
 

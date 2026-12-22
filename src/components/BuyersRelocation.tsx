@@ -76,7 +76,7 @@ export function BuyersRelocation() {
                 Carlos Uzcategui
               </p>
               <p className="font-mono text-xs uppercase tracking-widest text-navy/70">
-                25 Years · CLHMS · Certified Seller Representative · United Realty Group · FL SL705771
+                25 Years · CLHMS · Seller Representative Specialist (SRS) · United Realty Group · FL SL705771
               </p>
             </div>
           </div>

@@ -59,7 +59,7 @@ export default function EsVenderPage() {
         {/* TODO: native Madrid editor review */}
         <meta
           name="description"
-          content="Vendedores en Sur de Florida: su listado entra en el ecosistema del MLS en el que trabajan a diario más de 90.000 agentes, con 200+ portales. FL SL705771."
+          content="Vendedores en Sur de Florida: su listado entra en el ecosistema del MLS de una asociación de 93.000 miembros, con 200+ portales. FL SL705771."
         />
         <link
           rel="canonical"

@@ -54,7 +54,7 @@ Este esquema es una infraestructura profesional de distribución y cooperación,
 
 ### 1. Por Qué Carlos Uzcategui Específicamente
 
-Licenciado en Florida desde 2001 (`SL705771`), Carlos Uzcategui suma 25 años de experiencia en South Florida con acreditaciones **CLHMS** y **Certified Seller Representative**, atendiendo en español e inglés a propietarios internacionales y agencias colaboradoras vía United Realty Group.
+Licenciado en Florida desde 2001 (`SL705771`), Carlos Uzcategui suma 25 años de experiencia en South Florida con acreditaciones **CLHMS** y **Seller Representative Specialist (SRS)**, atendiendo en español e inglés a propietarios internacionales y agencias colaboradoras vía United Realty Group.
 
 ### 2. Ventaja Estructural de Distribución
 

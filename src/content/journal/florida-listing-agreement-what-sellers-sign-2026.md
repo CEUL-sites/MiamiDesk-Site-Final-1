@@ -87,7 +87,7 @@ The listing agreement is where an owner decides how the property will reach the 
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Seller Representative Specialist (SRS).
 
 Our team works in English and Spanish. Before any owner signs, we walk through the listing agreement clause by clause: the term and its review point, the representation form and its disclosure, the fee and how the buyer's side is handled, and the marketing and distribution we commit to in writing. When a question is legal rather than commercial, we say so and refer it to the owner's attorney. Owners comparing professionals can start with our guide on [how to choose a listing agent in South Florida](/journal/how-to-choose-a-listing-agent-south-florida-2026).
 

@@ -382,8 +382,8 @@ export const handler: Handler = async (event: HandlerEvent) => {
     ? {
         subject: language === "es" ? "Miami Global Desk · Solicitud privada recibida" : "Miami Global Desk · Private request received",
         html: language === "es"
-          ? "<p>Carlos Uzcategui revisará su solicitud y le escribirá sobre los próximos pasos. No se ha aprobado ninguna presentación, publicación ni campaña.</p><p>Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.</p>"
-          : "<p>Carlos Uzcategui will review your request and email you about next steps. No introduction, listing or campaign has been approved.</p><p>Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.</p>",
+          ? "<p>Carlos Uzcategui revisará su solicitud y le escribirá sobre los próximos pasos. No se ha aprobado ninguna presentación, publicación ni campaña.</p><p>Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.</p>"
+          : "<p>Carlos Uzcategui will review your request and email you about next steps. No introduction, listing or campaign has been approved.</p><p>Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.</p>",
       }
     : gilmarBuyer
     ? buildGilmarBuyerEmail(useSpanish, name)

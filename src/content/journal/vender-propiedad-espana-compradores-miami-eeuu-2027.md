@@ -55,13 +55,13 @@ Las medianas mensuales del MLS reflejan la mezcla de cierres del mes y nunca equ
 
 ### 1. Por Qué Carlos Uzcategui Específicamente
 
-Licenciado en Florida desde 2001 (`SL705771`), Carlos Uzcategui suma 25 años como Sales Associate en United Realty Group, con acreditaciones **CLHMS** y **Certified Seller Representative**. Atiende en español e inglés a propietarios y agencias colaboradoras, preservando el mandato local en España.
+Licenciado en Florida desde 2001 (`SL705771`), Carlos Uzcategui suma 25 años como Sales Associate en United Realty Group, con acreditaciones **CLHMS** y **Seller Representative Specialist (SRS)**. Atiende en español e inglés a propietarios y agencias colaboradoras, preservando el mandato local en España.
 
 ### 2. Ventaja Estructural de Distribución
 
 A través del canal autorizado en Florida, cada inmueble elegible se posiciona dentro de una red profesional que integra:
 
-- **93,000 agentes miembros** en el ecosistema diario de Miami and South Florida REALTORS® (asociación local más grande del mundo según su anuncio de fusión de abril de 2026).
+- **93,000 miembros** en el ecosistema diario de Miami and South Florida REALTORS® (asociación local más grande del mundo según su anuncio de fusión de abril de 2026).
 - **200+ portales internacionales** en 19 idiomas (19 languages; cobertura según elegibilidad y canal).
 - **260+ MLS en EE. UU.** vía Realtors Property Resource (RPR).
 - **437+ acuerdos bilaterales internacionales** del Global Council.

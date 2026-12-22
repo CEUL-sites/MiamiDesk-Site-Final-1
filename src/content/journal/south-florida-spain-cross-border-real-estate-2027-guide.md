@@ -54,7 +54,7 @@ Monthly MLS medians reflect the closed sales mix, whereas constant-quality FHFA 
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across Miami-Dade, Broward, and Palm Beach. A Certified Luxury Home Marketing Specialist (CLHMS) and Certified Seller Representative, Carlos works bilingually in English and Spanish with international owners and cooperating agencies. Carlos does not practice outside Florida; via the [Miami Global Desk](/global-desk) and [Spain distribution platform](/spain-mls-listing), originating Spanish agencies retain local client representation and closings.
+Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across Miami-Dade, Broward, and Palm Beach. A Certified Luxury Home Marketing Specialist (CLHMS) and Seller Representative Specialist (SRS), Carlos works bilingually in English and Spanish with international owners and cooperating agencies. Carlos does not practice outside Florida; via the [Miami Global Desk](/global-desk) and [Spain distribution platform](/spain-mls-listing), originating Spanish agencies retain local client representation and closings.
 
 ### 2. The Structural Distribution Advantage
 

@@ -64,7 +64,7 @@ export function AdvisorBrand() {
                 transition={{ duration: 0.7, delay: 0.3 }}
                 className="mt-5 flex flex-wrap gap-2 md:mt-8"
               >
-                {["CLHMS", "Certified Seller Rep", "United Realty Group", "Licensed Since 2001"].map((badge) => (
+                {["CLHMS", "Seller Representative Specialist (SRS)", "United Realty Group", "Licensed Since 2001"].map((badge) => (
                   <span
                     key={badge}
                     className="border border-gold/35 px-3 py-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold/80"
