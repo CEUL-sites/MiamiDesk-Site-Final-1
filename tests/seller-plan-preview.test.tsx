@@ -9,7 +9,7 @@ import {
   readSellerPlanContext,
   saveSellerPlanContext,
 } from "../src/lib/sellerPlanContext";
-import { SellerReview } from "../src/components/forms/SellerReview";
+import { SellerReview, toAmount } from "../src/components/forms/SellerReview";
 import { SellerIntakeForm } from "../src/components/forms/SellerIntakeForm";
 
 function withMockSessionStorage(fn: (store: Map<string, string>) => void) {
@@ -75,8 +75,6 @@ test("SellerReview renders EN and ES preview immediately with 3-tier channel dis
         answers={{ propertyType: "Condo" }}
         update={() => {}}
         focusChannel="national"
-        confirmed={false}
-        confirm={() => {}}
       />,
     );
     assert.doesNotMatch(html, /!/, "zero exclamation marks in public seller preview copy");
@@ -89,26 +87,24 @@ test("SellerReview renders EN and ES preview immediately with 3-tier channel dis
       assert.match(html, /Disponible para propiedades elegibles/);
       assert.match(html, /Sujeto a aprobación o acuerdo/);
       assert.match(html, /Qué coordina Carlos personalmente/);
-      assert.match(html, /Solicitar una revisión privada del precio/);
       assert.match(html, /distinto de la sindicación/);
     } else {
       assert.match(html, /Which buyers could your property reach\?/);
       assert.match(html, /Available for eligible listings/);
       assert.match(html, /Needs approval or written agreement/);
       assert.match(html, /What Carlos personally coordinates/);
-      assert.match(html, /Request a private pricing review/);
       assert.match(html, /research access is distinct from listing syndication/);
     }
   }
 });
 
-test("SellerIntakeForm renders Step 1 preview CTA in EN and ES without gating contact before preview", () => {
+test("SellerIntakeForm asks for the address first in EN and ES and says what comes next", () => {
   const enHtml = renderToStaticMarkup(<SellerIntakeForm sourcePage="sell-weston" />);
-  assert.match(enHtml, /Preview my selling plan/);
+  assert.match(enHtml, /Get my price range/);
   assert.match(enHtml, /name="propertyAddress"/);
 
   const esHtml = renderToStaticMarkup(<SellerIntakeForm sourcePage="es-vender" es />);
-  assert.match(esHtml, /Ver mi plan de venta/);
+  assert.match(esHtml, /Recibir mi rango de precio/);
   assert.match(esHtml, /name="propertyAddress"/);
 });
 
@@ -134,10 +130,24 @@ test("SellerIntakeForm preserves dual pipeline, double-tap lock, and non-PII pla
   assert.match(src, /saveSellerPlanContext\(/);
   assert.match(src, /checked=\{form\.messagingConsent === "yes"\}/);
   assert.doesNotMatch(src, /figures\[0\]|salePrice|mortgagePayoff/);
+  // Contact fields come straight after the address; the planner is optional and below them.
+  assert.ok(src.indexOf('name="phone"') < src.indexOf("<SellerReview"));
+  assert.doesNotMatch(src, /confirmed/);
+  // A bad calculator number inside the closed planner must not block the request.
+  const review = await readFile(new URL("../src/components/forms/SellerReview.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(review, /type="number"|\brequired\b|\bmin=/);
 
   const heroSrc = await readFile(
     new URL("../src/components/HeroSellerForm.tsx", import.meta.url),
     "utf8",
   );
   assert.match(heroSrc, /submittingRef\.current/);
+});
+
+test("calculator amounts accept the ways owners write them", () => {
+  for (const text of ["900000", "900,000", "900.000", "$900,000", "$ 900,000"]) assert.equal(toAmount(text), 900000);
+  assert.equal(toAmount("1,250,000"), 1250000);
+  assert.equal(toAmount("1.250.000"), 1250000);
+  assert.equal(toAmount("1200.50"), 1200.5);
+  assert.ok(Number.isNaN(toAmount("abc")));
 });

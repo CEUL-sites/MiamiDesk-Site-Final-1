@@ -213,3 +213,12 @@ section.hh-hero[data-hp-entry] h1 .sv-keep { display: inline; font: inherit; col
 .sv-film-more { margin-top: clamp(24px, 3vw, 40px); }
 .hh-hero .sv-hero-photo::after { pointer-events: none; }
 .sv-film-toggle--hero { right: clamp(20px, 2.25vw, 32px); bottom: 84px; z-index: 2; width: 44px; height: 44px; }
+
+/* The seller form in the approved look: plain bold labels, bordered fields, one clear button. */
+.sv .si :is(.font-mono) { font-family: var(--font-sans); font-size: 15px; font-weight: 700; letter-spacing: 0; text-transform: none; line-height: 1.45; }
+.sv .si .form-input { min-height: 52px; padding: 13px 14px; border: 1px solid #8b96aa; border-radius: 4px; background: #fff; }
+.sv .si .form-input::placeholder { color: #53617a; opacity: 1; }
+.sv .si .form-input:focus { border-color: #0b1e3f; }
+.sv .si button[type="submit"] { min-height: 54px; border-radius: 3px; font-size: 17px; }
+.sv .si summary { min-height: 44px; font-size: 16px; font-weight: 700; color: #6f5630; }
+.sv .si :is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid #b08d57; outline-offset: 2px; }
