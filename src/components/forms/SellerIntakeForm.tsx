@@ -13,22 +13,12 @@ import { SellerPropertyMap } from "./SellerPropertyMap";
 import { loadGooglePlaces, MAPS_KEY } from "../../lib/googlePlaces";
 import { getCityMarketStats, segmentPeriod } from "../../data/cityMarketStats";
 import { restoreManualAddressEntry } from "../heroSellerFormModel";
+import { addressFromPlace, matchCityFromAddress, PLACE_FIELDS, SELLER_CITIES, type AddressMatch } from "../../lib/propertyAddress";
 import {
   formatChannelLabel,
   saveSellerPlanContext,
   type ChannelFocus,
 } from "../../lib/sellerPlanContext";
-
-const CITIES = [
-  "Aventura", "Bal Harbour", "Boca Raton", "Brickell", "Coconut Grove",
-  "Coral Gables", "Coral Springs", "Doral", "Fort Lauderdale", "Hallandale Beach",
-  "Hialeah", "Hollywood", "Homestead", "Kendall", "Key Biscayne",
-  "Miami", "Miami Beach", "Miami Lakes", "Miramar", "Palm Beach",
-  "Davie", "Cooper City", "Southwest Ranches", "Pembroke Pines", "Pinecrest", "Plantation", "Pompano Beach", "South Miami",
-  "Sunny Isles Beach", "Sunrise", "Weston", "West Palm Beach",
-  "Boynton Beach", "Delray Beach", "Lighthouse Point", "Palm Beach Gardens",
-  "Royal Palm Beach", "Tamarac", "Wellington", "Other",
-];
 
 const VALUE_BANDS = [
   "Not sure yet", "Under $500K", "$500K – $1M", "$1M – $2M", "$2M – $5M", "$5M – $10M", "$10M – $25M", "$25M+",
@@ -49,16 +39,6 @@ function encodeForm(data: Record<string, string>) {
   return new URLSearchParams(data).toString();
 }
 
-// Best-effort city detection from free-typed address text (e.g. "...,
-// Weston, FL 33331") — the fallback for visitors who type their address
-// instead of choosing a Google Places suggestion, so step 1 never depends
-// on Places actually working.
-function matchCityFromAddress(address: string): string {
-  const lower = address.toLowerCase();
-  return CITIES.filter((c) => c !== "Other" && lower.includes(c.toLowerCase()))
-    .sort((a, b) => b.length - a.length)[0] ?? "";
-}
-
 function journalConversionSource(defaultSource: string): string {
   if (typeof window === "undefined") return defaultSource;
   const params = new URLSearchParams(window.location.search);
@@ -70,7 +50,11 @@ function journalConversionSource(defaultSource: string): string {
   return `${defaultSource}|journal:${origin}|offer:${offer}|cta:${cta}`.slice(0, 200);
 }
 
-export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { sourcePage?: string; es?:boolean } = {}) {
+/**
+ * `start` is an address already given elsewhere on the page (the city page heroes).
+ * Each new object opens the form at step 2 with that address.
+ */
+export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start = null }: { sourcePage?: string; es?:boolean; start?: AddressMatch | null } = {}) {
   const guard=useFormGuard();
   const [answers,update]=useState<Record<string,string>>({});
   const [focusChannel, setFocusChannel] = useState<ChannelFocus>("local");
@@ -88,8 +72,10 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
   const [err, setErr] = useState("");
   const [stepErr, setStepErr] = useState("");
   const mapSectionRef = useRef<HTMLHeadingElement>(null);
+  // True once the visitor picks a city in the menu; a detected city never overrides that choice.
+  const cityChosen = useRef(false);
   const placesListener = useRef<google.maps.MapsEventListener | null>(null);
-  const pendingMatch = useRef<((match: Record<string, string> | null) => void) | null>(null);
+  const pendingMatch = useRef<((match: AddressMatch | null) => void) | null>(null);
   const [matching, setMatching] = useState(false);
   const photos = usePropertyPhotos();
   const addressRef = useRef<HTMLInputElement>(null);
@@ -173,23 +159,12 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
         const ac = new window.google.maps.places.Autocomplete(input, {
           types: ["address"],
           componentRestrictions: { country: ["us"] },
-          fields: ["formatted_address", "geometry", "place_id", "address_components"],
+          fields: PLACE_FIELDS,
         });
         placesListener.current = ac.addListener("place_changed", () => {
           if (addressRef.current !== input) return;
-          const place = ac.getPlace();
-          const addr = place.formatted_address ?? input.value;
-          const lat = place.geometry?.location?.lat() ?? null;
-          const lng = place.geometry?.location?.lng() ?? null;
-          const locality = place.address_components?.find((c) => c.types.includes("locality"))?.long_name ?? "";
-          const matchedCity = CITIES.find((c) => c.toLowerCase() === locality.toLowerCase()) ?? "";
-          const match = {
-            propertyAddress: addr,
-            lat: lat != null ? String(lat) : "",
-            lng: lng != null ? String(lng) : "",
-            placeId: place.place_id ?? "",
-            city: matchedCity || matchCityFromAddress(addr),
-          };
+          const match = addressFromPlace(ac.getPlace(), input.value);
+          cityChosen.current = false;
           setForm((f) => ({ ...f, ...match }));
           pendingMatch.current?.(match);
         });
@@ -211,11 +186,11 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
     const visible = input.value.trim();
     let selected = form;
     if (visible && visible !== form.propertyAddress.trim()) {
-      selected = { ...form, propertyAddress: visible, city: matchCityFromAddress(visible) || (form.placeId ? "" : form.city), lat: "", lng: "", placeId: "" };
+      selected = { ...form, propertyAddress: visible, city: matchCityFromAddress(visible) || (cityChosen.current ? form.city : ""), lat: "", lng: "", placeId: "" };
       setForm(selected);
       if (placesListener.current) {
         setMatching(true);
-        const match = await new Promise<Record<string, string> | null>((resolve) => {
+        const match = await new Promise<AddressMatch | null>((resolve) => {
           const timer = window.setTimeout(() => pendingMatch.current?.(null), 4000);
           pendingMatch.current = (value) => {
             window.clearTimeout(timer);
@@ -223,8 +198,8 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
             resolve(value);
           };
         });
-        if (addressRef.current !== input) return;
         setMatching(false);
+        if (addressRef.current !== input) return;
         if (match) selected = { ...selected, ...match };
       }
     }
@@ -240,9 +215,18 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
     // recognize the locality) was stuck on step 1 indefinitely. Fall back to
     // matching a city name in the typed address, then "Other", so entering an
     // address always lets you continue.
-    const city = selected.city || matchCityFromAddress(address) || "Other";
+    openPlan({
+      propertyAddress: address,
+      city: selected.city || matchCityFromAddress(address) || "Other",
+      lat: selected.lat,
+      lng: selected.lng,
+      placeId: selected.placeId,
+    }, "step1");
+  };
+
+  const openPlan = (property: AddressMatch, origin: "step1" | "hero-step1") => {
     setStepErr("");
-    setForm((f) => ({ ...f, ...selected, city, propertyAddress: address }));
+    setForm((f) => ({ ...f, ...property }));
 
     // Record the partial lead immediately — even if the visitor never
     // completes step 2, Carlos sees the address in the lead sheet.
@@ -252,21 +236,36 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
       body: encodeForm({
         "form-name": "seller-valuation-step1",
         "bot-field": "",
-        propertyAddress: address,
-        city,
-        lat: selected.lat,
-        lng: selected.lng,
-        placeId: selected.placeId,
-        sourcePage: `${effectiveSourcePage}-step1`.slice(0, 200),
+        ...property,
+        sourcePage: `${effectiveSourcePage}-${origin}`.slice(0, 200),
         ...getAttribution(),
       }),
     }).catch(() => {});
-    trackFunnelEvent("seller_intake_step1", { city, page: effectiveSourcePage });
+    trackFunnelEvent("seller_intake_step1", { city: property.city, page: effectiveSourcePage });
     pushEvent("valuation_start", { form_name: "seller-intake", page: effectiveSourcePage });
 
     pushEvent("property_address_entered",{form_name:"seller-intake"});
     setStep(2);
   };
+
+  useEffect(() => {
+    if (!start || (locked.current && status !== "success")) return;
+    // The same address again only returns the visitor to the plan: no second lead.
+    if (step !== 2 || start.propertyAddress !== form.propertyAddress) {
+      locked.current = false;
+      cityChosen.current = false;
+      setStatus("idle");
+      handleFormFocus();
+      confirm(false);
+      openPlan(start, "hero-step1");
+    }
+    const frame = window.requestAnimationFrame(() => {
+      const heading = mapSectionRef.current;
+      heading?.focus({ preventScroll: true });
+      (heading ?? document.getElementById("contact"))?.scrollIntoView({ block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [start]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -391,7 +390,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
     <div data-sticky-cta-guard ref={guard} className="border border-bone bg-white">
       <div className={`border-b border-bone bg-navy-deep px-5 sm:px-8 ${addressFirst ? "flex flex-wrap items-center justify-between gap-2 py-3" : "py-5"}`}>
         {!addressFirst && <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t("Confidential Seller Desk","Consulta privada de venta")}</p>}
-        <h3 ref={mapSectionRef} tabIndex={-1} className={`font-serif text-2xl text-white ${addressFirst ? "" : "mt-2"}`}>
+        <h3 ref={mapSectionRef} tabIndex={-1} className={`scroll-mt-36 font-serif text-2xl text-white ${addressFirst ? "" : "mt-2"}`}>
           {addressFirst ? t("Property location","Ubicación") : step === 1 ? t("Where is the property?","¿Dónde está la propiedad?") : t("Your selling plan preview","Vista previa de su plan de venta")}
         </h3>
         {!addressFirst && <p className="mt-2 font-sans text-sm leading-relaxed text-white/75">
@@ -426,7 +425,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
                   setForm((current) => ({
                     ...current,
                     propertyAddress,
-                    city: current.placeId || current.city === matchCityFromAddress(current.propertyAddress) || current.city === "Other" ? "" : current.city,
+                    city: cityChosen.current ? current.city : "",
                     lat: "",
                     lng: "",
                     placeId: "",
@@ -438,9 +437,9 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
           </Field>
 
           <Field label={t("City (auto-detected from your address if left blank)","Ciudad (detección automática si se deja en blanco)")}>
-            <select disabled={matching} name="city" className="form-input w-full" value={form.city} onChange={set("city")}>
+            <select disabled={matching} name="city" className="form-input w-full" value={form.city} onChange={(event) => { cityChosen.current = event.target.value !== ""; set("city")(event); }}>
               <option value="">{t("Select city…","Elija ciudad…")}</option>
-              {CITIES.map((c) => <option key={c}>{c}</option>)}
+              {SELLER_CITIES.map((c) => <option key={c} value={c}>{es && c === "Other" ? "Otra ciudad" : c}</option>)}
             </select>
           </Field>
 
@@ -454,7 +453,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
           </button>
 
           <p className="text-center font-sans text-xs leading-relaxed text-navy/75">
-            {t("Next, preview buyer channels, nearby closed sales, and net-proceeds scenarios before sharing contact details.","A continuación verá los canales de compradores, ventas cercanas y escenarios netos antes de facilitar sus datos de contacto.")}
+            {t("Next, see ways to reach buyers and test what you might keep after costs, before sharing contact details.","A continuación verá cómo llegar a compradores y podrá calcular cuánto recibiría después de gastos, antes de dar sus datos de contacto.")}
           </p>
           <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
             {t("Confidential · No listing commitment","Confidencial · Sin compromiso de venta")} · {CONTACT.licenseDisplay}
@@ -533,7 +532,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
                 </div>
               </div>
               <p className="mt-4 font-sans text-xs leading-relaxed text-navy/70">
-                {es ? "Ventas cerradas de "+snapshot.dataCity+" ("+snapshotSeg.period+"), según MIAMI REALTORS® + RWorld y Florida Realtors®. Datos del mercado, no una valoración individual." : <>{snapshotSeg.period} {snapshotSeg.name} closed sales reported for {snapshot.dataCity}, per
+                {es ? "Ventas cerradas de "+(snapshotSeg.name==="single-family"?"casas unifamiliares":"condominios y townhomes")+" en "+snapshot.dataCity+", "+snapshotSeg.period.replace(/^Q([1-4]) /,(_,n)=>["primer","segundo","tercer","cuarto"][Number(n)-1]+" trimestre de ")+", según MIAMI REALTORS® + RWorld y Florida Realtors®. Datos del mercado, no una valoración individual." : <>{snapshotSeg.period} {snapshotSeg.name} closed sales reported for {snapshot.dataCity}, per
                 MIAMI REALTORS® + RWorld, based on MLS data compiled by Florida Realtors®.
                 Your full analysis — comparables, absorption, and positioning — is prepared by our team. Complete the details below to receive it.</>}
               </p>

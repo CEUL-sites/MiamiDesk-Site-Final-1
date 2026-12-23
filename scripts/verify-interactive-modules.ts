@@ -184,6 +184,9 @@ const landingPages = [
   ...globSync("src/pages/es/EsVender*Page.tsx"),
 ];
 let accordionPages = 0;
+// The city pages share one template, which must itself render the accordion.
+const cityTemplate = await readFile("src/components/CitySellerPage.tsx", "utf8");
+assert.match(cityTemplate, /import \{ FaqAccordion \}[\s\S]*<FaqAccordion faqs=\{faqs\}/, "the city page template must render the FAQ accordion");
 for (const file of landingPages) {
   const src = await readFile(file, "utf8");
   assert.doesNotMatch(
@@ -191,7 +194,8 @@ for (const file of landingPages) {
     /divide-y divide-white\/8/,
     `${file} still renders the flat FAQ block — replace it with <FaqAccordion />`,
   );
-  if (src.includes("<FaqAccordion")) {
+  if (src.includes("<CitySellerPage content=")) accordionPages += 1;
+  else if (src.includes("<FaqAccordion")) {
     accordionPages += 1;
     assert.match(
       src,

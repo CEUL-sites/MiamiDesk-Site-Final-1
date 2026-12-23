@@ -1,371 +1,67 @@
-import { Helmet } from "react-helmet-async";
-import { JsonLd } from "../../components/SEO/JsonLd";
-import { BadgeCheck, ChevronRight, Download, MessageSquare } from "lucide-react";
-import { Navbar } from "../../components/Navbar";
-import { HeroSellerForm } from "../../components/HeroSellerForm";
-import { Footer } from "../../components/Footer";
-import { CityClosedSales } from "../../components/CityClosedSales";
-import { MobileStickyCTA } from "../../components/MobileStickyCTA";
-import { DesktopStickyCTA } from "../../components/DesktopStickyCTA";
-import { ExitIntentModal } from "../../components/ExitIntentModal";
-import { LazyVideo } from "../../components/LazyVideo";
-import { SellerNetCalculator } from "../../components/SellerNetCalculator";
-import { NeighborhoodMarketStats } from "../../components/NeighborhoodMarketStats";
-import { FaqAccordion } from "../../components/FaqAccordion";
-import { CONTACT, LEAD_MAGNETS } from "../../constants";
-import { HeroTitle } from "../../components/HeroTitle";
-import { ASSOCIATION_RANK_NOTE } from "../../data/figures";
+import { CitySellerPage, type CitySellerContent } from "../../components/CitySellerPage";
 
-// Spanish equivalent of src/pages/SellCoralGablesPage.tsx — same claims,
-// market figures (src/data/cityMarketStats.ts), and compliance ceiling,
-// localized. Conversion components mounted the way
-// src/pages/es/EsVenderPage.tsx does: SellerNetCalculator + sticky
-// CTAs/modal with lang="es". SellerIntakeForm, HeroReachBar,
-// CityListingsSample, and NearbyMarkets are English-only UI components
-// (no `lang` prop) and are intentionally not mounted here — see the task
-// report for details.
-
-const CORAL_GABLES_FAQS_ES = [
-  {
-    // TODO: native Madrid editor review
-    q: "¿En qué rango de precios se venden normalmente las casas en Coral Gables?",
-    // TODO: native Madrid editor review
-    a: "Coral Gables es uno de los mercados de lujo más consolidados del condado de Miami-Dade, con un rango que va desde viviendas tradicionales bien mantenidas hasta propiedades frente al agua y renovaciones completas de estilo mediterráneo, mientras que los condominios y townhomes se negocian en una franja aparte, por debajo del precio unifamiliar. El posicionamiento exacto depende en gran medida de la calle, el lote y la condición. Carlos ofrece un CMA preciso — análisis comparativo de mercado — para su propiedad específica, sin costo y sin obligación de listar.",
+const PAGE: CitySellerContent = {
+  slug: "es/vender-coral-gables",
+  lang: "es",
+  sourcePage: "es-vender-coral-gables",
+  city: "Coral Gables",
+  seo: {
+    title: "Vender su Casa en Coral Gables, FL",
+    description: "Agente listador en Coral Gables, FL. Precio según arquitectura, lote y estado, MLS y revisión de estrategia gratuita. Carlos Uzcategui, FL SL705771.",
+    ogTitle: "Vender su Casa en Coral Gables | Carlos Uzcategui",
+    ogDescription: "Representación de vendedores en Coral Gables, FL: precio según arquitectura, lote y estado, y presentación en el MLS. Revisión gratuita y confidencial.",
+    twitterTitle: "Vender su Casa en Coral Gables | Carlos Uzcategui, FL SL705771",
+    twitterDescription: "Precio según arquitectura, lote y estado, y presentación en el MLS para vendedores en Coral Gables, FL. Revisión gratuita, sin compromiso de listado.",
   },
-  {
-    // TODO: native Madrid editor review
-    q: "¿Cuánto tiempo toma vender en Coral Gables?",
-    // TODO: native Madrid editor review
-    a: "Las casas bien posicionadas en Coral Gables se han vendido a velocidades variables según el ciclo de mercado, el nivel de precio, la condición y la estrategia de listado. Las propiedades con un precio excesivo en este mercado acumulan días en el mercado rápidamente y suelen venderse por debajo de lo que deberían. Según datos del MLS de Miami y el Sur de Florida REALTORS®, la disciplina de precios y la activación de agentes compradores son los principales predictores del resultado — no el volumen de listados ni la exposición en portales.",
+  alternate: { en: "sell-coral-gables", es: "es/vender-coral-gables" },
+  trail: [
+    { name: "Vender", path: "/es/vender" },
+    { name: "Vender en Coral Gables", path: "/es/vender-coral-gables" },
+  ],
+  service: { name: "Representación de vendedores y listado MLS - Coral Gables, FL" },
+  hero: {
+    title: "Venda su casa en Coral Gables.",
+    second: "Su arquitectura es parte del precio.",
+    summary: "Un techo de tejas, un arco original o una ampliación bien hecha pesan en el valor. Carlos documenta esos detalles y busca ventas de casas parecidas en estilo, lote y estado antes de hablar de precio.",
   },
-  {
-    // TODO: native Madrid editor review
-    q: "¿Quién compra en Coral Gables?",
-    // TODO: native Madrid editor review
-    a: "Coral Gables atrae un perfil de comprador sofisticado: ejecutivos nacionales que se reubican en Miami, compradores de otros estados y del extranjero que se establecen de forma permanente o buscan una segunda residencia, y compradores atraídos por la arquitectura mediterránea, la posibilidad de caminar y la cercanía a Brickell y Downtown. La red de referidos internacionales de Carlos llega directamente a estos segmentos.",
+  local: {
+    title: "El precio por pie cuadrado no explica la arquitectura.",
+    paragraphs: [
+      "Coral Gables se planificó en la década de 1920, y su arquitectura de estilo mediterráneo sigue marcando la ciudad. Junto a casas de esa época hay otras posteriores, construcciones nuevas, propiedades frente al agua, townhomes y condominios.",
+      "Esa variedad hace difícil usar un promedio. Carlos separa las ventas por tipo de casa, revisa qué se conservó y qué se renovó, y reúne los permisos. La ciudad cuida el aspecto exterior de las propiedades, y el comprador querrá saber qué podrá cambiar.",
+    ],
+    factorsTitle: "Qué influye en el precio de una casa en Coral Gables",
+    factors: [
+      { title: "Arquitectura y época", body: "Los detalles originales bien conservados se comparan con casas del mismo estilo y período." },
+      { title: "Calidad de la renovación", body: "Una ampliación con permisos y materiales acordes se explica mejor que una sin documentos." },
+      { title: "Lote y árboles", body: "Cuentan el tamaño, la sombra, la privacidad y el espacio que queda para construir." },
+      { title: "Agua y riesgo de inundación", body: "Un canal, un muelle o la elevación del terreno influyen en el valor y en el seguro." },
+    ],
   },
-  {
-    // TODO: native Madrid editor review
-    q: "¿El vecindario es totalmente transitable a pie y cercano a Brickell?",
-    // TODO: native Madrid editor review
-    a: "Coral Gables limita con Brickell y con Downtown Coconut Grove, con Miracle Mile como su centro comercial. La Universidad de Miami se encuentra dentro de la ciudad. La combinación de arquitectura histórica, arbolado, posibilidad de caminar y cercanía al centro financiero de Miami la convierte en uno de los mercados más consistentemente solicitados del condado de Miami-Dade.",
-  },
-  {
-    // TODO: native Madrid editor review
-    q: "¿Qué incluye la revisión gratuita de estrategia para vendedores?",
-    // TODO: native Madrid editor review
-    a: "Una revisión confidencial que cubre el potencial actual de posicionamiento de su propiedad en el MLS, un análisis de precios basado en datos actuales del MLS de Miami y el Sur de Florida REALTORS®, una evaluación del perfil de comprador y un plan de distribución. Sin compromiso de listado. Envíe el formulario a continuación o contacte a Carlos directamente por WhatsApp.",
-  },
-];
-
-const breadcrumbJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Inicio", item: "https://homesprofessional.com/" },
-    { "@type": "ListItem", position: 2, name: "Español", item: "https://homesprofessional.com/es" },
-    { "@type": "ListItem", position: 3, name: "Vender", item: "https://homesprofessional.com/es/vender" },
-    { "@type": "ListItem", position: 4, name: "Vender en Coral Gables", item: "https://homesprofessional.com/es/vender-coral-gables" },
+  faqs: [
+    {
+      q: "¿En qué rango de precios se venden normalmente las casas en Coral Gables?",
+      a: "El rango es amplio: hay casas tradicionales, renovaciones completas de estilo mediterráneo y propiedades frente al agua. Los condominios y townhomes forman un grupo aparte. El precio depende de la calle, el lote y el estado. Las cifras oficiales de la ciudad están en esta página, y Carlos prepara sin costo una comparación de su propiedad.",
+    },
+    {
+      q: "¿Cuánto tiempo toma vender en Coral Gables?",
+      a: "Varía según el precio, el estado de la casa, el tipo de propiedad y la competencia del momento. Un precio inicial por encima de lo que muestran las ventas comparables puede alargar el proceso y llevar a rebajas. Carlos le da un estimado para su casa, que no es una garantía.",
+    },
+    {
+      q: "¿Cómo se presenta una casa de Coral Gables a los compradores?",
+      a: "Con fotografías fieles, un plano claro y una descripción que explique la arquitectura, las mejoras y el lote. La propiedad entra en el Miami MLS y, si cumple los requisitos, en portales de Estados Unidos y otros países. Carlos también la comparte con su red de agentes. Se ofrece a todos los compradores calificados.",
+    },
+    {
+      q: "¿Se puede caminar en Coral Gables y qué tan cerca está de Brickell?",
+      a: "Depende de la zona. Alrededor de Miracle Mile, su centro comercial, se llega a pie a tiendas y restaurantes. En las zonas residenciales suele hacer falta el auto. La ciudad colinda con Coconut Grove y está a poca distancia de Brickell. Carlos describe la ubicación exacta de su casa en el listado.",
+    },
+    {
+      q: "¿Qué incluye la revisión gratuita de estrategia para vendedores?",
+      a: "Una conversación confidencial con un análisis de precio basado en datos del MLS de Miami and South Florida REALTORS®, las propiedades con las que competiría, un estimado de costos y un plan para presentar su casa. No hay compromiso de listar. Use el formulario de esta página o escriba a Carlos por WhatsApp.",
+    },
   ],
 };
 
 export default function EsVenderCoralGablesPage() {
-  return (
-    <>
-      <Helmet>
-        {/* TODO: native Madrid editor review */}
-        <title>Vender su Casa en Coral Gables, FL</title>
-        {/* TODO: native Madrid editor review */}
-        <meta name="description" content="Agente listador en Coral Gables, FL — MLS de lujo, compradores internacionales. Revisión de estrategia gratuita. Carlos Uzcategui, FL SL705771." />
-        <link rel="canonical" href="https://homesprofessional.com/es/vender-coral-gables" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://homesprofessional.com/es/vender-coral-gables" />
-        {/* TODO: native Madrid editor review */}
-        <meta property="og:title" content="Vender su Casa en Coral Gables | Carlos Uzcategui" />
-        {/* TODO: native Madrid editor review */}
-        <meta property="og:description" content="Representación de vendedores de lujo en Coral Gables, FL: activación en el MLS, red de compradores internacionales. Revisión gratuita y confidencial." />
-        <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
-        <meta name="twitter:card" content="summary_large_image" />
-        {/* TODO: native Madrid editor review */}
-        <meta name="twitter:title" content="Vender su Casa en Coral Gables | Carlos Uzcategui, FL SL705771" />
-        {/* TODO: native Madrid editor review */}
-        <meta name="twitter:description" content="Posicionamiento en el MLS y activación de compradores internacionales para vendedores en Coral Gables, FL. Revisión gratuita, sin compromiso de listado." />
-        <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
-        <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/sell-coral-gables" />
-        <link rel="alternate" hrefLang="en" href="https://homesprofessional.com/sell-coral-gables" />
-        <link rel="alternate" hrefLang="es" href="https://homesprofessional.com/es/vender-coral-gables" />
-      </Helmet>
-      <JsonLd id="es-vender-coral-gables-breadcrumb" data={breadcrumbJsonLd} />
-      <JsonLd id="es-vender-coral-gables-faq" data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": CORAL_GABLES_FAQS_ES.map(faq => ({
-            "@type": "Question",
-            "name": faq.q,
-            "acceptedAnswer": { "@type": "Answer", "text": faq.a }
-          }))
-        }} />
-      <JsonLd id="es-vender-coral-gables-service" data={{
-          "@context": "https://schema.org",
-          "@type": "Service",
-          "name": "Representación de vendedores y listado MLS — Coral Gables, FL",
-          "serviceType": "Real estate listing and seller representation",
-          "areaServed": { "@type": "City", "name": "Coral Gables", "addressRegion": "FL", "addressCountry": "US" },
-          "provider": { "@id": "https://homesprofessional.com/#agent" },
-          "url": "https://homesprofessional.com/es/vender-coral-gables"
-        }} />
-      <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-20 lg:pb-0">
-        <Navbar />
-
-        {/* Hero */}
-        <section className="relative overflow-hidden bg-navy-deep px-6 pt-32 pb-10 md:pt-36 md:pb-12 text-center sm:px-10">
-          <LazyVideo
-            idle
-            src="/videos/advisor-brand.mp4"
-            className="absolute inset-0 h-full w-full object-cover opacity-[0.18] pointer-events-none"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-navy-deep/30 to-navy-deep/80 pointer-events-none" />
-          <div className="relative">
-            {/* TODO: native Madrid editor review */}
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Coral Gables, FL · Asesoría de Lujo para Vendedores</p>
-            {/* TODO: native Madrid editor review */}
-            <HeroTitle
-              lead="Venda su propiedad en Coral Gables con el alcance"
-              payoff="de la asociación local de REALTORS® más grande del mundo."
-              note={ASSOCIATION_RANK_NOTE.es}
-              keep={["Coral Gables"]}
-              tailWords={{ payoff: 5 }}
-            />
-            <p className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/60">
-              {/* TODO: native Madrid editor review */}
-              El grupo de compradores de lujo de Coral Gables es internacional por naturaleza. La arquitectura
-              mediterránea, Miracle Mile y la cercanía con Brickell generan una demanda constante — desde ejecutivos
-              nacionales hasta compradores de otros estados y del extranjero. Venda con el
-              alcance que corresponde a ese público.
-            </p>
-            <ul className="mx-auto mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2.5">
-              {[
-                // TODO: native Madrid editor review
-                "Precio y posicionamiento basados en el MLS",
-                // TODO: native Madrid editor review
-                "Su comprador más probable — local y global",
-                // TODO: native Madrid editor review
-                "Una estimación clara de ganancias netas",
-              ].map((item) => (
-                <li key={item} className="inline-flex items-center gap-2 font-sans text-[13px] text-white/75">
-                  <BadgeCheck size={15} className="flex-shrink-0 text-gold" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <a href="#contact" className="group inline-flex items-center gap-2 bg-gold px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90">
-                {/* TODO: native Madrid editor review */}
-                Ver el Valor de Mi Casa en Coral Gables
-                <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
-              </a>
-              <a href={CONTACT.whatsappUSEs} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-white/20 px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white">
-                <MessageSquare size={14} />
-                {/* TODO: native Madrid editor review */}
-                WhatsApp a Carlos
-              </a>
-            </div>
-
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
-              <span className="flex gap-0.5" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <svg key={i} width="12" height="12" viewBox="0 0 12 12" fill="#B08D57">
-                    <path d="M6 0l1.35 4.15H12L8.32 6.72 9.67 10.87 6 8.3 2.33 10.87 3.68 6.72 0 4.15h4.65z" />
-                  </svg>
-                ))}
-              </span>
-              {/* TODO: native Madrid editor review */}
-              <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-                5.0 · Gratis y confidencial · Sin compromiso de listado · Respuesta personal de Carlos
-              </span>
-            </div>
-
-            <blockquote className="mx-auto mt-5 max-w-md border-l-2 border-gold/30 pl-4 text-left">
-              {/* TODO: native Madrid editor review */}
-              <p className="font-sans text-sm italic leading-relaxed text-white/55">"La estrategia de precios que Carlos recomendó fue exactamente la correcta para nuestra casa en Coral Gables. Conocía el perfil de comprador de nuestra calle mejor que nosotros mismos."</p>
-              <footer className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold/50">— Alejandro G., Coral Gables, FL</footer>
-            </blockquote>
-
-            <div className="mt-5 flex items-center justify-center gap-2">
-              <a href={LEAD_MAGNETS.sellerNetSheet.url} download className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold/70 underline-offset-2 hover:text-gold hover:underline">
-                <Download size={11} />
-                {/* TODO: native Madrid editor review */}
-                O descargue la Hoja de Ganancias del Vendedor 2026
-              </a>
-            </div>
-            {/* TODO: native Madrid editor review */}
-            <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              United Realty Group · CLHMS · Especialista Certificado en Mercadeo de Vivienda de Lujo · FL SL705771 · 25 Años Licenciado en Florida
-            </p>
-
-            {/* Distribution reach strip — verified figures (src/data/figures.json) */}
-            <div className="mx-auto mt-8 flex max-w-md flex-wrap items-start justify-center gap-x-6 gap-y-3 border-y border-white/10 py-4 sm:max-w-3xl sm:gap-x-10" role="list" aria-label="Alcance de la red de distribución">
-              {[
-                // TODO: native Madrid editor review
-                { value: "93.000", label: "Miembros de la asociación" },
-                { value: "200+", label: "Portales globales" },
-                { value: "19", label: "Idiomas" },
-                { value: "437+", label: "Acuerdos internacionales" },
-                { value: "260+", label: "MLSs en EE. UU." },
-              ].map((f) => (
-                <div key={f.label} role="listitem" className="min-w-[5rem] text-center">
-                  <div className="font-serif text-xl leading-none text-gold md:text-2xl">{f.value}</div>
-                  <div className="mt-1.5 font-mono text-xs uppercase tracking-[0.14em] text-white/70 md:text-xs">{f.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Market context */}
-        <section className="bg-ivory py-14 md:py-20">
-          <div className="mx-auto max-w-5xl px-6">
-            {/* TODO: native Madrid editor review */}
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">El Mercado de Coral Gables</p>
-            <h2 className="mt-5 max-w-3xl font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
-              {/* TODO: native Madrid editor review */}
-              El mercado de lujo con la arquitectura más distinguida de Miami-Dade.
-            </h2>
-            <p className="mt-6 max-w-3xl font-sans text-base leading-relaxed text-ink-primary/65">
-              {/* TODO: native Madrid editor review */}
-              Coral Gables es la ciudad de lujo planificada del condado de Miami-Dade — establecida en la década de
-              1920 y en demanda constante desde entonces. Su arquitectura de estilo mediterráneo, sus bulevares
-              arbolados y sus escuelas internacionales crean un perfil de comprador distinto a cualquier otro
-              mercado del Sur de Florida: predominantemente ejecutivo, bilingüe y con conexiones internacionales.
-              Listar aquí requiere un agente que entienda tanto la propiedad como al comprador.
-            </p>
-            <div className="mt-10 grid gap-px border border-hairline bg-hairline sm:grid-cols-3">
-              {[
-                // TODO: native Madrid editor review
-                { label: "Arquitectura", value: "Estilo Mediterráneo", sub: "Preservación del carácter histórico + renovaciones modernas" },
-                { label: "Perfil de Comprador", value: "Ejecutivo e Internacional", sub: "Compradores locales, de otros estados e internacionales" },
-                { label: "Ubicación", value: "Cercano a Brickell", sub: "Minutos del centro financiero de Miami + campus de la UM" },
-              ].map((stat) => (
-                <div key={stat.label} className="bg-white p-7">
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{stat.label}</p>
-                  <p className="mt-3 font-serif text-2xl text-navy-deep">{stat.value}</p>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/70">{stat.sub}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Luxury positioning */}
-        <section className="bg-navy-deep py-14 md:py-20 text-white">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="grid gap-12 md:grid-cols-2 md:items-center">
-              <div>
-                {/* TODO: native Madrid editor review */}
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Estrategia de Listado de Lujo</p>
-                <h2 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">
-                  {/* TODO: native Madrid editor review */}
-                  Los listados en Coral Gables requieren<br />
-                  <em className="italic text-gold">una estrategia completa, no solo un cartel.</em>
-                </h2>
-                <p className="mt-6 font-sans text-base leading-relaxed text-white/65">
-                  {/* TODO: native Madrid editor review */}
-                  Las transacciones más sólidas en Coral Gables se ganan antes de que el listado salga al mercado —
-                  mediante disciplina de precios, presentación profesional y activación de relaciones con agentes
-                  compradores. Carlos construye la estrategia antes de ingresar al MLS.
-                </p>
-              </div>
-              <div className="space-y-px border border-white/10">
-                {[
-                  // TODO: native Madrid editor review
-                  { label: "Precio", text: "CMA elaborado con datos actuales del MLS de Miami — comparables vendidos, competencia activa, listados vencidos, días en el mercado por rango de precio" },
-                  { label: "Presentación", text: "Orientación de fotografía profesional, narrativa del MLS y paquete de documentación para agentes compradores" },
-                  { label: "Distribución", text: "Distribución profesional en Sur de Florida → ecosistema de Miami and South Florida REALTORS® (93.000 miembros) → distribución elegible → 200+ portales globales en 19 idiomas" },
-                  { label: "Canal de compradores", text: "Red de referidos internacionales y asociaciones socias en 75+ países, con representación bilingüe en inglés y español" },
-                ].map((step) => (
-                  <div key={step.label} className="flex gap-6 bg-navy p-6">
-                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold w-28 flex-shrink-0 pt-0.5">{step.label}</span>
-                    <p className="font-sans text-sm text-white/65">{step.text}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="border-t border-gold/20 bg-navy py-12 md:py-20 text-white">
-          <div className="mx-auto max-w-4xl px-6">
-            <div className="mb-12 text-center">
-              {/* TODO: native Madrid editor review */}
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Preguntas de Vendedores en Coral Gables</p>
-              {/* TODO: native Madrid editor review */}
-              <h2 className="mt-4 font-serif text-4xl leading-tight text-white lg:text-5xl">
-                Preguntas frecuentes.
-              </h2>
-            </div>
-            <FaqAccordion faqs={CORAL_GABLES_FAQS_ES} />
-          </div>
-        </section>
-
-        {/* Market snapshot — MIAMI REALTORS® Q3 2026 city report (src/data/cityMarketStats.ts) */}
-        <NeighborhoodMarketStats city="Coral Gables" />
-
-        <SellerNetCalculator sourcePage="es-vender-coral-gables" lang="es" />
-
-        {/* CTA Band — anchor target for MobileStickyCTA's Spanish "Vender mi casa" pill */}
-        <CityClosedSales city="Coral Gables" lang="es" />
-
-        <section id="contact" className="scroll-mt-24 bg-gold py-14">
-          <div className="mx-auto max-w-3xl px-6 text-center">
-            {/* TODO: native Madrid editor review */}
-            <h2 className="font-serif text-3xl text-navy-deep">¿Listo para posicionar su propiedad en Coral Gables?</h2>
-            {/* TODO: native Madrid editor review */}
-            <p className="mt-4 font-sans text-sm leading-relaxed text-navy-deep">
-              No se requiere compromiso de listado. Nuestro equipo revisa cada solicitud.
-            </p>
-            <div className="mx-auto mt-8 max-w-xl">
-              <HeroSellerForm lang="es" progressiveDesktop captionOnLight defaultMarket={1} sourcePage="es-vender-coral-gables" />
-            </div>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
-              <a href={CONTACT.whatsappUSEs} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-navy-deep/30 px-8 py-3 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-colors hover:border-navy-deep hover:bg-navy-deep/5">
-                <MessageSquare size={14} />
-                {/* TODO: native Madrid editor review */}
-                WhatsApp a Carlos
-              </a>
-            </div>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep">
-              <div className="flex items-center gap-2">
-                <BadgeCheck size={14} className="text-navy-deep/70" />
-                {/* TODO: native Madrid editor review */}
-                <span>Confidencial · Profesionales con Licencia · Igualdad de Acceso a la Vivienda</span>
-              </div>
-              <a href={`mailto:${CONTACT.email}`} className="text-navy-deep underline hover:text-navy-deep">
-                {CONTACT.email}
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Footer breadcrumb */}
-        <section className="bg-ivory py-6 border-t border-hairline">
-          <div className="mx-auto max-w-5xl px-6">
-            <p className="font-sans text-xs text-ink-primary/70">
-              <a href="/es" className="hover:text-gold">Inicio</a>
-              {" · "}
-              <a href="/es/vender" className="hover:text-gold">Vender en el Sur de Florida</a>
-              {" · "}
-              Coral Gables, FL
-            </p>
-          </div>
-        </section>
-
-        <Footer />
-        <MobileStickyCTA />
-        <DesktopStickyCTA lang="es" />
-        <ExitIntentModal lang="es" />
-      </main>
-    </>
-  );
+  return <CitySellerPage content={PAGE} />;
 }
