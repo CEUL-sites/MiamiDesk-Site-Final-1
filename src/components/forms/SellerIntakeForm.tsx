@@ -378,7 +378,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false }: { s
     );
   }
 
-  const addressFirst = sourcePage === "home-value" && step === 1;
+  const addressFirst = ["home-value", "market-data"].includes(sourcePage) && step === 1;
   const contactLinks = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
       <span className="text-white/55">{t("Prefer to talk now?","¿Prefiere hablar ahora?")}</span>

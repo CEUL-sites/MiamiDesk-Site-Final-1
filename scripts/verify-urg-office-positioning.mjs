@@ -24,23 +24,8 @@ assert.ok(byId.has("weston"), "Weston must remain an official branch");
 assert.ok(data.carlosSouthFloridaServiceAreas.includes("Broward County"));
 assert.ok(data.crossBorderReferralMarkets.includes("Spain"));
 
-// The public branch directory (UrgCorporateShowcase) keeps its own card list with
-// photos and phones. It must carry exactly the official branches, same names and
-// addresses, so the directory never drifts from the source of truth.
-{
-  const showcase = fs.readFileSync(path.join(root, "src", "components", "UrgCorporateShowcase.tsx"), "utf8");
-  const start = showcase.indexOf("const ALL_OFFICIAL_BRANCHES");
-  const listSource = showcase.slice(start, showcase.indexOf("];", start));
-  const cards = [...listSource.matchAll(/id: "([^"]+)",\s*name: "([^"]+)",[\s\S]*?address: "([^"]+)"/g)].map(([, id, name, address]) => ({ id, name, address }));
-  assert.equal(cards.length, data.officialBranches.length, "branch directory card count matches urgOffices.json");
-  for (const card of cards) {
-    const official = byId.get(card.id);
-    assert.ok(official, `branch directory card ${card.id} is not an official branch`);
-    assert.equal(card.name, official.name, `branch directory name for ${card.id}`);
-    assert.equal(card.address, official.address, `branch directory address for ${card.id}`);
-  }
-  assert.doesNotMatch(listSource + showcase, /label: "(?:Broward|Palm Beach|Miami-Dade) \(\d+\)"/, "filter counts must be derived from the directory, not typed in");
-}
+// The office list on the About page reads the official branches directly, so names and addresses cannot drift.
+assert.match(fs.readFileSync(path.join(root, "src", "pages", "AboutPage.tsx"), "utf8"), /URG_FLORIDA_BRANCHES\.map/);
 
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

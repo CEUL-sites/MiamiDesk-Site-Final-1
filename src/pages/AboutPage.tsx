@@ -1,170 +1,90 @@
-import { useState } from "react";
+import "../components/contact-form.css";
 import { Helmet } from "react-helmet-async";
 import { JsonLd } from "../components/SEO/JsonLd";
-import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  Building2,
-  CheckCircle2,
-  Clock,
-  Globe2,
-  Mail,
-  MapPin,
-  Phone,
-  Scale,
-  ShieldCheck,
-  TrendingUp,
-} from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
-import { AboutContact } from "../components/AboutContact";
-import { UrgCorporateShowcase } from "../components/UrgCorporateShowcase";
+import { FilmHero } from "../components/TrustPageParts";
+import { ProofStrip } from "../components/SellersReachHero";
+import { HomeWhyAgents } from "../components/HomeBelowTicker";
+import { Testimonials } from "../components/Testimonials";
+import { NextSteps } from "../components/NextSteps";
 import { LeadForm } from "../components/LeadForm";
+import { Explore } from "../components/PageGuide";
+import { URG_FLORIDA_BRANCHES } from "../data/urgOffices";
 import { FaqAccordion, type FaqItem } from "../components/FaqAccordion";
 import { CONTACT } from "../constants";
-import { CARLOS_CREDENTIALS, CARLOS_PROFILE } from "../content/carlosProfile";
-import figures from "../data/figures.json";
+import { CARLOS_CREDENTIALS } from "../content/carlosProfile";
+import { trackContact } from "../lib/analytics";
+import { useHashScroll } from "../lib/useHashScroll";
+
+const WORK = [
+  { title: "You see your numbers first", body: "Recent sales near you, the likely costs and your mortgage payoff, before you choose a price." },
+  { title: "You prepare the home together", body: "What to repair, what to leave alone, and which photographs and video to make." },
+  { title: "He goes to the agents who bring buyers", body: "Through the Miami MLS, and by contacting agents whose saved searches match your home." },
+  { title: "He follows it to closing", body: "Offers, inspection, appraisal and moving dates." },
+];
+
+const NEEDS = [
+  { title: "I want to sell", body: "See how Carlos prepares, prices and presents a home.", link: "Plan my sale", href: "/sell" },
+  { title: "I want to buy", body: "Search homes from the Miami MLS and tell Carlos what matters to you.", link: "Find a home", href: "/buy" },
+  { title: "I am an agent", body: "Refer a client or present a property from another country.", link: "Work with Carlos", href: "/agents" },
+];
+
+const AFTER = [
+  { title: "Carlos reads your message", body: "He looks at the property or area you mention before he replies." },
+  { title: "You talk", body: "By phone, WhatsApp or video, or at the Weston office, in English or Spanish." },
+  { title: "You decide", body: "Nothing is signed until you are ready." },
+];
 
 const ABOUT_FAQS: readonly FaqItem[] = [
   {
-    q: "Who is Carlos Uzcategui and what are his professional credentials?",
-    a: `Carlos Uzcategui is a REALTOR® and Florida licensed real estate sales associate (SL705771) with United Realty Group. ${CARLOS_CREDENTIALS}`,
+    q: "Who is Carlos Uzcategui?",
+    a: `Carlos Uzcategui, REALTOR®, is a Florida licensed real estate sales associate (SL705771) with United Realty Group. He has been licensed since 2001. ${CARLOS_CREDENTIALS}`,
   },
   {
-    q: "Who manages my assignment from start to closing?",
-    a: "Every mandate is led by Carlos Uzcategui, Florida Realtor® SL705771, and our team. From initial valuation modeling and pricing strategy to MLS positioning, showings coordination, contract negotiation, post-occupancy structuring, and escrow defense, clients work with the same team throughout.",
+    q: "Who handles my sale?",
+    a: "Carlos does. He prepares the pricing review, presents the home, speaks with buyers' agents, negotiates and follows the contract to closing, with the support of United Realty Group.",
   },
   {
-    q: "What is Carlos Uzcategui's relationship with United Realty Group and Miami REALTORS®?",
-    a: "Carlos operates out of United Realty Group's Weston advisory branch. United Realty Group provides institutional statewide platform infrastructure with 3,500+ licensed Florida agents and 19 Florida office locations (Headquarters in Plantation, FL). He is an active member of Miami and South Florida REALTORS®, the largest local Realtor association in the world (per its April 2026 merger announcement) with 93,000 members.",
+    q: "What does United Realty Group add?",
+    a: "United Realty Group is the brokerage behind every listing. It has 3,500+ agents and 19 Florida office locations, with its headquarters in Plantation. Carlos works from the Weston office.",
   },
   {
-    q: "How does Carlos structure international and transatlantic transactions?",
-    a: "Through the Miami Global Desk, Carlos represents eligible prime Spanish and Latin American properties directly on the Miami MLS for exposure to American dollar capital, while partnering with vetted, licensed on-the-ground advisory teams in Madrid, Costa del Sol, and regional markets to conduct physical viewings and local negotiations.",
+    q: "Which areas does Carlos cover?",
+    a: "Miami-Dade, Broward and Palm Beach counties. He works in English and Spanish, in person, by phone or by video.",
+  },
+  {
+    q: "Can Carlos help with a property outside Florida?",
+    a: "He is licensed in Florida and represents clients only in Florida. For a property in another country, the local agency keeps the mandate, and the two firms can agree in writing to present it to Miami agents. Each property needs brokerage approval and must meet Miami MLS rules.",
   },
 ];
 
-const ADVISORY_PILLARS = [
-  {
-    id: "seller-mandates",
-    num: "01",
-    icon: Scale,
-    shortLabel: "01 · Seller Mandates",
-    title: "Direct Seller Mandates & Valuation Strategy",
-    headline: "100% Principal-Led Pricing, Positioning & Contract Defense",
-    description:
-      "Precision comparative market analysis, target absorption modeling, contract structuring, post-occupancy leaseback negotiation, and escrow defense across South Florida prime corridors.",
-    badge: "Seller Representation",
-    metrics: [
-      { value: "25 Yrs", label: "Licensed FL Sales Associate" },
-      { value: "CLHMS", label: "Luxury Specialist" },
-      { value: "Direct", label: "Zero Junior Delegation" },
-    ],
-    deliverables: [
-      "Verified MLS CMA & submarket absorption modeling",
-      "Post-closing occupancy & transition timing terms",
-      "Inspection, appraisal & escrow risk defense",
-    ],
-    ctaLabel: "Explore Seller Representation",
-    ctaHref: "/sell",
-  },
-  {
-    id: "mls-engine",
-    num: "02",
-    icon: TrendingUp,
-    shortLabel: "02 · MLS Ecosystem · 93,000 Members",
-    title: "Structural MLS Distribution Engine",
-    headline: "Built for the Cooperating Buyer-Agent Reality",
-    description:
-      "Nationally, nearly 9 of 10 buyers purchase through an agent or broker (NAR 2025 Profile of Home Buyers and Sellers). The listing enters the MLS ecosystem of 93,000 association members, with syndication to 260+ U.S. MLSs via RPR, 200+ global portals in 19 languages, and 437+ international agreements.",
-    badge: "MLS Ecosystem · 93,000 Members",
-    metrics: [
-      { value: "93,000", label: "Association Members" },
-      { value: "260+", label: "U.S. MLSs via RPR" },
-      { value: "200+", label: "Global Portals (19 Langs)" },
-    ],
-    deliverables: [
-      "Complete seller disclosure & HOA/condo packet readiness",
-      "MLS Reverse Prospecting to active buyer searches",
-      "11 direct North American MLS data exchanges",
-    ],
-    ctaLabel: "Request Property Valuation",
-    ctaHref: "/home-value",
-  },
-  {
-    id: "urg-platform",
-    num: "03",
-    icon: Building2,
-    shortLabel: "03 · 3,500+ URG Platform",
-    title: "Institutional Brokerage Platform",
-    headline: "Personal Advisory Backed by Statewide Scale",
-    description:
-      "Personal advisory grounded in the Weston branch of United Realty Group, powered by 3,500+ Florida licensed agents and 19 Florida office locations across the state.",
-    badge: "3,500+ URG Agents",
-    metrics: [
-      { value: "3,500+", label: "FL Licensed Agents" },
-      { value: "19", label: "FL Office Locations" },
-      { value: "Weston", label: "Primary Advisory Desk" },
-    ],
-    deliverables: [
-      "Tri-county coverage across Miami-Dade, Broward & Palm Beach",
-      "Statewide internal broker & relocation network",
-      "Institutional compliance & transaction governance",
-    ],
-    ctaLabel: "See South Florida Market Data",
-    ctaHref: "/market-data",
-  },
-  {
-    id: "global-desk",
-    num: "04",
-    icon: Globe2,
-    shortLabel: "04 · Spain & LATAM Desk",
-    title: "Transatlantic Spain & LATAM Desk",
-    headline: "U.S. Dollar Exposure With Vetted Local Execution",
-    description:
-      "Professional South Florida distribution for eligible Spanish and Latin American properties, subject to property and brokerage review, with local advisory teams managing on-the-ground viewings in Madrid and Costa del Sol.",
-    badge: "Bilateral Bridge",
-    metrics: [
-      { value: "437+", label: "Bilateral Partners" },
-      { value: "EN / ES", label: "Bilingual Execution" },
-      { value: "U.S. MLS", label: "Principal of Record" },
-    ],
-    deliverables: [
-      "Direct Miami MLS syndication for eligible international assets",
-      "Co-brokering with established Madrid & Marbella agencies",
-      "Protected written referral & co-listing agreements",
-    ],
-    ctaLabel: "Open Miami Global Desk",
-    ctaHref: "/global-desk",
-  },
-] as const;
-
 export default function AboutPage() {
-  const [activePillarIndex, setActivePillarIndex] = useState(0);
+  useHashScroll();
 
   return (
     <>
       <Helmet>
-        <title>About Carlos Uzcategui | South Florida REALTOR® | URG</title>
+        <title>About Carlos Uzcategui, REALTOR® | United Realty Group</title>
         <meta
           name="description"
-          content="Carlos Uzcategui, FL SL705771 — South Florida REALTOR® with United Realty Group. 25 years across Miami-Dade, Broward, and Palm Beach. CLHMS certified."
+          content="Carlos Uzcategui, REALTOR®, has been licensed in Florida since 2001. He represents South Florida owners and buyers with United Realty Group. FL SL705771."
         />
         <link rel="canonical" href="https://homesprofessional.com/about" />
-        <meta property="og:title" content="About Carlos Uzcategui | South Florida REALTOR®" />
+        <meta property="og:title" content="About Carlos Uzcategui, REALTOR® | United Realty Group" />
         <meta
           property="og:description"
-          content="Carlos Uzcategui, REALTOR® FL SL705771. 25 years in South Florida real estate, CLHMS certified. United Realty Group: Miami-Dade, Broward, Palm Beach."
+          content="Licensed in Florida since 2001. Carlos represents owners and buyers in Miami-Dade, Broward and Palm Beach with United Realty Group. FL SL705771."
         />
         <meta property="og:url" content="https://homesprofessional.com/about" />
         <meta property="og:type" content="profile" />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="About Carlos Uzcategui | South Florida REALTOR®" />
+        <meta name="twitter:title" content="About Carlos Uzcategui, REALTOR® | United Realty Group" />
         <meta
           name="twitter:description"
-          content="Carlos Uzcategui, REALTOR® · Florida License SL705771. 25 years in South Florida real estate. CLHMS certified. Bilingual English/Spanish."
+          content="Licensed in Florida since 2001. Carlos represents owners and buyers in Miami-Dade, Broward and Palm Beach, in English and Spanish. FL SL705771."
         />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
       </Helmet>
@@ -178,7 +98,7 @@ export default function AboutPage() {
           name: "Carlos Uzcategui",
           jobTitle: "REALTOR®, CLHMS",
           description:
-            "South Florida REALTOR® and Certified Luxury Home Marketing Specialist (CLHMS) with 25 years of market experience. Florida License SL705771. United Realty Group.",
+            "Florida licensed real estate sales associate (SL705771) with United Realty Group, licensed since 2001. Represents owners and buyers in Miami-Dade, Broward and Palm Beach counties, in English and Spanish.",
           image: "https://homesprofessional.com/images/carlos-headshot-20261112.jpg",
           url: "https://homesprofessional.com/about",
           telephone: CONTACT.phoneUS,
@@ -253,333 +173,77 @@ export default function AboutPage() {
         }}
       />
 
-      <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-28 lg:pb-0">
+      <main id="main-content" className="min-h-screen pb-28 lg:pb-0">
         <Navbar />
+        <div className="sv">
+          <FilmHero
+            entry="AboutHero" id="about-title" title="Meet Carlos Uzcategui." second="One person, start to finish."
+            summary="Carlos helps South Florida owners decide whether to sell, at what price and when. Then he runs the sale himself, with United Realty Group behind him."
+          >
+            <a className="hh-button" href="#contact">Tell Carlos your plans</a>
+            <a href={CONTACT.whatsappHello} target="_blank" rel="noopener noreferrer" onClick={() => trackContact("whatsapp", "about_hero")}>WhatsApp Carlos</a>
+            <a href="/home-value">What is my home worth?</a>
+          </FilmHero>
+          <ProofStrip />
 
-        {/* Hero: Editorial Principal Profile Header */}
-        <section className="border-b border-bone/20 bg-navy-deep px-6 pt-32 pb-16 sm:px-10 lg:pt-36 lg:pb-20">
-          <div className="mx-auto max-w-6xl">
-            <nav aria-label="Breadcrumb" className="mb-6">
-              <ol className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/60">
-                <li><Link to="/" className="hover:text-gold transition-colors">Home</Link></li>
-                <li aria-hidden="true">/</li>
-                <li className="text-gold">About</li>
-              </ol>
-            </nav>
-
-            <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+          <section className="sv-method" id="background" aria-labelledby="about-work-title">
+            <div className="sv-cols">
+              <figure className="sv-photo tp-portrait">
+                <img src="/images/carlos-waterfront-editorial-20261012.jpg" alt="Carlos Uzcategui on a balcony over Biscayne Bay in Miami" width={1600} height={901} loading="lazy" decoding="async" />
+                <figcaption>Carlos in Miami</figcaption>
+              </figure>
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                  REALTOR® · Florida Licensed Real Estate Sales Associate · Since 2001
-                </p>
-                <h1 className="mt-4 font-serif text-4xl leading-tight text-white md:text-5xl lg:text-6xl">
-                  Carlos Uzcategui
-                </h1>
-                <p className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-white/70">
-                  License SL705771 · United Realty Group · Weston Advisory Branch
-                </p>
-                <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-white/75 md:text-lg">
-                  {CARLOS_PROFILE.en}
-                </p>
-
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <a
-                    href="#contact"
-                    className="inline-flex min-h-12 items-center justify-center bg-gold px-7 py-3 font-sans text-xs font-bold uppercase tracking-[0.22em] text-navy transition-colors hover:bg-gold-light"
-                  >
-                    Request Private Consultation
-                  </a>
-                  <a
-                    href={CONTACT.whatsappUS}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-12 items-center justify-center border border-white/25 px-6 py-3 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:border-gold hover:text-gold"
-                  >
-                    Direct &amp; WhatsApp ({CONTACT.phoneUS})
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex justify-center lg:justify-end">
-                <div className="relative overflow-hidden border border-gold/40 bg-navy p-3 shadow-2xl">
-                  <img
-                    src={CONTACT.headshotWebp}
-                    alt="Carlos Uzcategui, REALTOR®, Florida License SL705771, with United Realty Group, serving South Florida and Madrid since 2001"
-                    className="h-80 w-80 object-cover sm:h-96 sm:w-96"
-                    width="384"
-                    height="384"
-                  />
-                  <div className="border-t border-gold/30 bg-navy-deep px-4 py-3 text-center">
-                    <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                      Carlos Uzcategui · SL705771
-                    </p>
-                    <p className="font-mono text-xs uppercase tracking-[0.14em] text-white/60">
-                      United Realty Group · Bilingual EN / ES
-                    </p>
-                  </div>
-                </div>
+                <h2 id="about-work-title" className="sv-title">What he does for you</h2>
+                <p className="sv-lead">Two homes on the same street can sell very differently. Carlos works out why before yours goes on the market.</p>
+                <NextSteps steps={WORK} />
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Section 2: Interactive Four-Corridor Advisory Command Deck */}
-        <section className="border-b border-bone bg-white px-6 py-16 md:py-24">
-          <div className="mx-auto max-w-6xl">
-            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div className="max-w-2xl">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                  Institutional Practice · Scope of Representation
-                </p>
-                <h2 className="mt-3 font-serif text-3xl text-navy md:text-4xl lg:text-5xl">
-                  Direct Principal Advisory Across Four Corridors
-                </h2>
-              </div>
-              <p className="max-w-md font-sans text-sm leading-relaxed text-navy/70">
-                Select a corridor below to inspect how every mandate is managed by Carlos Uzcategui and our team.
-              </p>
-            </div>
+          <HomeWhyAgents />
+          <Testimonials />
 
-            {/* 4-Corridor Selector Tabs */}
-            <div
-              role="tablist"
-              aria-label="Four Core Advisory Corridors"
-              className="mt-10 grid grid-cols-2 gap-2.5 lg:grid-cols-4"
-            >
-              {ADVISORY_PILLARS.map((pillar, idx) => {
-                const Icon = pillar.icon;
-                const isSelected = activePillarIndex === idx;
-                return (
-                  <button
-                    key={pillar.id}
-                    type="button"
-                    role="tab"
-                    id={`tab-${pillar.id}`}
-                    aria-selected={isSelected}
-                    aria-controls={`panel-${pillar.id}`}
-                    onClick={() => setActivePillarIndex(idx)}
-                    className={`flex flex-col justify-between border p-4 text-left transition-all ${
-                      isSelected
-                        ? "border-navy-deep bg-navy-deep text-white shadow-md"
-                        : "border-bone bg-ivory/50 text-navy hover:border-gold/60 hover:bg-ivory"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`font-mono text-xs uppercase tracking-[0.12em] ${
-                          isSelected ? "text-gold" : "text-gold-ink"
-                        }`}
-                      >
-                        {pillar.shortLabel}
-                      </span>
-                      <Icon size={16} className={isSelected ? "text-gold" : "text-gold-ink"} />
-                    </div>
-                    <p
-                      className={`mt-3 font-serif text-base leading-snug ${
-                        isSelected ? "text-white" : "text-navy"
-                      }`}
-                    >
-                      {pillar.badge}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
+          <section className="sv-paths" aria-labelledby="about-needs-title">
+            <h2 id="about-needs-title" className="sv-title">What do you need?</h2>
+            <ul>
+              {NEEDS.map((item) => (
+                <li key={item.href}><h3>{item.title}</h3><p>{item.body}</p><a className="sv-link" href={item.href}>{item.link}</a></li>
+              ))}
+            </ul>
+          </section>
 
-            {/* Prerender-Safe Corridor Panels */}
-            <div className="mt-6">
-              {ADVISORY_PILLARS.map((pillar, idx) => {
-                const Icon = pillar.icon;
-                const isSelected = activePillarIndex === idx;
-                return (
-                  <div
-                    key={pillar.id}
-                    id={`panel-${pillar.id}`}
-                    role="tabpanel"
-                    aria-labelledby={`tab-${pillar.id}`}
-                    hidden={!isSelected}
-                    className="border border-bone bg-ivory/40 p-6 md:p-10"
-                  >
-                    <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-                      <div>
-                        <div className="inline-flex items-center gap-2.5 border border-gold/40 bg-white px-3.5 py-1.5">
-                          <Icon size={15} className="text-gold-ink" />
-                          <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                            {pillar.badge}
-                          </span>
-                        </div>
-                        <h3 className="mt-4 font-serif text-2xl text-navy md:text-3xl">
-                          {pillar.title}
-                        </h3>
-                        <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                          {pillar.headline}
-                        </p>
-                        <p className="mt-4 font-sans text-sm leading-relaxed text-navy/75 md:text-base">
-                          {pillar.description}
-                        </p>
-
-                        <ul className="mt-5 space-y-2.5 border-t border-bone pt-4">
-                          {pillar.deliverables.map((item) => (
-                            <li key={item} className="flex items-start gap-2.5 font-sans text-sm text-navy/80">
-                              <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-gold-ink" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-
-                        <div className="mt-6">
-                          <Link
-                            to={pillar.ctaHref}
-                            className="inline-flex items-center gap-2 bg-navy-deep px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-gold hover:text-navy"
-                          >
-                            {pillar.ctaLabel}
-                            <ArrowRight size={13} />
-                          </Link>
-                        </div>
-                      </div>
-
-                      {/* Key Metrics Tile Grid */}
-                      <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-                        {pillar.metrics.map((m) => (
-                          <div
-                            key={m.label}
-                            className="flex items-center justify-between border border-bone bg-white px-5 py-4"
-                          >
-                            <span className="font-mono text-xs uppercase tracking-[0.12em] text-navy/65">
-                              {m.label}
-                            </span>
-                            <span className="font-serif text-2xl text-navy-deep">
-                              {m.value}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-            <p className="mt-6 font-sans text-xs leading-relaxed text-ink-primary/70">
-              Sources: {[figures.members.source, figures.usMls.source, figures.globalWebsites.source, figures.languages.source, figures.internationalAgreements.source, figures.urgAgents.source, figures.yearsLicensed.source].join(" · ")}.
-            </p>
-          </div>
-        </section>
-
-        {/* Section 3: Professional Background & Institutional Brokerage Proof */}
-        <AboutContact
-          id="background"
-          showForm={false}
-          compact
-          title="Professional Background & Infrastructure"
-          eyebrow="Institutional Governance"
-        />
-
-        {/* Section 3B: Complete URG Corporate HQ, 19 Florida Office Locations & Affiliated Partners */}
-        <UrgCorporateShowcase variant="about" />
-
-        {/* Section 4: Private Consultation & Direct Advisory Desk */}
-        <section id="contact" className="border-t border-bone bg-navy-deep px-6 py-16 md:py-24">
-          <div className="mx-auto max-w-6xl">
-            <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+          <section id="contact" className="tp-ask" aria-labelledby="about-ask-title">
+            <div className="sv-cols">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                  Direct Access · Private Review
+                <h2 id="about-ask-title" className="sv-title">Tell Carlos what you are planning</h2>
+                <NextSteps steps={AFTER} label="What happens after you write" />
+                <p className="tp-lines">
+                  <a href={CONTACT.phoneUSLink} onClick={() => trackContact("phone", "about_form")}>Call {CONTACT.phoneUSDisplay}</a>
+                  <a href={CONTACT.whatsappHello} target="_blank" rel="noopener noreferrer" onClick={() => trackContact("whatsapp", "about_form")}>WhatsApp</a>
+                  <a href={`mailto:${CONTACT.email}`}>Email</a>
                 </p>
-                <h2 className="mt-3 font-serif text-3xl text-white md:text-4xl">
-                  Schedule a Private Consultation With Carlos Uzcategui
-                </h2>
-                <p className="mt-4 font-sans text-base leading-relaxed text-white/70">
-                  Selling a South Florida property, evaluating an acquisition, or coordinating a cross-border referral? Connect directly with Carlos.
-                </p>
-
-                {/* Direct Channels Ledger */}
-                <div className="mt-8 space-y-3.5 border border-white/15 bg-white/[0.03] p-6">
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                    Direct Advisory Channels
-                  </p>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <a
-                      href={CONTACT.whatsappUS}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-start gap-3 border border-white/10 bg-navy/60 p-3.5 transition-colors hover:border-gold/60"
-                    >
-                      <Phone size={16} className="mt-0.5 shrink-0 text-gold" />
-                      <div className="min-w-0">
-                        <span className="block font-mono text-xs uppercase tracking-[0.12em] text-white/55">
-                          Direct &amp; WhatsApp (U.S.)
-                        </span>
-                        <span className="mt-1 block font-sans text-sm font-medium text-white">
-                          {CONTACT.phoneUS}
-                        </span>
-                      </div>
-                    </a>
-                    <a
-                      href={`mailto:${CONTACT.email}`}
-                      className="flex items-start gap-3 border border-white/10 bg-navy/60 p-3.5 transition-colors hover:border-gold/60"
-                    >
-                      <Mail size={16} className="mt-0.5 shrink-0 text-gold" />
-                      <div className="min-w-0">
-                        <span className="block font-mono text-xs uppercase tracking-[0.12em] text-white/55">
-                          Direct Email
-                        </span>
-                        <span className="mt-1 block break-all font-sans text-sm font-medium text-white">
-                          {CONTACT.email}
-                        </span>
-                      </div>
-                    </a>
-                  </div>
-                  <div className="grid gap-3 pt-1 sm:grid-cols-2">
-                    <div className="flex items-start gap-2.5 text-xs text-white/75">
-                      <MapPin size={15} className="mt-0.5 shrink-0 text-gold" />
-                      <div>
-                        <span className="font-medium text-white">Weston Advisory Office:</span>{" "}
-                        15951 SW 41st St, Suite 700, Weston, FL 33331
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-2.5 text-xs text-white/75">
-                      <Clock size={15} className="mt-0.5 shrink-0 text-gold" />
-                      <div>
-                        <span className="font-medium text-white">Consultation Hours:</span>{" "}
-                        Mon–Fri 9:00 AM – 6:00 PM EST (EN / ES)
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-2.5 border-t border-white/10 pt-3 text-xs leading-relaxed text-white/70">
-                    <ShieldCheck size={15} className="mt-0.5 shrink-0 text-gold" />
-                    <span>
-                      Every inquiry is reviewed by our licensed team, led by Carlos Uzcategui—never routed to an
-                      intake call center.
-                    </span>
-                  </div>
-                </div>
               </div>
-
-              <div id="listing-request">
-                <LeadForm compactHeading />
-              </div>
+              <div id="listing-request"><LeadForm topic="seller" compactHeading /></div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Section 5: Principal Advisory FAQ */}
-        <section className="border-t border-bone bg-ivory px-6 py-16 md:py-20">
-          <div className="mx-auto max-w-4xl">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-              Principal Governance · FAQ
-            </p>
-            <h2 className="mt-3 font-serif text-3xl text-navy md:text-4xl">
-              Frequently Asked Advisory Questions
-            </h2>
-            <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-navy/70">
-              Clear answers regarding licensing, credentials, principal representation, and consultation scheduling.
-            </p>
-            <div className="mt-8 border-t border-bone">
-              <FaqAccordion faqs={ABOUT_FAQS} tone="light" defaultOpen={0} />
+          <section className="sv-faq" aria-labelledby="about-faq-title">
+            <div className="sv-cols">
+              <h2 id="about-faq-title" className="sv-title">Questions about Carlos</h2>
+              <FaqAccordion faqs={ABOUT_FAQS} tone="light" defaultOpen={-1} />
             </div>
-          </div>
-        </section>
-
+          </section>
+          <Explore title="All United Realty Group offices in Florida">
+            <div className="tp-offices">
+              <ul>
+                {URG_FLORIDA_BRANCHES.map((office) => (
+                  <li key={office.id}><strong>{office.name}{office.status === "opening-soon" && ", opening soon"}</strong><span>{office.address}</span></li>
+                ))}
+              </ul>
+              <a className="sv-link" href="https://www.urgfl.com/office-locations/" target="_blank" rel="noopener noreferrer">United Realty Group office page</a>
+            </div>
+          </Explore>
+        </div>
         <Footer />
         <MobileStickyCTA />
       </main>

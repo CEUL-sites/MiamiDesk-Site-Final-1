@@ -1,0 +1,89 @@
+/* About, Reviews and Market Data. Builds on home-hero.css and service-pages.css. */
+.tp-film .hh-copy { max-width: min(700px, 54vw); }
+
+/* About: the form closes the page, on navy. */
+.tp-ask { padding: clamp(48px, 7vw, 96px) clamp(20px, 2.25vw, 32px); background: #0b1e3f; color: #f9f7f2; scroll-margin-top: 64px; }
+.tp-ask .sv-steps li { border-color: rgba(255, 255, 255, .24); }
+.tp-ask .tp-lines { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 18px; }
+.tp-ask .tp-lines a { display: inline-flex; align-items: center; min-height: 44px; color: #e6c88f; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.sv .tp-portrait img { aspect-ratio: 4 / 5; max-height: 640px; object-position: 56% 50%; }
+.tp-offices { max-width: 1536px; margin: auto; padding: 8px clamp(20px, 2.25vw, 32px) 44px; }
+.tp-offices ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 32px; margin-bottom: 14px; }
+.tp-offices li { padding: 14px 0; border-top: 1px solid rgba(11, 30, 63, .18); font-size: 16px; line-height: 1.5; }
+.tp-offices :is(strong, span) { display: block; }
+
+/* Reviews. */
+.rv { padding: clamp(48px, 7vw, 96px) clamp(20px, 2.25vw, 32px); background: #fff; scroll-margin-top: 64px; }
+.rv--ivory { background: var(--color-ivory); }
+.rv > * { max-width: 1536px; margin-inline: auto; }
+.rv blockquote { margin: 0; }
+.rv figure { margin: 0; }
+.rv figcaption { margin-top: 14px; font-size: 16px; line-height: 1.5; }
+.rv figcaption strong { display: block; }
+.rv figcaption span { color: #53617a; }
+.rv-first { padding-bottom: clamp(28px, 4vw, 48px); }
+.rv-first blockquote { max-width: 34em; font: 400 clamp(23px, 2.3vw, 33px)/1.4 var(--font-serif); }
+.rv-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(28px, 5vw, 80px); }
+.rv-list li { padding-top: 20px; border-top: 1px solid rgba(11, 30, 63, .22); }
+.rv-list blockquote { max-width: 40em; font-size: 17px; line-height: 1.65; }
+.rv-list--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rv h2.sv-title { margin-bottom: 26px; }
+.rv-note { margin-top: 30px; color: #53617a; font-size: 15px; line-height: 1.55; }
+
+/* One line and one button, between two sections. */
+.tp-next { padding: clamp(34px, 4.4vw, 60px) clamp(20px, 2.25vw, 32px); background: #0b1e3f; color: #f9f7f2; }
+.tp-next > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; max-width: 1536px; margin: auto; }
+.tp-next h2 { font: 400 clamp(26px, 2.8vw, 38px)/1.2 var(--font-serif); text-wrap: balance; }
+.tp-next p { max-width: 38em; margin-top: 8px; font-size: 17px; line-height: 1.55; }
+
+/* Market Data. */
+.mk { padding: clamp(44px, 6vw, 84px) clamp(20px, 2.25vw, 32px); background: #fff; scroll-margin-top: 64px; }
+.mk--ivory { background: var(--color-ivory); }
+.mk > * { max-width: 1536px; margin-inline: auto; }
+.mk-tabs { display: flex; gap: 28px; margin-top: 18px; border-bottom: 1px solid rgba(11, 30, 63, .22); }
+.mk-tabs button { min-height: 48px; margin-bottom: -1px; border-bottom: 3px solid transparent; color: #46536b; font-size: 17px; font-weight: 700; cursor: pointer; }
+.mk-tabs button:hover { color: #0b1e3f; }
+.mk-tabs button[aria-selected="true"] { border-color: #b08d57; color: #0b1e3f; }
+.mk-counties { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); padding-top: 30px; }
+.mk-counties h3, .mk-result h3 { font: 400 24px/1.25 var(--font-serif); }
+.mk-price { display: block; margin-top: 10px; font: 400 clamp(38px, 4vw, 58px)/1.05 var(--font-serif); }
+.mk-label { display: block; margin-top: 4px; color: #46536b; font-size: 15px; }
+.mk dl { margin-top: 18px; }
+.mk dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid rgba(11, 30, 63, .16); font-size: 16px; line-height: 1.4; }
+.mk dd { font-weight: 700; text-align: right; white-space: nowrap; }
+.mk-meaning { margin-top: 12px; font-size: 16px; line-height: 1.55; }
+.mk-guides { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 8px; }
+
+.mk-find { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); align-items: start; gap: clamp(28px, 5vw, 80px); }
+.mk-find label, .mk-filters label { display: block; margin-bottom: 7px; font-weight: 700; }
+.mk select { width: 100%; min-height: 52px; padding: 0 14px; border: 1px solid #8b96aa; border-radius: 4px; background: #fff; color: #0b1e3f; font-size: 17px; font-weight: 600; }
+.mk-result { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 56px); }
+.mk-result .mk-price { font-size: clamp(34px, 3.3vw, 48px); }
+.mk-find .hh-button { width: 100%; margin-top: 18px; text-align: center; }
+.mk-table { max-width: 1536px; margin: 36px auto 0; border-top: 1px solid rgba(11, 30, 63, .22); }
+.mk-table > summary { display: list-item; min-height: 52px; padding: 14px 0; color: #6f5630; font-size: 17px; font-weight: 700; cursor: pointer; }
+.mk-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 20px; margin-bottom: 18px; }
+.mk-filters > div { flex: 0 1 240px; }
+.mk-filters p { font-size: 15px; }
+.mk-scroll { position: relative; overflow-x: auto; }
+.mk table { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: lining-nums tabular-nums; }
+.mk :is(th, td) { padding: 12px 18px 12px 0; border-bottom: 1px solid rgba(11, 30, 63, .16); text-align: right; white-space: nowrap; }
+.mk :is(th, td):first-child, .mk :is(th, td):nth-child(2) { text-align: left; }
+.mk thead button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; cursor: pointer; }
+.mk tbody th { font-weight: 700; }
+.mk tbody th a { text-decoration: underline; text-decoration-color: #b08d57; text-underline-offset: 4px; }
+.mk :is(a, button, select, summary, .mk-scroll):focus-visible { outline: 3px solid #b08d57; outline-offset: 2px; }
+
+@media (max-width: 900px) {
+  .rv-list, .rv-list--three, .mk-counties, .mk-find { grid-template-columns: minmax(0, 1fr); }
+  .tp-film .hh-copy { max-width: none; }
+}
+@media (max-width: 620px) {
+  .mk-result { grid-template-columns: minmax(0, 1fr); }
+  .mk-filters > div { flex-basis: 100%; }
+  .mk-tabs { gap: 20px; }
+  .mk-tabs button { font-size: 16px; text-align: left; }
+  .tp-next .hh-button { width: 100%; }
+  /* The city name stays in place while the figures scroll. */
+  .mk tbody th, .mk thead th:first-child { position: sticky; left: 0; background: var(--color-ivory); }
+}
