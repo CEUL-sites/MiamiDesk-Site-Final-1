@@ -2,7 +2,7 @@ import { useFormGuard } from "../../lib/useFormGuard";
 import { SellerReview } from "./SellerReview";
 import { Consultation, TimeRequest, meetingPreference } from "../Consultation";
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, MapPin, Send, TrendingUp } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2, MapPin, Send, TrendingUp } from "lucide-react";
 import { CONTACT, PUBLIC_COMPLIANCE } from "../../constants";
 import { trackLead, trackFunnelEvent, pushEvent, navigateAfterTracking } from "../../lib/analytics";
 import { getAttribution, getLeadSource } from "../../lib/attribution";
@@ -15,7 +15,6 @@ import { getCityMarketStats, segmentPeriod } from "../../data/cityMarketStats";
 import { restoreManualAddressEntry } from "../heroSellerFormModel";
 import { addressFromPlace, matchCityFromAddress, PLACE_FIELDS, SELLER_CITIES, type AddressMatch } from "../../lib/propertyAddress";
 import {
-  formatChannelLabel,
   saveSellerPlanContext,
   type ChannelFocus,
 } from "../../lib/sellerPlanContext";
@@ -58,12 +57,11 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
   const guard=useFormGuard();
   const [answers,update]=useState<Record<string,string>>({});
   const [focusChannel, setFocusChannel] = useState<ChannelFocus>("local");
+  // Only a channel the seller picked is reported to Carlos; the default is not a preference.
+  const [channelChosen, setChannelChosen] = useState(false);
   const [hasNetScenario, setHasNetScenario] = useState(false);
-  const [confirmed,confirm]=useState(false);
   const [time,requestTime]=useState(false);
   const locked=useRef(false);
-  const contactSectionRef = useRef<HTMLDivElement>(null);
-  const nameInputRef = useRef<HTMLInputElement>(null);
   const t=(en:string,sp:string)=>es?sp:en;
   const [effectiveSourcePage] = useState(() => journalConversionSource(sourcePage));
   const [form, setForm] = useState<Record<string, string>>({ ...INITIAL, source: effectiveSourcePage });
@@ -72,6 +70,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
   const [err, setErr] = useState("");
   const [stepErr, setStepErr] = useState("");
   const mapSectionRef = useRef<HTMLHeadingElement>(null);
+  const doneRef = useRef<HTMLDivElement>(null);
   // True once the visitor picks a city in the menu; a detected city never overrides that choice.
   const cityChosen = useRef(false);
   const placesListener = useRef<google.maps.MapsEventListener | null>(null);
@@ -256,7 +255,6 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
       cityChosen.current = false;
       setStatus("idle");
       handleFormFocus();
-      confirm(false);
       openPlan(start, "hero-step1");
     }
     const frame = window.requestAnimationFrame(() => {
@@ -267,9 +265,16 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
     return () => window.cancelAnimationFrame(frame);
   }, [start]);
 
+  // The form collapses into the confirmation, so bring that back into view.
+  useEffect(() => {
+    if (status !== "success") return;
+    doneRef.current?.focus({ preventScroll: true });
+    doneRef.current?.scrollIntoView({ block: "start" });
+  }, [status]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if(!confirmed || locked.current) return;
+    if(locked.current) return;
     if(!form.name.trim() || (form.preferredContact!=="Email" && !form.phone.trim()) || (form.preferredContact==="WhatsApp" && form.messagingConsent!=="yes")){
       setStatus("error");
       setErr(t("Enter your name and check your contact preference. WhatsApp requires a number and messaging consent.","Indique su nombre y revise el contacto. WhatsApp requiere número y consentimiento."));
@@ -278,9 +283,8 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
     const extra={
       ...meetingPreference("valuation",time),
       language:es?"es":"en",
-      sellerProfile:JSON.stringify({...answers, focusChannel, hasNetScenario}),
+      sellerProfile:JSON.stringify({...answers, ...(channelChosen ? { focusChannel } : {}), hasNetScenario}),
       propertyType:answers.propertyType||"",
-      locationConfirmed:"yes",
     };
     locked.current=true;
     setStatus("submitting");
@@ -337,18 +341,17 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
 
   if (status === "success" && es) {
     return (
-      <div role="status" className="border border-bone bg-white p-5 text-navy sm:p-8">
+      <div ref={doneRef} tabIndex={-1} role="status" className="si scroll-mt-36 border border-bone bg-white p-5 text-navy sm:p-8">
         <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Solicitud recibida</p>
-        <h3 className="mt-2 font-serif text-2xl text-navy-deep">Revisaremos su propiedad y su escenario de venta.</h3>
+        <h3 className="mt-2 font-serif text-2xl text-navy-deep">Carlos ya tiene su solicitud.</h3>
         <p className="mt-2 font-sans text-sm leading-relaxed text-navy/80">
-          Le enviaremos los próximos pasos por correo o por su vía de contacto preferida. Su vista previa queda adjunta a esta consulta.
+          Carlos revisará las ventas recientes cerca de su propiedad y le contactará por la vía que eligió. Sin compromiso de venta.
         </p>
         <div className="mt-4 rounded border border-bone bg-ivory p-4 text-left text-xs text-navy">
-          <p className="font-mono uppercase tracking-[0.1em] text-gold-ink">Contexto adjunto a su revisión</p>
+          <p className="font-mono uppercase tracking-[0.1em] text-gold-ink">Lo que recibe Carlos</p>
           <ul className="mt-2 space-y-1">
             {form.city && <li>Mercado: {form.city}</li>}
             {answers.propertyType && <li>Tipo de inmueble: {answers.propertyType}</li>}
-            <li>Enfoque de canales: {formatChannelLabel(focusChannel, "es")}</li>
             {form.timeline && <li>Plazo: {form.timeline}</li>}
           </ul>
         </div>
@@ -377,7 +380,8 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
     );
   }
 
-  const addressFirst = ["home-value", "market-data"].includes(sourcePage) && step === 1;
+  const phoneRequired = form.preferredContact !== "Email" || form.messagingConsent === "yes";
+  const slim = step === 2 || ["home-value", "market-data"].includes(sourcePage);
   const contactLinks = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
       <span className="text-white/55">{t("Prefer to talk now?","¿Prefiere hablar ahora?")}</span>
@@ -387,26 +391,24 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
   );
 
   return (
-    <div data-sticky-cta-guard ref={guard} className="border border-bone bg-white">
-      <div className={`border-b border-bone bg-navy-deep px-5 sm:px-8 ${addressFirst ? "flex flex-wrap items-center justify-between gap-2 py-3" : "py-5"}`}>
-        {!addressFirst && <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t("Confidential Seller Desk","Consulta privada de venta")}</p>}
-        <h3 ref={mapSectionRef} tabIndex={-1} className={`scroll-mt-36 font-serif text-2xl text-white ${addressFirst ? "" : "mt-2"}`}>
-          {addressFirst ? t("Property location","Ubicación") : step === 1 ? t("Where is the property?","¿Dónde está la propiedad?") : t("Your selling plan preview","Vista previa de su plan de venta")}
+    <div data-sticky-cta-guard ref={guard} className="si border border-bone bg-white">
+      <div className={`border-b border-bone bg-navy-deep px-5 sm:px-8 ${slim ? "flex flex-wrap items-center justify-between gap-2 py-3" : "py-5"}`}>
+        {!slim && <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t("Confidential Seller Desk","Consulta privada de venta")}</p>}
+        <h3 ref={mapSectionRef} tabIndex={-1} className={`scroll-mt-36 font-serif text-2xl text-white ${slim ? "" : "mt-2"}`}>
+          {step === 2 ? t("How should Carlos reach you?","¿Cómo prefiere que Carlos le contacte?") : slim ? t("Property location","Ubicación") : t("Where is the property?","¿Dónde está la propiedad?")}
         </h3>
-        {!addressFirst && <p className="mt-2 font-sans text-sm leading-relaxed text-white/75">
-          {step === 1
-            ? t("Enter the street, city and ZIP code to preview your selling plan.","Indique calle, ciudad y código postal para ver su plan de venta.")
-            : t("Review the location, market context, and buyer channels below before requesting your private pricing review.","Revise la ubicación, el contexto de mercado y los canales de compradores antes de solicitar su revisión privada del precio.")}
+        {!slim && <p className="mt-2 font-sans text-sm leading-relaxed text-white/75">
+          {t("Enter the street, city and ZIP code. Carlos looks at recent sales close to your home.","Indique calle, ciudad y código postal. Carlos revisa las ventas recientes cerca de su propiedad.")}
         </p>}
-        <div className={addressFirst ? "" : "mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2"}>
-          {!addressFirst && contactLinks}
+        <div className={slim ? "" : "mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2"}>
+          {!slim && contactLinks}
           <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">{t("Step","Paso")} {step} {t("of","de")} 2</span>
         </div>
       </div>
 
       {step === 1 ? (
         <form onSubmit={handleStep1} onFocus={handleFormFocus} className="space-y-5 p-5 text-navy sm:p-8">
-          <Field label={addressFirst ? t("Street, city and ZIP code *","Calle, ciudad y código postal *") : t("Property Address *","Dirección *")}>
+          <Field label={slim ? t("Street, city and ZIP code *","Calle, ciudad y código postal *") : t("Property Address *","Dirección *")}>
             <div className="relative">
               <MapPin size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gold/70 z-10" />
               <input
@@ -448,12 +450,12 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
           </p>
 
           <button type="submit" disabled={matching} aria-busy={matching} className="group flex min-h-11 w-full items-center justify-center gap-3 bg-navy py-4 font-mono text-xs uppercase tracking-[0.12em] text-white transition-all hover:bg-gold">
-            {matching ? t("Locating your property…","Buscando su propiedad…") : t("Preview my selling plan","Ver mi plan de venta")}
+            {matching ? t("Locating your property…","Buscando su propiedad…") : t("Get my price range","Recibir mi rango de precio")}
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </button>
 
           <p className="text-center font-sans text-xs leading-relaxed text-navy/75">
-            {t("Next, see ways to reach buyers and test what you might keep after costs, before sharing contact details.","A continuación verá cómo llegar a compradores y podrá calcular cuánto recibiría después de gastos, antes de dar sus datos de contacto.")}
+            {t("Next, your name and how Carlos should reach you.","A continuación, su nombre y cómo prefiere que Carlos le contacte.")}
           </p>
           <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
             {t("Confidential · No listing commitment","Confidencial · Sin compromiso de venta")} · {CONTACT.licenseDisplay}
@@ -481,88 +483,22 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
             <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" />
           </div>
 
-          <SellerPropertyMap es={es} address={form.propertyAddress} city={form.city} lat={form.lat} lng={form.lng} />
-          <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={() => {
-                confirm(false); setStep(1);
-                window.requestAnimationFrame(() => addressRef.current?.focus());
-              }}
-              className="inline-flex min-h-11 items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink hover:underline"
-            >
-              <ArrowLeft size={11} /> {t("Edit address","Editar dirección")}
-            </button>
-          </div>
-
-          <SellerReview
-            es={es}
-            city={form.city}
-            answers={answers}
-            update={update}
-            focusChannel={focusChannel}
-            onChannelChange={setFocusChannel}
-            onNetScenarioChange={setHasNetScenario}
-            confirmed={confirmed}
-            confirm={() => {
-              confirm(true);
-              window.requestAnimationFrame(() => {
-                contactSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-                nameInputRef.current?.focus({ preventScroll: true });
-              });
-            }}
-          />
-          {/* Market snapshot interstitial — official closed-sales context for their city */}
-          {snapshot && snapshotSeg && (
-            <div className="border border-gold/30 bg-ivory p-5">
-              <div className="flex items-center gap-2">
-                <TrendingUp size={14} className="text-gold-ink" />
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-                  {form.city} · {snapshotSeg.period}
-                </p>
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-4">
-                <div>
-                  <p className="font-serif text-xl text-navy">{usd.format(snapshotSeg.seg.medianSalePrice)}</p>
-                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-navy/70">{t("Median sale price","Mediana de venta")}</p>
-                </div>
-                <div>
-                  <p className="font-serif text-xl text-navy">{snapshotSeg.seg.monthsSupply} {t("months","meses")}</p>
-                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-navy/70">{t("Supply of inventory","Inventario disponible")}</p>
-                </div>
-              </div>
-              <p className="mt-4 font-sans text-xs leading-relaxed text-navy/70">
-                {es ? "Ventas cerradas de "+(snapshotSeg.name==="single-family"?"casas unifamiliares":"condominios y townhomes")+" en "+snapshot.dataCity+", "+snapshotSeg.period.replace(/^Q([1-4]) /,(_,n)=>["primer","segundo","tercer","cuarto"][Number(n)-1]+" trimestre de ")+", según MIAMI REALTORS® + RWorld y Florida Realtors®. Datos del mercado, no una valoración individual." : <>{snapshotSeg.period} {snapshotSeg.name} closed sales reported for {snapshot.dataCity}, per
-                MIAMI REALTORS® + RWorld, based on MLS data compiled by Florida Realtors®.
-                Your full analysis — comparables, absorption, and positioning — is prepared by our team. Complete the details below to receive it.</>}
-              </p>
-            </div>
-          )}
-
-          {confirmed && <div ref={contactSectionRef} className="space-y-5 border-t border-gold/30 pt-5">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
-              {t("Step 2 of 2 · Private Pricing Review","Paso 2 de 2 · Revisión privada del precio")}
-            </p>
-            <h4 className="mt-1 font-serif text-2xl text-navy-deep">
-              {t("Where should Carlos send your pricing review?","¿Dónde debe enviar Carlos su revisión de precio?")}
-            </h4>
-            <p className="mt-1 text-xs leading-relaxed text-navy/75">
-              {t("Your selling plan selections above are attached. Only your contact preference is required here.","Sus selecciones del plan de venta quedan adjuntas. Solo necesitamos su vía de contacto preferida.")}
-            </p>
-          </div>
+          <SellerPropertyMap es={es} address={form.propertyAddress} city={form.city} lat={form.lat} lng={form.lng} onEdit={() => {
+            setStep(1);
+            window.requestAnimationFrame(() => addressRef.current?.focus());
+          }} />
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label={t("Full Name *","Nombre completo *")}>
-              <input ref={nameInputRef} required name="name" type="text" placeholder={t("Your name","Su nombre")} className="form-input text-base" value={form.name} onChange={set("name")} />
+              <input required name="name" type="text" autoComplete="name" placeholder={t("Your name","Su nombre")} className="form-input text-base" value={form.name} onChange={set("name")} />
             </Field>
             <Field label={t("Email Address *","Correo electrónico *")}>
-              <input required name="email" type="email" placeholder="your@email.com" className="form-input text-base" value={form.email} onChange={set("email")} />
+              <input required name="email" type="email" autoComplete="email" placeholder="your@email.com" className="form-input text-base" value={form.email} onChange={set("email")} />
             </Field>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field label={t("Phone / WhatsApp","Teléfono / WhatsApp")}>
-              <input required={form.preferredContact!=="Email" || form.messagingConsent==="yes"} name="phone" type="tel" placeholder="+1 or +34..." className="form-input text-base" value={form.phone} onChange={set("phone")} />
+            <Field label={!phoneRequired ? t("Phone / WhatsApp (optional)","Teléfono / WhatsApp (opcional)") : t("Phone / WhatsApp *","Teléfono / WhatsApp *")}>
+              <input required={phoneRequired} name="phone" type="tel" autoComplete="tel" placeholder="+1" className="form-input text-base" value={form.phone} onChange={set("phone")} />
             </Field>
             <Field label={t("Preferred Contact *","Contacto preferido *")}>
               <select required name="preferredContact" className="form-input w-full text-base" value={form.preferredContact} onChange={set("preferredContact")}>
@@ -607,42 +543,86 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
 
           <PropertyPhotosField photos={photos} lang={es?"es":"en"} tone="light" />
           </details>
+          <details className="border-t border-bone">
+            <summary className="cursor-pointer py-3">{t("Plan your sale: details, buyers and what you could keep (optional)","Planifique su venta: detalles, compradores y cuánto recibiría (opcional)")}</summary>
+            {/* Enter in the calculator must not send the request. */}
+            <div className="pt-3" onKeyDown={(e) => { if (e.key === "Enter" && e.target instanceof HTMLInputElement) e.preventDefault(); }}>
+              <SellerReview
+                es={es}
+                city={form.city}
+                answers={answers}
+                update={update}
+                focusChannel={focusChannel}
+                onChannelChange={(channel) => { setFocusChannel(channel); setChannelChosen(true); }}
+                onNetScenarioChange={setHasNetScenario}
+              />
+            </div>
+          </details>
           <TimeRequest es={es} checked={time} onChange={requestTime} />
 
+          {(form.phone.trim() !== "" || form.preferredContact === "WhatsApp" || form.messagingConsent === "yes") && (
           <label className="flex cursor-pointer items-start gap-3">
             <input
               type="checkbox"
               name="messagingConsent"
+              required={form.preferredContact === "WhatsApp"}
               checked={form.messagingConsent === "yes"}
               onChange={(e) => setForm((f) => ({ ...f, messagingConsent: e.target.checked ? "yes" : "no" }))}
               className="mt-0.5 h-4 w-4 flex-shrink-0 accent-[#B08D57]"
             />
             <span className="font-sans text-xs leading-relaxed text-navy/70">
-              {t("I agree to receive updates about my inquiry by WhatsApp or SMS at the number provided.","Acepto recibir información sobre mi consulta por WhatsApp o SMS al número indicado.")}
-              {t("Message and data rates may apply. Reply STOP to opt out. (Optional)","Pueden aplicarse tarifas de mensajes y datos. Responda STOP para cancelar. (Opcional)")}
+              {t("I agree to receive updates about my inquiry by WhatsApp or SMS at the number provided.","Acepto recibir información sobre mi consulta por WhatsApp o SMS al número indicado.")}{" "}
+              {t("Message and data rates may apply. Reply STOP to opt out.","Pueden aplicarse tarifas de mensajes y datos. Responda STOP para cancelar.")}{" "}
+              {form.preferredContact === "WhatsApp" ? t("(Needed to reply by WhatsApp)","(Necesario para responderle por WhatsApp)") : t("(Optional)","(Opcional)")}
             </span>
           </label>
+          )}
 
           <p role="alert" aria-live="assertive" className="min-h-0">
             {status === "error" && <span className="font-sans text-sm text-red-700">{err}</span>}
           </p>
 
           <p className="font-sans text-xs leading-relaxed text-navy/75">
-            {t("Google Maps helps locate the address. We may use AI to organize your request and support research.","Google Maps ayuda a localizar su propiedad. Podemos usar IA para organizar la información y apoyar el análisis.")}
+            {t("Google Maps helps locate the address. We may use AI to organize your request and support research.","Google Maps ayuda a localizar su propiedad. Podemos usar IA para organizar la información y apoyar el análisis.")}{" "}
             {t("Carlos and our team review the property details and comparable sales before advising you.","Carlos y el equipo revisan los datos y las ventas comparables antes de asesorarle.")}
           </p>
 
           <button type="submit" disabled={status === "submitting"} className="group flex min-h-11 w-full items-center justify-center gap-3 bg-navy py-4 font-mono text-xs uppercase tracking-[0.12em] text-white transition-all hover:bg-gold disabled:opacity-60">
             {status === "submitting" ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
-            {status === "submitting" ? t("Sending…","Enviando…") : t("Request a private pricing review","Solicitar una revisión privada del precio")}
+            {status === "submitting" ? t("Sending…","Enviando…") : t("Send to Carlos","Enviar a Carlos")}
           </button>
-          </div>}
+          {/* Official closed-sales figures for their city, below the request so the contact fields stay in view */}
+          {snapshot && snapshotSeg && (
+            <div className="border border-gold/30 bg-ivory p-5">
+              <div className="flex items-center gap-2">
+                <TrendingUp size={14} className="text-gold-ink" />
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">
+                  {form.city} · {snapshotSeg.period}
+                </p>
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-4">
+                <div>
+                  <p className="font-serif text-xl text-navy">{usd.format(snapshotSeg.seg.medianSalePrice)}</p>
+                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-navy/70">{t("Median sale price","Mediana de venta")}</p>
+                </div>
+                <div>
+                  <p className="font-serif text-xl text-navy">{snapshotSeg.seg.monthsSupply} {t("months","meses")}</p>
+                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-navy/70">{t("Supply of inventory","Inventario disponible")}</p>
+                </div>
+              </div>
+              <p className="mt-4 font-sans text-xs leading-relaxed text-navy/70">
+                {es ? "Ventas cerradas de "+(snapshotSeg.name==="single-family"?"casas unifamiliares":"condominios y townhomes")+" en "+snapshot.dataCity+", "+snapshotSeg.period.replace(/^Q([1-4]) /,(_,n)=>["primer","segundo","tercer","cuarto"][Number(n)-1]+" trimestre de ")+", según MIAMI REALTORS® + RWorld y Florida Realtors®. Datos del mercado, no una valoración individual." : <>{snapshotSeg.period} {snapshotSeg.name} closed sales reported for {snapshot.dataCity}, per
+                MIAMI REALTORS® + RWorld, based on MLS data compiled by Florida Realtors®.
+                City figures, not a value for your home.</>}
+              </p>
+            </div>
+          )}
           <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
             {PUBLIC_COMPLIANCE}
           </p>
         </form>
       )}
-      {addressFirst && <div className="bg-navy-deep px-5 py-3 sm:px-8">{contactLinks}</div>}
+      {slim && <div className="bg-navy-deep px-5 py-3 sm:px-8">{contactLinks}</div>}
     </div>
   );
 }

@@ -43,7 +43,7 @@ const breadcrumbJsonLd = {
 };
 
 const NEXT_STEPS = [
-  { title: "Vea sus opciones", body: "Indique la dirección para consultar ventas cercanas y formas de llegar a compradores." },
+  { title: "Indique la dirección", body: "Carlos revisa las ventas recientes de propiedades similares cerca de la suya." },
   { title: "Converse con Carlos", body: "Carlos le contacta para hablar del precio, los costos probables y la fecha de su mudanza." },
   { title: "Decida con los números", body: "Recibe un rango de precio, un estimado de costos y un plan de venta. Sin compromiso de listar." },
 ];
@@ -90,7 +90,7 @@ export default function EsVenderPage() {
               <div>
                 <div>
                   <h2 id="informe-title" className="sv-title">¿En cuánto podría vender y cuánto le quedaría?</h2>
-                  <p className="sv-lead">Empiece por la dirección. Puede ver ventas cercanas y sus opciones antes de compartir sus datos de contacto.</p>
+                  <p className="sv-lead">Dos pasos cortos: la dirección y, después, su nombre y cómo prefiere que Carlos le contacte.</p>
                 </div>
                 <div><NextSteps steps={NEXT_STEPS} label="Qué sucede después" /></div>
               </div>

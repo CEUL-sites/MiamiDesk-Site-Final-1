@@ -14,12 +14,12 @@ import { useHomeTour } from "./HeroFilm";
 const COPY = {
   en: {
     field: "Your property address", button: "Plan my sale", busy: "Finding it", missing: "Enter the property address.",
-    note: "No commitment to list. You can see your plan before sharing contact details.", whatsapp: "WhatsApp Carlos",
+    note: "No commitment to list. Next, your name and how Carlos should reach you.", whatsapp: "WhatsApp Carlos",
     licence: "Carlos Uzcategui, Florida licensed real estate sales associate SL705771, United Realty Group",
   },
   es: {
     field: "Dirección de su propiedad", button: "Planificar mi venta", busy: "Buscando", missing: "Indique la dirección de la propiedad.",
-    note: "Sin compromiso de listar. Puede ver su plan antes de compartir sus datos de contacto.", whatsapp: "WhatsApp con Carlos",
+    note: "Sin compromiso de listar. Después, su nombre y cómo prefiere que Carlos le contacte.", whatsapp: "WhatsApp con Carlos",
     licence: "Carlos Uzcategui, agente inmobiliario con licencia en Florida SL705771, United Realty Group",
   },
 };
