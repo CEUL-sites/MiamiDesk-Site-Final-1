@@ -218,6 +218,8 @@ export function WestonMarketReport() {
           </div>
         </div>
 
+        <details className="city-report-more" onToggle={(event) => { if (event.currentTarget.open) trackFunnelEvent("market_report_interaction", { report: "weston-4bed-2026-11", view: "full" }); }}>
+        <summary>See the full report: charts, price bands and every year</summary>
         {/* Interactive chart */}
         <div className="mt-14 border border-white/10 bg-navy p-5 md:p-7">
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Chart view">
@@ -379,6 +381,7 @@ export function WestonMarketReport() {
           </div>
           <p className="mt-4 font-sans text-xs text-white/60">Free and confidential · No listing commitment · A city median is not a valuation of your home.</p>
         </div>
+        </details>
       </div>
     </section>
   );

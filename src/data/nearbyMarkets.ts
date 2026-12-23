@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-
 /**
  * Contextual cross-links between the city seller pages.
  *
@@ -70,43 +68,7 @@ const ADJACENCY: Record<string, string[]> = {
   "sell-wellington":       ["sell-royal-palm-beach", "sell-palm-beach-gardens", "sell-boynton-beach", "sell-delray-beach"],
 };
 
-export function NearbyMarkets({ current }: { current: string }) {
-  const neighbors = (ADJACENCY[current] ?? [])
-    .map((slug) => CITY[slug])
-    .filter(Boolean);
-
-  if (neighbors.length === 0) return null;
-
-  return (
-    <section className="bg-white border-t border-hairline py-10">
-      <div className="mx-auto max-w-5xl px-6">
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-5">
-          Nearby Markets
-        </p>
-        <div className="flex flex-wrap gap-3">
-          {neighbors.map((n) => (
-            <Link
-              key={n.slug}
-              to={`/${n.slug}`}
-              className="border border-hairline px-5 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-ink-primary/60 hover:border-gold/50 hover:text-gold transition-colors"
-            >
-              Sell in {n.label} →
-            </Link>
-          ))}
-          <Link
-            to="/service-areas"
-            className="border border-hairline px-5 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-ink-primary/60 hover:border-gold/50 hover:text-gold transition-colors"
-          >
-            All service areas →
-          </Link>
-          <Link
-            to="/sell"
-            className="border border-gold/40 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink hover:bg-gold/5 transition-colors"
-          >
-            All South Florida →
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
+/** The neighbouring city seller pages for one page, by slug. */
+export function nearbyMarkets(current: string): CityMeta[] {
+  return (ADJACENCY[current] ?? []).map((slug) => CITY[slug]).filter(Boolean);
 }
