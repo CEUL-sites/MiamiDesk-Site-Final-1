@@ -35,13 +35,13 @@ function periodName(period: string, lang: "en" | "es"): string {
 }
 
 /** Official closed-sale figures for one city, by property type. Every number comes from cityMarketStats.ts. */
-export function CityNumbers({ area, lang = "en" }: { area: string; lang?: "en" | "es" }) {
+export function CityNumbers({ area, condo = false, lang = "en" }: { area: string; condo?: boolean; lang?: "en" | "es" }) {
   const found = getCityMarketStats(area);
   if (!found) return null;
   const t = TEXT[lang];
   const { stats, dataCity, isParentCityData } = found;
   const period = periodName(segmentPeriod(stats.county, stats.singleFamily ? "singleFamily" : "condoTownhome"), lang);
-  const rows = (["singleFamily", "condoTownhome"] as const)
+  const rows = (condo ? ["condoTownhome", "singleFamily"] as const : ["singleFamily", "condoTownhome"] as const)
     .map((key) => ({ name: t[key], figures: stats[key] }))
     .filter((row): row is { name: string; figures: SegmentStats } => Boolean(row.figures));
 

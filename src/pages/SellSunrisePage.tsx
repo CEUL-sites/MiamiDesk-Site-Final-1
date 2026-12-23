@@ -1,311 +1,69 @@
-import { Helmet } from "react-helmet-async";
-import { JsonLd } from "../components/SEO/JsonLd";
-import { AGGREGATE_RATING } from "../data/reviews";
-import { BadgeCheck, ChevronRight, Download } from "lucide-react";
-import { Navbar } from "../components/Navbar";
-import { Footer } from "../components/Footer";
-import { MobileStickyCTA } from "../components/MobileStickyCTA";
-import { DesktopStickyCTA } from "../components/DesktopStickyCTA";
-import { ExitIntentModal } from "../components/ExitIntentModal";
-import { LazyVideo } from "../components/LazyVideo";
-import { HeroReachBar } from "../components/HeroReachBar";
-import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
-import { HeroSellerForm } from "../components/HeroSellerForm";
-import { NeighborhoodMarketStats } from "../components/NeighborhoodMarketStats";
-import { CityListingsSample } from "../components/CityListingsSample";
-import { CityClosedSales } from "../components/CityClosedSales";
-import { NearbyMarkets } from "../components/NearbyMarkets";
-import { FaqAccordion } from "../components/FaqAccordion";
-import { CONTACT, LEAD_MAGNETS } from "../constants";
-import { HeroTitle } from "../components/HeroTitle";
-import { ASSOCIATION_RANK_NOTE } from "../data/figures";
+import { CitySellerPage, type CitySellerContent } from "../components/CitySellerPage";
 
-const SUNRISE_FAQS = [
-  {
-    q: "What is the current home market like in Sunrise, FL?",
-    a: "Sunrise offers a broad mix of single-family homes, townhomes, and condominiums across established and newer communities — including the Sawgrass area near the expressway corridor. Per Miami and South Florida REALTORS® MLS data, pricing varies by community age, amenities, and proximity to major access points. Carlos provides a community-specific pricing analysis as part of every seller strategy review.",
+const PAGE: CitySellerContent = {
+  slug: "sell-sunrise",
+  sourcePage: "sell-sunrise",
+  city: "Sunrise",
+  seo: {
+    title: "Sell Your Home in Sunrise, FL",
+    description: "Sunrise, FL listing agent. Pricing by community, HOA and condo documents ready early, MLS listing. Free strategy review. Carlos Uzcategui, FL SL705771.",
+    ogTitle: "Sell Your Sunrise, FL Home | Carlos Uzcategui",
+    ogDescription: "Seller representation in Sunrise, FL: pricing by community, MLS listing and outreach to buyers' agents. Free confidential strategy review.",
+    twitterTitle: "Sell Your Sunrise, FL Home | Carlos Uzcategui, FL SL705771",
+    twitterDescription: "Pricing by community, MLS listing and outreach to buyers' agents for Sunrise, FL home sellers. Free strategy review with no listing commitment.",
   },
-  {
-    q: "How does Sunrise compare to Weston for home sellers?",
-    a: "Sunrise offers competitive value pricing relative to adjacent Weston, which can expand the buyer pool — particularly for buyers priced out of Weston's gated community market. Properties in Sunrise's Sawgrass corridor and well-maintained communities attract buyers who prioritize expressway access and school quality alongside affordability. Carlos provides a comparative market analysis covering both markets as needed.",
+  trail: [
+    { name: "Sell in South Florida", path: "/sell" },
+    { name: "Sell in Sunrise", path: "/sell-sunrise" },
+  ],
+  service: { name: "Seller representation and MLS listing - Sunrise, FL" },
+  hero: {
+    title: "Sell your Sunrise home.",
+    second: "Start with the community’s documents.",
+    summary: "Fees, reserves and rules can stop a sale that looked settled. Carlos asks for the association's papers at the start, then prices your house, townhome or condo against sales with similar terms.",
   },
-  {
-    q: "Do you work with sellers and buyers' agents in English and Spanish?",
-    a: "Yes. Carlos and our team work in English and Spanish, with local sellers and with owners who live outside Florida. Every Sunrise listing is offered to all qualified buyers through the Miami MLS and its syndication channels, in line with fair housing law.",
+  local: {
+    title: "The monthly fee is part of your price.",
+    paragraphs: [
+      "Sunrise has single-family homes, townhomes and condominiums, in both older and newer communities. In many of them a buyer takes on the association along with the home: its fee, its budget and its rules.",
+      "A buyer who learns about an assessment or a rental limit late may ask for a lower price or walk away. Carlos reviews those papers with you before the listing opens. If a legal question comes up, your attorney answers it.",
+    ],
+    factorsTitle: "What moves the price of a Sunrise home",
+    factors: [
+      { title: "Fee and what it covers", body: "Insurance, roof, water or cable may be included. That changes the real monthly cost." },
+      { title: "Reserves and assessments", body: "A budget without enough savings can lead to extra charges, and lenders look at it." },
+      { title: "Rules and approval", body: "Rental limits, pet rules, any age requirement and the approval process affect who can complete a purchase." },
+      { title: "Type and age of home", body: "A townhome, a condo and a detached house need separate comparisons." },
+    ],
   },
-  {
-    q: "Which Sunrise communities generate the most buyer activity?",
-    a: "Communities with newer construction, controlled access, and proximity to the Sawgrass Expressway and top-rated Broward schools consistently generate strong buyer interest in Sunrise. HOA financial health, build quality, and school zone assignment all affect positioning strategy — our team reviews these factors as part of the seller strategy review.",
-  },
-  {
-    q: "What is the seller strategy review?",
-    a: "A free, confidential session where our team reviews your property, its MLS positioning potential, current market comparables, and distribution strategy — with no listing commitment required. Submit the form below or contact Carlos directly via WhatsApp.",
-  },
-];
+  faqs: [
+    {
+      q: "What is the current home market like in Sunrise, FL?",
+      a: "Sunrise has a broad mix of single-family homes, townhomes and condominiums in established and newer communities, including the Sawgrass area near the expressway. Prices vary by the age of the community, its amenities and its location. Carlos prices your home by community as part of every seller strategy review.",
+    },
+    {
+      q: "How does Sunrise compare to Weston for home sellers?",
+      a: "They are neighboring cities, and buyers often look at both. Weston has many gated planned communities. Sunrise has a wider mix of home types, ages and fees. When homes in Weston compete with yours, Carlos includes them in the comparison, so you see your price next to both.",
+    },
+    {
+      q: "Do you work with sellers and buyers' agents in English and Spanish?",
+      a: "Yes. Carlos and our team work in English and Spanish, with local sellers and with owners who live outside Florida. Every Sunrise listing is offered to all qualified buyers through the Miami MLS and the websites it feeds, in line with fair housing law.",
+    },
+    {
+      q: "What do buyers check in a Sunrise community?",
+      a: "They look at the association's finances, the monthly fee, the rules, the quality of construction and how close the community is to the Sawgrass Expressway. Newer construction and controlled access are also points of comparison. Our team reviews these items with you before setting a price.",
+    },
+    {
+      q: "What is the seller strategy review?",
+      a: "A free, private conversation about your home, your association and your timing. You see comparable sales, the homes you would compete with, an estimate of your costs and a selling plan. There is no commitment to list. Use the form on this page or write to Carlos on WhatsApp.",
+    },
+  ],
+  guides: [
+    { href: "/journal/selling-sunrise-home-2026", title: "Selling your Sunrise home in 2026" },
+    { href: "/journal/hoa-impact-home-sale-south-florida-2026", title: "How HOA finances affect your sale price" },
+  ],
+};
 
 export default function SellSunrisePage() {
-  return (
-    <>
-      <Helmet>
-        <title>Sell Your Home in Sunrise, FL</title>
-        <meta name="description" content="Sunrise, FL listing agent — MLS positioning, buyer-agent outreach, international distribution. Free strategy review. Carlos Uzcategui, FL SL705771." />
-        <link rel="canonical" href="https://homesprofessional.com/sell-sunrise" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://homesprofessional.com/sell-sunrise" />
-        <meta property="og:title" content="Sell Your Sunrise, FL Home | Carlos Uzcategui" />
-        <meta property="og:description" content="Professional seller representation in Sunrise, FL — MLS placement, buyer-agent outreach, and global distribution. Free confidential strategy review." />
-        <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Sell Your Sunrise, FL Home | Carlos Uzcategui, FL SL705771" />
-        <meta name="twitter:description" content="Professional MLS positioning and buyer-agent activation for Sunrise, FL home sellers. Free strategy review — no listing commitment." />
-        <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
-      </Helmet>
-      <JsonLd id="sell-sunrise-breadcrumb" data={{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://homesprofessional.com/" },
-            { "@type": "ListItem", "position": 2, "name": "Sell in South Florida", "item": "https://homesprofessional.com/sell" },
-            { "@type": "ListItem", "position": 3, "name": "Sell in Sunrise", "item": "https://homesprofessional.com/sell-sunrise" }
-          ]
-        }} />
-      <JsonLd id="sell-sunrise-faq" data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": SUNRISE_FAQS.map(faq => ({
-            "@type": "Question",
-            "name": faq.q,
-            "acceptedAnswer": { "@type": "Answer", "text": faq.a }
-          }))
-        }} />
-      <JsonLd id="sell-sunrise-service" data={{
-          "@context": "https://schema.org",
-          "@type": "Service",
-          "name": "Seller representation and MLS listing — Sunrise, FL",
-          "serviceType": "Real estate listing and seller representation",
-          "areaServed": { "@type": "City", "name": "Sunrise", "addressRegion": "FL", "addressCountry": "US" },
-          "provider": { "@id": "https://homesprofessional.com/#agent" },
-          "url": "https://homesprofessional.com/sell-sunrise"
-        }} />
-      <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-20 lg:pb-0">
-        <Navbar />
-
-        {/* Hero */}
-        <section className="relative overflow-hidden bg-navy-deep px-6 pt-32 pb-10 md:pt-36 md:pb-12 text-center sm:px-10">
-          <LazyVideo idle src="/videos/best_exposure_listings.mp4" className="absolute inset-0 h-full w-full object-cover opacity-[0.14] pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-transparent to-navy-deep/80 pointer-events-none" />
-          <div className="relative">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Sunrise, FL · Seller Advisory</p>
-            <HeroTitle
-              lead="Sell your Sunrise home with the reach"
-              payoff="of the world's largest local REALTOR® association."
-              note={ASSOCIATION_RANK_NOTE.en}
-              keep={["Sunrise"]}
-            />
-            <p className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/60">
-              Sunrise's range of communities, Sawgrass corridor access, and pricing relative to Weston require
-              a listing agent who understands competitive positioning relative to adjacent markets and can activate the full international buyer network.
-              Professional MLS positioning. Buyer-agent activation. International distribution.
-            </p>
-            <ul className="mx-auto mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2.5">
-              {[
-                "MLS-based pricing & positioning",
-                "Your most likely buyer — local & global",
-                "A clear net-proceeds estimate",
-              ].map((item) => (
-                <li key={item} className="inline-flex items-center gap-2 font-sans text-[13px] text-white/75">
-                  <BadgeCheck size={15} className="flex-shrink-0 text-gold" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            {/* Address-first seller form above the fold; the full intake remains at #contact. */}
-            <div className="mx-auto mt-8 max-w-xl">
-              <HeroSellerForm progressiveDesktop sourcePage="sell-sunrise-hero" />
-            </div>
-            <p className="mt-4 font-sans text-[13px] text-white/60">
-              Want the pricing analysis first?{" "}
-              <a href="/home-value" className="text-gold underline underline-offset-4 hover:text-white">Request a home value review</a>
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
-              <span className="flex gap-0.5" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <svg key={i} width="12" height="12" viewBox="0 0 12 12" fill="#B08D57">
-                    <path d="M6 0l1.35 4.15H12L8.32 6.72 9.67 10.87 6 8.3 2.33 10.87 3.68 6.72 0 4.15h4.65z" />
-                  </svg>
-                ))}
-              </span>
-              <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-                5.0 · Free &amp; confidential · No listing commitment · Personal reply from Carlos
-              </span>
-            </div>
-
-            <blockquote className="mx-auto mt-5 max-w-md border-l-2 border-gold/30 pl-4 text-left">
-              <p className="font-sans text-sm italic leading-relaxed text-white/55">"Carlos positioned our home relative to the Weston market in a way that attracted buyers specifically comparison shopping between the two cities. That's real strategy."</p>
-              <footer className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold/50">— Andrea T., Sunrise, FL</footer>
-            </blockquote>
-
-            <div className="mt-5 flex items-center justify-center gap-2">
-              <a href={LEAD_MAGNETS.sellerNetSheet.url} download className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold/70 underline-offset-2 hover:text-gold hover:underline">
-                <Download size={11} />
-                Or download the Seller's Net Sheet 2026
-              </a>
-            </div>
-            <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              United Realty Group · CLHMS · FL SL705771 · 25 Years Licensed in Florida · Office: Weston, FL 33331
-            </p>
-            <HeroReachBar />
-          </div>
-        </section>
-
-        {/* Market positioning */}
-        <section className="bg-ivory py-14 md:py-20">
-          <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Why Sunrise</p>
-            <h2 className="mt-5 max-w-3xl font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
-              A Broward market with a wide range of communities and Sawgrass corridor access.
-            </h2>
-            <p className="mt-6 max-w-3xl font-sans text-base leading-relaxed text-ink-primary/65">
-              Sunrise combines accessible pricing relative to adjacent Weston with direct Sawgrass Expressway access,
-              Sawgrass Mills and the Amerant Bank Arena. The city's housing inventory — from established single-family
-              communities to newer townhome developments — draws first-time buyers, move-up families and relocating
-              households who weigh schools, commute access and price.
-            </p>
-            <div className="mt-10 grid gap-px border border-hairline bg-hairline sm:grid-cols-3">
-              {[
-                { label: "Housing Mix", value: "Single-Family + Townhome", sub: "Established communities and newer developments; Weston-adjacent pricing" },
-                { label: "Access", value: "Sawgrass Corridor", sub: "Direct expressway access and proximity to Weston infrastructure" },
-                { label: "Value Position", value: "Competitive Entry", sub: "Accessible pricing relative to Weston expands buyer pool" },
-              ].map((stat) => (
-                <div key={stat.label} className="bg-white p-7">
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{stat.label}</p>
-                  <p className="mt-3 font-serif text-2xl text-navy-deep">{stat.value}</p>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/70">{stat.sub}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Distribution advantage */}
-        <section className="bg-navy-deep py-14 md:py-20 text-white">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="grid gap-12 md:grid-cols-2 md:items-center">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">The Network Advantage</p>
-                <h2 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">
-                  Your Sunrise listing reaches every buyer,<br />
-                  <em className="italic text-gold">everywhere they're looking.</em>
-                </h2>
-                <p className="mt-6 font-sans text-base leading-relaxed text-white/65">
-                  Professional MLS activation through United Realty Group means your property enters the network of a Florida brokerage with 3,500+ agents across the Florida office network — not a portal, but a coordinated professional infrastructure.
-                </p>
-                <ul className="mt-8 space-y-3">
-                  {[
-                    "Miami and South Florida REALTORS® MLS — 93,000 members",
-                    "Eligible syndication across 200+ global portals in 19 languages",
-                    "United Realty Group — 3,500+ agents across the Florida office network",
-                    "Bilingual English and Spanish representation",
-                    "437+ international agreements across 75+ countries",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-3 font-sans text-sm text-white/70">
-                      <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gold" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="space-y-px border border-white/10">
-                {[
-                  { label: "Strategy", text: "Pricing analysis + CMA with competitive positioning vs. Weston and Coral Springs" },
-                  { label: "Positioning", text: "Professional MLS activation through United Realty Group" },
-                  { label: "Distribution", text: "Buyer-agent outreach + international referral network" },
-                  { label: "Negotiation", text: "Offer review, terms strategy, and closing coordination" },
-                ].map((step) => (
-                  <div key={step.label} className="flex gap-6 bg-navy p-6">
-                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold w-24 flex-shrink-0 pt-0.5">{step.label}</span>
-                    <p className="font-sans text-sm text-white/65">{step.text}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="border-t border-gold/20 bg-navy py-12 md:py-20 text-white">
-          <div className="mx-auto max-w-4xl px-6">
-            <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Sunrise Sellers Ask</p>
-              <h2 className="mt-4 font-serif text-4xl leading-tight text-white lg:text-5xl">Common questions.</h2>
-            </div>
-            <FaqAccordion faqs={SUNRISE_FAQS} />
-          </div>
-        </section>
-
-        {/* Journal crosslinks */}
-        <section className="bg-ivory py-12 md:py-16">
-          <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-6">Sunrise Market Research</p>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <a href="/journal/selling-sunrise-home-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Strategy</p>
-                <h3 className="font-serif text-lg text-navy-deep leading-snug">Selling Your Sunrise, FL Home — Pricing Strategy in a Weston-Adjacent Market</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the market analysis →</p>
-              </a>
-              <a href="/journal/hoa-impact-home-sale-south-florida-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Strategy</p>
-                <h3 className="font-serif text-lg text-navy-deep leading-snug">HOA Financials and Your Home's Sale Price — What Sawgrass-Area Sellers Need to Know</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the HOA guide →</p>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Market snapshot — MIAMI REALTORS® April 2026 city report (src/data/cityMarketStats.ts) */}
-        <NeighborhoodMarketStats city="Sunrise" />
-        <CityListingsSample city="Sunrise" />
-        <CityClosedSales city="Sunrise" />
-        <NearbyMarkets current="sell-sunrise" />
-
-        {/* Confidential intake */}
-        <section className="bg-navy-deep py-16 md:py-24" id="contact">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="mb-10 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Sunrise Seller Review</p>
-              <h2 className="mt-3 font-serif text-3xl text-white">Request a private property positioning review.</h2>
-              <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/60">
-                No listing commitment required. Our team reviews every Sunrise submission before responding.
-              </p>
-            </div>
-            <SellerIntakeForm sourcePage="sell-sunrise" />
-            <div className="mt-6 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              <BadgeCheck size={14} className="text-gold" />
-              Confidential · Licensed Professional · Equal Housing Opportunity
-            </div>
-          </div>
-        </section>
-
-        {/* Footer breadcrumb */}
-        <section className="bg-ivory py-6 border-t border-hairline">
-          <div className="mx-auto max-w-5xl px-6">
-            <p className="font-sans text-xs text-ink-primary/70">
-              <a href="/" className="hover:text-gold">Home</a>
-              {" · "}
-              <a href="/sell" className="hover:text-gold">Sell in South Florida</a>
-              {" · "}
-              Sunrise, FL
-            </p>
-          </div>
-        </section>
-
-        <Footer />
-        <MobileStickyCTA />
-        <DesktopStickyCTA />
-        <ExitIntentModal />
-      </main>
-    </>
-  );
+  return <CitySellerPage content={PAGE} />;
 }

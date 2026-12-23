@@ -2,7 +2,7 @@
 // Shared types + helpers for live Bridge IDX listings.
 //
 // Used by the /listings search browser (ListingsBrowser) and the per-city
-// active-listings sample (CityListingsSample). The Bridge server token never
+// active-listings sample (CityCompetition). The Bridge server token never
 // reaches the client — every fetch goes through the listings-search Netlify
 // Function proxy, which holds BRIDGE_API_TOKEN server-side.
 // ──────────────────────────────────────────────────────────────────────────

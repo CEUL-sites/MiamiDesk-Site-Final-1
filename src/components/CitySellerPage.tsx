@@ -59,7 +59,11 @@ export interface CitySellerContent {
   /** Extra structured data, such as a report's video. */
   schema?: { id: string; data: Record<string, unknown> }[];
   hero: { title: string; second: string; summary: string };
-  /** MLS City value for closed sales and listings when it differs from `city`. */
+  /** The page is about selling a condo: condo figures and condo listings come first. */
+  condo?: boolean;
+  /** Area the listings feed searches by ZIP code when it is not an MLS city, such as Brickell. */
+  listingsZone?: string;
+  /** MLS City value for closed sales when it differs from `city`. */
   mlsCity?: string;
   /** Place name in the closed sales heading when it differs from `city`. */
   closedSalesLabel?: string;
@@ -92,7 +96,7 @@ const COPY = {
     ],
     faqTitle: (city: string) => `Questions from ${city} sellers`,
     guides: (city: string) => `Guides for ${city} sellers`, nearby: "Selling nearby",
-    sellIn: "Sell in", office: "The office behind your sale", branch: "branch", carlosOffice: "Carlos’s office",
+    sellIn: "Sell in", office: "The office behind your sale", branch: "branch", headquarters: "Plantation headquarters", carlosOffice: "Carlos’s office",
     officeNote: "By appointment, in English or Spanish.", buying: (city: string) => `Buying in ${city}`, buy: "Start a buyer consultation",
     all: [{ name: "All of South Florida", path: "/sell" }, { name: "All service areas", path: "/service-areas" }],
     netSheet: "Download the 2026 net sheet (PDF)",
@@ -109,7 +113,7 @@ const COPY = {
     ],
     faqTitle: (city: string) => `Preguntas de propietarios en ${city}`,
     guides: (city: string) => `Guías para vender en ${city}`, nearby: "Vender en otras ciudades",
-    sellIn: "Vender en", office: "La oficina que respalda su venta", branch: "oficina", carlosOffice: "Oficina de Carlos",
+    sellIn: "Vender en", office: "La oficina que respalda su venta", branch: "oficina", headquarters: "sede central en Plantation", carlosOffice: "Oficina de Carlos",
     officeNote: "Con cita previa, en español o inglés.", buying: (city: string) => `Comprar en ${city}`, buy: "Hablar sobre una compra",
     all: [{ name: "Todo el sur de Florida", path: "/es/vender" }, { name: "Informe de ventas cerradas y pendientes", path: "/es/informe-de-mercado" }],
     netSheet: "",
@@ -133,7 +137,9 @@ export function CitySellerPage({ content }: { content: CitySellerContent }) {
   const image = `${SITE}${seo.image ?? "/images/og-default.png"}`;
   const trail = [t.home, ...content.trail];
   const mlsCity = content.mlsCity ?? city;
-  const branch = content.officeId && content.officeId !== "weston" ? getUrgBranch(content.officeId) : undefined;
+  const office = content.officeId && content.officeId !== "weston" ? getUrgBranch(content.officeId) : undefined;
+  // A branch that has not opened yet is not presented as an office.
+  const branch = office?.status === "active" ? office : undefined;
   const nearby = lang === "es" ? SPANISH_CITIES.filter((item) => item.slug !== slug) : nearbyMarkets(slug);
 
   return (
@@ -185,7 +191,7 @@ export function CitySellerPage({ content }: { content: CitySellerContent }) {
         <div className="sv sv--city">
           <CitySellerHero lang={lang} {...hero} source={sourcePage} fallbackCity={city === "Downtown Miami" ? "Miami" : city} onAddress={setAddress} />
           <ProofStrip lang={lang} />
-          <CityNumbers area={city} lang={lang} />
+          <CityNumbers area={city} condo={content.condo} lang={lang} />
 
           <section className="sv-ask scroll-mt-20" id="contact" aria-labelledby="seller-intake-heading">
             <div className="sv-cols sv-cols--form">
@@ -228,11 +234,11 @@ export function CitySellerPage({ content }: { content: CitySellerContent }) {
             </div>
           </section>
 
-          <CityCompetition city={city} zone={mlsCity} lang={lang} />
+          <CityCompetition zone={content.listingsZone ?? mlsCity} condo={content.condo} lang={lang} />
 
           <section className="cg">
             <div className="cg-cols">
-              {guides.length > 0 && (
+              {(guides.length > 0 || t.netSheet) && (
                 <div>
                   <h2>{t.guides(city)}</h2>
                   <ul className="cg-list">
@@ -250,7 +256,7 @@ export function CitySellerPage({ content }: { content: CitySellerContent }) {
               </div>
               <div>
                 <h2>{t.office}</h2>
-                {branch && <address><strong>United Realty Group, {lang === "es" ? `${t.branch} de ${branch.name}` : `${branch.name} ${t.branch}`}</strong>{branch.address}</address>}
+                {branch && <address><strong>United Realty Group, {branch.id === "corporate-plantation" ? t.headquarters : lang === "es" ? `${t.branch} de ${branch.name}` : `${branch.name} ${t.branch}`}</strong>{branch.address}</address>}
                 <address>
                   <strong>{t.carlosOffice}: United Realty Group, Weston</strong>
                   {CARLOS_OFFICE.display}

@@ -7,7 +7,7 @@ import { matchCityFromAddress } from "../src/lib/propertyAddress";
 const root = new URL("../src/", import.meta.url);
 const read = (path: string) => readFileSync(new URL(path, root), "utf8");
 const pages = [
-  ...readdirSync(new URL("pages/", root)).filter((name) => /^Sell[A-Z]\w+Page\.tsx$/.test(name) && name !== "SellSouthFloridaPage.tsx").map((name) => `pages/${name}`),
+  ...readdirSync(new URL("pages/", root)).filter((name) => /^Sell[A-Z]\w+Page\.tsx$/.test(name) && !["SellSouthFloridaPage.tsx", "SellSpainMarketPage.tsx"].includes(name)).map((name) => `pages/${name}`),
   ...readdirSync(new URL("pages/es/", root)).filter((name) => /^EsVender[A-Z]\w+Page\.tsx$/.test(name) && name !== "EsVenderPage.tsx").map((name) => `pages/es/${name}`),
 ];
 

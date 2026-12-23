@@ -9,12 +9,12 @@ import { PropertyCards } from "./listings/PropertyCards";
 
 const TEXT = {
   en: {
-    title: (city: string) => `What your buyer is also looking at in ${city}`,
+    title: (place: string, condo: boolean) => condo ? `${place} condos your buyer is also looking at` : `What your buyer is also looking at in ${place}`,
     intro: "The newest homes for sale in the Miami MLS. They may differ from yours, so Carlos compares type, location, condition and terms before suggesting a price.",
     all: "See all homes for sale", href: "/listings", current: "Data current as of", licence: "Equal Housing Opportunity",
   },
   es: {
-    title: (city: string) => `Lo que su comprador también está viendo en ${city}`,
+    title: (place: string, condo: boolean) => condo ? `Condominios que su comprador también está viendo en ${place}` : `Lo que su comprador también está viendo en ${place}`,
     intro: "Las propiedades más recientes a la venta en el Miami MLS. Pueden ser distintas de la suya, por eso Carlos compara tipo, ubicación, estado y condiciones antes de sugerir un precio.",
     all: "Ver todas las propiedades en venta", href: "/es/propiedades",
     current: "Datos actualizados al", licence: "Igualdad de Oportunidades de Vivienda",
@@ -24,9 +24,10 @@ const TEXT = {
 /**
  * The newest active homes a seller in this city competes with, from the IDX feed.
  * Loads when the section is close, and shows nothing if the feed has no answer.
- * `zone` is the MLS City value when it differs from the name on the page.
+ * `zone` is the place the feed searches when it differs from the name on the page;
+ * the heading always names the place that was searched.
  */
-export function CityCompetition({ city, zone = city, lang = "en" }: { city: string; zone?: string; lang?: "en" | "es" }) {
+export function CityCompetition({ zone, condo = false, lang = "en" }: { zone: string; condo?: boolean; lang?: "en" | "es" }) {
   const t = TEXT[lang];
   const marker = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
@@ -46,13 +47,13 @@ export function CityCompetition({ city, zone = city, lang = "en" }: { city: stri
   useEffect(() => {
     if (!near) return;
     const controller = new AbortController();
-    const query = new URLSearchParams({ zone, status: "Active", type: "Residential", sort: "newest" });
+    const query = new URLSearchParams({ zone, status: "Active", type: condo ? "Condominium" : "Residential", sort: "newest" });
     fetch(`/.netlify/functions/listings-search?${query}`, { signal: controller.signal })
       .then((response) => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json() as Promise<ListingsSearchResponse>; })
       .then((data) => setListings((data.value ?? []).slice(0, 6)))
       .catch(() => undefined);
     return () => controller.abort();
-  }, [near, zone]);
+  }, [near, zone, condo]);
 
   if (listings.length === 0) return <div ref={marker} />;
   const updated = formatListingDate(mostRecentModification(listings), lang);
@@ -60,7 +61,7 @@ export function CityCompetition({ city, zone = city, lang = "en" }: { city: stri
   return (
     <section className="nh" aria-labelledby="city-competition-title">
       <div className="nh-head">
-        <h2 id="city-competition-title">{t.title(city)}</h2>
+        <h2 id="city-competition-title">{t.title(zone, condo)}</h2>
         <a className="sv-link" href={`${t.href}?zone=${encodeURIComponent(zone)}`}>{t.all}</a>
       </div>
       <p className="sv-lead nh-intro">{t.intro}</p>
