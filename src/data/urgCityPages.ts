@@ -472,7 +472,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     metaDescription:
       "Wellington real estate agent for equestrian, golf and residential properties: official village data, seasonal timing, MLS positioning. United Realty Group.",
     heroTitle: "Sell your Wellington property.",
-    heroSecond: "A farm and a golf home need different plans.",
+    heroSecond: "A farm is not a golf home.",
     heroIntro:
       "Carlos prices a horse farm on its barns, arenas and acreage, and a golf community home on its lot, condition and fees. Each gets its own comparison and its own selling plan.",
     contextHeading: "Horse farms and houses need separate comparisons.",

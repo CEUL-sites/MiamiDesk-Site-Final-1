@@ -25,7 +25,7 @@ const PAGE: CitySellerContent = {
     summary: "Buyers will ask about reserves, inspections, assessments and rental rules before they decide. Carlos helps you collect those answers first, and prices your unit against others in the building.",
   },
   mlsCity: "Miami",
-  closedSalesLabel: "the City of Miami, including Downtown",
+  closedSalesLabel: "the Miami area, including Downtown",
   local: {
     title: "A buyer studies the building with the unit.",
     paragraphs: [

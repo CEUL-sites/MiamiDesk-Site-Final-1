@@ -19,7 +19,7 @@ const PAGE: CitySellerContent = {
   service: { name: "Seller representation and MLS listing - Sunrise, FL" },
   hero: {
     title: "Sell your Sunrise home.",
-    second: "Start with the community’s documents.",
+    second: "Get the association papers first.",
     summary: "Fees, reserves and rules can stop a sale that looked settled. Carlos asks for the association's papers at the start, then prices your house, townhome or condo against sales with similar terms.",
   },
   local: {

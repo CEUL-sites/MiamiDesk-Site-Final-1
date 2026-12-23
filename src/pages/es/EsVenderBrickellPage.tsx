@@ -24,10 +24,10 @@ const PAGE: CitySellerContent = {
   hero: {
     title: "Venda su condominio en Brickell.",
     second: "Destaque en una torre llena de opciones.",
-    summary: "Su mayor competencia puede estar dos pisos más arriba. Carlos revisa las unidades en venta en su edificio, reúne los documentos que pedirá el comprador y le ayuda a presentar lo que distingue a la suya.",
+    summary: "Su mayor competencia puede estar dos pisos más arriba. Carlos revisa las unidades en venta en su edificio, reúne los documentos que pedirá el comprador y le ayuda a presentar bien la suya.",
   },
   mlsCity: "Miami",
-  closedSalesLabel: "la ciudad de Miami, incluido Brickell",
+  closedSalesLabel: "el área de Miami, incluido Brickell",
   local: {
     title: "En una torre, el comprador compara puerta por puerta.",
     paragraphs: [

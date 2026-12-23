@@ -26,7 +26,7 @@ const PAGE: CitySellerContent = {
     summary: "In Brickell, the unit two floors up can be your main competitor. Carlos studies every comparable unit in your building, then sets a price and presentation that give buyers a clear reason to visit yours.",
   },
   mlsCity: "Miami",
-  closedSalesLabel: "the City of Miami, including Brickell",
+  closedSalesLabel: "the Miami area, including Brickell",
   local: {
     title: "The building gives the first price comparison.",
     paragraphs: [

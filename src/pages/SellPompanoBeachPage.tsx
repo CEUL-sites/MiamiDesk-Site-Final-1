@@ -19,7 +19,7 @@ const PAGE: CitySellerContent = {
   service: { name: "Seller representation and MLS listing - Pompano Beach, FL" },
   hero: {
     title: "Sell your Pompano Beach home.",
-    second: "Beach, canal or inland, price it on its own terms.",
+    second: "Beach and inland sell differently.",
     summary: "A beach condo, a canal house and an inland home share a city and little else. Carlos compares yours only with its own kind, including any new construction a buyer will see beside it.",
   },
   local: {
