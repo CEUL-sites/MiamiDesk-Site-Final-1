@@ -1,5 +1,5 @@
-// Miami Desk chat → HubSpot + email alert, for visitors who type their contact
-// details into the conversation instead of the registration form.
+// AI assistant chat → HubSpot + email alert, for visitors who type their contact
+// details into the conversation instead of registering.
 //
 // When the model hands off ([HANDOFF_READY]) the visitor is told Carlos will
 // respond personally, so the lead must reach the same places every website
@@ -21,6 +21,8 @@ import { assessLeadSpam, storeQuarantine } from "./leadSpam";
 import { formatLeadEmail, formatLeadEmailSubject, scoreLead } from "./leadScore";
 import { storeDeadLetter } from "./leadDeadLetter";
 import { enqueueBackupLead } from "./hubspotQueue.mjs";
+import { classifyInquiry } from "./hubspotSync.mjs";
+import { conversationNeed } from "../../../src/components/assistant/registrationModel";
 
 /** Same Netlify form-name as the chat registration panel, so HubSpot classifies it identically. */
 export const CHAT_LEAD_FORM = "ai-desk-registration";
@@ -54,13 +56,21 @@ export function extractChatContact(messages: DeskMessage[], defaultCountry: Coun
   return contact;
 }
 
-/** The interest values the chat registration panel uses, so HubSpot routes both alike. */
-export function interestFor(visitorType: AiDeskIntent["visitorType"]): string {
-  if (visitorType === "south_florida_buyer" || visitorType === "relocation_inquiry") return "buying";
-  if (visitorType === "investor" || visitorType === "spain_investment_inquiry" || visitorType === "developer_new_construction") return "investing";
-  if (visitorType === "agent_referral_partner" || visitorType === "broker_agency_partner" || visitorType === "spanish_real_estate_agency") return "referral";
-  if (visitorType === "south_florida_seller" || visitorType === "spanish_property_owner") return "selling";
-  return "other";
+/**
+ * What the visitor wants and where the property is, read from their own
+ * messages with the same rules the registration uses, so HubSpot files both
+ * alike. A property outside Florida never arrives as a South Florida seller.
+ */
+export function chatLeadFields(visitorType: AiDeskIntent["visitorType"], messages: DeskMessage[]): Record<string, string> {
+  const need = conversationNeed(visitorType, messages.filter((m) => m.role === "user").map((m) => m.content));
+  const fields: Record<string, string> = {
+    interest: need.interest,
+    city: need.interest === "referral" ? "" : need.place.city,
+    country: need.interest === "referral" ? "" : need.place.country,
+    propertyRegion: need.interest === "referral" ? "" : need.place.region ?? "",
+    submitterType: need.role,
+  };
+  return Object.fromEntries(Object.entries(fields).filter(([, value]) => value));
 }
 
 /** Carlos's context: what the visitor asked, newest last, bounded. */
@@ -96,22 +106,22 @@ export async function deliverChatHandoffLead(
     return "quarantined";
   }
 
-  const interest = interestFor(intent.visitorType);
+  const { city = intent.city ?? "", ...structured } = chatLeadFields(intent.visitorType, messages);
   const lead = {
     ...contact,
     formName: CHAT_LEAD_FORM,
     sourcePage: sourcePageFor(pagePath),
     leadSource: "ai-desk-chat",
-    city: intent.city ?? "",
+    city,
     language: intent.language === "spanish" ? "es" : "en",
-    message: `Interest: ${interest} (Miami Desk chat handoff)\n${chatTranscript(messages)}`,
+    message: `Left contact details in the conversation with Carlos's AI assistant.\nRequest: ${structured.interest}\n${chatTranscript(messages)}`,
     // Consent to WhatsApp/SMS is only ever given through the form checkbox.
     messagingConsent: "no",
   };
 
   let queued = false;
   try {
-    const res = await enqueueBackupLead({ ...lead, crmFields: { interest, language: lead.language } });
+    const res = await enqueueBackupLead({ ...lead, crmFields: { ...structured, language: lead.language, pagePath: pagePath ?? "" } });
     queued = res.status === "queued" || res.status === "synced";
   } catch (err) {
     console.error("[ai-desk] HubSpot queue failed:", err instanceof Error ? err.name : "unknown");
@@ -120,7 +130,7 @@ export async function deliverChatHandoffLead(
   let emailed = false;
   const key = (process.env.RESEND_API_KEY ?? "").trim();
   if (key) {
-    const scored = scoreLead(lead);
+    const scored = scoreLead({ ...lead, inquiryCategory: classifyInquiry(CHAT_LEAD_FORM, { ...lead, ...structured }) });
     const timestamp = new Date().toLocaleString("en-US", { timeZone: "America/New_York" });
     try {
       const res = await fetch("https://api.resend.com/emails", {
@@ -130,7 +140,7 @@ export async function deliverChatHandoffLead(
           from: process.env.RESEND_FROM ?? "leads@homesprofessional.com",
           to: "contact@carlosre.com",
           subject: formatLeadEmailSubject(lead, scored),
-          text: formatLeadEmail(lead, scored, { timestamp, via: "Miami Desk chat handoff" }),
+          text: formatLeadEmail(lead, scored, { timestamp, via: "AI assistant conversation" }),
         }),
         signal: AbortSignal.timeout(4_000),
       });
@@ -142,7 +152,7 @@ export async function deliverChatHandoffLead(
   }
 
   if (!queued && !emailed) {
-    await storeDeadLetter("ai-desk-chat", { ...lead, results: { hubspot: queued, email: emailed } });
+    await storeDeadLetter("ai-desk-chat", { ...lead, ...structured, results: { hubspot: queued, email: emailed } });
     return "dead_letter";
   }
   return "delivered";

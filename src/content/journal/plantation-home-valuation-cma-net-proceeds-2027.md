@@ -69,7 +69,7 @@ Four confirmed shifts from December 2026 through March 2027 shape buyer budgets 
 
 ## Why Carlos Uzcategui
 
-Licensed since 2001 (Florida License **SL705771**), **Carlos Uzcategui** brings 25 years of South Florida experience as a Sales Associate with **United Realty Group**—headquartered in Plantation (`1200 S. Pine Island Rd, Suite 600`) with a Nob Hill branch (`975 N. Nob Hill Rd`) among **3,500+** agents across **19 Florida office locations**. Carlos is a CLHMS and Certified Seller Representative advising owners in English and Spanish.
+Licensed since 2001 (Florida License **SL705771**), **Carlos Uzcategui** brings 25 years of South Florida experience as a Sales Associate with **United Realty Group**—headquartered in Plantation (`1200 S. Pine Island Rd, Suite 600`) with a Nob Hill branch (`975 N. Nob Hill Rd`) among **3,500+** agents across **19 Florida office locations**. Carlos is a CLHMS and Seller Representative Specialist (SRS) advising owners in English and Spanish.
 
 Through the Miami and South Florida REALTORS® MLS, eligible Plantation listings enter the daily working ecosystem of **93,000 members**, **260+** U.S. MLSs via RPR, **437+** international bilateral agreements per the MIAMI REALTORS® Global Council, **11** direct MLS data exchanges, and **200+** global consumer portals in **19 languages**. Distribution does not guarantee sale price, inquiries, or timing; it places verified pricing and disclosures before active buyer agents.
 

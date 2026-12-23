@@ -2,9 +2,9 @@
 title: "Miami-Dade County Real Estate Market 2026–2027: Coral Gables, Brickell & Doral Guide"
 seoTitle: "Miami-Dade Real Estate Market 2027: Prices & Seller Guide"
 date: "2026-11-29"
-updated: "2026-12-08"
+updated: "2026-12-18"
 slug: "miami-dade-county-real-estate-market-2026-2027-guide"
-excerpt: "Miami-Dade SFH hit $706,000 (+3.5% YoY, 5.4 mos) vs. $397,500 condos (12.7 mos). Q3 2026 Coral Gables, Brickell, Doral data, 7.21% rates & 2027 laws."
+excerpt: "Nov 2026: Miami-Dade SFH $700,000 (+4.3%, 5.5 mos) vs. $397,490 condos (13.1 mos). Q3 Coral Gables, Brickell, Doral data, 7.21% rates & 2027 laws."
 category: "Market Analysis"
 image: "/images/journal/og/miami-dade-county-real-estate-market-2026-2027-guide.jpg"
 created_by: "claude"
@@ -13,25 +13,25 @@ funnel_stage: "consideration"
 content_goal: "seller_lead"
 ---
 
-In Miami-Dade County entering 2027, single-family homes hold balanced pricing at **$706,000** (+3.5% YoY, **5.4 months of supply**, **42 days**), while condominiums face a **12.7-month** buyer's market at **$397,500** (-0.6% YoY). Sellers in Coral Gables, Brickell, and Doral must price to **Q3 2026** municipal supply and **December 31, 2026** statutory rules.
+In Miami-Dade County entering 2027, single-family homes hold firm pricing at **$700,000** in November 2026 (+4.3% YoY, **5.5 months of supply**, **43 days** to contract), while condominiums face a **13.1-month** buyer's market at **$397,490** (+0.6% YoY). Sellers in Coral Gables, Brickell, and Doral must price to **Q3 2026** municipal supply and **December 31, 2026** statutory rules.
 
 > **Above-the-Fold Seller Takeaway:** Miami-Dade sellers face a split market: tight single-family inventory in Coral Gables (4.5 mos) and Kendall (3.6 mos) vs. 16.8 months of condo supply in Miami/Brickell and Aventura, plus Dec 31 SIRS and Amendment 3 cutoffs. Request a [Private Seller Strategy Review](/home-value) via [South Florida seller representation](/sell) before setting your 2027 list price.
 
 ## Will Miami-Dade Home Prices Drop or Hold in 2027?
 
-With Freddie Mac's 30-year fixed average holding at **7.21%** and the 15-year fixed at **6.50%** on **December 3, 2026** (vs. **6.19%** a year earlier), Miami-Dade's **37.9% overall all-cash share** (**25.8%** single-family, **48.4%** condo) supports well-priced single-family values even as financed sales slow. In October 2026, single-family closings fell 11.8% YoY (782) and condo closings fell 9.6% (907), with distressed sales at **0.4%**:
+With Freddie Mac's 30-year fixed average holding at **7.21%** and the 15-year fixed at **6.50%** on **December 3, 2026** (vs. **6.19%** a year earlier), Miami-Dade's **37.3% overall all-cash share** (**25.9%** single-family, **46.8%** condo) supports well-priced single-family values even as financed sales slow. In November 2026, single-family closings fell 11.9% YoY (664) while condo closings rose 3.1% (788), with distressed sales at **0.7%**:
 
-| County (Oct 2026) | SFH Median (YoY) | SFH Supply | SFH Days | Condo Median (YoY) | Condo Supply | Cash Share |
+| County (Nov 2026) | SFH Median (YoY) | SFH Supply | SFH Days | Condo Median (YoY) | Condo Supply | Cash Share |
 |---|---|---|---|---|---|---|
-| **Miami-Dade** | **$706,000 (+3.5%)** | **5.4 mos** | **42** | **$397,500 (-0.6%)** | **12.7 mos** | **37.9%** |
-| **Broward** | $610,000 (-0.2%) | 4.4 mos | 41 | $240,300 (-7.2%) | 10.6 mos | 38.8% |
-| **Palm Beach** | $682,500 (+6.1%) | 3.9 mos | 37 | $300,000 (-4.8%) | 7.1 mos | 51.7% |
+| **Miami-Dade** | **$700,000 (+4.3%)** | **5.5 mos** | **43** | **$397,490 (+0.6%)** | **13.1 mos** | **37.3%** |
+| **Broward** | $650,000 (+8.3%) | 4.4 mos | 40 | $257,000 (-2.0%) | 10.9 mos | 40.2% |
+| **Palm Beach** | $673,000 (+11.2%) | 4.9 mos | 35 | $302,000 (-5.6%) | 9.1 mos | 53.8% |
 
-Miami-Dade single-family sellers achieved **95.5%** of original list price across 4,739 active listings, compared with **93.9%** across 11,989 condo listings and 70 median days to contract. Compare northern submarkets in our [Palm Beach County 2026–2027 market guide](/journal/palm-beach-county-real-estate-market-2026-2027-guide).
+Miami-Dade single-family sellers received a median **95%** of original list price with 4,828 active listings, compared with **93%** for condos across 12,370 active listings and 69 median days to contract. Compare northern submarkets in our [Palm Beach County 2026–2027 market guide](/journal/palm-beach-county-real-estate-market-2026-2027-guide).
 
 ## Miami-Dade Submarkets (Q3 2026 Official City Reports)
 
-Using **Q3 2026** MIAMI REALTORS® official municipal data (kept strictly in its Q3 2026 reporting period rather than extrapolated to October), inventory concentrates in coastal condo towers while inland single-family corridors hold tighter supply:
+Using **Q3 2026** MIAMI REALTORS® official municipal data (kept strictly in its Q3 2026 reporting period rather than extrapolated to November), inventory concentrates in coastal condo towers while inland single-family corridors hold tighter supply:
 
 | City (Q3 2026) | SFH Median (YoY) | SFH Supply | Condo Median (YoY) | Condo Supply | L2S (SFH / Condo) |
 |---|---|---|---|---|---|
@@ -73,7 +73,7 @@ Explore historical datasets on our [South Florida market data](/market-data) pag
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across Miami-Dade, Broward, and Palm Beach. As a CLHMS and Certified Seller Representative, Carlos advises homeowners and estates bilingually in English and Spanish.
+Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across Miami-Dade, Broward, and Palm Beach. As a CLHMS and Seller Representative Specialist (SRS), Carlos advises homeowners and estates bilingually in English and Spanish.
 
 ### 2. The Structural Distribution Advantage
 
@@ -93,11 +93,11 @@ Distribution does not guarantee sale price, inquiries, or timing; it places prop
 - **Sellers:** Request a [Private Seller Strategy Review](/home-value) or explore [South Florida seller representation](/sell) to benchmark comparables, wind mitigation, and condo reserve filings.
 - **Buyers:** Schedule a [buyer consultation](/buy) or search [live MLS inventory](/listings) across Coral Gables, Brickell, Doral, Kendall, and Aventura.
 
-Message Carlos on [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20read%20your%20HomesProfessional%20Journal%20Miami-Dade%20County%202026-2027%20market%20guide%20and%20would%20like%20to%20request%20a%20Private%20Seller%20Strategy%20Review.), Spain WhatsApp [+34 646 85 30 78](https://wa.me/34646853078), or email [contact@carlosre.com](mailto:contact@carlosre.com).
+Message Carlos on [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20read%20your%20HomesProfessional%20Journal%20Miami-Dade%20County%202026-2027%20market%20guide%20and%20would%20like%20to%20request%20a%20Private%20Seller%20Strategy%20Review.) or email [contact@carlosre.com](mailto:contact@carlosre.com).
 
 ## Source and Compliance Notes
 
-Sources: MIAMI REALTORS® + RWorld Oct 2026 County Reports & Q3 2026 Official City Reports · FHFA Q3 2026 HPI (Nov 24, 2026) & FRED (`ATNHPIUS12086A`, `ATNHPIUS12099A`, `ATNHPIUS12011A`, `ATNHPIUS33124Q`, `FLSTHPI`, `USSTHPI`) · Freddie Mac PMMS (Dec 3, 2026: 7.21% 30-yr FRM / 6.50% 15-yr FRM) · FHFA 2027 Loan Limits ($855,400 1-unit) · Florida OIR Citizens Filings & Fla. Stat. § 627.351(6) / § 689.261 · Florida Amendment 3.
+Sources: MIAMI REALTORS® + RWorld Nov 2026 County Reports (Dec 15, 2026) & Q3 2026 Official City Reports · FHFA Q3 2026 HPI (Nov 24, 2026) & FRED (`ATNHPIUS12086A`, `ATNHPIUS12099A`, `ATNHPIUS12011A`, `ATNHPIUS33124Q`, `FLSTHPI`, `USSTHPI`) · Freddie Mac PMMS (Dec 3, 2026: 7.21% 30-yr FRM / 6.50% 15-yr FRM) · FHFA 2027 Loan Limits ($855,400 1-unit) · Florida OIR Citizens Filings & Fla. Stat. § 627.351(6) / § 689.261 · Florida Amendment 3.
 
 Information is for general informational purposes only and is not legal, tax, or appraisal advice. Consult a Florida real estate attorney, CPA, or licensed loan officer for property-specific guidance.
 

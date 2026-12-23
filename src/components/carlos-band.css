@@ -1,0 +1,11 @@
+/* Closing band: Carlos's photograph and his two direct lines. */
+.carlos-band { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; background: #0b1e3f; color: #fff; }
+.carlos-band img { width: 100%; height: clamp(300px, 34vw, 520px); object-fit: cover; object-position: 53.5% 50%; }
+.carlos-band > div { padding: clamp(32px, 4vw, 64px) clamp(20px, 4vw, 64px); }
+.carlos-band h2 { font: 400 clamp(30px, 3vw, 44px)/1.15 var(--font-serif); }
+.carlos-band p { margin: 14px 0 22px; font-size: 18px; font-weight: 500; line-height: 1.55; }
+.carlos-band-lines { display: flex; flex-wrap: wrap; gap: 10px; }
+.carlos-band-line { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 20px; border: 1px solid rgba(255, 255, 255, .72); border-radius: 3px; color: #fff; font-size: 16px; font-weight: 700; }
+.carlos-band-line:hover { background: #fff; color: #0b1e3f; }
+.carlos-band a:focus-visible { outline: 3px solid #e6c88f; outline-offset: 2px; }
+@media (max-width: 900px) { .carlos-band { grid-template-columns: minmax(0, 1fr); } .carlos-band-lines > a { flex: 1 1 100%; } }

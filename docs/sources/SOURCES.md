@@ -73,3 +73,46 @@ Verified facts:
   or broker"** (`figures.buyerAgentShare`). It is a national figure; never
   restate it as "more than 90%" or as a share of South Florida MLS sales.
   `npm run verify:banned-figures` fails on the retired ">90%" wording.
+
+## United Realty Group transaction rankings — read December 22, 2026
+
+- Brokerage table "Most Transactions" (`https://www.urgfl.com/` and `/join-the-family/`):
+  2016 #3, 2017 #2, 2018 #2, 2019 #1, 2020 #1, 2021 #2, 2022 #2. The table does **not** state
+  the ranking area, the publisher or any year after 2022. Approved wording: "top 3 for most
+  transactions every year from 2016 to 2022, and first in 2019 and 2020", credited to the brokerage.
+- The site's undated headline "Ranked #1 Most Closed Homes" is **not** used: it has no year or source.
+- Independent support: The Real Deal, September 2018, ranked the brokerage second in Broward County
+  by closed sales volume (about $690 million, August 2017 to July 2018, MLS data) and dates its start to 2002.
+  https://therealdeal.com/magazine/miami-september-2018/ranking-the-top-residential-brokerages-of-south-florida/
+- Not the same company as United Real Estate (Dallas). Never use that firm's rankings.
+
+## MIAMI REALTORS® network and member tools — read December 22, 2026
+
+Used by `src/components/AssociationReach.tsx` on /agents, /global-desk and
+their Spanish versions.
+
+- **437+ and 300+ are different counts. Never swap them.** 437+ counts *signed
+  international agreements* (merger announcement, April 20, 2026). 300+ counts
+  *partner organizations* (https://www.miamirealtors.com/global/partners/, page
+  updated December 15, 2026, and the Global Exposure page). One organization can
+  hold more than one agreement. The two pages use 300+.
+- The earlier source link `/global/global-partners/` no longer exists. The
+  current address is `/global/partners/`.
+- **282,000+ REALTORS®** in MLSs with shared access, **260+ MLSs** through RPR,
+  **200+ websites and apps**, **19 languages**: "Link to the World" flyer
+  (© 2025, public co-brand page https://www.miamirealtors.com/cobrand). Keep the
+  association caveat that not every property appears everywhere.
+- Shared MLS access with California, Georgia, Michigan, Colorado and Mexico;
+  NEO; Global Property Exchange; Referral Network:
+  https://www.miamirealtors.com/services/products-and-services/globalexposure/
+- ListHub: the brokerage selects the publishers
+  (https://www.miamirealtors.com/mls/resources/faqs).
+- The Global Exposure page gives two different totals for connected
+  professionals ("more than 1 million" and "over 100,000"). Do not use either.
+- Member benefits (contract forms, Legal Hotline):
+  https://www.floridarealtors.org/membership/benefits
+- Logo and REALTOR® mark: NAR Membership Marks Manual
+  (https://www.nar.realtor/membership-marks-manual). Show the association logo
+  unaltered, beside the member or firm name.
+- The association video "Ok to Advertise with MIAMI Products and Services" needs
+  a member login and has **not** been checked.

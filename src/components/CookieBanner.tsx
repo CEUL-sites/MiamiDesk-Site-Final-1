@@ -12,7 +12,7 @@ const CTA_SETTLE_MS = 1500;
 // Markets and Global Desk.
 const HERO_CTA_SELECTOR = [
   ".hero-cta-main",
-  ".seller-hero-address-submit",
+  ".city-hero .hh-ask button",
   ".seller-reach-primary",
   ".advisory-hero .advisory-primary",
   ".global-desk-hero-primary",
@@ -128,7 +128,11 @@ export function CookieBanner() {
   useEffect(() => {
     const root = document.documentElement;
     const el = bannerRef.current;
-    if (!shown || !el) return;
+    if (!shown || !el) {
+      // The published HTML can arrive with the height already written on <html>.
+      root.style.removeProperty("--cookie-banner-h");
+      return;
+    }
     const phone = window.matchMedia("(max-width: 767px)");
     const update = () => {
       if (phone.matches) root.style.setProperty("--cookie-banner-h", `${Math.ceil(el.getBoundingClientRect().height)}px`);

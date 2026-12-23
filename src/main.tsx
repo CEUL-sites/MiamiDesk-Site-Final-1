@@ -9,8 +9,8 @@ import { HtmlLang } from './components/SEO/HtmlLang';
 import { CookieBanner } from './components/CookieBanner';
 import { Analytics } from './components/Analytics';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
-import { HouseBotDock } from './components/housebot/HouseBotDock';
-import { MiamiDeskChatDialog } from './components/housebot/MiamiDeskChatDialog';
+import { AssistantLauncher } from './components/assistant/AssistantLauncher';
+import { AssistantDialog } from './components/assistant/AssistantDialog';
 import { SeasonalSnow } from './components/SeasonalSnow';
 import './index.css';
 import './components/page-guide.css';
@@ -61,7 +61,11 @@ const JournalPostPage    = lazy(() => import('./pages/JournalPostPage'));
 const EsHomePage         = lazy(() => import('./pages/es/EsHomePage'));
 const EsVenderPage       = lazy(() => import('./pages/es/EsVenderPage'));
 const EsComprarPage      = lazy(() => import('./pages/es/EsComprarPage'));
+const EsPropiedadesPage  = lazy(() => import('./pages/es/EsPropiedadesPage'));
+const MarketReportPage   = lazy(() => import('./pages/MarketReportPage'));
+const EsInformeMercadoPage = lazy(() => import('./pages/es/EsInformeMercadoPage'));
 const EsAgentesPage      = lazy(() => import('./pages/es/EsAgentesPage'));
+const EsContactoPage     = lazy(() => import('./pages/es/EsContactoPage'));
 const EsGraciasAgentePage = lazy(() => import('./pages/es/EsGraciasAgentePage'));
 const EsSpainDeskPage    = lazy(() => import('./pages/es/EsSpainDeskPage'));
 const EsVenderDoralPage       = lazy(() => import('./pages/es/EsVenderDoralPage'));
@@ -177,7 +181,11 @@ if (rootElement) {
                 <Route path="/es/vender"          element={<EsVenderPage />} />
                 <Route path="/es/registro-cooperacion" element={<CooperationRegisterPage lang="es" />} />
                 <Route path="/es/comprar"         element={<EsComprarPage />} />
+                <Route path="/es/propiedades"     element={<EsPropiedadesPage />} />
+                <Route path="/market-report"      element={<MarketReportPage />} />
+                <Route path="/es/informe-de-mercado" element={<EsInformeMercadoPage />} />
                 <Route path="/es/agentes"         element={<EsAgentesPage />} />
+                <Route path="/es/contacto"        element={<EsContactoPage />} />
                 <Route path="/es/gracias/agente"  element={<EsGraciasAgentePage />} />
                 <Route path="/es/spain-desk"      element={<EsSpainDeskPage />} />
                 <Route path="/es/venta-de-fincas-rusticas" element={<RanchDeskPage lang="es" />} />
@@ -192,7 +200,7 @@ if (rootElement) {
 
   function SiteExtras() {
     const {pathname} = useLocation();
-    return pathname.startsWith('/gilmar-spain') ? null : <><SeasonalSnow/><WhatsAppFloat/><HouseBotDock/></>;
+    return pathname.startsWith('/gilmar-spain') ? null : <><SeasonalSnow/><WhatsAppFloat/><AssistantLauncher/></>;
   }
   const app = (
     <StrictMode>
@@ -206,7 +214,7 @@ if (rootElement) {
             </Suspense>
             <Analytics />
             <SiteExtras />
-            <MiamiDeskChatDialog />
+            <AssistantDialog />
             <CookieBanner />
           </BrowserRouter>
         </>

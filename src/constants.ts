@@ -17,26 +17,34 @@ export const CONTACT = {
   phoneUS: "+1 954-865-6622",
   phoneUSDisplay: "(954) 865-6622",
   phoneUSLink: "tel:+19548656622",
+  // Spain line: GILMAR Spain desk only (see isSpainLineRoute). Every other page,
+  // article and email uses the US line (Carlos, December 22, 2026).
   phoneSpain: "+34 646 85 30 78",
   phoneSpainDisplay: "+34 646 85 30 78",
   phoneSpainLink: "tel:+34646853078",
   officePhoneUS: "+1 954-450-2000",
   whatsappUS: "https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20am%20considering%20selling%20a%20property%20in%20South%20Florida%20and%20would%20like%20a%20private%20seller%20strategy%20review.",
   // Same US line (+1) as whatsappUS, with the prefill in Spanish. Use it on
-  // Spanish-language Miami pages; Spain-market routes still use whatsappSpain.
+  // Spanish-language Miami pages.
   // TODO: native Madrid editor review — prefill text.
   // "Hola Carlos, estoy valorando vender una propiedad en el sur de Florida y me gustaría una revisión privada de estrategia de venta."
   whatsappUSEs: "https://wa.me/19548656622?text=Hola%20Carlos%2C%20estoy%20valorando%20vender%20una%20propiedad%20en%20el%20sur%20de%20Florida%20y%20me%20gustar%C3%ADa%20una%20revisi%C3%B3n%20privada%20de%20estrategia%20de%20venta.",
+  // Neutral greeting on the same US line, for pages where the visitor may be selling, buying or referring.
+  whatsappHello: "https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20would%20like%20to%20talk%20with%20you%20about%20real%20estate.",
+  whatsappHelloEs: "https://wa.me/19548656622?text=Hola%20Carlos%2C%20me%20gustar%C3%ADa%20hablar%20con%20usted%20sobre%20bienes%20ra%C3%ADces.",
+  // Owners of property in Spain, on the same US line.
+  whatsappSpainOwnerEs: "https://wa.me/19548656622?text=Hola%20Carlos%2C%20tengo%20una%20propiedad%20en%20Espa%C3%B1a%20y%20me%20gustar%C3%ADa%20hablar%20con%20usted.",
+  whatsappSpainOwner: "https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20own%20a%20property%20in%20Spain%20and%20would%20like%20to%20talk%20with%20you.",
+  // GILMAR Spain desk only.
   whatsappSpain: "https://wa.me/34646853078?text=Hello%20Carlos%2C%20I%20would%20like%20to%20ask%20about%20South%20Florida%20and%20Spain%20real%20estate%20opportunities.",
   whatsappBuyerUSEs: "https://wa.me/19548656622?text=Hola%20Carlos%2C%20estoy%20valorando%20comprar%20una%20propiedad%20en%20el%20sur%20de%20Florida%20y%20me%20gustar%C3%ADa%20una%20consulta%20privada%20de%20comprador.",
   whatsappBrokerUSEs: "https://wa.me/19548656622?text=Hola%20Carlos%2C%20soy%20un%20profesional%20inmobiliario%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20referido%20o%20una%20cooperaci%C3%B3n%20internacional.",
   whatsappBroker: "https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20am%20a%20licensed%20real%20estate%20professional%20and%20would%20like%20to%20schedule%20a%20broker-to-broker%20conversation%20about%20a%20referral%20or%20international%20cooperation%20opportunity.",
-  whatsappBrokerSpain: "https://wa.me/34646853078?text=Hola%20Carlos%2C%20soy%20un%20profesional%20inmobiliario%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20referido%20o%20una%20cooperaci%C3%B3n%20internacional.",
   address: "15951 SW 41st St, Suite 700, Weston, FL 33331",
   linkedin: "https://linkedin.com/in/carlosuz",
   youtube: "https://www.youtube.com/@homespros",
   agencyCallUS: "https://wa.me/19548656622?text=" + encodeURIComponent("Hello Carlos, could you send me available times for a brokerage cooperation call?"),
-  agencyCallSpain: "https://wa.me/34646853078?text=" + encodeURIComponent("Hola Carlos, ¿podría enviarme horarios para una llamada de colaboración entre agencias?"),
+  agencyCallUSEs: "https://wa.me/19548656622?text=" + encodeURIComponent("Hola Carlos, ¿podría enviarme horarios para una llamada de colaboración entre agencias?"),
   web: "HomesProfessional.com",
   headshot: "/images/ceul-headshot-dec16.png",
   /** Shared approved portrait for cards and avatars. */
@@ -57,24 +65,19 @@ export const CONTACT = {
 // Router serves both, and useLocation().pathname keeps the visitor's slash.
 const normalizePath = (path: string): string => path.replace(/\/+$/, "") || "/";
 
-// Routes whose audience converts on the Spain WhatsApp line (+34) rather than
-// the US line. Shared by every floating/sticky contact control so a Spanish
-// prospect is never routed to the US number.
+// Pages for owners and agencies in Spain. Decides which services the page's
+// search data lists and how the AI desk reads a lead's country. It does not
+// decide the phone line: see isSpainLineRoute.
 export const isSpainMarketRoute = (path: string): boolean => {
   const p = normalizePath(path);
   return (
-    p === "/es/spain-desk" ||
     p === "/es/venta-de-fincas-rusticas" ||
     [
       "/madrid",
       "/spain-desk",
-      // NOTE: /global-desk is deliberately absent. The desk sells Miami
-      // exposure through a Florida brokerage to owners in any market, so its
-      // page chrome answers on the US line. The Spain line is not gone from
-      // that page — the Spain section still offers +34 in-page, which is the
-      // right number for a Spanish-speaking owner and the wrong one for a
-      // developer in São Paulo or Dubai. Path-based routing cannot read the
-      // page's EN/ES toggle, so the section-level link is what carries it.
+      // NOTE: the Global Desk pages (/global-desk and /es/spain-desk) are
+      // deliberately absent. They show one number, the US line, in both
+      // languages (Carlos, December 22, 2026). See isGlobalDeskRoute.
       "/spain-mls-listing",
       "/gilmar-spain",
       "/vender-marbella",
@@ -86,6 +89,21 @@ export const isSpainMarketRoute = (path: string): boolean => {
     ].includes(p)
   );
 };
+
+// The one page that shows the Spain line (+34). Everything else is +1.
+export const isSpainLineRoute = (path: string): boolean => normalizePath(path) === "/gilmar-spain";
+
+// WhatsApp link for a Spain-market page: agencies on /spain-mls-listing, owners elsewhere.
+export const spainMarketWhatsapp = (path: string): string =>
+  isSpainLineRoute(path)
+    ? CONTACT.whatsappSpain
+    : normalizePath(path) === "/spain-mls-listing"
+      ? CONTACT.whatsappBroker
+      : CONTACT.whatsappSpainOwnerEs;
+
+// The Global Desk page in English and Spanish.
+export const isGlobalDeskRoute = (path: string): boolean =>
+  ["/global-desk", "/es/spain-desk"].includes(normalizePath(path));
 
 // Routes rendered in Spanish — controls the language of sticky-CTA labels.
 export const isSpanishLangRoute = (path: string): boolean => {
@@ -102,7 +120,7 @@ export const LEAD_MAGNETS = {
   buyerBrief: {
     url: "/miami-buyer-brief-q3-2026.pdf",
     title: "Miami Buyer Brief Q3 2026",
-    description: "Neighbourhood profiles, foreign-national financing, FIRPTA, and the typical closing timeline — for buyers relocating from Latin America and Spain into South Florida.",
+    description: "Eight South Florida markets with sourced prices, questions for your lender, the FIRPTA withholding rule, and the steps from accepted offer to recorded deed.",
   },
   spainActivation: {
     url: "/spain-mls-activation-methodology-brief.pdf",
@@ -138,6 +156,8 @@ export const NAVIGATION = [
 // Do NOT add unverifiable brokerage superlatives ("#1 Florida", "Most Closed Homes",
 // "leading transactional brokerage"): no independent authority supports them and they
 // create Fla. Admin. Code R. 61J2-10.025(1) deceptive-advertising exposure.
+// The one allowed form is the dated, sourced ranking in figures.json (urgTransactionRank,
+// urgBrowardVolumeRank): always with its years and source, and about the brokerage only.
 export const ASSOCIATION_STATS = {
   memberCount: 93000,
   mlsRank: "third-largest MLS in the United States",

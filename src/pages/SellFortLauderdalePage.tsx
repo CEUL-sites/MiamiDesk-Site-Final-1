@@ -1,318 +1,70 @@
-import { Helmet } from "react-helmet-async";
-import { JsonLd } from "../components/SEO/JsonLd";
-import { AGGREGATE_RATING } from "../data/reviews";
-import { BadgeCheck, ChevronRight, Download } from "lucide-react";
-import { Navbar } from "../components/Navbar";
-import { Footer } from "../components/Footer";
-import { MobileStickyCTA } from "../components/MobileStickyCTA";
-import { DesktopStickyCTA } from "../components/DesktopStickyCTA";
-import { ExitIntentModal } from "../components/ExitIntentModal";
-import { LazyVideo } from "../components/LazyVideo";
-import { HeroReachBar } from "../components/HeroReachBar";
-import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
-import { HeroSellerForm } from "../components/HeroSellerForm";
-import { NeighborhoodMarketStats } from "../components/NeighborhoodMarketStats";
-import { CityListingsSample } from "../components/CityListingsSample";
-import { NearbyMarkets } from "../components/NearbyMarkets";
-import { FaqAccordion } from "../components/FaqAccordion";
-import { CONTACT, LEAD_MAGNETS } from "../constants";
-import { HeroTitle } from "../components/HeroTitle";
-import { ASSOCIATION_RANK_NOTE } from "../data/figures";
-import { CarlosOfficeCard } from "../components/CarlosOfficeCard";
+import { CitySellerPage, type CitySellerContent } from "../components/CitySellerPage";
 
-const FORT_LAUDERDALE_FAQS = [
-  {
-    q: "What makes Fort Lauderdale a distinct real estate market in South Florida?",
-    a: "Fort Lauderdale's real estate market is defined by its waterfront infrastructure — over 165 miles of navigable waterways, the Intracoastal Waterway, and New River access. This creates a tiered market where waterfront single-family homes, deep-water dockage properties, and Las Olas-corridor residences command distinct buyer pools and pricing. Per Miami and South Florida REALTORS® MLS data, pricing ranges widely by water access, dock type, and neighborhood. Carlos provides a property-specific analysis as part of every seller strategy review.",
+const PAGE: CitySellerContent = {
+  slug: "sell-fort-lauderdale",
+  sourcePage: "sell-fort-lauderdale",
+  city: "Fort Lauderdale",
+  seo: {
+    title: "Sell Your Home in Fort Lauderdale, FL",
+    description: "Fort Lauderdale listing agent for waterfront and inland homes. Property-specific pricing, MLS listing and a free strategy review. FL SL705771.",
+    ogTitle: "Sell Your Fort Lauderdale, FL Home | Carlos Uzcategui",
+    ogDescription: "Seller representation in Fort Lauderdale, FL: pricing for waterfront and inland homes, MLS listing and outreach to buyers' agents. Free strategy review.",
+    twitterTitle: "Sell Your Fort Lauderdale, FL Home | Carlos Uzcategui, FL SL705771",
+    twitterDescription: "Property-specific pricing and MLS listing for Fort Lauderdale, FL home sellers, on or off the water. Free strategy review with no listing commitment.",
   },
-  {
-    q: "Do international buyers purchase property in Fort Lauderdale?",
-    a: "Yes. Fort Lauderdale draws buyers from other states and abroad, attracted by its waterways, the Las Olas corridor and direct international flight access through Fort Lauderdale-Hollywood International Airport. Carlos's international referral network and global portal syndication extend each listing's reach to agents representing those buyers.",
+  trail: [
+    { name: "Sell in South Florida", path: "/sell" },
+    { name: "Sell in Fort Lauderdale", path: "/sell-fort-lauderdale" },
+  ],
+  service: { name: "Seller representation and MLS listing - Fort Lauderdale, FL" },
+  hero: {
+    title: "Sell your Fort Lauderdale home.",
+    second: "On the water, the details set the price.",
+    summary: "Dock, seawall, bridge clearance: a waterfront buyer checks them all. Carlos gathers those facts for your listing and prices the home against sales with the same kind of water access, or none.",
   },
-  {
-    q: "What is the difference between Las Olas Isles and other Fort Lauderdale waterfront areas?",
-    a: "Las Olas Isles is one of the most recognized deep-water dockage address clusters in Broward County — typically attracting larger boat owners and higher price-per-square-foot metrics. Victoria Park, Rio Vista, and Harbor Beach offer distinct waterfront and non-waterfront characteristics at varying price points. Community character, HOA presence, and dock depth all affect positioning strategy.",
+  local: {
+    title: "Water access changes what a home is worth.",
+    paragraphs: [
+      "Fort Lauderdale has canals, the New River and the Intracoastal Waterway. A canal with fixed bridges suits smaller boats, while an open route to the ocean can take larger ones. That difference shows up in price even when the houses look alike.",
+      "Many homes here are not on the water at all, and they need their own comparisons. Carlos separates the two, then looks at the neighborhood, the lot, the building's age and flood exposure.",
+    ],
+    factorsTitle: "What moves the price of a Fort Lauderdale home",
+    factors: [
+      { title: "Water access", body: "Canal width, depth, bridges and the route to the ocean decide which boats fit." },
+      { title: "Dock and seawall", body: "Age, condition and permits matter, because repairs can be costly." },
+      { title: "Flood and wind protection", body: "Elevation, flood zone, roof and impact windows affect what insurance will cost." },
+      { title: "Neighborhood and building", body: "Las Olas, Rio Vista and Victoria Park each need their own sales. Condos also need building documents." },
+    ],
   },
-  {
-    q: "How long does it take to sell a home in Fort Lauderdale?",
-    a: "Waterfront Fort Lauderdale properties in the $1M–$3M range with deep-water dockage and accurate pricing have moved in weeks in active cycles. Properties above $5M or with unusual layout, dock restrictions, or condition deferred maintenance may carry longer timelines. Carlos provides a property-specific estimate — not a market average. This is not a guarantee of outcome.",
-  },
-  {
-    q: "What is the seller strategy review?",
-    a: "A free, confidential session where our team reviews your property, its MLS positioning potential, current market comparables, and distribution strategy — with no listing commitment required. Submit the form below or contact Carlos directly via WhatsApp.",
-  },
-];
+  faqs: [
+    {
+      q: "What makes Fort Lauderdale a distinct real estate market in South Florida?",
+      a: "Water. Canals, the Intracoastal Waterway and the New River run through the city, so homes are priced in layers: with ocean access, on limited waterways and off the water. Prices range widely by water access, dock and neighborhood. Carlos prices each property on its own facts.",
+    },
+    {
+      q: "Can buyers from outside Florida find my Fort Lauderdale home?",
+      a: "Yes. Your listing goes into the Miami MLS and, when eligible, to property websites in the United States and abroad. Carlos also shares it with agents through his referral network. Fort Lauderdale-Hollywood International Airport makes it practical for a buyer who lives elsewhere to visit.",
+    },
+    {
+      q: "What is the difference between Las Olas Isles and other Fort Lauderdale waterfront areas?",
+      a: "Las Olas Isles is known for homes on canals with deep-water docks. Victoria Park, Rio Vista and Harbor Beach each have their own mix of waterfront and non-waterfront homes at different prices. Dock depth, association rules and the character of each area affect how a home should be priced.",
+    },
+    {
+      q: "How long does it take to sell a home in Fort Lauderdale?",
+      a: "It depends on price, condition, water access and competing homes. Properties at the highest prices, or with an unusual layout, dock restrictions or delayed maintenance, can take longer. Carlos gives you an estimate for your own property. It is not a guarantee.",
+    },
+    {
+      q: "What is the seller strategy review?",
+      a: "A free, private conversation about your home, its water access if it has any, and your timing. You see comparable sales, the homes you would compete with, an estimate of your costs and a selling plan. There is no commitment to list. Use the form on this page or write to Carlos on WhatsApp.",
+    },
+  ],
+  guides: [
+    { href: "/journal/selling-fort-lauderdale-waterfront-2026", title: "Selling a waterfront home in Fort Lauderdale in 2026" },
+    { href: "/journal/seller-closing-costs-south-florida-2026", title: "What it costs to sell a home in South Florida" },
+  ],
+  officeId: "fort-lauderdale",
+};
 
 export default function SellFortLauderdalePage() {
-  return (
-    <>
-      <Helmet>
-        <title>Sell Your Home in Fort Lauderdale, FL</title>
-        <meta name="description" content="Fort Lauderdale listing agent — MLS positioning, waterfront buyer activation, international distribution. Free strategy review. FL SL705771." />
-        <link rel="canonical" href="https://homesprofessional.com/sell-fort-lauderdale" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://homesprofessional.com/sell-fort-lauderdale" />
-        <meta property="og:title" content="Sell Your Fort Lauderdale, FL Home | Carlos Uzcategui" />
-        <meta property="og:description" content="Seller representation in Fort Lauderdale, FL: waterfront MLS activation, buyer-agent network access, global distribution. Free strategy review." />
-        <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Sell Your Fort Lauderdale, FL Home | Carlos Uzcategui, FL SL705771" />
-        <meta name="twitter:description" content="Professional MLS positioning and waterfront buyer activation for Fort Lauderdale, FL home sellers. Free strategy review — no listing commitment." />
-        <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
-      </Helmet>
-      <JsonLd id="sell-fort-lauderdale-breadcrumb" data={{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://homesprofessional.com/" },
-            { "@type": "ListItem", "position": 2, "name": "Sell in South Florida", "item": "https://homesprofessional.com/sell" },
-            { "@type": "ListItem", "position": 3, "name": "Sell in Fort Lauderdale", "item": "https://homesprofessional.com/sell-fort-lauderdale" }
-          ]
-        }} />
-      <JsonLd id="sell-fort-lauderdale-faq" data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": FORT_LAUDERDALE_FAQS.map(faq => ({
-            "@type": "Question",
-            "name": faq.q,
-            "acceptedAnswer": { "@type": "Answer", "text": faq.a }
-          }))
-        }} />
-      <JsonLd id="sell-fort-lauderdale-service" data={{
-          "@context": "https://schema.org",
-          "@type": "Service",
-          "name": "Seller representation and MLS listing — Fort Lauderdale, FL",
-          "serviceType": "Real estate listing and seller representation",
-          "areaServed": { "@type": "City", "name": "Fort Lauderdale", "addressRegion": "FL", "addressCountry": "US" },
-          "provider": { "@id": "https://homesprofessional.com/#agent" },
-          "url": "https://homesprofessional.com/sell-fort-lauderdale"
-        }} />
-      <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-20 lg:pb-0">
-        <Navbar />
-
-        {/* Hero */}
-        <section className="relative overflow-hidden bg-navy-deep px-6 pt-20 pb-10 md:pt-28 md:pb-12 text-center sm:px-10">
-          <LazyVideo idle src="/videos/luxury_waterfront_drone.mp4" className="absolute inset-0 h-full w-full object-cover opacity-[0.18] pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-transparent to-navy-deep/80 pointer-events-none" />
-          <div className="relative">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Fort Lauderdale, FL · Seller Advisory</p>
-            <HeroTitle
-              lead="Sell your Fort Lauderdale property with the reach"
-              payoff="of the world's largest local REALTOR® association."
-              note={ASSOCIATION_RANK_NOTE.en}
-              keep={["Fort Lauderdale"]}
-            />
-            <p className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/60">
-              Fort Lauderdale's waterfront market, diverse neighborhoods, and international buyer profile demand
-              a listing agent who activates both local buyer-agent networks and the global investor pipeline.
-              Professional MLS positioning. Waterfront buyer activation. International distribution.
-            </p>
-            <ul className="mx-auto mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2.5">
-              {[
-                "MLS-based pricing & positioning",
-                "Your most likely buyer — local & global",
-                "A clear net-proceeds estimate",
-              ].map((item) => (
-                <li key={item} className="inline-flex items-center gap-2 font-sans text-[13px] text-white/75">
-                  <BadgeCheck size={15} className="flex-shrink-0 text-gold" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            {/* Address-first seller form above the fold; the full intake remains at #contact. */}
-            <div className="mx-auto mt-8 max-w-xl">
-              <HeroSellerForm progressiveDesktop sourcePage="sell-fort-lauderdale-hero" />
-            </div>
-            <p className="mt-4 font-sans text-[13px] text-white/60">
-              Want the pricing analysis first?{" "}
-              <a href="/home-value" className="text-gold underline underline-offset-4 hover:text-white">Request a home value review</a>
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
-              <span className="flex gap-0.5" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <svg key={i} width="12" height="12" viewBox="0 0 12 12" fill="#B08D57">
-                    <path d="M6 0l1.35 4.15H12L8.32 6.72 9.67 10.87 6 8.3 2.33 10.87 3.68 6.72 0 4.15h4.65z" />
-                  </svg>
-                ))}
-              </span>
-              <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-                5.0 · Free &amp; confidential · No listing commitment · Personal reply from Carlos
-              </span>
-            </div>
-
-            <blockquote className="mx-auto mt-5 max-w-md border-l-2 border-gold/30 pl-4 text-left">
-              <p className="font-sans text-sm italic leading-relaxed text-white/55">"The waterfront market has unique positioning requirements. Carlos's analysis was property-specific, not generic. That mattered for attracting the right buyer."</p>
-              <footer className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold/50">— David H., Fort Lauderdale, FL</footer>
-            </blockquote>
-
-            <div className="mt-5 flex items-center justify-center gap-2">
-              <a href={LEAD_MAGNETS.sellerNetSheet.url} download className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold/70 underline-offset-2 hover:text-gold hover:underline">
-                <Download size={11} />
-                Or download the Seller's Net Sheet 2026
-              </a>
-            </div>
-            <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              United Realty Group · CLHMS · FL SL705771 · 25 Years Licensed in Florida · Office: Weston, FL 33331
-            </p>
-            <HeroReachBar />
-          </div>
-        </section>
-
-        {/* Market positioning */}
-        <section className="bg-ivory py-14 md:py-20">
-          <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Why Fort Lauderdale</p>
-            <h2 className="mt-5 max-w-3xl font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
-              South Florida's waterfront capital — 165+ miles of navigable waterways and an international buyer pipeline.
-            </h2>
-            <p className="mt-6 max-w-3xl font-sans text-base leading-relaxed text-ink-primary/65">
-              Fort Lauderdale's waterway infrastructure, Las Olas corridor, and international airport access create
-              a layered real estate market with local, out-of-state and international demand. Direct international flight
-              access and the waterfront lifestyle draw buyers to waterfront and Las Olas inventory alike. The city's diverse inventory from urban condos to deep-water estate
-              homes serves a buyer pool few other Broward markets can match.
-            </p>
-            <div className="mt-10 grid gap-px border border-hairline bg-hairline sm:grid-cols-3">
-              {[
-                { label: "Market Character", value: "Waterfront Premium", sub: "165+ miles of navigable waterways — dock type drives valuation" },
-                { label: "Buyer Profile", value: "International + Local", sub: "Local, out-of-state and international demand across segments" },
-                { label: "Key Corridors", value: "Las Olas + Intracoastal", sub: "Distinct neighborhoods serve distinct buyer pools" },
-              ].map((stat) => (
-                <div key={stat.label} className="bg-white p-7">
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{stat.label}</p>
-                  <p className="mt-3 font-serif text-2xl text-navy-deep">{stat.value}</p>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/70">{stat.sub}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Distribution advantage */}
-        <section className="bg-navy-deep py-14 md:py-20 text-white">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="grid gap-12 md:grid-cols-2 md:items-center">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">The Network Advantage</p>
-                <h2 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">
-                  Your Fort Lauderdale listing reaches every buyer,<br />
-                  <em className="italic text-gold">everywhere they're looking.</em>
-                </h2>
-                <p className="mt-6 font-sans text-base leading-relaxed text-white/65">
-                  Professional MLS activation through United Realty Group means your property enters the network of a Florida brokerage with 3,500+ agents across the Florida office network — not a portal, but a coordinated professional infrastructure.
-                </p>
-                <ul className="mt-8 space-y-3">
-                  {[
-                    "Miami and South Florida REALTORS® MLS — 93,000 members",
-                    "Eligible syndication across 200+ global portals in 19 languages",
-                    "United Realty Group — 3,500+ agents across the Florida office network",
-                    "Bilingual English and Spanish representation",
-                    "437+ international agreements across 75+ countries",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-3 font-sans text-sm text-white/70">
-                      <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gold" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="space-y-px border border-white/10">
-                {[
-                  { label: "Strategy", text: "Pricing analysis + CMA specific to your Fort Lauderdale waterway access and neighborhood" },
-                  { label: "Positioning", text: "Professional MLS activation through United Realty Group" },
-                  { label: "Distribution", text: "International buyer outreach + waterfront buyer-agent network" },
-                  { label: "Negotiation", text: "Offer review, terms strategy, and closing coordination" },
-                ].map((step) => (
-                  <div key={step.label} className="flex gap-6 bg-navy p-6">
-                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold w-24 flex-shrink-0 pt-0.5">{step.label}</span>
-                    <p className="font-sans text-sm text-white/65">{step.text}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Office details (matches the Google Business Profile) */}
-        <section className="bg-ivory py-14 md:py-16">
-          <div className="mx-auto max-w-5xl px-6">
-            <p className="mb-6 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Office and brokerage</p>
-            <CarlosOfficeCard city="Fort Lauderdale" officeId="fort-lauderdale" />
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="border-t border-gold/20 bg-navy py-12 md:py-20 text-white">
-          <div className="mx-auto max-w-4xl px-6">
-            <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Fort Lauderdale Sellers Ask</p>
-              <h2 className="mt-4 font-serif text-4xl leading-tight text-white lg:text-5xl">Common questions.</h2>
-            </div>
-            <FaqAccordion faqs={FORT_LAUDERDALE_FAQS} />
-          </div>
-        </section>
-
-        {/* Journal crosslinks */}
-        <section className="bg-ivory py-12 md:py-16">
-          <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-6">Fort Lauderdale Market Research</p>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <a href="/journal/selling-fort-lauderdale-waterfront-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Strategy</p>
-                <h3 className="font-serif text-lg text-navy-deep leading-snug">Selling Waterfront in Fort Lauderdale — What 2026 Buyers Are Actually Evaluating</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the market guide →</p>
-              </a>
-              <a href="/journal/seller-closing-costs-south-florida-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Strategy</p>
-                <h3 className="font-serif text-lg text-navy-deep leading-snug">What Does It Cost to Sell a Home in South Florida — A Guide to Net Proceeds</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the cost guide →</p>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Market snapshot — MIAMI REALTORS® April 2026 city report (src/data/cityMarketStats.ts) */}
-        <NeighborhoodMarketStats city="Fort Lauderdale" />
-        <CityListingsSample city="Fort Lauderdale" />
-        <NearbyMarkets current="sell-fort-lauderdale" />
-
-        {/* Confidential intake */}
-        <section className="bg-navy-deep py-16 md:py-24" id="contact">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="mb-10 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Fort Lauderdale Seller Review</p>
-              <h2 className="mt-3 font-serif text-3xl text-white">Request a private property positioning review.</h2>
-              <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/60">
-                No listing commitment required. Our team reviews every Fort Lauderdale submission before responding.
-              </p>
-            </div>
-            <SellerIntakeForm sourcePage="sell-fort-lauderdale" />
-            <div className="mt-6 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              <BadgeCheck size={14} className="text-gold" />
-              Confidential · Licensed Professional · Equal Housing Opportunity
-            </div>
-          </div>
-        </section>
-
-        {/* Footer breadcrumb */}
-        <section className="bg-ivory py-6 border-t border-hairline">
-          <div className="mx-auto max-w-5xl px-6">
-            <p className="font-sans text-xs text-ink-primary/70">
-              <a href="/" className="hover:text-gold">Home</a>
-              {" · "}
-              <a href="/sell" className="hover:text-gold">Sell in South Florida</a>
-              {" · "}
-              Fort Lauderdale, FL
-            </p>
-          </div>
-        </section>
-
-        <Footer />
-        <MobileStickyCTA />
-        <DesktopStickyCTA />
-        <ExitIntentModal />
-      </main>
-    </>
-  );
+  return <CitySellerPage content={PAGE} />;
 }

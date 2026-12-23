@@ -126,7 +126,7 @@ Features describe a property. Distribution determines its price. Listing on the 
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Seller Representative Specialist (SRS).
 
 Our team works in English and Spanish. When an owner is selling and buying at once, we map both transactions on one timeline before the listing goes live: the target closing date, the occupancy or extended-closing terms we will ask for, and the point at which the next purchase can be written. We coordinate with the owner's lender and closing attorney, and we say plainly when a question belongs with them rather than with us.
 
@@ -136,7 +136,7 @@ Book a Private Seller Strategy Review. Carlos Uzcategui and our team review your
 
 [Book a Private Seller Strategy Review](/home-value)
 
-Prefer a direct conversation? WhatsApp +1 954-865-6622 (United States), WhatsApp +34 646 85 30 78 (Spain), or email contact@carlosre.com. Owners comparing approaches can also start with our [South Florida seller strategy page](/sell) or the [current market data](/market-data).
+Prefer a direct conversation? WhatsApp +1 954-865-6622 or email contact@carlosre.com. Owners comparing approaches can also start with our [South Florida seller strategy page](/sell) or the [current market data](/market-data).
 
 ## Source and Compliance Notes
 

@@ -65,7 +65,7 @@ Builders across Palm Beach, western Broward, and suburban Miami-Dade are heavily
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across resale homes, new-construction developments, and condominiums in [Weston](/sell-weston), [Coral Gables](/sell-coral-gables), [Doral](/sell-doral), [Fort Lauderdale](/sell-fort-lauderdale), [Brickell](/sell-brickell), and [Aventura](/sell-aventura). As a Certified Luxury Home Marketing Specialist (CLHMS) and Certified Seller Representative, Carlos advises domestic owners, relocating families, and international principals bilingually in English and Spanish.
+Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across resale homes, new-construction developments, and condominiums in [Weston](/sell-weston), [Coral Gables](/sell-coral-gables), [Doral](/sell-doral), [Fort Lauderdale](/sell-fort-lauderdale), [Brickell](/sell-brickell), and [Aventura](/sell-aventura). As a Certified Luxury Home Marketing Specialist (CLHMS) and Seller Representative Specialist (SRS), Carlos advises domestic owners, relocating families, and international principals bilingually in English and Spanish.
 
 ### 2. The Structural Distribution Advantage
 

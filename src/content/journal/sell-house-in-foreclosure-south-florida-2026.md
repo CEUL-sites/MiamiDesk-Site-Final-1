@@ -109,7 +109,7 @@ Features describe a property. Distribution determines its price. Listing on the 
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, including the foreclosure years, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, including the foreclosure years, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Seller Representative Specialist (SRS).
 
 Our team works in English and Spanish. When a home is in foreclosure, we start from the court calendar: the sale date, the payoff, and the closing date an offer must meet. We coordinate with the owner's attorney and the servicer, and we say plainly when a question belongs with them rather than with us.
 
@@ -119,7 +119,7 @@ Book a Private Seller Strategy Review. Carlos Uzcategui and our team review your
 
 [Book a Private Seller Strategy Review](/home-value)
 
-Prefer a direct conversation? WhatsApp +1 954-865-6622 (United States), WhatsApp +34 646 85 30 78 (Spain), or email contact@carlosre.com.
+Prefer a direct conversation? WhatsApp +1 954-865-6622 or email contact@carlosre.com.
 
 ## Source and Compliance Notes
 

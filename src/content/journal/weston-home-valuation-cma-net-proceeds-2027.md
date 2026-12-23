@@ -93,13 +93,13 @@ County property appraisers state that **Amendment 3**, approved by voters on Nov
 
 ## Why Carlos Uzcategui
 
-**Carlos Uzcategui** has been licensed in Florida since 2001 (Sales Associate, License **SL705771**) and brings 25 years of South Florida experience to pricing and negotiation. He holds the CLHMS and Certified Seller Representative designations, works with **United Realty Group** (**3,500+** agents across **19 Florida office locations**), and advises owners in English and Spanish.
+**Carlos Uzcategui** has been licensed in Florida since 2001 (Sales Associate, License **SL705771**) and brings 25 years of South Florida experience to pricing and negotiation. He holds the CLHMS and Seller Representative Specialist (SRS) designations, works with **United Realty Group** (**3,500+** agents across **19 Florida office locations**), and advises owners in English and Spanish.
 
 An eligible Weston listing enters the Miami and South Florida REALTORS® MLS, the system its **93,000 members** work from daily. It is also syndicated to **260+** U.S. MLSs through RPR, reaches **437+** international association agreements and **11** MLS data exchanges, and appears on **200+** global portals in **19 languages**. Distribution does not guarantee a sale price, inquiries or timing. It puts a documented price and complete disclosures in front of the buyer agents already working Weston.
 
 ## First Step: Request a Weston Home Valuation
 
-Request a [Weston home valuation](/home-value). You receive a written CMA with the closed comparables and adjustments behind the price range, and a Broward net sheet for your home. No listing commitment is required. You can also review [Weston seller representation](/sell-weston), or write on WhatsApp at **+1 954-865-6622** (owners living in Spain: **+34 646 85 30 78**) or to **contact@carlosre.com**.
+Request a [Weston home valuation](/home-value). You receive a written CMA with the closed comparables and adjustments behind the price range, and a Broward net sheet for your home. No listing commitment is required. You can also review [Weston seller representation](/sell-weston), or write on WhatsApp at **+1 954-865-6622** or to **contact@carlosre.com**.
 
 ## Source and Compliance Notes
 

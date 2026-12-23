@@ -23,7 +23,7 @@ export const RANCH_FORM_NAME = "ranch-listing";
 
 export const RANCH_WHATSAPP = {
   en: "https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20would%20like%20to%20talk%20about%20selling%20a%20ranch.",
-  es: "https://wa.me/34646853078?text=Hola%20Carlos%2C%20me%20gustar%C3%ADa%20hablar%20sobre%20la%20venta%20de%20una%20finca.",
+  es: "https://wa.me/19548656622?text=Hola%20Carlos%2C%20me%20gustar%C3%ADa%20hablar%20sobre%20la%20venta%20de%20una%20finca.",
 } as const;
 
 const encodeForm = (data: Record<string, string>) => new URLSearchParams(data).toString();

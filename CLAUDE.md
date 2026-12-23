@@ -34,6 +34,8 @@ npm run verify:global-desk          # GlobalDeskPage language-toggle contract
 npm run verify:visitor-tracking     # index.html pixel guards + privacy page disclosure
 npm run verify:lead-score           # lead triage model + both notifier paths
 npm run verify:lead-backup          # backup path is independent of the Netlify Forms POST
+npm run verify:public-briefs        # wording of the two PDFs built from scripts/public-briefs/, and the net sheet licence line
+npm run render:briefs               # rebuild those two PDFs into public/ (needs Chrome); never edit the PDFs by hand
 ```
 
 There is no test runner. The `verify:*` scripts are the test suite — plain
@@ -153,21 +155,25 @@ Spanish pages live under `/es/*` and get their locale from the URL prefix
 (`src/i18n/index.ts` reads `window.location.pathname`). `src/components/SEO/HtmlLang.tsx`
 keeps `<html lang>` in sync.
 
-Two separate predicates in `constants.ts` — do not conflate them:
+Every page, article, email and PDF shows one phone and WhatsApp number, the US
+line +1 954-865-6622 (Carlos, December 22, 2026). The only exception is
+`/gilmar-spain` with its form, thank-you page and confirmation email, which keep
++34. `tests/one-whatsapp-number.test.tsx` guards the
+pages, articles and email.
+
+Three separate predicates in `constants.ts` — do not conflate them:
 
 - `isSpanishLangRoute(path)` — the page is *rendered* in Spanish, so sticky-CTA
   labels must be Spanish.
-- `isSpainMarketRoute(path)` — Spain-market pages whose audience converts on the
-  Spain WhatsApp line (+34): `/es/spain-desk`, `/spain-desk`, `/madrid`,
-  `/spain-mls-listing`, `/gilmar-spain`, and the `/vender-<spain-market>` pages
-  (Marbella, Madrid, Costa Blanca, Ibiza, Barcelona, Valencia). Everything else
-  answers on the US line (+1), including the Spanish-language Miami pages
-  (`/es`, `/es/vender*`, `/es/comprar`, `/es/agentes`, `/la-comision-secreta`) and
-  `/global-desk` (which offers +34 in-page for Spain-based owners).
+- `isSpainMarketRoute(path)` — pages for owners and agencies in Spain:
+  `/spain-mls-listing`, `/es/venta-de-fincas-rusticas`, `/gilmar-spain` and the
+  `/vender-<spain-market>` pages (Marbella, Madrid, Costa Blanca, Ibiza,
+  Barcelona, Valencia). It picks the services in the page's search data, how the
+  AI desk reads a lead's country, and the WhatsApp message (`spainMarketWhatsapp`).
+  It does not pick the phone line.
+- `isSpainLineRoute(path)` — `/gilmar-spain` only: the page that shows +34.
 
-Spanish-language is not the same as Spain-market: a Spanish-language Miami page
-routes to +1, a Spain-market page routes to +34. Keep the predicate in
-`src/constants.ts` as the single source of truth.
+Keep these in `src/constants.ts` as the single source of truth.
 
 Spanish copy is held to **identical** compliance rules as English. `src/i18n/index.ts`
 carries a standing TODO: all `es.json` copy needs native Castilian review.
@@ -334,9 +340,8 @@ Soon," plus out-of-state branches in San Antonio, TX and Greensboro, NC. The
 approved public phrasings are **"19 Florida office locations"** and the neutral
 **"Florida office network"**; never "20" or "21" Florida offices, and never a bare
 "19 offices." Exact branch names, addresses, states, and status live in
-`src/data/urgOffices.json`; the public branch directory in
-`UrgCorporateShowcase.tsx` must match it card for card (`npm run verify:urg-offices`
-enforces this). Service areas and referral markets are separate fields and must
+`src/data/urgOffices.json`; the office list on the
+About page reads it directly (`npm run verify:urg-offices` checks this). Service areas and referral markets are separate fields and must
 never be presented as offices.
 
 **MLS ranking**: the merged association is the **third-largest MLS in the
@@ -361,9 +366,9 @@ is the enforcing agent; these are its hard rules.
    with in-house title company.
 2. **No time-based promises** — no "Day 1 MLS activation," "within 24 hours,"
    "same day," or any listing-timeline guarantee.
-3. **93,000-agent framing**: the listing enters the MLS ecosystem that 90,000+
-   South Florida agents work from daily. Never an instant blast or day-one
-   notification to 93,000 agents.
+3. **93,000-member framing**: the listing enters the MLS ecosystem of an association
+   of 93,000 members. Say members, not agents. Never an instant blast or day-one
+   notification to all of them.
 4. **No unverifiable superlatives** — no "#1," "largest in Florida," "best," no
    awards without attribution.
 5. **Banned vocabulary in body copy**: dream, passionate, best, stunning,

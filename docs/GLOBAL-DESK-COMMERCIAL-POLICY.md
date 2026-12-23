@@ -89,4 +89,4 @@ and compliance requirements. That framing is consistent with this policy.
 
 ## Required public-facing identity
 
-Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

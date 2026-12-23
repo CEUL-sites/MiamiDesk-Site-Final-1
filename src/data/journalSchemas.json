@@ -125,6 +125,258 @@
       }
     ]
   },
+  "vender-casa-doral-valoracion-cma-gastos-netos-2027": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/vender-casa-doral-valoracion-cma-gastos-netos-2027#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "inLanguage": "es-US",
+        "headline": "Vender Casa o Condo en Doral (2027): Valoración CMA y Gastos Netos",
+        "datePublished": "2026-12-17T07:00:00-05:00",
+        "dateModified": "2026-12-17T07:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/vender-casa-doral-valoracion-cma-gastos-netos-2027.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#person",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida licensed real estate sales associate",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "En Doral (Q3 2026), casas alcanzaron $1,010,000 (6.3 meses) frente a $489,000 en condominios (7.8 meses). Compare CMA, timbre $0.60/$100 y neto 2027.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/vender-casa-doral-valoracion-cma-gastos-netos-2027"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1200 S Pine Island Rd, Suite 600",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "Valoración CMA y Venta de Casas y Condominios en Doral, Florida",
+          "Gastos de Cierre en Miami-Dade, Timbre Documental y Retención FIRPTA",
+          "Formularios SPDR-5 y RCD-9 y Reservas SIRS de Condominios en Florida",
+          "Certified Luxury Home Marketing Specialist",
+          "Seller Representative Specialist (SRS)",
+          "South Florida MLS Distribution and Bilateral Referrals"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/vender-casa-doral-valoracion-cma-gastos-netos-2027#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cuáles son los precios de casas y condominios en Doral al entrar a 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En los reportes municipales Q3 2026 de MIAMI REALTORS®, las casas unifamiliares en Doral registraron una mediana de $1,010,000 (+2.5% interanual) y un promedio de $1,186,239 con 6.3 meses de oferta, 49 días medianos al contrato y 95.8% de relación venta-lista. Los condominios y townhomes marcaron $489,000 (-2.2% interanual) y $506,429 promedio con 7.8 meses de oferta, 74 días medianos y 95.6% de realización, frente a medianas de Miami-Dade en octubre de 2026 de $706,000 para casas (5.4 meses) y $397,500 para condominios (12.7 meses)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Por qué las estimaciones en línea fallan al valorar una propiedad en Doral?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Los algoritmos mezclan comunidades cerradas con doble HOA y cuotas CDD en los códigos postales 33166, 33172 y 33178 en un promedio genérico por pie cuadrado, ocultando la diferencia de $176,239 entre la mediana ($1,010,000) y el promedio ($1,186,239) unifamiliar. Un Análisis Comparativo de Mercado (CMA) evalúa comparables exactos por urbanización, créditos OIR-B1-1802, permisos municipales, divulgaciones de paneles solares y sistemas sépticos del Formulario SPDR-5 (7 de diciembre de 2026) y cumplimiento SIRS/RCD-9."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué gastos de cierre y timbre documental paga el vendedor en Doral (Miami-Dade)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bajo Fla. Stat. § 201.02 y § 201.031(1), las escrituras individuales de viviendas unifamiliares y condominios residenciales en Miami-Dade están exentas de la sobretasa de $0.45 y pagan $0.60 por cada $100 ($6,060 en una casa de $1,010,000 o $2,934 en un condominio de $489,000). Por costumbre FR/BAR de Miami-Dade, el comprador suele elegir la compañía de títulos y pagar el seguro de título del propietario ($5,100 base en $1,010,000 bajo Rule 69O-186.003), mientras el vendedor cubre prorrateos de predial y CDD, estoppels HOA, búsqueda de gravámenes y compensación pactada."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo afectan los límites de $855,400, Citizens, FIRPTA y las leyes 2027 su neto?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Desde el 1 de enero de 2027, el límite conforme FHFA de $855,400 eleva el techo con 20% de inicial a $1,069,250, manteniendo la mediana unifamiliar de Doral ($1,010,000) y condominios ($489,000) dentro de financiamiento conforme con tasas de 7.23% (Freddie Mac PMMS, 10 de diciembre de 2026). También aplican el mandato de inundación de Citizens desde el 1 de enero (tras recortes de -8.6% en Miami-Dade), la ley § 689.261 en portales el 1 de febrero, los cortes de Amendment 3 (31 dic) y Form DR-501 (1 mar), y retenciones FIRPTA para propietarios extranjeros no residentes."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/vender-casa-doral-valoracion-cma-gastos-netos-2027#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Vender Casa o Condo en Doral (2027): Valoración CMA y Gastos Netos",
+            "item": "https://homesprofessional.com/journal/vender-casa-doral-valoracion-cma-gastos-netos-2027"
+          }
+        ]
+      }
+    ]
+  },
+  "vender-vivienda-lujo-madrid-compradores-miami-eeuu-2027": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/vender-vivienda-lujo-madrid-compradores-miami-eeuu-2027#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "inLanguage": "es-ES",
+        "headline": "Vender Vivienda Prime en Madrid a Compradores de Miami y EE. UU. (2027)",
+        "datePublished": "2026-12-20T07:00:00-05:00",
+        "dateModified": "2026-12-20T07:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/vender-vivienda-lujo-madrid-compradores-miami-eeuu-2027.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#person",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida licensed real estate sales associate",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "Cómo vender en Salamanca, Chamberí o La Moraleja a compradores de Miami en 2027: ITP 6%, Plan RESIDE, ITSGF y cooperación con Florida.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/vender-vivienda-lujo-madrid-compradores-miami-eeuu-2027"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1200 S Pine Island Rd, Suite 600",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "Madrid Prime and South Florida Bilateral Property Distribution",
+          "Miami Global Desk Cross-Border Broker Cooperation",
+          "South Florida Luxury Real Estate Advisory",
+          "Certified Luxury Home Marketing Specialist",
+          "Seller Representative Specialist (SRS)",
+          "Spain-Miami Buyer-Agent Activation"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/vender-vivienda-lujo-madrid-compradores-miami-eeuu-2027#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cómo está el precio de la vivienda en Madrid y la demanda extranjera entrando en 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Según la Estadística Registral Inmobiliaria del Colegio de Registradores para el tercer trimestre (3T 2026), Madrid capital alcanzó 5.597 €/m² y la Comunidad de Madrid lideró España con 4.565 €/m² frente a 2.512 €/m² de media nacional, mientras la demanda extranjera marcó un récord histórico del 16,05% nacional. Tras la supresión de la Golden Visa inmobiliaria mediante la Ley Orgánica 1/2025, los compradores de Estados Unidos continúan adquiriendo en Salamanca, Chamberí y La Moraleja mediante NIE y recursos propios."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo afectan el ITP del 6%, el Patrimonio y el ITSGF al comprador estadounidense en Madrid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En segunda mano en la Comunidad de Madrid se aplica el 6% general de ITP (frente al 10% IVA más 0.75% AJD en obra nueva), calculado sobre el mayor valor entre escritura y valor de referencia del Catastro. Madrid mantiene una bonificación del 100% en el Impuesto sobre el Patrimonio autonómico, pero superar €2,000,000 en bienes brutos exige presentar el Modelo 714 y el ITSGF estatal grava patrimonios netos desde €3,000,000 (€3,700,000 efectivos con el mínimo exento de €700,000)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué cambia el Plan RESIDE y el Decreto 27/2026 al vender un piso en Salamanca o Chamberí?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En el perímetro del Centro Histórico (APE 00.01, que incluye Centro, casi todo Chamberí y zonas de Salamanca y Retiro), el Plan RESIDE prohíbe nuevas viviendas de uso turístico dispersas en edificios residenciales. Fuera de ese perímetro exige acceso independiente en planta baja o primera, certificado CIVUT conforme al Decreto 27/2026 y aprobación de 3/5 de la comunidad de propietarios bajo la Ley Orgánica 1/2025, con multas desde 30.001 € por incumplimiento."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué impuestos y trámites aplican si el propietario vendedor reside en Estados Unidos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El comprador retiene el 3% del precio de venta (Modelo 211 en el plazo de un mes) a cuenta del 19% sobre la ganancia patrimonial neta del no residente (art. 25.1.f LIRNR, Modelo 210 en cuatro meses), además de la Plusvalía municipal dentro de los 30 días hábiles siguientes en Madrid. Si el propietario no viaja a notaría, puede otorgar poder ante Notary Public en EE. UU. con Apostilla de La Haya y traducción jurada, sin ceder la agencia española su mandato ni el cierre local al cooperar con el Miami Global Desk."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/vender-vivienda-lujo-madrid-compradores-miami-eeuu-2027#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Vender Vivienda Prime en Madrid a Compradores de Miami y EE. UU. (2027)",
+            "item": "https://homesprofessional.com/journal/vender-vivienda-lujo-madrid-compradores-miami-eeuu-2027"
+          }
+        ]
+      }
+    ]
+  },
   "plantation-home-valuation-cma-net-proceeds-2027": {
     "@context": "https://schema.org",
     "@graph": [
@@ -183,7 +435,7 @@
           "Broward County Seller Net Proceeds and Documentary Stamps",
           "Florida Form SPDR-5 Solar Septic and Form RCD-9 Condo Disclosures",
           "Certified Luxury Home Marketing Specialist",
-          "Certified Seller Representative",
+          "Seller Representative Specialist (SRS)",
           "South Florida MLS Distribution and Bilateral Referrals"
         ]
       },
@@ -309,7 +561,7 @@
           "Miami-Dade County Seller Net Proceeds and Documentary Stamps",
           "Florida Form SPDR-5 Solar and Form RCD-9 Condo Disclosures",
           "Certified Luxury Home Marketing Specialist",
-          "Certified Seller Representative",
+          "Seller Representative Specialist (SRS)",
           "South Florida MLS Distribution and Bilateral Referrals"
         ]
       },
@@ -435,7 +687,7 @@
           "Broward County Seller Net Proceeds and Documentary Stamps",
           "Florida Form SPDR-5 Solar Disclosures and Citizens Flood Rules",
           "Certified Luxury Home Marketing Specialist",
-          "Certified Seller Representative",
+          "Seller Representative Specialist (SRS)",
           "South Florida MLS Distribution and Bilateral Referrals"
         ]
       },
@@ -561,7 +813,7 @@
           "Florida Condo SIRS Reserves and Form RCD-9 Compliance",
           "Miami-Dade Seller Net Proceeds and Documentary Stamps",
           "Certified Luxury Home Marketing Specialist",
-          "Certified Seller Representative",
+          "Seller Representative Specialist (SRS)",
           "South Florida MLS Distribution and Bilateral Referrals"
         ]
       },
@@ -687,7 +939,7 @@
           "Miami-Dade Seller Net Proceeds and Documentary Stamps",
           "Doral Single-Family and Townhome Market Analysis",
           "Certified Luxury Home Marketing Specialist",
-          "Certified Seller Representative",
+          "Seller Representative Specialist (SRS)",
           "South Florida MLS Distribution and Bilateral Referrals"
         ]
       },
@@ -1146,7 +1398,7 @@
         },
         "headline": "Broward County Real Estate Market 2026–2027: Fort Lauderdale, Weston & Plantation Guide",
         "datePublished": "2026-11-30T08:00:00-05:00",
-        "dateModified": "2026-12-15T07:00:00-05:00",
+        "dateModified": "2026-12-18",
         "image": "https://homesprofessional.com/images/journal/og/broward-county-real-estate-market-2026-2027-guide.jpg",
         "author": {
           "@type": "Person",
@@ -1165,7 +1417,7 @@
             "url": "https://homesprofessional.com/images/urg-logo-original.webp"
           }
         },
-        "description": "Broward SFH held $610,000 (4.4 mos) vs. $240,300 condos (10.6 mos). Q3 2026 Fort Lauderdale, Weston & Coral Springs data, 7.23% rates & 2027 cutoffs.",
+        "description": "Nov 2026: Broward SFH $650,000 (4.4 mos) vs. $257,000 condos (10.9 mos). Q3 2026 Fort Lauderdale, Weston, Coral Springs data, 7.23% rates & 2027 cutoffs.",
         "mainEntityOfPage": "https://homesprofessional.com/journal/broward-county-real-estate-market-2026-2027-guide"
       },
       {
@@ -1202,7 +1454,7 @@
             "name": "What are Broward County median home and condo prices entering 2027?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "In MIAMI REALTORS® October 2026 county reports, Broward County single-family homes posted a $610,000 median sale price (-0.2% year-over-year) with 4.4 months of supply and 41 median days to contract, while condominiums and townhouses posted a $240,300 median (-7.2% YoY) across 10.6 months of supply, 65 median days, and a 52.7% all-cash share. In the Q3 2026 quarterly summary, Broward single-family homes posted a $645,000 median (+3.4% YoY) at 4.2 months of supply."
+              "text": "In MIAMI REALTORS® November 2026 county reports, Broward County single-family homes posted a $650,000 median sale price (+8.3% year-over-year) with 4.4 months of supply and 40 median days to contract, while condominiums and townhouses posted a $257,000 median (-2.0% YoY) across 10.9 months of supply, 66 median days, and a 52.7% all-cash share. In the Q3 2026 quarterly summary, Broward single-family homes posted a $645,000 median (+3.4% YoY) at 4.2 months of supply."
             }
           },
           {
@@ -1271,7 +1523,7 @@
         },
         "headline": "Miami-Dade County Real Estate Market 2026–2027: Coral Gables, Brickell & Doral Guide",
         "datePublished": "2026-11-29T08:00:00-05:00",
-        "dateModified": "2026-12-08T07:00:00-05:00",
+        "dateModified": "2026-12-18",
         "image": "https://homesprofessional.com/images/journal/og/miami-dade-county-real-estate-market-2026-2027-guide.jpg",
         "author": {
           "@type": "Person",
@@ -1290,7 +1542,7 @@
             "url": "https://homesprofessional.com/images/urg-logo-original.webp"
           }
         },
-        "description": "Miami-Dade SFH hit $706,000 (+3.5% YoY, 5.4 mos) vs. $397,500 condos (12.7 mos). Q3 2026 Coral Gables, Brickell, Doral data, 7.21% rates & 2027 laws.",
+        "description": "Nov 2026: Miami-Dade SFH $700,000 (+4.3%, 5.5 mos) vs. $397,490 condos (13.1 mos). Q3 Coral Gables, Brickell, Doral data, 7.21% rates & 2027 laws.",
         "mainEntityOfPage": "https://homesprofessional.com/journal/miami-dade-county-real-estate-market-2026-2027-guide"
       },
       {
@@ -1327,7 +1579,7 @@
             "name": "What are Miami-Dade County median home and condo prices entering 2027?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "In MIAMI REALTORS® October 2026 county reports, Miami-Dade County single-family homes posted a $706,000 median sale price (+3.5% year-over-year) with 5.4 months of supply and 42 median days to contract, while condominiums and townhouses posted a $397,500 median (-0.6% YoY) across 12.7 months of supply and 70 median days to contract."
+              "text": "In MIAMI REALTORS® November 2026 county reports, Miami-Dade County single-family homes posted a $700,000 median sale price (+4.3% year-over-year) with 5.5 months of supply and 43 median days to contract, while condominiums and townhouses posted a $397,490 median (+0.6% YoY) across 13.1 months of supply and 69 median days to contract."
             }
           },
           {
@@ -1521,7 +1773,7 @@
         },
         "headline": "Palm Beach County Real Estate Market 2026–2027: Boca Raton, Delray & West Palm Guide",
         "datePublished": "2026-11-27T08:00:00-05:00",
-        "dateModified": "2026-11-27T08:00:00-05:00",
+        "dateModified": "2026-12-18",
         "image": "https://homesprofessional.com/images/journal/og/palm-beach-county-real-estate-market-2026-2027-guide.jpg",
         "author": {
           "@type": "Person",
@@ -1540,7 +1792,7 @@
             "url": "https://homesprofessional.com/images/urg-logo-original.webp"
           }
         },
-        "description": "Palm Beach County SFH medians reached $682,500 (+6.1% YoY) at 3.9 months supply. Compare Boca Raton, Delray Beach, Jupiter, and West Palm Beach for 2027.",
+        "description": "Palm Beach County real estate market 2026: $673,000 single-family median in November, 4.9 months supply, and Q3 prices for Boca Raton, Jupiter and more.",
         "mainEntityOfPage": "https://homesprofessional.com/journal/palm-beach-county-real-estate-market-2026-2027-guide"
       },
       {
@@ -1577,7 +1829,7 @@
             "name": "Is Palm Beach County a buyer's or seller's market in 2026?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It depends on the property type. In October 2026, Palm Beach County single-family homes had 3.9 months of supply and a median 37 days to contract, which favors sellers, while condos and townhouses had 7.1 months of supply, which gives buyers more choice. Source: Florida REALTORS® October 2026 Palm Beach County reports."
+              "text": "It depends on the property type. In November 2026, Palm Beach County single-family homes had 4.9 months of supply and a median 35 days to contract, which favors sellers, while condos and townhouses had 9.1 months of supply, which gives buyers more choice. Source: MIAMI REALTORS® November 2026 Palm Beach County report."
             }
           },
           {
@@ -1585,7 +1837,7 @@
             "name": "What are Palm Beach County median home and condo prices entering 2027?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "In Florida REALTORS® October 2026 county reports, Palm Beach County single-family homes posted a $682,500 median sale price (+6.1% year-over-year) with 3.9 months of supply and 37 median days to contract, while condos and townhouses posted a $300,000 median (-4.8% YoY) with 7.1 months of supply."
+              "text": "In MIAMI REALTORS® November 2026 county reports, Palm Beach County single-family homes posted a $673,000 median sale price (+11.2% year-over-year) with 4.9 months of supply and 35 median days to contract, while condos and townhouses posted a $302,000 median (-5.6% YoY) with 9.1 months of supply."
             }
           },
           {
@@ -1601,7 +1853,7 @@
             "name": "Why is Palm Beach County more insulated from 7%-plus mortgage rates than other markets?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "In October 2026, all-cash buyers accounted for 45.9% of Palm Beach County single-family closings and 59.7% of condo closings. Combined with the 2027 conforming loan limit increasing to $855,400 on January 1, 2027, high cash liquidity supports well-priced single-family homes and reserve-compliant condos."
+              "text": "In November 2026, all-cash buyers accounted for 46.9% of Palm Beach County single-family closings and 63.6% of condo closings. Combined with the 2027 conforming loan limit increasing to $855,400 on January 1, 2027, high cash liquidity supports well-priced single-family homes and reserve-compliant condos."
             }
           },
           {
@@ -2573,7 +2825,7 @@
           },
           {
             "@type": "EducationalOccupationalCredential",
-            "name": "Certified Seller Representative"
+            "name": "Seller Representative Specialist (SRS)"
           }
         ]
       },
@@ -2865,6 +3117,132 @@
             "position": 3,
             "name": "The $250,000 / $500,000 Home Sale Capital Gains Exclusion — How It Works for Primary Residences",
             "item": "https://homesprofessional.com/journal/home-sale-capital-gains-exclusion-500k-2026"
+          }
+        ]
+      }
+    ]
+  },
+  "south-florida-market-by-market-what-buyers-verify-2026": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/south-florida-market-by-market-what-buyers-verify-2026#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "inLanguage": "en-US",
+        "headline": "South Florida Market by Market: What Buyers Verify (2027)",
+        "datePublished": "2026-11-12T08:00:00-05:00",
+        "dateModified": "2026-12-19T07:00:00-05:00",
+        "image": "https://homesprofessional.com/images/journal/og/south-florida-market-by-market-what-buyers-verify-2026.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#person",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida licensed real estate sales associate",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "11 South Florida cities by Q3 2026 supply, Nov 2026 county medians, 7.15% rates, Dec 31 SIRS & Amendment 3 cutoffs, and what buyers verify first.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/south-florida-market-by-market-what-buyers-verify-2026"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1200 S Pine Island Rd, Suite 600",
+          "addressLocality": "Plantation",
+          "addressRegion": "FL",
+          "postalCode": "33324",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "South Florida Submarket Buyer Due Diligence and Seller Strategy",
+          "Miami-Dade Broward and Palm Beach Home Valuation and CMA Pricing",
+          "Florida Form SPDR-5 and Form RCD-9 Condo SIRS Disclosures",
+          "Certified Luxury Home Marketing Specialist",
+          "Seller Representative Specialist (SRS)",
+          "South Florida MLS Distribution and Bilateral Referrals"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/south-florida-market-by-market-what-buyers-verify-2026#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How Do Single-Family and Condo Supply Differ Across South Florida Entering 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In MIAMI REALTORS® November 2026 county reports (released December 15, 2026), single-family homes held 4.4 months of supply in Broward ($650,000 median), 4.9 months in Palm Beach ($673,000), and 5.5 months in Miami-Dade ($700,000), whereas condos carried 9.1 months in Palm Beach ($302,000), 10.9 months in Broward ($257,000), and 13.1 months in Miami-Dade ($397,490). At Q3 2026 city level, tight single-family markets like Boca Raton (3.4 months) and Plantation (3.6 months) contrast sharply with Brickell/Miami (16.8 months) and Sunny Isles Beach (18.9 months) condos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What Documents Should South Florida Sellers Assemble Before Going Live in 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Single-family sellers should assemble municipal permit records, recent surveys, elevation certificates, OIR-B1-1802 wind mitigation and 4-point roof/HVAC reports, HOA/CDD budgets, and Florida Realtors Form SPDR-5 (Rev. 12/26). Condominium sellers should compile Form RCD-9 (Rev. 12/26), HB 913 Structural Integrity Reserve Studies, milestone inspections, budgets, and Fannie Mae Form 1076 financing packages because only 21 of 2,397 (0.9%) tri-county condo buildings hold active FHA approval."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should Sellers Fix Every Inspection Item Before Listing a South Florida Property?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not necessarily. Open permits, code violations, and roof or electrical issues that block buyer insurance underwriting should typically be cured or documented upfront, whereas cosmetic updates are often better priced into the Comparative Market Analysis. A pre-listing review determines which repairs protect net proceeds versus which items can be disclosed and priced cleanly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How Do the 2027 Conforming Loan Limit, Citizens Flood Mandate, and Amendment 3 Affect Negotiations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase threshold to $1,069,250, while Citizens personal wind policies (excluding HO-6 condo policies) require separate flood coverage. Owners establishing Florida residency by December 31, 2026 qualify for Amendment 3's expanded non-school homestead tiers ($150,000 in 2027; $250,000 in 2028) by filing Form DR-501 by March 1, 2027, and Fla. Stat. § 689.261 changes online portal tax displays on February 1, 2027."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/south-florida-market-by-market-what-buyers-verify-2026#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "South Florida Market by Market: What Buyers Verify (2027)",
+            "item": "https://homesprofessional.com/journal/south-florida-market-by-market-what-buyers-verify-2026"
           }
         ]
       }

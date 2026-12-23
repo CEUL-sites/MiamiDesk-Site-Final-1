@@ -93,7 +93,7 @@ A tenant-occupied home needs the right buyer, and finding that buyer is a distri
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Seller Representative Specialist (SRS).
 
 Our team works in English and Spanish, with owners, tenants and investor buyers. For a tenant-occupied sale, we review the lease and deposit records before pricing, help the owner decide between selling occupied and delivering vacant, and coordinate showings with the tenant so the home is presented well. Lease and eviction questions are legal matters, and we refer them to the owner's attorney. Owners preparing to list can also read our guide to [what a Florida listing agreement requires](/journal/florida-listing-agreement-what-sellers-sign-2026).
 
@@ -103,7 +103,7 @@ Book a Private Seller Strategy Review. Carlos Uzcategui and our team review your
 
 [Book a Private Seller Strategy Review](/home-value)
 
-Prefer a direct conversation? WhatsApp +1 954-865-6622 (United States), WhatsApp +34 646 85 30 78 (Spain), or email contact@carlosre.com. Owners comparing approaches can also start with our [South Florida seller strategy page](/sell).
+Prefer a direct conversation? WhatsApp +1 954-865-6622 or email contact@carlosre.com. Owners comparing approaches can also start with our [South Florida seller strategy page](/sell).
 
 ## Source and Compliance Notes
 

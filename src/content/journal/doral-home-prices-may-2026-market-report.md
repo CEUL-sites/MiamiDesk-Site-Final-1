@@ -59,7 +59,7 @@ If you own a Doral single-family home and are considering a sale, start with a p
 
 You can also model your estimated sale proceeds with the [South Florida Seller's Net Sheet](/south-florida-sellers-net-sheet-2026.pdf) or [request a review directly](/contact). For an evergreen overview, see [Selling a Doral Home](/journal/selling-doral-home-2026).
 
-Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, with 25 years of South Florida experience, the Certified Luxury Home Marketing Specialist designation, Certified Seller Representative training, bilingual English-Spanish capability, and affiliation with United Realty Group.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, with 25 years of South Florida experience, the Certified Luxury Home Marketing Specialist designation, the Seller Representative Specialist (SRS) designation, bilingual English-Spanish capability, and affiliation with United Realty Group.
 
 ## Source and Compliance Notes
 

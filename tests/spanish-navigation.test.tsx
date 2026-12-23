@@ -13,7 +13,7 @@ test("Spanish navbar routes Valoración and Global Desk in Spanish without alter
     </MemoryRouter>,
   );
   assert.match(esHomeHtml, /href="\/es\/vender#informe"[^>]*>Valoración</);
-  assert.match(esHomeHtml, /href="\/global-desk\?lang=es"[^>]*>Global Desk</);
+  assert.match(esHomeHtml, /href="\/es\/spain-desk"[^>]*>Global Desk</);
   assert.match(esHomeHtml, /href="\/es#list-here"/);
   assert.doesNotMatch(esHomeHtml, /href="\/home-value"[^>]*>Valoración</);
 
@@ -32,6 +32,10 @@ test("Spanish navbar routes Valoración and Global Desk in Spanish without alter
   assert.match(enHomeHtml, /href="\/home-value"[^>]*>Home Value</);
   assert.match(enHomeHtml, /href="\/global-desk"[^>]*>Global Desk</);
   assert.match(enHomeHtml, /href="\/#list-here"/);
+
+  // Brokerage first, then Carlos, then the licence date. No describing word beside REALTOR®.
+  assert.match(enHomeHtml, /United Realty Group<\/span>.*?Carlos Uzcategui, REALTOR®<\/span>.*?Licensed in Florida since 2001<\/span>/);
+  assert.match(esHomeHtml, /United Realty Group<\/span>.*?Carlos Uzcategui, REALTOR®<\/span>.*?Con licencia en Florida desde 2001<\/span>/);
 });
 
 test("EsVenderPage keeps #informe anchor with scroll clearance for fixed Navbar", async () => {

@@ -47,7 +47,7 @@ For high-value owners, this matters. Price is not created by a headline. Price i
 
 ## Why Carlos Specifically
 
-Carlos Uzcategui has been licensed in Florida since 2001 and brings 25 years of South Florida market experience to the seller side of the transaction. He is a Florida licensed real estate sales associate SL705771, a Certified Luxury Home Marketing Specialist, a Certified Seller Representative, and an associate with United Realty Group.
+Carlos Uzcategui has been licensed in Florida since 2001 and brings 25 years of South Florida market experience to the seller side of the transaction. He is a Florida licensed real estate sales associate SL705771, a Certified Luxury Home Marketing Specialist, a Seller Representative Specialist (SRS), and an associate with United Realty Group.
 
 For listings with international buyer potential, including Spain and Latin America, Carlos also works across a bilingual English-Spanish referral model. South Florida owners can benefit from coordination with affiliated Madrid agencies reaching buyers relocating or investing from Spain and LATAM. Spanish and LATAM property owners can evaluate Miami MLS exposure through a licensed U.S. principal-of-record structure, with local professional agencies supporting buyer-side representation, showings, negotiation, and buyer qualification.
 

@@ -88,7 +88,7 @@ Features describe a property. Distribution determines its price. Listing on the 
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Seller Representative Specialist (SRS).
 
 Our team works in English and Spanish, with buyers and cooperating agents from North America, Latin America and Europe. For a single-family sale, we build the price from current neighborhood absorption and prepare the insurance documents before the first showing. For a condo sale, we assemble the association's inspection, reserve and assessment records before pricing, so the buyer sees a defined cost rather than an open question. We do not give legal or tax advice, and we say so when a question belongs with an attorney or accountant.
 
@@ -98,7 +98,7 @@ Book a Private Seller Strategy Review. Carlos Uzcategui and our team review your
 
 [Book a Private Seller Strategy Review](/home-value)
 
-Prefer a direct conversation? WhatsApp +1 954-865-6622 (United States), WhatsApp +34 646 85 30 78 (Spain), or email contact@carlosre.com. Owners comparing approaches can also start with our [South Florida seller strategy page](/sell) or the [current market data](/market-data).
+Prefer a direct conversation? WhatsApp +1 954-865-6622 or email contact@carlosre.com. Owners comparing approaches can also start with our [South Florida seller strategy page](/sell) or the [current market data](/market-data).
 
 ## Source and Compliance Notes
 

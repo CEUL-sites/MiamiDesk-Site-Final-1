@@ -99,7 +99,7 @@ Features describe a property. Distribution determines who evaluates it. Listing 
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Seller Representative Specialist (SRS).
 
 Our team works in English and Spanish. When an owner needs discretion, we set out each available status, the form that goes with it and what each one withholds, so the choice between privacy and exposure is made by the owner with the documents in hand. We do not give legal or tax advice, and we say so when a question belongs with an attorney.
 
@@ -109,7 +109,7 @@ Book a 20-minute pricing and distribution review. Carlos Uzcategui and our team 
 
 [Book a 20-minute pricing and distribution review](/home-value)
 
-Prefer a direct conversation? WhatsApp +1 954-865-6622 (United States), WhatsApp +34 646 85 30 78 (Spain), or email contact@carlosre.com. Owners comparing approaches can also start with our [South Florida seller strategy page](/sell).
+Prefer a direct conversation? WhatsApp +1 954-865-6622 or email contact@carlosre.com. Owners comparing approaches can also start with our [South Florida seller strategy page](/sell).
 
 ## Source and Compliance Notes
 

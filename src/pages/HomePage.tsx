@@ -3,6 +3,8 @@ import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Navbar } from "../components/Navbar";
 import { Hero } from "../components/Hero";
+import { ClosedSalesTicker } from "../components/ClosedSalesTicker";
+import { HomeNetwork, HomeSaleNumbers, HomeWhyAgents } from "../components/HomeBelowTicker";
 import { ListingsBrowser } from "../components/listings/ListingsBrowser";
 import { HomepageListingApproach } from "../components/HomepageListingApproach";
 import { Proof } from "../components/Proof";
@@ -49,11 +51,16 @@ export default function HomePage() {
         <Navbar />
         {/* Section A: Hero */}
         <Hero onAddressSubmit={handleHeroAddressSubmit} />
+        {/* Month-to-date closed sales (other brokerages), live from the MLS IDX feed. */}
+        <ClosedSalesTicker period="month" />
+        <HomeWhyAgents />
         {/* Keep the seller story and intake together before the secondary journeys. */}
         <HomepageConsultation
           initialAddress={addressTransfer?.address ?? ""}
           addressTransfer={addressTransfer}
         />
+        <HomeSaleNumbers />
+        <HomeNetwork />
         <PageGuide page="home" />
         <Explore title="How we price and market a home">
         <HomepageListingApproach />

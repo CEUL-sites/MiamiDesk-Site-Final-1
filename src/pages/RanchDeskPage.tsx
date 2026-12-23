@@ -35,7 +35,7 @@ const COPY = {
     cardEyebrow: "Your ranch listing advisor",
     cardLines: [
       "Ranch Management Program, Texas Christian University · Class of 1997",
-      "Florida real estate advisor since 2001 · CLHMS · Certified Seller Representative",
+      "Florida real estate advisor since 2001 · CLHMS · Seller Representative Specialist (SRS)",
       "English and Spanish · United Realty Group, Plantation, Florida",
     ],
     statsLabels: {
@@ -91,7 +91,7 @@ const COPY = {
     cardEyebrow: "Su asesor para vender la finca",
     cardLines: [
       "Ranch Management Program, Texas Christian University · Promoción de 1997",
-      "Asesor inmobiliario en Florida desde 2001 · CLHMS · Certified Seller Representative",
+      "Asesor inmobiliario en Florida desde 2001 · CLHMS · Seller Representative Specialist (SRS)",
       "Español e inglés · United Realty Group, Plantation, Florida",
     ],
     statsLabels: {

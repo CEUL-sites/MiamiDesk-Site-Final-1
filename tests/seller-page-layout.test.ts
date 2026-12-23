@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
+import { CITY_GUIDES, CITY_RECORDS, cityName, marketCondition, needsCare, yearChange } from "../src/components/marketDataModel";
 
 const pagePaths = [
   "src/pages/HomePage.tsx",
@@ -58,7 +59,8 @@ test("agents page renders visible FaqAccordion matching FAQPage schema, 2-tab in
   const page = await readFile("src/pages/AgentsPage.tsx", "utf8");
   assert.match(page, /pb-28 lg:pb-0/);
   assert.match(page, /<FaqAccordion faqs=\{AGENTS_FAQS\}/);
-  assert.match(page, /<ReferralIntakeForm \/>/);
+  // The tab says "Refer a client", so the form opens on that purpose, not on agent registration.
+  assert.match(page, /<ReferralIntakeForm initialPurpose="client_referral" \/>/);
   assert.match(page, /<AgencyPartnerForm \/>/);
   assert.doesNotMatch(page, /<RevealText/);
   assert.doesNotMatch(page, /<SectionTabs/);
@@ -80,33 +82,40 @@ test("journal index paginates initial grid to 12 articles, elevates featured bri
   const page = await readFile("src/pages/JournalListPage.tsx", "utf8");
   assert.match(page, /pb-28 lg:pb-0/);
   assert.match(page, /const INITIAL_VISIBLE_COUNT = 12/);
-  assert.match(page, /Featured Briefing/);
+  assert.match(page, /\[sellerFeature, featuredPost\]/);
   assert.match(page, /id="journal-list-breadcrumb"/);
-  assert.match(page, /Complete Publication Index/);
+  assert.match(page, /See all \{posts\.length\} articles by title/);
+  assert.match(page, /\{posts\.map\(\(post\) => \(\s*<li key=\{post\.slug\}><Link/);
 });
 
 test("contact page surfaces direct advisory channels in top fold, renders FaqAccordion with FAQPage and BreadcrumbList schema, and reserves mobile sticky CTA space", async () => {
   const page = await readFile("src/pages/ContactPage.tsx", "utf8");
   assert.match(page, /pb-28 lg:pb-0/);
-  assert.match(page, /Direct Advisory Channels/);
+  const hero = await readFile("src/components/ContactSections.tsx", "utf8");
+  assert.match(page, /<ContactHero desk=\{desk\}>/);
+  assert.match(hero, /CONTACT\.phoneUSLink/);
+  assert.match(hero, /CONTACT\.whatsappHello/);
+  assert.match(hero, /mailto:/);
   assert.match(page, /<FaqAccordion faqs=\{CONTACT_FAQS\}/);
   assert.match(page, /id="contact-faq"/);
   assert.match(page, /id="contact-breadcrumb"/);
   assert.match(page, /<AboutContact showForm=\{false\} compact \/>/);
 });
 
-test("about page structures four advisory disciplines, renders FaqAccordion with FAQPage and BreadcrumbList schema, and reserves mobile sticky CTA space", async () => {
+test("about page explains the work, keeps its FAQ and breadcrumb schema, has one form and reserves mobile sticky CTA space", async () => {
   const page = await readFile("src/pages/AboutPage.tsx", "utf8");
   assert.match(page, /pb-28 lg:pb-0/);
-  assert.match(page, /Direct Principal Advisory Across Four Corridors/);
+  assert.match(page, /What he does for you/);
+  assert.doesNotMatch(page, /Principal-Led|Zero Junior|U\.S\. MLS Principal of Record|Florida Realtor®/);
   assert.match(page, /<FaqAccordion faqs=\{ABOUT_FAQS\}/);
   assert.match(page, /id="about-person"/);
   assert.match(page, /id="about-faq"/);
   assert.match(page, /id="about-breadcrumb"/);
-  assert.match(page, /<AboutContact[\s\S]*showForm=\{false\}[\s\S]*compact/);
+  assert.equal(page.match(/<LeadForm/g)?.length, 1);
+  assert.match(page, /contact-form\.css/, "the form needs its own styles on this page");
 });
 
-test("phase 11 mounts primary Bridge IDX browser on Home and Buyers, interactive ReviewModal/ReviewMarquee, and GILMAR Spain Desk across Global Desk, Agents, and Buyers", async () => {
+test("phase 11 mounts primary Bridge IDX browser on Home and Buyers, reviews in full, and GILMAR Spain Desk across Global Desk, Agents, and Buyers", async () => {
   const [home, buyers, globalDesk, agents, reviews, listings, proof, gilmar] = await Promise.all([
     readFile("src/pages/HomePage.tsx", "utf8"),
     readFile("src/pages/BuyersPage.tsx", "utf8"),
@@ -131,8 +140,8 @@ test("phase 11 mounts primary Bridge IDX browser on Home and Buyers, interactive
   assert.match(globalDesk, /id="gilmar-global-desk"/, "legacy inbound anchor must keep resolving");
   assert.match(globalDesk, /agentHref: "\/gilmar-spain"/);
   assert.match(agents, /<SpainPartnerPortal variant="agents" \/>/);
-  assert.match(reviews, /<ReviewMarquee/);
-  assert.match(reviews, /<ReviewModal/);
+  assert.match(reviews, /VERIFIED_REVIEWS/);
+  assert.match(reviews, /CLIENT_TESTIMONIALS\.map/);
   assert.match(reviews, /pb-28 lg:pb-0/);
   assert.match(proof, /<ReviewMarquee/);
   assert.match(listings, /pb-28 lg:pb-0/);
@@ -158,13 +167,44 @@ test("the seller campaign has one review form directly after the personal hero a
   assert.ok(page.indexOf("<SellersReachHero />") < page.indexOf('id="contact"'));
   assert.ok(page.indexOf('id="contact"') < page.indexOf("<SellerVideoExplainers />"));
   assert.match(hero, /href="#contact"/);
-  assert.match(hero, /seller-entry__primary seller-reach-primary/, "keep CookieBanner’s desktop CTA visibility observer");
-  assert.match(hero, /carlos-headshot-320\.webp/);
-  assert.match(hero, /<LazyVideo src=\{media.src\} poster=\{media.poster\} idle/);
-  assert.match(hero, /prefers-reduced-motion/);
-  assert.match(hero, /Pause background video/);
+  assert.match(hero, /hh-button seller-reach-primary/, "keep CookieBanner’s desktop CTA visibility observer");
+  // Carlos asked for a home-tour film here (2026-12-22). His photograph closes the page.
+  assert.match(hero, /useHomeTour\(lang, "sv-hero-photo sv-hero-photo--film"\)/);
+  assert.match(page, /<CarlosBand source="sellers_close" \/>/);
+  assert.doesNotMatch(hero, /<LazyVideo|<video/);
   assert.match(hero, /href="#post-occupancy-video"/);
   assert.doesNotMatch(hero, /<HouseBotHero|role="tab"/);
   assert.match(page, /id="selling-system"><SellerSellingSystem/);
   assert.match(form, /"Not sure yet", "Under \$500K"/);
+});
+
+test("market data sorts figures by place and property type, never by who lives there", async () => {
+  const [page, sections, model] = await Promise.all([
+    readFile("src/pages/MarketDataPage.tsx", "utf8"),
+    readFile("src/components/MarketDataSections.tsx", "utf8"),
+    readFile("src/components/marketDataModel.ts", "utf8"),
+  ]);
+  const all = page + sections + model;
+  assert.doesNotMatch(all, /famil(?:y|ies) communit|relocating|school|migration|wealth|Latin America|corridor/i);
+  assert.doesNotMatch(all, /emerald|text-green|bg-green/);
+  assert.equal(page.match(/<SellerIntakeForm/g)?.length, 1);
+  assert.match(page, /sourcePage="market-data"/);
+});
+
+test("market data applies the association's supply bands and reports price changes in words", () => {
+  assert.equal(marketCondition(5.9), "Seller’s market");
+  assert.equal(marketCondition(6), "Balanced market");
+  assert.equal(marketCondition(9), "Balanced market");
+  assert.equal(marketCondition(9.1), "Buyer’s market");
+  assert.equal(yearChange(0.083), "Up 8.3%");
+  assert.equal(yearChange(-0.02), "Down 2.0%");
+  assert.equal(yearChange(0), "No change");
+  assert.equal(yearChange(null), "Not published");
+  assert.equal(cityName("Miami (City)"), "Miami");
+  assert.equal(cityName("Palm Beach (Town)"), "Town of Palm Beach", "the town must not read as the county");
+  const lantana = CITY_RECORDS.find((record) => record.area === "Lantana" && record.reportType === "Single Family Homes");
+  assert(lantana && !lantana.flagged && needsCare(lantana), "a city with 14 sales carries the caution even when the data is not marked");
+  for (const area of Object.keys(CITY_GUIDES)) {
+    assert(CITY_RECORDS.some((record) => record.area === area), `${area} has a seller page link but no figures`);
+  }
 });

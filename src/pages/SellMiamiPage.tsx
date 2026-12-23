@@ -1,313 +1,69 @@
-import { Helmet } from "react-helmet-async";
-import { JsonLd } from "../components/SEO/JsonLd";
-import { AGGREGATE_RATING } from "../data/reviews";
-import { BadgeCheck, ChevronRight, Download } from "lucide-react";
-import { Navbar } from "../components/Navbar";
-import { Footer } from "../components/Footer";
-import { MobileStickyCTA } from "../components/MobileStickyCTA";
-import { DesktopStickyCTA } from "../components/DesktopStickyCTA";
-import { ExitIntentModal } from "../components/ExitIntentModal";
-import { LazyVideo } from "../components/LazyVideo";
-import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
-import { HeroSellerForm } from "../components/HeroSellerForm";
-import { NeighborhoodMarketStats } from "../components/NeighborhoodMarketStats";
-import { CityListingsSample } from "../components/CityListingsSample";
-import { NearbyMarkets } from "../components/NearbyMarkets";
-import { FaqAccordion } from "../components/FaqAccordion";
-import { CONTACT, LEAD_MAGNETS } from "../constants";
-import { HeroTitle } from "../components/HeroTitle";
-import { ASSOCIATION_RANK_NOTE } from "../data/figures";
+import { CitySellerPage, type CitySellerContent } from "../components/CitySellerPage";
 
-const MIAMI_FAQS = [
-  {
-    q: "What is the current home market like in the City of Miami?",
-    a: "The City of Miami encompasses a range of distinct submarkets — from the historic estates of Coconut Grove and the artistic corridors of Wynwood and Midtown to the residential depth of Edgewater, Upper East Side, and Little Havana. Per Miami and South Florida REALTORS® MLS data, pricing and absorption rates vary significantly by neighborhood, property type, and proximity to waterfronts or cultural corridors. Carlos provides a neighborhood-specific pricing analysis as part of every seller strategy review.",
+const PAGE: CitySellerContent = {
+  slug: "sell-miami",
+  sourcePage: "sell-miami",
+  city: "Miami",
+  seo: {
+    title: "Sell Your Home in Miami, FL",
+    description: "Miami, FL listing agent Carlos Uzcategui, United Realty Group. Pricing by neighborhood, MLS listing and a free seller review. FL SL705771.",
+    ogTitle: "Sell Your Miami, FL Home | Carlos Uzcategui",
+    ogDescription: "Seller representation in Miami, FL: pricing by neighborhood and property type, an MLS listing and a free, confidential seller review.",
+    twitterTitle: "Sell Your Miami, FL Home | Carlos Uzcategui, FL SL705771",
+    twitterDescription: "Neighborhood pricing, preparation and MLS listing for Miami, FL home sellers. Free seller review with no listing commitment.",
   },
-  {
-    q: "How do I position a Miami home for international buyers?",
-    a: "International buyers — particularly from Latin America and Europe — approach Miami property acquisitions differently than domestic owner-occupants. Positioning decisions around documentation, condition presentation, and market narrative matter at the international level. Professional MLS activation through United Realty Group, combined with syndication across 200+ global portals in 19 languages and access to 437+ international agreements across 75+ countries, ensures your property reaches qualified international buyer pools where they conduct early-stage research.",
+  trail: [
+    { name: "Sell in South Florida", path: "/sell" },
+    { name: "Sell in Miami", path: "/sell-miami" },
+  ],
+  service: { name: "Seller representation and MLS listing - Miami, FL" },
+  hero: {
+    title: "Sell your Miami home.",
+    second: "Price it by neighborhood, not by city.",
+    summary: "A house in Coconut Grove and a condo in Edgewater need different plans. Carlos works from the sales closest to yours, then prepares the documents and presentation that suit your type of property.",
   },
-  {
-    q: "Which Miami neighborhoods are seeing the most activity?",
-    a: "Activity patterns shift with macro conditions, but Edgewater, Midtown, and the Upper East Side have drawn consistent attention from domestic and international buyers seeking urban proximity without the density of Brickell. Coconut Grove continues to command demand for single-family estate properties. Wynwood and Little Haiti attract investment and development interest. Carlos provides a current neighborhood-level demand assessment during the strategy review, based on live MLS data.",
+  local: {
+    title: "A Miami average cannot price your home.",
+    paragraphs: [
+      "The City of Miami includes the houses of Coconut Grove, the condo towers of Edgewater, the older homes of the Upper East Side and the blocks of houses, small apartment buildings and shops in Little Havana and Wynwood. Each has its own housing, lot sizes and building ages.",
+      "Carlos narrows the comparison to your neighborhood and your kind of property. For a house, he studies the lot, permits and flood zone. For a condo, he starts with the building and its association. The plan follows from what he finds.",
+    ],
+    factorsTitle: "What moves the price of a Miami home",
+    factors: [
+      { title: "The neighborhood", body: "Recent sales a few blocks away usually say more than figures for the whole city." },
+      { title: "House or condo", body: "A house is compared by lot and structure, a condo by building, floor and fees." },
+      { title: "Age and permits", body: "Roof, wiring, plumbing and past additions raise questions. Records help you answer them early." },
+      { title: "Water and flood zone", body: "Being near the water can add appeal, while elevation and insurance affect a buyer's costs." },
+    ],
   },
-  {
-    q: "How does selling a Miami single-family home differ from selling a condo?",
-    a: "Single-family sales in Miami neighborhoods like Coconut Grove and the Upper East Side involve lot-level valuation, school zone analysis, and often a buyer pool that differs from the investor-heavy condo market. Condo sales involve association financials, reserve studies, special assessments, and building-level due diligence that buyers — particularly international buyers — scrutinize carefully. Strategy, documentation preparation, and marketing approach differ between property types. Carlos advises on the appropriate approach for your specific asset.",
-  },
-  {
-    q: "What is the seller strategy review?",
-    a: "A free, confidential session where our team reviews your property, its MLS positioning potential, current market comparables, and distribution strategy — with no listing commitment required. Submit the form below or contact Carlos directly via WhatsApp.",
-  },
-];
+  faqs: [
+    {
+      q: "What is the current home market like in the City of Miami?",
+      a: "Miami is made up of distinct areas, including Coconut Grove, Wynwood, Midtown, Edgewater, the Upper East Side and Little Havana. Prices and selling times vary by neighborhood, property type and distance from the water. Carlos prepares a price analysis for your neighborhood, using MLS data from Miami and South Florida REALTORS®, as part of every seller review.",
+    },
+    {
+      q: "How will buyers outside Miami find my home?",
+      a: "Your home is listed in the MLS, where buyers' agents search, and shared with the property websites that receive its listings. These can be searched from other states and countries. Clear photos, complete documents and an accurate description help a buyer study the home from a distance. It is offered to all qualified buyers, in line with fair housing law.",
+    },
+    {
+      q: "Which Miami neighborhoods are seeing the most activity?",
+      a: "Activity changes from month to month and differs between houses and condos, so a general ranking is of little use to one owner. Carlos checks the closed sales, pending sales and current listings in your neighborhood and shows you what they mean for your property during the seller review.",
+    },
+    {
+      q: "How does selling a Miami single-family home differ from selling a condo?",
+      a: "The price of a house depends heavily on its lot, structure, condition and permits. A condo sale also involves the association's finances, reserve study, special assessments and rules, which buyers and lenders review closely. The preparation and the documents are different, and Carlos plans each sale accordingly.",
+    },
+    {
+      q: "What is the seller strategy review?",
+      a: "It is a free, confidential talk about your neighborhood, your type of property, recent sales nearby and a likely price range. There is no commitment to list. Use the form on this page or contact Carlos on WhatsApp.",
+    },
+  ],
+  guides: [
+    { href: "/journal/miami-dade-county-real-estate-market-2026-2027-guide", title: "Miami-Dade County real estate market, 2026 to 2027" },
+    { href: "/journal/international-buyers-south-florida-2026", title: "Out-of-state and international buyers: what sellers should know" },
+  ],
+};
 
 export default function SellMiamiPage() {
-  return (
-    <>
-      <Helmet>
-        <title>Sell Your Home in Miami, FL</title>
-        <meta name="description" content="Miami, FL listing agent — MLS positioning, buyer-agent outreach, international distribution. Free strategy review. Carlos Uzcategui, FL SL705771." />
-        <link rel="canonical" href="https://homesprofessional.com/sell-miami" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://homesprofessional.com/sell-miami" />
-        <meta property="og:title" content="Sell Your Miami, FL Home | Carlos Uzcategui" />
-        <meta property="og:description" content="Seller representation in Miami, FL: MLS activation, international buyer-agent network access, global distribution. Free confidential strategy review." />
-        <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Sell Your Miami, FL Home | Carlos Uzcategui, FL SL705771" />
-        <meta name="twitter:description" content="Professional MLS positioning and buyer-agent activation for Miami, FL home sellers. Free strategy review — no listing commitment." />
-        <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
-      </Helmet>
-      <JsonLd id="sell-miami-breadcrumb" data={{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://homesprofessional.com/" },
-            { "@type": "ListItem", "position": 2, "name": "Sell in South Florida", "item": "https://homesprofessional.com/sell" },
-            { "@type": "ListItem", "position": 3, "name": "Sell in Miami", "item": "https://homesprofessional.com/sell-miami" }
-          ]
-        }} />
-      <JsonLd id="sell-miami-faq" data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": MIAMI_FAQS.map(faq => ({
-            "@type": "Question",
-            "name": faq.q,
-            "acceptedAnswer": { "@type": "Answer", "text": faq.a }
-          }))
-        }} />
-      <JsonLd id="sell-miami-service" data={{
-          "@context": "https://schema.org",
-          "@type": "Service",
-          "name": "Seller representation and MLS listing — Miami, FL",
-          "serviceType": "Real estate listing and seller representation",
-          "areaServed": { "@type": "City", "name": "Miami", "addressRegion": "FL", "addressCountry": "US" },
-          "provider": { "@id": "https://homesprofessional.com/#agent" },
-          "url": "https://homesprofessional.com/sell-miami"
-        }} />
-      <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-20 lg:pb-0">
-        <Navbar />
-
-        {/* Hero */}
-        <section className="relative overflow-hidden bg-navy-deep px-6 pt-20 pb-10 md:pt-28 md:pb-12 text-center sm:px-10">
-          <LazyVideo idle src="/videos/south_florida_showcase.mp4" className="absolute inset-0 h-full w-full object-cover opacity-[0.14] pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-transparent to-navy-deep/80 pointer-events-none" />
-          <div className="relative">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Miami, FL · Seller Advisory</p>
-            <HeroTitle
-              lead="Sell your Miami home with the reach"
-              payoff="of the world's largest local REALTOR® association."
-              note={ASSOCIATION_RANK_NOTE.en}
-              keep={["Miami"]}
-            />
-            <p className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/60">
-              Miami's diverse submarkets — from Coconut Grove and Edgewater to Wynwood and Little Havana — demand
-              a listing agent who understands both neighborhood-level dynamics and the international buyer demand
-              that defines the city's market. Professional MLS positioning. Buyer-agent activation. Global distribution.
-            </p>
-            <ul className="mx-auto mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2.5">
-              {[
-                "MLS-based pricing & positioning",
-                "Your most likely buyer — local & global",
-                "A clear net-proceeds estimate",
-              ].map((item) => (
-                <li key={item} className="inline-flex items-center gap-2 font-sans text-[13px] text-white/75">
-                  <BadgeCheck size={15} className="flex-shrink-0 text-gold" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            {/* Address-first seller form above the fold; the full intake remains at #contact. */}
-            <div className="mx-auto mt-8 max-w-xl">
-              <HeroSellerForm progressiveDesktop defaultMarket={1} sourcePage="sell-miami-hero" />
-            </div>
-            <p className="mt-4 font-sans text-[13px] text-white/60">
-              Want the pricing analysis first?{" "}
-              <a href="/home-value" className="text-gold underline underline-offset-4 hover:text-white">Request a home value review</a>
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
-              <span className="flex gap-0.5" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <svg key={i} width="12" height="12" viewBox="0 0 12 12" fill="#B08D57">
-                    <path d="M6 0l1.35 4.15H12L8.32 6.72 9.67 10.87 6 8.3 2.33 10.87 3.68 6.72 0 4.15h4.65z" />
-                  </svg>
-                ))}
-              </span>
-              <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-                5.0 · Free &amp; confidential · No listing commitment · Personal reply from Carlos
-              </span>
-            </div>
-
-            <blockquote className="mx-auto mt-5 max-w-md border-l-2 border-gold/30 pl-4 text-left">
-              <p className="font-sans text-sm italic leading-relaxed text-white/55">"Miami's submarkets are all different. Carlos knew our specific neighborhood's buyer profile and tailored the approach accordingly. That local knowledge mattered."</p>
-              <footer className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold/50">— Carlos B., Miami, FL</footer>
-            </blockquote>
-
-            <div className="mt-5 flex items-center justify-center gap-2">
-              <a href={LEAD_MAGNETS.sellerNetSheet.url} download className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold/70 underline-offset-2 hover:text-gold hover:underline">
-                <Download size={11} />
-                Or download the Seller's Net Sheet 2026
-              </a>
-            </div>
-            <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              United Realty Group · CLHMS · FL SL705771 · Office: Weston, FL 33331
-            </p>
-          </div>
-        </section>
-
-        {/* Market positioning */}
-        <section className="bg-ivory py-14 md:py-20">
-          <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Why Miami</p>
-            <h2 className="mt-5 max-w-3xl font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
-              Diverse submarkets, strong international demand, and historic neighborhoods with active modern investment.
-            </h2>
-            <p className="mt-6 max-w-3xl font-sans text-base leading-relaxed text-ink-primary/65">
-              The City of Miami spans a remarkable range of residential contexts — from waterfront estates in Coconut
-              Grove to urban condos in Edgewater, mixed residential blocks in Little Havana, and the creative-corridor
-              properties of Wynwood and Midtown. Buyers from across South Florida, other states and abroad are active
-              across price points and property types, which makes wide professional and international distribution
-              a core component of the listing strategy.
-            </p>
-            <div className="mt-10 grid gap-px border border-hairline bg-hairline sm:grid-cols-3">
-              {[
-                { label: "Submarket Range", value: "Diverse & Distinct", sub: "From historic single-family neighborhoods to urban mixed-use corridors across a single city" },
-                { label: "Buyer Profile", value: "International Demand", sub: "Local, out-of-state and international buyers are active across Miami's property types and price points" },
-                { label: "Investment Activity", value: "Historic + Modern", sub: "Established neighborhoods with ongoing development interest and value repositioning" },
-              ].map((stat) => (
-                <div key={stat.label} className="bg-white p-7">
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{stat.label}</p>
-                  <p className="mt-3 font-serif text-2xl text-navy-deep">{stat.value}</p>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/70">{stat.sub}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Distribution advantage */}
-        <section className="bg-navy-deep py-14 md:py-20 text-white">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="grid gap-12 md:grid-cols-2 md:items-center">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">The Network Advantage</p>
-                <h2 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">
-                  Your Miami listing reaches every buyer,<br />
-                  <em className="italic text-gold">everywhere they're looking.</em>
-                </h2>
-                <p className="mt-6 font-sans text-base leading-relaxed text-white/65">
-                  Professional MLS activation through United Realty Group means your property enters the network of a Florida brokerage with 3,500+ agents across the Florida office network — not a portal, but a coordinated professional infrastructure.
-                </p>
-                <ul className="mt-8 space-y-3">
-                  {[
-                    "Miami and South Florida REALTORS® MLS — 93,000 members",
-                    "Eligible syndication across 200+ global portals in 19 languages",
-                    "United Realty Group — 3,500+ agents across the Florida office network",
-                    "Bilingual English and Spanish representation",
-                    "437+ international agreements across 75+ countries",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-3 font-sans text-sm text-white/70">
-                      <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gold" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="space-y-px border border-white/10">
-                {[
-                  { label: "Strategy", text: "Pricing analysis + CMA specific to your Miami neighborhood and property type" },
-                  { label: "Positioning", text: "Professional MLS activation through United Realty Group" },
-                  { label: "Distribution", text: "Buyer-agent outreach + international referral network across Latin America and Europe" },
-                  { label: "Negotiation", text: "Offer review, terms strategy, and closing coordination" },
-                ].map((step) => (
-                  <div key={step.label} className="flex gap-6 bg-navy p-6">
-                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold w-24 flex-shrink-0 pt-0.5">{step.label}</span>
-                    <p className="font-sans text-sm text-white/65">{step.text}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="border-t border-gold/20 bg-navy py-12 md:py-20 text-white">
-          <div className="mx-auto max-w-4xl px-6">
-            <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Miami Sellers Ask</p>
-              <h2 className="mt-4 font-serif text-4xl leading-tight text-white lg:text-5xl">Common questions.</h2>
-            </div>
-            <FaqAccordion faqs={MIAMI_FAQS} />
-          </div>
-        </section>
-
-        {/* Journal crosslinks */}
-        <section className="bg-ivory py-12 md:py-16">
-          <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-6">Miami Market Research</p>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <a href="/journal/miami-dade-county-real-estate-market-2026-2027-guide" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Market Analysis</p>
-                <h3 className="font-serif text-lg text-navy-deep leading-snug">Miami-Dade County Real Estate Market 2026–2027 Guide</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the county guide →</p>
-              </a>
-              <a href="/journal/international-buyers-south-florida-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Buyer Intelligence</p>
-                <h3 className="font-serif text-lg text-navy-deep leading-snug">International and Out-of-State Buyers in South Florida 2026 — What Sellers Should Know</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the market analysis →</p>
-              </a>
-              <a href="/sell" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Advisory</p>
-                <h3 className="font-serif text-lg text-navy-deep leading-snug">South Florida Seller Strategy — How MLS Distribution Works</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the full seller guide →</p>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Market snapshot — MIAMI REALTORS® April 2026 city report (src/data/cityMarketStats.ts) */}
-        <NeighborhoodMarketStats city="Miami" />
-        <CityListingsSample city="Miami" />
-        <NearbyMarkets current="sell-miami" />
-
-        {/* Confidential intake */}
-        <section className="bg-navy-deep py-16 md:py-24" id="contact">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="mb-10 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Miami Seller Review</p>
-              <h2 className="mt-3 font-serif text-3xl text-white">Request a private property positioning review.</h2>
-              <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/60">
-                No listing commitment required. Our team reviews every Miami submission before responding.
-              </p>
-            </div>
-            <SellerIntakeForm sourcePage="sell-miami" />
-            <div className="mt-6 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              <BadgeCheck size={14} className="text-gold" />
-              Confidential · Licensed Professional · Equal Housing Opportunity
-            </div>
-          </div>
-        </section>
-
-        {/* Footer breadcrumb */}
-        <section className="bg-ivory py-6 border-t border-hairline">
-          <div className="mx-auto max-w-5xl px-6">
-            <p className="font-sans text-xs text-ink-primary/70">
-              <a href="/" className="hover:text-gold">Home</a>
-              {" · "}
-              <a href="/sell" className="hover:text-gold">Sell in South Florida</a>
-              {" · "}
-              Miami, FL
-            </p>
-          </div>
-        </section>
-
-        <Footer />
-        <MobileStickyCTA />
-        <DesktopStickyCTA />
-        <ExitIntentModal />
-      </main>
-    </>
-  );
+  return <CitySellerPage content={PAGE} />;
 }

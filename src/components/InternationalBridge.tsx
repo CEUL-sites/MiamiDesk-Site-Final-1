@@ -123,7 +123,7 @@ export function InternationalBridge() {
               Request a Private Introduction
               <ChevronRight size={16} className="transition-transform group-hover:translate-x-1" />
             </a>
-            <a href={CONTACT.whatsappSpain} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center border border-white/30 px-8 py-4 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-white transition-all hover:border-gold hover:text-gold active:scale-95">
+            <a href={CONTACT.whatsappSpainOwner} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center border border-white/30 px-8 py-4 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-white transition-all hover:border-gold hover:text-gold active:scale-95">
               <MessageCircle size={16} />
               Discuss International Property Activation
             </a>
@@ -132,7 +132,7 @@ export function InternationalBridge() {
               Connect With Carlos
             </a>
           </div>
-          <p className="font-mono mt-6 text-xs uppercase tracking-[0.12em] text-gold/70">{CONTACT.email} · USA WhatsApp {CONTACT.phoneUS} · Spain WhatsApp {CONTACT.phoneSpain}</p>
+          <p className="font-mono mt-6 text-xs uppercase tracking-[0.12em] text-gold/70">{CONTACT.email} · WhatsApp {CONTACT.phoneUS}</p>
           <p className="mx-auto mt-5 max-w-3xl font-sans text-xs leading-relaxed text-white/55">
             Carlos Uzcategui operates as the licensed Florida-side principal of record (Realtor® SL705771 · United Realty Group). He does not hold a real estate broker or agency license in Spain. MLS, portal, brokerage, and cooperation activity is subject to applicable brokerage, platform, MLS, association, legal, and compliance requirements. No endorsement by MIAMI REALTORS® and no buyer, lead, commission, placement, or sale is guaranteed.
           </p>

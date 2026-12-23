@@ -56,7 +56,7 @@ When a single-family property goes under contract inside five to six weeks, sell
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across Broward, Miami-Dade, and Palm Beach. As a Certified Luxury Home Marketing Specialist (CLHMS) and Certified Seller Representative, Carlos coordinates pricing, contract timelines, and attorney-reviewed occupancy riders bilingually in English and Spanish.
+Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across Broward, Miami-Dade, and Palm Beach. As a Certified Luxury Home Marketing Specialist (CLHMS) and Seller Representative Specialist (SRS), Carlos coordinates pricing, contract timelines, and attorney-reviewed occupancy riders bilingually in English and Spanish.
 
 ### 2. The Structural Distribution Advantage
 
@@ -75,7 +75,7 @@ Distribution does not guarantee sale price, buyer acceptance of rent-back terms,
 
 Before launching on the MLS, align your pricing, net proceeds, and target possession calendar in a [Private Seller Strategy Review](/home-value) or explore [South Florida seller representation](/sell) and our [pre-listing checklist](/journal/pre-listing-checklist-south-florida-2026).
 
-Message Carlos on [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20read%20your%20HomesProfessional%20Journal%20post-occupancy%20guide%20and%20would%20like%20to%20request%20a%20Private%20Seller%20Strategy%20Review.), Spain WhatsApp [+34 646 85 30 78](https://wa.me/34646853078), or email [contact@carlosre.com](mailto:contact@carlosre.com).
+Message Carlos on [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20read%20your%20HomesProfessional%20Journal%20post-occupancy%20guide%20and%20would%20like%20to%20request%20a%20Private%20Seller%20Strategy%20Review.) or email [contact@carlosre.com](mailto:contact@carlosre.com).
 
 ## Source and Compliance Notes
 

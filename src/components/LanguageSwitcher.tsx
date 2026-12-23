@@ -12,8 +12,11 @@ const ES_TO_EN: Record<string, string> = {
   "/es/vender": "/sell",
   "/es/comprar": "/buy",
   "/es/agentes": "/agents",
+  "/es/contacto": "/contact",
   "/es/spain-desk": "/global-desk",
   "/es/gracias/agente": "/thanks/agent",
+  "/es/propiedades": "/listings",
+  "/es/informe-de-mercado": "/market-report",
   "/es/vender-doral": "/sell-doral",
   "/es/vender-brickell": "/sell-brickell",
   "/es/vender-coral-gables": "/sell-coral-gables",
@@ -25,19 +28,25 @@ const EN_TO_ES: Record<string, string> = {
   "/sell": "/es/vender",
   "/buy": "/es/comprar",
   "/agents": "/es/agentes",
+  "/contact": "/es/contacto",
   "/global-desk": "/es/spain-desk",
   "/thanks/agent": "/es/gracias/agente",
+  "/listings": "/es/propiedades",
+  "/market-report": "/es/informe-de-mercado",
   "/sell-doral": "/es/vender-doral",
   "/sell-brickell": "/es/vender-brickell",
   "/sell-coral-gables": "/es/vender-coral-gables",
   "/sell-weston": "/es/vender-weston",
 };
 
-export function LanguageSwitcher({ onLight = false }: { onLight?: boolean }) {
+/** `spanish` marks the language on screen when the address alone does not, as on /global-desk?lang=es. */
+export function LanguageSwitcher({ onLight = false, spanish }: { onLight?: boolean; spanish?: boolean }) {
   const path =
     typeof window !== "undefined" ? window.location.pathname : "/";
 
   const isEs = path.startsWith("/es");
+
+  const showsSpanish = spanish ?? isEs;
 
   const enHref = isEs
     ? (ES_TO_EN[path] ?? "/")
@@ -48,19 +57,19 @@ export function LanguageSwitcher({ onLight = false }: { onLight?: boolean }) {
     : (EN_TO_ES[path] ?? "/es");
 
   const baseClass =
-    "inline-flex min-h-11 min-w-11 items-center justify-center font-mono text-xs uppercase tracking-[0.12em] transition-colors duration-200 xl:min-h-0 xl:min-w-0 xl:px-2 xl:py-1";
-  const activeClass = "text-gold font-semibold";
+    "inline-flex min-h-11 min-w-11 items-center justify-center font-sans text-[15px] font-semibold transition-colors duration-200 xl:min-w-0 xl:px-1.5";
+  const activeClass = onLight ? "text-gold-ink" : "text-gold-soft";
   const inactiveClass = onLight
-    ? "text-navy/70 hover:text-gold"
-    : "text-white/60 hover:text-gold";
+    ? "text-navy hover:text-gold-ink"
+    : "text-white hover:text-gold-soft";
   const dividerClass = onLight ? "text-navy/70 text-xs" : "text-white/70 text-xs";
 
   return (
     <div className="flex items-center gap-1" aria-label="Language selector">
       <a
         href={enHref}
-        aria-current={!isEs ? "page" : undefined}
-        className={`${baseClass} ${!isEs ? activeClass : inactiveClass}`}
+        aria-current={!showsSpanish ? "page" : undefined}
+        className={`${baseClass} ${!showsSpanish ? activeClass : inactiveClass}`}
       >
         EN<span className="sr-only"> — Switch to English</span>
       </a>
@@ -69,8 +78,8 @@ export function LanguageSwitcher({ onLight = false }: { onLight?: boolean }) {
       </span>
       <a
         href={esHref}
-        aria-current={isEs ? "page" : undefined}
-        className={`${baseClass} ${isEs ? activeClass : inactiveClass}`}
+        aria-current={showsSpanish ? "page" : undefined}
+        className={`${baseClass} ${showsSpanish ? activeClass : inactiveClass}`}
       >
         ES<span className="sr-only" lang="es"> — Cambiar a Español</span>
       </a>

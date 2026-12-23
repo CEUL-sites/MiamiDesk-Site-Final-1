@@ -1,0 +1,68 @@
+/* City seller pages (EN and ES). Builds on home-hero.css and service-pages.css. */
+
+/* Address field in the city hero. */
+.city-hero .hh-ask { margin-top: 4px; }
+
+/* Official city figures. */
+.cn { padding: clamp(40px, 5vw, 72px) clamp(20px, 2.25vw, 32px); background: #fff; }
+.cn > * { max-width: 1536px; margin-inline: auto; }
+.cn-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: end; gap: 10px clamp(28px, 5vw, 80px); }
+.sv .cn-head h2.sv-title { margin: 0; }
+.cn-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 10px clamp(20px, 3vw, 48px); margin-top: 26px; padding-top: 22px; border-top: 1px solid rgba(11, 30, 63, .18); }
+.cn-row h3 { font: 400 23px/1.3 var(--font-serif); }
+.cn-row dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px clamp(16px, 3vw, 48px); }
+.cn-row dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.cn-row dt { font-size: 16px; line-height: 1.45; }
+.cn-row dd { font: 400 clamp(32px, 3.6vw, 52px)/1.1 var(--font-serif); white-space: nowrap; }
+.cn .sv-source { margin-top: 24px; }
+
+/* One verified review. */
+.cr { padding: clamp(48px, 6vw, 88px) clamp(20px, 2.25vw, 32px); background: #fff; }
+.cr figure { max-width: 1060px; margin: 0 auto; }
+.cr blockquote { font: 400 clamp(23px, 2.5vw, 34px)/1.4 var(--font-serif); text-wrap: pretty; }
+.cr figcaption { margin-top: 20px; font-size: 16px; line-height: 1.55; }
+.cr figcaption strong { display: block; font-size: 17px; }
+.cr figcaption a { color: #6f5630; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Guides, nearby cities and the office. */
+.cg { padding: clamp(44px, 6vw, 84px) clamp(20px, 2.25vw, 32px); background: var(--color-ivory); }
+.cg-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 5vw, 80px); max-width: 1536px; margin-inline: auto; }
+.cg h2 { margin-bottom: 16px; font: 400 clamp(24px, 2.2vw, 30px)/1.25 var(--font-serif); }
+.cg-list li { border-top: 1px solid rgba(11, 30, 63, .18); }
+.cg-list a { display: flex; align-items: center; min-height: 48px; padding: 12px 0; font-size: 17px; font-weight: 600; line-height: 1.45; }
+.cg-list a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cg address { font-size: 17px; font-style: normal; line-height: 1.6; }
+.cg address + address { margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(11, 30, 63, .18); }
+.cg address strong { display: block; }
+.cg-trail { max-width: 1536px; margin: clamp(28px, 4vw, 48px) auto 0; padding-top: 14px; border-top: 1px solid rgba(11, 30, 63, .18); font-size: 15px; }
+.cg-trail a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 900px) {
+  .cn-head, .cn-row, .cg-cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .cn-row dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cn-row dl > div:first-child { grid-column: 1 / -1; }
+  .cn-row dl > div:first-child dd { font-size: 42px; }
+}
+.cg-points li { padding: 12px 0; border-top: 1px solid rgba(11, 30, 63, .18); font-size: 17px; line-height: 1.5; }
+.sv .cl-text + .cl-text { margin-top: 14px; }
+.cl-factors { font: 400 24px/1.3 var(--font-serif); }
+.cl-factors + .sv-steps { margin-top: 14px; }
+.cl-factors + .sv-steps strong { font: 700 17px/1.45 var(--font-sans); }
+.nh .nh-intro { margin-block: 10px 24px; max-width: 1536px; }
+
+/* Weston and Pembroke Pines reports: the briefing first, the full tables on request. */
+.city-report-more { margin-top: 36px; border-block: 1px solid rgba(255, 255, 255, .24); }
+.city-report-more > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 14px 0; color: #e6c88f; font-size: 17px; font-weight: 700; cursor: pointer; list-style: none; }
+.city-report-more > summary::-webkit-details-marker { display: none; }
+.city-report-more > summary::after { content: "+"; font: 400 30px/1 var(--font-serif); }
+.city-report-more[open] > summary::after { content: "−"; }
+.city-report-more[open] { padding-bottom: 32px; }
+.city-report-more[open] > summary + div { margin-top: 12px; }
+
+/* Phones: shorter lists. The office of this page is shown further down. */
+@media (max-width: 620px) {
+  .sv--city .hh-why-more > div:last-child { display: none; }
+  .cg-list--pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+}

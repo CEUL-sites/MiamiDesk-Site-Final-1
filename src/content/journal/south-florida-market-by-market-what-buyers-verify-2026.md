@@ -1,10 +1,10 @@
 ---
-title: "South Florida Market by Market: What Buyers Verify and What Moves Price"
-seoTitle: "South Florida by Market: What Buyers Verify First"
+title: "South Florida Market by Market: What Buyers Verify (2027)"
+seoTitle: "South Florida by Market: What Buyers Verify (2027)"
 date: "2026-11-12"
-updated: "2026-11-28"
+updated: "2026-12-19"
 slug: "south-florida-market-by-market-what-buyers-verify-2026"
-excerpt: "Eleven South Florida markets, each with its own diligence list and price drivers. What gets verified first, and where transactions lose ground."
+excerpt: "11 South Florida cities by Q3 2026 supply, Nov 2026 county medians, 7.15% rates, Dec 31 SIRS & Amendment 3 cutoffs, and what buyers verify first."
 category: "Seller Strategy"
 image: "/images/journal/og/south-florida-market-by-market-what-buyers-verify-2026.jpg"
 created_by: "claude"
@@ -13,251 +13,87 @@ market: "South Florida"
 funnel_stage: "consideration"
 ---
 
-South Florida is not one market. A Weston single-family home, a Brickell condominium, and a Fort Lauderdale waterfront property are examined by different buyers, against different documents, for different reasons. The owner who knows what will be checked, and in what order, prepares the sale on their own schedule instead of the buyer's.
+South Florida operates as eleven distinct submarkets rather than one uniform market. Entering 2027, a Coral Gables estate, a Weston single-family residence, and an Aventura condominium undergo different buyer inspections against different statutory records. With Freddie Mac's 30-year fixed average at **7.15%** on December 17, 2026 (6.55% 15-year), buyers price municipal supply, insurance underwriting, and document readiness before submitting offers.
 
-This guide sets out eleven markets side by side. For each one it states what buyers and their agents verify first, where transactions most often lose ground, and what moves price. It replaces a series of shorter single-market notes, so the local detail now sits in one place.
+> **Above-the-Fold Seller Takeaway:** In November 2026 MIAMI REALTORS® reports, tri-county single-family inventory sits between **4.4 and 5.5 months**, while condo supply runs **9.1 to 13.1 months** ahead of December 31 SIRS and Amendment 3 cutoffs. Request a [Private Seller Strategy Review](/home-value) via [South Florida seller representation](/sell) before launching your 2027 listing.
 
-## How to Read This Guide
+## Tri-County Supply Split Entering 2027 (November 2026)
 
-Each market section follows the same order: the setting and the active buyers, the diligence list, the recurring problem, and the price drivers. Owners should read their own market and one neighboring market, because buyers compare across city lines more often than sellers expect.
+Official MIAMI REALTORS® + RWorld November 2026 county releases (December 15, 2026) show why single-family and condominium sellers face asymmetric negotiating leverage:
 
-An item a buyer discovers costs more than the same item disclosed up front. The diligence lists below are the practical starting point for a pre-listing file.
+| County (Nov 2026) | SFH Median (YoY) | SFH Supply / Days | Condo Median (YoY) | Condo Supply / Days |
+|---|---|---|---|---|
+| **Miami-Dade** | **$700,000 (+4.3%)** | 5.5 mos / 43d | **$397,490 (+0.6%)** | 13.1 mos / 69d |
+| **Broward** | **$650,000 (+8.3%)** | 4.4 mos / 40d | **$257,000 (-2.0%)** | 10.9 mos / 66d |
+| **Palm Beach** | **$673,000 (+11.2%)** | 4.9 mos / 35d | **$302,000 (-5.6%)** | 9.1 mos / 53d |
 
-## Weston: The community, not the city
+Across all three counties, single-family listings achieved **95%** of original list price compared with **93%** for condominiums and townhouses.
 
-Weston reads as one market from the outside and behaves as a dozen from the inside. The community line matters more than the city line.
+## Eleven South Florida Markets: Q3 2026 Data and Buyer Diligence
 
-The setting is master-planned communities where most homes sit under an association and were built in a compressed window. The most active buyers are relocation, school-driven, and executive-family buyers.
+Florida REALTORS® / MIAMI REALTORS® **Q3 2026** municipal metrics (October 16, 2026) quantify the divide between tight inland single-family neighborhoods and high-supply coastal condo towers:
 
-**What gets verified first**
+| City (Q3 2026) | SFH Median (Supply / Days) | Condo Median (Supply / Days) | Primary Buyer Verification |
+|---|---|---|---|
+| **Coral Gables** | $2,150,000 (4.5m / 42d) | $597,500 (7.0m / 85d) | Closed permits, historic review, lot value |
+| **Boca Raton** | $1,410,000 (3.4m / 26d) | $569,000 (7.4m / 79d) | Mandatory club equity, roof age, impact glass |
+| **Kendall** | $1,200,000 (3.6m / 41d) | $340,000 (5.7m / 47d) | Permitted square footage and additions |
+| **Doral** | $1,010,000 (6.3m / 49d) | $489,000 (7.8m / 74d) | HOA/CDD estoppels, builder model comps |
+| **Weston** | $900,000 (4.1m / 46d) | $444,500 (8.3m / 43d) | Gate budgets, wind mitigation, pool permits |
+| **Brickell / Miami** | $815,070 (6.1m / 45d) | $555,000 (16.8m / 94d) | SIRS funding, Form 1076, leasing rules |
+| **Fort Lauderdale** | $720,000 (6.0m / 50d) | $500,000 (10.5m / 102d) | Seawall, dock capacity, bridge clearance |
+| **Plantation** | $695,000 (3.6m / 30d) | $266,000 (8.6m / 68d) | 4-point insurability, open permits, SPDR-5 |
+| **Pompano Beach** | $507,500 (4.6m / 67d) | $275,000 (9.1m / 86d) | Condo reserves, wind protection, lease caps |
+| **Sunny Isles Beach** | -- | $650,000 (18.9m / 115d) | Milestone inspections, deductibles, line exposure |
+| **Aventura** | -- | $445,000 (16.8m / 119d) | Reserve balances, assessments, rental rules |
 
-- The community association budget, rules, and any assessment history
-- Roof and impact-window condition on original construction
-- Permit history for pools, patio enclosures, and window upgrades
+MIAMI REALTORS® reports **Brickell**, **Downtown Miami**, and **Coconut Grove** inside the **City of Miami** municipal rollups.
 
-**Where transactions lose ground.** The recurring problem is an association document set that arrives late and contradicts what the listing implied.
+## What Buyers and Underwriters Verify First in Each Submarket
 
-**What moves price.** Value follows the specific community rather than the city, lot position and whether it backs to water or preserve, and how completely the interior has actually been updated. Buyers here compare a handful of near-identical floor plans across several communities at once, so condition, updates, and lot position carry more weight than square footage alone.
+- **Weston, Plantation, and Doral:** Buyers compare identical floor plans while insurers audit roof age, 4-point systems, and OIR-B1-1802 wind mitigation. Sellers in [Weston](/sell-weston), [Plantation](/sell-plantation), and [Doral](/sell-doral) protect leverage by assembling HOA/CDD budgets, closed permits, and Florida Realtors Form **SPDR-5 (Rev. 12/26)** solar and septic disclosures before launch.
+- **Coral Gables and Kendall:** Unpermitted additions or garage conversions removed by an appraiser create late contract gaps. Owners in [Coral Gables](/sell-coral-gables) and [Kendall](/sell-kendall) should clear municipal permit searches before listing.
+- **Fort Lauderdale and Pompano Beach:** Canal homes trade differently based on seawall integrity, dock lift capacity, and fixed-bridge clearance. Review localized selling steps in [Fort Lauderdale](/sell-fort-lauderdale) and [Pompano Beach](/sell-pompano-beach).
+- **Brickell, Aventura, Sunny Isles Beach, and Boca Raton:** Only **21 of 2,397 (0.9%)** tri-county condo buildings hold active FHA approval ahead of the **December 31, 2026** HB 913 SIRS reserve cutoff, so buyers underwrite the building alongside the unit. Prepare **Form RCD-9 (Rev. 12/26)**, milestone reports, and club schedules upfront across [Brickell](/sell-brickell), [Aventura](/sell-aventura), and [Miami](/sell-miami).
 
-[Seller strategy for Weston](/sell-weston) · [Weston selling guide](/journal/selling-weston-florida-2026)
+## 2027 Statutory Rules and Long-Run Price Context
 
-## Coral Gables: The lot, the block, and permit history
+Four statutory and financing shifts alter South Florida seller preparation entering 2027:
 
-In Coral Gables the lot and the block frequently carry more value than the structure standing on them.
+1. **$855,400 Conforming Limit (January 1, 2027):** FHFA's 2027 1-unit conforming loan ceiling of **$855,400** raises the 20%-down purchase price threshold to **$1,069,250**, keeping Plantation, Pompano Beach, and Weston townhomes inside conforming financing while Coral Gables, Kendall, and Doral single-family homes rely on jumbo underwriting or all-cash buyers (see our [2027 conforming loan limits guide](/journal/south-florida-2027-conforming-loan-limits-855400-guide)).
+2. **Citizens Flood Mandate (January 1, 2027):** Citizens Property Insurance personal wind policies (excluding HO-6 condo policies) require separate flood coverage regardless of Zone X designation, heightening attention to elevation certificates ([Citizens 2027 flood mandate guide](/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers)).
+3. **Florida Amendment 3 (December 31 Cutoff):** Permanent Florida residents by December 31 qualify for expanded non-school homestead tiers (**$150,000** in 2027; **$250,000** in 2028) while the non-homestead cap drops to **5%**, filed via **Form DR-501** by **March 1, 2027** ([Amendment 3 guide](/journal/florida-amendment-3-home-sellers-homestead-portability-2026)).
+4. **Online Portal Tax Law (February 1, 2027):** Under **Fla. Stat. § 689.261**, portals cannot default calculators to a seller's Save Our Homes-capped tax bill ([2027 portal property tax guide](/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida)).
 
-The setting is an older architectural housing stock where renovations and additions have accumulated over decades. The most active buyers are estate, executive, and international buyers.
+Constant-quality FHFA repeat-sales indices (never to be conflated with monthly MLS medians) show Greater Miami (`ATNHPIUS33124Q`, 1975 Q4–2026 Q2) compounding **18.07x (+1,706.92%, 5.90% CAGR)** vs. Florida (**12.12x**) and the U.S. (**11.55x**), while 1975–2025 county indices reached **16.76x** in Miami-Dade, **10.48x** in Palm Beach, and **9.77x** in Broward. Review verified series on our [South Florida market data](/market-data) page and active comparables via [live MLS listings](/listings).
 
-**What gets verified first**
+## Institutional Representation: Three-Part Execution
 
-- Permit history and closed-out municipal records for past renovations
-- Any architectural or historic review obligation attached to the property
-- Roof, plumbing, and electrical condition typical of older construction
+### 1. Why Carlos Uzcategui Specifically
 
-**Where transactions lose ground.** The recurring problem is a past renovation that was never permitted surfacing in the buyer's municipal and title search.
+Licensed since 2001 (Florida License **SL705771**), Carlos Uzcategui brings 25 years of South Florida representation across Miami-Dade, Broward, and Palm Beach. As a Certified Luxury Home Marketing Specialist (CLHMS) and Seller Representative Specialist (SRS), Carlos advises homeowners and estates bilingually in English and Spanish.
 
-**What moves price.** Value follows the block and the lot before the house itself, architectural provenance and the quality of past renovation work, and how the property reads against a rebuild on a comparable lot. A buyer at this price point is usually deciding between a renovated older home and tearing down for new construction. The listing either makes that comparison easy or loses it by default.
+### 2. The Structural Distribution Advantage
 
-[Seller strategy for Coral Gables](/sell-coral-gables) · [Coral Gables selling guide](/journal/selling-coral-gables-2026)
+Pre-listing diligence pairs with institutional MLS reach rather than off-market guesswork:
 
-## Aventura: The building, the line, and the documents
+- **93,000 members** inside the Miami and South Florida REALTORS® daily working ecosystem.
+- **200+ global consumer portals** syndicating eligible listings across **19 languages**.
+- **260+ U.S. MLSs** connected via Realtors Property Resource (RPR).
+- **437+ international agreements** linking South Florida inventory abroad.
+- **11 MLS data exchanges** across primary North American feeder markets.
+- **3,500+ United Realty Group agents** across **19 Florida office locations**.
 
-An Aventura buyer is acquiring a share of a building as much as a set of rooms.
+Distribution does not guarantee sale price, inquiries, or timing; it places verified property and association records before qualified buyer agents.
 
-The setting is high-rise buildings where the association governs most of what a buyer is actually acquiring. The most active buyers are international, downsizing, and second-home buyers.
+### 3. Next Step: Private Seller Strategy Review
 
-**What gets verified first**
-
-- The association budget, reserves, and assessment history
-- The building's structural inspection and reserve funding status
-- Leasing rules and any restriction on renting the unit out
-
-**Where transactions lose ground.** The recurring problem is a reserve or assessment question landing after the inspection period has already run.
-
-**What moves price.** Value follows the line and floor within the building, exposure, view corridor, and light, and parking and storage that convey with the unit. Several units in the same building often compete at the same time. What separates them is line, view, condition, and whether the document package is ready when the buyer asks.
-
-[Seller strategy for Aventura](/sell-aventura) · [Aventura selling guide](/journal/selling-aventura-florida-2026)
-
-## Doral: Identical models and what separates them
-
-Doral inventory repeats itself. The same models list again and again, which makes small differences decisive.
-
-The setting is newer construction where much of the inventory shares a small set of builder floor plans. The most active buyers are corporate relocation, family and international buyers.
-
-**What gets verified first**
-
-- Association documents and any community development district assessment that applies
-- Builder warranty items that are still open
-- Permit records for pools, extensions, and impact upgrades
-
-**Where transactions lose ground.** The recurring problem is competing directly against an identical model listed the same week at a lower number.
-
-**What moves price.** Value follows the community and the specific builder model, lot position and water frontage where it exists, and upgrades that go beyond the builder standard. When several identical models list at once, the floor plan stops being a differentiator. Presentation, upgrades, and terms are what remain.
-
-[Seller strategy for Doral](/sell-doral) · [Doral selling guide](/journal/selling-doral-home-2026)
-
-## Brickell: The building underwriting, not just the unit
-
-Brickell trades like a securities market: same building, same line, different numbers depending on who is selling and why.
-
-The setting is a dense high-rise market where the buyer is underwriting the building as much as the unit. The most active buyers are financial-district, international, and investor buyers.
-
-**What gets verified first**
-
-- Association financials, reserves, and assessment history
-- Structural inspection and reserve funding status
-- The building's policy on short-term and seasonal leasing
-
-**Where transactions lose ground.** The recurring problem is a lender or insurance carrier taking issue with the building rather than the unit.
-
-**What moves price.** Value follows line, floor, and view corridor, finish level relative to the building standard, and parking and whether the unit is currently leased. Investor buyers price the unit off what it can carry. Owner-occupants price it off how it lives. A listing that addresses only one of those is competing for half the market.
-
-[Seller strategy for Brickell](/sell-brickell) · [Brickell selling guide](/journal/selling-brickell-condo-2026)
-
-## Fort Lauderdale: Clearance, dockage, and seawall condition
-
-On the water, the specification a seller never mentions is often the one that decides whether the right buyer books a showing at all.
-
-The setting is a market where water access is a measurable specification rather than a description. The most active buyers are boating, executive, and Northeast relocation buyers.
-
-**What gets verified first**
-
-- Seawall condition and any repair history
-- Dock and lift condition, capacity, and permit status
-- Bridge clearance and the actual route to the ocean
-- Flood zone and elevation documentation
-
-**Where transactions lose ground.** The recurring problem is seawall or dock condition discovered at inspection and priced by the buyer instead of the seller.
-
-**What moves price.** Value follows usable water frontage rather than total frontage, whether access is ocean-access or restricted by a fixed bridge, and dockage capacity measured against the buyer's vessel. Two homes on the same canal can serve completely different buyers depending on clearance and dockage. A listing that omits those specifics gets filtered out by the buyers it should be attracting.
-
-[Seller strategy for Fort Lauderdale](/sell-fort-lauderdale) · [Fort Lauderdale selling guide](/journal/selling-fort-lauderdale-waterfront-2026)
-
-## Plantation: Uneven updates and system age
-
-Plantation's housing stock has aged unevenly, and buyers price that unevenness precisely.
-
-The setting is established neighborhoods with mature lots and a housing stock that has been updated unevenly. The most active buyers are Broward family and move-up buyers.
-
-**What gets verified first**
-
-- Permit history for additions, enclosures, and system replacements
-- Roof and HVAC age measured against what insurers now expect
-- Any open or unrecorded municipal items
-
-**Where transactions lose ground.** The recurring problem is roof or system age turning into an insurability problem late in the contract.
-
-**What moves price.** Value follows the specific neighborhood rather than the city average, lot size and mature landscaping, and how much of the home has genuinely been updated versus refreshed. Buyers weigh an updated home against one they would have to renovate themselves. The distance between those two positions is where most of the negotiation happens.
-
-[Seller strategy for Plantation](/sell-plantation) · [Plantation selling guide](/journal/selling-plantation-home-2026)
-
-## Pompano Beach: Which audience the listing is written for
-
-Pompano Beach asks a seller to choose an audience before choosing a price.
-
-The setting is a mixed coastal market where condominium and single-family inventory compete for overlapping buyers. The most active buyers are coastal, investor, and second-home buyers.
-
-**What gets verified first**
-
-- Association financial and structural status for condominium units
-- Roof, opening protection, and coastal exposure for single-family homes
-- Any leasing restriction that changes what an investor can do
-
-**Where transactions lose ground.** The recurring problem is pricing to an investor buyer while presenting to a lifestyle buyer, and convincing neither.
-
-**What moves price.** Value follows distance and actual access to the water, building or home condition relative to the rest of the block, and whether the property can be rented, and on what terms. Investor buyers and lifestyle buyers value the same property on different arithmetic. The listing has to be explicit about which case it is making.
-
-[Seller strategy for Pompano Beach](/sell-pompano-beach) · [Pompano Beach selling guide](/journal/selling-pompano-beach-home-2026)
-
-## Kendall: The neighborhood, not the wider area
-
-Kendall is not one market. The difference between neighborhoods a few streets apart is real, and buyers know it.
-
-The setting is a large suburban market where neighborhoods a few blocks apart trade on different terms. The most active buyers are Miami family, multigenerational, and local move-up buyers.
-
-**What gets verified first**
-
-- Permit history for additions, enclosed spaces, and in-law conversions
-- Association rules where the home sits inside one
-- Roof, HVAC, and plumbing age
-
-**Where transactions lose ground.** The recurring problem is unpermitted enclosed space counted as living area in the listing and removed by the appraiser.
-
-**What moves price.** Value follows the specific neighborhood rather than the wider area, lot size and genuinely usable outdoor space, and whether additions were permitted and count as living area. Multigenerational buyers place real value on space that other buyers discount. How the floor plan is described changes which of them shows up.
-
-[Seller strategy for Kendall](/sell-kendall) · [Kendall selling guide](/journal/selling-kendall-home-2026)
-
-## Sunny Isles Beach: Exposure, line, and the document package
-
-In an oceanfront tower, the line and the exposure do most of the pricing work before anyone considers the interior.
-
-The setting is oceanfront towers where the building, the line, and the exposure carry most of the value. The most active buyers are international, luxury, and second-home buyers.
-
-**What gets verified first**
-
-- Association reserves, assessment history, and structural inspection status
-- The building's leasing policy
-- How oceanfront exposure affects maintenance and insurance on the unit
-
-**Where transactions lose ground.** The recurring problem is a cross-border buyer stalling on documents that were never assembled in advance.
-
-**What moves price.** Value follows direct versus partial ocean exposure, line and floor within the tower, and finish level and whether furnishings convey. Cross-border buyers frequently evaluate the building before they evaluate the unit, which makes a complete and readable document package part of the pricing strategy rather than paperwork.
-
-[Sunny Isles Beach selling guide](/journal/selling-sunny-isles-beach-condo-2026)
-
-## Boca Raton: Community, club obligation, and condition
-
-Boca Raton contains several distinct markets that share a postal address and very little else.
-
-The setting is a market split between association-governed communities, club communities, and open neighborhoods. The most active buyers are executive, downsizing, and Northeast relocation buyers.
-
-**What gets verified first**
-
-- Community association documents and any mandatory club obligation attached to the property
-- Roof and impact-opening condition
-- Permit records for renovations and additions
-
-**Where transactions lose ground.** The recurring problem is a club or membership obligation surfacing after the buyer has already formed a price expectation.
-
-**What moves price.** Value follows the community, and any membership obligation that transfers with it, lot position and frontage, and renovation level measured against the community standard. A mandatory club obligation changes the buyer pool outright. A listing that leaves it ambiguous attracts the wrong showings and invites renegotiation late.
-
-[Boca Raton selling guide](/journal/selling-boca-raton-home-2026)
-
-## What This Means Before Listing
-
-The pattern across all eleven markets is the same. The questions a buyer will ask are known in advance, and the documents that answer them can be assembled before the property is public. A seller who does that work first negotiates from a prepared position. A seller who does not negotiates after the inspection, on the buyer's findings.
-
-The distribution side follows the preparation. A listing enters the MLS ecosystem that South Florida agents work from daily, and cooperating agents bring the relocation, international, and local buyers described above. Exposure does not guarantee a price or a timeline. It determines how many qualified agents and buyers evaluate the property.
-
-## Related Guides by Decision
-
-- Net proceeds: [What it costs to sell a home in South Florida](/journal/seller-closing-costs-south-florida-2026)
-- Staying after closing: [Post-occupancy agreements](/journal/post-occupancy-agreement-south-florida-2026)
-- Selling to move smaller: [The downsizing playbook for homestead owners](/journal/downsizing-lower-housing-costs-south-florida-homestead-playbook-2026)
-- Owners living abroad: [How international owners list South Florida property in the MLS](/journal/international-owners-south-florida-mls-2026)
-- Preparation: [The pre-listing checklist](/journal/pre-listing-checklist-south-florida-2026)
-
-## First Step
-
-Request a private seller strategy review. Carlos Uzcategui and the team review the property against its market's diligence list, set a pricing range from current MLS comparables, and outline the launch plan. There is no listing commitment.
-
-[Request a home value review](/home-value) · [Explore South Florida seller representation](/sell)
-
-## FAQ
-
-### My city is not listed. Does the same approach apply?
-
-Yes. The method is the same in every South Florida market: identify the likely buyer, assemble the documents that buyer will ask for, and price against the specific neighborhood or building. The strategy review covers markets beyond the eleven described here.
-
-### Should I fix every item on my market's diligence list before listing?
-
-Not necessarily. Some items are better repaired, some are better documented and disclosed, and some are more sensibly priced in. That decision depends on the property and the likely buyer, and it is part of the strategy review.
-
-### Should legal, tax, or association questions be handled separately?
-
-Yes. Legal, tax, financing, insurance, association, and homestead questions belong with the appropriate licensed professionals before any binding decision is made.
+Book a [Private Seller Strategy Review](/home-value) or visit [South Florida seller representation](/sell) to benchmark submarket comps, permit history, Form SPDR-5/RCD-9 readiness, and estimated net proceeds with zero obligation. Message Carlos on WhatsApp at **+1 954-865-6622** or email **contact@carlosre.com**.
 
 ## Source and Compliance Notes
 
-Source basis: Carlos Uzcategui's South Florida practice and United Realty Group affiliation. Market characteristics described here are qualitative observations. No live MLS statistics, rates, tax calculations, or property-specific valuations are used.
+Sources: MIAMI REALTORS® + RWorld Nov 2026 County Reports (Dec 15, 2026); Q3 2026 City Metrics (Oct 16, 2026); Freddie Mac PMMS (Dec 17, 2026: 7.15% / 6.55%); FHFA HPI (`ATNHPIUS33124Q`, `ATNHPIUS12086A`, `ATNHPIUS12099A`, `ATNHPIUS12011A`); FHFA 2027 Limit ($855,400); Florida Realtors Forms SPDR-5 & RCD-9 (Rev. 12/26); Fla. Stat. §§ 553.899, 627.351(6), 689.261, 718.503; Amendment 3.
 
-Information is for general informational purposes only and does not constitute legal, tax, financial, insurance, or investment advice.
+Information is for general informational purposes only and is not legal, tax, insurance, or appraisal advice. Consult a Florida real estate attorney, CPA, or licensed loan officer for property-specific guidance.
+
+Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

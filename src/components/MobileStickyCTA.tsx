@@ -1,7 +1,7 @@
 import { MessageSquare } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { CONTACT, isSpainMarketRoute, isSpanishLangRoute } from "../constants";
+import { CONTACT, isSpainMarketRoute, isSpanishLangRoute, spainMarketWhatsapp } from "../constants";
 import { trackContact, trackMicroConversion } from "../lib/analytics";
 import { getConsent } from "../lib/consent";
 import { shouldRenderMobileSticky } from "./mobileStickyModel";
@@ -11,20 +11,28 @@ import { shouldRenderMobileSticky } from "./mobileStickyModel";
 // covers it, whatever the viewport height.
 const STICKY_CTA_RESERVED_PX = 96;
 
-export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
+type Props = {
+  lang?: "en" | "es";
+  /** For pages whose subject is not selling in Florida, such as Global Desk and buyer articles. */
+  action?: { label: string; href: string };
+};
+
+export function MobileStickyCTA({ lang, action }: Props = {}) {
   const { pathname } = useLocation();
   const normalizedPathname = pathname.replace(/\/+$/, "") || "/";
   const globalDeskRoute = normalizedPathname === "/global-desk" || normalizedPathname === "/es/spain-desk";
   const spanishLabels = lang ? lang === "es" : isSpanishLangRoute(pathname);
-  const spainLine = globalDeskRoute ? spanishLabels : isSpainMarketRoute(pathname);
+  // Agents and Global Desk answer on the U.S. line in both languages.
+  const agentRoute = normalizedPathname === "/agents" || normalizedPathname === "/es/agentes";
+  const spainMarket = !globalDeskRoute && !agentRoute && isSpainMarketRoute(pathname);
   const buyerRoute = normalizedPathname === "/buy" || normalizedPathname === "/es/comprar";
   // The GILMAR desk converts agents and Spain-portfolio buyers, not sellers:
   // the action must open its own registration desk, never the Miami /sell form.
   const gilmarRoute = normalizedPathname === "/gilmar-spain";
-  const defaultActionHref = gilmarRoute ? "#register-desk" : globalDeskRoute ? "#listing-request" : buyerRoute
+  const defaultActionHref = gilmarRoute ? "#register-desk" : globalDeskRoute ? "#listing-request" : agentRoute ? "#south-florida-referral" : buyerRoute
     ? normalizedPathname === "/buy"
       ? "#buyer-mandate"
-      : "/contact"
+      : "/es/contacto"
     : spanishLabels
       ? "/es/vender#contact"
       : "/sell#contact";
@@ -40,11 +48,11 @@ export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
   useEffect(() => {
     const el = buyerRoute
       ? document.getElementById("buyer-mandate") ?? document.getElementById("contact")
-      : document.getElementById("register-desk") ??
+      : agentRoute ? document.getElementById("agent-intake") : document.getElementById("register-desk") ??
         document.getElementById("list-here") ??
         document.getElementById("listing-request") ??
         document.getElementById("contact");
-    setActionHref(el ? `#${el.id}` : defaultActionHref);
+    setActionHref(el && !agentRoute ? `#${el.id}` : defaultActionHref);
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => setHidden(entry.isIntersecting),
@@ -52,7 +60,7 @@ export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [buyerRoute, defaultActionHref]);
+  }, [agentRoute, buyerRoute, defaultActionHref]);
 
   // Elements marked data-sticky-cta-guard (e.g. the review spotlight card)
   // must never sit under the pill. The observer root is shrunk to the bottom
@@ -118,16 +126,16 @@ export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
 
   if (!shouldRenderMobileSticky({ formVisible: hidden, consentPending, guardVisible })) return null;
 
-  // Spain-market routes answer on +34; Spanish-language Miami pages stay on the
-  // US line (+1) with a Spanish prefill.
-  const whatsappHref = spainLine ? CONTACT.whatsappSpain : spanishLabels ? CONTACT.whatsappUSEs : CONTACT.whatsappUS;
-  const actionLabel = gilmarRoute ? (spanishLabels ? "Registrarse" : "Register") : globalDeskRoute ? (spanishLabels ? "Consultar" : "Discuss property") : buyerRoute
+  // One US line (+1) for every page except the GILMAR Spain desk. Spanish pages
+  // get a Spanish prefill, and Spain pages a message about Spain.
+  const whatsappHref = agentRoute || globalDeskRoute ? (spanishLabels ? CONTACT.whatsappBrokerUSEs : CONTACT.whatsappBroker) : spainMarket ? spainMarketWhatsapp(pathname) : spanishLabels ? CONTACT.whatsappUSEs : CONTACT.whatsappUS;
+  const actionLabel = gilmarRoute ? (spanishLabels ? "Registrarse" : "Register") : globalDeskRoute ? (spanishLabels ? "Consultar" : "Discuss property") : agentRoute ? (spanishLabels ? "Referir cliente" : "Refer a client") : buyerRoute
     ? spanishLabels
       ? "Iniciar búsqueda"
       : "Start My Search"
     : spanishLabels
       ? "Vender mi casa"
-      : spainLine
+      : spainMarket
         ? "List My Property"
         : "Sell My Home";
 
@@ -141,7 +149,7 @@ export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
           onClick={() => {
             trackContact("whatsapp", "mobile_sticky");
             trackMicroConversion("hp_cta_click", {
-              type: spainLine ? "whatsapp_es" : "whatsapp_us",
+              type: gilmarRoute ? "whatsapp_es" : "whatsapp_us",
               location: "mobile_sticky",
             });
           }}
@@ -151,7 +159,7 @@ export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
           WhatsApp
         </a>
         <a
-          href={actionHref}
+          href={action?.href ?? actionHref}
           onClick={() => {
             trackMicroConversion("hp_cta_click", {
               type: "mobile_sticky_action",
@@ -160,7 +168,7 @@ export function MobileStickyCTA({ lang }: { lang?: "en" | "es" } = {}) {
           }}
           className="flex items-center gap-2 whitespace-nowrap rounded-full bg-gold px-4 py-3 font-sans text-xs font-bold uppercase tracking-[0.05em] text-navy transition-all duration-100 hover:bg-gold-soft active:scale-95"
         >
-          {actionLabel}
+          {action?.label ?? actionLabel}
         </a>
       </div>
     </div>

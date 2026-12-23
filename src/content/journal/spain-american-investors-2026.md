@@ -121,7 +121,7 @@ I hold a Florida real estate license, active since 2001, and operate the [Global
 
 **Acquisition coordination.** Buyer-side representation in Spain is handled by licensed professional agencies within my affiliated network in Madrid and on the Costa del Sol — local search, showings, negotiation, and coordination with a Spanish tax lawyer and *abogado* on your instructions. You get a local principal who is accountable in Spain and a U.S.-side counterpart who understands what you are underwriting against.
 
-**Capital sequencing.** Most American buyers fund a Spanish acquisition from a U.S. asset. If that asset is South Florida real estate, I handle the disposition directly — including placement on the Miami MLS, where the listing sits inside the daily working ecosystem of more than 90,000 South Florida REALTORS® who can surface and share it with their own buyer clients, alongside syndication across 200+ global portals publishing in 19 languages. That reach is a precondition for a competitive offer, not a guarantee of price or timing.
+**Capital sequencing.** Most American buyers fund a Spanish acquisition from a U.S. asset. If that asset is South Florida real estate, I handle the disposition directly — including placement on the Miami MLS, where the listing sits inside the daily working ecosystem of an association whose 93,000 members can surface and share it with their own buyer clients, alongside syndication across 200+ global portals publishing in 19 languages. That reach is a precondition for a competitive offer, not a guarantee of price or timing.
 
 **The reverse flow.** The same corridor operates in both directions. Spanish owners can place property into the Miami MLS with Carlos Uzcategui as the Florida licensed real estate sales associate of record through United Realty Group, obtaining U.S. institutional exposure while retaining local Spanish buyer access through the same affiliated agencies. The mechanics of that route are set out in the [Spain MLS listing structure](/spain-mls-listing) and in [How International Owners List South Florida Property in the MLS](/journal/international-owners-south-florida-mls-2026).
 
@@ -137,7 +137,6 @@ If a South Florida sale is funding the purchase, send that property address as w
 
 - Email: contact@carlosre.com
 - WhatsApp USA: +1 954-865-6622
-- WhatsApp Spain: +34 646 85 30 78
 - South Florida office: 15951 SW 41 Street, Suite 700, Weston, Florida 33331
 
 ---

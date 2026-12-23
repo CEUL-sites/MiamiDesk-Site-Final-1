@@ -54,7 +54,7 @@ Monthly MLS medians reflect the closed sales mix, whereas constant-quality FHFA 
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across Miami-Dade, Broward, and Palm Beach. A Certified Luxury Home Marketing Specialist (CLHMS) and Certified Seller Representative, Carlos works bilingually in English and Spanish with international owners and cooperating agencies. Carlos does not practice outside Florida; via the [Miami Global Desk](/global-desk) and [Spain distribution platform](/spain-mls-listing), originating Spanish agencies retain local client representation and closings.
+Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across Miami-Dade, Broward, and Palm Beach. A Certified Luxury Home Marketing Specialist (CLHMS) and Seller Representative Specialist (SRS), Carlos works bilingually in English and Spanish with international owners and cooperating agencies. Carlos does not practice outside Florida; via the [Miami Global Desk](/global-desk) and [Spain distribution platform](/spain-mls-listing), originating Spanish agencies retain local client representation and closings.
 
 ### 2. The Structural Distribution Advantage
 
@@ -74,7 +74,7 @@ See our [Miami Listing Desk overview](/journal/miami-listing-desk-spanish-prime-
 - **Sellers & International Agencies:** Request a [Private Seller Strategy Review](/home-value), explore [South Florida seller representation](/sell), or submit an international mandate inquiry through the [Miami Global Desk](/global-desk).
 - **Buyers:** Review [South Florida buyer representation](/buy) or search [active MLS listings](/listings).
 
-Message Carlos on [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20read%20your%20HomesProfessional%20Journal%20South%20Florida%20and%20Spain%202027%20cross-border%20guide%20and%20would%20like%20to%20request%20a%20Private%20Seller%20Strategy%20Review.), Spain WhatsApp [+34 646 85 30 78](https://wa.me/34646853078), or email [contact@carlosre.com](mailto:contact@carlosre.com).
+Message Carlos on [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20read%20your%20HomesProfessional%20Journal%20South%20Florida%20and%20Spain%202027%20cross-border%20guide%20and%20would%20like%20to%20request%20a%20Private%20Seller%20Strategy%20Review.) or email [contact@carlosre.com](mailto:contact@carlosre.com).
 
 ## Source and Compliance Notes
 

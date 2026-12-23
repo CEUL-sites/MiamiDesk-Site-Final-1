@@ -1,5 +1,4 @@
 import { ArrowRight, BookOpenCheck, FileSignature, Megaphone } from "lucide-react";
-import { useState } from "react";
 import { pushEvent } from "../lib/analytics";
 
 // The three ways an owner or agency works with the Miami Global Desk.
@@ -10,7 +9,6 @@ type Lang = "en" | "es";
 export const COOPERATION_REGISTER_PATH = { en: "/global-desk/cooperation-register", es: "/es/registro-cooperacion" } as const;
 
 export function CooperationRoutes({lang,registerHref,compact = false}: {lang:Lang; registerHref?:string; compact?:boolean}) {
-  const [selected, setSelected] = useState(1);
   const t = (en:string,es:string) => lang === "es" ? es : en;
   const offers = [
     {
@@ -34,33 +32,18 @@ export function CooperationRoutes({lang,registerHref,compact = false}: {lang:Lan
   ];
   const order = [1,0,2];
   if (compact) {
-    const offer = offers[selected];
-    const tags = [t("Private", "Privado"), t("Non-exclusive", "No exclusiva"), t("Separate mandate", "Encargo aparte")];
-    const shortTitles = [t("Free private review", "Revisión privada gratis"), t("90-day campaign", "Campaña de 90 días"), t("Exclusive", "Exclusiva")];
-    return <section id="routes" lang={lang} data-sticky-cta-guard className="global-desk-choice scroll-mt-24 bg-ivory px-5 py-12 md:px-8 md:py-16" aria-labelledby="global-desk-choice-heading">
-      <div className="mx-auto max-w-6xl">
-        <div className="global-desk-choice-head">
-          <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-gold-ink">{t("Three ways to work together", "Tres formas de colaborar")}</p>
-            <h2 id="global-desk-choice-heading" className="mt-3 font-serif text-4xl leading-tight text-navy-deep md:text-5xl">{t("Choose your level of support.", "Elija el alcance que necesita.")}</h2>
-          </div>
-          <p>{t("Request a campaign review directly or start with a free private review.", "Solicite la revisión de campaña directamente o empiece con la revisión privada gratuita.")}</p>
-        </div>
-        <div className="global-desk-choice-buttons" role="group" aria-label={t("Compare the three options", "Compare las tres opciones")}>
-          {order.map(i => { const {Icon} = offers[i]; return <button key={i} type="button" aria-pressed={selected === i} aria-controls="global-desk-choice-detail" onClick={() => {setSelected(i); pushEvent("global_desk_option",{option:["private","campaign","exclusive"][i],language:lang});}}>
-            <span className="global-desk-choice-tag"><Icon size={16} aria-hidden="true"/>{tags[i]}</span>
-            <span className="global-desk-choice-title">{shortTitles[i]}</span>
-          </button>})}
-        </div>
-        <div id="global-desk-choice-detail" className="global-desk-choice-detail">
-          <div aria-live="polite">
-            <h3 className="font-serif text-2xl text-navy-deep">{offer.title}</h3>
-            <p className="mt-2 leading-relaxed">{offer.body}</p>
-          </div>
-          <a href={offer.href}>{offer.label}<ArrowRight size={17} aria-hidden="true"/></a>
-        </div>
-        <p className="mt-4 text-sm">{t("No placement, inquiry or sale is guaranteed.","No se garantizan la publicación, las consultas ni la venta.")}</p>
-      </div>
+    const tags = [t("One property or more", "Un inmueble o más"), t("Three properties or more", "Tres inmuebles o más"), t("Separate mandate", "Encargo aparte")];
+    return <section id="routes" lang={lang} data-sticky-cta-guard className="sv-paths" aria-labelledby="global-desk-choice-heading">
+      <h2 id="global-desk-choice-heading" className="sv-title">{t("Three ways to work together", "Tres formas de colaborar")}</h2>
+      <ul>
+        {order.map(i => <li key={offers[i].title}>
+          <p className="sv-path-tag">{tags[i]}</p>
+          <h3>{offers[i].title}</h3>
+          <p>{offers[i].body}</p>
+          <a className="sv-link" href={offers[i].href} onClick={() => pushEvent("global_desk_option",{option:["private","campaign","exclusive"][i],language:lang})}>{offers[i].label}</a>
+        </li>)}
+      </ul>
+      <p className="sv-source">{t("No placement, inquiry or sale is guaranteed.","No se garantizan la publicación, las consultas ni la venta.")}</p>
     </section>;
   }
   return <section id="routes" lang={lang} data-sticky-cta-guard className="scroll-mt-28 bg-ivory px-6 py-12 text-navy-deep">

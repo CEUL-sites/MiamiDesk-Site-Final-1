@@ -67,7 +67,7 @@ Review county benchmarks on our [dated South Florida market data](/market-data) 
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across [Weston](/sell-weston), [Coral Gables](/sell-coral-gables), [Doral](/sell-doral), [Miami](/sell-miami), [Fort Lauderdale](/sell-fort-lauderdale), [Plantation](/sell-plantation), and [Palm Beach County](/journal/palm-beach-county-real-estate-market-2026-2027-guide) corridors. As a Certified Luxury Home Marketing Specialist (CLHMS) and Certified Seller Representative, Carlos advises domestic owners and international principals bilingually in English and Spanish.
+Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across [Weston](/sell-weston), [Coral Gables](/sell-coral-gables), [Doral](/sell-doral), [Miami](/sell-miami), [Fort Lauderdale](/sell-fort-lauderdale), [Plantation](/sell-plantation), and [Palm Beach County](/journal/palm-beach-county-real-estate-market-2026-2027-guide) corridors. As a Certified Luxury Home Marketing Specialist (CLHMS) and Seller Representative Specialist (SRS), Carlos advises domestic owners and international principals bilingually in English and Spanish.
 
 ### 2. The Structural Distribution Advantage
 
@@ -87,7 +87,7 @@ Distribution does not guarantee a sale price, buyer inquiry, or closing timeline
 - **Sellers:** Request a [Private Seller Strategy Review](/home-value) or review [South Florida seller representation](/sell) to align pricing, insurability documentation, and winter launch timing.
 - **Buyers:** Start a [South Florida buyer consultation](/buy) or browse [live MLS inventory](/listings) with full escrow visibility.
 
-Message Carlos on [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20read%20your%20HomesProfessional%20Journal%202027%20Citizens%20flood%20insurance%20guide%20and%20would%20like%20to%20request%20a%20Private%20Seller%20Strategy%20Review.), Spain WhatsApp [+34 646 85 30 78](https://wa.me/34646853078), or email [contact@carlosre.com](mailto:contact@carlosre.com).
+Message Carlos on [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20read%20your%20HomesProfessional%20Journal%202027%20Citizens%20flood%20insurance%20guide%20and%20would%20like%20to%20request%20a%20Private%20Seller%20Strategy%20Review.) or email [contact@carlosre.com](mailto:contact@carlosre.com).
 
 ## Source and Compliance Notes
 

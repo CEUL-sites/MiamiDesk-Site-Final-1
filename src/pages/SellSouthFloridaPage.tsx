@@ -1,12 +1,9 @@
-import { Explore, PageGuide } from "../components/PageGuide";
-import { RanchDeskBadge } from "../components/RanchDeskBadge";
+import { Explore } from "../components/PageGuide";
 import { LEAD_MAGNETS } from "../constants";
 import { trackFunnelEvent } from "../lib/analytics";
-import { HouseBotHero } from "../components/housebot/HouseBotHero";
 import { SellerVideoExplainers } from "../components/SellerVideoExplainers";
 import { Helmet } from "react-helmet-async";
 import { JsonLd } from "../components/SEO/JsonLd";
-import { BadgeCheck, Download } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
@@ -15,14 +12,24 @@ import { ExitIntentModal } from "../components/ExitIntentModal";
 import { SellersReachHero } from "../components/SellersReachHero";
 import { SellerSellingSystem } from "../components/SellerSellingSystem";
 import { SellerNetCalculator } from "../components/SellerNetCalculator";
-import { UrgCorporateShowcase } from "../components/UrgCorporateShowcase";
+import { HomeWhyAgents } from "../components/HomeBelowTicker";
+import { NextSteps } from "../components/NextSteps";
 import { Testimonials } from "../components/Testimonials";
 import { FAQ } from "../components/FAQ";
 import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
 import { SellerResearchLibrary } from "../components/SellerResearchLibrary";
+import { useHashScroll } from "../lib/useHashScroll";
+import { CarlosBand } from "../components/CarlosBand";
 
+const NEXT_STEPS = [
+  { title: "See your options", body: "Enter the address to look at nearby closed sales and ways to reach buyers." },
+  { title: "Talk it through", body: "Carlos contacts you to discuss price, likely costs and when you need to move." },
+  { title: "Decide with the numbers", body: "You get a price range, a cost estimate and a selling plan. There is no commitment to list." },
+];
 
 export default function SellSouthFloridaPage() {
+  useHashScroll();
+
   return (
     <>
       <Helmet>
@@ -115,71 +122,46 @@ export default function SellSouthFloridaPage() {
         }}
       />
 
-      <main id="main-content" className="seller-page min-h-screen bg-white-soft grain-overlay pb-28 lg:pb-0">
+      <main id="main-content" className="min-h-screen pb-28 lg:pb-0">
         <Navbar />
+        <div className="sv">
+          <SellersReachHero />
 
-        {/* Section 1: Executive Seller Hero */}
-        <SellersReachHero />
-
-        {/* Confidential Seller Strategy Intake Form */}
-        <section className="scroll-mt-28 bg-navy-deep py-8 md:py-12 text-white" id="contact" aria-labelledby="seller-intake-heading">
-          <div className="mx-auto max-w-3xl px-5">
-            <div className="mb-5 text-center md:mb-7">
-              <h2 id="seller-intake-heading" className="mt-2 font-serif text-3xl text-white sm:text-4xl">
-                What would make a sale work for you?
-              </h2>
-              <p className="mx-auto mt-3 max-w-xl font-sans text-sm leading-relaxed text-white/70 md:text-base">
-                Share the address and your ideal move date. Carlos will follow up to discuss pricing, estimated proceeds and when you need to move.
-              </p>
+          <section className="sv-ask scroll-mt-20" id="contact" aria-labelledby="seller-intake-heading">
+            <div className="sv-cols sv-cols--form">
+              <div>
+                <div>
+                  <h2 id="seller-intake-heading" className="sv-title">What would make a sale work for you?</h2>
+                  <p className="sv-lead">Start with the address. You can look at nearby sales and your selling options before you share any contact details.</p>
+                </div>
+                <div><NextSteps steps={NEXT_STEPS} label="What happens next" /></div>
+              </div>
+              <SellerIntakeForm sourcePage="sell-south-florida" />
             </div>
+          </section>
 
-            <SellerIntakeForm sourcePage="sell-south-florida" />
+          <div id="selling-system"><SellerSellingSystem /></div>
+          <HomeWhyAgents />
+          <SellerVideoExplainers />
+          <SellerNetCalculator sourcePage="sell-south-florida" />
+          <Testimonials />
+          <FAQ />
 
-            <div className="mt-6 flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              <BadgeCheck size={14} className="text-gold" />
-              Confidential · Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity
-            </div>
-          </div>
-        </section>
-
-        <PageGuide page="sellers" />
-        <SellerVideoExplainers />
-
-        <div className="border-b border-bone bg-ivory px-5 py-5 text-navy">
-          <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4">
-            <a href={LEAD_MAGNETS.sellerNetSheet.url} download className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4"
-              onClick={() => trackFunnelEvent("net_sheet_download", { source: "sellers_hero" })}>
-              <Download size={16} aria-hidden="true" /> Download the Seller's Net Sheet 2026
-            </a>
-            <RanchDeskBadge tone="light" />
-            <HouseBotHero variant="sellers" tone="light" />
-          </div>
+          <section className="sv-more" aria-label="More for sellers">
+            <ul>
+              <li>
+                <a className="sv-link" href={LEAD_MAGNETS.sellerNetSheet.url} download onClick={() => trackFunnelEvent("net_sheet_download", { source: "sellers_page" })}>Download the 2026 net sheet (PDF)</a>
+              </li>
+              <li><a className="sv-link" href="/market-report">Sold and pending homes report</a></li>
+              <li><a className="sv-link" href="/ranch-and-farmland-sales">Selling a ranch or farmland</a></li>
+              <li><a className="sv-link" href="/listings">Homes for your next move</a></li>
+            </ul>
+          </section>
+          <Explore title="Seller guides and checklists">
+            <SellerResearchLibrary />
+          </Explore>
+          <CarlosBand source="sellers_close" />
         </div>
-
-        {/* Section 2 & 3: Listing method & Cooperating Market Comparator */}
-        <Explore title="Photography, pricing and buyer outreach">
-        <div id="selling-system"><SellerSellingSystem /></div>
-        </Explore>
-
-
-        {/* Section 4: Interactive Net Proceeds Calculator */}
-        <SellerNetCalculator sourcePage="sell-south-florida" />
-
-        {/* United Realty Group Corporate HQ, 19 Florida Office Locations & Affiliated Title / Mortgage Partners */}
-        <Explore title="Meet the United Realty Group team">
-        <UrgCorporateShowcase variant="sellers" />
-        </Explore>
-
-        {/* Section 5: Proven Client Track Record (Diego Tolotto post-occupancy & verified reviews) */}
-        <Testimonials />
-
-        {/* Section 6: Seller FAQ, Research Library & Confidential Intake */}
-        <FAQ />
-
-        {/* Seller Research Library — compact topic tiles that open a briefing sheet */}
-        <Explore title="Seller guides and checklists">
-        <SellerResearchLibrary />
-        </Explore>
 
         <Footer />
         <MobileStickyCTA />

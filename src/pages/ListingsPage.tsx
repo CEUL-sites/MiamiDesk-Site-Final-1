@@ -1,20 +1,18 @@
 import { Helmet } from "react-helmet-async";
-import { BadgeCheck } from "lucide-react";
 import { JsonLd } from "../components/SEO/JsonLd";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
-import { MLSTicker } from "../components/MLSTicker";
 import { NeoListingsEmbed } from "../components/NeoListingsEmbed";
-import { PropertyMarketFeed } from "../components/PropertyMarketFeed";
-import { ListingsBrowser } from "../components/listings/ListingsBrowser";
+import { ClosedSalesTicker } from "../components/ClosedSalesTicker";
+import { PropertySearch } from "../components/listings/PropertySearch";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { CONTACT } from "../constants";
 
 const LISTINGS_FAQS = [
   {
     q: "How often is the South Florida MLS search updated?",
-    a: "Active and pending listings are queried directly from the Miami and South Florida REALTORS® MLS via our Bridge Interactive data connection, reflecting real-time inventory across Miami-Dade, Broward, and Palm Beach counties.",
+    a: "Active and pending listings come from the Miami and South Florida REALTORS® MLS through its IDX data feed. Results refresh about every 30 minutes and cover Miami-Dade, Broward, and Palm Beach counties.",
   },
   {
     q: "Can Carlos arrange private showings for any listing shown here?",
@@ -36,6 +34,9 @@ export default function ListingsPage() {
           content="Browse pre-construction developments and active MLS listings across Miami-Dade, Broward & Palm Beach. Carlos Uzcategui, FL SL705771, United Realty Group."
         />
         <link rel="canonical" href="https://homesprofessional.com/listings" />
+        <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/listings" />
+        <link rel="alternate" hrefLang="en" href="https://homesprofessional.com/listings" />
+        <link rel="alternate" hrefLang="es" href="https://homesprofessional.com/es/propiedades" />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta property="og:title" content="South Florida Listings — New Developments + Active MLS" />
         <meta property="og:url" content="https://homesprofessional.com/listings" />
@@ -86,45 +87,11 @@ export default function ListingsPage() {
       <main id="main-content" className="min-h-screen bg-navy-deep grain-overlay pb-28 lg:pb-0">
         <Navbar />
 
-        {/* ── Page header ───────────────────────────────────────── */}
-        <section className="bg-navy-deep px-6 pt-28 pb-10 text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-            Property Search · United Realty Group
-          </p>
-          <h1
-            className="mx-auto mt-5 max-w-4xl font-serif leading-tight text-white"
-            style={{ fontSize: "clamp(1.9rem, 5vw, 4rem)" }}
-          >
-            Search Live South Florida MLS Listings
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl font-sans text-base leading-relaxed text-white/65">
-            Search the live Miami and South Florida REALTORS® MLS, plus new
-            pre-construction developments — Miami-Dade, Broward, and Palm Beach.
-          </p>
-          <div className="mt-8">
-            <a
-              href="#search"
-              className="inline-flex items-center gap-2 bg-gold px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-navy-deep transition-opacity hover:opacity-90"
-            >
-              Search Active Listings
-            </a>
-          </div>
-          <div className="mt-7 inline-flex items-center gap-2 border border-gold/20 bg-white/4 px-4 py-2.5 backdrop-blur-sm">
-            <BadgeCheck size={14} className="flex-shrink-0 text-gold" />
-            <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              {CONTACT.licenseDisplay} · Equal Housing Opportunity
-            </span>
-          </div>
-        </section>
+        {/* ── Searchable live MLS data (Bridge IDX proxy), list and map ── */}
+        <PropertySearch />
 
-        {/* ── Live MLS ticker strip ─────────────────────────────── */}
-        <MLSTicker />
-
-        {/* ── Searchable live MLS browser (Bridge IDX proxy) ─────── */}
-        <ListingsBrowser />
-
-        {/* ── Weston market feed (weekly-cached Bridge API data) ── */}
-        <PropertyMarketFeed />
+        {/* Month-to-date closed sales (other brokerages), live from the MLS IDX feed. */}
+        <ClosedSalesTicker period="month" />
 
         {/* ── NEO new developments iframe ──────────────────────── */}
         <section className="bg-white">

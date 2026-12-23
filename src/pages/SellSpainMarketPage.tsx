@@ -139,7 +139,7 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
         <Navbar />
 
         {/* Hero */}
-        <section className="relative overflow-hidden bg-navy-deep px-6 pt-20 pb-10 md:pt-28 md:pb-12 text-center sm:px-10">
+        <section className="relative overflow-hidden bg-navy-deep px-6 pt-32 pb-10 md:pt-36 md:pb-12 text-center sm:px-10">
           <LazyVideo
             idle
             src="/videos/madrid_piso_entrance.mp4"
@@ -165,13 +165,13 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
                 <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
               </a>
               <a
-                href={CONTACT.whatsappSpain}
+                href={CONTACT.whatsappSpainOwnerEs}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-white/20 px-8 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/40 hover:text-white"
               >
                 <MessageSquare size={14} />
-                WhatsApp España
+                WhatsApp a Carlos
               </a>
             </div>
           </div>

@@ -4,7 +4,6 @@ import { useLocation } from "react-router-dom";
 import { CONTACT, isSpanishLangRoute } from "../constants";
 import { trackContact, trackMicroConversion } from "../lib/analytics";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { UrgLogo } from "./UrgLogo";
 import {
   SEASONAL_SNOW_ENABLED,
   SEASONAL_TAG_COPY,
@@ -14,30 +13,47 @@ import {
   shouldShowSeasonalTag,
 } from "./seasonalSnowModel";
 
-type NavItem = { name: string; href: string };
+/** `menuOnly` items stay in the phone menu; on desktop the wordmark and the contact button cover them. */
+type NavItem = { name: string; href: string; menuOnly?: boolean };
 
 const NAV_ITEMS: NavItem[] = [
-  { name: "Home",        href: "/" },
+  { name: "Home",        href: "/", menuOnly: true },
   { name: "Sellers",     href: "/sell" },
   { name: "Home Value",  href: "/home-value" },
   { name: "Buyers",      href: "/buy" },
   { name: "Agents",      href: "/agents" },
   { name: "Global Desk", href: "/global-desk" },
   { name: "Journal",     href: "/journal" },
-  { name: "Contact",     href: "/contact" },
+  { name: "Contact",     href: "/contact", menuOnly: true },
 ];
 
 // Spanish chrome for /es routes. Links go to the Spanish page where one exists.
 const NAV_ITEMS_ES: NavItem[] = [
-  { name: "Inicio",      href: "/es" },
+  { name: "Inicio",      href: "/es", menuOnly: true },
   { name: "Vender",      href: "/es/vender" },
   { name: "Valoración",  href: "/es/vender#informe" },
   { name: "Comprar",     href: "/es/comprar" },
   { name: "Agentes",     href: "/es/agentes" },
-  { name: "Global Desk", href: "/global-desk?lang=es" },
+  { name: "Global Desk", href: "/es/spain-desk" },
   { name: "Journal",     href: "/journal" },
-  { name: "Contacto",    href: "/contact" },
+  { name: "Contacto",    href: "/es/contacto", menuOnly: true },
 ];
+
+/**
+ * Brokerage first and larger; Carlos and his Florida licence beneath it. Text, so it stays sharp at every size.
+ * REALTOR® stands alone after the name: no describing word next to it, and the date belongs to the licence.
+ */
+function Wordmark({ es, className = "" }: { es: boolean; className?: string }) {
+  return (
+    <span className={`flex flex-col leading-none ${className}`}>
+      <span className="whitespace-nowrap font-serif text-[1.55rem] leading-[1.1] sm:text-[1.9rem]">United Realty Group</span>
+      <span className="mt-0.5 whitespace-nowrap font-sans text-sm font-medium">Carlos Uzcategui, REALTOR®</span>
+      <span className="mt-0.5 whitespace-nowrap font-sans text-[13px] font-medium">
+        {es ? "Con licencia en Florida desde 2001" : "Licensed in Florida since 2001"}
+      </span>
+    </span>
+  );
+}
 
 export function Navbar() {
   const [isOpen, setIsOpen]     = useState(false);
@@ -66,12 +82,20 @@ export function Navbar() {
   const location = useLocation();
   const currentPath = location.pathname.replace(/\/+$/, "") || "/";
   const isGilmarSpain = currentPath === "/gilmar-spain";
-  const hasInlineLanguageSelector = currentPath === "/global-desk" || isGilmarSpain || currentPath === "/es/registro-cooperacion" || currentPath === "/global-desk/cooperation-register";
+  const hasInlineLanguageSelector = isGilmarSpain || currentPath === "/es/registro-cooperacion" || currentPath === "/global-desk/cooperation-register";
+  // These pages can change language without changing address, so the header follows <html lang>.
+  const followsPageLanguage = hasInlineLanguageSelector || currentPath === "/global-desk";
   const hideNavbarLogo = isGilmarSpain && !pastHero;
   const es = isSpanishLangRoute(currentPath) || (currentPath === "/global-desk" && docLang === "es");
   const navItems = es ? NAV_ITEMS_ES : NAV_ITEMS;
-  const sellLabel = es ? "Vender mi casa" : "Sell My Home";
-  const sellHref = currentPath === "/sell" ? "#contact" : currentPath === "/es/vender" ? "#informe" : es ? "/es#list-here" : "/#list-here";
+  const talkLabel = es ? "Hable con Carlos" : "Talk with Carlos";
+  // Seller pages go to the seller form; other English pages go to the contact page, whose form asks what the visitor needs.
+  const talkHref = currentPath === "/contact" || currentPath === "/es/contacto" ? "#listing-request"
+    : currentPath === "/sell" ? "#contact"
+    : currentPath === "/es/vender" ? "#informe"
+    : es ? "/es#list-here"
+    : currentPath === "/" || currentPath.startsWith("/sell-") ? "/#list-here"
+    : "/contact";
   const showSeasonalTag = shouldShowSeasonalTag({
     enabled: SEASONAL_SNOW_ENABLED,
     inWindow: isSeasonalWindowActive(),
@@ -93,7 +117,7 @@ export function Navbar() {
   useEffect(() => {
     if (typeof document === "undefined") return;
     setDocLang(document.documentElement.lang || "en");
-    if (!hasInlineLanguageSelector || typeof MutationObserver === "undefined") return;
+    if (!followsPageLanguage || typeof MutationObserver === "undefined") return;
     const observer = new MutationObserver(() => {
       setDocLang(document.documentElement.lang || "en");
     });
@@ -102,7 +126,7 @@ export function Navbar() {
       attributeFilter: ["lang"],
     });
     return () => observer.disconnect();
-  }, [currentPath, hasInlineLanguageSelector]);
+  }, [currentPath, followsPageLanguage]);
 
   useEffect(() => {
     drawer.current?.close();
@@ -129,7 +153,8 @@ export function Navbar() {
   }, [isOpen]);
 
   const onLight  = scrolled;
-  const navText  = onLight ? "text-navy/75 hover:text-gold" : "text-white/70 hover:text-white";
+  const navText  = onLight ? "text-navy hover:text-gold-ink" : "text-white hover:text-gold-soft";
+  const navActive = onLight ? "text-gold-ink" : "text-gold-soft";
 
   return (
     <>
@@ -154,10 +179,10 @@ export function Navbar() {
       <nav
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         onLight
-          ? "bg-white/97 backdrop-blur-xl border-b border-bone/60 shadow-sm py-3"
+          ? "bg-white/97 backdrop-blur-xl border-b border-bone/60 shadow-sm py-2"
           : seasonalVisible
             ? "bg-gradient-to-b from-navy-deep/70 to-transparent pt-0 pb-3.5"
-            : "bg-gradient-to-b from-navy-deep/70 to-transparent py-5"
+            : "bg-gradient-to-b from-navy-deep/70 to-transparent pt-3.5 pb-4"
       }`}
     >
       {seasonalVisible && (
@@ -178,40 +203,30 @@ export function Navbar() {
           <span aria-hidden="true" className="hidden sm:block h-px w-10 md:w-16 bg-gradient-to-l from-transparent to-gold/55" />
         </p>
       )}
-      <div className={`mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 lg:px-8 ${seasonalVisible ? "pt-2.5" : ""}`}>
+      <div className={`mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 lg:px-8 ${seasonalVisible ? "pt-1.5" : ""}`}>
 
         {/* ── Logo ──────────────────────────────────────────── */}
-        {/* No aria-label: the accessible name composes from the visible
-            content (UrgLogo's own label + the visible spans), so it always
-            matches what's on screen at every breakpoint. */}
         <a
-          href="/"
+          href={es ? "/es" : "/"}
           aria-hidden={hideNavbarLogo ? true : undefined}
           tabIndex={hideNavbarLogo ? -1 : undefined}
           className={`flex shrink-0 items-center gap-3 transition-all duration-300 ${
             onLight ? "text-navy" : "text-white"
           } ${hideNavbarLogo ? "pointer-events-none opacity-0" : "opacity-100"}`}
         >
-          <UrgLogo className="h-8 w-auto sm:h-9" inverted={!onLight} />
-          <span className="hidden flex-col leading-none border-l border-current/20 pl-3 xl:flex">
-            <span className="font-serif text-[0.88rem] leading-none tracking-wide">Carlos Uzcategui</span>
-            <span className="font-mono uppercase leading-none opacity-80 mt-1" style={{ fontSize: "0.75rem", letterSpacing: "0.08em" }}>
-              <span className="min-[1680px]:hidden">FL SL705771</span>
-              <span className="hidden min-[1680px]:inline">REALTOR® · FL SL705771 · {es ? "Desde 2001" : "Since 2001"}</span>
-            </span>
-          </span>
+          <Wordmark es={es} />
         </a>
 
         {/* ── Desktop nav ───────────────────────────────────── */}
-        <div className="hidden flex-1 items-center justify-center gap-1 xl:flex">
-          {navItems.map((item) => {
+        <div className="hidden flex-1 items-center justify-end gap-1 xl:flex 2xl:gap-3">
+          {navItems.filter((item) => !item.menuOnly).map((item) => {
             const active = currentPath === item.href;
             return (
               <a
                 key={item.name}
                 href={item.href}
-                className={`px-1.5 py-2.5 font-mono text-xs uppercase tracking-[0.06em] 2xl:px-2 2xl:tracking-[0.08em] transition-colors duration-200 whitespace-nowrap ${
-                  active ? "text-gold" : navText
+                className={`px-2 py-2.5 font-sans text-[15px] font-semibold transition-colors duration-200 whitespace-nowrap ${
+                  active ? navActive : navText
                 }`}
               >
                 {item.name}
@@ -222,7 +237,7 @@ export function Navbar() {
 
         {/* ── Desktop right actions ─────────────────────────── */}
         <div className="hidden shrink-0 items-center gap-3 lg:flex">
-          {hasInlineLanguageSelector ? null : <LanguageSwitcher onLight={onLight} />}
+          {hasInlineLanguageSelector ? null : <LanguageSwitcher onLight={onLight} spanish={es} />}
 
           <a
             href={CONTACT.phoneUSLink}
@@ -230,23 +245,23 @@ export function Navbar() {
               trackContact("phone", "navbar");
               trackMicroConversion("hp_cta_click", { type: "phone_call", location: "navbar" });
             }}
-            className={`hidden items-center gap-1.5 font-mono text-xs tracking-[0.12em] transition-colors duration-200 min-[1680px]:flex ${
-              onLight ? "text-navy/70 hover:text-gold" : "text-white/65 hover:text-white"
+            className={`hidden items-center gap-1.5 font-sans text-[15px] font-semibold transition-colors duration-200 min-[1500px]:flex ${
+              onLight ? "text-navy hover:text-gold-ink" : "text-white hover:text-gold-soft"
             }`}
           >
-            <Phone size={11} className="text-gold" />
+            <Phone size={14} aria-hidden="true" />
             {CONTACT.phoneUSDisplay}
           </a>
 
           <a
-            href={sellHref}
-            className={`inline-flex min-h-[44px] items-center whitespace-nowrap px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] transition-all duration-300 ${
+            href={talkHref}
+            className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-[3px] px-5 py-2 font-sans text-[15px] font-semibold transition-colors duration-300 ${
               onLight
-                ? "bg-navy text-white hover:bg-gold hover:text-navy"
-                : "border border-gold/60 text-white hover:bg-gold hover:text-navy"
+                ? "bg-navy text-white hover:bg-navy-light"
+                : "border border-white text-white hover:bg-white hover:text-navy"
             }`}
           >
-            {sellLabel}
+            {talkLabel}
           </a>
         </div>
 
@@ -277,11 +292,8 @@ export function Navbar() {
 
               {/* Drawer header */}
               <div className="flex items-start justify-between">
-                <a href="/" onClick={() => closeMenu()} className="flex flex-col gap-2 text-white">
-                  <UrgLogo className="h-9 w-auto" inverted />
-                  <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-                    Carlos Uzcategui, REALTOR® · FL SL705771 · {es ? "Desde 2001" : "Since 2001"}
-                  </span>
+                <a href={es ? "/es" : "/"} onClick={() => closeMenu()} className="text-white">
+                  <Wordmark es={es} />
                 </a>
                 <button
                   type="button"
@@ -302,17 +314,17 @@ export function Navbar() {
                     trackContact("phone", "navbar_mobile");
                     trackMicroConversion("hp_cta_click", { type: "phone_call", location: "navbar_mobile" });
                   }}
-                  className="flex w-full items-center justify-center gap-2 border border-white/20 px-3 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-white transition-colors hover:border-gold hover:text-gold"
+                  className="flex w-full items-center justify-center gap-2 border border-white/20 px-3 py-3.5 font-sans text-[15px] font-semibold text-white transition-colors hover:border-gold hover:text-gold"
                 >
                   <Phone size={14} className="text-gold" />
                   {CONTACT.phoneUSDisplay}
                 </a>
                 <a
-                  href={sellHref}
+                  href={talkHref}
                   onClick={() => closeMenu()}
-                  className="flex w-full items-center justify-center bg-gold px-3 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-navy font-semibold"
+                  className="flex w-full items-center justify-center bg-gold px-3 py-3.5 text-center font-sans text-[15px] font-bold text-navy"
                 >
-                  {sellLabel}
+                  {talkLabel}
                 </a>
               </div>
 
@@ -337,9 +349,9 @@ export function Navbar() {
 
               {/* Drawer footer */}
               <div className="mt-auto space-y-4 border-t border-gold/20 pt-8">
-                <LanguageSwitcher />
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-white/70 leading-loose">
-                  United Realty Group · FL SL705771 · {es ? "Igualdad de Acceso a la Vivienda" : "Equal Housing Opportunity"}
+                <LanguageSwitcher spanish={es} />
+                <p className="font-sans text-sm leading-relaxed text-white/80">
+                  United Realty Group · FL SL705771 · {es ? "Desde 2001 · Igualdad de Acceso a la Vivienda" : "Since 2001 · Equal Housing Opportunity"}
                 </p>
               </div>
             </div>

@@ -82,7 +82,7 @@ An owner abroad cannot hold open houses or meet buyers' agents in person, so the
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Seller Representative Specialist (SRS).
 
 Our team works in English and Spanish and handles sales for owners who live in Spain and Latin America. We coordinate the listing, showings, offers and the closing agent's document requests in Florida, so the owner abroad makes decisions rather than chasing paperwork. Legal and tax questions go to the owner's Florida real estate attorney and U.S. tax professional; we say which is which.
 
@@ -92,7 +92,7 @@ Book a Private Seller Strategy Review. Carlos Uzcategui and our team review your
 
 [Book a Private Seller Strategy Review](/home-value)
 
-Prefer a direct conversation? WhatsApp +34 646 85 30 78 (Spain), WhatsApp +1 954-865-6622 (United States), or email contact@carlosre.com. Owners comparing approaches can also start with our [South Florida seller strategy page](/sell).
+Prefer a direct conversation? WhatsApp +1 954-865-6622 or email contact@carlosre.com. Owners comparing approaches can also start with our [South Florida seller strategy page](/sell).
 
 ## Source and Compliance Notes
 

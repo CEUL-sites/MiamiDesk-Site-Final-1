@@ -174,8 +174,8 @@ export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }
                   {lang==="es" ? "¿Ya tiene condiciones escritas autorizadas? Abrir registro profesional" : "Already have authorized written terms? Open professional registration"}
                 </a> : <a className="mt-4 block py-3 text-gold underline" href="#register">{lang==="es"?"Volver a la revisión privada gratuita":"Return to free private review"}</a>}
               </div>}
-              <p className="mt-4 text-sm text-white/85">Carlos Uzcategui · {lang==="es" ? "Licencia en Florida desde 2001" : "Licensed in Florida since 2001"}</p>
-              <p className="mt-2 text-sm text-white/85">Florida Licensed Realtor® SL705771 · United Realty Group · Equal Housing Opportunity.</p>
+              <p className="mt-4 text-sm text-white/85">{lang==="es" ? "Licencia en Florida desde 2001" : "Licensed in Florida since 2001"}</p>
+              <p className="mt-2 text-sm text-white/85">Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.</p>
             </div>
           </div>
         </section>
@@ -225,7 +225,7 @@ export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }
             ))}
             <p className="mt-4 font-sans text-sm leading-relaxed text-ink-primary/70">
               <a href={`mailto:${CONTACT.email}`} className="text-gold-ink hover:underline">{CONTACT.email}</a>
-              {" · WhatsApp USA +1 954-865-6622 · WhatsApp Spain +34 646 85 30 78 · 15951 SW 41 St. #700, Weston, FL 33331 · 1-954-450-2000"}
+              {" · WhatsApp +1 954-865-6622 · 15951 SW 41 St. #700, Weston, FL 33331 · 1-954-450-2000"}
             </p>
             <div className="mt-6 flex items-start gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-primary/70">
               <BadgeCheck size={14} className="mt-0.5 flex-shrink-0 text-gold" />

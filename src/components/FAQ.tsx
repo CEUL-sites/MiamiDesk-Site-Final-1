@@ -1,4 +1,3 @@
-import { AuroraBackground } from "./AuroraBackground";
 import { JsonLd } from "./SEO/JsonLd";
 import { FaqAccordion } from "./FaqAccordion";
 
@@ -42,17 +41,11 @@ export const sellerFaqSchema = {
 
 export function FAQ() {
   return (
-    <section id="faq" className="relative overflow-hidden border-t border-gold/20 bg-navy py-8 md:py-20 text-white">
+    <section id="faq" className="sv-faq" aria-labelledby="seller-faq-title">
       <JsonLd id="site-faq" data={sellerFaqSchema} />
-      <AuroraBackground variant="subtle" />
-      <div className="relative z-10 mx-auto max-w-4xl px-6">
-        <div className="mb-6 text-center md:mb-12">
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Common Questions</p>
-          <h2 className="mt-3 font-serif text-2xl leading-tight text-white md:mt-4 md:text-4xl lg:text-5xl">
-            Selling a home in South Florida: your questions.
-          </h2>
-        </div>
-        <FaqAccordion faqs={SELLER_FAQS} tone="dark" />
+      <div className="sv-cols">
+        <h2 id="seller-faq-title" className="sv-title">Questions sellers ask</h2>
+        <FaqAccordion faqs={SELLER_FAQS} tone="light" />
       </div>
     </section>
   );
