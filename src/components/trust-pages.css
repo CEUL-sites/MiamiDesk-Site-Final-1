@@ -88,8 +88,11 @@
   /* The city stays in place while the figures scroll. Its type moves under the name, so prices show without scrolling. */
   .mk :is(th, td):nth-child(2) { display: none; }
   .mk-row-type { display: block; color: #46536b; font-size: 14px; font-weight: 500; }
-  .mk :is(th, td):first-child { position: sticky; left: 0; width: 142px; min-width: 142px; background: var(--color-ivory); white-space: normal; }
+  .mk :is(th, td):first-child { position: sticky; left: 0; width: 118px; min-width: 118px; background: var(--color-ivory); white-space: normal; }
   .mk thead th { white-space: normal; vertical-align: bottom; }
-  .mk thead button { text-align: right; }
-  .mk-scroll { scroll-padding-left: 150px; }
+  .mk table { font-size: 15px; }
+  .mk :is(th, td) { padding-right: 12px; }
+  .mk thead button { gap: 3px; text-align: right; }
+  .mk thead th:nth-child(5) { min-width: 128px; }
+  .mk-scroll { scroll-padding-left: 126px; }
 }
