@@ -71,6 +71,7 @@
 .mk :is(th, td):first-child, .mk :is(th, td):nth-child(2) { text-align: left; }
 .mk thead button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; cursor: pointer; }
 .mk tbody th { font-weight: 700; }
+.mk-row-type { display: none; }
 .mk tbody th a { text-decoration: underline; text-decoration-color: #b08d57; text-underline-offset: 4px; }
 .mk :is(a, button, select, summary, .mk-scroll):focus-visible { outline: 3px solid #b08d57; outline-offset: 2px; }
 
@@ -84,6 +85,11 @@
   .mk-tabs { gap: 20px; }
   .mk-tabs button { font-size: 16px; text-align: left; }
   .tp-next .hh-button { width: 100%; }
-  /* The city name stays in place while the figures scroll. */
-  .mk tbody th, .mk thead th:first-child { position: sticky; left: 0; background: var(--color-ivory); }
+  /* The city stays in place while the figures scroll. Its type moves under the name, so prices show without scrolling. */
+  .mk :is(th, td):nth-child(2) { display: none; }
+  .mk-row-type { display: block; color: #46536b; font-size: 14px; font-weight: 500; }
+  .mk :is(th, td):first-child { position: sticky; left: 0; width: 142px; min-width: 142px; background: var(--color-ivory); white-space: normal; }
+  .mk thead th { white-space: normal; vertical-align: bottom; }
+  .mk thead button { text-align: right; }
+  .mk-scroll { scroll-padding-left: 150px; }
 }

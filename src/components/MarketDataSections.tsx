@@ -126,7 +126,7 @@ function CityTable() {
     .filter((r) => (county === "All" || r.county === county) && (type === "All" || r.reportType === type))
     .sort((a, b) => {
       const order = sort.key === "area"
-        ? a.area.localeCompare(b.area) || b.reportType.localeCompare(a.reportType)
+        ? cityName(a.area).localeCompare(cityName(b.area)) || b.reportType.localeCompare(a.reportType)
         : (a[sort.key] ?? 0) - (b[sort.key] ?? 0);
       return sort.ascending ? order : -order;
     }), [county, type, sort]);
@@ -168,7 +168,7 @@ function CityTable() {
           <tbody>
             {rows.map((r) => (
               <tr key={`${r.county}-${r.area}-${r.reportType}`}>
-                <th scope="row">{CITY_GUIDES[r.area] ? <a href={CITY_GUIDES[r.area]}>{cityName(r.area)}</a> : cityName(r.area)}{needsCare(r) && " *"}</th>
+                <th scope="row">{CITY_GUIDES[r.area] ? <a href={CITY_GUIDES[r.area]}>{cityName(r.area)}</a> : cityName(r.area)}{needsCare(r) && " *"}<span className="mk-row-type">{typeLabel(r.reportType)}</span></th>
                 <td>{typeLabel(r.reportType)}</td>
                 <td>{dollars(r.medianPrice)}</td>
                 <td>{yearChange(r.yoyMedianPriceChange)}</td>
