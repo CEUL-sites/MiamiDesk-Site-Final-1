@@ -7,9 +7,9 @@ const PAGE: CitySellerContent = {
   city: "Doral",
   seo: {
     title: "Vender su Casa en Doral, FL",
-    description: "Agente listador en Doral, FL: MLS, red de agentes compradores y distribución internacional. Revisión gratuita. Carlos Uzcategui, FL SL705771.",
+    description: "Agente listador en Doral, FL: precio por comunidad, MLS y contacto con agentes de compradores. Revisión gratuita. Carlos Uzcategui, FL SL705771.",
     ogTitle: "Vender su Casa en Doral, FL | Carlos Uzcategui",
-    ogDescription: "Representación de vendedores en Doral, FL: colocación en el MLS, alcance a agentes compradores y distribución internacional. Revisión gratuita.",
+    ogDescription: "Representación de vendedores en Doral, FL: precio por comunidad, presentación en el MLS y contacto con agentes de compradores. Revisión gratuita.",
     twitterTitle: "Vender su Casa en Doral, FL | Carlos Uzcategui, FL SL705771",
     twitterDescription: "Precio por comunidad, MLS y contacto con agentes de compradores para vendedores en Doral, FL. Revisión gratuita, sin compromiso de listado.",
   },
@@ -49,7 +49,7 @@ const PAGE: CitySellerContent = {
     },
     {
       q: "¿Trabajan con vendedores y agentes de compradores en inglés y en español?",
-      a: "Sí. Carlos y nuestro equipo trabajan en español y en inglés, con propietarios locales y con quienes viven fuera de Florida. Cada propiedad en Doral se ofrece a todos los compradores calificados mediante el Miami MLS y los portales que reciben sus listados, conforme a la ley de vivienda justa.",
+      a: "Sí. Carlos y nuestro equipo trabajan en español y en inglés, con propietarios locales y con quienes viven fuera de Florida. Cada propiedad que Carlos representa en Doral se ofrece a todos los compradores calificados mediante el Miami MLS y los portales que reciben los listados del MLS, conforme a la ley de vivienda justa.",
     },
     {
       q: "¿Qué comparan los compradores entre las comunidades de Doral?",

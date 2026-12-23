@@ -9,13 +9,13 @@ import { PropertyCards } from "./listings/PropertyCards";
 
 const TEXT = {
   en: {
-    title: (place: string, condo: boolean) => condo ? `${place} condos your buyer is also looking at` : `What your buyer is also looking at in ${place}`,
-    intro: "The newest homes for sale in the Miami MLS. They may differ from yours, so Carlos compares type, location, condition and terms before suggesting a price.",
+    title: (place: string, condo: boolean) => condo ? `${place} condos for sale now` : `Homes for sale now in ${place}`,
+    intro: "Recent listings from the Miami MLS that a buyer may see next to yours. They may differ from yours, so Carlos compares type, location, condition and terms before suggesting a price.",
     all: "See all homes for sale", href: "/listings", current: "Data current as of", licence: "Equal Housing Opportunity",
   },
   es: {
-    title: (place: string, condo: boolean) => condo ? `Condominios que su comprador también está viendo en ${place}` : `Lo que su comprador también está viendo en ${place}`,
-    intro: "Las propiedades más recientes a la venta en el Miami MLS. Pueden ser distintas de la suya, por eso Carlos compara tipo, ubicación, estado y condiciones antes de sugerir un precio.",
+    title: (place: string, condo: boolean) => condo ? `Condominios en venta hoy en ${place}` : `Propiedades en venta hoy en ${place}`,
+    intro: "Propiedades que entraron hace poco al Miami MLS y que un comprador puede ver junto a la suya. Pueden ser distintas de la suya, por eso Carlos compara tipo, ubicación, estado y condiciones antes de sugerir un precio.",
     all: "Ver todas las propiedades en venta", href: "/es/propiedades",
     current: "Datos actualizados al", licence: "Igualdad de Oportunidades de Vivienda",
   },

@@ -52,7 +52,7 @@ const PAGE: CitySellerContent = {
     },
     {
       q: "What seasonal patterns affect Hallandale Beach sales?",
-      a: "Activity in South Florida's coastal areas usually rises from fall through spring, when more seasonal residents are here. More owners may also list then, so you can face more competition. Carlos discusses timing with you as part of the review. No season guarantees a sale.",
+      a: "The number of condos for sale and the pace of sales can change during the year. Carlos checks current listings and recent sales in your building before you choose a date. No season guarantees a sale.",
     },
     {
       q: "What does the seller strategy review cover?",

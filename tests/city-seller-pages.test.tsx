@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { REVIEWS } from "../src/data/reviews";
-import { matchCityFromAddress } from "../src/lib/propertyAddress";
+import { cityForPage, matchCityFromAddress } from "../src/lib/propertyAddress";
 
 const root = new URL("../src/", import.meta.url);
 const read = (path: string) => readFileSync(new URL(path, root), "utf8");
@@ -39,4 +39,14 @@ test("a typed address finds its own city, not a shorter name inside it", () => {
   assert.equal(matchCityFromAddress("100 NE 125th St, North Miami, FL 33161"), "North Miami");
   assert.equal(matchCityFromAddress("1 Ocean Dr, miami beach"), "Miami Beach");
   assert.equal(matchCityFromAddress("1234 Main Street"), "");
+  assert.equal(matchCityFromAddress("2500 Weston Rd, Davie, FL 33331"), "Davie");
+});
+
+test("the page's city is used only when the address names no place", () => {
+  const typed = (propertyAddress: string) => cityForPage({ propertyAddress, city: matchCityFromAddress(propertyAddress), lat: "", lng: "", placeId: "" }, "Coral Springs");
+  assert.equal(typed("1234 Main Street"), "Coral Springs");
+  assert.equal(typed("1234 Main Street, Apt 4"), "Coral Springs");
+  assert.equal(typed("7000 Holmberg Rd, Parkland, FL 33067"), "Parkland");
+  assert.equal(typed("10 Ocean Ave, Lantana, FL 33462"), "Other");
+  assert.equal(cityForPage({ propertyAddress: "10 Ocean Ave", city: "", lat: "26", lng: "-80", placeId: "abc" }, "Coral Springs"), "Other");
 });

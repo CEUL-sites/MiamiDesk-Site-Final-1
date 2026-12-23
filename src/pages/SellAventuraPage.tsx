@@ -56,7 +56,7 @@ const PAGE: CitySellerContent = {
     },
     {
       q: "What is the seller strategy review?",
-      a: "It is a free, confidential conversation about your property, recent comparable sales, the likely price range and how the listing would reach buyers. There is no commitment to list. Use the form on this page or contact Carlos on WhatsApp.",
+      a: "It is a free, confidential talk about your unit, recent sales in your building, the association documents and a likely price range. There is no commitment to list. Use the form on this page or contact Carlos on WhatsApp.",
     },
   ],
   guides: [

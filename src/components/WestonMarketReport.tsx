@@ -218,7 +218,7 @@ export function WestonMarketReport() {
           </div>
         </div>
 
-        <details className="city-report-more" onToggle={(event) => { if (event.currentTarget.open) trackFunnelEvent("market_report_interaction", { report: "weston-4bed-2026-11", view: "full" }); }}>
+        <details className="city-report-more" onToggle={(event) => { if (event.target === event.currentTarget && event.currentTarget.open) trackFunnelEvent("market_report_interaction", { report: "weston-4bed-2026-11", view: "full" }); }}>
         <summary>See the full report: charts, price bands and every year</summary>
         {/* Interactive chart */}
         <div className="mt-14 border border-white/10 bg-navy p-5 md:p-7">

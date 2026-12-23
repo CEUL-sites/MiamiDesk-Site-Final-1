@@ -65,7 +65,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     contextHeading: "The right comparison depends on your side of town.",
     context: [
       "East of I-95, value follows water: Intracoastal frontage, dock depth, bridge clearance and distance to the beach. Downtown, condos and townhomes around Mizner Park trade on walkability and building condition.",
-      "West of the Turnpike, many homes carry a Boca Raton mailing address but sit in unincorporated Palm Beach County, inside gated golf and country-club communities. There, club membership rules, HOA fees and the age of the roof and systems shape the price as much as square footage does.",
+      "In west Boca, many homes carry a Boca Raton mailing address but sit in unincorporated Palm Beach County, some of them inside gated golf and country-club communities. There, club membership rules, HOA fees and the age of the roof and systems shape the price as much as square footage does.",
     ],
     areasHeading: "Where Boca Raton pricing changes",
     areas: [
@@ -94,10 +94,6 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
         q: "What drives value for waterfront homes in east Boca?",
         a: "Frontage, seawall condition, dock depth, distance to the inlet and fixed-bridge clearance. Each one is verified per property, because two homes on the same canal can suit very different boats.",
       },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales in its segment, a suggested pricing range and a selling plan. There is no listing commitment.",
-      },
     ],
   },
   {
@@ -116,7 +112,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     contextHeading: "Your community's rules are part of the sale.",
     context: [
       "East of I-95 the city has older single-family streets, Intracoastal condos and the marina district, where waterfront access and building condition lead the price conversation.",
-      "West of the Turnpike, around Jog Road and Hagen Ranch Road, most homes sit in planned communities, many of them age-restricted (55+). Association approval, lease rules and community fees are part of every sale there.",
+      "Farther west, around Jog Road and Hagen Ranch Road, most homes sit in planned communities, many of them age-restricted (55+). Association approval, lease rules and community fees are part of every sale there.",
     ],
     areasHeading: "Where Boynton Beach pricing changes",
     areas: [
@@ -145,10 +141,6 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
         q: "Is it better to price against the city or the community?",
         a: "Against your own community. Citywide figures are useful context, but sales inside your community, of similar age and layout, are what appraisers and buyers compare.",
       },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales, a suggested pricing range and a selling plan, with no listing commitment.",
-      },
     ],
   },
   {
@@ -166,7 +158,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
       "Buyers often look at Cooper City alongside Davie, Pembroke Pines and Weston. Carlos works from the nearby Weston office and sets a price that holds up in that side-by-side comparison.",
     contextHeading: "Buyers compare it with the cities next door.",
     context: [
-      "Most of Cooper City is single-family housing, from 1970s and 1980s ranch homes to newer gated communities in the west. Lot size, pool, roof age and impact windows separate one listing from the next more than the neighborhood name does.",
+      "Most of Cooper City is single-family housing, from 1970s and 1980s ranch homes to newer gated communities such as Monterra. Lot size, pool, roof age and impact windows separate one listing from the next more than the neighborhood name does.",
       "Because buyers often search Cooper City, Weston and Pembroke Pines together, a listing here has to hold up in a side-by-side comparison. Carlos prices against sales across all three where the homes are truly comparable.",
     ],
     areasHeading: "Where Cooper City pricing changes",
@@ -193,10 +185,6 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
       {
         q: "Do buyers compare Cooper City with Weston?",
         a: "Often. Many buyers search the two together, along with Pembroke Pines and Davie, so the listing is positioned to stand up in that comparison.",
-      },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales, a suggested pricing range and a selling plan, with no listing commitment.",
       },
     ],
   },
@@ -245,10 +233,6 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
         q: "Are west Delray homes inside the city?",
         a: "Some are and some are in unincorporated Palm Beach County. Carlos confirms the jurisdiction for each property, since it affects taxes, services and which sales data applies.",
       },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales, a suggested pricing range and a selling plan, with no listing commitment.",
-      },
     ],
   },
   {
@@ -293,10 +277,6 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
       {
         q: "Can I work with Carlos in Spanish?",
         a: "Yes. Carlos works in English and Spanish at every stage, from the first review to closing.",
-      },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales, a suggested pricing range and a selling plan, with no listing commitment.",
       },
     ],
   },
@@ -343,10 +323,6 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
         q: "Why do the condo figures differ so much from the house figures?",
         a: "Most condos in the city are in older buildings, while single-family homes are mostly waterfront. The official figures on this page report the two separately for that reason.",
       },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales, a suggested pricing range and a selling plan, with no listing commitment.",
-      },
     ],
   },
   {
@@ -391,10 +367,6 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
       {
         q: "Does the URG Palm Beach Gardens office help with my sale?",
         a: "United Realty Group has a branch on Donald Ross Road, part of the same brokerage. Carlos's license is held at the Weston office, and he leads the pricing, marketing and negotiation for your sale.",
-      },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales, a suggested pricing range and a selling plan, with no listing commitment.",
       },
     ],
   },
@@ -443,10 +415,6 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
         q: "What should sellers fix before listing?",
         a: "Items buyers and insurers check first: roof, AC, water heater and windows. Carlos helps you decide what is worth doing and what is better priced in.",
       },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales, a suggested pricing range and a selling plan, with no listing commitment.",
-      },
     ],
   },
   {
@@ -491,10 +459,6 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
       {
         q: "Why is the condo median so different from the single-family median?",
         a: "They are different kinds of housing. The official report lists them separately, and Carlos prices each home against others of its own kind.",
-      },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales, a suggested pricing range and a selling plan, with no listing commitment.",
       },
     ],
   },
@@ -542,10 +506,6 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
       {
         q: "Do non-equestrian homes sell differently?",
         a: "Yes. Most Wellington homes are in residential and golf communities and are priced on lot, condition and community fees, much like nearby areas.",
-      },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales, a suggested pricing range and a selling plan, with no listing commitment.",
       },
     ],
   },

@@ -39,7 +39,7 @@ const PAGE: CitySellerContent = {
   faqs: [
     {
       q: "What is the current home market like in Plantation, FL?",
-      a: "Plantation is an established city with mature trees and access to the Sawgrass Expressway corridor. Prices vary by neighborhood, lot size, build decade and condition. The city figures and recent closed sales on this page give you the background. Carlos adds a comparison for your own neighborhood.",
+      a: "Plantation is an established city with mature trees and access to I-595 and Florida's Turnpike. Prices vary by neighborhood, lot size, build decade and condition. The city figures and recent closed sales on this page give you the background. Carlos adds a comparison for your own neighborhood.",
     },
     {
       q: "How long does it take to sell a home in Plantation?",

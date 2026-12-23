@@ -427,7 +427,7 @@ export function PembrokePinesMarketReport() {
           </div>
         </div>
 
-        <details className="city-report-more" onToggle={(event) => { if (event.currentTarget.open) trackFunnelEvent("market_report_interaction", { report: report, view: "full" }); }}>
+        <details className="city-report-more" onToggle={(event) => { if (event.target === event.currentTarget && event.currentTarget.open) trackFunnelEvent("market_report_interaction", { report: report, view: "full" }); }}>
         <summary>{lang === "es" ? "Ver el informe completo: gráficos, comunidades y cada año" : "See the full report: charts, subdivisions and every year"}</summary>
         {/* c. Interactive chart + crawlable year table */}
         <div className="mt-14 border border-white/10 bg-navy p-5 md:p-7">

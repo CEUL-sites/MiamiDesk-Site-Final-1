@@ -72,6 +72,8 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
   const [err, setErr] = useState("");
   const [stepErr, setStepErr] = useState("");
   const mapSectionRef = useRef<HTMLHeadingElement>(null);
+  // True once the visitor picks a city in the menu; a detected city never overrides that choice.
+  const cityChosen = useRef(false);
   const placesListener = useRef<google.maps.MapsEventListener | null>(null);
   const pendingMatch = useRef<((match: AddressMatch | null) => void) | null>(null);
   const [matching, setMatching] = useState(false);
@@ -162,6 +164,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
         placesListener.current = ac.addListener("place_changed", () => {
           if (addressRef.current !== input) return;
           const match = addressFromPlace(ac.getPlace(), input.value);
+          cityChosen.current = false;
           setForm((f) => ({ ...f, ...match }));
           pendingMatch.current?.(match);
         });
@@ -183,7 +186,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
     const visible = input.value.trim();
     let selected = form;
     if (visible && visible !== form.propertyAddress.trim()) {
-      selected = { ...form, propertyAddress: visible, city: matchCityFromAddress(visible) || (form.placeId ? "" : form.city), lat: "", lng: "", placeId: "" };
+      selected = { ...form, propertyAddress: visible, city: matchCityFromAddress(visible) || (cityChosen.current ? form.city : ""), lat: "", lng: "", placeId: "" };
       setForm(selected);
       if (placesListener.current) {
         setMatching(true);
@@ -195,8 +198,8 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
             resolve(value);
           };
         });
-        if (addressRef.current !== input) return;
         setMatching(false);
+        if (addressRef.current !== input) return;
         if (match) selected = { ...selected, ...match };
       }
     }
@@ -246,13 +249,20 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
   };
 
   useEffect(() => {
-    if (!start || locked.current) return;
-    handleFormFocus();
-    confirm(false);
-    openPlan(start, "hero-step1");
+    if (!start || (locked.current && status !== "success")) return;
+    // The same address again only returns the visitor to the plan: no second lead.
+    if (step !== 2 || start.propertyAddress !== form.propertyAddress) {
+      locked.current = false;
+      cityChosen.current = false;
+      setStatus("idle");
+      handleFormFocus();
+      confirm(false);
+      openPlan(start, "hero-step1");
+    }
     const frame = window.requestAnimationFrame(() => {
-      mapSectionRef.current?.focus({ preventScroll: true });
-      mapSectionRef.current?.scrollIntoView({ block: "start" });
+      const heading = mapSectionRef.current;
+      heading?.focus({ preventScroll: true });
+      (heading ?? document.getElementById("contact"))?.scrollIntoView({ block: "start" });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [start]);
@@ -415,7 +425,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
                   setForm((current) => ({
                     ...current,
                     propertyAddress,
-                    city: current.placeId || current.city === matchCityFromAddress(current.propertyAddress) || current.city === "Other" ? "" : current.city,
+                    city: cityChosen.current ? current.city : "",
                     lat: "",
                     lng: "",
                     placeId: "",
@@ -427,9 +437,9 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
           </Field>
 
           <Field label={t("City (auto-detected from your address if left blank)","Ciudad (detección automática si se deja en blanco)")}>
-            <select disabled={matching} name="city" className="form-input w-full" value={form.city} onChange={set("city")}>
+            <select disabled={matching} name="city" className="form-input w-full" value={form.city} onChange={(event) => { cityChosen.current = event.target.value !== ""; set("city")(event); }}>
               <option value="">{t("Select city…","Elija ciudad…")}</option>
-              {SELLER_CITIES.map((c) => <option key={c}>{c}</option>)}
+              {SELLER_CITIES.map((c) => <option key={c} value={c}>{es && c === "Other" ? "Otra ciudad" : c}</option>)}
             </select>
           </Field>
 
@@ -443,7 +453,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
           </button>
 
           <p className="text-center font-sans text-xs leading-relaxed text-navy/75">
-            {t("Next, preview buyer channels, nearby closed sales, and net-proceeds scenarios before sharing contact details.","A continuación verá los canales de compradores, ventas cercanas y escenarios netos antes de facilitar sus datos de contacto.")}
+            {t("Next, see ways to reach buyers and test what you might keep after costs, before sharing contact details.","A continuación verá cómo llegar a compradores y podrá calcular cuánto recibiría después de gastos, antes de dar sus datos de contacto.")}
           </p>
           <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
             {t("Confidential · No listing commitment","Confidencial · Sin compromiso de venta")} · {CONTACT.licenseDisplay}
@@ -522,7 +532,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
                 </div>
               </div>
               <p className="mt-4 font-sans text-xs leading-relaxed text-navy/70">
-                {es ? "Ventas cerradas de "+snapshot.dataCity+" ("+snapshotSeg.period+"), según MIAMI REALTORS® + RWorld y Florida Realtors®. Datos del mercado, no una valoración individual." : <>{snapshotSeg.period} {snapshotSeg.name} closed sales reported for {snapshot.dataCity}, per
+                {es ? "Ventas cerradas de "+(snapshotSeg.name==="single-family"?"casas unifamiliares":"condominios y townhomes")+" en "+snapshot.dataCity+", "+snapshotSeg.period.replace(/^Q([1-4]) /,(_,n)=>["primer","segundo","tercer","cuarto"][Number(n)-1]+" trimestre de ")+", según MIAMI REALTORS® + RWorld y Florida Realtors®. Datos del mercado, no una valoración individual." : <>{snapshotSeg.period} {snapshotSeg.name} closed sales reported for {snapshot.dataCity}, per
                 MIAMI REALTORS® + RWorld, based on MLS data compiled by Florida Realtors®.
                 Your full analysis — comparables, absorption, and positioning — is prepared by our team. Complete the details below to receive it.</>}
               </p>

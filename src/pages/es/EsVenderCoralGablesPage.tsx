@@ -25,7 +25,7 @@ const PAGE: CitySellerContent = {
     summary: "Un techo de tejas, un arco original o una ampliación bien hecha pesan en el valor. Carlos documenta esos detalles y busca ventas de casas parecidas en estilo, lote y estado antes de hablar de precio.",
   },
   local: {
-    title: "El estilo original vale más cuando se puede documentar.",
+    title: "El precio por pie cuadrado no explica la arquitectura.",
     paragraphs: [
       "Coral Gables se planificó en la década de 1920, y su arquitectura de estilo mediterráneo sigue marcando la ciudad. Junto a casas de esa época hay otras posteriores, construcciones nuevas, propiedades frente al agua, townhomes y condominios.",
       "Esa variedad hace difícil usar un promedio. Carlos separa las ventas por tipo de casa, revisa qué se conservó y qué se renovó, y reúne los permisos. La ciudad cuida el aspecto exterior de las propiedades, y el comprador querrá saber qué podrá cambiar.",

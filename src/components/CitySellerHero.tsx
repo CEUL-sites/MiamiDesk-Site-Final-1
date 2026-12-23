@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { MessageCircle } from "lucide-react";
 import { trackContact, trackFunnelEvent } from "../lib/analytics";
 import { loadGooglePlaces } from "../lib/googlePlaces";
-import { addressFromPlace, matchCityFromAddress, PLACE_FIELDS, type AddressMatch } from "../lib/propertyAddress";
+import { addressFromPlace, cityForPage, matchCityFromAddress, PLACE_FIELDS, type AddressMatch } from "../lib/propertyAddress";
 import { CONTACT } from "../constants";
 import { restoreManualAddressEntry } from "./heroSellerFormModel";
 import { useHomeTour } from "./HeroFilm";
@@ -20,7 +20,7 @@ const COPY = {
   es: {
     field: "Dirección de su propiedad", button: "Planificar mi venta", busy: "Buscando", missing: "Indique la dirección de la propiedad.",
     note: "Sin compromiso de listar. Puede ver su plan antes de compartir sus datos de contacto.", whatsapp: "WhatsApp con Carlos",
-    licence: "Carlos Uzcategui, agente asociado con licencia de Florida SL705771, United Realty Group",
+    licence: "Carlos Uzcategui, agente inmobiliario con licencia en Florida SL705771, United Realty Group",
   },
 };
 
@@ -88,7 +88,7 @@ export function CitySellerHero({ lang = "en", title, second, summary, source, fa
     }
     const address = match ?? { propertyAddress: typed, city: matchCityFromAddress(typed), lat: "", lng: "", placeId: "" };
     trackFunnelEvent("seller_strategy_cta", { source: `${source}-hero` });
-    onAddress({ ...address, city: address.city || fallbackCity });
+    onAddress({ ...address, city: cityForPage(address, fallbackCity) });
   };
 
   return (

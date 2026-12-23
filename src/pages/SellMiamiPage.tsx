@@ -25,7 +25,7 @@ const PAGE: CitySellerContent = {
   local: {
     title: "A Miami average cannot price your home.",
     paragraphs: [
-      "The City of Miami includes the houses of Coconut Grove, the condo towers of Edgewater, the older homes of the Upper East Side and the mixed blocks of Little Havana and Wynwood. Each has its own housing, lot sizes and building ages.",
+      "The City of Miami includes the houses of Coconut Grove, the condo towers of Edgewater, the older homes of the Upper East Side and the blocks of houses, small apartment buildings and shops in Little Havana and Wynwood. Each has its own housing, lot sizes and building ages.",
       "Carlos narrows the comparison to your neighborhood and your kind of property. For a house, he studies the lot, permits and flood zone. For a condo, he starts with the building and its association. The plan follows from what he finds.",
     ],
     factorsTitle: "What moves the price of a Miami home",
@@ -55,7 +55,7 @@ const PAGE: CitySellerContent = {
     },
     {
       q: "What is the seller strategy review?",
-      a: "It is a free, confidential conversation about your property, recent comparable sales, the likely price range and how the listing would reach buyers. There is no commitment to list. Use the form on this page or contact Carlos on WhatsApp.",
+      a: "It is a free, confidential talk about your neighborhood, your type of property, recent sales nearby and a likely price range. There is no commitment to list. Use the form on this page or contact Carlos on WhatsApp.",
     },
   ],
   guides: [

@@ -38,8 +38,8 @@ const PAGE: CitySellerContent = {
   },
   faqs: [
     {
-      q: "What is driving Pompano Beach's market activity?",
-      a: "The coast, new development along the main corridors and a wide mix of property: beachfront, Intracoastal and inland. Conditions differ by property type and distance to the water, so one city figure says little about your home. Carlos reviews your property individually.",
+      q: "What is the Pompano Beach market like for sellers?",
+      a: "It depends on the type of property. Beachfront, Intracoastal and inland homes each have their own sales, so one city figure says little about your home. Carlos reviews your property individually.",
     },
     {
       q: "How do waterfront and Intracoastal properties differ from inland homes when selling?",

@@ -74,12 +74,12 @@ const PAGE: CitySellerContent = {
   ],
   hero: {
     title: "Sell your Pembroke Pines home.",
-    second: "Price it by community, not by city.",
+    second: "Your community sets the comparison.",
     summary: "A city average mixes townhomes, older houses and large homes behind a gate. Carlos works from sales in your own community and shows you the price range and likely costs before you decide.",
   },
   report: <PembrokePinesMarketReport />,
   local: {
-    title: "One city average cannot price your home.",
+    title: "East and west Pembroke Pines need different comparisons.",
     paragraphs: [
       "Pembroke Pines stretches from older neighborhoods in the east to planned communities in the west, such as Silver Lakes, Pembroke Falls and Chapel Trail. Home size, build decade, fees and shared amenities change from one to the next.",
       "Carlos looks first at what has sold in your community, then at homes of the same size and age nearby. The report on this page shows how median prices differ by subdivision for four-bedroom houses.",
@@ -100,10 +100,6 @@ const PAGE: CitySellerContent = {
     {
       q: "How long does it take to sell a home in Pembroke Pines?",
       a: `Timing depends on the community, condition, asking price and competing homes. For 4-bedroom single-family homes, the median time on market in 2026 year to date was ${ppLatest.medianDaysOnMarket} days (Miami MLS, closed sales through ${ppThrough}). That is a city median, not a forecast for your home. Carlos reviews your property individually, and his estimate is not a guarantee.`,
-    },
-    {
-      q: "Do you work with sellers and buyers' agents in English and Spanish?",
-      a: "Yes. Carlos and our team work in English and Spanish, with local sellers and with owners who live outside Florida. Every Pembroke Pines listing is offered to all qualified buyers through the Miami MLS and the websites it feeds, in line with fair housing law.",
     },
     {
       q: "How does my community affect the sale in Pembroke Pines?",

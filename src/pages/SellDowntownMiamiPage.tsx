@@ -42,8 +42,8 @@ const PAGE: CitySellerContent = {
   },
   faqs: [
     {
-      q: "How does condo versus fee-simple ownership affect the sale of a Downtown Miami property?",
-      a: "Most homes in Downtown Miami are condos, so a buyer acquires a unit and a share of the building's common areas, managed by an association. In a fee-simple sale, the buyer acquires the building and its land. For a condo, you should prepare the association's finances, reserve study, any special assessment and inspection reports. Buyers and lenders read them closely.",
+      q: "How is selling a Downtown Miami condo different from selling a house?",
+      a: "Most homes in Downtown Miami are condos, so a buyer acquires a unit and a share of the building's common areas, managed by an association. With a house, the buyer usually acquires the building and its land. For a condo, you should prepare the association's finances, reserve study, any special assessment and inspection reports. Buyers and lenders read them closely.",
     },
     {
       q: "What do buyers look at in a Downtown Miami condo?",
@@ -55,7 +55,7 @@ const PAGE: CitySellerContent = {
     },
     {
       q: "What disclosure requirements apply to condo sales in Downtown Miami?",
-      a: "Florida law requires condo sellers to give buyers a set of association documents. It includes the declaration, bylaws, rules, budget and most recent financial statements. Buyers also ask about pending special assessments. Many buildings of three stories or more are subject to milestone inspection and reserve study requirements. Carlos helps you gather the documents, and your attorney confirms what the law requires.",
+      a: "Florida law requires condo sellers to give buyers a set of association documents. The list includes the declaration, articles, bylaws, rules, annual budget and financial statement, the association's question-and-answer sheet and, where they apply, the milestone inspection summary and reserve study. Buyers also ask about pending special assessments. Carlos helps you gather the documents, and your attorney confirms the full list for your building.",
     },
     {
       q: "What is the seller strategy review?",

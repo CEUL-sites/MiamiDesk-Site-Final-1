@@ -11,7 +11,7 @@ const PAGE: CitySellerContent = {
     title: "Vender su Condominio en Brickell | Posicionamiento MLS Miami",
     description: "Agente listador de condominios en Brickell, Miami. Precio por edificio y unidad, MLS y revisión gratuita. Carlos Uzcategui, FL SL705771.",
     ogTitle: "Vender su Condominio en Brickell | Carlos Uzcategui",
-    ogDescription: "Representación de vendedores en Brickell, Miami: precio por edificio y unidad, MLS y portales globales. Revisión gratuita.",
+    ogDescription: "Representación de vendedores en Brickell, Miami: precio por edificio y unidad, MLS y contacto con agentes de compradores. Revisión gratuita.",
     twitterTitle: "Vender su Condominio en Brickell | Carlos Uzcategui, FL SL705771",
     twitterDescription: "Precio por edificio y unidad, MLS y contacto con agentes de compradores para vender su condominio en Brickell. Revisión gratuita, sin compromiso de listado.",
   },

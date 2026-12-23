@@ -12,7 +12,7 @@ const CTA_SETTLE_MS = 1500;
 // Markets and Global Desk.
 const HERO_CTA_SELECTOR = [
   ".hero-cta-main",
-  ".seller-hero-address-submit",
+  ".city-hero .hh-ask button",
   ".seller-reach-primary",
   ".advisory-hero .advisory-primary",
   ".global-desk-hero-primary",

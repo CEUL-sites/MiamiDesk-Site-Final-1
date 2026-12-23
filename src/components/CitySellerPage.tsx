@@ -87,10 +87,10 @@ const COPY = {
   en: {
     home: { name: "Home", path: "/" },
     formTitle: (city: string) => `See how your ${city} property compares`,
-    formLead: "Start with the address. You can look at nearby sales and your selling options before you share any contact details.",
+    formLead: "Start with the address. You can look at your selling options before you share any contact details.",
     stepsLabel: "What happens next",
     steps: [
-      { title: "See your options", body: "Enter the address to look at nearby closed sales and ways to reach buyers." },
+      { title: "See your options", body: "Enter the address to see ways to reach buyers and test what you might keep after costs." },
       { title: "Talk it through", body: "Carlos contacts you to discuss price, likely costs and when you need to move." },
       { title: "Decide with the numbers", body: "You get a price range, a cost estimate and a selling plan. There is no commitment to list." },
     ],
@@ -103,11 +103,11 @@ const COPY = {
   },
   es: {
     home: { name: "Inicio", path: "/es" },
-    formTitle: (city: string) => `Vea cómo se compara su propiedad en ${city}`,
-    formLead: "Empiece por la dirección. Puede ver ventas cercanas y sus opciones antes de compartir sus datos de contacto.",
+    formTitle: (city: string) => `Compare su propiedad con otras ventas en ${city}`,
+    formLead: "Empiece por la dirección. Puede ver sus opciones de venta antes de compartir sus datos de contacto.",
     stepsLabel: "Qué sucede después",
     steps: [
-      { title: "Vea sus opciones", body: "Indique la dirección para ver ventas cerradas cercanas y formas de llegar a compradores." },
+      { title: "Vea sus opciones", body: "Indique la dirección para ver cómo llegar a compradores y calcular cuánto recibiría después de gastos." },
       { title: "Hable con Carlos", body: "Carlos le contacta para hablar del precio, los costos probables y su fecha de mudanza." },
       { title: "Decida con los números", body: "Recibe un rango de precio, un estimado de costos y un plan de venta, sin compromiso de listar." },
     ],

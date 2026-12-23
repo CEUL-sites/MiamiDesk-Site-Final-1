@@ -36,7 +36,7 @@ const PAGE: CitySellerContent = {
   local: {
     title: "En Weston, cada comunidad tiene su propio precio.",
     paragraphs: [
-      "Weston se planificó como un conjunto de comunidades, muchas con garita, cada una con su asociación, sus cuotas y sus reglas. Weston Hills, The Ridges, Savanna, Windmill Ranch Estates y Bonaventure no se comparan entre sí con un solo promedio.",
+      "Weston se planificó como un conjunto de comunidades, muchas con garita, cada una con su asociación, sus cuotas y sus reglas. Un solo promedio no sirve para Weston Hills, The Ridges, Savanna, Windmill Ranch Estates y Bonaventure.",
       "Por eso Carlos empieza por las ventas recientes de su comunidad. Después revisa el lote, el estado de la casa y lo que hoy está en venta cerca. Con esa información, usted decide el precio y el momento de salir al mercado.",
     ],
     factorsTitle: "Qué influye en el precio de una casa en Weston",
@@ -46,14 +46,14 @@ const PAGE: CitySellerContent = {
       { title: "Techo y ventanas", body: "El comprador y su aseguradora preguntan por la edad, los permisos y la protección contra huracanes." },
       {
         title: "Documentos de la asociación",
-        body: "Cuotas, reglas, cargos pendientes y proceso de aprobación deben estar listos antes de la primera oferta.",
+        body: "Reúna antes de la primera oferta la información sobre cuotas, reglas, cuotas especiales y proceso de aprobación.",
       },
     ],
   },
   faqs: [
     {
       q: "¿Cómo elegir un agente listador en Weston, FL?",
-      a: "Pida un análisis de precio de su propia comunidad, un plan de preparación y fotografía, contacto con agentes de compradores y apoyo en la negociación hasta el cierre. Carlos Uzcategui, agente asociado con licencia de Florida, representa a vendedores en Weston desde la oficina de United Realty Group en SW 41st St. Puede empezar con una revisión privada, sin compromiso de listar.",
+      a: "Pida un análisis de precio de su propia comunidad, un plan de preparación y fotografía, contacto con agentes de compradores y apoyo en la negociación hasta el cierre. Carlos Uzcategui, agente inmobiliario con licencia en Florida, representa a vendedores en Weston desde la oficina de United Realty Group en SW 41st St. Puede empezar con una revisión privada, sin compromiso de listar.",
     },
     {
       q: "¿Cuál es el precio mediano actual de venta en Weston, FL?",

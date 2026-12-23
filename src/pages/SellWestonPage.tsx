@@ -11,7 +11,7 @@ const westonMedian = new Intl.NumberFormat("en-US", { style: "currency", currenc
 const WESTON_FAQS = [
   {
     q: "How do I choose a listing agent in Weston, FL?",
-    a: "Ask for a pricing analysis specific to your community, a preparation and media plan, relevant buyer-agent outreach, reporting and a negotiation strategy. Carlos Uzcategui leads Weston seller representation through United Realty Group. Start with a private review of your property and next-move priorities; no listing commitment is required.",
+    a: "Ask how they would price a home in your community, prepare and photograph it, contact buyers' agents, report to you and negotiate. Carlos Uzcategui represents Weston sellers through United Realty Group. You can start with a private review of your home, with no commitment to list.",
   },
   {
     q: "What is the current median home price in Weston, FL?",
@@ -19,11 +19,11 @@ const WESTON_FAQS = [
   },
   {
     q: "How long does it take to sell a home in Weston?",
-    a: "Timing varies with your community, property type, condition, asking price and competing inventory. We review recent comparable sales, current listings and your preferred closing date to discuss a property-specific plan. Market averages do not guarantee a sale or closing date.",
+    a: "Timing varies with your community, property type, condition, asking price and the other homes for sale. We review recent comparable sales, current listings and your preferred closing date to discuss a plan for your home. Market averages do not guarantee a sale or closing date.",
   },
   {
     q: "What affects the asking price of a Weston home?",
-    a: "Comparable sales, current competition, lot characteristics, condition, improvements and community-specific documents help inform the price position. For HOA properties, we also review available fees, restrictions and required documentation. A city median alone cannot determine the value of your home.",
+    a: "Recent sales, the homes for sale near you, your lot, the condition of the home and the work you have done all affect the asking price. If you have an HOA, its fees, rules and documents count too. A city median alone cannot tell you what your home is worth.",
   },
   {
     q: "Can I sell my Weston home while living outside Florida?",
@@ -100,7 +100,7 @@ const PAGE: CitySellerContent = {
     factors: [
       { title: "Your community", body: "Recent sales behind the same gate count for more than a city average." },
       { title: "The lot", body: "Water, preserve or a neighbor behind the house, and the room left for a pool." },
-      { title: "Roof, systems and updates", body: "Buyers and their insurers ask for ages and permits. Having them ready protects your price." },
+      { title: "Roof, systems and updates", body: "Buyers and their insurers ask for ages and permits. Having them ready lets you answer those questions early." },
       { title: "Association documents", body: "Fees, rules, any assessment and the approval process, gathered before the first offer." },
     ],
   },

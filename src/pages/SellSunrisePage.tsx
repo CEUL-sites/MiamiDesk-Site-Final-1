@@ -46,10 +46,6 @@ const PAGE: CitySellerContent = {
       a: "They are neighboring cities, and buyers often look at both. Weston has many gated planned communities. Sunrise has a wider mix of home types, ages and fees. When homes in Weston compete with yours, Carlos includes them in the comparison, so you see your price next to both.",
     },
     {
-      q: "Do you work with sellers and buyers' agents in English and Spanish?",
-      a: "Yes. Carlos and our team work in English and Spanish, with local sellers and with owners who live outside Florida. Every Sunrise listing is offered to all qualified buyers through the Miami MLS and the websites it feeds, in line with fair housing law.",
-    },
-    {
       q: "What do buyers check in a Sunrise community?",
       a: "They look at the association's finances, the monthly fee, the rules, the quality of construction and how close the community is to the Sawgrass Expressway. Newer construction and controlled access are also points of comparison. Our team reviews these items with you before setting a price.",
     },
