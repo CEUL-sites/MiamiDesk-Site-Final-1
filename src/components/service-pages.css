@@ -222,3 +222,11 @@ section.hh-hero[data-hp-entry] h1 .sv-keep { display: inline; font: inherit; col
 .sv .si button[type="submit"] { min-height: 54px; border-radius: 3px; font-size: 17px; }
 .sv .si summary { min-height: 44px; font-size: 16px; font-weight: 700; color: #6f5630; }
 .sv .si :is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid #b08d57; outline-offset: 2px; }
+
+/* Buyers on phones: show the house above the headline instead of a flat dark wash. */
+@media (max-width: 820px) {
+  section.hh-hero.sv-hero-buyer[data-hp-entry] { min-height: 0; padding-top: 0; }
+  .hh-hero.sv-hero-buyer .hero-video-backdrop { bottom: auto; height: 460px; }
+  .hh-hero.sv-hero-buyer .hero-video-scrim { background: linear-gradient(180deg, rgba(6, 17, 31, .7), rgba(6, 17, 31, .3) 22%, rgba(6, 17, 31, 0) 32%, rgba(6, 17, 31, .1) 44%, rgba(6, 17, 31, .82) 68%, #06111f 94%); }
+  .hh-hero.sv-hero-buyer .hh-copy { margin: 0; padding-top: 262px; }
+}

@@ -6,6 +6,8 @@ import { trackContact, trackMicroConversion } from "../lib/analytics";
 import { loadGooglePlaces } from "../lib/googlePlaces";
 import { restoreManualAddressEntry } from "./heroSellerFormModel";
 import { CONTACT } from "../constants";
+import { FilmFeature } from "./FilmFeature";
+import { heroFilmFor } from "./homeFilms";
 import { HeroVideoBackdrop } from "./heroes/HeroVideoBackdrop";
 import { HERO_MODES, HERO_SCENE, HOME_COPY, type HeroMode, type HomeLang } from "./homeHeroCopy";
 
@@ -92,11 +94,11 @@ export function Hero({ lang = "en", onAddressSubmit }: { lang?: HomeLang; onAddr
 
   return (
     <>
-      <section data-hp-entry="Hero" className="hh-hero" aria-labelledby="seller-hero-heading">
+      <section data-hp-entry="Hero" className="hh-hero hh-hero--home" aria-labelledby="seller-hero-heading">
         {/* Poster paints first; the clip loads only after page load, and never on data-saver, 2g or reduced motion. */}
         <Fragment key={mode}><HeroVideoBackdrop name={HERO_SCENE[mode]} position="center 45%" /></Fragment>
         <div className="hh-copy">
-          <h1 id="seller-hero-heading"><Title text={copy.title} /></h1>
+          <h1 id="seller-hero-heading"><Title text={copy.title.slice(0, -copy.accent.length)} /><em><Title text={copy.accent} /></em></h1>
           <p className="hh-summary">{copy.summary}</p>
 
           <div className="hh-modes" role="group" aria-label={t.modesLabel}>
@@ -154,6 +156,7 @@ export function Hero({ lang = "en", onAddressSubmit }: { lang?: HomeLang; onAddr
             </a>
           </p>
         </div>
+        <div className="hh-film"><FilmFeature film={heroFilmFor()} lang={lang} location="hero" /></div>
         <div className="hh-foot">
           <span>{t.licence}</span>
           {mode === "sell" && <span>{t.ranking}</span>}

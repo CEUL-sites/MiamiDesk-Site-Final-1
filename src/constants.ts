@@ -30,6 +30,11 @@ export const CONTACT = {
   // "Hola Carlos, estoy valorando vender una propiedad en el sur de Florida y me gustaría una revisión privada de estrategia de venta."
   whatsappUSEs: "https://wa.me/19548656622?text=Hola%20Carlos%2C%20estoy%20valorando%20vender%20una%20propiedad%20en%20el%20sur%20de%20Florida%20y%20me%20gustar%C3%ADa%20una%20revisi%C3%B3n%20privada%20de%20estrategia%20de%20venta.",
   // Neutral greeting on the same US line, for pages where the visitor may be selling, buying or referring.
+  // One-word replies used in the "Every front door has two sides" film.
+  whatsappSell: "https://wa.me/19548656622?text=SELL",
+  whatsappBuy: "https://wa.me/19548656622?text=BUY",
+  whatsappSellEs: "https://wa.me/19548656622?text=VENDER",
+  whatsappBuyEs: "https://wa.me/19548656622?text=COMPRAR",
   whatsappHello: "https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20would%20like%20to%20talk%20with%20you%20about%20real%20estate.",
   whatsappHelloEs: "https://wa.me/19548656622?text=Hola%20Carlos%2C%20me%20gustar%C3%ADa%20hablar%20con%20usted%20sobre%20bienes%20ra%C3%ADces.",
   // Owners of property in Spain, on the same US line.
