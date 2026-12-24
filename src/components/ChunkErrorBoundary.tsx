@@ -3,17 +3,20 @@ import { useLocation } from "react-router-dom";
 import { CONTACT, isSpanishLangRoute, pageWhatsapp } from "../constants";
 
 type Props = { pathname: string; children: ReactNode };
+type State = { failed: boolean; pathname: string };
 
 /** Shows a way forward when a page file cannot be loaded, instead of a blank screen. */
-class Boundary extends Component<Props, { failed: boolean }> {
-  state = { failed: false };
+class Boundary extends Component<Props, State> {
+  declare readonly props: Props;
+  state: State = { failed: false, pathname: "" };
 
   static getDerivedStateFromError() {
     return { failed: true };
   }
 
-  componentDidUpdate(previous: Props) {
-    if (this.state.failed && previous.pathname !== this.props.pathname) this.setState({ failed: false });
+  /** Another page gets a fresh try. */
+  static getDerivedStateFromProps(props: Props, state: State) {
+    return state.pathname === props.pathname ? null : { failed: false, pathname: props.pathname };
   }
 
   render() {
