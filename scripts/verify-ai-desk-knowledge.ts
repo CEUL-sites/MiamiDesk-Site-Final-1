@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import pack from "../netlify/functions/_shared/aiDeskKnowledge.generated.json" with { type: "json" };
 import { buildKnowledgeContext, citiesIn, normalizePagePath, rankDocs } from "../netlify/functions/_shared/aiDeskKnowledge.ts";
 import { classifyAiDeskIntent } from "../netlify/functions/_shared/aiDeskIntentRouter.ts";
+import { getBridgeMlsContextForAi } from "../netlify/functions/_shared/bridgeMlsForAi.ts";
 import { guardAiDeskResponse } from "../netlify/functions/_shared/aiDeskResponseGuardrails.ts";
 import { parseAssistantMessage, sanitizePersistedChatState } from "../src/components/assistant/chatMessageModel.ts";
 import { COPY as CHAT_COPY } from "../src/components/assistant/assistantCopy.ts";
@@ -93,6 +94,49 @@ assert.equal(realBudget.visitorType, "south_florida_buyer");
 assert.equal(realBudget.city, "Coral Gables");
 assert.equal(realBudget.budgetMin, 1_500_000);
 assert.equal(realBudget.budgetMax, 2_000_000);
+
+// Owners asking about their own home never trigger a listing lookup, however they phrase it:
+// the reply must not quote other owners' asking prices to a seller.
+const mlsNeed = (content: string, page = "/") => classifyAiDeskIntent([{ role: "user", content }], page).mlsNeed;
+for (const question of [
+  "What is my home in Weston worth?",
+  "How much could I get for my house in Doral?",
+  "Our Coral Gables home: what would it go for?",
+  "I'm moving to Texas and need to sell my house in Weston",
+  "I live in Venezuela. What is my Doral condo worth?",
+  "I want to sell my rental property in Miami",
+  "I'm looking for a bigger place. What is my home in Weston worth?",
+  "¿Cuánto podría pedir por mi casa en Weston?",
+  "Vivo en Colombia y quiero vender mi apartamento en Brickell",
+  "Me mudo y quiero saber el precio de mi casa en Weston",
+]) {
+  assert.equal(mlsNeed(question), "seller_context", `owner question must be a seller question: ${question}`);
+}
+assert.equal(mlsNeed("What is my home worth?", "/sell-weston"), "seller_context");
+// Buyers and general market questions keep their lookup.
+for (const question of [
+  "I'm moving to Weston and looking for a home",
+  "Homes for sale near my apartment in Brickell",
+  "I want to buy near my apartment in Brickell, price under $900k",
+  "I'm relocating to Weston. What price should I expect for my next home?",
+  "Quiero comprar una casa en Doral",
+]) {
+  assert.equal(mlsNeed(question), "buyer_search", `buyer question must stay a buyer question: ${question}`);
+}
+assert.equal(mlsNeed("What is the median price in Weston?"), "general_market");
+{
+  const realFetch = globalThis.fetch;
+  let lookups = 0;
+  globalThis.fetch = (async () => { lookups += 1; throw new Error("no network in this check"); }) as typeof fetch;
+  try {
+    const context = await getBridgeMlsContextForAi(classifyAiDeskIntent([{ role: "user", content: "What is my home in Weston worth?" }], "/"));
+    assert.equal(lookups, 0, "an owner question must not call the MLS");
+    assert.equal(context.used, false, "an owner question must skip the lookup, with or without an MLS key");
+    assert.equal(context.records.length, 0);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+}
 
 const realPartner = classifyAiDeskIntent([
   { role: "user", content: "I am a realtor in New York and want to refer a client moving to Brickell." },
