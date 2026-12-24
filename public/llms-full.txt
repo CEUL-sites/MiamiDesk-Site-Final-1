@@ -14,7 +14,7 @@
 
 ## Seller services
 We review comparable sales and competing listings, recommend pricing and preparation, coordinate the agreed media scope, position eligible listings in the MLS, contact relevant buyer agents, review feedback and negotiate offers and closing terms.
-A comparative market analysis is an estimate, not an appraisal or a guarantee of sale price.
+A comparative market analysis is an estimate, not an appraisal or a promise of sale price.
 We discuss the seller's next purchase, relocation and possible occupancy arrangements where appropriate. Terms require agreement and documentation. Attorneys and tax advisors handle legal and tax advice.
 
 ## South Florida seller pages by market
@@ -60,7 +60,7 @@ We discuss the seller's next purchase, relocation and possible occupancy arrange
 Request a private seller strategy review at https://homesprofessional.com/sell#contact or contact Carlos on U.S. WhatsApp. Share the property address, contact details, timing and priorities. Carlos reviews the information and contacts you to arrange the conversation. No fee for the review and no listing commitment.
 
 ## Limits
-MLS visibility, syndication and referral reach depend on property eligibility, applicable rules, brokerage approval and participating channels. No guaranteed placement, agent attention, inquiries, referrals, price, sale or closing timeline. Current figures and claims must be checked against the dated sources on the relevant page.
+MLS visibility, syndication and referral reach depend on property eligibility, applicable rules, brokerage approval and participating channels. No placement, agent attention, inquiries, referrals, price, sale or closing timeline is promised. Current figures and claims must be checked against the dated sources on the relevant page.
 
 ## How the seller review informs the listing
 1. Review the property's location, condition, competing inventory and available comparable sales.
@@ -71,7 +71,7 @@ MLS visibility, syndication and referral reach depend on property eligibility, a
 6. Evaluate offers, financing, contingencies, inspection responses, closing timing and transition terms with the appropriate professionals.
 
 ## Evidence boundaries
-A verified client review describes a negotiated seven-month post-occupancy arrangement for a Weston seller. It is a client-reported example, not contract documentation or a promise that another seller can obtain those terms. It does not establish claims about escrow deposits, avoided loans or guaranteed moving arrangements.
+A verified client review describes a negotiated seven-month post-occupancy arrangement for a Weston seller. It is a client-reported example, not contract documentation or a promise that another seller can obtain those terms. It does not establish claims about escrow deposits, avoided loans or assured moving arrangements.
 For market statistics, use the reporting period and primary-source links displayed on the market-data page rather than treating historical medians as today's property values.
 For legal or tax topics, use the relevant official source and the client's qualified advisor. Website guides are general information.
 
@@ -85,8 +85,9 @@ General information only. Rules change and depend on each owner's facts; attorne
 - Source: Internal Revenue Code §1031 and IRS like-kind exchange guidance. Guide: https://homesprofessional.com/journal/1031-exchange-south-florida-investment-property-2026
 
 ### Florida homestead portability (Save Our Homes)
-- A Florida homeowner may be able to transfer accumulated Save Our Homes assessment difference to a new Florida homestead, up to $500,000, when the new homestead is established within three tax years of leaving the prior one.
-- Portability is requested on Form DR-501T, filed with the county property appraiser alongside the new homestead application (DR-501).
+- A Florida homeowner may be able to transfer accumulated Save Our Homes assessment difference to a new Florida homestead, up to $500,000, when the new homestead is in place within three years of January 1 of the year the prior one was given up (not three years after the sale).
+- Portability is requested on Form DR-501T, filed with the county property appraiser alongside the new homestead application (DR-501) by March 1.
+- Under Amendment 3 (approved November 3, 2026), the homestead exemption for non-school property taxes is up to $150,000 for tax year 2027 and up to $250,000 for 2028; school taxes keep a $25,000 exemption. The larger amount is for owners whose permanent residence was in Florida by December 31, 2026; newer residents start at up to $50,000. The Legislature still has to write the detailed rules.
 - Source: Florida Department of Revenue and the county property appraiser. Guide: https://homesprofessional.com/journal/florida-homestead-portability-benefits-2026
 
 ### FIRPTA withholding (foreign sellers)

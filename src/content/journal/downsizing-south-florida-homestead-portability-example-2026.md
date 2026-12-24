@@ -2,6 +2,7 @@
 title: "Downsizing in South Florida: A Homestead Seller's Numbers — Portability, the $500K Exclusion, and Eliminating the Mortgage"
 seoTitle: "Downsizing in South Florida: A Homestead Seller's Numbers"
 date: "2026-06-25"
+updated: "2026-12-23"
 slug: "downsizing-south-florida-homestead-portability-example-2026"
 excerpt: "A worked example: a Homestead couple sells a $1.1M home, transfers their portability benefit, keeps the gain tax-free, and erases the mortgage payment."
 category: "Seller Strategy"
@@ -69,9 +70,12 @@ If they were buying a *more* expensive home, they would transfer the full $500,0
 - Proportion: $550,000 ÷ $1,100,000 = **50%**
 - Transferable benefit: 50% × $500,000 = **$250,000**
 - New home assessed value: $550,000 − $250,000 = **$300,000**
-- Less the standard Homestead Exemption (up to $50,000): **taxable value ≈ $250,000**
+- Less the 2028 homestead exemption for non-school taxes (up to $250,000): **≈ $50,000 taxable**
+- Less the homestead exemption for school taxes (up to $25,000): **≈ $275,000 taxable**
 
-So instead of being taxed on a $550,000 purchase, they are taxed on roughly **$250,000** of value — a benefit that follows them for as long as they hold the new homestead. The exact figures come from your county property appraiser; the mechanics are covered in [Florida Homestead Portability Benefits](/journal/florida-homestead-portability-benefits-2026).
+The larger non-school exemption comes from [Amendment 3](https://www.miamidadepa.gov/pa/amendment-3.page), approved by Florida voters on November 3, 2026: up to $150,000 for tax year 2027 and up to $250,000 for 2028. It is for owners whose permanent residence was in Florida by December 31, 2026, like the couple in this example. We use the 2028 amount because a couple who sells and moves during 2027 would first claim the new homestead as of January 1, 2028.
+
+So instead of being taxed on a $550,000 purchase, they start from an assessed value of **$300,000** before the exemption. Portability is not automatic: they apply on form DR-501T, with the homestead application (DR-501), by March 1. The exact figures come from your county property appraiser; the mechanics are covered in [Florida Homestead Portability Benefits](/journal/florida-homestead-portability-benefits-2026).
 
 ## Step 4 — Eliminating the Mortgage and Resetting Monthly Cost
 
@@ -82,18 +86,22 @@ The monthly housing cost changes substantially. Using illustrative assumptions:
 **Before — the $1.1M home:**
 
 - Mortgage principal & interest (original $450K loan): **≈ $2,280/mo**
-- Property taxes (on capped assessed value): **≈ $900/mo**
+- Property taxes (on the $600,000 capped assessed value): **≈ $735/mo**
 - Homeowner's + windstorm insurance on a $1.1M home: **≈ $665/mo**
-- **Total ≈ $3,845/mo**
+- **Total ≈ $3,680/mo**
 
 **After — the $550K home, owned free and clear:**
 
 - Mortgage: **$0**
-- Property taxes (on ≈$250K taxable value, with portability applied): **≈ $415/mo**
+- Property taxes (on the $300,000 assessed value, with portability applied): **≈ $210/mo**
 - Insurance on a smaller or newer home: **≈ $250/mo**
-- **Total ≈ $665/mo**
+- **Total ≈ $460/mo**
 
-That is roughly a **$3,100-per-month reduction** in housing cost — about **$37,000 a year** — alongside an eliminated mortgage, a transferred tax benefit, and a six-figure cash reserve. Insurance and millage rates vary widely by county, municipality, and property; treat these as a model to pressure-test with your own quotes, not a quote itself.
+Without portability, the property tax on the new home would be about **$645/mo** instead of $210.
+
+*How the tax lines are calculated: both homes use the 2028 homestead exemption and the 2026 adopted rates for the City of Homestead published by the [Florida Department of Revenue](https://floridarevenue.com/property/Pages/TaxEstimator.aspx): 6.6230 mills for schools and 14.2771 mills for all other taxing authorities. Future rates, non-ad valorem charges and yearly assessment increases are not included.*
+
+That is roughly a **$3,200-per-month reduction** in housing cost — about **$38,600 a year** — alongside an eliminated mortgage, a transferred tax benefit, and a six-figure cash reserve. Insurance and millage rates vary widely by county, municipality, and property; treat these as a model to pressure-test with your own quotes, not a quote itself.
 
 ## The Strategic Picture
 
@@ -102,7 +110,7 @@ Put the four steps together and the downsizing decision is no longer abstract:
 1. **$734,000** in net proceeds from the sale
 2. A **largely or fully sheltered** capital gain under Section 121
 3. A **$250,000** portability benefit carried to the next home
-4. **~$3,100/month** less in housing cost — and the mortgage gone
+4. **~$3,200/month** less in housing cost — and the mortgage gone
 
 The variable that most affects step one — the actual sale price you realize — is the one most within your control through *how the home is sold.*
 
@@ -120,6 +128,6 @@ Carlos Uzcategui has been a Florida licensed real estate sales associate since 2
 
 ## Source and Compliance Notes
 
-This article is general educational information and is **not** legal, tax, financial, or investment advice. All figures are illustrative and rounded for clarity. The federal home-sale exclusion is governed by IRC Section 121; Florida Homestead Exemption, the Save Our Homes assessment cap, and portability are governed by Florida law and administered by each county property appraiser, including the downsizing proportional calculation described above. Capital-gains outcomes depend on your cost basis, documented improvements, and filing status — consult a licensed CPA or tax attorney. Property-tax millage and insurance premiums vary by county, municipality, and property and should be confirmed with your property appraiser and an insurance professional. No sale price, tax result, timeline, or savings figure is guaranteed.
+This article is general educational information and is **not** legal, tax, financial, or investment advice. All figures are illustrative and rounded for clarity. The federal home-sale exclusion is governed by IRC Section 121; Florida Homestead Exemption, the Save Our Homes assessment cap, and portability are governed by Florida law and administered by each county property appraiser, including the downsizing proportional calculation described above ([Florida Statutes §193.155(8)](https://www.flsenate.gov/Laws/Statutes/2026/193.155)). Homestead exemption amounts are from [Amendment 3](https://www.flsenate.gov/Session/Bill/2026F/1F/BillText/er/PDF); the Legislature still has to write its detailed rules, so they may change. Tax figures updated December 23, 2026. Capital-gains outcomes depend on your cost basis, documented improvements, and filing status — consult a licensed CPA or tax attorney. Property-tax millage and insurance premiums vary by county, municipality, and property and should be confirmed with your property appraiser and an insurance professional. This article does not promise any sale price, tax result, timeline, or savings figure.
 
 Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

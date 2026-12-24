@@ -2,7 +2,7 @@
 title: "South Florida Market by Market: What Buyers Verify (2027)"
 seoTitle: "South Florida by Market: What Buyers Verify (2027)"
 date: "2026-11-12"
-updated: "2026-12-19"
+updated: "2026-12-23"
 slug: "south-florida-market-by-market-what-buyers-verify-2026"
 excerpt: "11 South Florida cities by Q3 2026 supply, Nov 2026 county medians, 7.15% rates, Dec 31 SIRS & Amendment 3 cutoffs, and what buyers verify first."
 category: "Seller Strategy"
@@ -62,7 +62,7 @@ Four statutory and financing shifts alter South Florida seller preparation enter
 
 1. **$855,400 Conforming Limit (January 1, 2027):** FHFA's 2027 1-unit conforming loan ceiling of **$855,400** raises the 20%-down purchase price threshold to **$1,069,250**, keeping Plantation, Pompano Beach, and Weston townhomes inside conforming financing while Coral Gables, Kendall, and Doral single-family homes rely on jumbo underwriting or all-cash buyers (see our [2027 conforming loan limits guide](/journal/south-florida-2027-conforming-loan-limits-855400-guide)).
 2. **Citizens Flood Mandate (January 1, 2027):** Citizens Property Insurance personal wind policies (excluding HO-6 condo policies) require separate flood coverage regardless of Zone X designation, heightening attention to elevation certificates ([Citizens 2027 flood mandate guide](/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers)).
-3. **Florida Amendment 3 (December 31 Cutoff):** Permanent Florida residents by December 31 qualify for expanded non-school homestead tiers (**$150,000** in 2027; **$250,000** in 2028) while the non-homestead cap drops to **5%**, filed via **Form DR-501** by **March 1, 2027** ([Amendment 3 guide](/journal/florida-amendment-3-home-sellers-homestead-portability-2026)).
+3. **Florida Amendment 3 (December 31 Cutoff):** Homestead owners with permanent Florida residence by December 31 are eligible for expanded non-school homestead tiers (**$150,000** in 2027; **$250,000** in 2028) while the non-homestead cap drops to **5%**. New homestead applications use **Form DR-501**, due **March 1, 2027** ([Amendment 3 guide](/journal/florida-amendment-3-home-sellers-homestead-portability-2026)).
 4. **Online Portal Tax Law (February 1, 2027):** Under **Fla. Stat. § 689.261**, portals cannot default calculators to a seller's Save Our Homes-capped tax bill ([2027 portal property tax guide](/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida)).
 
 Constant-quality FHFA repeat-sales indices (never to be conflated with monthly MLS medians) show Greater Miami (`ATNHPIUS33124Q`, 1975 Q4–2026 Q2) compounding **18.07x (+1,706.92%, 5.90% CAGR)** vs. Florida (**12.12x**) and the U.S. (**11.55x**), while 1975–2025 county indices reached **16.76x** in Miami-Dade, **10.48x** in Palm Beach, and **9.77x** in Broward. Review verified series on our [South Florida market data](/market-data) page and active comparables via [live MLS listings](/listings).

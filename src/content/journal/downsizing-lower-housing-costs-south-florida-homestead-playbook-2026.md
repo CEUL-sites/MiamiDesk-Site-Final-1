@@ -2,6 +2,7 @@
 title: "The Housing Costs Downsizing Can Cut: A South Florida Homestead Owner's Playbook"
 seoTitle: "The Housing Costs Downsizing Can Cut"
 date: "2026-06-29"
+updated: "2026-12-23"
 slug: "downsizing-lower-housing-costs-south-florida-homestead-playbook-2026"
 excerpt: "Downsizing is a cost-structure reset. The recurring South Florida housing costs a right-sized move can cut, and how to keep your Homestead working."
 category: "Seller Strategy"
@@ -34,9 +35,9 @@ Two homes of identical square footage can carry wildly different monthly costs d
 
 The instinct some owners have is that selling means losing their hard-won Florida tax benefits. It doesn't have to — provided you stay within Florida:
 
-- **Homestead Exemption** removes up to $50,000 from the assessed value of your new permanent residence (Florida Statute §196.031).
-- **Save Our Homes** caps how fast your new home's assessed value can rise once it's homesteaded.
-- **Portability** lets you carry your accumulated Save Our Homes benefit — up to $500,000 — to the next Florida homestead. When you *downsize*, the benefit transfers proportionally: *(new market value ÷ old market value) × your benefit.* The mechanics are covered in [Florida Homestead Portability Benefits](/journal/florida-homestead-portability-benefits-2026), and a worked figure appears in [the downsizing numbers post](/journal/downsizing-south-florida-homestead-portability-example-2026).
+- **Homestead Exemption** gets larger. Under [Amendment 3](https://www.miamidadepa.gov/pa/amendment-3.page), up to $150,000 of your home's assessed value is exempt from non-school property taxes in 2027, and up to $250,000 in 2028. School taxes keep a $25,000 exemption. The larger amount is for owners whose permanent residence was in Florida by December 31, 2026; newer residents start at up to $50,000. The Legislature still has to write the detailed rules. See [Amendment 3 for home sellers](/journal/florida-amendment-3-home-sellers-homestead-portability-2026).
+- **Save Our Homes** caps how fast your new home's assessed value can rise once it's homesteaded: 3% a year or inflation, whichever is lower.
+- **Portability** lets you carry your accumulated Save Our Homes benefit — up to $500,000 — to the next Florida homestead. When you *downsize*, the benefit transfers proportionally: *(new market value ÷ old market value) × your benefit.* You apply for it on form DR-501T with your new homestead application (DR-501) by March 1, and the new homestead must be in place within three years of January 1 of the year you gave up the old one ([Florida Department of Revenue](https://floridarevenue.com/property/Documents/pt112.pdf)). The mechanics are covered in [Florida Homestead Portability Benefits](/journal/florida-homestead-portability-benefits-2026), and a worked figure appears in [the downsizing numbers post](/journal/downsizing-south-florida-homestead-portability-example-2026).
 
 There's a tax angle on the sale itself, too: a married couple can generally exclude up to $500,000 of gain on a primary residence under IRC Section 121 — see [The $500,000 Home-Sale Exclusion](/journal/home-sale-capital-gains-exclusion-500k-2026). Confirm your specifics with your county property appraiser and a CPA.
 
@@ -65,6 +66,6 @@ Carlos Uzcategui has been a Florida licensed real estate sales associate since 2
 
 ## Source and Compliance Notes
 
-This article is general educational information and is **not** legal, tax, financial, or investment advice. Florida Homestead, the Save Our Homes assessment cap, and portability are governed by Florida law and administered by each county property appraiser; the federal home-sale exclusion is governed by IRC Section 121. Property-tax, insurance, HOA, and utility costs vary widely by property, community, and provider and should be verified for your specific situation. Consult a licensed CPA, tax attorney, and insurance professional. No sale price, savings figure, tax result, or timeline is guaranteed.
+This article is general educational information and is **not** legal, tax, financial, or investment advice. Florida Homestead, the Save Our Homes assessment cap, and portability are governed by Florida law and administered by each county property appraiser; the federal home-sale exclusion is governed by IRC Section 121. Property-tax, insurance, HOA, and utility costs vary widely by property, community, and provider and should be verified for your specific situation. Consult a licensed CPA, tax attorney, and insurance professional. This article does not promise any sale price, savings figure, tax result, or timeline.
 
 Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
