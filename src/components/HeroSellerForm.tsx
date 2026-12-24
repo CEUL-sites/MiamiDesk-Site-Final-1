@@ -11,6 +11,9 @@ import { usePropertyPhotos } from "../lib/leadPhotos";
 import { PropertyPhotosField } from "./forms/PropertyPhotosField";
 
 import { loadGooglePlaces } from "../lib/googlePlaces";
+import { matchCityFromAddress } from "../lib/propertyAddress";
+import { recordSellerAddress } from "../lib/sellerAddress";
+import { parseReach } from "./contactFormModel";
 import { restoreManualAddressEntry } from "./heroSellerFormModel";
 
 type Lang = "en" | "es";
@@ -25,12 +28,7 @@ const COPY = {
     name: "Full name",
     phone: "Phone / WhatsApp",
     email: "Email (optional)",
-    markets: [
-      "Broward County",
-      "Miami-Dade County",
-      "Palm Beach County",
-      "Other — Florida",
-    ],
+    timeline: "Timeline",
     timelines: ["Exploring options", "Immediately", "30–90 days", "3–6 months", "6+ months"],
     step1Submit: "Request Your Private Seller Strategy Review",
     step1Progress: "Step 1 of 2 · Your property",
@@ -46,8 +44,6 @@ const COPY = {
     consent: "I agree to receive updates by WhatsApp/SMS at this number. Msg & data rates may apply. Reply STOP to opt out.",
     prefer: "Prefer WhatsApp?",
     preferLink: "Message Carlos directly",
-    proofQuote: "Sharp pricing, professional marketing, and constant communication — Carlos made selling feel handled.",
-    proofName: "Andres P. · Weston · Verified Review",
     successTag: "Seller Strategy Review Requested",
     successTitle: "Our team will review your property.",
     successBody: "Our team reviews your property and selling priorities, then contacts you to arrange the strategy conversation. For urgent timing, reach us on WhatsApp.",
@@ -67,19 +63,14 @@ const COPY = {
     name: "Nombre completo",
     phone: "Teléfono / WhatsApp",
     email: "Email (opcional)",
-    markets: [
-      "Condado de Broward",
-      "Condado de Miami-Dade",
-      "Condado de Palm Beach",
-      "Otro — Florida",
-    ],
+    timeline: "Plazo de venta",
     timelines: ["Explorando opciones", "De inmediato", "30–90 días", "3–6 meses", "6+ meses"],
     step1Submit: "Solicitar revisión privada de mi estrategia de venta",
     step1Progress: "Paso 1 de 2 · Su propiedad",
     step2Progress: "Paso 2 de 2 · Cómo contactarle",
     compactAddress: "Dirección de la propiedad en el sur de Florida",
     compactAddressPlaceholder: "Ingrese la dirección de su propiedad",
-    compactContinue: "Continuar a datos de contacto",
+    compactContinue: "Continuar",
     compactSubmit: "Solicitar revisión privada de mi estrategia de venta",
     compactPromise: "Nuestro equipo revisa su propiedad, el posicionamiento de precio y sus próximos pasos, y le contacta para coordinar la conversación. Sin compromiso de venta.",
     editAddress: "Cambiar dirección",
@@ -88,8 +79,6 @@ const COPY = {
     consent: "Acepto recibir actualizaciones por WhatsApp/SMS a este número. Pueden aplicar tarifas. Responda STOP para darse de baja.",
     prefer: "¿Prefiere WhatsApp?",
     preferLink: "Escriba a Carlos directamente",
-    proofQuote: "Precios acertados, marketing profesional y comunicación constante — Carlos hizo que vender se sintiera bajo control.",
-    proofName: "Andres P. · Weston · Reseña Verificada",
     successTag: "Solicitud Recibida",
     successTitle: "Nuestro equipo revisará su propiedad.",
     successBody: "Nuestro equipo revisa su propiedad y sus prioridades de venta, y le contacta para coordinar la conversación. Para asuntos urgentes, contáctenos por WhatsApp.",
@@ -98,7 +87,7 @@ const COPY = {
     successCta: "Continuar por WhatsApp →",
     bridgeText: "¿Desea activar inventario internacional desde España o LATAM?",
     bridgeLink: "Visite el Miami Global Desk →",
-    bridgeHref: "/global-desk",
+    bridgeHref: "/es/spain-desk",
     timeout: "La solicitud expiró — use WhatsApp o inténtelo de nuevo.",
     failed: "No se pudo enviar — use WhatsApp o inténtelo de nuevo.",
   },
@@ -109,7 +98,7 @@ export interface HeroAddressTransfer {
   seq: number;
 }
 
-export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compact = false, valuation = false, consultation = false, initialAddress = "", addressTransfer = null, sourcePage = `hero-${lang}`, defaultMarket = 0, captionOnLight = false }: { lang?: Lang; progressiveDesktop?: boolean; compact?: boolean; valuation?: boolean; consultation?: boolean; initialAddress?: string; addressTransfer?: HeroAddressTransfer | null; sourcePage?: string; /** Index into the county list preselected for this page (0 Broward, 1 Miami-Dade). */ defaultMarket?: number; /** The form sits on a gold/light band: render the caption beneath it in navy, not white. */ captionOnLight?: boolean }) {
+export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compact = false, valuation = false, consultation = false, initialAddress = "", addressTransfer = null, sourcePage = `hero-${lang}`, captionOnLight = false }: { lang?: Lang; progressiveDesktop?: boolean; compact?: boolean; valuation?: boolean; consultation?: boolean; initialAddress?: string; addressTransfer?: HeroAddressTransfer | null; sourcePage?: string; /** The form sits on a gold/light band: render the caption beneath it in navy, not white. */ captionOnLight?: boolean }) {
   const valuationSubmit = lang === "es" ? "Solicitar revisión del valor de mi casa" : "Request My Home Value Review";
   const t = valuation ? {
     ...COPY[lang],
@@ -130,7 +119,6 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
   const initial = {
     name: "", phone: "", email: "",
     propertyAddress: (addressTransfer?.address ?? initialAddress).trim(),
-    city: valuation ? "" : (t.markets[defaultMarket] ?? t.markets[0]),
     timeline: t.timelines[0],
     messagingConsent: "no",
   };
@@ -139,8 +127,14 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
   const photos = usePropertyPhotos();
   const [status, setStatus]   = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [error, setError]     = useState("");
+  const [phoneInvalid, setPhoneInvalid] = useState(false);
+  // Counts the moves to the contact step; each one brings the name field into focus.
+  const [nameFocus, setNameFocus] = useState(0);
   const addressRef            = useRef<HTMLInputElement>(null);
   const nameRef               = useRef<HTMLInputElement>(null);
+  const phoneRef              = useRef<HTMLInputElement>(null);
+  const doneRef               = useRef<HTMLDivElement>(null);
+  const recordedAddress       = useRef("");
   const formStartFired        = useRef(false);
   const renderedAt            = useRef(Date.now());
   const submittingRef         = useRef(false);
@@ -151,10 +145,35 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
     lastTransferSeq.current = addressTransfer.seq;
     const nextAddress = addressTransfer.address.trim();
     if (!nextAddress) return;
-    setForm((f) => ({ ...f, propertyAddress: nextAddress }));
-    setError("");
-    setForm((f) => ({ ...f, propertyAddress: f.propertyAddress.trim() }));
+    openContactStep(nextAddress);
   }, [addressTransfer]);
+
+  // The address came from another field on the page, so the visitor is not asked for it again.
+  useEffect(() => {
+    if (nameFocus > 0) nameRef.current?.focus({ preventScroll: true });
+  }, [nameFocus]);
+
+  // The form collapses into the confirmation, so bring that back into view.
+  useEffect(() => {
+    if (status !== "success") return;
+    doneRef.current?.focus({ preventScroll: true });
+    doneRef.current?.scrollIntoView({ block: "start" });
+  }, [status]);
+
+  function openContactStep(value: string) {
+    const propertyAddress = value.trim();
+    setError("");
+    setForm((f) => ({ ...f, propertyAddress }));
+    if (recordedAddress.current !== propertyAddress) {
+      recordedAddress.current = propertyAddress;
+      recordSellerAddress(
+        { propertyAddress, city: matchCityFromAddress(propertyAddress), lat: "", lng: "", placeId: "" },
+        `${sourcePage}-step1`,
+      );
+    }
+    setStep(2);
+    setNameFocus((n) => n + 1);
+  }
 
   const placesInitialized = useRef(false);
   const placesListener = useRef<google.maps.MapsEventListener | null>(null);
@@ -200,12 +219,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
       setError(lang === "es" ? "Por favor ingrese la dirección de la propiedad" : "Please enter your property address");
       return;
     }
-    setError("");
-    setForm((f) => ({ ...f, propertyAddress: f.propertyAddress.trim() }));
-    setStep(2);
-    setTimeout(() => {
-      nameRef.current?.focus();
-    }, 50);
+    openContactStep(form.propertyAddress);
   };
 
   async function handleSubmit(e: FormEvent) {
@@ -225,8 +239,10 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
       setError(lang === "es" ? "Por favor ingrese su nombre completo" : "Please enter your full name");
       return;
     }
-    if (!form.phone.trim()) {
-      setError(lang === "es" ? "Por favor ingrese su teléfono o WhatsApp" : "Please enter your phone or WhatsApp number");
+    if (!parseReach(form.phone)?.phone) {
+      phoneRef.current?.focus();
+      setPhoneInvalid(true);
+      setError(lang === "es" ? "Por favor ingrese un teléfono con código de área" : "Please enter a phone number with its area code");
       return;
     }
     if (submittingRef.current || status === "submitting") return;
@@ -236,6 +252,8 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
     setForm((f) => ({ ...f, propertyAddress: f.propertyAddress.trim() }));
     // Optional photos upload as they are picked; wait briefly for any still sending.
     const photoFields = await photos.finalize(20000);
+    // Taken from the address itself; empty when the address names no city we know.
+    const city = matchCityFromAddress(form.propertyAddress);
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 12000);
     try {
@@ -249,6 +267,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
             "bot-field": "",
             formRenderedAt: String(renderedAt.current),
             ...form,
+            city,
             ...photoFields,
             sourcePage,
             ...getAttribution(),
@@ -256,7 +275,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
         }),
         {
           name: form.name, email: form.email, phone: form.phone,
-          propertyAddress: form.propertyAddress, city: form.city, timeline: form.timeline,
+          propertyAddress: form.propertyAddress, city, timeline: form.timeline,
           sourcePage, formName: "seller-hero", leadSource: getLeadSource(),
           botField: "", formRenderedAt: String(renderedAt.current), messagingConsent: form.messagingConsent,
           ...(photoFields.photoBatch ? { crmFields: { ...photoFields } } : {}),
@@ -283,9 +302,12 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
   if (status === "success") {
     return (
       <motion.div
+        ref={doneRef}
+        tabIndex={-1}
+        role="status"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl bg-[#0A1525]/90 border border-gold/30 backdrop-blur-xl px-6 py-8 text-center shadow-2xl shadow-black/50"
+        className="scroll-mt-28 rounded-2xl bg-[#0A1525]/90 border border-gold/30 backdrop-blur-xl px-6 py-8 text-center shadow-2xl shadow-black/50"
       >
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gold/15 text-gold">
           <CheckCircle2 size={26} />
@@ -333,7 +355,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
 
   // text-base (16px) prevents iOS Safari from auto-zooming on input focus
   const inputCls =
-    "w-full rounded-md bg-white/[0.045] border border-white/20 px-3.5 py-2.5 font-sans text-base text-white placeholder:text-white/70 outline-none transition-all duration-200 focus:border-gold focus:bg-white/[0.08] focus:ring-2 focus:ring-gold/25";
+    "w-full scroll-mt-28 rounded-md bg-white/[0.045] border border-white/20 px-3.5 py-2.5 font-sans text-base text-white placeholder:text-white/70 outline-none transition-all duration-200 focus:border-gold focus:bg-white/[0.08] focus:ring-2 focus:ring-gold/25";
   const selectCls =
     inputCls + " cursor-pointer appearance-none pr-9";
 
@@ -362,8 +384,8 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
 
         {compact && <p className="seller-form-progress" aria-live="polite">{step === 1 ? t.step1Progress : t.step2Progress}</p>}
         {/* Address — Step 1 on mobile, always visible on desktop */}
-        {compact && !valuation && <label htmlFor={addressId} className="seller-form-address-label">{t.compactAddress}</label>}
-        <div className="relative" hidden={valuation}>
+        {compact && !valuation && step === 1 && <label htmlFor={addressId} className="seller-form-address-label">{t.compactAddress}</label>}
+        <div className="relative" hidden={valuation || (compact && step === 2)}>
           <MapPin size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gold z-10" />
           <input
             required
@@ -383,21 +405,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
           />
         </div>
 
-        <div className="mt-2" hidden={valuation}>
-            <div className="relative">
-              <select
-                name="city"
-                value={form.city}
-                onChange={update("city")}
-                className={selectCls}
-                aria-label="Market"
-              >
-                {valuation && <option value="" />}
-                {t.markets.map((m) => <option key={m}>{m}</option>)}
-              </select>
-              <span aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-gold/60 text-xs">▾</span>
-            </div>
-        </div>
+        <input type="hidden" name="city" value={matchCityFromAddress(form.propertyAddress)} />
 
         {/* Mobile Step 1 button */}
         {step === 1 && (
@@ -412,7 +420,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
 
         {/* Mobile Step 2 active address indicator */}
         {step === 2 && !valuation && (
-          <div className={`${compact ? "seller-form-address-summary " : ""}mt-2.5 flex items-center justify-between rounded bg-white/[0.04] px-3 py-1.5 text-xs text-white/70 border border-white/10 ${progressiveDesktop ? "" : "lg:hidden"}`}>
+          <div className={`${compact ? "seller-form-address-summary " : ""}mt-2.5 flex items-center justify-between rounded bg-white/[0.04] px-3 py-1.5 text-xs text-white/70 border border-white/10 ${progressiveDesktop || compact ? "" : "lg:hidden"}`}>
             <span className="truncate max-w-[220px] text-white/90 font-medium">📍 {form.propertyAddress}</span>
             <button
               type="button"
@@ -447,10 +455,12 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
               {compact && <span>{t.phone}</span>}
               <input
               required={step === 2}
+              ref={phoneRef}
               name="phone"
               type="tel"
               value={form.phone}
-              onChange={update("phone")}
+              onChange={(e) => { setPhoneInvalid(false); update("phone")(e); }}
+              aria-invalid={phoneInvalid}
               placeholder={t.phone}
               autoComplete="tel"
               inputMode="tel"
@@ -484,7 +494,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
               value={form.timeline}
               onChange={update("timeline")}
               className={selectCls}
-              aria-label="Timeline"
+              aria-label={t.timeline}
             >
               {t.timelines.map((tl) => <option key={tl}>{tl}</option>)}
             </select>

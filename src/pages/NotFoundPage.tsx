@@ -24,9 +24,9 @@ export default function NotFoundPage() {
       </Helmet>
       <Navbar />
       <main id="main-content" className="flex min-h-[70vh] flex-col items-center justify-center bg-bone-warm px-6 py-24 text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">404</p>
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">404</p>
         <h1 className="mt-5 font-serif text-5xl text-navy lg:text-6xl">Page Not Found</h1>
-        <p className="mx-auto mt-6 max-w-md font-sans text-base leading-relaxed text-navy/60">
+        <p className="mx-auto mt-6 max-w-md font-sans text-base leading-relaxed text-navy/75">
           The page you're looking for doesn't exist or has been moved.
         </p>
         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">

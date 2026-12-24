@@ -130,18 +130,18 @@ export const SPAIN_MARKETS: SpainMarket[] = [
     description:
       "Salamanca, Chamberí, La Moraleja: prepare su propiedad de Madrid para agentes compradores del área de Miami. Carlos Uzcategui, FL SL705771.",
     keywords:
-      "vender piso Madrid comprador internacional, vender propiedad barrio Salamanca, vender chalet La Moraleja, Madrid vender comprador latinoamericano, vender ático Madrid, Puerta de Hierro venta, Chamberí vender piso",
-    heroTitle: "ante el mismo comprador que ya opera en Miami.",
+      "vender piso Madrid comprador internacional, vender propiedad barrio Salamanca, vender chalet La Moraleja, vender ático Madrid, Puerta de Hierro venta, Chamberí vender piso",
+    heroTitle: "ante agentes compradores del sur de Florida.",
     heroSub:
-      "Madrid y Miami comparten comprador. Las familias mexicanas, venezolanas, colombianas y argentinas que compran en Salamanca o La Moraleja son, con frecuencia, las mismas que ya tienen patrimonio en Brickell, Key Biscayne o Coral Gables — y muchas trabajan con un agente en Miami.",
-    whyHeading: "Madrid es el mercado español con el solape más directo con la cartera de un agente de Miami.",
+      "Carlos prepara la ficha de su propiedad en español e inglés y la presenta a agentes del sur de Florida que representan a compradores. Su agencia en Madrid conserva el encargo.",
+    whyHeading: "Una propiedad de Madrid se entiende en Miami cuando la ficha está completa.",
     whyBody:
-      "No es una afinidad cultural genérica: es el mismo perfil patrimonial moviéndose entre dos ciudades. Un agente comprador de Miami que ya representa a una familia latinoamericana en Brickell entiende sin traducción qué significa un piso en Jerónimos o un chalet en Puerta de Hierro. Lo que le falta no es contexto — es una ficha profesional en su formato, con superficies, régimen de comunidad y cargas expresados como él los lee.",
+      "Un agente de Miami necesita datos que el anuncio habitual no siempre incluye: superficies construidas y útiles, régimen de comunidad, gastos, cargas y estado de la reforma. Con esa ficha en español e inglés puede evaluar un piso en Jerónimos o un chalet en Puerta de Hierro y enviarlo a su cliente.",
     cards: [
       {
-        label: "Perfil del comprador",
-        value: "Capital latinoamericano",
-        sub: "El grupo que los agentes del área de Miami ya representan a diario en su propio mercado",
+        label: "A quién se presenta",
+        value: "Agentes compradores",
+        sub: "Profesionales del sur de Florida que representan a compradores",
       },
       {
         label: "Producto dominante",
@@ -150,8 +150,8 @@ export const SPAIN_MARKETS: SpainMarket[] = [
       },
       {
         label: "Paralelismo con Miami",
-        value: "Cartera compartida",
-        sub: "Una misma familia con patrimonio en las dos ciudades — el solape más directo de todos los mercados españoles",
+        value: "Piso y torre, chalet y casa",
+        sub: "Tipos de vivienda que un agente de Brickell o Coral Gables compara a diario",
       },
     ],
     submarkets: [
@@ -167,11 +167,11 @@ export const SPAIN_MARKETS: SpainMarket[] = [
       "Pozuelo de Alarcón",
     ],
     miamiLink:
-      "La familia que compra en Recoletos y la que compra en Key Biscayne responden al mismo criterio: seguridad jurídica, colegio internacional cerca, liquidez de la zona y una comunidad que ya conoce. Un agente de Miami que trabaja ese perfil puede evaluar una propiedad de Madrid en minutos — siempre que la ficha esté completa y en su idioma profesional.",
+      "Quien compra en Recoletos y quien compra en Key Biscayne hacen preguntas parecidas: seguridad jurídica, gastos de comunidad, estado del edificio y facilidad para volver a vender. La ficha las responde antes de la primera llamada.",
     faqs: [
       {
         q: "¿Por qué un comprador de Miami miraría Madrid?",
-        a: "Porque en muchos casos ya está mirando. El patrimonio latinoamericano que sostiene buena parte del prime madrileño tiene con frecuencia presencia simultánea en el sur de Florida, y ese comprador se apoya en su agente estadounidense para operar. La mesa no crea esa demanda: la hace visible en el canal profesional donde ese agente trabaja.",
+        a: "Algunos compradores del sur de Florida también buscan vivienda en Europa y consultan primero a su agente habitual. La mesa pone la ficha de su propiedad al alcance de ese agente. No se garantiza comprador, precio ni plazo.",
       },
       {
         q: "¿Mi agencia de Madrid sigue llevando la operación?",

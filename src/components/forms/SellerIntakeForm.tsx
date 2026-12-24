@@ -7,6 +7,7 @@ import { CONTACT, PUBLIC_COMPLIANCE } from "../../constants";
 import { trackLead, trackFunnelEvent, pushEvent, navigateAfterTracking } from "../../lib/analytics";
 import { getAttribution, getLeadSource } from "../../lib/attribution";
 import { submitWithBackup } from "../../lib/leadNotify";
+import { recordSellerAddress } from "../../lib/sellerAddress";
 import { usePropertyPhotos } from "../../lib/leadPhotos";
 import { PropertyPhotosField } from "./PropertyPhotosField";
 import { SellerPropertyMap } from "./SellerPropertyMap";
@@ -229,17 +230,7 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
 
     // Record the partial lead immediately — even if the visitor never
     // completes step 2, Carlos sees the address in the lead sheet.
-    fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: encodeForm({
-        "form-name": "seller-valuation-step1",
-        "bot-field": "",
-        ...property,
-        sourcePage: `${effectiveSourcePage}-${origin}`.slice(0, 200),
-        ...getAttribution(),
-      }),
-    }).catch(() => {});
+    recordSellerAddress(property, `${effectiveSourcePage}-${origin}`);
     trackFunnelEvent("seller_intake_step1", { city: property.city, page: effectiveSourcePage });
     pushEvent("valuation_start", { form_name: "seller-intake", page: effectiveSourcePage });
 
@@ -380,8 +371,10 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
     );
   }
 
+  // An email is needed only when the reply goes there: by choice, or to send available times.
+  const emailRequired = form.preferredContact === "Email" || time;
   const phoneRequired = form.preferredContact !== "Email" || form.messagingConsent === "yes";
-  const slim = step === 2 || ["home-value", "market-data"].includes(sourcePage);
+  const slim = step === 2 || ["home-value", "market-data", "sell-south-florida", "es-vender"].includes(sourcePage);
   const contactLinks = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
       <span className="text-white/55">{t("Prefer to talk now?","¿Prefiere hablar ahora?")}</span>
@@ -491,14 +484,14 @@ export function SellerIntakeForm({ sourcePage = "seller-intake", es=false, start
             <Field label={t("Full Name *","Nombre completo *")}>
               <input required name="name" type="text" autoComplete="name" placeholder={t("Your name","Su nombre")} className="form-input text-base" value={form.name} onChange={set("name")} />
             </Field>
-            <Field label={t("Email Address *","Correo electrónico *")}>
-              <input required name="email" type="email" autoComplete="email" placeholder="your@email.com" className="form-input text-base" value={form.email} onChange={set("email")} />
+            <Field label={!phoneRequired ? t("Phone / WhatsApp (optional)","Teléfono / WhatsApp (opcional)") : t("Phone / WhatsApp *","Teléfono / WhatsApp *")}>
+              <input required={phoneRequired} name="phone" type="tel" autoComplete="tel" placeholder="+1" className="form-input text-base" value={form.phone} onChange={set("phone")} />
             </Field>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field label={!phoneRequired ? t("Phone / WhatsApp (optional)","Teléfono / WhatsApp (opcional)") : t("Phone / WhatsApp *","Teléfono / WhatsApp *")}>
-              <input required={phoneRequired} name="phone" type="tel" autoComplete="tel" placeholder="+1" className="form-input text-base" value={form.phone} onChange={set("phone")} />
+            <Field label={emailRequired ? t("Email Address *","Correo electrónico *") : t("Email Address (optional)","Correo electrónico (opcional)")}>
+              <input required={emailRequired} name="email" type="email" autoComplete="email" placeholder={t("your@email.com","nombre@correo.com")} className="form-input text-base" value={form.email} onChange={set("email")} />
             </Field>
             <Field label={t("Preferred Contact *","Contacto preferido *")}>
               <select required name="preferredContact" className="form-input w-full text-base" value={form.preferredContact} onChange={set("preferredContact")}>

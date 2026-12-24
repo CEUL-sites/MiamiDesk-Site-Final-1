@@ -8,10 +8,10 @@ type FooterLink = { name: string; href: string };
 // the Spanish page where one exists and keeps the English target otherwise.
 const NAVIGATION_ES: FooterLink[] = [
   { name: "Vender",      href: "/es/vender" },
-  { name: "Valoración",  href: "/home-value" },
+  { name: "Valoración",  href: "/es/vender#informe" },
   { name: "Comprar",     href: "/es/comprar" },
   { name: "Agentes",     href: "/es/agentes" },
-  { name: "Global Desk", href: "/global-desk" },
+  { name: "Global Desk", href: "/es/spain-desk" },
   { name: "Journal",     href: "/journal" },
   { name: "Contacto",    href: "/es/contacto" },
 ];
@@ -162,11 +162,11 @@ const COPY = {
     rights: "Todos los derechos reservados",
     bottomLinks: [
       { name: "Vender en el sur de Florida", href: "/es/vender" },
-      { name: "Valoración gratuita de su vivienda", href: "/home-value" },
+      { name: "Valoración gratuita de su vivienda", href: "/es/vender#informe" },
       { name: "Comprar en el sur de Florida", href: "/es/comprar" },
       { name: "Buscar propiedades", href: "/es/propiedades" },
       { name: "Ventas cerradas y bajo contrato", href: "/es/informe-de-mercado" },
-      { name: "Global Desk", href: "/global-desk" },
+      { name: "Global Desk", href: "/es/spain-desk" },
       { name: "Agentes y referidos", href: "/es/agentes" },
       { name: "Journal", href: "/journal" },
       { name: "Contacto", href: "/es/contacto" },
@@ -242,10 +242,10 @@ export function Footer() {
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.12em] text-white/60">
             United Realty Group
           </p>
-          <div className="space-y-3 font-sans text-sm text-white/75">
+          <div className="space-y-1 font-sans text-sm text-white/75 md:space-y-3">
             <p>
               {t.directWhatsapp}{" "}
-              <a href={CONTACT.phoneUSLink} className="text-white underline underline-offset-2 hover:text-gold">
+              <a href={CONTACT.phoneUSLink} className="inline-flex min-h-11 items-center text-white underline underline-offset-2 hover:text-gold md:min-h-0">
                 {CONTACT.phoneUS}
               </a>
             </p>
@@ -256,7 +256,7 @@ export function Footer() {
                   href={CONTACT.whatsappSpain}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white underline underline-offset-2 hover:text-gold"
+                  className="inline-flex min-h-11 items-center text-white underline underline-offset-2 hover:text-gold md:min-h-0"
                 >
                   {CONTACT.phoneSpain}
                 </a>
@@ -264,7 +264,7 @@ export function Footer() {
             )}
             <p>
               {t.inquiries}{" "}
-              <a href={`mailto:${CONTACT.email}`} className="text-white underline underline-offset-2 hover:text-gold">
+              <a href={`mailto:${CONTACT.email}`} className="inline-flex min-h-11 items-center text-white underline underline-offset-2 hover:text-gold md:min-h-0">
                 {CONTACT.email}
               </a>
             </p>
@@ -273,17 +273,17 @@ export function Footer() {
               {t.brokerageOffice}{" "}
               <a
                 href={`tel:${CONTACT.officePhoneUS.replace(/[^0-9+]/g, "")}`}
-                className="text-white/75 underline underline-offset-2 hover:text-gold"
+                className="inline-flex min-h-11 items-center text-white/75 underline underline-offset-2 hover:text-gold md:min-h-0"
               >
                 {CONTACT.officePhoneUS}
               </a>
             </p>
-            <div className="pt-2 flex flex-col gap-2">
+            <div className="flex flex-col md:gap-2 md:pt-2">
               <a
                 href={CONTACT.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold hover:text-gold-soft transition-colors"
+                className="inline-flex min-h-11 items-center gap-1.5 font-mono md:min-h-0 text-xs uppercase tracking-[0.12em] text-gold hover:text-gold-soft transition-colors"
               >
                 {t.linkedin}
               </a>
@@ -291,13 +291,13 @@ export function Footer() {
                 href={CONTACT.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold hover:text-gold-soft transition-colors"
+                className="inline-flex min-h-11 items-center gap-1.5 font-mono md:min-h-0 text-xs uppercase tracking-[0.12em] text-gold hover:text-gold-soft transition-colors"
               >
                 {t.youtube}
               </a>
               <a
                 href={es ? "/es/contacto" : "/contact"}
-                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-white/70 hover:text-gold transition-colors"
+                className="inline-flex min-h-11 items-center gap-1.5 font-mono md:min-h-0 text-xs uppercase tracking-[0.12em] text-white/70 hover:text-gold transition-colors"
               >
                 {t.consultation}
               </a>
@@ -314,23 +314,23 @@ export function Footer() {
           <h2 className="font-mono mb-4 text-xs uppercase tracking-[0.12em] text-gold font-semibold">
             {t.servicesHeading}
           </h2>
-          <div className="space-y-2.5 font-sans text-sm">
+          <div className="font-sans text-sm md:space-y-2.5">
             {navigation.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
-                className="block py-1 text-white/75 transition-colors hover:text-gold"
+                className="block py-3 text-white/75 transition-colors hover:text-gold md:py-1"
               >
                 {item.name}
               </a>
             ))}
-            <a href="/market-data" className="block py-1 text-white/75 transition-colors hover:text-gold">
+            <a href="/market-data" className="block py-3 text-white/75 transition-colors hover:text-gold md:py-1">
               {t.marketData}
             </a>
-            <a href="/reviews" className="block py-1 text-white/75 transition-colors hover:text-gold">
+            <a href="/reviews" className="block py-3 text-white/75 transition-colors hover:text-gold md:py-1">
               {t.reviews}
             </a>
-            <a href="/about" className="block py-1 text-white/75 transition-colors hover:text-gold">
+            <a href="/about" className="block py-3 text-white/75 transition-colors hover:text-gold md:py-1">
               {t.about}
             </a>
           </div>
@@ -343,13 +343,13 @@ export function Footer() {
           <p className="font-sans text-xs text-white/70 leading-relaxed mb-3">
             {t.bilateralBody}
           </p>
-          <div className="space-y-2 font-sans text-sm">
-            <a href="/vender-madrid" className="block py-1 text-white/75 transition-colors hover:text-gold">Vender en Madrid</a>
-            <a href="/vender-marbella" className="block py-1 text-white/75 transition-colors hover:text-gold">Vender en Marbella</a>
-            <a href="/vender-costa-blanca" className="block py-1 text-white/75 transition-colors hover:text-gold">Vender en Costa Blanca</a>
-            <a href="/vender-ibiza" className="block py-1 text-white/75 transition-colors hover:text-gold">Vender en Ibiza</a>
-            <a href="/vender-barcelona" className="block py-1 text-white/75 transition-colors hover:text-gold">Vender en Barcelona</a>
-            <a href="/vender-valencia" className="block py-1 text-white/75 transition-colors hover:text-gold">Vender en Valencia</a>
+          <div className="font-sans text-sm md:space-y-2">
+            <a href="/vender-madrid" className="block py-3 text-white/75 transition-colors hover:text-gold md:py-1">Vender en Madrid</a>
+            <a href="/vender-marbella" className="block py-3 text-white/75 transition-colors hover:text-gold md:py-1">Vender en Marbella</a>
+            <a href="/vender-costa-blanca" className="block py-3 text-white/75 transition-colors hover:text-gold md:py-1">Vender en Costa Blanca</a>
+            <a href="/vender-ibiza" className="block py-3 text-white/75 transition-colors hover:text-gold md:py-1">Vender en Ibiza</a>
+            <a href="/vender-barcelona" className="block py-3 text-white/75 transition-colors hover:text-gold md:py-1">Vender en Barcelona</a>
+            <a href="/vender-valencia" className="block py-3 text-white/75 transition-colors hover:text-gold md:py-1">Vender en Valencia</a>
             <a href="/spain-mls-listing" className="block text-gold underline underline-offset-2 transition-colors hover:text-gold-soft text-xs pt-1">
               {t.spainFramework}
             </a>
@@ -383,9 +383,9 @@ export function Footer() {
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold/90 mb-2.5 font-medium">
                   {es ? group.headingEs : group.headingEn}
                 </p>
-                <div className="space-y-1 font-sans text-sm text-white/75">
+                <div className="font-sans text-sm text-white/75 md:space-y-1">
                   {group.cities.map((c) => (
-                    <a key={c.href} href={es && c.es ? c.es : c.href} className="block hover:text-gold transition-colors">
+                    <a key={c.href} href={es && c.es ? c.es : c.href} className="block py-3 transition-colors hover:text-gold md:py-0">
                       {t.sellIn} {c.city}
                     </a>
                   ))}
@@ -418,9 +418,9 @@ export function Footer() {
             <div className="font-mono text-xs uppercase tracking-[0.12em] text-white/60">
               © {new Date().getFullYear()} HomesProfessional.com — {t.rights}
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-xs uppercase tracking-widest text-white/70">
+            <div className="flex flex-wrap items-center justify-center gap-x-5 font-mono md:gap-y-2 text-xs uppercase tracking-widest text-white/70">
               {t.bottomLinks.map((link) => (
-                <a key={link.href} href={link.href} className="transition-colors hover:text-gold">
+                <a key={link.href} href={link.href} className="inline-flex min-h-11 items-center transition-colors hover:text-gold md:min-h-0">
                   {link.name}
                 </a>
               ))}

@@ -12,7 +12,7 @@ test('the seller introduction keeps the planner and the review feed without the 
   assert.match(html, /Plan what comes next\./);
   assert.match(html, /href="#list-here"/);
   assert.match(html, /id="client-reviews"/);
-  assert.match(html, /Interactive Feed · Click any review card/);
+  assert.match(html, /Client reviews\. Tap one to read it in full\./);
   assert.match(html, /Diego Tolotto/);
   assert(!html.includes('Client experiences'));
   assert(!html.includes('Pause rotating reviews'));
@@ -24,7 +24,7 @@ test('the Spanish seller introduction keeps the planner and the review feed with
   assert.match(html, /Venda su casa\./);
   assert.match(html, /Planifique su próxima etapa\./);
   assert.match(html, /href="#list-here"/);
-  assert.match(html, /Haga clic en cualquier tarjeta/);
+  assert.match(html, /Opiniones de clientes\. Toque una/);
   assert.match(html, /Diego Tolotto/);
   assert(!html.includes('Experiencias de clientes'));
   assert(!html.includes('Pausar reseñas'));

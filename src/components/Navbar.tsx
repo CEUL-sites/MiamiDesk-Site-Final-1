@@ -93,6 +93,7 @@ export function Navbar() {
   const talkHref = currentPath === "/contact" || currentPath === "/es/contacto" ? "#listing-request"
     : currentPath === "/sell" ? "#contact"
     : currentPath === "/es/vender" ? "#informe"
+    : currentPath.startsWith("/vender-") ? "#consulta"
     : es ? "/es#list-here"
     : currentPath === "/" || currentPath.startsWith("/sell-") ? "/#list-here"
     : "/contact";

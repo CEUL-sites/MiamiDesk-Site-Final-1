@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { BadgeCheck, ExternalLink, Star, X } from "lucide-react";
 import { type Review, REALTOR_PROFILE_URL, formatReviewDateLong } from "../../data/reviews";
 import { CONTACT } from "../../constants";
+import { useDialogFocus } from "../../lib/useDialogFocus";
 
 export function ReviewModal({
   review,
@@ -14,6 +15,8 @@ export function ReviewModal({
 }) {
   const es = lang === "es";
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(Boolean(review), dialogRef);
 
   useEffect(() => {
     if (!review) return;
@@ -37,6 +40,7 @@ export function ReviewModal({
   return (
     <div
       className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-navy-deep/85 p-4 backdrop-blur-md"
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={es ? `Reseña de ${review.name}` : `Review by ${review.name}`}
@@ -53,13 +57,13 @@ export function ReviewModal({
           type="button"
           onClick={onClose}
           aria-label={es ? "Cerrar" : "Close"}
-          className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center border border-white/15 bg-navy/80 text-white/75 transition-colors hover:border-gold hover:text-gold focus:outline-none focus:ring-2 focus:ring-gold"
+          className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center border border-white/15 bg-navy/80 text-white/75 transition-colors hover:border-gold hover:text-gold focus:outline-none focus:ring-2 focus:ring-gold"
         >
           <X size={18} />
         </button>
 
         {/* Header */}
-        <div className="flex flex-wrap items-center gap-3 pr-10">
+        <div className="flex flex-wrap items-center gap-3 pr-12">
           <div className="flex gap-1" role="img" aria-label={`${review.rating} out of 5 stars`}>
             {Array.from({ length: review.rating }).map((_, i) => (
               <Star key={i} size={16} className="fill-gold text-gold" />

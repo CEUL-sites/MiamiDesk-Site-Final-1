@@ -87,8 +87,6 @@ export function Hero({ lang = "en", onAddressSubmit }: { lang?: HomeLang; onAddr
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       block: "start",
     });
-    const inputEl = target?.querySelector<HTMLInputElement>('input[name="propertyAddress"]');
-    inputEl?.focus({ preventScroll: true });
     trackMicroConversion("hp_cta_click", { type: "quick_address_hero", location: "hero_quick_intake" });
   }
 

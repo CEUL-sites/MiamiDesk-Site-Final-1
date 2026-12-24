@@ -46,8 +46,8 @@ export function ReviewMarquee({
         <span className={`inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] ${dark ? "text-gold" : "text-gold-ink"}`}>
           <Sparkles size={12} />
           {es
-            ? "Haga clic en cualquier tarjeta para abrir la reseña completa verificada"
-            : "Interactive Feed · Click any review card to open full verified story"}
+            ? "Opiniones de clientes. Toque una para leerla completa."
+            : "Client reviews. Tap one to read it in full."}
         </span>
       </div>
 
@@ -94,7 +94,7 @@ export function ReviewMarquee({
                 </p>
               </div>
               <span className={`font-mono text-xs uppercase tracking-[0.12em] group-hover:underline ${dark ? "text-gold" : "text-gold-ink"}`}>
-                {es ? "Leer más →" : "Full Story →"}
+                {es ? "Leer más →" : "Read more →"}
               </span>
             </div>
           </button>
