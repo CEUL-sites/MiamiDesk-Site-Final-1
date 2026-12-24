@@ -34,7 +34,7 @@ A Plantation, FL home for sale in December 2026 that stands out on the numbers: 
 | Waterfront | Yes, lake views per the listing |
 | Private pool | No |
 | Days on market | 158 |
-| Property tax | $10,534 (2025 tax year) |
+| Estimated property tax for a buyer | $18,604.71 a year (our calculation, not from the MLS; see the tax note below) |
 | Association fee | $52 per month |
 | Listed improvements | Roof 2018; A/C units 2023 and 2017; accordion hurricane shutters; 2-car garage |
 
@@ -78,7 +78,7 @@ Price per square foot is a starting point, not a verdict. Before an offer become
 1. **A full inspection plus a four-point and wind-mitigation report.** The roof is listed as 2018; its documents and permit history affect both the inspection and the insurance premium.
 2. **The flood picture.** Check the [FEMA Flood Map Service Center](https://msc.fema.gov/portal/home) for the flood zone, and ask for the seller's flood disclosure, which Florida requires under [section 689.302, Florida Statutes](https://www.flsenate.gov/Laws/Statutes/2025/689.302), including any past flood insurance claims.
 3. **An insurance quote during the inspection period.** This post shows no insurance figure, because none can be stated reliably without a quote for this house.
-4. **The tax reset.** The $10,534 is the current owner's 2025 bill. A buyer's bill is reassessed after the sale and depends on homestead status. The [Broward County Property Appraiser](https://web.bcpa.net/bcpaclient/) shows the current assessment and exemptions.
+4. **The tax bill after the sale.** Estimated property taxes are $18,604.71 a year. That is the $950,000 list price multiplied by Broward County's 2026 countywide average rate of 19.5839 per $1,000, using the [Florida Department of Revenue method](https://floridarevenue.com/property/Pages/TaxEstimator.aspx). Tax rates vary within a county. The estimate does not include non-ad valorem assessments, exemptions, discounts or other tax benefits, such as the transfer of a homestead assessment difference. For a figure specific to this address, use the [Broward County Property Appraiser's tax estimator](https://web.bcpa.net/bcpaclient/#/Tax-Estimator).
 5. **The association documents.** At $52 per month the fee is modest, but the rules, any special assessments and the estoppel figures still need to be read before closing.
 6. **The lake.** Ask what the lot rights include: bank maintenance, docks or seawalls if any, and whether the lake is part of a drainage district.
 
@@ -115,7 +115,7 @@ Prefer a direct conversation? WhatsApp +1 954-865-6622 or email contact@carlosre
 
 ## Source and Compliance Notes
 
-Sources: Southeast Florida MLS (Bridge IDX), listing B26052010 and ZIP 33324 closed sales, pulled December 22, 2026 at 6:49 AM ET · [FEMA Flood Map Service Center](https://msc.fema.gov/portal/home) · [Florida Statutes, section 689.302 (2025)](https://www.flsenate.gov/Laws/Statutes/2025/689.302) · [Broward County Property Appraiser](https://web.bcpa.net/bcpaclient/) · Association network and United Realty Group figures from the HomesProfessional verified figures register.
+Sources: Southeast Florida MLS (Bridge IDX), listing B26052010 and ZIP 33324 closed sales, pulled December 22, 2026 at 6:49 AM ET · [FEMA Flood Map Service Center](https://msc.fema.gov/portal/home) · [Florida Statutes, section 689.302 (2025)](https://www.flsenate.gov/Laws/Statutes/2025/689.302) · [Florida Department of Revenue, 2026 countywide average millage rates and estimation method](https://floridarevenue.com/property/Pages/TaxEstimator.aspx) · [Broward County Property Appraiser's tax estimator](https://web.bcpa.net/bcpaclient/#/Tax-Estimator) · Association network and United Realty Group figures from the HomesProfessional verified figures register.
 
 Listing information is provided in part through the IDX program of the Miami and South Florida REALTORS®. Information deemed reliable but not guaranteed and should be independently verified. Properties displayed may be listed by other brokerages. This property is listed by LoKation; Carlos Uzcategui is not the listing agent. Status and price were checked on the day of publication and may change.
 
