@@ -59,7 +59,7 @@ Federal capital-gains timing sits alongside your Florida property-tax plan and c
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across Miami-Dade, Broward, and Palm Beach. As a Certified Luxury Home Marketing Specialist (CLHMS) and Certified Seller Representative, Carlos helps owners model estimated net proceeds and coordinate listing calendars alongside their CPA and closing counsel in English or Spanish.
+Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across Miami-Dade, Broward, and Palm Beach. As a Certified Luxury Home Marketing Specialist (CLHMS) and Seller Representative Specialist (SRS), Carlos helps owners model estimated net proceeds and coordinate listing calendars alongside their CPA and closing counsel in English or Spanish.
 
 ### 2. The Structural Distribution Advantage
 

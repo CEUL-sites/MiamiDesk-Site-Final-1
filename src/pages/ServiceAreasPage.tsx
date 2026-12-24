@@ -98,7 +98,7 @@ export default function ServiceAreasPage() {
       <main id="main-content" className="min-h-screen bg-white-soft pb-20 lg:pb-0">
         <Navbar />
 
-        <section className="bg-navy-deep px-6 pt-20 pb-12 text-center md:pt-28">
+        <section className="bg-navy-deep px-6 pt-32 pb-12 text-center md:pt-36">
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Service Areas · South Florida</p>
           <h1 className="mx-auto mt-5 max-w-3xl font-serif text-4xl leading-tight text-white md:text-5xl" style={{ textWrap: "balance" }}>
             Based in Weston, working across{" "}

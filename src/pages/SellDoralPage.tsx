@@ -1,249 +1,69 @@
-import { Helmet } from "react-helmet-async";
-import { JsonLd } from "../components/SEO/JsonLd";
-import { BadgeCheck, ChevronRight } from "lucide-react";
-import { Navbar } from "../components/Navbar";
-import { LocalSellerHero } from "../components/LocalSellerHero";
-import { Footer } from "../components/Footer";
-import { MobileStickyCTA } from "../components/MobileStickyCTA";
-import { DesktopStickyCTA } from "../components/DesktopStickyCTA";
-import { ExitIntentModal } from "../components/ExitIntentModal";
-import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
-import { HeroSellerForm } from "../components/HeroSellerForm";
-import { NeighborhoodMarketStats } from "../components/NeighborhoodMarketStats";
-import { CityListingsSample } from "../components/CityListingsSample";
-import { CityClosedSales } from "../components/CityClosedSales";
-import { NearbyMarkets } from "../components/NearbyMarkets";
-import { FaqAccordion } from "../components/FaqAccordion";
-import { CONTACT } from "../constants";
-import { AGGREGATE_RATING } from "../data/reviews";
+import { CitySellerPage, type CitySellerContent } from "../components/CitySellerPage";
 
-const DORAL_FAQS = [
-  {
-    q: "What is the current home market like in Doral, FL?",
-    a: "Doral's residential market includes master-planned communities with newer construction single-family homes and townhomes across a range of price points. Per Miami and South Florida REALTORS® MLS data, pricing varies by community, lot size, build year, and proximity to major corridors. Carlos provides a community-specific pricing analysis as part of every seller strategy review.",
+const PAGE: CitySellerContent = {
+  slug: "sell-doral",
+  sourcePage: "sell-doral",
+  city: "Doral",
+  seo: {
+    title: "Sell Your Home in Doral, FL | Listing Agent",
+    description: "What could your Doral home sell for? Request a private review with Carlos Uzcategui: recent comparable sales, a price range, and estimated proceeds.",
+    ogTitle: "Sell Your Home in Doral, FL | Listing Agent",
+    ogDescription: "What could your Doral home sell for? Request a private review with Carlos Uzcategui: recent comparable sales, a price range, and estimated proceeds.",
   },
-  {
-    q: "How long does it take to sell a home in Doral?",
-    a: "Doral homes in communities with strong HOA management, good schools, and competitive pricing tend to draw more buyer-agent interest, particularly correctly priced homes with complete HOA documentation. Timeline varies by price range and community. This is not a guarantee of outcome; Carlos provides a property-specific estimate during the strategy review.",
+  alternate: { en: "sell-doral", es: "es/vender-doral" },
+  trail: [
+    { name: "Sell in South Florida", path: "/sell" },
+    { name: "Sell in Doral", path: "/sell-doral" },
+  ],
+  service: { name: "Seller representation and MLS listing - Doral, FL" },
+  hero: {
+    title: "Sell your Doral home.",
+    second: "Price it to compete with new construction.",
+    summary: "A buyer may visit your home and a builder's model in one afternoon. Carlos compares price, condition and monthly costs, then shows clearly what your home already includes.",
   },
-  {
-    q: "Do you work with sellers and buyers' agents in English and Spanish?",
-    a: "Yes. Carlos and our team work in English and Spanish, with local sellers and with owners who live outside Florida. Every Doral listing is offered to all qualified buyers through the Miami MLS and its syndication channels, in line with fair housing law.",
+  local: {
+    title: "A newer home nearby changes the comparison.",
+    paragraphs: [
+      "Much of Doral is made up of planned communities, many of them gated, with single-family homes, townhomes and condos built in different years. An owner there can compete with a neighbor and with newer homes a short drive away.",
+      "Carlos looks at both. He starts with sales in your community, then checks what newer homes offer at a similar price. Finished landscaping, window coverings, appliances and upgrades already in place belong in that comparison, and in your listing.",
+    ],
+    factorsTitle: "What moves the price of a Doral home",
+    factors: [
+      { title: "Community and build year", body: "Homes in the same community and from the same building phase give the closest comparison." },
+      { title: "Newer homes for sale", body: "Builder prices and incentives nearby can change how a buyer sees your asking price." },
+      { title: "Fees and rules", body: "Association fees, rental rules and any assessment are part of the buyer's decision." },
+      { title: "Upgrades already in place", body: "Flooring, kitchens, storage and outdoor work should be listed with dates and receipts." },
+    ],
   },
-  {
-    q: "What community types are most in demand in Doral?",
-    a: "Gated communities with newer construction, controlled access, and strong HOA management consistently attract the deepest buyer pools in Doral. Communities with proximity to top-rated schools and the Doral corridor typically generate more competitive offer activity. Carlos provides a community-level demand assessment as part of the seller strategy review.",
-  },
-  {
-    q: "What is the seller strategy review?",
-    a: "A free, confidential session where our team reviews your property, its MLS positioning potential, current market comparables, and distribution strategy — with no listing commitment required. Submit the form below or contact Carlos directly via WhatsApp.",
-  },
-];
+  faqs: [
+    {
+      q: "What is the current home market like in Doral, FL?",
+      a: "Doral has planned communities with single-family homes, townhomes and condos, many of them of newer construction. Prices vary by community, lot size, build year and access to main roads. Carlos prepares a price analysis for your own community, using MLS data from Miami and South Florida REALTORS®, as part of every seller review.",
+    },
+    {
+      q: "How long does it take to sell a home in Doral?",
+      a: "Timing varies by price range, community, condition and the number of similar homes for sale. A price supported by recent sales and complete association documents help avoid delays. Carlos discusses timing for your property during the review. This is not a guarantee of outcome.",
+    },
+    {
+      q: "Do you work with sellers and buyers' agents in English and Spanish?",
+      a: "Yes. Carlos and our team work in English and Spanish, with local sellers and with owners who live outside Florida. Every Doral listing is offered to all qualified buyers through the MLS and the websites that receive its listings, in line with fair housing law.",
+    },
+    {
+      q: "How does my community affect the sale of a Doral home?",
+      a: "Buyers compare the build year, amenities, access, association fees and rules of each community. The way an association is managed and funded also matters, because buyers and lenders may review its documents. Carlos compares your community with the alternatives nearby during the seller review.",
+    },
+    {
+      q: "What is the seller strategy review?",
+      a: "It is a free, confidential conversation about your property, recent comparable sales, the likely price range and how the listing would reach buyers. There is no commitment to list. Use the form on this page or contact Carlos on WhatsApp.",
+    },
+  ],
+  guides: [
+    { href: "/journal/selling-doral-home-2026", title: "Selling your Doral home: price, documents and reach" },
+    { href: "/journal/doral-home-prices-may-2026-market-report", title: "Doral home prices: May 2026 market report" },
+    { href: "/journal/hoa-impact-home-sale-south-florida-2026", title: "How HOA finances affect your sale price" },
+  ],
+};
 
 export default function SellDoralPage() {
-  return (
-    <>
-      <Helmet>
-        <title>Doral Home Value &amp; Seller Review | Carlos Uzcategui</title>
-        <meta name="description" content="What could your Doral home sell for? Request a private review with Carlos Uzcategui: recent comparable sales, a price range, and estimated proceeds." />
-        <link rel="canonical" href="https://homesprofessional.com/sell-doral" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://homesprofessional.com/sell-doral" />
-        <meta property="og:title" content="Doral Home Value &amp; Seller Review | Carlos Uzcategui" />
-        <meta property="og:description" content="What could your Doral home sell for? Request a private review with Carlos Uzcategui: recent comparable sales, a price range, and estimated proceeds." />
-        <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Doral Home Value &amp; Seller Review | Carlos Uzcategui" />
-        <meta name="twitter:description" content="What could your Doral home sell for? Request a private review with Carlos Uzcategui: recent comparable sales, a price range, and estimated proceeds." />
-        <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
-        <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/sell-doral" />
-        <link rel="alternate" hrefLang="en" href="https://homesprofessional.com/sell-doral" />
-        <link rel="alternate" hrefLang="es" href="https://homesprofessional.com/es/vender-doral" />
-      </Helmet>
-      <JsonLd id="sell-doral-breadcrumb" data={{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://homesprofessional.com/" },
-            { "@type": "ListItem", "position": 2, "name": "Sell in South Florida", "item": "https://homesprofessional.com/sell" },
-            { "@type": "ListItem", "position": 3, "name": "Sell in Doral", "item": "https://homesprofessional.com/sell-doral" }
-          ]
-        }} />
-      <JsonLd id="sell-doral-faq" data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": DORAL_FAQS.map(faq => ({
-            "@type": "Question",
-            "name": faq.q,
-            "acceptedAnswer": { "@type": "Answer", "text": faq.a }
-          }))
-        }} />
-      <JsonLd id="sell-doral-service" data={{
-          "@context": "https://schema.org",
-          "@type": "Service",
-          "name": "Seller representation and MLS listing — Doral, FL",
-          "serviceType": "Real estate listing and seller representation",
-          "areaServed": { "@type": "City", "name": "Doral", "addressRegion": "FL", "addressCountry": "US" },
-          "provider": { "@id": "https://homesprofessional.com/#agent" },
-          "url": "https://homesprofessional.com/sell-doral"
-        }} />
-      <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-20 lg:pb-0">
-        <Navbar />
-
-        <LocalSellerHero city="Doral">
-          <HeroSellerForm progressiveDesktop defaultMarket={1} sourcePage="sell-doral-hero" />
-        </LocalSellerHero>
-
-        {/* Market positioning */}
-        <section className="bg-ivory py-14 md:py-20">
-          <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Why Doral</p>
-            <h2 className="mt-5 max-w-3xl font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
-              A master-planned market built around newer construction and airport access.
-            </h2>
-            <p className="mt-6 max-w-3xl font-sans text-base leading-relaxed text-ink-primary/65">
-              Doral combines newer construction, gated communities, schools, and proximity to Miami International Airport
-              and major expressways. Buyers relocating from elsewhere in South Florida, out of state and abroad weigh those
-              community features, HOA documentation and commute access when they compare Doral homes.
-            </p>
-            <div className="mt-10 grid gap-px border border-hairline bg-hairline sm:grid-cols-3">
-              {[
-                { label: "Housing Mix", value: "Newer Construction", sub: "Single-family homes, townhomes and condos across gated communities" },
-                { label: "Community Type", value: "Master-Planned & Gated", sub: "Newer construction with strong HOA management" },
-                { label: "Access", value: "Airport + Corridors", sub: "Proximity to MIA and major expressways drives relocation demand" },
-              ].map((stat) => (
-                <div key={stat.label} className="bg-white p-7">
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{stat.label}</p>
-                  <p className="mt-3 font-serif text-2xl text-navy-deep">{stat.value}</p>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/70">{stat.sub}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Distribution advantage */}
-        <section className="bg-navy-deep py-14 md:py-20 text-white">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="grid gap-12 md:grid-cols-2 md:items-center">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">The Network Advantage</p>
-                <h2 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">
-                  Your Doral listing reaches every buyer,<br />
-                  <em className="italic text-gold">everywhere they're looking.</em>
-                </h2>
-                <p className="mt-6 font-sans text-base leading-relaxed text-white/65">
-                  Professional MLS activation through United Realty Group means your property enters the network of a Florida brokerage with 3,500+ agents across the Florida office network — not a portal, but a coordinated professional infrastructure.
-                </p>
-                <ul className="mt-8 space-y-3">
-                  {[
-                    "Miami and South Florida REALTORS® MLS — 93,000 members",
-                    "Eligible syndication across 200+ global portals in 19 languages",
-                    "United Realty Group — 3,500+ agents across the Florida office network",
-                    "Bilingual English and Spanish representation",
-                    "437+ international agreements across 75+ countries",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-3 font-sans text-sm text-white/70">
-                      <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gold" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="space-y-px border border-white/10">
-                {[
-                  { label: "Strategy", text: "Pricing analysis + CMA specific to your Doral community and build year" },
-                  { label: "Positioning", text: "Professional MLS activation through United Realty Group" },
-                  { label: "Distribution", text: "Buyer-agent outreach + international referral network" },
-                  { label: "Negotiation", text: "Offer review, terms strategy, and closing coordination" },
-                ].map((step) => (
-                  <div key={step.label} className="flex gap-6 bg-navy p-6">
-                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold w-24 flex-shrink-0 pt-0.5">{step.label}</span>
-                    <p className="font-sans text-sm text-white/65">{step.text}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="border-t border-gold/20 bg-navy py-12 md:py-20 text-white">
-          <div className="mx-auto max-w-4xl px-6">
-            <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Doral Sellers Ask</p>
-              <h2 className="mt-4 font-serif text-4xl leading-tight text-white lg:text-5xl">Common questions.</h2>
-            </div>
-            <FaqAccordion faqs={DORAL_FAQS} />
-          </div>
-        </section>
-
-        {/* Journal crosslinks */}
-        <section className="bg-ivory py-12 md:py-16">
-          <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-6">Doral Market Research</p>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <a href="/journal/selling-doral-home-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Strategy</p>
-                <h3 className="font-serif text-lg text-navy-deep leading-snug">Selling Your Doral Home — How Pricing, HOA Documentation and Buyer-Agent Reach Shape the Result</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the market analysis →</p>
-              </a>
-              <a href="/journal/doral-home-prices-may-2026-market-report" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Market Analysis</p>
-                <h3 className="font-serif text-lg text-navy-deep leading-snug">Selling a Doral Home in 2026: Price, Buyer Profile, and Distribution Before Launch</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the Doral market analysis →</p>
-              </a>
-              <a href="/journal/hoa-impact-home-sale-south-florida-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Strategy</p>
-                <h3 className="font-serif text-lg text-navy-deep leading-snug">HOA Financials and Your Home's Sale Price — What Doral Sellers Need to Know</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the HOA guide →</p>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Full city snapshot from the period recorded in cityMarketStats.ts. */}
-        <NeighborhoodMarketStats city="Doral" />
-        <CityListingsSample city="Doral" />
-        <CityClosedSales city="Doral" />
-        <NearbyMarkets current="sell-doral" />
-
-        {/* Confidential intake */}
-        <section className="bg-navy-deep py-16 md:py-24" id="contact">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="mb-10 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Doral Seller Review</p>
-              <h2 className="mt-3 font-serif text-3xl text-white">Request a private property positioning review.</h2>
-              <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/60">
-                No listing commitment required. Our team reviews every Doral submission before responding.
-              </p>
-            </div>
-            <SellerIntakeForm sourcePage="sell-doral" />
-            <div className="mt-6 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              <BadgeCheck size={14} className="text-gold" />
-              Confidential · Licensed Professional · Equal Housing Opportunity
-            </div>
-          </div>
-        </section>
-
-        {/* Footer breadcrumb */}
-        <section className="bg-ivory py-6 border-t border-hairline">
-          <div className="mx-auto max-w-5xl px-6">
-            <p className="font-sans text-xs text-ink-primary/70">
-              <a href="/" className="hover:text-gold">Home</a>
-              {" · "}
-              <a href="/sell" className="hover:text-gold">Sell in South Florida</a>
-              {" · "}
-              Doral, FL
-            </p>
-          </div>
-        </section>
-
-        <Footer />
-        <MobileStickyCTA />
-        <DesktopStickyCTA />
-        <ExitIntentModal />
-      </main>
-    </>
-  );
+  return <CitySellerPage content={PAGE} />;
 }

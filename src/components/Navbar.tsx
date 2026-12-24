@@ -39,12 +39,18 @@ const NAV_ITEMS_ES: NavItem[] = [
   { name: "Contacto",    href: "/es/contacto", menuOnly: true },
 ];
 
-/** Brokerage first and larger; Carlos beneath it. Text, so it stays sharp and readable at every size. */
-function Wordmark({ className = "" }: { className?: string }) {
+/**
+ * Brokerage first and larger; Carlos and his Florida licence beneath it. Text, so it stays sharp at every size.
+ * REALTOR® stands alone after the name: no describing word next to it, and the date belongs to the licence.
+ */
+function Wordmark({ es, className = "" }: { es: boolean; className?: string }) {
   return (
     <span className={`flex flex-col leading-none ${className}`}>
-      <span className="whitespace-nowrap font-serif text-[1.55rem] leading-tight sm:text-[1.9rem]">United Realty Group</span>
+      <span className="whitespace-nowrap font-serif text-[1.55rem] leading-[1.1] sm:text-[1.9rem]">United Realty Group</span>
       <span className="mt-0.5 whitespace-nowrap font-sans text-sm font-medium">Carlos Uzcategui, REALTOR®</span>
+      <span className="mt-0.5 whitespace-nowrap font-sans text-[13px] font-medium">
+        {es ? "Con licencia en Florida desde 2001" : "Licensed in Florida since 2001"}
+      </span>
     </span>
   );
 }
@@ -87,6 +93,7 @@ export function Navbar() {
   const talkHref = currentPath === "/contact" || currentPath === "/es/contacto" ? "#listing-request"
     : currentPath === "/sell" ? "#contact"
     : currentPath === "/es/vender" ? "#informe"
+    : currentPath.startsWith("/vender-") ? "#consulta"
     : es ? "/es#list-here"
     : currentPath === "/" || currentPath.startsWith("/sell-") ? "/#list-here"
     : "/contact";
@@ -173,10 +180,10 @@ export function Navbar() {
       <nav
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         onLight
-          ? "bg-white/97 backdrop-blur-xl border-b border-bone/60 shadow-sm py-3"
+          ? "bg-white/97 backdrop-blur-xl border-b border-bone/60 shadow-sm py-2"
           : seasonalVisible
             ? "bg-gradient-to-b from-navy-deep/70 to-transparent pt-0 pb-3.5"
-            : "bg-gradient-to-b from-navy-deep/70 to-transparent py-5"
+            : "bg-gradient-to-b from-navy-deep/70 to-transparent pt-3.5 pb-4"
       }`}
     >
       {seasonalVisible && (
@@ -197,7 +204,7 @@ export function Navbar() {
           <span aria-hidden="true" className="hidden sm:block h-px w-10 md:w-16 bg-gradient-to-l from-transparent to-gold/55" />
         </p>
       )}
-      <div className={`mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 lg:px-8 ${seasonalVisible ? "pt-2.5" : ""}`}>
+      <div className={`mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 lg:px-8 ${seasonalVisible ? "pt-1.5" : ""}`}>
 
         {/* ── Logo ──────────────────────────────────────────── */}
         <a
@@ -208,7 +215,7 @@ export function Navbar() {
             onLight ? "text-navy" : "text-white"
           } ${hideNavbarLogo ? "pointer-events-none opacity-0" : "opacity-100"}`}
         >
-          <Wordmark />
+          <Wordmark es={es} />
         </a>
 
         {/* ── Desktop nav ───────────────────────────────────── */}
@@ -287,7 +294,7 @@ export function Navbar() {
               {/* Drawer header */}
               <div className="flex items-start justify-between">
                 <a href={es ? "/es" : "/"} onClick={() => closeMenu()} className="text-white">
-                  <Wordmark />
+                  <Wordmark es={es} />
                 </a>
                 <button
                   type="button"

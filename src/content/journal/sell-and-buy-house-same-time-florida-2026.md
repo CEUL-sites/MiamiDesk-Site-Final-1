@@ -126,7 +126,7 @@ Features describe a property. Distribution determines its price. Listing on the 
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Seller Representative Specialist (SRS).
 
 Our team works in English and Spanish. When an owner is selling and buying at once, we map both transactions on one timeline before the listing goes live: the target closing date, the occupancy or extended-closing terms we will ask for, and the point at which the next purchase can be written. We coordinate with the owner's lender and closing attorney, and we say plainly when a question belongs with them rather than with us.
 

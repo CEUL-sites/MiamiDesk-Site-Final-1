@@ -29,21 +29,23 @@ export interface UrgCityPageContent {
   county: "Miami-Dade" | "Broward" | "Palm Beach";
   /** urgOffices.json branch id for the URG office in this city. */
   officeId: string;
-  /** MLS `City` value for the live listings sample. */
+  /** MLS `City` value for the closed sales and current listings. */
   mlsZone: string;
   title: string;
   metaDescription: string;
+  heroTitle: string;
+  heroSecond: string;
+  /** Two sentences, at most 38 words. */
   heroIntro: string;
+  /** Claim about price or the sale, at most 9 words. */
   contextHeading: string;
   context: string[];
   areasHeading: string;
   areas: UrgCityArea[];
   /** Explains what the official city figures do and do not cover. */
   dataNote?: string;
-  sellerPoints: string[];
   buyerPoints: string[];
   faqs: UrgCityFaq[];
-  nearby: string[];
 }
 
 export const URG_CITY_PAGES: UrgCityPageContent[] = [
@@ -53,30 +55,27 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Palm Beach",
     officeId: "boca-raton",
     mlsZone: "Boca Raton",
-    title: "Boca Raton Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Boca Raton, FL | Listing Agent",
     metaDescription:
       "Real estate agent for Boca Raton sellers and buyers: pricing from official city data, MLS positioning and negotiation. Carlos Uzcategui, United Realty Group.",
+    heroTitle: "Sell your Boca Raton home.",
+    heroSecond: "East and west are two different markets.",
     heroIntro:
-      "Boca Raton runs from Intracoastal and beach-side homes in the east to gated golf communities in the west, and the two halves price very differently. Carlos prices each home against its own segment, then positions it on the MLS for the buyer agents who work that segment.",
-    contextHeading: "Two markets under one name.",
+      "Boca Raton runs from Intracoastal homes in the east to gated golf communities in the west. Carlos prices yours against sales on its own side of the city, not against a citywide average.",
+    contextHeading: "The right comparison depends on your side of town.",
     context: [
       "East of I-95, value follows water: Intracoastal frontage, dock depth, bridge clearance and distance to the beach. Downtown, condos and townhomes around Mizner Park trade on walkability and building condition.",
-      "West of the Turnpike, many homes carry a Boca Raton mailing address but sit in unincorporated Palm Beach County, inside gated golf and country-club communities. There, club membership rules, HOA fees and the age of the roof and systems shape the price as much as square footage does.",
+      "In west Boca, many homes carry a Boca Raton mailing address but sit in unincorporated Palm Beach County, some of them inside gated golf and country-club communities. There, club membership rules, HOA fees and the age of the roof and systems shape the price as much as square footage does.",
     ],
     areasHeading: "Where Boca Raton pricing changes",
     areas: [
-      { name: "Downtown and Mizner Park", note: "Condos and townhomes priced on building, amenities and walkability" },
-      { name: "Intracoastal and east Boca", note: "Waterfront single-family homes where dock and bridge details move value" },
-      { name: "Central Boca near FAU", note: "Established single-family streets close to I-95 and Glades Road" },
-      { name: "West Boca (unincorporated)", note: "Gated golf and country-club communities with membership terms to review" },
+      { name: "Downtown and Mizner Park", note: "Condos and townhomes priced on building, amenities and walkability." },
+      { name: "Intracoastal and east Boca", note: "Waterfront single-family homes where dock and bridge details move value." },
+      { name: "Central Boca", note: "Established single-family streets close to I-95 and Glades Road." },
+      { name: "West Boca (unincorporated)", note: "Gated golf and country-club communities with membership terms to review." },
     ],
     dataNote:
-      "The official figures below cover the City of Boca Raton. Homes in unincorporated west Boca are reported under Palm Beach County, so Carlos prices those from their own community's sales.",
-    sellerPoints: [
-      "A pricing review built on sales inside your own segment, east or west of I-95",
-      "Club, HOA and waterfront documents gathered before the first showing",
-      "MLS positioning aimed at the buyer agents active in your price band",
-    ],
+      "The official figures on this page cover the City of Boca Raton. Homes in unincorporated west Boca are reported under Palm Beach County, so Carlos prices those from their own community's sales.",
     buyerPoints: [
       "A short list matched to budget, commute and club preferences",
       "Review of HOA, club equity and insurance costs before you offer",
@@ -95,12 +94,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
         q: "What drives value for waterfront homes in east Boca?",
         a: "Frontage, seawall condition, dock depth, distance to the inlet and fixed-bridge clearance. Each one is verified per property, because two homes on the same canal can suit very different boats.",
       },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales in its segment, a suggested pricing range and a distribution plan. There is no listing commitment.",
-      },
     ],
-    nearby: ["sell-delray-beach", "sell-boynton-beach", "sell-lighthouse-point", "sell-coral-springs"],
   },
   {
     slug: "sell-boynton-beach",
@@ -108,30 +102,27 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Palm Beach",
     officeId: "boynton-beach",
     mlsZone: "Boynton Beach",
-    title: "Boynton Beach Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Boynton Beach, FL | Listing Agent",
     metaDescription:
       "Boynton Beach real estate agent for sellers and buyers: city-limit and west Boynton pricing, 55+ community rules, MLS positioning. United Realty Group.",
+    heroTitle: "Sell your Boynton Beach home.",
+    heroSecond: "Price it by community, coast to turnpike.",
     heroIntro:
-      "Boynton Beach covers a coastal city with a marina downtown and, to the west along Jog Road, a large spread of gated and age-restricted communities. Each part has its own buyer pool and its own paperwork, and Carlos plans the sale around both.",
-    contextHeading: "A coastal city and a gated western corridor.",
+      "Carlos prices your home from sales in its own community and gathers the association paperwork before you list. A condo by the marina and a house off Jog Road are two very different sales.",
+    contextHeading: "Your community's rules are part of the sale.",
     context: [
       "East of I-95 the city has older single-family streets, Intracoastal condos and the marina district, where waterfront access and building condition lead the price conversation.",
-      "West of the Turnpike, around Jog Road and Hagen Ranch Road, most homes sit in planned communities, many of them age-restricted (55+). Association approval, lease rules and community fees decide who can buy and how quickly the sale can close.",
+      "Farther west, around Jog Road and Hagen Ranch Road, most homes sit in planned communities, many of them age-restricted (55+). Association approval, lease rules and community fees are part of every sale there.",
     ],
     areasHeading: "Where Boynton Beach pricing changes",
     areas: [
-      { name: "Downtown and the marina district", note: "Condos and townhomes near the Intracoastal and the inlet" },
-      { name: "Coastal single-family streets", note: "Older homes east of I-95 where updates and flood zone matter" },
-      { name: "West Boynton planned communities", note: "Gated communities with association approval and fee schedules" },
-      { name: "Age-restricted (55+) communities", note: "Resale governed by community rules on occupancy and leasing" },
+      { name: "Downtown and the marina district", note: "Condos and townhomes near the Intracoastal and the inlet." },
+      { name: "Coastal single-family streets", note: "Older homes east of I-95 where updates and flood zone matter." },
+      { name: "West Boynton planned communities", note: "Gated communities with association approval and fee schedules." },
+      { name: "Age-restricted (55+) communities", note: "Resale governed by community rules on occupancy and leasing." },
     ],
     dataNote:
-      "The official figures below cover the City of Boynton Beach. Much of west Boynton is unincorporated Palm Beach County and is priced from its own community's sales.",
-    sellerPoints: [
-      "Association approval steps and documents prepared before you list",
-      "Pricing from sales in your own community, not a citywide average",
-      "MLS positioning for buyer agents who work your community type",
-    ],
+      "The official figures on this page cover the City of Boynton Beach. Much of west Boynton is unincorporated Palm Beach County and is priced from its own community's sales.",
     buyerPoints: [
       "A clear read on association rules, fees and approval steps",
       "Comparison of coastal and western options against your budget",
@@ -148,14 +139,9 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
       },
       {
         q: "Is it better to price against the city or the community?",
-        a: "Against your own community and segment. Citywide figures are useful context, but sales inside your community, of similar age and layout, are what appraisers and buyers compare.",
-      },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales, a suggested pricing range and a distribution plan, with no listing commitment.",
+        a: "Against your own community. Citywide figures are useful context, but sales inside your community, of similar age and layout, are what appraisers and buyers compare.",
       },
     ],
-    nearby: ["sell-delray-beach", "sell-boca-raton", "sell-wellington", "sell-royal-palm-beach"],
   },
   {
     slug: "sell-cooper-city",
@@ -163,27 +149,24 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Broward",
     officeId: "cooper-city",
     mlsZone: "Cooper City",
-    title: "Cooper City Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Cooper City, FL | Listing Agent",
     metaDescription:
-      "Cooper City real estate agent next door to Weston: pricing from official city data, lot and pool value drivers, MLS positioning. United Realty Group.",
+      "Cooper City real estate agent near Weston: pricing from official city data, lot and pool value drivers, MLS positioning. United Realty Group.",
+    heroTitle: "Sell your Cooper City home.",
+    heroSecond: "Lot, pool and roof carry the price.",
     heroIntro:
-      "Cooper City sits beside Davie, Pembroke Pines and Southwest Ranches, close to Carlos's Weston office. It is a low-density city of single-family homes, many on larger lots, and buyers compare it directly with its neighbors.",
-    contextHeading: "A small city that buyers shop against its neighbors.",
+      "Buyers often look at Cooper City alongside Davie, Pembroke Pines and Weston. Carlos works from the nearby Weston office and sets a price that holds up in that side-by-side comparison.",
+    contextHeading: "Buyers compare it with the cities next door.",
     context: [
-      "Most of Cooper City is single-family housing, from 1970s and 1980s ranch homes to newer gated communities in the west. Lot size, pool, roof age and impact windows separate one listing from the next more than the neighborhood name does.",
+      "Most of Cooper City is single-family housing, from 1970s and 1980s ranch homes to newer gated communities such as Monterra. Lot size, pool, roof age and impact windows separate one listing from the next more than the neighborhood name does.",
       "Because buyers often search Cooper City, Weston and Pembroke Pines together, a listing here has to hold up in a side-by-side comparison. Carlos prices against sales across all three where the homes are truly comparable.",
     ],
     areasHeading: "Where Cooper City pricing changes",
     areas: [
-      { name: "Embassy Lakes", note: "Established lake community with varied lot and model sizes" },
-      { name: "Rock Creek", note: "Golf-course setting where view and updates move value" },
-      { name: "Monterra", note: "Newer gated community with townhomes and single-family homes" },
-      { name: "East Cooper City streets", note: "Older ranch homes on larger lots, priced on condition and land" },
-    ],
-    sellerPoints: [
-      "Pricing that holds up against Weston and Pembroke Pines comparables",
-      "Condition items buyers check first (roof, windows, AC) reviewed up front",
-      "MLS positioning for the buyer agents working west Broward",
+      { name: "Embassy Lakes", note: "Established lake community with varied lot and model sizes." },
+      { name: "Rock Creek", note: "Established streets priced on lot, view and updates." },
+      { name: "Monterra", note: "Newer gated community with townhomes and single-family homes." },
+      { name: "East Cooper City streets", note: "Older ranch homes on larger lots, priced on condition and land." },
     ],
     buyerPoints: [
       "Side-by-side comparison of Cooper City, Weston and Pembroke Pines options",
@@ -203,12 +186,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
         q: "Do buyers compare Cooper City with Weston?",
         a: "Often. Many buyers search the two together, along with Pembroke Pines and Davie, so the listing is positioned to stand up in that comparison.",
       },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales, a suggested pricing range and a distribution plan, with no listing commitment.",
-      },
     ],
-    nearby: ["sell-weston", "sell-pembroke-pines", "sell-plantation", "sell-tamarac"],
   },
   {
     slug: "sell-delray-beach",
@@ -216,30 +194,27 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Palm Beach",
     officeId: "delray-beach",
     mlsZone: "Delray Beach",
-    title: "Delray Beach Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Delray Beach, FL | Listing Agent",
     metaDescription:
       "Delray Beach real estate agent for sellers and buyers: downtown, beach and west Delray pricing from official data, MLS positioning. United Realty Group.",
+    heroTitle: "Sell your Delray Beach home.",
+    heroSecond: "Here, price changes block by block.",
     heroIntro:
-      "Delray Beach is priced block by block: distance to Atlantic Avenue and the beach, lot size near downtown, and in the west, community rules. Carlos builds the pricing review around those details before the home reaches the MLS.",
-    contextHeading: "Downtown, the beach, and the communities to the west.",
+      "Distance to Atlantic Avenue, the size of the lot and the rules of a western community can each change the price. Carlos studies those details with you before the home reaches the MLS.",
+    contextHeading: "The lot can matter as much as the house.",
     context: [
       "Near Atlantic Avenue and the Pineapple Grove arts district, buyers pay for walkability, and many older lots are valued for what can be built on them. Along the beach and the Intracoastal, frontage and building condition lead.",
       "West of I-95, much of what carries a Delray Beach address is in planned or age-restricted communities, some in unincorporated Palm Beach County. Community approval and fees are part of every sale there.",
     ],
     areasHeading: "Where Delray Beach pricing changes",
     areas: [
-      { name: "Atlantic Avenue and downtown", note: "Walkable streets where lot and redevelopment value can lead" },
-      { name: "Pineapple Grove", note: "Arts district north of Atlantic with townhomes and renovated homes" },
-      { name: "Beach and Intracoastal", note: "Condos and waterfront homes priced on frontage and building" },
-      { name: "West Delray communities", note: "Planned and 55+ communities with approval steps and fees" },
+      { name: "Atlantic Avenue and downtown", note: "Walkable streets where lot and redevelopment value can lead." },
+      { name: "Pineapple Grove", note: "Arts district north of Atlantic with townhomes and renovated homes." },
+      { name: "Beach and Intracoastal", note: "Condos and waterfront homes priced on frontage and building." },
+      { name: "West Delray communities", note: "Planned and 55+ communities with approval steps and fees." },
     ],
     dataNote:
-      "The official figures below cover the City of Delray Beach. Western communities outside city limits are priced from their own sales.",
-    sellerPoints: [
-      "Pricing that separates house value from land value where that applies",
-      "Community and condo documents gathered before the first showing",
-      "MLS positioning for buyer agents active in your part of Delray",
-    ],
+      "The official figures on this page cover the City of Delray Beach. Western communities outside city limits are priced from their own sales.",
     buyerPoints: [
       "Options compared by distance to downtown, the beach and your commute",
       "Condo reserve and inspection status reviewed before you offer",
@@ -252,18 +227,13 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
       },
       {
         q: "What should condo sellers prepare in Delray Beach?",
-        a: "The association's budget, reserve study and any inspection reports required under Florida's condominium safety laws. Buyers and lenders ask for these early, so having them ready avoids delays.",
+        a: "The association's budget, reserve study and any inspection reports required under Florida's condominium safety laws. Buyers and lenders ask for these early, so it helps to have them ready.",
       },
       {
         q: "Are west Delray homes inside the city?",
         a: "Some are and some are in unincorporated Palm Beach County. Carlos confirms the jurisdiction for each property, since it affects taxes, services and which sales data applies.",
       },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales, a suggested pricing range and a distribution plan, with no listing commitment.",
-      },
     ],
-    nearby: ["sell-boca-raton", "sell-boynton-beach", "sell-wellington", "sell-lighthouse-point"],
   },
   {
     slug: "sell-hialeah",
@@ -271,27 +241,24 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Miami-Dade",
     officeId: "hialeah",
     mlsZone: "Hialeah",
-    title: "Hialeah Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Hialeah, FL | Listing Agent",
     metaDescription:
       "Hialeah real estate agent for sellers and buyers: pricing from official city data, duplex and single-family know-how, bilingual service. United Realty Group.",
+    heroTitle: "Sell your Hialeah home.",
+    heroSecond: "Get the permits right before you list.",
     heroIntro:
-      "Hialeah's housing is mostly mid-century single-family homes, duplexes and condos, close to Miami International Airport and the Palmetto Expressway. Carlos prices each property on its own condition, permits and income potential, and works in English and Spanish.",
-    contextHeading: "Homes, duplexes and income property close to the airport.",
+      "Many Hialeah homes have been added to over the years, and buyers’ lenders ask about it. Carlos checks the permit history first, then prices the home or duplex with you, in English or Spanish.",
+    contextHeading: "Permits can change what a buyer can pay.",
     context: [
       "Many Hialeah homes have been expanded over the decades. Whether additions and conversions are permitted affects financing, appraisal and the price buyers can pay, so Carlos checks permit history before setting the price.",
-      "Duplexes and small multi-unit buildings attract both owner-occupants and investors, who value them on rent and expenses. Those listings need the rent roll and leases ready when the first buyer agent calls.",
+      "Duplexes and small multi-unit buildings are valued on rent and expenses as well as condition. Those listings need the leases and a list of current rents ready before the first showing.",
     ],
     areasHeading: "Where Hialeah pricing changes",
     areas: [
-      { name: "Central Hialeah", note: "Mid-century single-family homes and duplexes near the Palmetto" },
-      { name: "West Hialeah", note: "Newer single-family homes and townhomes toward the Turnpike" },
-      { name: "Leah Arts District area", note: "Light-industrial blocks with nearby residential streets" },
-      { name: "Condo buildings", note: "Older and newer buildings priced on association health and fees" },
-    ],
-    sellerPoints: [
-      "Permit history reviewed up front so additions don't surprise a lender",
-      "Rent rolls and leases organized for duplex and income-property buyers",
-      "Bilingual English and Spanish communication through closing",
+      { name: "Central Hialeah", note: "Mid-century single-family homes and duplexes near the Palmetto." },
+      { name: "West Hialeah", note: "Newer single-family homes and townhomes toward the Turnpike." },
+      { name: "Leah Arts District area", note: "Light-industrial blocks with nearby residential streets." },
+      { name: "Condo buildings", note: "Older and newer buildings priced on association health and fees." },
     ],
     buyerPoints: [
       "Permit and condition questions answered before you make an offer",
@@ -301,22 +268,17 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     faqs: [
       {
         q: "Do unpermitted additions affect a Hialeah sale?",
-        a: "They can. Lenders and appraisers may not count unpermitted space, which narrows the buyer pool. Carlos checks the permit record early so you can decide whether to price around it or resolve it first. Legal and permit questions go to the city or a licensed professional.",
+        a: "They can. Lenders and appraisers may not count unpermitted space, which can limit what a buyer is able to finance. Carlos checks the permit record early so you can decide whether to price around it or resolve it first. Either way, ask an attorney what you must disclose to the buyer. Permit questions go to the city or a licensed professional.",
       },
       {
         q: "How are duplexes priced in Hialeah?",
-        a: "On comparable duplex sales and on income: current rents, lease terms and expenses. Having leases and a rent roll ready helps buyer agents and lenders move.",
+        a: "On comparable duplex sales and on income: current rents, lease terms and expenses. Having the leases and a list of current rents ready lets buyers and lenders check the numbers.",
       },
       {
         q: "Can I work with Carlos in Spanish?",
         a: "Yes. Carlos works in English and Spanish at every stage, from the first review to closing.",
       },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales, a suggested pricing range and a distribution plan, with no listing commitment.",
-      },
     ],
-    nearby: ["sell-doral", "sell-miami", "sell-kendall", "sell-pembroke-pines"],
   },
   {
     slug: "sell-lighthouse-point",
@@ -324,27 +286,24 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Broward",
     officeId: "lighthouse-point",
     mlsZone: "Lighthouse Point",
-    title: "Lighthouse Point Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Lighthouse Point, FL | Listing Agent",
     metaDescription:
       "Lighthouse Point real estate agent for canal-front sellers and buyers: dock, seawall and inlet details, official city data, MLS positioning. United Realty Group.",
+    heroTitle: "Sell your Lighthouse Point home.",
+    heroSecond: "The water behind it sets the price.",
     heroIntro:
-      "Lighthouse Point is a small Broward city of canal-front homes near the Hillsboro Inlet. Price here depends on the water: canal width, dock and seawall condition, and the route to the inlet. Carlos documents those details before the home is listed.",
-    contextHeading: "A boating city where the water sets the price.",
+      "Before your home is listed, Carlos records the dock, the seawall, the canal and the route to Hillsboro Inlet. Those facts explain why two houses on nearby canals can have different prices.",
+    contextHeading: "The dock and seawall are part of the price.",
     context: [
       "Most single-family homes in Lighthouse Point sit on canals with access to the Intracoastal and the Hillsboro Inlet. Buyers compare frontage, dock size, lift capacity and seawall age, and they ask about the route to open water.",
-      "Ocean access does not mean every boat fits: fixed bridges, canal depth and turning room differ from street to street. Carlos records these facts for each listing so buyer agents can match the right boat owner to the right home.",
+      "Ocean access does not mean every boat fits: fixed bridges, canal depth and turning room differ from street to street. Carlos records these facts for each listing so buyers can check the home against their own boat.",
     ],
     areasHeading: "Where Lighthouse Point pricing changes",
     areas: [
-      { name: "Wide-canal frontage", note: "Homes with room for larger boats, priced on frontage and dock" },
-      { name: "Interior canals", note: "Quieter water where bridge clearance and depth set the buyer pool" },
-      { name: "Dry-lot streets", note: "Non-waterfront homes priced on lot, updates and proximity to the water" },
-      { name: "Condos near the Intracoastal", note: "Older buildings priced on association condition and fees" },
-    ],
-    sellerPoints: [
-      "Dock, lift, seawall and route-to-inlet facts documented for buyer agents",
-      "Pricing from closely matched waterfront sales, not a city average",
-      "MLS positioning for agents who work with boating buyers",
+      { name: "Wide-canal frontage", note: "Homes with room for larger boats, priced on frontage and dock." },
+      { name: "Interior canals", note: "Homes where bridge clearance and depth decide which boats fit." },
+      { name: "Dry-lot streets", note: "Non-waterfront homes priced on lot, updates and proximity to the water." },
+      { name: "Condos near the Intracoastal", note: "Older buildings priced on association condition and fees." },
     ],
     buyerPoints: [
       "Homes matched to your boat's size, draft and air clearance",
@@ -362,14 +321,9 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
       },
       {
         q: "Why do the condo figures differ so much from the house figures?",
-        a: "Most condos in the city are in older buildings, while single-family homes are mostly waterfront. The official figures below report the two separately for that reason.",
-      },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales, a suggested pricing range and a distribution plan, with no listing commitment.",
+        a: "Most condos in the city are in older buildings, while single-family homes are mostly waterfront. The official figures on this page report the two separately for that reason.",
       },
     ],
-    nearby: ["sell-pompano-beach", "sell-boca-raton", "sell-fort-lauderdale", "sell-coral-springs"],
   },
   {
     slug: "sell-palm-beach-gardens",
@@ -377,27 +331,24 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Palm Beach",
     officeId: "palm-beach-gardens",
     mlsZone: "Palm Beach Gardens",
-    title: "Palm Beach Gardens Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Palm Beach Gardens, FL | Listing Agent",
     metaDescription:
       "Palm Beach Gardens real estate agent: golf and club communities, PGA corridor pricing from official city data, MLS positioning. United Realty Group.",
+    heroTitle: "Sell your Palm Beach Gardens home.",
+    heroSecond: "Put the club terms in the plan early.",
     heroIntro:
-      "Palm Beach Gardens is built around golf and club communities along the PGA Boulevard and Donald Ross Road corridors. Club terms, community fees and home condition shape what buyers can pay, and Carlos builds them into the price from the start.",
-    contextHeading: "Club communities and the PGA corridor.",
+      "In many Palm Beach Gardens communities, a buyer pays club and association costs on top of the price. Carlos gathers those terms first and builds them into your asking price and selling plan.",
+    contextHeading: "Club costs change what a buyer can pay.",
     context: [
       "A large share of homes sit inside gated golf communities such as PGA National, BallenIsles, Mirasol and Old Palm. Membership categories, initiation fees and annual dues differ widely, so two similar houses can carry very different total costs for a buyer.",
-      "Closer to The Gardens Mall and PGA Boulevard, condos and townhomes trade on location and building condition. Buyers relocating to northern Palm Beach County often compare the Gardens with Jupiter and North Palm Beach in the same search.",
+      "Closer to The Gardens Mall and PGA Boulevard, condos and townhomes trade on location and building condition. Buyers often compare the Gardens with Jupiter and North Palm Beach in the same search.",
     ],
     areasHeading: "Where Palm Beach Gardens pricing changes",
     areas: [
-      { name: "PGA National", note: "Resort community with a range of home types and club options" },
-      { name: "BallenIsles and Mirasol", note: "Gated club communities where membership terms affect price" },
-      { name: "Old Palm and newer gated estates", note: "Higher price points priced on lot, finish and club" },
-      { name: "PGA Boulevard condos and townhomes", note: "Close to shopping and offices, priced on building and fees" },
-    ],
-    sellerPoints: [
-      "Club and community costs laid out so buyers see the full picture",
-      "Pricing from sales inside your own community and membership type",
-      "MLS positioning for buyer agents working northern Palm Beach County",
+      { name: "PGA National", note: "Resort community with a range of home types and club options." },
+      { name: "BallenIsles and Mirasol", note: "Gated club communities where membership terms affect price." },
+      { name: "Old Palm and newer gated estates", note: "Homes priced on lot, finish and club terms." },
+      { name: "PGA Boulevard condos and townhomes", note: "Close to shopping and offices, priced on building and fees." },
     ],
     buyerPoints: [
       "Club communities compared on total cost, not price alone",
@@ -411,18 +362,13 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
       },
       {
         q: "Do buyers compare Palm Beach Gardens with Jupiter?",
-        a: "Often. Buyers moving to northern Palm Beach County tend to search the Gardens, Jupiter and North Palm Beach together, so the listing is positioned for that comparison.",
+        a: "Often. Many buyers search the Gardens, Jupiter and North Palm Beach together, so Carlos prices with those alternatives in mind.",
       },
       {
         q: "Does the URG Palm Beach Gardens office help with my sale?",
-        a: "United Realty Group has a branch on Donald Ross Road, part of the same brokerage network. Carlos's license is held at the Weston office, and he leads the pricing, marketing and negotiation for your sale.",
-      },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales, a suggested pricing range and a distribution plan, with no listing commitment.",
+        a: "United Realty Group has a branch on Donald Ross Road, part of the same brokerage. Carlos's license is held at the Weston office, and he leads the pricing, marketing and negotiation for your sale.",
       },
     ],
-    nearby: ["sell-royal-palm-beach", "sell-wellington", "sell-boynton-beach", "sell-delray-beach"],
   },
   {
     slug: "sell-royal-palm-beach",
@@ -430,30 +376,27 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Palm Beach",
     officeId: "royal-palm-beach",
     mlsZone: "Royal Palm Beach",
-    title: "Royal Palm Beach Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Royal Palm Beach, FL | Listing Agent",
     metaDescription:
       "Royal Palm Beach real estate agent for sellers and buyers: lake and canal homes, official village data, MLS positioning. United Realty Group.",
+    heroTitle: "Sell your Royal Palm Beach home.",
+    heroSecond: "Lot, lake and condition make the price.",
     heroIntro:
-      "Royal Palm Beach is a village west of West Palm Beach, between Southern Boulevard and Okeechobee Boulevard, made up mostly of single-family homes around lakes, canals and parks. Carlos prices each home on its lot, water view and condition.",
-    contextHeading: "A lake-and-park village west of West Palm Beach.",
+      "Carlos compares your home with recent sales on similar lots, whether it sits on a lake, a canal or an interior street. He also looks at Wellington, because buyers often consider both villages.",
+    contextHeading: "Your home will be compared with Wellington, too.",
     context: [
       "The village is largely single-family housing from the 1970s onward, with many homes on lakes and canals. Lake frontage, pool, roof age and updates are the main drivers of price.",
       "Buyers here often compare Royal Palm Beach with Wellington and Loxahatchee Groves, weighing lot size, commute to West Palm Beach and community fees. A listing has to show clearly how it stands against those options.",
     ],
     areasHeading: "Where Royal Palm Beach pricing changes",
     areas: [
-      { name: "Lake-front streets", note: "Homes on the village's lakes, priced on frontage and view" },
-      { name: "Canal-front streets", note: "Homes on the village canals where frontage and seawall matter" },
-      { name: "Newer gated communities", note: "Townhomes and single-family homes with HOA amenities" },
-      { name: "Near Royal Palm Beach Commons Park", note: "Central streets close to parks and shopping" },
+      { name: "Lake-front streets", note: "Homes on the village's lakes, priced on frontage and view." },
+      { name: "Canal-front streets", note: "Homes on the village canals where frontage and seawall matter." },
+      { name: "Newer gated communities", note: "Townhomes and single-family homes with HOA amenities." },
+      { name: "Near Royal Palm Beach Commons Park", note: "Central streets close to parks and shopping." },
     ],
     dataNote:
-      "Royal Palm Beach is a village. The official report lists it as \"Royal Palm Beach (Village)\" and Florida law treats villages and cities the same for these figures.",
-    sellerPoints: [
-      "Pricing from closely matched lake, canal and interior sales",
-      "Condition items buyers check first reviewed before you list",
-      "MLS positioning for buyer agents working the western communities",
-    ],
+      "Royal Palm Beach is a village. The official report lists it as \"Royal Palm Beach (Village)\".",
     buyerPoints: [
       "Royal Palm Beach, Wellington and nearby options compared by total cost",
       "Roof, insurance and HOA documents reviewed before you offer",
@@ -466,18 +409,13 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
       },
       {
         q: "Do lake views change the price?",
-        a: "Yes, lake frontage and open views usually carry a premium over interior lots of the same size. The size of that premium is read from recent matched sales, not assumed.",
+        a: "They can. Carlos compares recent sales of lakefront homes with sales of similar homes on interior lots, so any difference comes from closed sales and is not assumed.",
       },
       {
         q: "What should sellers fix before listing?",
         a: "Items buyers and insurers check first: roof, AC, water heater and windows. Carlos helps you decide what is worth doing and what is better priced in.",
       },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales, a suggested pricing range and a distribution plan, with no listing commitment.",
-      },
     ],
-    nearby: ["sell-wellington", "sell-palm-beach-gardens", "sell-boynton-beach", "sell-delray-beach"],
   },
   {
     slug: "sell-tamarac",
@@ -485,27 +423,24 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Broward",
     officeId: "tamarac",
     mlsZone: "Tamarac",
-    title: "Tamarac Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Tamarac, FL | Listing Agent",
     metaDescription:
       "Tamarac real estate agent for sellers and buyers: condo, 55+ and single-family pricing from official city data, MLS positioning. United Realty Group.",
+    heroTitle: "Sell your Tamarac home.",
+    heroSecond: "Every community has its own rules.",
     heroIntro:
-      "Tamarac mixes single-family neighborhoods, golf communities and a large number of condos, many in age-restricted (55+) communities. Each type sells to a different buyer, and Carlos plans pricing and paperwork for the one your home fits.",
-    contextHeading: "Condos, golf communities and single-family streets.",
+      "A condo, a villa and a golf-course house in Tamarac each need their own price and paperwork. Carlos reviews the association’s rules, fees and reserves with you before the first showing.",
+    contextHeading: "The association's finances are part of the price.",
     context: [
-      "Condos and villas make up a big share of Tamarac's sales, and many sit in established 55+ communities. Association finances, special assessments and approval rules weigh heavily on what buyers can pay and how smoothly a sale closes.",
-      "Single-family homes, including golf-course neighborhoods, compete with nearby Coral Springs, Sunrise and North Lauderdale. Roof age, updates and HOA fees separate the listings that move from the ones that sit.",
+      "Condos and villas make up a big share of Tamarac's sales, and many sit in established 55+ communities. Association finances, special assessments and approval rules weigh on what buyers can pay and on the paperwork a sale needs.",
+      "Single-family homes, including golf-course neighborhoods, compete with nearby Coral Springs, Sunrise and North Lauderdale. Roof age, updates and HOA fees are among the first things buyers compare.",
     ],
     areasHeading: "Where Tamarac pricing changes",
     areas: [
-      { name: "Kings Point and other 55+ communities", note: "Condos and villas governed by community rules and approval" },
-      { name: "Golf-course neighborhoods", note: "Single-family homes priced on view, updates and fees" },
-      { name: "Woodlands and Colony West areas", note: "Established homes near golf with varied lot sizes" },
-      { name: "Newer townhome communities", note: "Recent construction priced on HOA amenities and fees" },
-    ],
-    sellerPoints: [
-      "Association budget, reserves and assessments reviewed before you list",
-      "Approval steps explained to buyer agents from the first showing",
-      "Pricing from sales in your own community and building",
+      { name: "Kings Point and other 55+ communities", note: "Condos and villas governed by community rules and approval." },
+      { name: "Golf-course neighborhoods", note: "Single-family homes priced on view, updates and fees." },
+      { name: "Woodlands and Colony West areas", note: "Established homes with varied lot sizes." },
+      { name: "Newer townhome communities", note: "Recent construction priced on HOA amenities and fees." },
     ],
     buyerPoints: [
       "Condo reserve and inspection status checked before you offer",
@@ -515,7 +450,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     faqs: [
       {
         q: "What do condo buyers in Tamarac look at first?",
-        a: "The association's reserves, recent or planned special assessments, and inspection reports required under Florida's condominium safety laws. Sellers who have these ready give buyers and lenders fewer reasons to hesitate.",
+        a: "The association's reserves, recent or planned special assessments, and inspection reports required under Florida's condominium safety laws. Having these ready lets you answer buyers and lenders from the start.",
       },
       {
         q: "How do 55+ rules affect a Tamarac sale?",
@@ -523,14 +458,9 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
       },
       {
         q: "Why is the condo median so different from the single-family median?",
-        a: "The two segments serve different buyers and housing types. The official report lists them separately, and Carlos prices each home against its own segment.",
-      },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales, a suggested pricing range and a distribution plan, with no listing commitment.",
+        a: "They are different kinds of housing. The official report lists them separately, and Carlos prices each home against others of its own kind.",
       },
     ],
-    nearby: ["sell-coral-springs", "sell-sunrise", "sell-plantation", "sell-lighthouse-point"],
   },
   {
     slug: "sell-wellington",
@@ -538,30 +468,27 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Palm Beach",
     officeId: "wellington",
     mlsZone: "Wellington",
-    title: "Wellington Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Wellington, FL | Listing Agent",
     metaDescription:
       "Wellington real estate agent for equestrian, golf and residential properties: official village data, seasonal timing, MLS positioning. United Realty Group.",
+    heroTitle: "Sell your Wellington property.",
+    heroSecond: "A farm is not a golf home.",
     heroIntro:
-      "Wellington is known for its equestrian estates and the winter show season, but most of its homes are in residential and golf communities. Carlos prices each property for its own buyer, from horse farms to homes in gated golf communities.",
-    contextHeading: "Equestrian estates, golf communities and residential streets.",
+      "Carlos prices a horse farm on its barns, arenas and acreage, and a golf community home on its lot, condition and fees. Each gets its own comparison and its own selling plan.",
+    contextHeading: "Horse farms and houses need separate comparisons.",
     context: [
-      "Near the show grounds and polo fields, equestrian properties are valued on barn stalls, arenas, paddocks, acreage and distance to the venues. Buyer interest in these properties tends to follow the winter season, so timing and preparation matter.",
-      "Elsewhere in the village, gated golf communities and established residential neighborhoods sell year-round on lot size, pool, updates and community fees. These homes compete with Royal Palm Beach and Lake Worth-area options.",
+      "Near the show grounds and polo fields, equestrian properties are valued on barn stalls, arenas, paddocks, acreage and distance to the venues. The winter show season shapes the calendar here, so preparation starts early.",
+      "Elsewhere in the village, gated golf communities and established residential neighborhoods are priced on lot size, pool, updates and community fees. These homes compete with Royal Palm Beach and Lake Worth-area options.",
     ],
     areasHeading: "Where Wellington pricing changes",
     areas: [
-      { name: "Equestrian estates", note: "Farms near the show grounds priced on facilities and acreage" },
-      { name: "Palm Beach Point and Grand Prix Village", note: "Equestrian communities with private barns and riding access" },
-      { name: "Golf and country-club communities", note: "Homes where club terms and fees shape the price" },
-      { name: "Established residential neighborhoods", note: "Single-family homes priced on lot, pool and updates" },
+      { name: "Equestrian estates", note: "Farms near the show grounds priced on facilities and acreage." },
+      { name: "Palm Beach Point and Grand Prix Village", note: "Equestrian communities with private barns and riding access." },
+      { name: "Golf and country-club communities", note: "Homes where club terms and fees shape the price." },
+      { name: "Established residential neighborhoods", note: "Single-family homes priced on lot, pool and updates." },
     ],
     dataNote:
       "Wellington is a village. The official report lists it as \"Wellington (Village)\". Equestrian estates are few and very different from typical homes, so Carlos prices them from their own sales, not the village median.",
-    sellerPoints: [
-      "Barn, arena and acreage details documented for equestrian buyers",
-      "Listing timing planned around the winter show season where it applies",
-      "MLS positioning for buyer agents who work equestrian and club buyers",
-    ],
     buyerPoints: [
       "Equestrian facilities and zoning questions raised before you offer",
       "Club and HOA costs compared across communities",
@@ -570,7 +497,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     faqs: [
       {
         q: "When should I list an equestrian property in Wellington?",
-        a: "Buyer activity for horse properties tends to build around the winter show season, so many sellers prepare their listing ahead of it. Every property is different, and timing depends on your plans and the facilities.",
+        a: "Many sellers prepare their listing ahead of the winter show season. Every property is different, and timing depends on your plans and the facilities.",
       },
       {
         q: "How are equestrian properties priced?",
@@ -578,14 +505,9 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
       },
       {
         q: "Do non-equestrian homes sell differently?",
-        a: "Yes. Most Wellington homes are in residential and golf communities and sell year-round on lot, condition and community fees, much like nearby areas.",
-      },
-      {
-        q: "What does the free strategy review include?",
-        a: "A confidential look at your property, recent comparable sales, a suggested pricing range and a distribution plan, with no listing commitment.",
+        a: "Yes. Most Wellington homes are in residential and golf communities and are priced on lot, condition and community fees, much like nearby areas.",
       },
     ],
-    nearby: ["sell-royal-palm-beach", "sell-palm-beach-gardens", "sell-boynton-beach", "sell-delray-beach"],
   },
 ];
 

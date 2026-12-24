@@ -10,7 +10,7 @@ import { CONTACT } from "../constants";
 const CREDENTIALS = [
   "25 Years · Licensed Since 2001",
   "CLHMS · Luxury Certified",
-  "Certified Seller Representative",
+  "Seller Representative Specialist (SRS)",
   "Bilingual · English & Spanish",
   "United Realty Group Principal",
 ];

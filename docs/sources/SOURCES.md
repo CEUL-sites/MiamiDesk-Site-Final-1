@@ -116,3 +116,6 @@ their Spanish versions.
   unaltered, beside the member or firm name.
 - The association video "Ok to Advertise with MIAMI Products and Services" needs
   a member login and has **not** been checked.
+
+- Downsizing film figures: `downsizing-film-worksheet.md`, using
+  `miami-dade-2026-adopted-millage-chart.pdf` (Miami-Dade County Property Appraiser).

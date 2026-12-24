@@ -1,4 +1,130 @@
 {
+  "boca-raton-home-valuation-cma-net-proceeds-2027": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://homesprofessional.com/journal/boca-raton-home-valuation-cma-net-proceeds-2027#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://homesprofessional.com/#website",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com"
+        },
+        "inLanguage": "en-US",
+        "headline": "Boca Raton Home Valuation, CMA & Net Proceeds Guide (2027)",
+        "datePublished": "2026-12-21T07:00:00-05:00",
+        "dateModified": "2026-12-23",
+        "image": "https://homesprofessional.com/images/journal/og/boca-raton-home-valuation-cma-net-proceeds-2027.jpg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://homesprofessional.com/#person",
+          "name": "Carlos Uzcategui",
+          "jobTitle": "Florida licensed real estate sales associate",
+          "identifier": "SL705771",
+          "url": "https://homesprofessional.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HomesProfessional.com",
+          "url": "https://homesprofessional.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://homesprofessional.com/images/urg-logo-original.webp"
+          }
+        },
+        "description": "Boca Raton SFH hit $1.41M (3.4 mos, 26 days) vs. $569K condos in Q3 2026. Compare CMA pricing, Palm Beach title & doc stamps, and 2027 net proceeds.",
+        "mainEntityOfPage": "https://homesprofessional.com/journal/boca-raton-home-valuation-cma-net-proceeds-2027"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://homesprofessional.com/#agent",
+        "name": "Carlos Uzcategui - United Realty Group",
+        "license": "SL705771",
+        "telephone": "+1-954-865-6622",
+        "email": "contact@carlosre.com",
+        "url": "https://homesprofessional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "5550 Glades Road, Suite 101",
+          "addressLocality": "Boca Raton",
+          "addressRegion": "FL",
+          "postalCode": "33431",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "Boca Raton FL Home Valuation and Subdivision CMA Pricing",
+          "Palm Beach County Seller Net Proceeds, Title Insurance Custom, and Documentary Stamps",
+          "Florida Form SPDR-5 Solar Septic and Form RCD-9 Condo Disclosures",
+          "Certified Luxury Home Marketing Specialist",
+          "Seller Representative Specialist (SRS)",
+          "South Florida MLS Distribution and Bilateral Referrals"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://homesprofessional.com/journal/boca-raton-home-valuation-cma-net-proceeds-2027#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What Are Boca Raton Home and Condo Prices Entering 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In MIAMI REALTORS® and Florida REALTORS® Q3 2026 official city reports, Boca Raton single-family homes recorded a $1,410,000 median sale price (+24.8% YoY) and a $2,568,318 average across 3.4 months of supply, 26 median days to contract, and a 94.2% list-to-sale ratio. Condominiums and townhouses posted a $569,000 median (+45.9% YoY) across 7.4 months of supply, 79 median days, and a 92.4% list-to-sale ratio, compared with Palm Beach County November 2026 medians of $673,000 for single-family homes (4.9 months) and $302,000 for condos (9.1 months)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why Do Automated Valuation Models Misprice Boca Raton Homes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Consumer portals frequently show blended Boca Raton figures near $780,000 to $800,000, obscuring the $1,158,318 spread between Boca Raton's Q3 2026 single-family median ($1,410,000) and average ($2,568,318). An institutional Comparative Market Analysis (CMA) separates Intracoastal and yacht-club estates from West Boca and downtown Mizner Park inventory, factors mandatory country-club equity contributions ($50,000 to $200,000+), isolates solar and BMAP/septic disclosures on December 7 Form SPDR-5, and verifies condo SIRS compliance under Form RCD-9."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What Closing Costs, Title Insurance, and Documentary Stamps Do Boca Raton Sellers Pay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under Florida Statutes § 201.02, Palm Beach County sellers pay state deed documentary stamps at $0.70 per $100 of consideration ($9,870 on a $1,410,000 single-family sale or $3,983 on a $569,000 condo). Unlike Broward and Miami-Dade, Palm Beach County FR/BAR closing custom assigns owner's title insurance and closing-agent selection to the seller ($6,100 base on $1,410,000 or $2,920 base on $569,000 under Florida Rule 69O-186.003) unless negotiated otherwise, alongside tax prorations, HOA or condo estoppels, municipal lien searches, and negotiated brokerage compensation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How Do 2027 Loan Limits, Citizens Insurance, and Florida Tax Laws Affect Net Proceeds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Boca Raton's $569,000 condo median inside conforming underwriting at 7.15% 30-year fixed rates (Freddie Mac PMMS, December 17, 2026) while $1,410,000+ single-family estates rely on jumbo financing or cash. Sellers also navigate Citizens' 2026 Palm Beach County HO-3 rate cut (-11.7% average) alongside the January 1, 2027 flood mandate, December 31, 2026 Amendment 3 and condo SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and the March 1, 2027 deadline for homestead (Form DR-501) and portability (Form DR-501T)."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://homesprofessional.com/journal/boca-raton-home-valuation-cma-net-proceeds-2027#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homesprofessional.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://homesprofessional.com/journal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Boca Raton Home Valuation, CMA & Net Proceeds Guide (2027)",
+            "item": "https://homesprofessional.com/journal/boca-raton-home-valuation-cma-net-proceeds-2027"
+          }
+        ]
+      }
+    ]
+  },
   "vender-casa-doral-valoracion-cma-gastos-netos-2027": {
     "@context": "https://schema.org",
     "@graph": [
@@ -14,13 +140,13 @@
         "inLanguage": "es-US",
         "headline": "Vender Casa o Condo en Doral (2027): Valoración CMA y Gastos Netos",
         "datePublished": "2026-12-17T07:00:00-05:00",
-        "dateModified": "2026-12-17T07:00:00-05:00",
+        "dateModified": "2026-12-23",
         "image": "https://homesprofessional.com/images/journal/og/vender-casa-doral-valoracion-cma-gastos-netos-2027.jpg",
         "author": {
           "@type": "Person",
           "@id": "https://homesprofessional.com/#person",
           "name": "Carlos Uzcategui",
-          "jobTitle": "Florida Licensed Realtor®",
+          "jobTitle": "Florida licensed real estate sales associate",
           "identifier": "SL705771",
           "url": "https://homesprofessional.com"
         },
@@ -57,7 +183,7 @@
           "Gastos de Cierre en Miami-Dade, Timbre Documental y Retención FIRPTA",
           "Formularios SPDR-5 y RCD-9 y Reservas SIRS de Condominios en Florida",
           "Certified Luxury Home Marketing Specialist",
-          "Certified Seller Representative",
+          "Seller Representative Specialist (SRS)",
           "South Florida MLS Distribution and Bilateral Referrals"
         ]
       },
@@ -94,7 +220,7 @@
             "name": "¿Cómo afectan los límites de $855,400, Citizens, FIRPTA y las leyes 2027 su neto?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Desde el 1 de enero de 2027, el límite conforme FHFA de $855,400 eleva el techo con 20% de inicial a $1,069,250, manteniendo la mediana unifamiliar de Doral ($1,010,000) y condominios ($489,000) dentro de financiamiento conforme con tasas de 7.23% (Freddie Mac PMMS, 10 de diciembre de 2026). También aplican el mandato de inundación de Citizens desde el 1 de enero (tras recortes de -8.6% en Miami-Dade), la ley § 689.261 en portales el 1 de febrero, los cortes de Amendment 3 (31 dic) y Form DR-501 (1 mar), y retenciones FIRPTA para propietarios extranjeros no residentes."
+              "text": "Desde el 1 de enero de 2027, el límite conforme FHFA de $855,400 eleva el techo con 20% de inicial a $1,069,250, manteniendo la mediana unifamiliar de Doral ($1,010,000) y condominios ($489,000) dentro de financiamiento conforme con tasas de 7.23% (Freddie Mac PMMS, 10 de diciembre de 2026). También aplican el mandato de inundación de Citizens desde el 1 de enero (tras recortes de -8.6% en Miami-Dade), la ley § 689.261 en portales el 1 de febrero, la fecha de residencia de Amendment 3 (31 dic), la solicitud de homestead (DR-501) y portabilidad (DR-501T) hasta el 1 de marzo, y retenciones FIRPTA para propietarios extranjeros no residentes."
             }
           }
         ]
@@ -183,7 +309,7 @@
           "Miami Global Desk Cross-Border Broker Cooperation",
           "South Florida Luxury Real Estate Advisory",
           "Certified Luxury Home Marketing Specialist",
-          "Certified Seller Representative",
+          "Seller Representative Specialist (SRS)",
           "Spain-Miami Buyer-Agent Activation"
         ]
       },
@@ -266,7 +392,7 @@
         "inLanguage": "en-US",
         "headline": "Plantation Home Valuation, CMA & Net Proceeds Guide (2027)",
         "datePublished": "2026-12-16T07:00:00-05:00",
-        "dateModified": "2026-12-16T07:00:00-05:00",
+        "dateModified": "2026-12-23",
         "image": "https://homesprofessional.com/images/journal/og/plantation-home-valuation-cma-net-proceeds-2027.jpg",
         "author": {
           "@type": "Person",
@@ -309,7 +435,7 @@
           "Broward County Seller Net Proceeds and Documentary Stamps",
           "Florida Form SPDR-5 Solar Septic and Form RCD-9 Condo Disclosures",
           "Certified Luxury Home Marketing Specialist",
-          "Certified Seller Representative",
+          "Seller Representative Specialist (SRS)",
           "South Florida MLS Distribution and Bilateral Referrals"
         ]
       },
@@ -346,7 +472,7 @@
             "name": "How Do 2027 Loan Limits, Citizens Insurance, and Florida Tax Laws Affect Net Proceeds?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Plantation's $695,000 single-family median inside conforming underwriting at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026) while higher-end Plantation Acres estates rely on jumbo financing or cash buyers. Sellers also navigate Citizens' 2026 Broward HO-3 rate cut (-12.6% average) alongside the January 1, 2027 flood mandate, December 31, 2026 Amendment 3 and condo SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and March 1, 2027 Form DR-501 homestead portability filing."
+              "text": "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Plantation's $695,000 single-family median inside conforming underwriting at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026) while higher-end Plantation Acres estates rely on jumbo financing or cash buyers. Sellers also navigate Citizens' 2026 Broward HO-3 rate cut (-12.6% average) alongside the January 1, 2027 flood mandate, December 31, 2026 Amendment 3 and condo SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and the March 1, 2027 deadline for homestead (Form DR-501) and portability (Form DR-501T)."
             }
           }
         ]
@@ -392,7 +518,7 @@
         "inLanguage": "en-US",
         "headline": "Coral Gables Home Valuation, CMA & Net Proceeds Guide (2027)",
         "datePublished": "2026-12-14T07:00:00-05:00",
-        "dateModified": "2026-12-14T07:00:00-05:00",
+        "dateModified": "2026-12-23",
         "image": "https://homesprofessional.com/images/journal/og/coral-gables-home-valuation-cma-net-proceeds-2027.jpg",
         "author": {
           "@type": "Person",
@@ -435,7 +561,7 @@
           "Miami-Dade County Seller Net Proceeds and Documentary Stamps",
           "Florida Form SPDR-5 Solar and Form RCD-9 Condo Disclosures",
           "Certified Luxury Home Marketing Specialist",
-          "Certified Seller Representative",
+          "Seller Representative Specialist (SRS)",
           "South Florida MLS Distribution and Bilateral Referrals"
         ]
       },
@@ -472,7 +598,7 @@
             "name": "How Do Jumbo Loan Limits, Citizens Insurance, and Florida Tax Laws Affect Net Proceeds?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Starting January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Coral Gables' $597,500 condo median inside conforming underwriting for warrantable buildings while $2,150,000 single-family sales rely on jumbo financing or all-cash buyers (37.9% of Miami-Dade sales in October 2026) at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026). Sellers also navigate Citizens' 2026 Miami-Dade personal-lines cut (-8.6% average) alongside the January 1, 2027 flood mandate, December 31, 2026 Amendment 3 and SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and March 1, 2027 Form DR-501 homestead portability filing."
+              "text": "Starting January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Coral Gables' $597,500 condo median inside conforming underwriting for warrantable buildings while $2,150,000 single-family sales rely on jumbo financing or all-cash buyers (37.9% of Miami-Dade sales in October 2026) at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026). Sellers also navigate Citizens' 2026 Miami-Dade personal-lines cut (-8.6% average) alongside the January 1, 2027 flood mandate, December 31, 2026 Amendment 3 and SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and the March 1, 2027 deadline for homestead (Form DR-501) and portability (Form DR-501T)."
             }
           }
         ]
@@ -518,7 +644,7 @@
         "inLanguage": "en-US",
         "headline": "Coral Springs Home Valuation, CMA & Net Proceeds Guide (2027)",
         "datePublished": "2026-12-11T07:00:00-05:00",
-        "dateModified": "2026-12-11T07:00:00-05:00",
+        "dateModified": "2026-12-23",
         "image": "https://homesprofessional.com/images/journal/og/coral-springs-home-valuation-cma-net-proceeds-2027.jpg",
         "author": {
           "@type": "Person",
@@ -561,7 +687,7 @@
           "Broward County Seller Net Proceeds and Documentary Stamps",
           "Florida Form SPDR-5 Solar Disclosures and Citizens Flood Rules",
           "Certified Luxury Home Marketing Specialist",
-          "Certified Seller Representative",
+          "Seller Representative Specialist (SRS)",
           "South Florida MLS Distribution and Bilateral Referrals"
         ]
       },
@@ -598,7 +724,7 @@
             "name": "How Do 2027 Loan Limits, Citizens Insurance, and Florida Tax Laws Affect Net Proceeds?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Coral Springs' $705,000 single-family median inside conforming underwriting at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026). Sellers also navigate Citizens' 2026 Broward HO-3 rate relief (-12.6% average) alongside the January 1, 2027 flood coverage mandate, the December 31, 2026 Amendment 3 and condo SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and March 1, 2027 Form DR-501 homestead portability filing."
+              "text": "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Coral Springs' $705,000 single-family median inside conforming underwriting at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026). Sellers also navigate Citizens' 2026 Broward HO-3 rate relief (-12.6% average) alongside the January 1, 2027 flood coverage mandate, the December 31, 2026 Amendment 3 and condo SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and the March 1, 2027 deadline for homestead (Form DR-501) and portability (Form DR-501T)."
             }
           }
         ]
@@ -644,7 +770,7 @@
         "inLanguage": "en-US",
         "headline": "Aventura Condo Valuation, SIRS Reserves & Net Proceeds Guide (2027)",
         "datePublished": "2026-12-09T07:00:00-05:00",
-        "dateModified": "2026-12-09T07:00:00-05:00",
+        "dateModified": "2026-12-23",
         "image": "https://homesprofessional.com/images/journal/og/aventura-condo-valuation-sirs-net-proceeds-2027.jpg",
         "author": {
           "@type": "Person",
@@ -687,7 +813,7 @@
           "Florida Condo SIRS Reserves and Form RCD-9 Compliance",
           "Miami-Dade Seller Net Proceeds and Documentary Stamps",
           "Certified Luxury Home Marketing Specialist",
-          "Certified Seller Representative",
+          "Seller Representative Specialist (SRS)",
           "South Florida MLS Distribution and Bilateral Referrals"
         ]
       },
@@ -770,7 +896,7 @@
         "inLanguage": "en-US",
         "headline": "Doral Home Valuation & Net Proceeds Guide (2026–2027)",
         "datePublished": "2026-12-07T07:00:00-05:00",
-        "dateModified": "2026-12-07T07:00:00-05:00",
+        "dateModified": "2026-12-23",
         "image": "https://homesprofessional.com/images/journal/og/doral-home-valuation-cma-net-proceeds-2026-2027.jpg",
         "author": {
           "@type": "Person",
@@ -813,7 +939,7 @@
           "Miami-Dade Seller Net Proceeds and Documentary Stamps",
           "Doral Single-Family and Townhome Market Analysis",
           "Certified Luxury Home Marketing Specialist",
-          "Certified Seller Representative",
+          "Seller Representative Specialist (SRS)",
           "South Florida MLS Distribution and Bilateral Referrals"
         ]
       },
@@ -1021,7 +1147,7 @@
         },
         "headline": "Fort Lauderdale Home Valuation & Net Proceeds Guide (2026–2027)",
         "datePublished": "2026-12-04T07:00:00-05:00",
-        "dateModified": "2026-12-04T07:00:00-05:00",
+        "dateModified": "2026-12-23",
         "image": "https://homesprofessional.com/images/journal/og/fort-lauderdale-home-valuation-cma-net-proceeds-2026-2027.jpg",
         "author": {
           "@type": "Person",
@@ -1101,7 +1227,7 @@
             "name": "Which 2026–2027 Florida rules affect Fort Lauderdale home valuations and buyer budgets?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Key cutoffs include December 31, 2026 for condo SIRS/Milestone Inspection compliance and Amendment 3 permanent Florida residency tiers, January 1, 2027 for FHFA's $855,400 conforming loan limit and Citizens' mandatory flood coverage rule (following a 12.6% average Broward Citizens HO-3 rate cut), and February 1, 2027 for Florida Statutes § 689.261 barring portals from displaying sellers' Save Our Homes-capped tax bills."
+              "text": "Key cutoffs include December 31, 2026 for condo SIRS/Milestone Inspection compliance and Amendment 3 permanent Florida residency tiers, January 1, 2027 for FHFA's $855,400 conforming loan limit and Citizens' mandatory flood coverage rule (following a 12.6% average Broward Citizens HO-3 rate cut), and February 1, 2027 for Florida Statutes § 689.261, which bars portals from using sellers' Save Our Homes-capped tax bills as the buyer's estimate and keeps them out of printed listing materials."
             }
           }
         ]
@@ -1272,7 +1398,7 @@
         },
         "headline": "Broward County Real Estate Market 2026–2027: Fort Lauderdale, Weston & Plantation Guide",
         "datePublished": "2026-11-30T08:00:00-05:00",
-        "dateModified": "2026-12-18",
+        "dateModified": "2026-12-23",
         "image": "https://homesprofessional.com/images/journal/og/broward-county-real-estate-market-2026-2027-guide.jpg",
         "author": {
           "@type": "Person",
@@ -1397,7 +1523,7 @@
         },
         "headline": "Miami-Dade County Real Estate Market 2026–2027: Coral Gables, Brickell & Doral Guide",
         "datePublished": "2026-11-29T08:00:00-05:00",
-        "dateModified": "2026-12-18",
+        "dateModified": "2026-12-23",
         "image": "https://homesprofessional.com/images/journal/og/miami-dade-county-real-estate-market-2026-2027-guide.jpg",
         "author": {
           "@type": "Person",
@@ -1522,7 +1648,7 @@
         },
         "headline": "South Florida and Spain Cross-Border Real Estate 2027: Cash, Tax, and MLS Guide",
         "datePublished": "2026-11-28T08:00:00-05:00",
-        "dateModified": "2026-11-28T08:00:00-05:00",
+        "dateModified": "2026-12-23",
         "image": "https://homesprofessional.com/images/journal/og/south-florida-spain-cross-border-real-estate-2027-guide.jpg",
         "author": {
           "@type": "Person",
@@ -1578,7 +1704,7 @@
             "name": "How much of South Florida real estate closes all-cash entering 2027?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "In MIAMI REALTORS® October 2026 county reports, all-cash buyers accounted for 37.9% of Miami-Dade closings, 38.8% in Broward, and 51.7% in Palm Beach. Across international residential transactions in South Florida, MIAMI REALTORS® International Report benchmarks show 51% close all-cash and 51% target condominiums."
+              "text": "In MIAMI REALTORS® November 2026 county reports, all-cash buyers accounted for 37.3% of Miami-Dade closings, 40.2% in Broward, and 53.8% in Palm Beach. Across international residential transactions in South Florida, MIAMI REALTORS® International Report benchmarks show 51% close all-cash and 51% target condominiums."
             }
           },
           {
@@ -1913,7 +2039,7 @@
         },
         "headline": "Florida 2027 Online Listing Property Tax Law: South Florida Guide",
         "datePublished": "2026-11-26T11:00:00-05:00",
-        "dateModified": "2026-12-05T07:00:00-05:00",
+        "dateModified": "2026-12-23",
         "image": "https://homesprofessional.com/images/journal/og/florida-2027-online-listing-property-tax-estimate-law-south-florida.jpg",
         "author": {
           "@type": "Person",
@@ -1932,7 +2058,7 @@
             "url": "https://homesprofessional.com/images/urg-logo-original.webp"
           }
         },
-        "description": "Feb 1, 2027 Fla. Stat. § 689.261 bars portals from using sellers' capped taxes. Compare Dec 2026 rates, FHFA Q3 HPI, Amendment 3, and seller prep.",
+        "description": "From Feb 1, 2027, Florida listing sites estimate taxes from the list price, and printed listing materials may not show the owner's current taxes.",
         "mainEntityOfPage": "https://homesprofessional.com/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida"
       },
       {
@@ -1969,7 +2095,7 @@
             "name": "What does Florida's February 1, 2027 online listing property tax law require?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Effective February 1, 2027, under amended Florida Statutes § 689.261 (HB 7031E), online residential listing platforms that display estimated property taxes or payment calculators cannot use the current seller's historical, Save Our Homes-capped tax bill. Platforms must estimate prospective taxes from the listing price and Florida Department of Revenue or county aggregate millage data, or omit the estimate and link to the County Property Appraiser's estimator."
+              "text": "From February 1, 2027, Florida Statutes § 689.261 requires online listing platforms to estimate a buyer's property taxes from the listing price and current millage rates. The current owner's taxes cannot be used in the estimate and may appear only as historical tax information. A platform without a calculator may not show them and must link to the County Property Appraiser. Printed listing materials may not include the current owner's property taxes. Social media platforms, as the statute defines them, are excluded."
             }
           },
           {
@@ -1985,7 +2111,7 @@
             "name": "How does Florida Amendment 3 interact with 2027 buyer property tax estimates?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Under Florida Amendment 3, homeowners who establish permanent Florida residency by December 31, 2026 qualify for the expanded up to $150,000 non-school homestead exemption in 2027 (rising to $250,000 in 2028). Buyers establishing residency on or after January 1, 2027 receive the baseline $50,000 non-school exemption during their first four years, while school taxes retain the $25,000 exemption."
+              "text": "The estimate on a listing does not include exemptions, so a buyer who qualifies for homestead may pay less. Under Florida Amendment 3, homestead owners whose permanent residence was in Florida by December 31, 2026 are eligible for a non-school exemption of up to $150,000 in 2027 and up to $250,000 in 2028. Newer residents start at up to $50,000 and generally reach the larger amount in their fifth year of exemption. School taxes keep a $25,000 exemption."
             }
           },
           {
@@ -2287,7 +2413,7 @@
         },
         "headline": "South Florida New Construction vs. Resale: Rate Buydowns and Seller Concessions (2026)",
         "datePublished": "2026-11-24T04:00:00-05:00",
-        "dateModified": "2026-11-24T04:00:00-05:00",
+        "dateModified": "2026-12-23",
         "image": "https://homesprofessional.com/images/journal/og/south-florida-new-construction-vs-resale-rate-buydowns-2026.jpg",
         "author": {
           "@type": "Person",
@@ -2359,7 +2485,7 @@
             "name": "What should South Florida buyers verify before accepting a builder rate buydown?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Buyers should compare the builder's captive-lender Loan Estimate against an independent lender quote to check origination fees and base pricing, confirm ongoing CDD and HOA fees, budget for full improved-value property tax reassessment, and verify whether closing occurs before December 31, 2026 for Florida Amendment 3 homestead residency timing."
+              "text": "Buyers should compare the builder's captive-lender Loan Estimate against an independent lender quote to check origination fees and base pricing, confirm ongoing CDD and HOA fees, budget for full improved-value property tax reassessment, and confirm with the county property appraiser which Amendment 3 homestead exemption applies to them. That depends on whether their permanent residence was in Florida by December 31, 2026, not on the closing date."
             }
           },
           {
@@ -2699,7 +2825,7 @@
           },
           {
             "@type": "EducationalOccupationalCredential",
-            "name": "Certified Seller Representative"
+            "name": "Seller Representative Specialist (SRS)"
           }
         ]
       },
@@ -3011,7 +3137,7 @@
         "inLanguage": "en-US",
         "headline": "South Florida Market by Market: What Buyers Verify (2027)",
         "datePublished": "2026-11-12T08:00:00-05:00",
-        "dateModified": "2026-12-19T07:00:00-05:00",
+        "dateModified": "2026-12-23",
         "image": "https://homesprofessional.com/images/journal/og/south-florida-market-by-market-what-buyers-verify-2026.jpg",
         "author": {
           "@type": "Person",
@@ -3054,7 +3180,7 @@
           "Miami-Dade Broward and Palm Beach Home Valuation and CMA Pricing",
           "Florida Form SPDR-5 and Form RCD-9 Condo SIRS Disclosures",
           "Certified Luxury Home Marketing Specialist",
-          "Certified Seller Representative",
+          "Seller Representative Specialist (SRS)",
           "South Florida MLS Distribution and Bilateral Referrals"
         ]
       },
@@ -3091,7 +3217,7 @@
             "name": "How Do the 2027 Conforming Loan Limit, Citizens Flood Mandate, and Amendment 3 Affect Negotiations?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase threshold to $1,069,250, while Citizens personal wind policies (excluding HO-6 condo policies) require separate flood coverage. Owners establishing Florida residency by December 31, 2026 qualify for Amendment 3's expanded non-school homestead tiers ($150,000 in 2027; $250,000 in 2028) by filing Form DR-501 by March 1, 2027, and Fla. Stat. § 689.261 changes online portal tax displays on February 1, 2027."
+              "text": "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase threshold to $1,069,250, while Citizens personal wind policies (excluding HO-6 condo policies) require separate flood coverage. Homestead owners whose permanent residence was in Florida by December 31, 2026 are eligible for Amendment 3's expanded non-school homestead tiers ($150,000 in 2027; $250,000 in 2028); new homestead applications are due March 1, 2027 on Form DR-501. Fla. Stat. § 689.261 changes online portal tax displays on February 1, 2027."
             }
           }
         ]

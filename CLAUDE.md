@@ -340,9 +340,8 @@ Soon," plus out-of-state branches in San Antonio, TX and Greensboro, NC. The
 approved public phrasings are **"19 Florida office locations"** and the neutral
 **"Florida office network"**; never "20" or "21" Florida offices, and never a bare
 "19 offices." Exact branch names, addresses, states, and status live in
-`src/data/urgOffices.json`; the public branch directory in
-`UrgCorporateShowcase.tsx` must match it card for card (`npm run verify:urg-offices`
-enforces this). Service areas and referral markets are separate fields and must
+`src/data/urgOffices.json`; the office list on the
+About page reads it directly (`npm run verify:urg-offices` checks this). Service areas and referral markets are separate fields and must
 never be presented as offices.
 
 **MLS ranking**: the merged association is the **third-largest MLS in the
@@ -367,9 +366,9 @@ is the enforcing agent; these are its hard rules.
    with in-house title company.
 2. **No time-based promises** — no "Day 1 MLS activation," "within 24 hours,"
    "same day," or any listing-timeline guarantee.
-3. **93,000-agent framing**: the listing enters the MLS ecosystem that 90,000+
-   South Florida agents work from daily. Never an instant blast or day-one
-   notification to 93,000 agents.
+3. **93,000-member framing**: the listing enters the MLS ecosystem of an association
+   of 93,000 members. Say members, not agents. Never an instant blast or day-one
+   notification to all of them.
 4. **No unverifiable superlatives** — no "#1," "largest in Florida," "best," no
    awards without attribution.
 5. **Banned vocabulary in body copy**: dream, passionate, best, stunning,

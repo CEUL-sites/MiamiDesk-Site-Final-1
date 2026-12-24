@@ -38,7 +38,7 @@ A Plantation, FL home for sale in December 2026 that stands out on the numbers: 
 | Association fee | $52 per month |
 | Listed improvements | Roof 2018; A/C units 2023 and 2017; accordion hurricane shutters; 2-car garage |
 
-Listing courtesy of LoKation. MLS# B26052010. The IDX feed did not include a listing office phone number or email for this listing.
+Listing courtesy of LoKation, (954) 545-5583. MLS# B26052010.
 
 ## How It Compares With Recent Sales in 33324
 
@@ -103,7 +103,7 @@ Buyers and their agents run exactly this comparison. A list price far above the 
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative, which means he reads a listing the way the listing side wrote it. He represents buyers in English and Spanish across Broward and Miami-Dade.
+Carlos Uzcategui has been a Florida licensed real estate sales associate since 2001, which is 25 years of South Florida transactions across several market cycles, and is a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) and Seller Representative Specialist (SRS) designations, which means he reads a listing the way the listing side wrote it. He represents buyers in English and Spanish across Broward and Miami-Dade.
 
 ## First Step
 
@@ -115,7 +115,7 @@ Prefer a direct conversation? WhatsApp +1 954-865-6622 or email contact@carlosre
 
 ## Source and Compliance Notes
 
-Sources: Southeast Florida MLS (Bridge IDX), listing B26052010 and ZIP 33324 closed sales, pulled December 22, 2026 at 6:49 AM ET · [FEMA Flood Map Service Center](https://msc.fema.gov/portal/home) · [Florida Statutes, section 689.302 (2025)](https://www.flsenate.gov/Laws/Statutes/2025/689.302) · [Florida Department of Revenue, 2026 countywide average millage rates and estimation method](https://floridarevenue.com/property/Pages/TaxEstimator.aspx) · [Broward County Property Appraiser's tax estimator](https://web.bcpa.net/bcpaclient/#/Tax-Estimator) · Association network and United Realty Group figures from the HomesProfessional verified figures register.
+Sources: Southeast Florida MLS (Bridge IDX), listing B26052010 and ZIP 33324 closed sales, pulled December 22, 2026 at 6:49 AM ET; listing office phone from the same feed, December 24, 2026 · [FEMA Flood Map Service Center](https://msc.fema.gov/portal/home) · [Florida Statutes, section 689.302 (2025)](https://www.flsenate.gov/Laws/Statutes/2025/689.302) · [Florida Department of Revenue, 2026 countywide average millage rates and estimation method](https://floridarevenue.com/property/Pages/TaxEstimator.aspx) · [Broward County Property Appraiser's tax estimator](https://web.bcpa.net/bcpaclient/#/Tax-Estimator) · Association network and United Realty Group figures from the HomesProfessional verified figures register.
 
 Listing information is provided in part through the IDX program of the Miami and South Florida REALTORS®. Information deemed reliable but not guaranteed and should be independently verified. Properties displayed may be listed by other brokerages. This property is listed by LoKation; Carlos Uzcategui is not the listing agent. Status and price were checked on the day of publication and may change.
 

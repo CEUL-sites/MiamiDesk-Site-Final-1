@@ -56,7 +56,7 @@ When a single-family property goes under contract inside five to six weeks, sell
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across Broward, Miami-Dade, and Palm Beach. As a Certified Luxury Home Marketing Specialist (CLHMS) and Certified Seller Representative, Carlos coordinates pricing, contract timelines, and attorney-reviewed occupancy riders bilingually in English and Spanish.
+Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across Broward, Miami-Dade, and Palm Beach. As a Certified Luxury Home Marketing Specialist (CLHMS) and Seller Representative Specialist (SRS), Carlos coordinates pricing, contract timelines, and attorney-reviewed occupancy riders bilingually in English and Spanish.
 
 ### 2. The Structural Distribution Advantage
 

@@ -2,6 +2,7 @@
 title: "Aventura Condo Valuation, SIRS Reserves & Net Proceeds Guide (2027)"
 seoTitle: "Aventura Condo Valuation, SIRS & Net Proceeds (2027)"
 date: "2026-12-09"
+updated: "2026-12-23"
 slug: "aventura-condo-valuation-sirs-net-proceeds-2027"
 excerpt: "Aventura condos posted $445,000 (16.8 mos, 119 days) in Q3 2026. Compare CMA pricing, SIRS reserves, Dec 2026 RCD-9 rules, and Miami-Dade net proceeds."
 category: "Seller Strategy"
@@ -69,11 +70,11 @@ Non-U.S. sellers must model **FIRPTA** withholding (15% gross, or 10% from $300,
 With only **21 of 2,397 (0.9%)** tri-county condo buildings holding FHA approval and Miami-Dade condos posting a **48.4% all-cash share** in October 2026 (**37.9%** countywide), financing eligibility shapes your buyer pool:
 
 1. **January 1, 2027 $855,400 Limit:** FHFA raises Miami-Dade's 1-unit conforming limit to **$855,400** (**$1,069,250** purchase ceiling at 20% down)—see our [2027 loan limits guide](/journal/south-florida-2027-conforming-loan-limits-855400-guide). Towers passing **Fannie Mae Form 1076 Full Review** widen financed demand; review our [condo warrantability guide](/journal/south-florida-condo-warrantability-fannie-mae-full-review-2026).
-2. **Citizens & Feb 1 Tax Law:** Citizens' **January 1, 2027** flood mandate exempts individual **HO-6** condo policies, though master flood insurance affects HOA dues. On **February 1, 2027**, **Fla. Stat. § 689.261** bars portals from displaying sellers' Save Our Homes-capped taxes—see our [2027 portal tax law guide](/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida).
+2. **Citizens & Feb 1 Tax Law:** Citizens' **January 1, 2027** flood mandate exempts individual **HO-6** condo policies, though master flood insurance affects HOA dues. On **February 1, 2027**, **Fla. Stat. § 689.261** bars portals from using sellers' Save Our Homes-capped taxes as the buyer's estimate, and printed listing materials may not include them—see our [2027 portal tax law guide](/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida).
 
 ## Why Carlos Uzcategui
 
-Licensed since 2001 (Florida License **SL705771**), **Carlos Uzcategui** brings 25 years of South Florida experience as a Sales Associate with **United Realty Group** (**3,500+** agents across **19 Florida office locations**), a CLHMS, and a Certified Seller Representative advising owners in English and Spanish.
+Licensed since 2001 (Florida License **SL705771**), **Carlos Uzcategui** brings 25 years of South Florida experience as a Sales Associate with **United Realty Group** (**3,500+** agents across **19 Florida office locations**), a CLHMS, and a Seller Representative Specialist (SRS) advising owners in English and Spanish.
 
 Through the Miami and South Florida REALTORS® MLS, eligible Aventura listings enter the daily working ecosystem of **93,000 members**, **260+** U.S. MLSs via RPR, **437+** international bilateral agreements per the MIAMI REALTORS® Global Council, **11** direct MLS data exchanges, and **200+** global consumer portals in **19 languages**. Distribution does not guarantee sale price, inquiries, or timing; it puts documented reserves and pricing before active buyer agents.
 

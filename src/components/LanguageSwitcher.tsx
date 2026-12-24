@@ -14,6 +14,8 @@ const ES_TO_EN: Record<string, string> = {
   "/es/agentes": "/agents",
   "/es/contacto": "/contact",
   "/es/spain-desk": "/global-desk",
+  "/es/registro-cooperacion": "/global-desk/cooperation-register",
+  "/es/venta-de-fincas-rusticas": "/ranch-and-farmland-sales",
   "/es/gracias/agente": "/thanks/agent",
   "/es/propiedades": "/listings",
   "/es/informe-de-mercado": "/market-report",
@@ -21,6 +23,12 @@ const ES_TO_EN: Record<string, string> = {
   "/es/vender-brickell": "/sell-brickell",
   "/es/vender-coral-gables": "/sell-coral-gables",
   "/es/vender-weston": "/sell-weston",
+  "/es/vender-miami": "/sell-miami",
+  "/es/vender-hialeah": "/sell-hialeah",
+  "/es/vender-kendall": "/sell-kendall",
+  "/es/vender-pembroke-pines": "/sell-pembroke-pines",
+  "/es/vender-aventura": "/sell-aventura",
+  "/es/vender-fort-lauderdale": "/sell-fort-lauderdale",
 };
 
 const EN_TO_ES: Record<string, string> = {
@@ -30,6 +38,10 @@ const EN_TO_ES: Record<string, string> = {
   "/agents": "/es/agentes",
   "/contact": "/es/contacto",
   "/global-desk": "/es/spain-desk",
+  "/global-desk/cooperation-register": "/es/registro-cooperacion",
+  "/ranch-and-farmland-sales": "/es/venta-de-fincas-rusticas",
+  // The Spanish seller page opens with the same value question.
+  "/home-value": "/es/vender#informe",
   "/thanks/agent": "/es/gracias/agente",
   "/listings": "/es/propiedades",
   "/market-report": "/es/informe-de-mercado",
@@ -37,19 +49,27 @@ const EN_TO_ES: Record<string, string> = {
   "/sell-brickell": "/es/vender-brickell",
   "/sell-coral-gables": "/es/vender-coral-gables",
   "/sell-weston": "/es/vender-weston",
+  "/sell-miami": "/es/vender-miami",
+  "/sell-hialeah": "/es/vender-hialeah",
+  "/sell-kendall": "/es/vender-kendall",
+  "/sell-pembroke-pines": "/es/vender-pembroke-pines",
+  "/sell-aventura": "/es/vender-aventura",
+  "/sell-fort-lauderdale": "/es/vender-fort-lauderdale",
 };
 
 /** `spanish` marks the language on screen when the address alone does not, as on /global-desk?lang=es. */
 export function LanguageSwitcher({ onLight = false, spanish }: { onLight?: boolean; spanish?: boolean }) {
   const path =
-    typeof window !== "undefined" ? window.location.pathname : "/";
+    typeof window !== "undefined" ? window.location.pathname.replace(/\/+$/, "") || "/" : "/";
 
-  const isEs = path.startsWith("/es");
+  // Pages for owners in Spain exist only in Spanish; Global Desk is the English page on the same service.
+  const spainOwnerPage = path.startsWith("/vender-");
+  const isEs = path === "/es" || path.startsWith("/es/") || spainOwnerPage;
 
   const showsSpanish = spanish ?? isEs;
 
   const enHref = isEs
-    ? (ES_TO_EN[path] ?? "/")
+    ? (spainOwnerPage ? "/global-desk" : ES_TO_EN[path] ?? "/")
     : path;
 
   const esHref = isEs
@@ -65,7 +85,7 @@ export function LanguageSwitcher({ onLight = false, spanish }: { onLight?: boole
   const dividerClass = onLight ? "text-navy/70 text-xs" : "text-white/70 text-xs";
 
   return (
-    <div className="flex items-center gap-1" aria-label="Language selector">
+    <div className="flex items-center gap-1" role="group" aria-label={showsSpanish ? "Selector de idioma" : "Language selector"}>
       <a
         href={enHref}
         aria-current={!showsSpanish ? "page" : undefined}

@@ -2,9 +2,9 @@
 title: "Florida 2027 Online Listing Property Tax Law: South Florida Guide"
 seoTitle: "Florida Feb 2027 Portal Property Tax Law: Seller Guide"
 date: "2026-11-26"
-updated: "2026-12-05"
+updated: "2026-12-23"
 slug: "florida-2027-online-listing-property-tax-estimate-law-south-florida"
-excerpt: "Feb 1, 2027 Fla. Stat. § 689.261 bars portals from using sellers' capped taxes. Compare Dec 2026 rates, FHFA Q3 HPI, Amendment 3, and seller prep."
+excerpt: "From Feb 1, 2027, Florida listing sites estimate taxes from the list price, and printed listing materials may not show the owner's current taxes."
 category: "Market Analysis"
 image: "/images/journal/og/florida-2027-online-listing-property-tax-estimate-law-south-florida.jpg"
 created_by: "claude"
@@ -13,25 +13,40 @@ funnel_stage: "consideration"
 content_goal: "seller_lead"
 ---
 
-Beginning **February 1, 2027**, Florida Statutes § 689.261 (amended via HB 7031E) prohibits online residential listing platforms from using a current seller's Save Our Homes-capped property tax bill in payment calculators. Portals must estimate prospective taxes from the listing price and county millage data—or link directly to the County Property Appraiser—reshaping buyer underwriting across Miami-Dade, Broward, and Palm Beach.
+Beginning **February 1, 2027**, [Florida Statutes § 689.261](https://www.flsenate.gov/Laws/Statutes/2026/689.261) (amended by HB 7031E, Chapter 2026-239) changes how property taxes appear beside a home for sale. Online listing platforms must estimate the buyer's taxes from the **listing price** and current millage rates, not from the seller's Save Our Homes-capped bill. **Printed listing materials may not include the current owner's property taxes at all.** Both rules apply to residential property across Miami-Dade, Broward, and Palm Beach.
 
-> **Above-the-Fold Seller Takeaway:** Long-term homesteaded owners listing in late 2026 or early 2027 must prepare for portal monthly-payment calculators jumping once capped tax bills are replaced by listing-price reassessment estimates on February 1, 2027. Run an official County Property Appraiser estimate upfront and request a [Private Seller Strategy Review](/home-value) via [South Florida seller representation](/sell) before launching.
+> **Above-the-Fold Seller Takeaway:** Long-term homesteaded owners listing in late 2026 or early 2027 should prepare for higher tax figures in portal payment calculators once capped tax bills are replaced by listing-price estimates on February 1, 2027. Take the current tax bill off flyers and brochures by the same date. Run an official County Property Appraiser estimate upfront and request a [Private Seller Strategy Review](/home-value) via [South Florida seller representation](/sell) before launching.
 
-> Research note from The Miami Desk: cross-verified against Florida Statutes § 689.261, HB 7031E (effective February 1, 2027), Florida Amendment 3 (approved November 2026), Freddie Mac PMMS (December 3, 2026), MIAMI REALTORS® October 2026 county reports and Q3 2026 city metrics, and FHFA Q3 2026 / 50-year repeat-sales data; reviewed by Carlos Uzcategui.
+> Research note from The Miami Desk: cross-verified against Florida Statutes § 689.261(3) as amended by HB 7031E, the Florida Department of Revenue's December 2026 millage tables, Florida Amendment 3 (approved November 2026), Freddie Mac PMMS (December 3, 2026), MIAMI REALTORS® October 2026 county reports and Q3 2026 city metrics, and FHFA Q3 2026 / 50-year repeat-sales data; reviewed by Carlos Uzcategui.
 
 ## What Changes on February 1, 2027 Under Fla. Stat. § 689.261
 
 Public portals historically displayed the seller's tax bill beside an active listing. Because Save Our Homes caps annual homestead assessment increases at 3% (or CPI, if lower), long-term owners pay taxes far below current market value. Upon sale, the County Property Appraiser reassesses the parcel at market value the following January 1.
 
-Championed by the Property Appraisers' Association of Florida (PAAF) via HB 7031E, the updated statute changes online displays:
+Championed by the Property Appraisers' Association of Florida (PAAF) via HB 7031E, the updated statute sets these rules:
 
-| Statutory Rule | Prior Portal Practice | Starting Feb 1, 2027 (Fla. Stat. § 689.261) |
+| Subject | What Fla. Stat. § 689.261 Says From February 1, 2027 |
+|---|---|
+| **Who is covered** | Public-facing online listing services: websites, web applications, and mobile applications. Social media platforms, as the statute defines them, are excluded |
+| **What must appear** | Estimated property taxes for any residential property visible on the platform |
+| **How a calculator works** | Listing price at current millage rates, using either the property's own taxing-district rate or the countywide average. The current owner's assessment or taxes **may not be used** |
+| **Seller's current taxes online** | Beside a compliant estimate, only as part of historical tax information. A platform with no calculator may not show them and must link to the County Property Appraiser |
+| **Printed listing materials** | The current owner's property taxes **may not be included** |
+| **Contract disclosure** | The Property Tax Disclosure Summary is still required at or before signing the contract |
+
+The listing-price estimate leaves out exemptions, portability, and non-ad valorem charges, and platforms must say so. A buyer who qualifies for homestead may pay less than the figure shown.
+
+### What the Estimate Looks Like in South Florida
+
+The [Florida Department of Revenue](https://floridarevenue.com/property/Pages/TaxEstimator.aspx) has published the 2026 rates that platforms may use. At the countywide average rate, the formula is the listing price × the millage rate ÷ 1,000:
+
+| County | 2026 Countywide Average Rate | Estimated Yearly Tax on a $600,000 Listing |
 |---|---|---|
-| **Covered Platforms** | Optional historical display | Websites, web apps, and mobile apps (excluding social media) |
-| **Tax Calculator Basis** | Seller's capped tax bill | **Prohibited** from using current owner's assessment or taxes |
-| **Approved Formula** | Portal defaults | Listing price + FL Dept. of Revenue / county aggregate millage |
-| **Alternative Path** | Historical bill + fine print | Omit estimate and link to County Property Appraiser estimator |
-| **Contract Disclosure** | Property Tax Summary | Mandatory statutory disclosure remains required at signing |
+| **Miami-Dade** | 18.3918 mills | About $11,035 |
+| **Broward** | 19.5839 mills | About $11,750 |
+| **Palm Beach** | 17.3368 mills | About $10,402 |
+
+Rates vary by city within each county, so the figure for a specific address can be higher or lower.
 
 ## Why This Matters Across South Florida Submarkets
 
@@ -54,15 +69,16 @@ Review county-wide inventory spreads in our [Broward County 2026–2027 market g
 
 Evaluate the February 1, 2027 listing rule alongside three related compliance items:
 
-1. **Florida Amendment 3 Residency Timing:** Voters expanded the non-school homestead exemption to **up to $150,000** for 2027 (and $250,000 in 2028; school taxes keep the $25,000 exemption). Permanent Florida residency by **December 31, 2026** qualifies immediately for 2027; buyers arriving on or after January 1, 2027 receive the $50,000 baseline for four years. See our [Florida Amendment 3 seller portability guide](/journal/florida-amendment-3-home-sellers-homestead-portability-2026).
+1. **Florida Amendment 3 Residency Timing:** Voters expanded the non-school homestead exemption to **up to $150,000** for 2027 (and $250,000 in 2028; school taxes keep the $25,000 exemption). Homestead owners whose permanent residence was in Florida by **December 31, 2026** are eligible for the larger amount from 2027; newer residents start at up to $50,000 and generally reach the larger amount in their fifth year of exemption. The Legislature still has to write the detailed rules. See our [Florida Amendment 3 seller portability guide](/journal/florida-amendment-3-home-sellers-homestead-portability-2026).
 2. **Combined Escrow & Flood Pressure:** Tax estimates sit beside hazard and flood insurance in DTI underwriting. Sellers should prepare statutory flood records early via our [Florida flood disclosure guide](/journal/florida-flood-disclosure-home-sellers-2026) and review Citizens' **January 1, 2027** policy rule in our [Florida Citizens 2027 flood insurance mandate guide](/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers).
 3. **County Transfer Taxes:** Deed documentary stamps remain $0.70 per $100 in Broward and Palm Beach, while Miami-Dade charges $0.60 per $100 on single-family deeds plus a $0.45 surtax on non-single-family transfers. Model net proceeds in our [South Florida seller closing costs guide](/journal/seller-closing-costs-south-florida-2026).
 
-## Three Steps for South Florida Sellers Preparing for 2027
+## Four Steps for South Florida Sellers Preparing for 2027
 
-1. **Run Official County Tax Estimates Before Launch:** Portal formulas use countywide aggregate millage rates that can diverge from municipal levies. Prepare an official County Property Appraiser estimate—plus a Save Our Homes portability worksheet—before listing in [Miami](/sell-miami), [Coral Gables](/sell-coral-gables), [Weston](/sell-weston), or [Fort Lauderdale](/sell-fort-lauderdale).
-2. **Pair Pricing With Verified Carrying Costs:** When portals display higher prospective taxes on February 1, 2027, overpriced homes sit longer. Supplying verified 4-Point, wind-mitigation, and municipal tax records upfront prevents mid-contract renegotiation.
-3. **Sequence Your Replacement Purchase:** Long-term homesteaded sellers transferring Save Our Homes equity protect annual tax liability when closing dates and portability filings are coordinated with a CPA or real estate attorney.
+1. **Run Official County Tax Estimates Before Launch:** Portals may use a countywide average rate that differs from the rate in your city. Prepare an official County Property Appraiser estimate—plus a Save Our Homes portability worksheet—before listing in [Miami](/sell-miami), [Coral Gables](/sell-coral-gables), [Weston](/sell-weston), or [Fort Lauderdale](/sell-fort-lauderdale).
+2. **Review Every Printed Piece:** Flyers, brochures, and property sheets concerning the home may not include the current owner's property taxes from February 1, 2027. Replace the figure with a pointer to the County Property Appraiser's estimator.
+3. **Pair Pricing With Verified Carrying Costs:** A higher tax estimate raises the monthly payment a buyer sees. Having 4-Point and wind-mitigation reports and a listing-price tax estimate ready helps buyers and their agents check the numbers before the offer.
+4. **Sequence Your Replacement Purchase:** Long-term homesteaded sellers transferring Save Our Homes equity protect annual tax liability when closing dates and portability filings are coordinated with a CPA or real estate attorney. The transfer is requested on form DR-501T with the new homestead application (DR-501) by March 1.
 
 ## Long-Run Equity Context: FHFA Q3 2026 & 50-Year Repeat-Sales Baseline
 
@@ -80,7 +96,7 @@ Explore county benchmarks on our [dated South Florida market data](/market-data)
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across Miami-Dade, Broward, and Palm Beach. As a Certified Luxury Home Marketing Specialist (CLHMS) and Certified Seller Representative, Carlos advises property owners, move-up families, and international principals bilingually in English and Spanish.
+Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across Miami-Dade, Broward, and Palm Beach. As a Certified Luxury Home Marketing Specialist (CLHMS) and Seller Representative Specialist (SRS), Carlos advises property owners, move-up families, and international principals bilingually in English and Spanish.
 
 ### 2. The Structural Distribution Advantage
 
@@ -104,7 +120,7 @@ Message Carlos on [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622?text=He
 
 ## Source and Compliance Notes
 
-Sources: Florida Statutes § 689.261 & HB 7031E (effective Feb 1, 2027) · Property Appraisers' Association of Florida (PAAF) · Florida Amendment 3 (Nov 2026) · Freddie Mac PMMS (Dec 3, 2026: 7.21% 30-year fixed, 6.50% 15-year fixed) · MIAMI REALTORS® Oct 2026 County Reports & Q3 2026 City Metrics · FHFA Q3 2026 HPI (Nov 24, 2026) & FRED (`ATNHPIUS33124Q`, `FLSTHPI`, `USSTHPI`) · HomesProfessional verified figures register.
+Sources: [Florida Statutes § 689.261 (The Florida Senate)](https://www.flsenate.gov/Laws/Statutes/2026/689.261) and [HB 7031E, Chapter 2026-239](https://www.flsenate.gov/Session/Bill/2026E/7031E) · [Florida Department of Revenue, Disclosure of Ad Valorem Taxes, 2026 millage tables](https://floridarevenue.com/property/Pages/TaxEstimator.aspx) · [Miami-Dade Property Appraiser, Amendment 3](https://www.miamidadepa.gov/pa/amendment-3.page) · Property Appraisers' Association of Florida (PAAF) · Florida Amendment 3 (Nov 2026) · Freddie Mac PMMS (Dec 3, 2026: 7.21% 30-year fixed, 6.50% 15-year fixed) · MIAMI REALTORS® Oct 2026 County Reports & Q3 2026 City Metrics · FHFA Q3 2026 HPI (Nov 24, 2026) & FRED (`ATNHPIUS33124Q`, `FLSTHPI`, `USSTHPI`) · HomesProfessional verified figures register.
 
 Information is for general informational purposes only and does not constitute legal, tax, or appraisal advice. Consult the local County Property Appraiser, a Florida real estate attorney, or a CPA regarding exact property tax assessments and homestead eligibility.
 

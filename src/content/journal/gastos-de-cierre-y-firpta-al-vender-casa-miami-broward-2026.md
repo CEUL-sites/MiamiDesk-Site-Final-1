@@ -61,7 +61,7 @@ Las medianas mensuales del MLS reflejan la mezcla de ventas del mes y no equival
 
 ### 1. Por Qué Carlos Uzcategui Específicamente
 
-Licenciado en Florida desde 2001 (SL705771), Carlos Uzcategui suma 25 años de licencia como Sales Associate afiliado a United Realty Group, con las credenciales **CLHMS** y **Certified Seller Representative**, asesorando en español e inglés a propietarios locales e internacionales, incluido el puente bilateral [Spain Desk](/es/spain-desk).
+Licenciado en Florida desde 2001 (SL705771), Carlos Uzcategui suma 25 años de licencia como Sales Associate afiliado a United Realty Group, con las credenciales **CLHMS** y **Seller Representative Specialist (SRS)**, asesorando en español e inglés a propietarios locales e internacionales, incluido el puente bilateral [Spain Desk](/es/spain-desk).
 
 ### 2. Ventaja Estructural de Distribución
 

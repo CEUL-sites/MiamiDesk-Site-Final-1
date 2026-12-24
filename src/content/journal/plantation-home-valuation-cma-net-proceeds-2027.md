@@ -2,6 +2,7 @@
 title: "Plantation Home Valuation, CMA & Net Proceeds Guide (2027)"
 seoTitle: "Plantation FL Home Valuation & Net Proceeds (2027)"
 date: "2026-12-16"
+updated: "2026-12-23"
 slug: "plantation-home-valuation-cma-net-proceeds-2027"
 excerpt: "Plantation SFH hit $695,000 (3.6 mos, 30 days) vs. $266,000 condos in Q3 2026. Compare CMA pricing, Broward doc stamps, and 2027 net proceeds."
 category: "Seller Strategy"
@@ -65,11 +66,11 @@ Four confirmed shifts from December 2026 through March 2027 shape buyer budgets 
 1. **Jan 1 $855,400 Loan Limit:** FHFA lifts Broward's 1-unit conforming limit to **$855,400** (**$1,069,250** ceiling at 20% down)—see our [2027 loan limits guide](/journal/south-florida-2027-conforming-loan-limits-855400-guide). Plantation's **$695,000** SFH median stays inside conforming underwriting, while upper-tier Plantation Acres estates rely on jumbo loans or cash (**25.4%** of Broward SFH and **52.7%** of Broward condo sales in October 2026).
 2. **Citizens Rate Relief & Flood Mandate:** Florida OIR-approved 2026 Citizens cuts averaged **-12.6%** on Broward HO-3 policies (**-10.4%** statewide HO-6), while **January 1, 2027** requires separate flood coverage on remaining Citizens personal wind policies (even Zone X; HO-6 exempt)—see our [Citizens flood guide](/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers).
 3. **Feb 1 Portal Tax Law (§ 689.261):** Online portals must stop showing sellers' Save Our Homes-capped taxes as buyer estimates—see our [2027 portal tax law guide](/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida).
-4. **Dec 31 Amendment 3 & Mar 1 Portability:** Florida residency by December 31 anchors 2027 **Amendment 3** tiers (**$150,000** non-school in 2027 / **$250,000** in 2028; **5%** non-homestead cap) alongside **March 1, 2027 Form DR-501** portability; review our [homestead portability guide](/journal/florida-homestead-portability-benefits-2026).
+4. **Dec 31 Amendment 3 & Mar 1 Portability:** Florida residency by December 31 anchors 2027 **Amendment 3** tiers (**$150,000** non-school in 2027 / **$250,000** in 2028; **5%** non-homestead cap); homestead (**Form DR-501**) and portability (**DR-501T**) are due **March 1, 2027**; review our [homestead portability guide](/journal/florida-homestead-portability-benefits-2026).
 
 ## Why Carlos Uzcategui
 
-Licensed since 2001 (Florida License **SL705771**), **Carlos Uzcategui** brings 25 years of South Florida experience as a Sales Associate with **United Realty Group**—headquartered in Plantation (`1200 S. Pine Island Rd, Suite 600`) with a Nob Hill branch (`975 N. Nob Hill Rd`) among **3,500+** agents across **19 Florida office locations**. Carlos is a CLHMS and Certified Seller Representative advising owners in English and Spanish.
+Licensed since 2001 (Florida License **SL705771**), **Carlos Uzcategui** brings 25 years of South Florida experience as a Sales Associate with **United Realty Group**—headquartered in Plantation (`1200 S. Pine Island Rd, Suite 600`) with a Nob Hill branch (`975 N. Nob Hill Rd`) among **3,500+** agents across **19 Florida office locations**. Carlos is a CLHMS and Seller Representative Specialist (SRS) advising owners in English and Spanish.
 
 Through the Miami and South Florida REALTORS® MLS, eligible Plantation listings enter the daily working ecosystem of **93,000 members**, **260+** U.S. MLSs via RPR, **437+** international bilateral agreements per the MIAMI REALTORS® Global Council, **11** direct MLS data exchanges, and **200+** global consumer portals in **19 languages**. Distribution does not guarantee sale price, inquiries, or timing; it places verified pricing and disclosures before active buyer agents.
 

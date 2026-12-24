@@ -68,7 +68,7 @@ export function AboutContact({
               <p className="font-mono mt-3 text-xs uppercase tracking-[0.12em] text-navy/70">REALTOR® · Florida License SL705771 · Since 2001</p>
 
               <div className="mt-5 flex flex-wrap gap-3 md:mt-6">
-                {["CLHMS", "Certified Seller Rep", "Licensed Since 2001"].map((badge) => (
+                {["CLHMS", "Seller Representative Specialist (SRS)", "Licensed Since 2001"].map((badge) => (
                   <span key={badge} className="border border-gold/45 bg-white/70 px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{badge}</span>
                 ))}
               </div>

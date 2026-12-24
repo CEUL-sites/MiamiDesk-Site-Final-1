@@ -27,6 +27,24 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
       a: 'Often, but not always. A long time on the market with a reduction usually means the first price was ahead of what buyers would pay. Carlos Uzcategui builds the offer on recent comparable sales and sets inspection, appraisal and financing deadlines that protect the buyer\'s deposit. No outcome is guaranteed.',
     },
   ],
+  'boca-raton-home-valuation-cma-net-proceeds-2027': [
+    {
+      q: 'What Are Boca Raton Home and Condo Prices Entering 2027?',
+      a: 'In MIAMI REALTORS® and Florida REALTORS® Q3 2026 official city reports, Boca Raton single-family homes recorded a $1,410,000 median sale price (+24.8% YoY) and a $2,568,318 average across 3.4 months of supply, 26 median days to contract, and a 94.2% list-to-sale ratio. Condominiums and townhouses posted a $569,000 median (+45.9% YoY) across 7.4 months of supply, 79 median days, and a 92.4% list-to-sale ratio, compared with Palm Beach County November 2026 medians of $673,000 for single-family homes (4.9 months) and $302,000 for condos (9.1 months).',
+    },
+    {
+      q: 'Why Do Automated Valuation Models Misprice Boca Raton Homes?',
+      a: "Consumer portals frequently show blended Boca Raton figures near $780,000 to $800,000, obscuring the $1,158,318 spread between Boca Raton's Q3 2026 single-family median ($1,410,000) and average ($2,568,318). An institutional Comparative Market Analysis (CMA) separates Intracoastal and yacht-club estates from West Boca and downtown Mizner Park inventory, factors mandatory country-club equity contributions ($50,000 to $200,000+), isolates solar and BMAP/septic disclosures on December 7 Form SPDR-5, and verifies condo SIRS compliance under Form RCD-9.",
+    },
+    {
+      q: 'What Closing Costs, Title Insurance, and Documentary Stamps Do Boca Raton Sellers Pay?',
+      a: "Under Florida Statutes § 201.02, Palm Beach County sellers pay state deed documentary stamps at $0.70 per $100 of consideration ($9,870 on a $1,410,000 single-family sale or $3,983 on a $569,000 condo). Unlike Broward and Miami-Dade, Palm Beach County FR/BAR closing custom assigns owner's title insurance and closing-agent selection to the seller ($6,100 base on $1,410,000 or $2,920 base on $569,000 under Florida Rule 69O-186.003) unless negotiated otherwise, alongside tax prorations, HOA or condo estoppels, municipal lien searches, and negotiated brokerage compensation.",
+    },
+    {
+      q: 'How Do 2027 Loan Limits, Citizens Insurance, and Florida Tax Laws Affect Net Proceeds?',
+      a: "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Boca Raton's $569,000 condo median inside conforming underwriting at 7.15% 30-year fixed rates (Freddie Mac PMMS, December 17, 2026) while $1,410,000+ single-family estates rely on jumbo financing or cash. Sellers also navigate Citizens' 2026 Palm Beach County HO-3 rate cut (-11.7% average) alongside the January 1, 2027 flood mandate, December 31, 2026 Amendment 3 and condo SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and the March 1, 2027 deadline for homestead (Form DR-501) and portability (Form DR-501T).",
+    },
+  ],
   'vender-casa-doral-valoracion-cma-gastos-netos-2027': [
     {
       q: '¿Cuáles son los precios de casas y condominios en Doral al entrar a 2027?',
@@ -42,7 +60,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: '¿Cómo afectan los límites de $855,400, Citizens, FIRPTA y las leyes 2027 su neto?',
-      a: 'Desde el 1 de enero de 2027, el límite conforme FHFA de $855,400 eleva el techo con 20% de inicial a $1,069,250, manteniendo la mediana unifamiliar de Doral ($1,010,000) y condominios ($489,000) dentro de financiamiento conforme con tasas de 7.23% (Freddie Mac PMMS, 10 de diciembre de 2026). También aplican el mandato de inundación de Citizens desde el 1 de enero (tras recortes de -8.6% en Miami-Dade), la ley § 689.261 en portales el 1 de febrero, los cortes de Amendment 3 (31 dic) y Form DR-501 (1 mar), y retenciones FIRPTA para propietarios extranjeros no residentes.',
+      a: 'Desde el 1 de enero de 2027, el límite conforme FHFA de $855,400 eleva el techo con 20% de inicial a $1,069,250, manteniendo la mediana unifamiliar de Doral ($1,010,000) y condominios ($489,000) dentro de financiamiento conforme con tasas de 7.23% (Freddie Mac PMMS, 10 de diciembre de 2026). También aplican el mandato de inundación de Citizens desde el 1 de enero (tras recortes de -8.6% en Miami-Dade), la ley § 689.261 en portales el 1 de febrero, la fecha de residencia de Amendment 3 (31 dic), la solicitud de homestead (DR-501) y portabilidad (DR-501T) hasta el 1 de marzo, y retenciones FIRPTA para propietarios extranjeros no residentes.',
     },
   ],
   'vender-vivienda-lujo-madrid-compradores-miami-eeuu-2027': [
@@ -132,7 +150,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'How Do 2027 Loan Limits, Citizens Insurance, and Florida Tax Laws Affect Net Proceeds?',
-      a: "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Plantation's $695,000 single-family median inside conforming underwriting at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026) while higher-end Plantation Acres estates rely on jumbo financing or cash buyers. Sellers also navigate Citizens' 2026 Broward HO-3 rate cut (-12.6% average) alongside the January 1, 2027 flood mandate, December 31, 2026 Amendment 3 and condo SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and March 1, 2027 Form DR-501 homestead portability filing.",
+      a: "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Plantation's $695,000 single-family median inside conforming underwriting at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026) while higher-end Plantation Acres estates rely on jumbo financing or cash buyers. Sellers also navigate Citizens' 2026 Broward HO-3 rate cut (-12.6% average) alongside the January 1, 2027 flood mandate, December 31, 2026 Amendment 3 and condo SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and the March 1, 2027 deadline for homestead (Form DR-501) and portability (Form DR-501T).",
     },
   ],
   'sell-inherited-florida-home-from-abroad-2026': [
@@ -222,7 +240,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'How Do Jumbo Loan Limits, Citizens Insurance, and Florida Tax Laws Affect Net Proceeds?',
-      a: "Starting January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Coral Gables' $597,500 condo median inside conforming underwriting for warrantable buildings while $2,150,000 single-family sales rely on jumbo financing or all-cash buyers (37.9% of Miami-Dade sales in October 2026) at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026). Sellers also navigate Citizens' 2026 Miami-Dade personal-lines cut (-8.6% average) alongside the January 1, 2027 flood mandate, December 31, 2026 Amendment 3 and SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and March 1, 2027 Form DR-501 homestead portability filing.",
+      a: "Starting January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Coral Gables' $597,500 condo median inside conforming underwriting for warrantable buildings while $2,150,000 single-family sales rely on jumbo financing or all-cash buyers (37.9% of Miami-Dade sales in October 2026) at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026). Sellers also navigate Citizens' 2026 Miami-Dade personal-lines cut (-8.6% average) alongside the January 1, 2027 flood mandate, December 31, 2026 Amendment 3 and SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and the March 1, 2027 deadline for homestead (Form DR-501) and portability (Form DR-501T).",
     },
   ],
   'coral-springs-home-valuation-cma-net-proceeds-2027': [
@@ -240,7 +258,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'How Do 2027 Loan Limits, Citizens Insurance, and Florida Tax Laws Affect Net Proceeds?',
-      a: "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Coral Springs' $705,000 single-family median inside conforming underwriting at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026). Sellers also navigate Citizens' 2026 Broward HO-3 rate relief (-12.6% average) alongside the January 1, 2027 flood coverage mandate, the December 31, 2026 Amendment 3 and condo SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and March 1, 2027 Form DR-501 homestead portability filing.",
+      a: "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase ceiling to $1,069,250, keeping Coral Springs' $705,000 single-family median inside conforming underwriting at 7.23% 30-year fixed rates (Freddie Mac PMMS, December 10, 2026). Sellers also navigate Citizens' 2026 Broward HO-3 rate relief (-12.6% average) alongside the January 1, 2027 flood coverage mandate, the December 31, 2026 Amendment 3 and condo SIRS cutoffs, February 1, 2027 Fla. Stat. § 689.261 portal tax rules, and the March 1, 2027 deadline for homestead (Form DR-501) and portability (Form DR-501T).",
     },
   ],
   'sell-vacant-house-weston-south-florida-2026': [
@@ -384,7 +402,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'Which 2026–2027 Florida rules affect Fort Lauderdale home valuations and buyer budgets?',
-      a: "Key cutoffs include December 31, 2026 for condo SIRS/Milestone Inspection compliance and Amendment 3 permanent Florida residency tiers, January 1, 2027 for FHFA's $855,400 conforming loan limit and Citizens' mandatory flood coverage rule (following a 12.6% average Broward Citizens HO-3 rate cut), and February 1, 2027 for Florida Statutes § 689.261 barring portals from displaying sellers' Save Our Homes-capped tax bills.",
+      a: "Key cutoffs include December 31, 2026 for condo SIRS/Milestone Inspection compliance and Amendment 3 permanent Florida residency tiers, January 1, 2027 for FHFA's $855,400 conforming loan limit and Citizens' mandatory flood coverage rule (following a 12.6% average Broward Citizens HO-3 rate cut), and February 1, 2027 for Florida Statutes § 689.261, which bars portals from using sellers' Save Our Homes-capped tax bills as the buyer's estimate and keeps them out of printed listing materials.",
     },
   ],
   'selling-house-with-tenants-florida-2026': [
@@ -502,7 +520,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'florida-2027-online-listing-property-tax-estimate-law-south-florida': [
     {
       q: "What does Florida's February 1, 2027 online listing property tax law require?",
-      a: "Effective February 1, 2027, under amended Florida Statutes § 689.261 (HB 7031E), online residential listing platforms that display estimated property taxes or payment calculators cannot use the current seller's historical, Save Our Homes-capped tax bill. Platforms must estimate prospective taxes from the listing price and Florida Department of Revenue or county aggregate millage data, or omit the estimate and link to the County Property Appraiser's estimator.",
+      a: "From February 1, 2027, Florida Statutes § 689.261 requires online listing platforms to estimate a buyer's property taxes from the listing price and current millage rates. The current owner's taxes cannot be used in the estimate and may appear only as historical tax information. A platform without a calculator may not show them and must link to the County Property Appraiser. Printed listing materials may not include the current owner's property taxes. Social media platforms, as the statute defines them, are excluded.",
     },
     {
       q: 'Why do Florida property taxes often jump after a South Florida home purchase?',
@@ -510,7 +528,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'How does Florida Amendment 3 interact with 2027 buyer property tax estimates?',
-      a: 'Under Florida Amendment 3, homeowners who establish permanent Florida residency by December 31, 2026 qualify for the expanded up to $150,000 non-school homestead exemption in 2027 (rising to $250,000 in 2028). Buyers establishing residency on or after January 1, 2027 receive the baseline $50,000 non-school exemption during their first four years, while school taxes retain the $25,000 exemption.',
+      a: 'The estimate on a listing does not include exemptions, so a buyer who qualifies for homestead may pay less. Under Florida Amendment 3, homestead owners whose permanent residence was in Florida by December 31, 2026 are eligible for a non-school exemption of up to $150,000 in 2027 and up to $250,000 in 2028. Newer residents start at up to $50,000 and generally reach the larger amount in their fifth year of exemption. School taxes keep a $25,000 exemption.',
     },
     {
       q: 'How should South Florida sellers prepare for higher portal tax estimates in 2027?',
@@ -564,7 +582,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'What should South Florida buyers verify before accepting a builder rate buydown?',
-      a: 'Buyers should compare the builder\'s captive-lender Loan Estimate against an independent lender quote to check origination fees and base pricing, confirm ongoing CDD and HOA fees, budget for full improved-value property tax reassessment, and verify whether closing occurs before December 31, 2026 for Florida Amendment 3 homestead residency timing.',
+      a: 'Buyers should compare the builder\'s captive-lender Loan Estimate against an independent lender quote to check origination fees and base pricing, confirm ongoing CDD and HOA fees, budget for full improved-value property tax reassessment, and confirm with the county property appraiser which Amendment 3 homestead exemption applies to them. That depends on whether their permanent residence was in Florida by December 31, 2026, not on the closing date.',
     },
     {
       q: 'Do buyers still need to qualify at the full mortgage note rate on a 2-1 buydown?',
@@ -820,7 +838,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'florida-homestead-portability-benefits-2026': [
     {
       q: 'What is the Florida Homestead Exemption worth?',
-      a: 'Under Florida Statute §196.031, the Homestead Exemption removes up to $50,000 from the assessed value of your permanent residence — the first $25,000 applies to all property taxes, and an additional $25,000 (on assessed value between $50,000 and $75,000) applies to non-school taxes. You must apply with your county property appraiser, generally by March 1.',
+      a: 'Under Amendment 3, approved by voters on November 3, 2026, up to $150,000 of a homestead\'s assessed value is exempt from non-school property taxes in 2027, and up to $250,000 in 2028. School taxes keep a $25,000 exemption. The larger amount is for owners whose permanent residence was in Florida by December 31, 2026; newer residents start at up to $50,000. A new owner must apply with the county property appraiser, generally by March 1. The Legislature still has to write the detailed rules.',
     },
     {
       q: 'What is the Save Our Homes cap?',
@@ -828,11 +846,11 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'Can I transfer my Save Our Homes benefit to a new home?',
-      a: 'Yes. Portability lets you transfer up to $500,000 of your accumulated Save Our Homes benefit to a new homestead within Florida, using form DR-501T filed alongside the new Homestead Exemption application.',
+      a: 'Yes. Portability lets you transfer up to $500,000 of your accumulated Save Our Homes benefit to a new homestead within Florida, using form DR-501T filed with the new Homestead Exemption application (DR-501) by March 1. Amendment 3 does not change portability.',
     },
     {
       q: 'How long do I have to establish a new homestead for portability?',
-      a: 'A 2020 constitutional amendment extended the window to three tax years following the year you abandoned your prior homestead. Confirm timing with your county property appraiser.',
+      a: 'The new homestead must be in place within three years of January 1 of the year you gave up the old one. The Florida Department of Revenue states that this is not three years after the sale. For a homestead given up during 2027, that means January 1, 2030. Confirm timing with your county property appraiser.',
     },
   ],
   'home-sale-capital-gains-exclusion-500k-2026': [
@@ -1000,7 +1018,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'Do I lose my Homestead tax benefits if I downsize?',
-      a: 'Not if you stay within Florida. You can claim a new Homestead Exemption on your next permanent residence and use portability to carry up to $500,000 of your accumulated Save Our Homes benefit. When downsizing, the benefit transfers proportionally — (new market value ÷ old market value) × your benefit — as calculated by your county property appraiser.',
+      a: 'Not if you stay within Florida. You can claim the Homestead Exemption on your next permanent residence, which Amendment 3 raises to as much as $150,000 for non-school taxes in 2027 and $250,000 in 2028 for owners whose permanent residence was in Florida by December 31, 2026. You can also use portability to carry up to $500,000 of your accumulated Save Our Homes benefit. When downsizing, the benefit transfers proportionally — (new market value ÷ old market value) × your benefit — as calculated by your county property appraiser.',
     },
     {
       q: 'Can downsizing eliminate my mortgage payment entirely?',
@@ -1014,7 +1032,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'seller-closing-costs-south-florida-2026': [
     {
       q: 'What closing costs does a seller pay in South Florida?',
-      a: 'In South Florida, sellers customarily pay the real estate commission, the documentary stamp tax on the deed, the owner’s title insurance policy, prorated property taxes, an HOA estoppel fee where applicable, and a closing/settlement fee. The exact allocation is negotiable in the contract.',
+      a: 'In South Florida, sellers customarily pay the real estate commission, the documentary stamp tax on the deed, prorated property taxes, an HOA estoppel fee where applicable, and a closing/settlement fee. The owner’s title insurance policy is customarily paid by the seller in Palm Beach County and by the buyer in Miami-Dade and Broward. The exact allocation is negotiable in the contract.',
     },
     {
       q: 'How much is the Florida documentary stamp tax when I sell?',
@@ -1026,7 +1044,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'How do I estimate my net proceeds?',
-      a: 'Start with the expected sale price, then subtract the mortgage payoff, commission, documentary stamp tax, owner’s title insurance, prorated taxes, and any HOA estoppel or settlement fees. A seller net sheet prepared for your specific property gives the most accurate figure; this article is general information, not a guarantee of any amount.',
+      a: 'Start with the expected sale price, then subtract the mortgage payoff, commission, documentary stamp tax, owner’s title insurance if the contract assigns it to you, prorated taxes, and any HOA estoppel or settlement fees. A seller net sheet prepared for your specific property gives the most accurate figure; this article is general information, not a guarantee of any amount.',
     },
   ],
   'what-is-my-home-worth-south-florida-2026': [
@@ -1174,7 +1192,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'How Do the 2027 Conforming Loan Limit, Citizens Flood Mandate, and Amendment 3 Affect Negotiations?',
-      a: "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase threshold to $1,069,250, while Citizens personal wind policies (excluding HO-6 condo policies) require separate flood coverage. Owners establishing Florida residency by December 31, 2026 qualify for Amendment 3's expanded non-school homestead tiers ($150,000 in 2027; $250,000 in 2028) by filing Form DR-501 by March 1, 2027, and Fla. Stat. § 689.261 changes online portal tax displays on February 1, 2027.",
+      a: "Effective January 1, 2027, FHFA's $855,400 conforming loan limit lifts the 20%-down purchase threshold to $1,069,250, while Citizens personal wind policies (excluding HO-6 condo policies) require separate flood coverage. Homestead owners whose permanent residence was in Florida by December 31, 2026 are eligible for Amendment 3's expanded non-school homestead tiers ($150,000 in 2027; $250,000 in 2028); new homestead applications are due March 1, 2027 on Form DR-501. Fla. Stat. § 689.261 changes online portal tax displays on February 1, 2027.",
     },
   ],
   'selling-pembroke-pines-home-2026': [

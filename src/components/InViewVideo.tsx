@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type Ref, type VideoHTMLAttributes } from "react";
+import { shouldSkipVideo } from "./LazyVideo";
 
 /**
  * A <video> that fetches nothing until it comes near the viewport.
@@ -9,6 +10,8 @@ import { useEffect, useRef, useState, type Ref, type VideoHTMLAttributes } from 
  * `poster` is deferred as well: a poster attribute is fetched as soon as the
  * element exists, so below-the-fold posters also delayed the hero image. The
  * container's own background shows until the element is within `rootMargin`.
+ * With reduced motion or data saver it never starts by itself: the poster shows,
+ * and the clip loads only if it has controls and the visitor presses play.
  */
 export function InViewVideo({
   src,
@@ -51,5 +54,15 @@ export function InViewVideo({
     else if (ref) (ref as { current: HTMLVideoElement | null }).current = el;
   };
 
-  return <video ref={setRefs} {...rest} src={load ? src : undefined} poster={load ? poster : undefined} preload={load ? rest.preload : "none"} />;
+  const quiet = load && Boolean(rest.autoPlay) && shouldSkipVideo();
+  return (
+    <video
+      ref={setRefs}
+      {...rest}
+      autoPlay={quiet ? false : rest.autoPlay}
+      src={load && (!quiet || rest.controls) ? src : undefined}
+      poster={load ? poster : undefined}
+      preload={load && !quiet ? rest.preload : "none"}
+    />
+  );
 }

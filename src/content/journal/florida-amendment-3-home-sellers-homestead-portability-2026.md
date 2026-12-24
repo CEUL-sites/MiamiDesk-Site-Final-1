@@ -2,6 +2,7 @@
 title: "Florida Amendment 3 for Home Sellers: What Moves With You When You Sell and Buy Again"
 seoTitle: "Florida Amendment 3 for Home Sellers: What Moves With You"
 date: "2026-11-14"
+updated: "2026-12-23"
 slug: "florida-amendment-3-home-sellers-homestead-portability-2026"
 excerpt: "Florida Amendment 3 for home sellers: what the larger homestead exemption means if you sell and buy again, and what stays the same for Save Our Homes."
 category: "Seller Strategy"
@@ -50,7 +51,7 @@ This is the seller's version of the question, and it deserves a precise answer i
 
 Read together, the text and the appraisers' guidance point one way: an owner who was a permanent Florida resident on December 31, 2026 is not the person the newcomer tier describes. That is a reading of the text. It is not a ruling. The Volusia County office states that the amendment requires implementing legislation, and the Leon County office says it is awaiting additional guidance from the State of Florida on eligibility verification and exemption administration.
 
-One point is settled either way. The exemption on the next home is not automatic. It needs its own application, and the [Broward County Property Appraiser](https://bcpa.net/) lists March 1, 2027 as the end of the timely filing period for a 2027 homestead exemption.
+Two points are settled either way. If you stay where you are and already receive the homestead exemption, the [Miami-Dade Property Appraiser](https://www.miamidadepa.gov/pa/amendment-3.page) states that there is no separate Amendment 3 application: the larger amount is reflected in your existing exemption when you meet the requirements. And the exemption on the next home is not automatic. It needs its own application, and the [Broward County Property Appraiser](https://bcpa.net/) lists March 1, 2027 as the end of the timely filing period for a 2027 homestead exemption.
 
 ## What Does Not Change: Save Our Homes and Portability
 
@@ -60,7 +61,7 @@ Both county offices are direct on this. Amendment 3 "does not eliminate or repla
 - **The reset on sale.** After a change of ownership, homestead property is assessed at just value as of January 1 of the following year, unless portability applies.
 - **Portability.** An owner who establishes a new homestead, and who received a homestead exemption as of January 1 of any of the three years immediately before it, may have the new homestead assessed at less than just value. When the new home's just value is equal to or greater than the prior home's, the reduction is the lesser of $500,000 or the difference between the prior home's just value and its assessed value. When the new home's just value is lower, the benefit is scaled in proportion, with the same $500,000 limit.
 
-For a long-held home, the gap between just value and assessed value can be large, and portability is the mechanism that carries part of it to the next home. Our guide to [Florida homestead and Save Our Homes portability](/journal/florida-homestead-portability-benefits-2026) sets out the filing steps.
+For a long-held home, the gap between just value and assessed value can be large, and portability is the mechanism that carries part of it to the next home. Our guide to [Florida homestead and Save Our Homes portability](/journal/florida-homestead-portability-benefits-2026) sets out the filing steps. Two details decide whether the benefit moves. It is requested on form DR-501T, filed with the homestead application (DR-501) by March 1. And the [Florida Department of Revenue](https://floridarevenue.com/property/Documents/pt112.pdf) counts the three years from January 1 of the year the old homestead was given up, not from the date of the sale.
 
 The appraiser pages reviewed for this article do not explain how the larger exemption and a ported assessment combine on a specific bill. That calculation belongs to the county property appraiser's office, parcel by parcel.
 
@@ -80,7 +81,7 @@ The appraiser pages reviewed for this article do not explain how the larger exem
 **Still open**
 
 - Administrative procedures. Both county offices say additional procedures may be established through implementing legislation.
-- Documentation. The Leon County office says additional guidance may be necessary to determine whether owners will need to provide documentation or take other steps for the increased exemption.
+- Documentation. Miami-Dade asks for no separate application from owners who already have the exemption. The Leon County office says additional guidance may be necessary to determine whether owners will need to provide documentation or take other steps for the increased exemption.
 - Dollar savings. They depend on the property's value, exemption eligibility and the millage rates local taxing authorities adopt.
 
 ## What Your Buyer Will Ask About Property Taxes
@@ -101,7 +102,7 @@ Amendment 3 alone is not a reason to sell, and it is not a reason to wait. It ch
 
 1. **Confirm the current record.** Check that the homestead exemption on the present home is in place and correctly recorded with the county property appraiser.
 2. **Read the assessment.** Find the just value and the assessed value on the county record. The difference is the Save Our Homes amount that portability may carry forward.
-3. **Map the purchase window.** Set the intended purchase date against the three-year portability window.
+3. **Map the purchase window.** Set the date you will live in the next home against the three-year portability window, which starts on January 1 of the year you give up the current homestead.
 4. **Calendar the next application.** The homestead exemption on the new home requires its own filing with the county property appraiser.
 5. **Put the question in writing.** Ask the appraiser's office in the county of the next home how it will document residency as of December 31, 2026, and keep the reply with the closing file.
 6. **Model both sides together.** Net proceeds from the sale and carrying costs on the next home belong in one calculation. Our guide to [what it costs to sell a home in South Florida](/journal/seller-closing-costs-south-florida-2026) lists the seller-side line items. Tax and legal questions go to a CPA and a Florida real estate attorney.
@@ -114,7 +115,7 @@ Tax preparation makes a listing easier to underwrite. Distribution determines wh
 
 ## Why Carlos Uzcategui
 
-Carlos Uzcategui has held a Florida real estate license since 2001 and brings 25 years of South Florida transactions as a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Certified Seller Representative.
+Carlos Uzcategui has held a Florida real estate license since 2001 and brings 25 years of South Florida transactions as a Sales Associate with United Realty Group, a brokerage of 3,500+ agents across 19 Florida office locations. He holds the Certified Luxury Home Marketing Specialist (CLHMS) designation and is a Seller Representative Specialist (SRS).
 
 Our team works in English and Spanish. We do not give tax or legal advice. We prepare the property side of the file, which means the assessment record, the tax questions a buyer's agent will raise, and a pricing analysis against current MLS comparables, and we coordinate with the owner's CPA and attorney so the sale and the next purchase are planned as one move.
 
@@ -128,8 +129,8 @@ Prefer a direct conversation? WhatsApp +1 954-865-6622 or email contact@carlosre
 
 ## Source and Compliance Notes
 
-Sources: [Enrolled CS/HJR 1F, joint resolution amending Article VII and Article XII of the Florida Constitution (The Florida Senate)](https://www.flsenate.gov/Session/Bill/2026F/1F/BillText/er/PDF) · [Volusia County Property Appraiser, Amendment 3 FAQ](https://vcpa.vcgov.org/info/amendment3) · [Leon County Property Appraiser, Amendment 3: Florida Property Tax Changes](https://www.leonpa.gov/Amendment3) · [Broward County Property Appraiser, homestead exemption filing period](https://bcpa.net/) · [Miami-Dade County Property Appraiser, home page](https://www.miamidadepa.gov/pa/home.page) · [Palm Beach County Property Appraiser, Amendment 3 Homestead Calculator](https://pbcpao.gov/calc-amend3-tax.htm) · [Kaufman Rossin, "Florida voters approved Amendment 3: What happens next for property owners"](https://kaufmanrossin.com/blog/florida-amendment-3/) · Association membership and United Realty Group figures from the HomesProfessional verified figures register.
+Sources: [Enrolled CS/HJR 1F, joint resolution amending Article VII and Article XII of the Florida Constitution (The Florida Senate)](https://www.flsenate.gov/Session/Bill/2026F/1F/BillText/er/PDF) · [Volusia County Property Appraiser, Amendment 3 FAQ](https://vcpa.vcgov.org/info/amendment3) · [Leon County Property Appraiser, Amendment 3: Florida Property Tax Changes](https://www.leonpa.gov/Amendment3) · [Broward County Property Appraiser, homestead exemption filing period](https://bcpa.net/) · [Miami-Dade County Property Appraiser, home page](https://www.miamidadepa.gov/pa/home.page) and [Amendment 3](https://www.miamidadepa.gov/pa/amendment-3.page) · [Florida Department of Revenue, Save Our Homes and portability brochure PT-112](https://floridarevenue.com/property/Documents/pt112.pdf) · [Palm Beach County Property Appraiser, Amendment 3 Homestead Calculator](https://pbcpao.gov/calc-amend3-tax.htm) · [Kaufman Rossin, "Florida voters approved Amendment 3: What happens next for property owners"](https://kaufmanrossin.com/blog/florida-amendment-3/) · Association membership and United Realty Group figures from the HomesProfessional verified figures register.
 
 Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
-Information is for general informational purposes only and does not constitute legal, tax or financial advice. The constitutional text and county guidance are summarized here as read in November 2026. Amendment 3 requires implementing legislation, and state and county guidance may change how these provisions are applied. Confirm any parcel-specific question with the county property appraiser, a CPA and a Florida real estate attorney before acting.
+Information is for general informational purposes only and does not constitute legal, tax or financial advice. The constitutional text and county guidance are summarized here as read in November and December 2026. Amendment 3 requires implementing legislation, and state and county guidance may change how these provisions are applied. Confirm any parcel-specific question with the county property appraiser, a CPA and a Florida real estate attorney before acting.

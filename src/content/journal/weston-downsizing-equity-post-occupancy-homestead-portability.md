@@ -2,7 +2,7 @@
 title: "Downsize With a Plan: Sell, Buy Cash and Preserve Eligible Homestead Benefits"
 seoTitle: "South Florida Downsizing: Cash & Homestead Portability"
 date: "2026-10-08"
-updated: "2026-10-21"
+updated: "2026-12-23"
 slug: "weston-downsizing-equity-post-occupancy-homestead-portability"
 excerpt: "Plan a South Florida downsize around net sale proceeds, post-closing occupancy, a cash purchase and eligible Florida homestead portability."
 category: "Seller Strategy"
@@ -51,9 +51,11 @@ Three related concepts affect the replacement home's tax position:
 
 These are assessment and exemption benefits; they are not cash credits or a guarantee that the entire tax bill will fall. [2][3]
 
-For 2026, the first $25,000 homestead exemption applies to school and non-school property taxes. The additional inflation-adjusted exemption is up to $26,411 on assessed value above $50,000 and applies only to non-school taxes. Use the amounts applicable to the year your new home qualifies. [3][4]
+For 2026, the first $25,000 homestead exemption applies to school and non-school property taxes. The additional inflation-adjusted exemption is up to $26,411 on assessed value above $50,000 and applies only to non-school taxes. [3][4]
 
-**The old homestead exemption does not automatically move with you.** You apply for the new home's exemption and separately request the eligible portability transfer. [5]
+From 2027 the amounts are larger. Under Amendment 3, approved by voters on November 3, 2026, the exemption for non-school taxes is up to $150,000 for tax year 2027 and up to $250,000 for 2028, and the school-tax exemption stays at $25,000. The larger amount is for owners whose permanent residence was in Florida by December 31, 2026; newer residents start at up to $50,000. Save Our Homes and portability do not change. The Legislature still has to write the detailed rules. Use the amounts that apply to the year your new home qualifies. [10][11]
+
+**The old homestead exemption does not automatically move with you.** You apply for the new home's exemption on form DR-501 and request the eligible portability transfer on form DR-501T. Both are due by March 1. [2][5]
 
 ### Downsizing does not necessarily transfer the entire assessment difference
 
@@ -101,7 +103,7 @@ Start with your property address, approximate mortgage balance, current monthly 
 
 WhatsApp / Text: [+1 954-865-6622](https://wa.me/19548656622) · Email: [contact@carlosre.com](mailto:contact@carlosre.com)
 
-*Educational information reviewed October 21, 2026. Actual costs, negotiated terms and eligibility vary. The property appraiser determines exemption and portability eligibility. Obtain individualized legal, tax, lending and insurance advice before making binding decisions. This article makes no claim of achieved client savings.*
+*Educational information reviewed October 21, 2026; homestead exemption amounts updated December 23, 2026. Actual costs, negotiated terms and eligibility vary. The property appraiser determines exemption and portability eligibility. Obtain individualized legal, tax, lending and insurance advice before making binding decisions. This article makes no claim of achieved client savings.*
 
 Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
@@ -116,3 +118,5 @@ Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL70
 7. [Broward County Property Appraiser — Frequently Asked Questions, estimating first-year taxes](https://bcpa.net/FrequentlyAskedQuestions.asp).
 8. [Broward County Property Appraiser — Homestead filing and 2027 deadlines](https://bcpa.net/homestead.asp).
 9. [Broward County Property Appraiser — Frequently Asked Questions, portability eligibility window](https://bcpa.net/FrequentlyAskedQuestions.asp).
+10. [The Florida Senate — Enrolled CS/HJR 1F, Amendment 3 (2026)](https://www.flsenate.gov/Session/Bill/2026F/1F/BillText/er/PDF).
+11. [Miami-Dade Property Appraiser — Amendment 3](https://www.miamidadepa.gov/pa/amendment-3.page).

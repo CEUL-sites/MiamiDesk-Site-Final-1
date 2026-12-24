@@ -22,6 +22,8 @@ for (const route of routes) {
   assert.equal(canonicals[0][1], origin + (route === '/' ? '/' : route), `${route}: wrong canonical`);
   assert.match(html, /<meta(?=[^>]*name="description")(?=[^>]*content="[^"\s][^"]+")[^>]*>/);
   }
+  // A source in the static HTML downloads on arrival, then again when React mounts.
+  assert(!/<video(?=[^>]*\ssrc=)(?=[^>]*preload="auto")/.test(html), `${route}: background video would download twice`);
   assert(html.includes('SL705771') && html.includes('Equal Housing Opportunity'), `${route}: missing compliance`);
   if (indexable) {
     assert(sitemap.includes(`<loc>${origin}${route}</loc>`), `${route}: missing sitemap URL`);

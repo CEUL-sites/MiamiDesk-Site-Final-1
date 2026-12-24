@@ -19,6 +19,7 @@ console.log('Auditing ' + pages.length + ' pages for SEO metadata...');
 let issuesCount = 0;
 pages.forEach((p) => {
   const content = fs.readFileSync(p, 'utf8');
+  if (content.includes('<CitySellerPage content=')) return; // head tags live in the shared template
   const hasHelmet = content.includes('<Helmet>') || content.includes('<Helmet ');
   const hasTitle = content.includes('<title>');
   const hasDesc = content.includes('name="description"');

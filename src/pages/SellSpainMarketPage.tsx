@@ -91,12 +91,12 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://homesprofessional.com/" },
+            { "@type": "ListItem", position: 1, name: "Inicio", item: "https://homesprofessional.com/es" },
             {
               "@type": "ListItem",
               position: 2,
               name: "Miami Global Listing Desk",
-              item: "https://homesprofessional.com/global-desk",
+              item: "https://homesprofessional.com/es/spain-desk",
             },
             { "@type": "ListItem", position: 3, name: market.name, item: pageUrl },
           ],
@@ -139,7 +139,7 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
         <Navbar />
 
         {/* Hero */}
-        <section className="relative overflow-hidden bg-navy-deep px-6 pt-20 pb-10 md:pt-28 md:pb-12 text-center sm:px-10">
+        <section className="relative overflow-hidden bg-navy-deep px-6 pt-32 pb-10 md:pt-36 md:pb-12 text-center sm:px-10">
           <LazyVideo
             idle
             src="/videos/madrid_piso_entrance.mp4"
@@ -237,7 +237,7 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
               ))}
             </div>
             <p className="mt-8 font-sans text-xs leading-relaxed text-white/70">
-              Fuentes: {[figures.members.source, figures.globalWebsites.source, figures.languages.source, figures.usMls.source, figures.internationalAgreements.source, figures.urgAgents.source].join(" · ")}.
+              Fuentes: Miami and South Florida REALTORS®, MIAMI REALTORS® Global Council, Realtors Property Resource (RPR) y United Realty Group. El alcance depende de cada propiedad y de las normas del MLS.
             </p>
           </div>
         </section>
@@ -306,7 +306,7 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
         <section className="bg-ivory py-10 md:py-14 border-t border-hairline">
           <div className="mx-auto max-w-5xl px-6">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-4">Más recursos</p>
-            <a href="/global-desk" className="inline-flex items-center gap-1.5 font-serif text-lg text-navy-deep hover:text-gold">
+            <a href="/es/spain-desk" className="inline-flex items-center gap-1.5 font-serif text-lg text-navy-deep hover:text-gold">
               Miami Global Listing Desk — el marco completo
               <ChevronRight size={16} />
             </a>
@@ -330,9 +330,9 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
         <section className="bg-ivory py-6 border-t border-hairline">
           <div className="mx-auto max-w-5xl px-6">
             <p className="font-sans text-xs text-ink-primary/70">
-              <a href="/" className="hover:text-gold">Home</a>
+              <a href="/es" className="hover:text-gold">Inicio</a>
               {" · "}
-              <a href="/global-desk" className="hover:text-gold">Miami Global Listing Desk</a>
+              <a href="/es/spain-desk" className="hover:text-gold">Miami Global Listing Desk</a>
               {" · "}
               {market.name}
             </p>

@@ -2,6 +2,7 @@
 title: "Doral Home Valuation & Net Proceeds Guide (2026–2027)"
 seoTitle: "Doral Home Valuation & Net Proceeds (2026–2027)"
 date: "2026-12-07"
+updated: "2026-12-23"
 slug: "doral-home-valuation-cma-net-proceeds-2026-2027"
 excerpt: "Doral SFH reached $1,010,000 (6.3 mos) vs. $489,000 condos (7.8 mos) in Q3 2026. Compare CMA pricing, Miami-Dade doc stamps, and seller net proceeds."
 category: "Seller Strategy"
@@ -59,13 +60,13 @@ Two Doral-specific items govern the settlement statement. Individual single-fami
 1. **January 1, 2027 $855,400 Loan Limit:** FHFA raises Miami-Dade's 1-unit conforming limit to **$855,400** (**$1,069,250** purchase ceiling at 20% down), placing Doral's **$1,010,000** SFH median inside conforming financing.
 2. **December 31, 2026 Condo SIRS Cutoff:** Associations face year-end Milestone Inspection and SIRS deadlines under Fla. Stat. § 553.899 and HB 913. Upfront budgets and reserve disclosures protect financed offers—see our [condo warrantability guide](/journal/south-florida-condo-warrantability-fannie-mae-full-review-2026).
 3. **Citizens Rate Relief & Jan 1 Flood Rule:** Following Citizens' July 1, 2026 OIR rate cuts (~8.8% statewide multiperil average), **January 1, 2027** requires separate flood coverage on remaining Citizens personal wind policies (HO-6 condo exempt)—see our [Citizens 2027 flood guide](/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers).
-4. **Feb 1, 2027 Tax Law & Dec 31 Amendment 3 Cutoff:** Starting **February 1, 2027**, Fla. Stat. § 689.261 bars portals from showing sellers' capped taxes, while **December 31, 2026** closes domicile for Amendment 3's **$150,000** (2027) and **$250,000** (2028) homestead tiers and **5%** non-homestead cap—see our [2027 listing tax law guide](/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida).
+4. **Feb 1, 2027 Tax Law & Dec 31 Amendment 3 Cutoff:** Starting **February 1, 2027**, Fla. Stat. § 689.261 bars portals from using sellers' capped taxes as the buyer's estimate and keeps them out of printed listing materials, while **December 31, 2026** is the permanent-residence date for Amendment 3's **$150,000** (2027) and **$250,000** (2028) non-school homestead tiers and **5%** non-homestead cap—see our [2027 listing tax law guide](/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida).
 
 ## Institutional Representation: Three-Part Execution
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation as a Sales Associate with United Realty Group. Holding CLHMS and Certified Seller Representative credentials, Carlos advises Doral owners bilingually in English and Spanish with community-level CMA pricing and itemized Miami-Dade net sheets.
+Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation as a Sales Associate with United Realty Group. Holding CLHMS and Seller Representative Specialist (SRS) credentials, Carlos advises Doral owners bilingually in English and Spanish with community-level CMA pricing and itemized Miami-Dade net sheets.
 
 ### 2. The Structural Distribution Advantage
 

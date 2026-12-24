@@ -1,3 +1,4 @@
+import { NextMoveFilms } from "../components/NextMoveFilms";
 import { Explore } from "../components/PageGuide";
 import { LEAD_MAGNETS } from "../constants";
 import { trackFunnelEvent } from "../lib/analytics";
@@ -22,7 +23,7 @@ import { useHashScroll } from "../lib/useHashScroll";
 import { CarlosBand } from "../components/CarlosBand";
 
 const NEXT_STEPS = [
-  { title: "See your options", body: "Enter the address to look at nearby closed sales and ways to reach buyers." },
+  { title: "Give the address", body: "Carlos looks at recent sales of homes like yours, close to yours." },
   { title: "Talk it through", body: "Carlos contacts you to discuss price, likely costs and when you need to move." },
   { title: "Decide with the numbers", body: "You get a price range, a cost estimate and a selling plan. There is no commitment to list." },
 ];
@@ -36,7 +37,7 @@ export default function SellSouthFloridaPage() {
         <title>South Florida Seller Representation | Carlos Uzcategui</title>
         <meta
           name="description"
-          content="Selling in South Florida? Strategic MLS positioning, buyer-agent cooperation, contract defense, and net proceeds modeling with Carlos Uzcategui."
+          content="See what your South Florida home could sell for and what you could keep after costs and mortgage payoff. Private review with Carlos Uzcategui."
         />
         <link rel="canonical" href="https://homesprofessional.com/sell" />
         <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/sell" />
@@ -47,14 +48,14 @@ export default function SellSouthFloridaPage() {
         <meta property="og:title" content="South Florida Seller Representation | Carlos Uzcategui" />
         <meta
           property="og:description"
-          content="Selling in South Florida? Strategic MLS positioning, buyer-agent cooperation, contract defense, and net proceeds modeling with Carlos Uzcategui."
+          content="See what your South Florida home could sell for and what you could keep after costs and mortgage payoff. Private review with Carlos Uzcategui."
         />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="South Florida Seller Representation | Carlos Uzcategui" />
         <meta
           name="twitter:description"
-          content="Selling in South Florida? Strategic MLS positioning, buyer-agent cooperation, contract defense, and net proceeds modeling with Carlos Uzcategui."
+          content="See what your South Florida home could sell for and what you could keep after costs and mortgage payoff. Private review with Carlos Uzcategui."
         />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
       </Helmet>
@@ -132,7 +133,7 @@ export default function SellSouthFloridaPage() {
               <div>
                 <div>
                   <h2 id="seller-intake-heading" className="sv-title">What would make a sale work for you?</h2>
-                  <p className="sv-lead">Start with the address. You can look at nearby sales and your selling options before you share any contact details.</p>
+                  <p className="sv-lead">Two short steps: the address, then your name and how Carlos should reach you.</p>
                 </div>
                 <div><NextSteps steps={NEXT_STEPS} label="What happens next" /></div>
               </div>
@@ -144,6 +145,7 @@ export default function SellSouthFloridaPage() {
           <HomeWhyAgents />
           <SellerVideoExplainers />
           <SellerNetCalculator sourcePage="sell-south-florida" />
+          <NextMoveFilms />
           <Testimonials />
           <FAQ />
 

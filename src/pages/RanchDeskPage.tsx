@@ -4,7 +4,7 @@ import { JsonLd } from "../components/SEO/JsonLd";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
-import { InViewVideo } from "../components/InViewVideo";
+import { LazyVideo } from "../components/LazyVideo";
 import { RanchListingForm, RANCH_WHATSAPP } from "../components/forms/RanchListingForm";
 import { FIGURES } from "../data/figures";
 
@@ -35,7 +35,7 @@ const COPY = {
     cardEyebrow: "Your ranch listing advisor",
     cardLines: [
       "Ranch Management Program, Texas Christian University · Class of 1997",
-      "Florida real estate advisor since 2001 · CLHMS · Certified Seller Representative",
+      "Florida real estate advisor since 2001 · CLHMS · Seller Representative Specialist (SRS)",
       "English and Spanish · United Realty Group, Plantation, Florida",
     ],
     statsLabels: {
@@ -91,7 +91,7 @@ const COPY = {
     cardEyebrow: "Su asesor para vender la finca",
     cardLines: [
       "Ranch Management Program, Texas Christian University · Promoción de 1997",
-      "Asesor inmobiliario en Florida desde 2001 · CLHMS · Certified Seller Representative",
+      "Asesor inmobiliario en Florida desde 2001 · CLHMS · Seller Representative Specialist (SRS)",
       "Español e inglés · United Realty Group, Plantation, Florida",
     ],
     statsLabels: {
@@ -212,16 +212,11 @@ export default function RanchDeskPage({ lang = "en" }: { lang?: Lang }) {
 
         {/* ── Hero: the three ranch markets fade behind the headline ── */}
         <section className="relative overflow-hidden bg-[#091622] px-6 pb-12 pt-24 text-white md:pb-16 md:pt-32">
-          <video
+          <LazyVideo
+            idle
             className="absolute inset-0 h-full w-full object-cover"
             src="/videos/ranch_markets_hero.mp4"
             poster="/images/ranch/ranch-hero-poster.webp"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-hidden="true"
           />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#091622]/95 via-[#091622]/80 to-[#091622]/60" />
 
@@ -281,7 +276,7 @@ export default function RanchDeskPage({ lang = "en" }: { lang?: Lang }) {
           <div className="mx-auto max-w-6xl">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-gold-ink">{t.marketsEyebrow}</p>
             <h2 className="mt-3 font-serif text-4xl leading-tight text-navy-deep md:text-5xl">
-              {t.marketsH2a} <em className="italic text-gold">{t.marketsH2b}</em>
+              {t.marketsH2a} <em className="italic text-gold-ink">{t.marketsH2b}</em>
             </h2>
             <div className="mt-10 grid gap-5 md:grid-cols-3">
               {t.markets.map((m) => (
@@ -291,7 +286,7 @@ export default function RanchDeskPage({ lang = "en" }: { lang?: Lang }) {
                     <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-gold-ink">{m.region}</p>
                     <h3 className="font-serif text-2xl leading-snug text-navy-deep">{m.name}</h3>
                     <p className="font-sans text-[15px] leading-relaxed text-ink-primary/70">{m.body}</p>
-                    <p className="mt-auto pt-1 font-sans text-xs text-ink-primary/50">{t.illustrative}</p>
+                    <p className="mt-auto pt-1 font-sans text-xs text-ink-primary/70">{t.illustrative}</p>
                   </div>
                 </article>
               ))}
@@ -322,22 +317,21 @@ export default function RanchDeskPage({ lang = "en" }: { lang?: Lang }) {
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-gold-ink">{t.formEyebrow}</p>
               <h2 className="mt-3 font-serif text-4xl leading-tight text-navy-deep">
-                {t.formH2a} <em className="italic text-gold">{t.formH2b}</em>
+                {t.formH2a} <em className="italic text-gold-ink">{t.formH2b}</em>
               </h2>
               <p className="mt-3 mb-6 font-sans text-[15px] leading-relaxed text-ink-primary/70">{t.formSub}</p>
               <RanchListingForm lang={lang} sourcePage={`ranch-desk-${lang}`} />
             </div>
             <figure className="flex flex-col gap-3">
               <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-navy-deep bg-cover bg-center" style={{ backgroundImage: "url(/images/urg-corporate-hq-aerial.webp)" }}>
-                <InViewVideo
+                <video
+                  controls
+                  muted
+                  playsInline
+                  preload="none"
                   src="/videos/urg_corporate_hq.mp4"
                   poster="/images/urg-corporate-hq-aerial.webp"
-                  title={t.urgVideoTitle}
-                  muted
-                  autoPlay
-                  loop
-                  playsInline
-                  preload="metadata"
+                  aria-label={t.urgVideoTitle}
                   className="absolute inset-0 h-full w-full object-cover"
                 />
               </div>

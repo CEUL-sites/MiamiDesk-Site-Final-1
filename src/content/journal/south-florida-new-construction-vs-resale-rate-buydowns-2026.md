@@ -2,6 +2,7 @@
 title: "South Florida New Construction vs. Resale: Rate Buydowns and Seller Concessions (2026)"
 seoTitle: "South Florida New Construction vs. Resale Buydowns (2026)"
 date: "2026-11-24"
+updated: "2026-12-23"
 slug: "south-florida-new-construction-vs-resale-rate-buydowns-2026"
 excerpt: "Compare South Florida builder 2-1 rate buydowns vs. resale seller concessions at 7.28% rates under Fannie Mae B3-4.1-02 and FHA 6% limits."
 category: "Market Analysis"
@@ -48,7 +49,7 @@ Builders across Palm Beach, western Broward, and suburban Miami-Dade are heavily
 
 1. **Captive-Lender Fee Trade-Offs:** Aggressive builder rate buydowns almost always require using the builder's affiliated mortgage company. Obtain a parallel Loan Estimate from an independent lender to confirm higher origination points or base prices are not quietly absorbing the advertised rate discount.
 2. **CDD Assessments, HOA Dues & Improved-Value Tax Resets:** Many master-planned communities in Broward and Palm Beach carry Community Development District (CDD) bond assessments alongside HOA fees. Furthermore, first-year closing tax estimates based on unimproved land jump sharply once the county Property Appraiser assesses the finished home.
-3. **Delivery Timeline & December 31, 2026 Amendment 3 Residency Cutoff:** Following voter approval of Florida Amendment 3 on November 3, 2026, homeowners who establish permanent Florida residency and hold title on or before **December 31, 2026** (filing Form DR-501 by March 1, 2027) qualify for the accelerated non-school homestead exemption phase-in ($150,000 in 2027 and $250,000 in 2028). Ground-up builds closing in mid-2027 place new Florida residents into a five-year waiting period before enhanced tiers apply, whereas quick move-in spec inventory or resale homes closing before year-end can preserve residency timing.
+3. **Delivery Timeline & December 31, 2026 Amendment 3 Residency Cutoff:** Following voter approval of Florida Amendment 3 on November 3, 2026, owners whose permanent residence was in Florida by **December 31, 2026** are eligible for the larger non-school homestead exemption (up to $150,000 in 2027 and $250,000 in 2028). The test is permanent residence, not the closing date: the [Volusia County Property Appraiser](https://vcpa.vcgov.org/info/amendment3) states that a Florida resident by that date who buys later is still eligible for the larger amount once the home qualifies for homestead. People who become Florida residents on or after January 1, 2027 start at up to $50,000 and generally reach the larger amount in their fifth year of exemption. A purchase alone does not establish residence. To claim homestead for a tax year, the owner must live in the home on January 1 and file Form DR-501 by March 1.
 4. **Established Coastal Land Scarcity:** South Florida's physical boundary between the Atlantic Ocean and the Everglades limits mature residential infill in [Weston](/sell-weston), [Coral Gables](/sell-coral-gables), [Doral](/sell-doral), [Fort Lauderdale](/sell-fort-lauderdale), and [Brickell](/sell-brickell)—the long-run structural driver reflected in 50-year FHFA constant-quality data.
 
 ## Long-Run Land Context: 50-Year FHFA Repeat-Sales Baseline (1975 Q4 – 2026 Q2)
@@ -65,7 +66,7 @@ Builders across Palm Beach, western Broward, and suburban Miami-Dade are heavily
 
 ### 1. Why Carlos Uzcategui Specifically
 
-Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across resale homes, new-construction developments, and condominiums in [Weston](/sell-weston), [Coral Gables](/sell-coral-gables), [Doral](/sell-doral), [Fort Lauderdale](/sell-fort-lauderdale), [Brickell](/sell-brickell), and [Aventura](/sell-aventura). As a Certified Luxury Home Marketing Specialist (CLHMS) and Certified Seller Representative, Carlos advises domestic owners, relocating families, and international principals bilingually in English and Spanish.
+Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years of South Florida representation across resale homes, new-construction developments, and condominiums in [Weston](/sell-weston), [Coral Gables](/sell-coral-gables), [Doral](/sell-doral), [Fort Lauderdale](/sell-fort-lauderdale), [Brickell](/sell-brickell), and [Aventura](/sell-aventura). As a Certified Luxury Home Marketing Specialist (CLHMS) and Seller Representative Specialist (SRS), Carlos advises domestic owners, relocating families, and international principals bilingually in English and Spanish.
 
 ### 2. The Structural Distribution Advantage
 

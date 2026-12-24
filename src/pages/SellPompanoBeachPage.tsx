@@ -1,316 +1,69 @@
-import { Helmet } from "react-helmet-async";
-import { JsonLd } from "../components/SEO/JsonLd";
-import { AGGREGATE_RATING } from "../data/reviews";
-import { BadgeCheck, ChevronRight, Download } from "lucide-react";
-import { Navbar } from "../components/Navbar";
-import { Footer } from "../components/Footer";
-import { MobileStickyCTA } from "../components/MobileStickyCTA";
-import { DesktopStickyCTA } from "../components/DesktopStickyCTA";
-import { ExitIntentModal } from "../components/ExitIntentModal";
-import { LazyVideo } from "../components/LazyVideo";
-import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
-import { HeroSellerForm } from "../components/HeroSellerForm";
-import { NeighborhoodMarketStats } from "../components/NeighborhoodMarketStats";
-import { CityListingsSample } from "../components/CityListingsSample";
-import { CityClosedSales } from "../components/CityClosedSales";
-import { NearbyMarkets } from "../components/NearbyMarkets";
-import { FaqAccordion } from "../components/FaqAccordion";
-import { CONTACT, LEAD_MAGNETS } from "../constants";
-import { HeroTitle } from "../components/HeroTitle";
-import { ASSOCIATION_RANK_NOTE } from "../data/figures";
+import { CitySellerPage, type CitySellerContent } from "../components/CitySellerPage";
 
-const POMPANO_BEACH_FAQS = [
-  {
-    q: "What is driving Pompano Beach's market activity?",
-    a: "Pompano Beach has seen sustained activity driven by a combination of coastal access, active development along its main corridors, and a property mix that spans beachfront, intracoastal, and single-family inland options. The market draws both seasonal buyers from the Northeast and Midwest and investor buyers targeting income-producing properties. Per Miami and South Florida REALTORS® MLS data, conditions vary by property type and proximity to water. Carlos provides a property-specific analysis as part of every seller strategy review.",
+const PAGE: CitySellerContent = {
+  slug: "sell-pompano-beach",
+  sourcePage: "sell-pompano-beach",
+  city: "Pompano Beach",
+  seo: {
+    title: "Sell Your Home in Pompano Beach, FL | Listing Agent",
+    description: "Pompano Beach, FL listing agent for beach, canal and inland homes. MLS listing and property-specific pricing. Free review. Carlos Uzcategui, FL SL705771.",
+    ogTitle: "Sell Your Pompano Beach, FL Home | Carlos Uzcategui",
+    ogDescription: "Seller representation in Pompano Beach, FL: pricing for beach, canal and inland homes, MLS listing and outreach to buyers' agents. Free strategy review.",
+    twitterTitle: "Sell Your Pompano Beach, FL Home | Carlos Uzcategui, FL SL705771",
+    twitterDescription: "Property-specific pricing and MLS listing for Pompano Beach, FL sellers: beach, canal or inland. Free strategy review with no listing commitment.",
   },
-  {
-    q: "How do waterfront and intracoastal properties differ in positioning versus inland homes?",
-    a: "Waterfront and intracoastal properties in Pompano Beach command a pricing premium and attract a more concentrated buyer profile — typically seasonal buyers, second-home purchasers, and investors who prioritize water access and lifestyle. Inland single-family homes draw a broader pool including primary residence buyers and value-focused investors. Each property type requires distinct MLS positioning and buyer-agent messaging. Carlos tailors the strategy to the specific property category.",
+  trail: [
+    { name: "Sell in South Florida", path: "/sell" },
+    { name: "Sell in Pompano Beach", path: "/sell-pompano-beach" },
+  ],
+  service: { name: "Seller representation and MLS listing - Pompano Beach, FL" },
+  hero: {
+    title: "Sell your Pompano Beach home.",
+    second: "Beach and inland sell differently.",
+    summary: "A beach condo, a canal house and an inland home share a city and little else. Carlos compares yours only with its own kind, including any new construction a buyer will see beside it.",
   },
-  {
-    q: "What buyer profiles target Pompano Beach?",
-    a: "Pompano Beach attracts a broad mix: seasonal buyers from the Northeast and Midwest, national investors seeking Broward County rental income, and international buyers who value the beach access and price points relative to Fort Lauderdale and Boca Raton. Carlos's network reaches all of these buyer types through the Miami and South Florida REALTORS® MLS, 200+ global portals in 19 languages, and a direct international referral pipeline.",
+  local: {
+    title: "Your closest neighbor may be the wrong comparison.",
+    paragraphs: [
+      "Pompano Beach has condo towers by the ocean, houses on canals and the Intracoastal, and inland neighborhoods. A short drive can change the type of property, its running costs and the sales that matter.",
+      "New construction adds another comparison. A buyer may weigh your home against a new unit that has not been lived in. Carlos looks at that competition with you, then decides with you what to repair, what to document and where to set the price.",
+    ],
+    factorsTitle: "What moves the price of a Pompano Beach home",
+    factors: [
+      { title: "Distance to the water", body: "Direct ocean, Intracoastal, canal and inland properties each have their own set of sales." },
+      { title: "Building or dock", body: "A condo depends on its building's finances. A canal home depends on its dock and seawall." },
+      { title: "New construction nearby", body: "Newer finishes and builder terms give buyers something to compare with your home." },
+      { title: "Insurance and flood zone", body: "Elevation, roof age and wind protection affect a buyer's yearly cost." },
+    ],
   },
-  {
-    q: "How does new development affect pricing of existing homes?",
-    a: "Pompano Beach's active development corridor is expanding the inventory of new construction, which can influence buyer comparisons with existing resale properties. For existing home sellers, this means MLS positioning, condition, and pricing need to account for the competitive new-construction alternative. Carlos incorporates current development activity into the pricing and positioning strategy for every Pompano Beach seller review.",
-  },
-  {
-    q: "What does the seller strategy review cover?",
-    a: "A free, confidential session where our team reviews your property's type, condition, water proximity, and MLS positioning potential — alongside current market comparables and distribution strategy — with no listing commitment required. Submit the form below or contact Carlos directly via WhatsApp.",
-  },
-];
+  faqs: [
+    {
+      q: "What is the Pompano Beach market like for sellers?",
+      a: "It depends on the type of property. Beachfront, Intracoastal and inland homes each have their own sales, so one city figure says little about your home. Carlos reviews your property individually.",
+    },
+    {
+      q: "How do waterfront and Intracoastal properties differ from inland homes when selling?",
+      a: "Water access is part of the price, so buyers look closely at the view, dock, seawall, building and insurance. Inland homes are compared more on lot, layout, condition and updates. Each needs its own comparable sales and its own listing description. Carlos plans the sale around the type you own.",
+    },
+    {
+      q: "How will buyers outside Pompano Beach learn about my home?",
+      a: "Your listing goes into the Miami MLS, where agents across South Florida search, and, when eligible, to property websites in the United States and abroad. Carlos also shares it through his agent and referral contacts. The home is offered to all qualified buyers.",
+    },
+    {
+      q: "How does new development affect pricing of existing homes?",
+      a: "New construction gives buyers another option, and they compare it with resale homes on finishes, fees, size and location. Your price, condition and listing need to account for that. Carlos includes current development in the comparison he prepares for you.",
+    },
+    {
+      q: "What does the seller strategy review cover?",
+      a: "It is a free, private conversation about your property's type, condition and distance to the water. You see comparable sales, competing homes, an estimate of your costs and a selling plan. There is no commitment to list. Use the form on this page or write to Carlos on WhatsApp.",
+    },
+  ],
+  guides: [
+    { href: "/journal/selling-pompano-beach-home-2026", title: "Selling your Pompano Beach home in 2026" },
+    { href: "/journal/international-buyers-south-florida-2026", title: "Out-of-state and international buyers: what sellers should know" },
+  ],
+};
 
 export default function SellPompanoBeachPage() {
-  return (
-    <>
-      <Helmet>
-        <title>Sell Your Home in Pompano Beach, FL</title>
-        <meta name="description" content="Pompano Beach, FL listing agent — MLS positioning, seasonal and investor buyer activation. Free strategy review. Carlos Uzcategui, FL SL705771." />
-        <link rel="canonical" href="https://homesprofessional.com/sell-pompano-beach" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://homesprofessional.com/sell-pompano-beach" />
-        <meta property="og:title" content="Sell Your Pompano Beach, FL Home | Carlos Uzcategui" />
-        <meta property="og:description" content="Seller representation in Pompano Beach, FL: MLS activation, seasonal and investor buyer-agent network, international distribution. Free strategy review." />
-        <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Sell Your Pompano Beach, FL Home | Carlos Uzcategui, FL SL705771" />
-        <meta name="twitter:description" content="Professional MLS positioning and buyer-agent activation for Pompano Beach, FL home sellers. Free strategy review — no listing commitment." />
-        <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
-      </Helmet>
-      <JsonLd id="sell-pompano-beach-breadcrumb" data={{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://homesprofessional.com/" },
-            { "@type": "ListItem", "position": 2, "name": "Sell in South Florida", "item": "https://homesprofessional.com/sell" },
-            { "@type": "ListItem", "position": 3, "name": "Sell in Pompano Beach", "item": "https://homesprofessional.com/sell-pompano-beach" }
-          ]
-        }} />
-      <JsonLd id="sell-pompano-beach-faq" data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": POMPANO_BEACH_FAQS.map(faq => ({
-            "@type": "Question",
-            "name": faq.q,
-            "acceptedAnswer": { "@type": "Answer", "text": faq.a }
-          }))
-        }} />
-      <JsonLd id="sell-pompano-beach-service" data={{
-          "@context": "https://schema.org",
-          "@type": "Service",
-          "name": "Seller representation and MLS listing — Pompano Beach, FL",
-          "serviceType": "Real estate listing and seller representation",
-          "areaServed": { "@type": "City", "name": "Pompano Beach", "addressRegion": "FL", "addressCountry": "US" },
-          "provider": { "@id": "https://homesprofessional.com/#agent" },
-          "url": "https://homesprofessional.com/sell-pompano-beach"
-        }} />
-      <main id="main-content" className="min-h-screen bg-white-soft grain-overlay pb-20 lg:pb-0">
-        <Navbar />
-
-        {/* Hero */}
-        <section className="relative overflow-hidden bg-navy-deep px-6 pt-20 pb-10 md:pt-28 md:pb-12 text-center sm:px-10">
-          <LazyVideo idle src="/videos/luxury_waterfront_drone.mp4" className="absolute inset-0 h-full w-full object-cover opacity-[0.14] pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-transparent to-navy-deep/80 pointer-events-none" />
-          <div className="relative">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Pompano Beach, FL · Seller Advisory</p>
-            <HeroTitle
-              lead="Sell your Pompano Beach home with the reach"
-              payoff="of the world's largest local REALTOR® association."
-              note={ASSOCIATION_RANK_NOTE.en}
-              keep={["Pompano Beach"]}
-            />
-            <p className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/60">
-              Pompano Beach's coastal access, active development corridor, and mix of beach, intracoastal, and inland
-              property types attract seasonal and investor buyers from across the country and internationally.
-              Professional MLS positioning. Buyer-agent activation. Seasonal buyer pipeline.
-            </p>
-            <ul className="mx-auto mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2.5">
-              {[
-                "MLS-based pricing & positioning",
-                "Your most likely buyer — local & global",
-                "A clear net-proceeds estimate",
-              ].map((item) => (
-                <li key={item} className="inline-flex items-center gap-2 font-sans text-[13px] text-white/75">
-                  <BadgeCheck size={15} className="flex-shrink-0 text-gold" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            {/* Address-first seller form above the fold; the full intake remains at #contact. */}
-            <div className="mx-auto mt-8 max-w-xl">
-              <HeroSellerForm progressiveDesktop sourcePage="sell-pompano-beach-hero" />
-            </div>
-            <p className="mt-4 font-sans text-[13px] text-white/60">
-              Want the pricing analysis first?{" "}
-              <a href="/home-value" className="text-gold underline underline-offset-4 hover:text-white">Request a home value review</a>
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
-              <span className="flex gap-0.5" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <svg key={i} width="12" height="12" viewBox="0 0 12 12" fill="#B08D57">
-                    <path d="M6 0l1.35 4.15H12L8.32 6.72 9.67 10.87 6 8.3 2.33 10.87 3.68 6.72 0 4.15h4.65z" />
-                  </svg>
-                ))}
-              </span>
-              <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-                5.0 · Free &amp; confidential · No listing commitment · Personal reply from Carlos
-              </span>
-            </div>
-
-            <blockquote className="mx-auto mt-5 max-w-md border-l-2 border-gold/30 pl-4 text-left">
-              <p className="font-sans text-sm italic leading-relaxed text-white/55">"Coastal Broward is a seasonal and investor market. Carlos's distribution strategy reached both domestic seasonal buyers and the international investor pool."</p>
-              <footer className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-gold/50">— Thomas E., Pompano Beach, FL</footer>
-            </blockquote>
-
-            <div className="mt-5 flex items-center justify-center gap-2">
-              <a href={LEAD_MAGNETS.sellerNetSheet.url} download className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-gold/70 underline-offset-2 hover:text-gold hover:underline">
-                <Download size={11} />
-                Or download the Seller's Net Sheet 2026
-              </a>
-            </div>
-            <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              United Realty Group · CLHMS · FL SL705771 · Office: Weston, FL 33331
-            </p>
-          </div>
-        </section>
-
-        {/* Market positioning */}
-        <section className="bg-ivory py-14 md:py-20">
-          <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Why Pompano Beach</p>
-            <h2 className="mt-5 max-w-3xl font-serif text-3xl leading-tight text-navy-deep md:text-4xl">
-              Coastal access, an active development corridor, and strong seasonal and investor buyer demand.
-            </h2>
-            <p className="mt-6 max-w-3xl font-sans text-base leading-relaxed text-ink-primary/65">
-              Pompano Beach spans a range of property types — beachfront and Intracoastal condos and single-family
-              homes, inland residential neighborhoods, and an expanding new construction corridor. This breadth
-              produces a correspondingly broad buyer pool: seasonal buyers from the Northeast and Midwest who
-              return consistently, investor buyers targeting Broward County income properties, and international
-              buyers attracted by beach access at price points more accessible than Fort Lauderdale or Boca Raton.
-              Each property type and price point requires a distinct positioning approach.
-            </p>
-            <div className="mt-10 grid gap-px border border-hairline bg-hairline sm:grid-cols-3">
-              {[
-                { label: "Property Mix", value: "Beach · Intracoastal · Single-Family", sub: "Varied property types across price points — each with its own buyer profile and positioning strategy" },
-                { label: "Buyer Profile", value: "Seasonal + Investor", sub: "National and international buyers — seasonal Northeast/Midwest demand and income-property investor interest" },
-                { label: "Corridor", value: "Active Development", sub: "New construction expanding existing inventory — a relevant competitive factor for resale positioning" },
-              ].map((stat) => (
-                <div key={stat.label} className="bg-white p-7">
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">{stat.label}</p>
-                  <p className="mt-3 font-serif text-2xl text-navy-deep">{stat.value}</p>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-ink-primary/70">{stat.sub}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Distribution advantage */}
-        <section className="bg-navy-deep py-14 md:py-20 text-white">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="grid gap-12 md:grid-cols-2 md:items-center">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">The Network Advantage</p>
-                <h2 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">
-                  Your Pompano Beach listing reaches every buyer,<br />
-                  <em className="italic text-gold">everywhere they're looking.</em>
-                </h2>
-                <p className="mt-6 font-sans text-base leading-relaxed text-white/65">
-                  Professional MLS activation through United Realty Group means your property enters the network of a Florida brokerage with 3,500+ agents across the Florida office network — not a portal, but a coordinated professional infrastructure.
-                </p>
-                <ul className="mt-8 space-y-3">
-                  {[
-                    "Miami and South Florida REALTORS® MLS — 93,000 members",
-                    "Eligible syndication across 200+ global portals in 19 languages",
-                    "United Realty Group — 3,500+ agents across the Florida office network",
-                    "Seasonal buyer pipeline + national relocation network",
-                    "437+ international agreements across 75+ countries",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-3 font-sans text-sm text-white/70">
-                      <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gold" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="space-y-px border border-white/10">
-                {[
-                  { label: "Strategy", text: "Pricing analysis specific to property type and proximity to water, beach, or new development corridors" },
-                  { label: "Positioning", text: "Professional MLS activation through United Realty Group" },
-                  { label: "Distribution", text: "Seasonal buyer pipeline + national relocation network" },
-                  { label: "Negotiation", text: "Offer review, terms strategy, and closing coordination" },
-                ].map((step) => (
-                  <div key={step.label} className="flex gap-6 bg-navy p-6">
-                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold w-24 flex-shrink-0 pt-0.5">{step.label}</span>
-                    <p className="font-sans text-sm text-white/65">{step.text}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="border-t border-gold/20 bg-navy py-12 md:py-20 text-white">
-          <div className="mx-auto max-w-4xl px-6">
-            <div className="mb-12 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Pompano Beach Sellers Ask</p>
-              <h2 className="mt-4 font-serif text-4xl leading-tight text-white lg:text-5xl">Common questions.</h2>
-            </div>
-            <FaqAccordion faqs={POMPANO_BEACH_FAQS} />
-          </div>
-        </section>
-
-        {/* Journal crosslinks */}
-        <section className="bg-ivory py-12 md:py-16">
-          <div className="mx-auto max-w-5xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-6">Pompano Beach Market Research</p>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <a href="/journal/selling-pompano-beach-home-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Strategy</p>
-                <h3 className="font-serif text-lg text-navy-deep leading-snug">Selling Your Pompano Beach Home in 2026</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the Pompano Beach guide →</p>
-              </a>
-              <a href="/journal/international-buyers-south-florida-2026" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Buyer Intelligence</p>
-                <h3 className="font-serif text-lg text-navy-deep leading-snug">International and Out-of-State Buyers in South Florida 2026 — What Sellers Should Know</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the market analysis →</p>
-              </a>
-              <a href="/sell" className="block border border-hairline bg-white p-6 hover:border-gold/40 transition-colors">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink mb-3">Seller Advisory</p>
-                <h3 className="font-serif text-lg text-navy-deep leading-snug">South Florida Seller Strategy — How MLS Distribution Works</h3>
-                <p className="mt-2 font-sans text-sm text-ink-primary/70">Read the full seller guide →</p>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Market snapshot — MIAMI REALTORS® April 2026 city report (src/data/cityMarketStats.ts) */}
-        <NeighborhoodMarketStats city="Pompano Beach" />
-        <CityListingsSample city="Pompano Beach" />
-        <CityClosedSales city="Pompano Beach" />
-        <NearbyMarkets current="sell-pompano-beach" />
-
-        {/* Confidential intake */}
-        <section className="bg-navy-deep py-16 md:py-24" id="contact">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="mb-10 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Pompano Beach Seller Review</p>
-              <h2 className="mt-3 font-serif text-3xl text-white">Request a private property positioning review.</h2>
-              <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/60">
-                No listing commitment required. Our team reviews every Pompano Beach submission before responding.
-              </p>
-            </div>
-            <SellerIntakeForm sourcePage="sell-pompano-beach" />
-            <div className="mt-6 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
-              <BadgeCheck size={14} className="text-gold" />
-              Confidential · Licensed Professional · Equal Housing Opportunity
-            </div>
-          </div>
-        </section>
-
-        {/* Footer breadcrumb */}
-        <section className="bg-ivory py-6 border-t border-hairline">
-          <div className="mx-auto max-w-5xl px-6">
-            <p className="font-sans text-xs text-ink-primary/70">
-              <a href="/" className="hover:text-gold">Home</a>
-              {" · "}
-              <a href="/sell" className="hover:text-gold">Sell in South Florida</a>
-              {" · "}
-              Pompano Beach, FL
-            </p>
-          </div>
-        </section>
-
-        <Footer />
-        <MobileStickyCTA />
-        <DesktopStickyCTA />
-        <ExitIntentModal />
-      </main>
-    </>
-  );
+  return <CitySellerPage content={PAGE} />;
 }

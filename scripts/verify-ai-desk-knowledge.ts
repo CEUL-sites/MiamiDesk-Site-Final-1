@@ -77,7 +77,7 @@ const turn2Seller = classifyAiDeskIntent([
   { role: "user", content: "I want to sell my 4-bedroom house in Weston in 3 to 4 months." },
   {
     role: "assistant",
-    content: "Listings enter the Miami MLS ecosystem that 90,000+ South Florida agents work from daily, alongside market inventory context.",
+    content: "Listings enter the Miami MLS ecosystem of an association of 93,000 members, where agents work daily, alongside market inventory context.",
   },
   { role: "user", content: "I am interviewing listing agents this week." },
 ]);

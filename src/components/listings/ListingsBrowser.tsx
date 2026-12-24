@@ -27,6 +27,9 @@ const TEXT = {
   },
 };
 
+/** The MLS notice required under any listing cards. */
+export const LISTINGS_LEGAL = { en: TEXT.en.legal, es: TEXT.es.legal };
+
 /** The newest active homes by area. The full search, with map and filters, is on its own page. */
 export function ListingsBrowser({ compact = false, lang = "en" }: { compact?: boolean; lang?: SearchLang } = {}) {
   const t = TEXT[lang];

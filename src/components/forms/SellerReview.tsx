@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { pushEvent } from "../../lib/analytics";
 import type { ChannelFocus } from "../../lib/sellerPlanContext";
 
 type Answers = Record<string, string>;
@@ -91,6 +90,10 @@ const formatUsd = (amount: number, es: boolean) =>
     maximumFractionDigits: 0,
   });
 
+// Owners type 900000, 900,000, 900.000 or $900,000.
+export const toAmount = (text: string) =>
+  Number(text.replace(/[$\s]/g, "").replace(/[.,](?=\d{3}(?:\D|$))/g, ""));
+
 function propertyTailoredNote(propertyType: string | undefined, es: boolean): string {
   if (propertyType === "Land") {
     return es
@@ -120,8 +123,6 @@ export function SellerReview({
   focusChannel = "local",
   onChannelChange,
   onNetScenarioChange,
-  confirmed,
-  confirm,
 }: {
   es: boolean;
   city?: string;
@@ -130,8 +131,6 @@ export function SellerReview({
   focusChannel?: ChannelFocus;
   onChannelChange?: (channel: ChannelFocus) => void;
   onNetScenarioChange?: (hasScenario: boolean) => void;
-  confirmed: boolean;
-  confirm: () => void;
 }) {
   const [localChannel, setLocalChannel] = useState<ChannelFocus>(focusChannel);
   const [figures, setFigures] = useState(["", "", ""]);
@@ -143,9 +142,9 @@ export function SellerReview({
   const isLand = answers.propertyType === "Land";
   const selectedType = PROPERTY_TYPES.find((t) => t[0] === answers.propertyType);
 
-  const salePrice = Number(figures[0]);
-  const payoff = figures[1].trim() === "" ? 0 : Number(figures[1]);
-  const sellingCosts = figures[2].trim() === "" ? 0 : Number(figures[2]);
+  const salePrice = toAmount(figures[0]);
+  const payoff = figures[1].trim() === "" ? 0 : toAmount(figures[1]);
+  const sellingCosts = figures[2].trim() === "" ? 0 : toAmount(figures[2]);
   const validScenario =
     figures[0].trim() !== "" &&
     Number.isFinite(salePrice) &&
@@ -164,11 +163,6 @@ export function SellerReview({
       ]
     : [];
 
-  const zone =
-    typeof Intl !== "undefined"
-      ? Intl.DateTimeFormat().resolvedOptions().timeZone || "America/New_York"
-      : "America/New_York";
-
   const handleChannelSelect = (id: ChannelFocus) => {
     setLocalChannel(id);
     onChannelChange?.(id);
@@ -177,9 +171,9 @@ export function SellerReview({
   const handleNetInputChange = (index: number, value: string) => {
     const next = figures.map((v, j) => (index === j ? value : v));
     setFigures(next);
-    const p = Number(next[0]);
-    const m = next[1].trim() === "" ? 0 : Number(next[1]);
-    const c = next[2].trim() === "" ? 0 : Number(next[2]);
+    const p = toAmount(next[0]);
+    const m = next[1].trim() === "" ? 0 : toAmount(next[1]);
+    const c = next[2].trim() === "" ? 0 : toAmount(next[2]);
     const isValid =
       next[0].trim() !== "" &&
       Number.isFinite(p) &&
@@ -382,9 +376,7 @@ export function SellerReview({
             <label key={label} className="flex flex-col gap-1">
               <span className="font-mono text-xs uppercase tracking-[0.08em] text-navy/75">{label}</span>
               <input
-                type="number"
-                step="any"
-                min="0"
+                type="text"
                 inputMode="decimal"
                 placeholder={i === 0 ? "900000" : "0"}
                 className="form-input w-full text-base"
@@ -424,27 +416,6 @@ export function SellerReview({
           )}
         </output>
       </div>
-
-      {/* Time-zone clarity + Single Primary CTA before Contact Gate */}
-      <p className="text-xs text-navy/75">
-        {es
-          ? `Su zona horaria detectada: ${zone}. Coordinamos conversaciones en horario de Miami (ET) y Madrid (CET) en español o inglés.`
-          : `Detected time zone: ${zone}. Private reviews are coordinated across Miami (ET) and Madrid (CET) in English or Spanish.`}
-      </p>
-
-      {!confirmed && (
-        <button
-          type="button"
-          className="min-h-11 w-full bg-navy px-4 py-4 font-mono text-xs uppercase tracking-[0.12em] text-white transition-colors hover:bg-gold"
-          onClick={() => {
-            confirm();
-            pushEvent("property_location_confirmed", { form_name: "seller-intake" });
-            pushEvent("seller_report_started", { form_name: "seller-intake" });
-          }}
-        >
-          {es ? "Solicitar una revisión privada del precio" : "Request a private pricing review"}
-        </button>
-      )}
     </div>
   );
 }

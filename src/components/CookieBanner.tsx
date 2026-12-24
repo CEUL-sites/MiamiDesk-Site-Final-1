@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { isSpanishLangRoute } from "../constants";
 import { getConsent, setConsent as storeConsent, type Consent } from "../lib/consent";
 
 // How long to wait for a route's hero CTA to mount before concluding the page
@@ -12,14 +13,28 @@ const CTA_SETTLE_MS = 1500;
 // Markets and Global Desk.
 const HERO_CTA_SELECTOR = [
   ".hero-cta-main",
-  ".seller-hero-address-submit",
+  ".city-hero .hh-ask button",
   ".seller-reach-primary",
   ".advisory-hero .advisory-primary",
   ".global-desk-hero-primary",
 ].join(", ");
 
+const COPY = {
+  en: {
+    label: "Cookie preference", title: "Cookie Notice", short: "We use analytics cookies. ",
+    long: "We use analytics cookies to understand site usage. Declining does not affect core functionality. ",
+    policy: "Privacy Policy", accept: "Accept", decline: "Decline",
+  },
+  es: {
+    label: "Preferencias de cookies", title: "Aviso de cookies", short: "Usamos cookies de análisis. ",
+    long: "Usamos cookies de análisis para entender el uso del sitio. Rechazarlas no afecta las funciones principales. ",
+    policy: "Privacidad (en inglés)", accept: "Aceptar", decline: "Rechazar",
+  },
+};
+
 export function CookieBanner() {
   const { pathname } = useLocation();
+  const t = COPY[isSpanishLangRoute(pathname) ? "es" : "en"];
   const [consent, setConsentState] = useState<Consent>("accepted"); // start hidden to avoid SSR flash
   const [ctaCovered, setCtaCovered] = useState(false);
   // Whether we yet know if this route has a hero CTA in view. Until it settles
@@ -160,28 +175,28 @@ export function CookieBanner() {
     <div
       ref={bannerRef}
       role="dialog"
-      aria-label="Cookie preference"
+      aria-label={t.label}
       className="cookie-consent-dialog fixed bottom-0 left-0 right-0 z-[9999] flex items-center gap-3 border-t border-gold/25 bg-navy-deep/95 px-4 py-2.5 shadow-2xl backdrop-blur md:bottom-6 md:left-6 md:right-auto md:block md:max-w-xs md:rounded-lg md:border md:px-5 md:py-4"
     >
       {/* Phones: one slim row (≈56px) so the banner never covers the hero address field. */}
-      <p className="hidden font-mono text-xs uppercase tracking-[0.12em] text-gold md:block">Cookie Notice</p>
+      <p className="hidden font-mono text-xs uppercase tracking-[0.12em] text-gold md:block">{t.title}</p>
       <p className="min-w-0 flex-1 font-sans text-xs leading-snug text-white/75 md:mt-1 md:leading-relaxed">
-        <span className="md:hidden">We use analytics cookies. </span>
-        <span className="hidden md:inline">We use analytics cookies to understand site usage. Declining does not affect core functionality. </span>
-        <a href="/privacy" className="underline hover:text-gold">Privacy Policy</a>
+        <span className="md:hidden">{t.short}</span>
+        <span className="hidden md:inline">{t.long}</span>
+        <a href="/privacy" className="underline hover:text-gold">{t.policy}</a>
       </p>
       <div className="flex shrink-0 gap-2 md:mt-2.5">
         <button
           onClick={accept}
           className="min-h-[40px] bg-gold px-3 py-2 font-mono text-xs uppercase tracking-[0.12em] text-navy transition-opacity hover:opacity-90 md:flex-1 md:py-2.5"
         >
-          Accept
+          {t.accept}
         </button>
         <button
           onClick={decline}
           className="min-h-[40px] border border-white/20 px-3 py-2 font-mono text-xs uppercase tracking-[0.12em] text-white/75 transition-colors hover:border-white/40 hover:text-white md:flex-1 md:py-2.5"
         >
-          Decline
+          {t.decline}
         </button>
       </div>
     </div>

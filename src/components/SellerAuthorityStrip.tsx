@@ -3,7 +3,7 @@ import { URG_FLORIDA_OFFICE_COUNT } from "../data/urgOffices";
 
 const AUTHORITY = [
   { icon: BadgeCheck, title: "REALTOR® · FL SL705771", detail: "Licensed since 2001 · 25 years of South Florida transaction experience" },
-  { icon: Star, title: "CLHMS Luxury Specialist", detail: "Certified Seller Representative" },
+  { icon: Star, title: "CLHMS Luxury Specialist", detail: "Seller Representative Specialist (SRS)" },
   { icon: Building2, title: "United Realty Group", detail: `3,500+ agents · ${URG_FLORIDA_OFFICE_COUNT} Florida office locations` },
   { icon: Languages, title: "Bilingual advisory", detail: "English · Spanish · Cross-border coordination" },
 ] as const;

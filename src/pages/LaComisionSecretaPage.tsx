@@ -120,7 +120,7 @@ export default function LaComisionSecretaPage() {
         <Navbar />
 
         {/* Hero */}
-        <section className="relative overflow-hidden bg-navy-deep px-6 py-20 md:py-28">
+        <section className="relative overflow-hidden bg-navy-deep px-6 pt-32 pb-20 md:pt-36 md:pb-28">
           <div className="pointer-events-none absolute inset-0 opacity-[0.06]"
             style={{ backgroundImage: "radial-gradient(ellipse at 20% 50%, #B08D57 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, #B08D57 0%, transparent 50%)" }}
           />

@@ -39,7 +39,7 @@ export default function BuyersPage() {
   return (
     <>
       <Helmet>
-        <title>Buy in South Florida · 25 Years + a 3,500-Agent Network</title>
+        <title>Buy a Home in South Florida | Carlos Uzcategui</title>
         <meta
           name="description"
           content="Buyer representation across South Florida — 25 years, backed by United Realty Group's 3,500+ agents across the Florida office network. FL SL705771."
@@ -50,7 +50,7 @@ export default function BuyersPage() {
         <link rel="alternate" hrefLang="es" href="https://homesprofessional.com/es/comprar" />
         <meta
           property="og:title"
-          content="Buy in South Florida | 3,500+ Agents | Carlos Uzcategui"
+          content="Buy a Home in South Florida | Carlos Uzcategui"
         />
         <meta
           property="og:description"
@@ -62,7 +62,7 @@ export default function BuyersPage() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Buy in South Florida | 3,500+ Agents | Carlos Uzcategui"
+          content="Buy a Home in South Florida | Carlos Uzcategui"
         />
         <meta
           name="twitter:description"

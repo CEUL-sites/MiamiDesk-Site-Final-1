@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { BadgeCheck, ChevronLeft, ChevronRight, Pause, Play, Star } from "lucide-react";
 import type { Review } from "../../data/reviews";
 import { formatReviewDateShort } from "../../data/reviews";
+import { ReviewModal } from "./ReviewModal";
 import { reviewWindow, shouldAutoAdvance, wrapReviewIndex } from "./reviewSpotlightModel";
 
 const AUTO_ADVANCE_INTERVAL_MS = 9_000;
@@ -69,6 +70,8 @@ export function ReviewSpotlight({ reviews, compact = false, sellerLayout = false
   const [documentVisible, setDocumentVisible] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
+  const [openReview, setOpenReview] = useState<Review | null>(null);
+  const closeReview = useCallback(() => setOpenReview(null), []);
 
   const moveTo = useCallback((index: number) => {
     setActiveIndex(wrapReviewIndex(index, reviews.length));
@@ -130,6 +133,7 @@ export function ReviewSpotlight({ reviews, compact = false, sellerLayout = false
   const activeCardHeight = sellerLayout ? "min-h-[22rem] lg:min-h-[16rem]" : compact ? "h-[31rem] sm:h-[27rem]" : "h-[36rem] sm:h-[31rem] lg:h-[29rem]";
 
   return (
+    <>
     <div
       ref={sectionRef}
       data-sticky-cta-guard=""
@@ -174,9 +178,24 @@ export function ReviewSpotlight({ reviews, compact = false, sellerLayout = false
           <AnimatePresence initial={false} mode="wait">
             <motion.article key={activeReview.name} aria-live="polite" className={`flex flex-col ${sellerLayout ? "min-h-[19rem] lg:min-h-[13rem]" : "h-full"}`} {...activeTransition}>
               <ReviewStars rating={activeReview.rating} lang={lang} />
-              <p className={sellerLayout ? "mt-4 flex-1 font-serif text-base leading-relaxed text-white sm:text-lg" : "mt-4 flex-1 overflow-y-auto pr-2 font-serif text-lg leading-relaxed text-white sm:text-xl"}>
-                &ldquo;{activeReview.text}&rdquo;
-              </p>
+              {sellerLayout ? (
+                <p className="mt-4 flex-1 font-serif text-base leading-relaxed text-white sm:text-lg">
+                  &ldquo;{activeReview.text}&rdquo;
+                </p>
+              ) : (
+                <div className="mt-4 flex-1">
+                  <p className="line-clamp-8 font-serif text-lg leading-relaxed text-white sm:line-clamp-6 sm:text-xl">
+                    &ldquo;{activeReview.text}&rdquo;
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => { setUserPaused(true); setOpenReview(activeReview); }}
+                    className="mt-1 inline-flex min-h-11 items-center font-sans text-[15px] font-semibold text-gold-soft underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  >
+                    {es ? "Leer la reseña completa" : "Read full review"}
+                  </button>
+                </div>
+              )}
               <ReviewMeta review={activeReview} lang={lang} />
             </motion.article>
           </AnimatePresence>
@@ -214,5 +233,7 @@ export function ReviewSpotlight({ reviews, compact = false, sellerLayout = false
         </button>
       </div>
     </div>
+    <ReviewModal review={openReview} onClose={closeReview} lang={lang} />
+    </>
   );
 }

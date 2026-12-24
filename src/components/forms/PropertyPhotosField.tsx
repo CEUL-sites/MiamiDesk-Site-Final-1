@@ -81,7 +81,7 @@ export function PropertyPhotosField({
   };
 
   const labelCls = dark ? "font-sans text-sm text-white/85" : "input-label";
-  const hintCls = dark ? "text-white/60" : "text-navy/60";
+  const hintCls = dark ? "text-white/60" : "text-navy/70";
   const zoneCls = dark
     ? `border-white/15 bg-white/[0.04] ${dragging ? "border-gold/70 bg-white/[0.08]" : ""}`
     : `border-navy/15 bg-bone/40 ${dragging ? "border-gold bg-bone/70" : ""}`;

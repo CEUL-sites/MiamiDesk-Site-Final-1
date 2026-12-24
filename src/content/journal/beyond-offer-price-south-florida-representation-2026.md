@@ -2,6 +2,7 @@
 title: "Beyond the Offer Price: How Experienced Representation Engineers a Stronger South Florida Transaction"
 seoTitle: "South Florida Real Estate Representation | Carlos Uzcategui"
 date: "2026-09-22"
+updated: "2026-12-23"
 slug: "beyond-offer-price-south-florida-representation-2026"
 excerpt: "A South Florida sale or purchase depends on more than price. See how experienced representation coordinates terms, timing, tax-aware planning, and closing."
 category: "Seller Strategy"
@@ -81,9 +82,9 @@ This phase requires judgment and control. Each proposed solution can affect the 
 
 Florida homestead benefits are often discussed only after a purchase, but they can be relevant while planning both a sale and a replacement residence.
 
-An eligible Florida homeowner may receive a homestead exemption that reduces taxable value by as much as $50,000. Homesteaded property may also benefit from the Save Our Homes assessment limitation. When an eligible owner establishes a new Florida homestead, some or all of the accumulated assessment difference may be transferable through portability, subject to Florida requirements and limits.
+An eligible Florida homeowner may receive a homestead exemption that reduces taxable value. Under [Amendment 3](https://www.miamidadepa.gov/pa/amendment-3.page), approved by voters on November 3, 2026, the exemption for non-school property taxes is up to $150,000 for tax year 2027 and up to $250,000 for 2028, while school taxes keep a $25,000 exemption. The larger amount is for owners whose permanent residence was in Florida by December 31, 2026; newer residents start at up to $50,000. Homesteaded property may also benefit from the Save Our Homes assessment limitation, which Amendment 3 leaves in place. When an eligible owner establishes a new Florida homestead, some or all of the accumulated assessment difference may be transferable through portability, subject to Florida requirements and limits.
 
-The homestead exemption itself does not simply move from one property to another. The owner must qualify and apply for the new property, and portability depends on the owner's facts and timing. The potential benefit can influence decisions about when to sell, when to occupy the replacement residence, how to sequence two closings, and which questions should be taken to the county property appraiser or tax adviser before deadlines pass.
+The homestead exemption itself does not simply move from one property to another. The owner must qualify and apply for the new property, and portability depends on the owner's facts and timing. The new homestead must be in place within three years of January 1 of the year the old one was given up, and both applications, forms DR-501 and DR-501T, are due by March 1 ([Florida Department of Revenue](https://floridarevenue.com/property/Documents/pt112.pdf)). The potential benefit can influence decisions about when to sell, when to occupy the replacement residence, how to sequence two closings, and which questions should be taken to the county property appraiser or tax adviser before deadlines pass.
 
 Our responsibility is to identify those planning issues early and incorporate them into the transaction calendar. Eligibility and tax calculations should be confirmed by the appropriate property appraiser, attorney, or tax professional.
 
@@ -143,7 +144,7 @@ Email: contact@carlosre.com
 
 ## Source and Compliance Notes
 
-Tax references: Internal Revenue Service, Topic No. 701 and Publication 523 for sale-of-home rules; IRS like-kind exchange guidance and Form 8824 instructions for Section 1031 exchanges; Florida Department of Revenue guidance for Homestead Exemption, Save Our Homes, and portability. Association figures are based on the April 20, 2026 MIAMI REALTORS® and RWorld merger announcement. United Realty Group figures reflect verified brokerage information maintained in the HomesProfessional source library.
+Tax references: Internal Revenue Service, Topic No. 701 and Publication 523 for sale-of-home rules; IRS like-kind exchange guidance and Form 8824 instructions for Section 1031 exchanges; Florida Department of Revenue guidance for Homestead Exemption, Save Our Homes, and portability; Miami-Dade Property Appraiser summary of Amendment 3, whose detailed rules the Legislature still has to write. Association figures are based on the April 20, 2026 MIAMI REALTORS® and RWorld merger announcement. United Realty Group figures reflect verified brokerage information maintained in the HomesProfessional source library.
 
 Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.
 
