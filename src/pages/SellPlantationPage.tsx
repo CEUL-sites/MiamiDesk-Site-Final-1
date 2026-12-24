@@ -5,7 +5,7 @@ const PAGE: CitySellerContent = {
   sourcePage: "sell-plantation",
   city: "Plantation",
   seo: {
-    title: "Sell Your Home in Plantation, FL",
+    title: "Sell Your Home in Plantation, FL | Listing Agent",
     description: "Plantation, FL listing agent. Pricing by neighborhood, lot and condition, with MLS listing and a free strategy review. Carlos Uzcategui, FL SL705771.",
     ogTitle: "Sell Your Plantation, FL Home | Carlos Uzcategui",
     ogDescription: "Seller representation in Plantation, FL: pricing by neighborhood and lot, MLS listing and outreach to buyers' agents. Free confidential strategy review.",

@@ -55,7 +55,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Palm Beach",
     officeId: "boca-raton",
     mlsZone: "Boca Raton",
-    title: "Boca Raton Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Boca Raton, FL | Listing Agent",
     metaDescription:
       "Real estate agent for Boca Raton sellers and buyers: pricing from official city data, MLS positioning and negotiation. Carlos Uzcategui, United Realty Group.",
     heroTitle: "Sell your Boca Raton home.",
@@ -102,7 +102,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Palm Beach",
     officeId: "boynton-beach",
     mlsZone: "Boynton Beach",
-    title: "Boynton Beach Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Boynton Beach, FL | Listing Agent",
     metaDescription:
       "Boynton Beach real estate agent for sellers and buyers: city-limit and west Boynton pricing, 55+ community rules, MLS positioning. United Realty Group.",
     heroTitle: "Sell your Boynton Beach home.",
@@ -149,7 +149,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Broward",
     officeId: "cooper-city",
     mlsZone: "Cooper City",
-    title: "Cooper City Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Cooper City, FL | Listing Agent",
     metaDescription:
       "Cooper City real estate agent near Weston: pricing from official city data, lot and pool value drivers, MLS positioning. United Realty Group.",
     heroTitle: "Sell your Cooper City home.",
@@ -194,7 +194,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Palm Beach",
     officeId: "delray-beach",
     mlsZone: "Delray Beach",
-    title: "Delray Beach Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Delray Beach, FL | Listing Agent",
     metaDescription:
       "Delray Beach real estate agent for sellers and buyers: downtown, beach and west Delray pricing from official data, MLS positioning. United Realty Group.",
     heroTitle: "Sell your Delray Beach home.",
@@ -241,7 +241,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Miami-Dade",
     officeId: "hialeah",
     mlsZone: "Hialeah",
-    title: "Hialeah Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Hialeah, FL | Listing Agent",
     metaDescription:
       "Hialeah real estate agent for sellers and buyers: pricing from official city data, duplex and single-family know-how, bilingual service. United Realty Group.",
     heroTitle: "Sell your Hialeah home.",
@@ -268,7 +268,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     faqs: [
       {
         q: "Do unpermitted additions affect a Hialeah sale?",
-        a: "They can. Lenders and appraisers may not count unpermitted space, which can limit what a buyer is able to finance. Carlos checks the permit record early so you can decide whether to price around it or resolve it first. Legal and permit questions go to the city or a licensed professional.",
+        a: "They can. Lenders and appraisers may not count unpermitted space, which can limit what a buyer is able to finance. Carlos checks the permit record early so you can decide whether to price around it or resolve it first. Either way, ask an attorney what you must disclose to the buyer. Permit questions go to the city or a licensed professional.",
       },
       {
         q: "How are duplexes priced in Hialeah?",
@@ -286,7 +286,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Broward",
     officeId: "lighthouse-point",
     mlsZone: "Lighthouse Point",
-    title: "Lighthouse Point Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Lighthouse Point, FL | Listing Agent",
     metaDescription:
       "Lighthouse Point real estate agent for canal-front sellers and buyers: dock, seawall and inlet details, official city data, MLS positioning. United Realty Group.",
     heroTitle: "Sell your Lighthouse Point home.",
@@ -331,7 +331,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Palm Beach",
     officeId: "palm-beach-gardens",
     mlsZone: "Palm Beach Gardens",
-    title: "Palm Beach Gardens Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Palm Beach Gardens, FL | Listing Agent",
     metaDescription:
       "Palm Beach Gardens real estate agent: golf and club communities, PGA corridor pricing from official city data, MLS positioning. United Realty Group.",
     heroTitle: "Sell your Palm Beach Gardens home.",
@@ -376,7 +376,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Palm Beach",
     officeId: "royal-palm-beach",
     mlsZone: "Royal Palm Beach",
-    title: "Royal Palm Beach Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Royal Palm Beach, FL | Listing Agent",
     metaDescription:
       "Royal Palm Beach real estate agent for sellers and buyers: lake and canal homes, official village data, MLS positioning. United Realty Group.",
     heroTitle: "Sell your Royal Palm Beach home.",
@@ -423,7 +423,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Broward",
     officeId: "tamarac",
     mlsZone: "Tamarac",
-    title: "Tamarac Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Tamarac, FL | Listing Agent",
     metaDescription:
       "Tamarac real estate agent for sellers and buyers: condo, 55+ and single-family pricing from official city data, MLS positioning. United Realty Group.",
     heroTitle: "Sell your Tamarac home.",
@@ -468,7 +468,7 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
     county: "Palm Beach",
     officeId: "wellington",
     mlsZone: "Wellington",
-    title: "Wellington Real Estate Agent | Carlos Uzcategui",
+    title: "Sell Your Home in Wellington, FL | Listing Agent",
     metaDescription:
       "Wellington real estate agent for equestrian, golf and residential properties: official village data, seasonal timing, MLS positioning. United Realty Group.",
     heroTitle: "Sell your Wellington property.",

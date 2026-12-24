@@ -17,6 +17,7 @@ import { CONTACT } from "../../constants";
 import figures from "../../data/figures.json";
 import { Hero } from "../../components/Hero";
 import { HomeSaleNumbers, HomeWhyAgents } from "../../components/HomeBelowTicker";
+import { TwoSides } from "../../components/TwoSides";
 import { AssistantCard } from "../../components/assistant/AssistantCard";
 
 const MarketingReel3D = lazy(() => import("../../components/MarketingReel3D").then((m) => ({ default: m.MarketingReel3D })));
@@ -103,6 +104,7 @@ export default function EsHomePage() {
           </div>
         </section>
         <HomeSaleNumbers lang="es" />
+        <TwoSides lang="es" />
 
         <EsProof />
         <SellerExecutionSystem lang="es" />

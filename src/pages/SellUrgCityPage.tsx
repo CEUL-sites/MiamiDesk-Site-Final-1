@@ -5,7 +5,7 @@ import NotFoundPage from "./NotFoundPage";
 // The United Realty Group coverage-city pages. Content lives in
 // src/data/urgCityPages.ts; this file only maps it to the shared template.
 function toContent(page: UrgCityPageContent): CitySellerContent {
-  const ogTitle = `${page.city}, FL Real Estate Agent | Carlos Uzcategui`;
+  const ogTitle = `Sell Your Home in ${page.city}, FL | Carlos Uzcategui`;
   return {
     slug: page.slug,
     sourcePage: page.slug,
@@ -17,6 +17,7 @@ function toContent(page: UrgCityPageContent): CitySellerContent {
       ogTitle,
       ogDescription: page.metaDescription,
     },
+    alternate: page.slug === "sell-hialeah" ? { en: "sell-hialeah", es: "es/vender-hialeah" } : undefined,
     trail: [
       { name: "Service areas", path: "/service-areas" },
       { name: `${page.city}, FL`, path: `/${page.slug}` },

@@ -6,6 +6,12 @@ const SPANISH_MARKETS = [
   { label: "Coral Gables", to: "/es/vender-coral-gables", note: "Casas de estilo mediterráneo" },
   { label: "Brickell", to: "/es/vender-brickell", note: "Condominios en torre" },
   { label: "Doral", to: "/es/vender-doral", note: "Comunidades planificadas y townhomes" },
+  { label: "Miami", to: "/es/vender-miami", note: "Casas y condominios, barrio por barrio" },
+  { label: "Hialeah", to: "/es/vender-hialeah", note: "Casas y dúplex, con revisión de permisos" },
+  { label: "Kendall", to: "/es/vender-kendall", note: "Casas y townhomes por subdivisión" },
+  { label: "Pembroke Pines", to: "/es/vender-pembroke-pines", note: "Comunidades al este y al oeste" },
+  { label: "Aventura", to: "/es/vender-aventura", note: "Condominios en torre" },
+  { label: "Fort Lauderdale", to: "/es/vender-fort-lauderdale", note: "Casas con y sin acceso al agua" },
 ] as const;
 
 export function EsCityLinks() {

@@ -11,6 +11,8 @@ export type HeroMode = "sell" | "buy" | "international";
 interface ModeCopy {
   label: string;
   title: string;
+  /** The closing words of `title`, set in gold. */
+  accent: string;
   summary: string;
   /** Empty when the mode has no field, only a button. */
   field: string;
@@ -43,7 +45,7 @@ export interface HomeCopy {
 export const HERO_MODES: HeroMode[] = ["sell", "buy", "international"];
 
 /** Background clip per mode (public/images/hero, public/videos/hero). */
-export const HERO_SCENE = { sell: "home", buy: "markets", international: "global" } as const;
+export const HERO_SCENE = { sell: "home-dusk", buy: "markets", international: "global" } as const;
 
 export const HOME_COPY: Record<HomeLang, HomeCopy> = {
   en: {
@@ -52,6 +54,7 @@ export const HOME_COPY: Record<HomeLang, HomeCopy> = {
       sell: {
         label: "Sell",
         title: "Sell with the reach of the world’s largest local REALTOR® association.",
+        accent: "the world’s largest local REALTOR® association.",
         summary: `Carlos is a member of Miami and South Florida REALTORS®, with ${figures.yearsLicensed.value} years of experience connecting properties to the Florida agents who represent buyers.`,
         field: "Your property address",
         button: "Plan my sale",
@@ -60,6 +63,7 @@ export const HOME_COPY: Record<HomeLang, HomeCopy> = {
       buy: {
         label: "Buy",
         title: "Find the right home in South Florida.",
+        accent: "in South Florida.",
         summary: "Search active homes in Miami-Dade, Broward and Palm Beach from the Miami MLS.",
         field: "City, neighborhood or ZIP",
         button: "Search homes",
@@ -68,6 +72,7 @@ export const HOME_COPY: Record<HomeLang, HomeCopy> = {
       international: {
         label: "International",
         title: "Connect Spain and South Florida.",
+        accent: "Spain and South Florida.",
         summary: "A bilingual desk for agencies, developers and Florida agents working across both markets.",
         field: "",
         button: "See how it works",
@@ -118,6 +123,7 @@ export const HOME_COPY: Record<HomeLang, HomeCopy> = {
       sell: {
         label: "Vender",
         title: "Venda con el alcance de la mayor asociación local de REALTORS® del mundo.",
+        accent: "la mayor asociación local de REALTORS® del mundo.",
         summary: `Carlos es miembro de Miami and South Florida REALTORS®, con ${figures.yearsLicensed.value} años de experiencia conectando propiedades con los agentes de Florida que representan a compradores.`,
         field: "Dirección de su propiedad",
         button: "Planificar mi venta",
@@ -126,6 +132,7 @@ export const HOME_COPY: Record<HomeLang, HomeCopy> = {
       buy: {
         label: "Comprar",
         title: "Encuentre su casa en el sur de Florida.",
+        accent: "en el sur de Florida.",
         summary: "Busque propiedades activas en Miami-Dade, Broward y Palm Beach desde el Miami MLS.",
         field: "Ciudad, zona o código postal",
         button: "Buscar propiedades",
@@ -134,6 +141,7 @@ export const HOME_COPY: Record<HomeLang, HomeCopy> = {
       international: {
         label: "Internacional",
         title: "España y el sur de Florida, conectados.",
+        accent: "conectados.",
         summary: "Una mesa bilingüe para agencias, promotores y agentes de Florida que trabajan en ambos mercados.",
         field: "",
         button: "Ver cómo funciona",

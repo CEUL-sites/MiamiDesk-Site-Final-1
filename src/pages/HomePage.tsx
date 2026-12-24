@@ -8,6 +8,7 @@ import { HomeNetwork, HomeSaleNumbers, HomeWhyAgents } from "../components/HomeB
 import { ListingsBrowser } from "../components/listings/ListingsBrowser";
 import { HomepageListingApproach } from "../components/HomepageListingApproach";
 import { Proof } from "../components/Proof";
+import { TwoSides } from "../components/TwoSides";
 import { HomepageObjectives } from "../components/HomepageObjectives";
 import { HomepageConsultation } from "../components/HomepageConsultation";
 import { HomepageFaq } from "../components/HomepageFaq";
@@ -60,6 +61,7 @@ export default function HomePage() {
           addressTransfer={addressTransfer}
         />
         <HomeSaleNumbers />
+        <TwoSides />
         <HomeNetwork />
         <PageGuide page="home" />
         <Explore title="How we price and market a home">

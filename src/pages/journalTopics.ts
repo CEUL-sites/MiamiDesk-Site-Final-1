@@ -58,6 +58,28 @@ export const SPANISH_SLUGS: ReadonlySet<string> = new Set([
 
 export const isSpanishPost = (slug: string) => SPANISH_SLUGS.has(slug) || /^(vender|valoracion|gastos|comprar)-/.test(slug);
 
+type Relatable = { slug: string; category?: string; market?: string };
+
+/**
+ * Three articles to read next, in the same language. Two are the closest by city, subject
+ * and category. The third is the next one in the list, wrapping at the end, so every article
+ * is linked from at least one other. Always taking the newest left older guides with no
+ * links, and search engines are slow to index pages nothing links to.
+ */
+export function relatedTo<T extends Relatable>(post: Relatable, posts: readonly T[]): T[] {
+  const spanish = isSpanishPost(post.slug);
+  const own = posts.filter((item) => isSpanishPost(item.slug) === spanish);
+  const start = own.findIndex((item) => item.slug === post.slug);
+  const following = [...own.slice(start + 1), ...own.slice(0, Math.max(start, 0))];
+  const city = post.market && post.market !== "South Florida" ? post.market : "";
+  const closeness = (item: T) =>
+    (city && item.market === city ? 4 : 0) + (topicFor(item) === topicFor(post) ? 2 : 0) + (item.category === post.category ? 1 : 0);
+  const [next, ...others] = following;
+  // The sort is stable, so equally close articles keep the order of the list from here on.
+  const closest = others.sort((x, y) => closeness(y) - closeness(x)).slice(0, 2);
+  return next ? [...closest, next] : closest;
+}
+
 export type TopicKey = "all" | "selling" | "market" | "international" | "buying" | "spanish";
 
 export const JOURNAL_TOPICS: readonly { key: TopicKey; label: string; category?: string }[] = [
