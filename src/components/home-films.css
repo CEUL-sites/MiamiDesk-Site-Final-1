@@ -103,12 +103,12 @@ section.hh-hero--home[data-hp-entry] h1 em { display: block; color: #e6c88f; fon
 }
 @media (prefers-reduced-motion: reduce) { .ts-side > img, .hf-play { transition: none; } }
 
-/* Seller pages: the two films about what happens after the sale. */
+/* Seller pages: the films about what happens after the sale. */
 .nm { padding: clamp(56px, 7vw, 104px) clamp(20px, 2.25vw, 32px); background: #06111f; color: #fff; font-variant-numeric: lining-nums; }
 .nm > h2 { max-width: 1240px; margin: 0 auto clamp(28px, 4vw, 56px); font: 400 clamp(32px, 4.2vw, 60px)/1.08 var(--font-serif); letter-spacing: -.015em; text-wrap: balance; }
 .nm > h2 em { color: #e6c88f; font-style: normal; }
-.nm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 80px); max-width: 1240px; margin: 0 auto; }
-.nm-item { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); align-items: start; gap: clamp(20px, 2.4vw, 36px); }
+.nm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 4vw, 64px); max-width: 1240px; margin: 0 auto; }
+.nm-item { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; align-items: start; gap: clamp(20px, 2.4vw, 36px); }
 .nm-item .hf-label strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .nm h3 { margin: 4px 0 12px; font: 400 clamp(25px, 2.3vw, 34px)/1.15 var(--font-serif); text-wrap: balance; }
 .nm-item p { font-size: 17px; font-weight: 500; line-height: 1.55; }
@@ -116,5 +116,6 @@ section.hh-hero--home[data-hp-entry] h1 em { display: block; color: #e6c88f; fon
 .nm-actions a:not(.hh-button) { display: inline-flex; align-items: center; min-height: 44px; color: #e6c88f; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
 .nm-actions .hh-button { width: auto; }
 .nm a:focus-visible { outline: 3px solid #e6c88f; outline-offset: 3px; }
-@media (max-width: 1099px) { .nm-grid { grid-template-columns: minmax(0, 1fr); max-width: 680px; gap: 56px; } }
+.nm-item .hf-card { max-width: 280px; }
+@media (max-width: 1099px) { .nm-grid { grid-template-columns: minmax(0, 1fr); max-width: 680px; gap: 56px; } .nm-item { grid-template-columns: minmax(0, 230px) minmax(0, 1fr); } }
 @media (max-width: 520px) { .nm-item { grid-template-columns: minmax(0, 1fr); } .nm-item .hf-card { max-width: 260px; } }
