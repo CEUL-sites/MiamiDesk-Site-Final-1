@@ -7,8 +7,8 @@ import { HOME_FILMS, type HomeFilmId } from "./homeFilms";
 import type { HomeLang } from "./homeHeroCopy";
 
 const UI = {
-  en: { watch: "Watch with sound", ai: "AI-generated scenes and voice", length: "60 seconds", close: "Close the film", note: "AI-generated scenes and voice. Not listings or clients.", failed: "Trouble playing the film?", open: "Open the video directly", sources: "Sources: NAR 2025 Profile of Home Buyers and Sellers; MIAMI REALTORS® + RWorld November 2026 county reports; United Realty Group; Florida DBPR." },
-  es: { watch: "Ver con sonido", ai: "Escenas y voz generadas con IA", length: "60 segundos, en inglés con subtítulos", close: "Cerrar el video", note: "Escenas y voz generadas con IA. No son propiedades en venta ni clientes.", failed: "¿No se reproduce el video?", open: "Abrir el video directamente", sources: "Fuentes: NAR 2025 Profile of Home Buyers and Sellers; informes de condado de MIAMI REALTORS® + RWorld, noviembre de 2026; United Realty Group; Florida DBPR." },
+  en: { watch: "Watch with sound", ai: "AI-generated scenes and voice", length: "1 minute", close: "Close the film", note: "AI-generated scenes and voice. Not listings or clients.", failed: "Trouble playing the film?", open: "Open the video directly" },
+  es: { watch: "Ver con sonido", ai: "Escenas y voz generadas con IA", length: "1 minuto, en inglés con subtítulos", close: "Cerrar el video", note: "Escenas y voz generadas con IA. No son propiedades en venta ni clientes.", failed: "¿No se reproduce el video?", open: "Abrir el video directamente" },
 };
 
 /**
@@ -18,7 +18,7 @@ const UI = {
 export function FilmFeature({ film, lang = "en", location }: { film: HomeFilmId; lang?: HomeLang; location: string }) {
   const { src, captions, teaser, poster, copy } = HOME_FILMS[film];
   const t = UI[lang];
-  const { title, line } = copy[lang];
+  const { title, line, sources } = copy[lang];
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -70,7 +70,7 @@ export function FilmFeature({ film, lang = "en", location }: { film: HomeFilmId;
               <track kind="captions" src={captions.en} srcLang="en" label="English" />
             </video>
             <p>{failed ? <>{t.failed} <a href={src}>{t.open}</a>.</> : t.note}</p>
-            {film === "door" && <p>{t.sources}</p>}
+            {sources && <p>{sources}</p>}
           </div>
         </dialog>
       )}

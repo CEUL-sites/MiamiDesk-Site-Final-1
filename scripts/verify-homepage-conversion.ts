@@ -345,6 +345,9 @@ assert.doesNotMatch(
   for (const { modes } of Object.values(HOME_COPY)) {
     for (const { title, accent } of Object.values(modes)) assert.ok(title.endsWith(accent), `Gold words must close the headline: ${title}`);
   }
+  for (const page of ["src/pages/SellSouthFloridaPage.tsx", "src/pages/es/EsVenderPage.tsx"]) {
+    assert.match(await readFile(page, "utf8"), /<NextMoveFilms/, `${page} must show the next-move films`);
+  }
   for (const page of ["src/pages/HomePage.tsx", "src/pages/es/EsHomePage.tsx"]) {
     assert.match(await readFile(page, "utf8"), /<TwoSides/, `${page} must show the two-sides section`);
   }

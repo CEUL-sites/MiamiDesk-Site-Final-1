@@ -1,3 +1,4 @@
+import { NextMoveFilms } from "../../components/NextMoveFilms";
 import { Helmet } from "react-helmet-async";
 import { JsonLd } from "../../components/SEO/JsonLd";
 import { Navbar } from "../../components/Navbar";
@@ -102,6 +103,7 @@ export default function EsVenderPage() {
           <SellerSellingSystem lang="es" />
           <HomeWhyAgents lang="es" />
           <SellerNetCalculator sourcePage="es-vender" lang="es" />
+          <NextMoveFilms lang="es" />
           <EsCityLinks />
 
           <section className="sv-more" aria-label="Más para propietarios">
