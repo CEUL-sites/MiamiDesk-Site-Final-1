@@ -4,14 +4,18 @@ import { CheckCircle2, Download, FileText, Loader2, X } from "lucide-react";
 import { LEAD_MAGNETS } from "../constants";
 import { pushEvent, trackFunnelEvent } from "../lib/analytics";
 import { submitWithBackup } from "../lib/leadNotify";
+import { useDialogFocus } from "../lib/useDialogFocus";
 
 // Abandonment capture — once per session, deliberately quiet.
 // Desktop: when the cursor leaves through the top of the viewport (closing or
 // switching tabs), offer the Seller's Net Sheet for an email. Arms after a 12s
 // dwell so quick bounces never see it.
 // Mobile (no exit-intent signal exists): arms after a longer dwell AND requires
-// engagement (the visitor scrolled into the page), then fires on a genuine
-// "leaving" gesture — a quick scroll back to the top, or tabbing away.
+// engagement (the visitor scrolled into the page), then fires on a quick scroll
+// back to the top. Switching apps is not a trigger: people do that to look up an
+// address or to open WhatsApp, and came back to a form covered by this dialog.
+// It never opens once the visitor has typed in a form or tapped WhatsApp or a
+// phone number: they are already getting in touch.
 
 const SHOWN_KEY = "hp_exit_intent_shown";
 const ARM_DELAY_MS = 12_000;
@@ -25,6 +29,8 @@ const COPY = {
   en: {
     dialogAriaLabel: "Free Seller's Net Sheet",
     closeLabel: "Close",
+    declineLabel: "No thanks",
+    pdfNote: "",
     eyebrow: "Before you go",
     headline: "Know what you'd actually keep.",
     bodyPrefix: "The free",
@@ -48,6 +54,8 @@ const COPY = {
     dialogAriaLabel: "Hoja de Ganancias Gratuita del Vendedor",
     // TODO: native Madrid editor review
     closeLabel: "Cerrar",
+    declineLabel: "No, gracias",
+    pdfNote: " (PDF en inglés)",
     // TODO: native Madrid editor review
     eyebrow: "Antes de irse",
     // TODO: native Madrid editor review
@@ -70,7 +78,7 @@ const COPY = {
     footnote: "Un solo correo. Sin suscripción. Sin compromiso de listado.",
     // TODO: native Madrid editor review
     altLinkText: "O solicite una valoración gratuita de su casa →",
-    altLinkHref: "/home-value",
+    altLinkHref: "/es/vender#informe",
     // TODO: native Madrid editor review
     successReadyLabel: "Listo para descargar",
     // TODO: native Madrid editor review
@@ -79,7 +87,7 @@ const COPY = {
     successBodyPrefix: "Una copia va en camino a su correo. Cuando desee cifras para su propiedad específica,",
     // TODO: native Madrid editor review
     successLinkText: "solicite una valoración gratuita y sin compromiso →",
-    successLinkHref: "/home-value",
+    successLinkHref: "/es/vender#informe",
   },
 } as const;
 
@@ -90,8 +98,13 @@ export function ExitIntentModal({ lang = "en" }: { lang?: Lang } = {}) {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   // Spam timing is measured from when the form became visible, not page load.
   const renderedAt = useRef(0);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(open, dialogRef);
   useEffect(() => {
-    if (open) renderedAt.current = Date.now();
+    if (!open) return;
+    renderedAt.current = Date.now();
+    closeRef.current?.focus({ preventScroll: true });
   }, [open]);
 
   useEffect(() => {
@@ -131,8 +144,15 @@ export function ExitIntentModal({ lang = "en" }: { lang?: Lang } = {}) {
       if (armed && engaged && y < 80 && lastY - y > 12) trigger("scroll-up");
       lastY = y;
     };
-    const onVisibility = () => {
-      if (armed && engaged && document.visibilityState === "hidden") trigger("hidden");
+    const standDown = () => {
+      try { sessionStorage.setItem(SHOWN_KEY, "1"); } catch { /* private mode */ }
+      cleanup();
+    };
+    const onInput = (e: Event) => {
+      if (e.target instanceof Element && e.target.closest("form")) standDown();
+    };
+    const onContactClick = (e: MouseEvent) => {
+      if (e.target instanceof Element && e.target.closest('a[href*="wa.me/"], a[href^="tel:"], a[href^="mailto:"]')) standDown();
     };
 
     const armTimer = window.setTimeout(() => { armed = true; }, isTouch ? MOBILE_ARM_DELAY_MS : ARM_DELAY_MS);
@@ -141,15 +161,17 @@ export function ExitIntentModal({ lang = "en" }: { lang?: Lang } = {}) {
       window.clearTimeout(armTimer);
       document.removeEventListener("mouseout", onMouseOut);
       window.removeEventListener("scroll", onScroll);
-      document.removeEventListener("visibilitychange", onVisibility);
+      document.removeEventListener("input", onInput, true);
+      document.removeEventListener("click", onContactClick, true);
     }
 
     if (isTouch) {
       window.addEventListener("scroll", onScroll, { passive: true });
-      document.addEventListener("visibilitychange", onVisibility);
     } else {
       document.addEventListener("mouseout", onMouseOut);
     }
+    document.addEventListener("input", onInput, true);
+    document.addEventListener("click", onContactClick, true);
     return cleanup;
   }, []);
 
@@ -221,6 +243,7 @@ export function ExitIntentModal({ lang = "en" }: { lang?: Lang } = {}) {
       onClick={() => setOpen(false)}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={t.dialogAriaLabel}
@@ -228,15 +251,16 @@ export function ExitIntentModal({ lang = "en" }: { lang?: Lang } = {}) {
         className="relative w-full max-w-md border border-gold/30 bg-white shadow-2xl shadow-black/50"
       >
         <button
+          ref={closeRef}
           type="button"
           onClick={() => setOpen(false)}
           aria-label={t.closeLabel}
-          className="absolute right-3 top-3 p-1.5 text-navy/70 transition-colors hover:text-navy"
+          className="absolute right-1.5 top-1.5 flex h-11 w-11 items-center justify-center text-white transition-colors hover:text-gold-soft"
         >
-          <X size={16} />
+          <X size={20} aria-hidden="true" />
         </button>
 
-        <div className="border-b border-bone bg-navy-deep px-8 py-6">
+        <div className="border-b border-bone bg-navy-deep py-6 pl-8 pr-14">
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">{t.eyebrow}</p>
           <h3 className="mt-2 font-serif text-2xl leading-snug text-white">
             {t.headline}
@@ -259,7 +283,7 @@ export function ExitIntentModal({ lang = "en" }: { lang?: Lang } = {}) {
               </a>
               <p className="font-sans text-sm leading-relaxed text-navy/70">
                 {t.successBodyPrefix}{" "}
-                <a href={t.successLinkHref} className="text-gold-ink underline underline-offset-2 hover:text-navy">
+                <a href={t.successLinkHref} onClick={() => setOpen(false)} className="text-gold-ink underline underline-offset-2 hover:text-navy">
                   {t.successLinkText}
                 </a>
               </p>
@@ -271,7 +295,7 @@ export function ExitIntentModal({ lang = "en" }: { lang?: Lang } = {}) {
                   <FileText size={18} className="text-gold" />
                 </div>
                 <p className="font-sans text-sm leading-relaxed text-navy/65">
-                  {t.bodyPrefix} <strong className="text-navy">{LEAD_MAGNETS.sellerNetSheet.title}</strong>{" "}
+                  {t.bodyPrefix} <strong className="text-navy">{LEAD_MAGNETS.sellerNetSheet.title}</strong>{t.pdfNote}{" "}
                   {t.bodySuffix}
                 </p>
               </div>
@@ -304,9 +328,12 @@ export function ExitIntentModal({ lang = "en" }: { lang?: Lang } = {}) {
               <p className="mt-3 font-mono text-xs uppercase tracking-[0.12em] text-navy/70">
                 {t.footnote}
               </p>
-              <a href={t.altLinkHref} className="mt-4 inline-block font-sans text-xs text-gold-ink underline underline-offset-2 hover:text-navy">
+              <a href={t.altLinkHref} onClick={() => setOpen(false)} className="mt-4 inline-block font-sans text-xs text-gold-ink underline underline-offset-2 hover:text-navy">
                 {t.altLinkText}
               </a>
+              <button type="button" onClick={() => setOpen(false)} className="mt-2 flex min-h-11 w-full items-center justify-center font-sans text-sm font-semibold text-navy underline underline-offset-4 hover:text-gold-ink">
+                {t.declineLabel}
+              </button>
             </>
           )}
         </div>

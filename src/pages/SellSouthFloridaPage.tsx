@@ -37,7 +37,7 @@ export default function SellSouthFloridaPage() {
         <title>South Florida Seller Representation | Carlos Uzcategui</title>
         <meta
           name="description"
-          content="Selling in South Florida? Strategic MLS positioning, buyer-agent cooperation, contract defense, and net proceeds modeling with Carlos Uzcategui."
+          content="See what your South Florida home could sell for and what you could keep after costs and mortgage payoff. Private review with Carlos Uzcategui."
         />
         <link rel="canonical" href="https://homesprofessional.com/sell" />
         <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/sell" />
@@ -48,14 +48,14 @@ export default function SellSouthFloridaPage() {
         <meta property="og:title" content="South Florida Seller Representation | Carlos Uzcategui" />
         <meta
           property="og:description"
-          content="Selling in South Florida? Strategic MLS positioning, buyer-agent cooperation, contract defense, and net proceeds modeling with Carlos Uzcategui."
+          content="See what your South Florida home could sell for and what you could keep after costs and mortgage payoff. Private review with Carlos Uzcategui."
         />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="South Florida Seller Representation | Carlos Uzcategui" />
         <meta
           name="twitter:description"
-          content="Selling in South Florida? Strategic MLS positioning, buyer-agent cooperation, contract defense, and net proceeds modeling with Carlos Uzcategui."
+          content="See what your South Florida home could sell for and what you could keep after costs and mortgage payoff. Private review with Carlos Uzcategui."
         />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
       </Helmet>

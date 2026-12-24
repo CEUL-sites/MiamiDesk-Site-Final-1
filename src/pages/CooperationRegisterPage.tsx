@@ -224,14 +224,14 @@ export default function CooperationRegisterPage({ lang = "en" }: { lang?: Lang }
               <p key={line} className="mt-4 font-sans text-sm leading-relaxed text-ink-primary/70">{line}</p>
             ))}
             <p className="mt-4 font-sans text-sm leading-relaxed text-ink-primary/70">
-              <a href={`mailto:${CONTACT.email}`} className="text-gold-ink hover:underline">{CONTACT.email}</a>
+              <a href={`mailto:${CONTACT.email}`} className="text-gold-ink underline underline-offset-2">{CONTACT.email}</a>
               {" · WhatsApp +1 954-865-6622 · 15951 SW 41 St. #700, Weston, FL 33331 · 1-954-450-2000"}
             </p>
             <div className="mt-6 flex items-start gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-primary/70">
               <BadgeCheck size={14} className="mt-0.5 flex-shrink-0 text-gold" />
               <span>Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.</span>
             </div>
-            <p className="mt-3 font-sans text-xs leading-relaxed text-ink-primary/55">{t.disclaimer}</p>
+            <p className="mt-3 font-sans text-xs leading-relaxed text-ink-primary/70">{t.disclaimer}</p>
           </div>
         </section>
 

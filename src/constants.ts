@@ -47,6 +47,7 @@ export const CONTACT = {
   whatsappSpainOwner: "https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20own%20a%20property%20in%20Spain%20and%20would%20like%20to%20talk%20with%20you.",
   // GILMAR Spain desk only.
   whatsappSpain: "https://wa.me/34646853078?text=Hello%20Carlos%2C%20I%20would%20like%20to%20ask%20about%20South%20Florida%20and%20Spain%20real%20estate%20opportunities.",
+  whatsappBuyerUS: "https://wa.me/19548656622?text=" + encodeURIComponent("Hello Carlos, I am considering buying a property in South Florida and would like a private buyer consultation."),
   whatsappBuyerUSEs: "https://wa.me/19548656622?text=Hola%20Carlos%2C%20estoy%20valorando%20comprar%20una%20propiedad%20en%20el%20sur%20de%20Florida%20y%20me%20gustar%C3%ADa%20una%20consulta%20privada%20de%20comprador.",
   whatsappBrokerUSEs: "https://wa.me/19548656622?text=Hola%20Carlos%2C%20soy%20un%20profesional%20inmobiliario%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20referido%20o%20una%20cooperaci%C3%B3n%20internacional.",
   whatsappBroker: "https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20am%20a%20licensed%20real%20estate%20professional%20and%20would%20like%20to%20schedule%20a%20broker-to-broker%20conversation%20about%20a%20referral%20or%20international%20cooperation%20opportunity.",
@@ -58,8 +59,8 @@ export const CONTACT = {
   web: "HomesProfessional.com",
   headshot: "/images/ceul-headshot-dec16.png",
   /** Shared approved portrait for cards and avatars. */
-  headshotWebp: "/images/ceul-headshot-dec16.png",
-  headshotSmall: "/images/ceul-headshot-dec16.png",
+  headshotWebp: "/images/ceul-headshot-dec16-640.webp",
+  headshotSmall: "/images/ceul-headshot-dec16-192.webp",
   stats: {
     experience: "25",
     agents: "93,000",
@@ -118,14 +119,24 @@ export const isGlobalDeskRoute = (path: string): boolean =>
 // Routes rendered in Spanish — controls the language of sticky-CTA labels.
 export const isSpanishLangRoute = (path: string): boolean => {
   const p = normalizePath(path);
-  return p === "/es" || p.startsWith("/es/") || p === "/la-comision-secreta";
+  return p === "/es" || p.startsWith("/es/") || p.startsWith("/vender-") || p === "/la-comision-secreta";
+};
+
+// Opening message for the floating WhatsApp buttons, so a buyer or an agent does not start by saying they want to sell.
+export const pageWhatsapp = (path: string, spanish: boolean): string => {
+  const p = normalizePath(path);
+  if (isGlobalDeskRoute(p) || p === "/agents" || p === "/es/agentes") return spanish ? CONTACT.whatsappBrokerUSEs : CONTACT.whatsappBroker;
+  if (isSpainMarketRoute(p)) return spainMarketWhatsapp(p);
+  if (["/buy", "/listings", "/new-construction", "/es/comprar", "/es/propiedades"].includes(p)) return spanish ? CONTACT.whatsappBuyerUSEs : CONTACT.whatsappBuyerUS;
+  if (p === "/contact" || p === "/es/contacto") return spanish ? CONTACT.whatsappHelloEs : CONTACT.whatsappHello;
+  return spanish ? CONTACT.whatsappUSEs : CONTACT.whatsappUS;
 };
 
 export const LEAD_MAGNETS = {
   sellerNetSheet: {
     url: "/south-florida-sellers-net-sheet-2026.pdf",
     title: "South Florida Seller's Net Sheet 2026",
-    description: "What you actually keep — modelled at $3M and $8M sale prices, across Miami-Dade, Broward, and Palm Beach Counties.",
+    description: "A one-page worksheet to compare two offers and estimate what you keep after costs.",
   },
   buyerBrief: {
     url: "/miami-buyer-brief-q3-2026.pdf",

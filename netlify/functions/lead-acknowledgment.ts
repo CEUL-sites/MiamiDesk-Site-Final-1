@@ -35,7 +35,9 @@ function buildLeadMagnetEmail(guide: string, name: string, useSpanish: boolean):
   const url = `${SITE}${path}`;
   const isBuyer = path.includes("buyer");
   const P = `font-family: Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.7; color: rgba(11,30,63,0.7);`;
-  const nextHref = isBuyer ? `${SITE}/buy` : `${SITE}/home-value`;
+  const nextHref = useSpanish
+    ? isBuyer ? `${SITE}/es/comprar` : `${SITE}/es/vender#informe`
+    : isBuyer ? `${SITE}/buy` : `${SITE}/home-value`;
 
   const bodyEN = `
         <h1 style="font-size: 24px; font-weight: 400; line-height: 1.2; margin: 0 0 16px;">Your guide is ready to download.</h1>
@@ -374,7 +376,7 @@ export const handler: Handler = async (event: HandlerEvent) => {
   const useSpanish =
     // Both Global Desk forms carry an explicit on-page language choice —
     // trust it rather than guessing from name/country heuristics.
-    formName === "global-desk-listing" || formName === "cooperation-register" || formName === "spain-seller" || formName === "ranch-listing" || gilmarBuyer
+    formName === "global-desk-listing" || formName === "cooperation-register" || formName === "spain-seller" || formName === "ranch-listing" || gilmarBuyer || (["lead-magnet-download", "buyer-mandate"].includes(formName) && language)
       ? language === "es"
       : isSpanishContext(country, name);
   const privateMatch = desk === "private-match" && ["global-desk-listing", "referral-intake", "referral-intake-es"].includes(formName);

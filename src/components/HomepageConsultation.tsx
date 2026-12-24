@@ -2,6 +2,7 @@ import { useState } from "react";
 import { BadgeCheck, Building2, Languages, MessageCircle } from "lucide-react";
 import { CONTACT } from "../constants";
 import { HeroSellerForm, type HeroAddressTransfer } from "./HeroSellerForm";
+import { RATING_VALUE, REALTOR_PROFILE_URL, REVIEW_COUNT } from "../data/reviews";
 import { UrgLogo } from "./UrgLogo";
 
 const PROCESS_STEPS = [
@@ -68,6 +69,8 @@ export function HomepageConsultation({
                   className="h-24 w-24 rounded-lg object-cover border-2 border-gold/40 shadow-md shrink-0"
                   width="96"
                   height="96"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div>
                   <h3 className="font-serif text-2xl text-white font-normal">Carlos Uzcategui</h3>
@@ -112,9 +115,6 @@ export function HomepageConsultation({
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold font-semibold">
                   What Happens After You Submit
                 </p>
-                <span className="font-mono text-xs uppercase tracking-[0.14em] text-white/55">
-                  Tap step to inspect
-                </span>
               </div>
 
               <div className="mt-4 grid grid-cols-3 gap-2" role="tablist" aria-label="Consultation steps">
@@ -173,13 +173,17 @@ export function HomepageConsultation({
             <div className="rounded-xl border border-gold/40 bg-[#071321] p-6 shadow-2xl shadow-black/60 sm:p-8">
               <div className="mb-4">
                 <span className="font-mono text-xs uppercase tracking-[0.12em] text-gold font-semibold">
-                  Confidential Property Intake
+                  Your property
                 </span>
                 <h3 className="mt-1 font-serif text-2xl text-white font-normal">
                   Let’s Start With Your Property.
                 </h3>
                 <p className="mt-1.5 font-sans text-xs text-white/70 leading-relaxed">
                   Start with your address. We’ll ask how to reach you on the next step.
+                </p>
+                <p className="mt-3 font-sans text-sm text-white/85">
+                  {RATING_VALUE} average from {REVIEW_COUNT} verified client reviews.{" "}
+                  <a href={REALTOR_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="text-gold underline underline-offset-4 hover:text-gold-soft">Read them on Realtor.com®</a>
                 </p>
               </div>
 

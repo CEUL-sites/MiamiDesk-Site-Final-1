@@ -496,17 +496,17 @@ test("Hero -> HomepageConsultation -> HeroSellerForm interactive address transfe
     "15951 SW 41 St, Weston, FL",
     "consultation propertyAddress state must receive exact trimmed hero address",
   );
-  assert.equal(h.getActiveFocusedNode()?.name, "propertyAddress", "hero submit focuses consultation propertyAddress");
+  assert.equal(h.getActiveFocusedNode()?.name, "name", "the address is not asked twice: hero submit goes to the name field");
+  const partials = () => env.fetchCalls
+    .filter((c) => c.url === "/")
+    .map((c) => new URLSearchParams(String(c.init?.body ?? "")))
+    .filter((p) => p.get("form-name") === "seller-valuation-step1");
+  assert.equal(partials().length, 1, "the address is recorded once, before any contact details");
+  assert.equal(partials()[0].get("propertyAddress"), "15951 SW 41 St, Weston, FL");
+  assert.equal(partials()[0].get("city"), "Weston");
+  assert.equal(partials()[0].get("sourcePage"), "homepage-consultation-en-step1");
 
-  // ── Case 2: Continue to contact details; address survives rerenders and validation errors
-  const step1ContinueBtn = h.findAll(
-    (n) => n.type === "button" && n.props.type === "button" && h.textOf(n).includes("Continue"),
-    getConsultationForm(),
-  )[0];
-  assert.ok(step1ContinueBtn, "Step 1 Continue button must be present");
-  h.act(() => {
-    step1ContinueBtn.props.onClick({ preventDefault() {} });
-  });
+  // ── Case 2: The form is already on contact details; address survives rerenders and validation errors
   const progressText = h.textOf(
     h.findAll((n) => n.props?.className === "seller-form-progress", getConsultationForm())[0],
   );
@@ -590,7 +590,6 @@ test("Hero -> HomepageConsultation -> HeroSellerForm interactive address transfe
     getConsultationInput("name").props.onChange({ target: { value: "Elena Navarro" } });
     getConsultationInput("phone").props.onChange({ target: { value: "+1 305-555-0192" } });
     getConsultationInput("email").props.onChange({ target: { value: "elena@example.com" } });
-    getConsultationInput("city").props.onChange({ target: { value: "Miami-Dade County" } });
     getConsultationInput("timeline").props.onChange({ target: { value: "30–90 days" } });
     getConsultationInput("messagingConsent").props.onChange({ target: { checked: true } });
   });
@@ -641,6 +640,21 @@ test("Hero -> HomepageConsultation -> HeroSellerForm interactive address transfe
   );
   assert.equal(getConsultationInput("name").props.value, "Elena Navarro", "name still preserved");
 
+  // A number nobody can call back is refused, and nothing is sent.
+  const sentBefore = env.fetchCalls.length;
+  h.act(() => {
+    getConsultationInput("phone").props.onChange({ target: { value: "555" } });
+  });
+  await h.act(async () => {
+    await getConsultationForm().props.onSubmit({ preventDefault() {} });
+  });
+  assert.equal(h.textOf(getAlerts(getConsultationForm())[0]), "Please enter a phone number with its area code");
+  assert.equal(getConsultationInput("phone").props["aria-invalid"], true);
+  assert.equal(env.fetchCalls.length, sentBefore);
+  h.act(() => {
+    getConsultationInput("phone").props.onChange({ target: { value: "+1 305-555-0192" } });
+  });
+
   // ── Case 7: Failure/retry and final intercepted submission payload
   env.setNextFetchStatus(500);
   await h.act(async () => {
@@ -675,7 +689,7 @@ test("Hero -> HomepageConsultation -> HeroSellerForm interactive address transfe
   assert.equal(params.get("name"), "Elena Navarro");
   assert.equal(params.get("phone"), "+1 305-555-0192");
   assert.equal(params.get("email"), "elena@example.com");
-  assert.equal(params.get("city"), "Miami-Dade County");
+  assert.equal(params.get("city"), "Miami", "the city comes from the address");
   assert.equal(params.get("timeline"), "30–90 days");
   assert.equal(params.get("messagingConsent"), "yes");
   assert.equal(params.get("sourcePage"), "homepage-consultation-en");
