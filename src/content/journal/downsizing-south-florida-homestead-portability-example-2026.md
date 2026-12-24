@@ -4,6 +4,7 @@ seoTitle: "Downsizing in South Florida: A Homestead Seller's Numbers"
 date: "2026-06-25"
 slug: "downsizing-south-florida-homestead-portability-example-2026"
 excerpt: "A worked example: a Homestead couple sells a $1.1M home, transfers their portability benefit, keeps the gain tax-free, and erases the mortgage payment."
+updated: "2026-12-23"
 category: "Seller Strategy"
 image: "/images/journal/og/downsizing-south-florida-homestead-portability-example-2026.jpg"
 created_by: "claude"
@@ -15,6 +16,8 @@ content_goal: "seller_lead"
 For many long-time South Florida homeowners, the most valuable financial move available is not buying — it is *downsizing well*. The equity is already there. The question is how much of it survives the sale, and how much monthly cost disappears on the other side.
 
 Below is a worked example using realistic round numbers for a Homestead couple in a city like Homestead, Florida. **Every figure is illustrative.** Tax outcomes depend on your records and a CPA's review, and property-tax and insurance figures vary by county and municipality. The goal here is to show how the pieces fit together — not to predict your specific result.
+
+> **Update, December 2026:** The tax figures below use the homestead exemption in place before Florida Amendment 3, which raises the exemption on non-school taxes from January 1, 2027 for eligible residents. See [what Amendment 3 changes for home sellers](/journal/florida-amendment-3-home-sellers-homestead-portability-2026).
 
 ## The Scenario
 

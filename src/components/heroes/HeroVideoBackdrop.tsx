@@ -23,7 +23,7 @@ import "./hero-video.css";
  * Clips are AI-generated conceptual imagery from the HomesProfessional video
  * library (public/videos/hero/*). Each page passes its own `name`.
  */
-export type HeroVideoName = "home" | "sellers" | "buyers" | "markets" | "global";
+export type HeroVideoName = "home-dusk" | "sellers" | "buyers" | "markets" | "global";
 
 export type HeroPoster = { src: string; width: number; height: number };
 

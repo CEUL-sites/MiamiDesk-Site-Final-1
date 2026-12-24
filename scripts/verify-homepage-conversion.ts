@@ -331,4 +331,26 @@ assert.doesNotMatch(
   }
 }
 
+// Homepage films: the holiday film leads only in season, and every file a visitor can open exists.
+{
+  const { HOME_FILMS, heroFilmFor } = await import("../src/components/homeFilms");
+  const { HOME_COPY } = await import("../src/components/homeHeroCopy");
+  assert.equal(heroFilmFor(new Date(2026, 11, 24)), "thanks", "The thank-you film leads the hero in the holidays");
+  assert.equal(heroFilmFor(new Date(2027, 0, 15)), "door", "The year-round film leads the hero after January 6");
+  for (const film of Object.values(HOME_FILMS)) {
+    for (const file of [film.src, film.teaser, film.poster, film.captions.en, film.captions.es]) {
+      assert.ok((await readFile(`public${file}`)).length > 0, `Missing homepage film file: ${file}`);
+    }
+  }
+  for (const { modes } of Object.values(HOME_COPY)) {
+    for (const { title, accent } of Object.values(modes)) assert.ok(title.endsWith(accent), `Gold words must close the headline: ${title}`);
+  }
+  for (const page of ["src/pages/SellSouthFloridaPage.tsx", "src/pages/es/EsVenderPage.tsx"]) {
+    assert.match(await readFile(page, "utf8"), /<NextMoveFilms/, `${page} must show the next-move films`);
+  }
+  for (const page of ["src/pages/HomePage.tsx", "src/pages/es/EsHomePage.tsx"]) {
+    assert.match(await readFile(page, "utf8"), /<TwoSides/, `${page} must show the two-sides section`);
+  }
+}
+
 console.log("homepage conversion contract verified");

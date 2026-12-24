@@ -1,3 +1,4 @@
+import { NextMoveFilms } from "../components/NextMoveFilms";
 import { Explore } from "../components/PageGuide";
 import { LEAD_MAGNETS } from "../constants";
 import { trackFunnelEvent } from "../lib/analytics";
@@ -144,6 +145,7 @@ export default function SellSouthFloridaPage() {
           <HomeWhyAgents />
           <SellerVideoExplainers />
           <SellerNetCalculator sourcePage="sell-south-florida" />
+          <NextMoveFilms />
           <Testimonials />
           <FAQ />
 
