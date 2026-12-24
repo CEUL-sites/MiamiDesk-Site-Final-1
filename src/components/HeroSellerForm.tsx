@@ -29,6 +29,7 @@ const COPY = {
     phone: "Phone / WhatsApp",
     email: "Email (optional)",
     timeline: "Timeline",
+    timelineEmpty: "Timeline (optional)",
     timelines: ["Exploring options", "Immediately", "30–90 days", "3–6 months", "6+ months"],
     step1Submit: "Request Your Private Seller Strategy Review",
     step1Progress: "Step 1 of 2 · Your property",
@@ -64,6 +65,7 @@ const COPY = {
     phone: "Teléfono / WhatsApp",
     email: "Email (opcional)",
     timeline: "Plazo de venta",
+    timelineEmpty: "Plazo de venta (opcional)",
     timelines: ["Explorando opciones", "De inmediato", "30–90 días", "3–6 meses", "6+ meses"],
     step1Submit: "Solicitar revisión privada de mi estrategia de venta",
     step1Progress: "Paso 1 de 2 · Su propiedad",
@@ -119,7 +121,8 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
   const initial = {
     name: "", phone: "", email: "",
     propertyAddress: (addressTransfer?.address ?? initialAddress).trim(),
-    timeline: t.timelines[0],
+    // Unanswered until the owner picks one: a preset answer lowers the lead's call priority.
+    timeline: "",
     messagingConsent: "no",
   };
   const [form, setForm]       = useState(initial);
@@ -496,6 +499,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
               className={selectCls}
               aria-label={t.timeline}
             >
+              <option value="">{t.timelineEmpty}</option>
               {t.timelines.map((tl) => <option key={tl}>{tl}</option>)}
             </select>
             <span aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-gold/60 text-xs">▾</span>
