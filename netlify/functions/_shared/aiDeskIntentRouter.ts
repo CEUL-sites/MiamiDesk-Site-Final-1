@@ -155,7 +155,29 @@ const detectPropertyType = (text: string) => {
   return undefined;
 };
 
+// "my home in Weston", "our Doral condo", "mi casa": a property the visitor owns.
+// "my next home" or "mi primera casa" is one they want to buy.
+const OWN_HOME_RE =
+  /(?<![\p{L}\p{N}])(?:my|our|mi|nuestra|nuestro)\s+(?!(?:next|new|first|future|dream|pr[oó]xim[ao]|nuev[ao]|primera?|futur[ao])(?![\p{L}]))(?:[\p{L}\p{N}-]+\s+){0,2}?(?:home|house|condo|condominium|townhouse|townhome|apartment|penthouse|villa|property|casa|apartamento|condominio|propiedad|vivienda|inmueble|piso)(?![\p{L}\p{N}])/iu;
+const OWN_SALE_WORDS = ["sell", "selling", "list", "listing", "worth", "valued", "valuation", "appraisal", "appraised", "get for", "vender", "vendo", "venderla", "venderlo", "vale", "valorar", "valoración", "valoracion", "avalúo", "avaluo", "tasar", "tasación", "tasacion"];
+// These also fit someone buying near the home they have now, so a word about buying overrules them.
+const PRICE_WORDS = ["price", "value", "ask for", "go for", "precio", "valor", "pedir"];
+const BUY_WORDS = ["buy", "buying", "purchase", "looking for", "searching for", "for sale", "comprar", "busco", "buscando", "en venta"];
+
+/** The visitor owns the home and asks about selling it or what it is worth. */
+const asksAboutOwnSale = (text: string) =>
+  OWN_HOME_RE.test(text) && (hasWord(text, OWN_SALE_WORDS) || (hasWord(text, PRICE_WORDS) && !hasWord(text, BUY_WORDS)));
+
+/**
+ * An owner who is moving, lives abroad or rents the home out is still a seller for the
+ * listing lookup: seller_context never puts other owners' asking prices in the reply.
+ */
 export const classifyAiDeskIntent = (messages: DeskMessage[], pagePath?: string): AiDeskIntent => {
+  const intent = classifyVisitor(messages, pagePath);
+  return intent.mlsNeed !== "none" && asksAboutOwnSale(normalizeUserText(messages)) ? { ...intent, mlsNeed: "seller_context" } : intent;
+};
+
+const classifyVisitor = (messages: DeskMessage[], pagePath?: string): AiDeskIntent => {
   const userText = normalizeUserText(messages);
   const pageHint = typeof pagePath === "string" ? pagePath.split(/[?#]/)[0].replace(/[-/_]+/g, " ") : "";
   const city = detectCity(userText) ?? (pageHint ? detectCity(pageHint) : undefined);
@@ -234,7 +256,8 @@ export const classifyAiDeskIntent = (messages: DeskMessage[], pagePath?: string)
 
   if (
     hasWord(userText, ["sell", "selling", "seller", "listing", "valuation", "vender", "venta", "valorar", "valoración", "valoracion"]) ||
-    hasAny(userText, ["list my", "home worth", "value my", "property value", "cuanto vale", "cuánto vale", "seller strategy"])
+    hasAny(userText, ["list my", "home worth", "value my", "property value", "cuanto vale", "cuánto vale", "seller strategy"]) ||
+    asksAboutOwnSale(userText)
   ) {
     return { visitorType: "south_florida_seller", mlsNeed: city ? "seller_context" : "none", language, city, propertyType, ...budget, confidence: "high" };
   }
