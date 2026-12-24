@@ -59,6 +59,8 @@ Listing courtesy of LoKation, (954) 545-5583. MLS# B26052010.
 
 Source: Southeast Florida MLS (Bridge IDX), single-family closed sales in ZIP 33324 from June 25 to December 22, 2026, the twelve most recent in the feed, pulled December 22, 2026 at 6:49 AM ET. The median of $340 per square foot is calculated from these twelve sales only. ZIP 33324 spans parts of Plantation and Davie, so both appear.
 
+Based on information from the Southeast Florida Multiple Listing Service (SEFMLS) or from Miami and South Florida REALTORS® for the period June 25, 2026 through December 22, 2026.
+
 The closest comparison is in the same community. 10912 NW 2nd Street, also in the Westport 2nd Section and built in 1996, closed on December 2 at $915,000, or $342 per square foot, for 2,674 square feet and no waterfront listed. This listing asks $35,000 more for about 790 more square feet of living area and a lake frontage.
 
 ## Why the Price per Square Foot Is Lower Here

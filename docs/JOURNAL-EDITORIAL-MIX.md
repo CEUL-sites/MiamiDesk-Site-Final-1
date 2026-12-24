@@ -126,7 +126,7 @@ Insurance is shown only as a labelled estimate with its source, for example a pu
 - the listing brokerage's name: "Listing courtesy of <brokerage>"
 - a link to its page on /listings
 
-**Each post shows:** the site's IDX disclaimer (`IDX_DISCLAIMER`), the MLS source and the date and time the data was pulled.
+**Each post shows:** the site's IDX disclaimer (`IDX_DISCLAIMER`), the MLS source and the date and time the data was pulled. A post that uses MLS statistics also carries the Section 15.4 notice, with the period filled in, directly under the source line. The text is in `docs/sources/MIAMI-MLS-IDX-DISPLAY-RULES.md`.
 
 **Language:**
 
