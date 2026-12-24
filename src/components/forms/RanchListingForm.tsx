@@ -52,6 +52,7 @@ const COPY = {
     roleLabel: "You are",
     roles: ["Owner", "Heir or estate representative", "Agent or agency"],
     timelineLabel: "Timeline",
+    timelineEmpty: "Timeline (optional)",
     timelines: ["Exploring options", "Ready now", "3–6 months", "6–12 months", "12+ months"],
     consent: "I agree to be contacted by WhatsApp or email. You may opt out at any time.",
     submit: "Request my private ranch review",
@@ -90,6 +91,7 @@ const COPY = {
     roleLabel: "Usted es",
     roles: ["Propietario", "Heredero o representante de la herencia", "Agente o agencia"],
     timelineLabel: "Plazo",
+    timelineEmpty: "Plazo (opcional)",
     timelines: ["Explorando opciones", "Listo ahora", "3–6 meses", "6–12 meses", "Más de 12 meses"],
     consent: "Acepto recibir respuesta por WhatsApp o email. Puede solicitar la baja en cualquier momento.",
     submit: "Solicitar la valoración de mi finca",
@@ -142,7 +144,8 @@ export function RanchListingForm({ lang = "en", sourcePage }: { lang?: Lang; sou
     water: "",
     ranchStatus: "",
     role: t.roles[0] as string,
-    timeline: t.timelines[0] as string,
+    // Unanswered until the owner picks one: a preset answer lowers the lead's call priority.
+    timeline: "",
     messagingConsent: "no",
   };
   const [form, setForm] = useState(initial);
@@ -344,7 +347,7 @@ export function RanchListingForm({ lang = "en", sourcePage }: { lang?: Lang; sou
         <Select label={t.roleLabel} name="role" value={form.role} onChange={update("role")} className={selectCls}>
           {t.roles.map((v) => <option key={v}>{v}</option>)}
         </Select>
-        <Select label={t.timelineLabel} name="timeline" value={form.timeline} onChange={update("timeline")} className={selectCls}>
+        <Select label={t.timelineLabel} name="timeline" value={form.timeline} onChange={update("timeline")} className={selectCls} placeholder={t.timelineEmpty}>
           {t.timelines.map((v) => <option key={v}>{v}</option>)}
         </Select>
       </div>
