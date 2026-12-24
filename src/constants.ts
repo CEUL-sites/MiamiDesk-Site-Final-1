@@ -41,6 +41,13 @@ export const CONTACT = {
   whatsappHomesteadEs: "https://wa.me/19548656622?text=HOMESTEAD%3A%20quiero%20revisar%20mis%20fechas%20antes%20de%20vender",
   whatsappStayEs: "https://wa.me/19548656622?text=STAY%3A%20quiero%20vender%20y%20quedarme%20un%20tiempo%20despu%C3%A9s%20del%20cierre",
   whatsappDownsizeEs: "https://wa.me/19548656622?text=DOWNSIZE%3A%20quiero%20mudarme%20a%20una%20casa%20m%C3%A1s%20peque%C3%B1a",
+  // One word per page film (PageExplainer): the word the narrator asks the viewer to send.
+  whatsappHome: "https://wa.me/19548656622?text=HOME%3A%20my%20neighborhood%20is%20",
+  whatsappKeep: "https://wa.me/19548656622?text=KEEP%3A%20my%20neighborhood%20is%20",
+  whatsappCost: "https://wa.me/19548656622?text=COST%3A%20the%20home%20I%20like%20is%20",
+  whatsappRefer: "https://wa.me/19548656622?text=REFER%3A%20city%20and%20timing%3A%20",
+  whatsappGlobal: "https://wa.me/19548656622?text=GLOBAL%3A%20links%20to%20our%20properties%3A%20",
+  whatsappGlobalEs: "https://wa.me/19548656622?text=GLOBAL%3A%20enlaces%20de%20nuestros%20inmuebles%3A%20",
   whatsappBuyEs: "https://wa.me/19548656622?text=COMPRAR",
   whatsappHello: "https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20would%20like%20to%20talk%20with%20you%20about%20real%20estate.",
   whatsappHelloEs: "https://wa.me/19548656622?text=Hola%20Carlos%2C%20me%20gustar%C3%ADa%20hablar%20con%20usted%20sobre%20bienes%20ra%C3%ADces.",
