@@ -39,7 +39,7 @@ export function ReviewModal({
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-navy-deep/85 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-[70] flex overflow-y-auto bg-navy-deep/85 p-4 backdrop-blur-md"
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
@@ -47,7 +47,7 @@ export function ReviewModal({
       onClick={onClose}
     >
       <div
-        className="relative my-8 w-full max-w-2xl border border-gold/40 bg-[#071526] p-6 text-white shadow-[0_30px_80px_rgba(0,0,0,0.65)] sm:p-10"
+        className="relative m-auto w-full max-w-2xl border border-gold/40 bg-[#071526] p-6 text-white shadow-[0_30px_80px_rgba(0,0,0,0.65)] sm:p-10"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold/40 via-gold to-gold/40" />

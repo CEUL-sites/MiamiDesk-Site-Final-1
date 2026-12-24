@@ -435,7 +435,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
         {/* Step 2 fields — hidden on mobile if step 1; always visible on desktop (lg:block) */}
         <div className={step === 1 ? (progressiveDesktop ? "hidden" : "hidden lg:block") : "block mt-2 lg:mt-0"}>
           {/* Name + Phone */}
-          <div className="mt-2 grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-2">
+          <div className="mt-2 grid grid-cols-1 gap-2.5 min-[480px]:grid-cols-2">
             <label className="seller-form-field">
               {compact && <span>{t.name}</span>}
               <input
@@ -471,7 +471,7 @@ export function HeroSellerForm({ lang = "en", progressiveDesktop = false, compac
           </div>
 
           {/* Optional email and market stay compact; timeline remains full width. */}
-          <div className="mt-2 grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-2">
+          <div className="mt-2 grid grid-cols-1 gap-2.5 min-[480px]:grid-cols-2">
             <label className="seller-form-field">
               {compact && <span>{t.email}</span>}
               <input
