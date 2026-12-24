@@ -6,13 +6,14 @@ const PAGE: CitySellerContent = {
   city: "Kendall",
   listingsZone: "Kendall",
   seo: {
-    title: "Sell Your Home in Kendall, FL",
+    title: "Sell Your Home in Kendall, FL | Listing Agent",
     description: "Kendall, FL listing agent Carlos Uzcategui, United Realty Group. Pricing from nearby sales, MLS listing and a free seller review. FL SL705771.",
     ogTitle: "Sell Your Kendall, FL Home | Carlos Uzcategui",
     ogDescription: "Professional seller representation in Kendall, FL: pricing from nearby sales, an MLS listing and a free, confidential seller review.",
     twitterTitle: "Sell Your Kendall, FL Home | Carlos Uzcategui, FL SL705771",
     twitterDescription: "Pricing from nearby sales, preparation and MLS listing for Kendall, FL home sellers. Free seller review with no listing commitment.",
   },
+  alternate: { en: "sell-kendall", es: "es/vender-kendall" },
   trail: [
     { name: "Sell in South Florida", path: "/sell" },
     { name: "Sell in Kendall", path: "/sell-kendall" },

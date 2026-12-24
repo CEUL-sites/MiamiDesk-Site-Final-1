@@ -5,9 +5,9 @@ const PAGE: CitySellerContent = {
   sourcePage: "sell-doral",
   city: "Doral",
   seo: {
-    title: "Doral Home Value & Seller Review | Carlos Uzcategui",
+    title: "Sell Your Home in Doral, FL | Listing Agent",
     description: "What could your Doral home sell for? Request a private review with Carlos Uzcategui: recent comparable sales, a price range, and estimated proceeds.",
-    ogTitle: "Doral Home Value & Seller Review | Carlos Uzcategui",
+    ogTitle: "Sell Your Home in Doral, FL | Listing Agent",
     ogDescription: "What could your Doral home sell for? Request a private review with Carlos Uzcategui: recent comparable sales, a price range, and estimated proceeds.",
   },
   alternate: { en: "sell-doral", es: "es/vender-doral" },

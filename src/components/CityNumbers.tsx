@@ -14,7 +14,7 @@ const TEXT = {
     price: "median sale price", days: "days to contract, median", supply: "months of supply",
     source: (period: string) => `Source: MIAMI REALTORS® ${period} city report, from MLS sales compiled by Florida Realtors®.`,
     parent: (city: string, place: string) => `Figures cover the City of ${city}, which includes ${place}.`,
-    supplyNote: "Median means half sold for more and half for less. Months of supply is how long it would take to sell every listed home at the current pace. Information is deemed reliable but not guaranteed.",
+    supplyNote: "Median means half sold for more and half for less. Months of supply is how long the homes now for sale would last at the average monthly sales of the past 12 months. Information is deemed reliable but not guaranteed.",
   },
   es: {
     title: (place: string, period: string) => `Ventas de vivienda en ${place}, ${period}`,
@@ -23,7 +23,7 @@ const TEXT = {
     price: "precio mediano de venta", days: "días hasta el contrato, mediana", supply: "meses de inventario",
     source: (period: string) => `Fuente: informe por ciudad de MIAMI REALTORS®, ${period}, con ventas del MLS recopiladas por Florida Realtors®.`,
     parent: (city: string, place: string) => `Las cifras corresponden a la Ciudad de ${city}, que incluye ${place}.`,
-    supplyNote: "Mediana significa que la mitad se vendió por más y la mitad por menos. Los meses de inventario indican cuánto se tardaría en vender todas las propiedades en venta al ritmo actual. Información considerada confiable, pero no garantizada.",
+    supplyNote: "Mediana significa que la mitad se vendió por más y la mitad por menos. Los meses de inventario indican cuánto durarían las propiedades en venta según el promedio mensual de ventas de los últimos 12 meses. Información considerada confiable, pero no garantizada.",
   },
 };
 

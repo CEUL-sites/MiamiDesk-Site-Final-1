@@ -27,6 +27,12 @@ const HREFLANG_PAIRS = [
   { en: '/sell-brickell', es: '/es/vender-brickell' },
   { en: '/sell-coral-gables', es: '/es/vender-coral-gables' },
   { en: '/sell-weston', es: '/es/vender-weston' },
+  { en: '/sell-miami', es: '/es/vender-miami' },
+  { en: '/sell-hialeah', es: '/es/vender-hialeah' },
+  { en: '/sell-kendall', es: '/es/vender-kendall' },
+  { en: '/sell-pembroke-pines', es: '/es/vender-pembroke-pines' },
+  { en: '/sell-aventura', es: '/es/vender-aventura' },
+  { en: '/sell-fort-lauderdale', es: '/es/vender-fort-lauderdale' },
 ];
 const pairByRoute = new Map();
 for (const pair of HREFLANG_PAIRS) {
@@ -82,7 +88,8 @@ for (const rule of redirects) lines.push(`${rule.from} ${rule.to} ${rule.status}
 // Canonicals, the sitemap and internal links all use the non-slash URL. A non-forced
 // rewrite loses to Netlify's directory handling, which 301s /route to /route/, so every
 // canonical URL answered with a redirect. Force the rewrite so /route serves its HTML
-// directly, and 301 the slash variant onto it.
+// directly. The /route/ rule is a fallback: Netlify normalizes slashes before it reads
+// this file, so netlify/edge-functions/strip-trailing-slash.ts does the real 301.
 for (const route of all.filter(route => route !== '/')) lines.push(`${route} ${route}/index.html 200!`, `${route}/ ${route} 301!`);
 // Every router route and legacy redirect is listed above, so anything else is a real
 // HTTP 404 (react-snap's crawl emits dist/404.html). Never a catch-all 200: soft 404s.

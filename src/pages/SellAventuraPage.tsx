@@ -6,13 +6,14 @@ const PAGE: CitySellerContent = {
   city: "Aventura",
   condo: true,
   seo: {
-    title: "Sell Your Property in Aventura, FL | MLS Positioning",
+    title: "Sell Your Condo in Aventura, FL | Listing Agent",
     description: "Aventura, FL listing agent Carlos Uzcategui, United Realty Group. Pricing by building, floor and view, MLS listing and a free seller review. FL SL705771.",
     ogTitle: "Sell Your Aventura, FL Property | Carlos Uzcategui",
     ogDescription: "Seller representation in Aventura, FL: pricing by building, floor and view, condo documents, an MLS listing and a free, confidential seller review.",
     twitterTitle: "Sell Your Aventura, FL Property | Carlos Uzcategui, FL SL705771",
     twitterDescription: "Pricing, condo documents and MLS listing for Aventura, FL property sellers. Free seller review with no listing commitment.",
   },
+  alternate: { en: "sell-aventura", es: "es/vender-aventura" },
   trail: [
     { name: "Sell in South Florida", path: "/sell" },
     { name: "Sell in Aventura", path: "/sell-aventura" },
