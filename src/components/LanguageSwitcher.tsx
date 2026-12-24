@@ -21,6 +21,12 @@ const ES_TO_EN: Record<string, string> = {
   "/es/vender-brickell": "/sell-brickell",
   "/es/vender-coral-gables": "/sell-coral-gables",
   "/es/vender-weston": "/sell-weston",
+  "/es/vender-miami": "/sell-miami",
+  "/es/vender-hialeah": "/sell-hialeah",
+  "/es/vender-kendall": "/sell-kendall",
+  "/es/vender-pembroke-pines": "/sell-pembroke-pines",
+  "/es/vender-aventura": "/sell-aventura",
+  "/es/vender-fort-lauderdale": "/sell-fort-lauderdale",
 };
 
 const EN_TO_ES: Record<string, string> = {
@@ -37,6 +43,12 @@ const EN_TO_ES: Record<string, string> = {
   "/sell-brickell": "/es/vender-brickell",
   "/sell-coral-gables": "/es/vender-coral-gables",
   "/sell-weston": "/es/vender-weston",
+  "/sell-miami": "/es/vender-miami",
+  "/sell-hialeah": "/es/vender-hialeah",
+  "/sell-kendall": "/es/vender-kendall",
+  "/sell-pembroke-pines": "/es/vender-pembroke-pines",
+  "/sell-aventura": "/es/vender-aventura",
+  "/sell-fort-lauderdale": "/es/vender-fort-lauderdale",
 };
 
 /** `spanish` marks the language on screen when the address alone does not, as on /global-desk?lang=es. */

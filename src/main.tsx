@@ -68,6 +68,7 @@ const EsAgentesPage      = lazy(() => import('./pages/es/EsAgentesPage'));
 const EsContactoPage     = lazy(() => import('./pages/es/EsContactoPage'));
 const EsGraciasAgentePage = lazy(() => import('./pages/es/EsGraciasAgentePage'));
 const EsSpainDeskPage    = lazy(() => import('./pages/es/EsSpainDeskPage'));
+const EsVenderCityPage        = lazy(() => import('./pages/es/EsVenderCityPage'));
 const EsVenderDoralPage       = lazy(() => import('./pages/es/EsVenderDoralPage'));
 const EsVenderBrickellPage    = lazy(() => import('./pages/es/EsVenderBrickellPage'));
 const EsVenderCoralGablesPage = lazy(() => import('./pages/es/EsVenderCoralGablesPage'));
@@ -189,6 +190,12 @@ if (rootElement) {
                 <Route path="/es/gracias/agente"  element={<EsGraciasAgentePage />} />
                 <Route path="/es/spain-desk"      element={<EsSpainDeskPage />} />
                 <Route path="/es/venta-de-fincas-rusticas" element={<RanchDeskPage lang="es" />} />
+                <Route path="/es/vender-miami" element={<EsVenderCityPage slug="es/vender-miami" />} />
+                <Route path="/es/vender-hialeah" element={<EsVenderCityPage slug="es/vender-hialeah" />} />
+                <Route path="/es/vender-kendall" element={<EsVenderCityPage slug="es/vender-kendall" />} />
+                <Route path="/es/vender-pembroke-pines" element={<EsVenderCityPage slug="es/vender-pembroke-pines" />} />
+                <Route path="/es/vender-aventura" element={<EsVenderCityPage slug="es/vender-aventura" />} />
+                <Route path="/es/vender-fort-lauderdale" element={<EsVenderCityPage slug="es/vender-fort-lauderdale" />} />
                 <Route path="/es/vender-doral"        element={<EsVenderDoralPage />} />
                 <Route path="/es/vender-brickell"     element={<EsVenderBrickellPage />} />
                 <Route path="/es/vender-coral-gables" element={<EsVenderCoralGablesPage />} />

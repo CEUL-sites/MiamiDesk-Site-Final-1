@@ -6,7 +6,7 @@ import { JsonLd } from "../components/SEO/JsonLd";
 import { FaqAccordion, type FaqItem } from "../components/FaqAccordion";
 import { FilmHero } from "../components/TrustPageParts";
 import { CityFinder, CountyFigures } from "../components/MarketDataSections";
-import { CITY_PERIOD, COUNTY_PERIOD, SOURCE_URLS, countyRecord, dollars } from "../components/marketDataModel";
+import { CITY_PERIOD, COUNTY_PERIOD, SOURCE_URLS, countyRecord, dollars, type PropertyType } from "../components/marketDataModel";
 import { NextSteps } from "../components/NextSteps";
 import { SellerIntakeForm } from "../components/forms/SellerIntakeForm";
 import { ProofStrip } from "../components/SellersReachHero";
@@ -25,7 +25,18 @@ const NEXT_STEPS = [
   { title: "You get a price range", body: "With the likely costs, so you can decide. There is no commitment to list." },
 ];
 
+const countyMedian = (county: string, type: PropertyType) => dollars(countyRecord(county, type)?.medianPrice);
+const countySupply = (county: string, type: PropertyType) => countyRecord(county, type)?.monthsSupply;
+
 const MARKET_FAQS: readonly FaqItem[] = [
+  {
+    q: "What is the median home price in South Florida?",
+    a: `Prices differ by county, so it helps to look at each one. In ${COUNTY_PERIOD}, the median single-family sale price was ${countyMedian("Miami-Dade", "Single Family Homes")} in Miami-Dade, ${countyMedian("Broward", "Single Family Homes")} in Broward and ${countyMedian("Palm Beach", "Single Family Homes")} in Palm Beach. For condos and townhouses it was ${countyMedian("Miami-Dade", "Condos & Townhouses")}, ${countyMedian("Broward", "Condos & Townhouses")} and ${countyMedian("Palm Beach", "Condos & Townhouses")}. Source: Miami and South Florida REALTORS® county reports.`,
+  },
+  {
+    q: "Does the South Florida housing market have many homes for sale?",
+    a: `It depends on the county and the type of property. The reports measure it in months: how long the homes for sale would last at the average monthly sales of the past 12 months. For single-family homes in ${COUNTY_PERIOD} it was ${countySupply("Miami-Dade", "Single Family Homes")} months in Miami-Dade, ${countySupply("Broward", "Single Family Homes")} in Broward and ${countySupply("Palm Beach", "Single Family Homes")} in Palm Beach. For condos and townhouses it was ${countySupply("Miami-Dade", "Condos & Townhouses")}, ${countySupply("Broward", "Condos & Townhouses")} and ${countySupply("Palm Beach", "Condos & Townhouses")} months. Source: Miami and South Florida REALTORS® county reports.`,
+  },
   {
     q: "Where do these figures come from?",
     a: `County figures come from the Miami and South Florida REALTORS® reports for ${COUNTY_PERIOD}. City figures come from the Florida REALTORS® and Miami and South Florida REALTORS® city reports for ${CITY_PERIOD}. They are shown as published, without estimates.`,
@@ -57,12 +68,12 @@ export default function MarketDataPage() {
   return (
     <>
       <Helmet>
-        <title>{`South Florida Real Estate Market Data | ${COUNTY_PERIOD}`}</title>
+        <title>{`South Florida Real Estate Market: Home Prices, ${COUNTY_PERIOD}`}</title>
         <meta name="description" content={metaDesc} />
         <link rel="canonical" href="https://homesprofessional.com/market-data" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://homesprofessional.com/market-data" />
-        <meta property="og:title" content={`South Florida Real Estate Market Data | ${COUNTY_PERIOD}`} />
+        <meta property="og:title" content={`South Florida Real Estate Market: Home Prices, ${COUNTY_PERIOD}`} />
         <meta property="og:description" content={metaDesc} />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />

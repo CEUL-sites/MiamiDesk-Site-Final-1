@@ -5,7 +5,7 @@ const PAGE: CitySellerContent = {
   sourcePage: "sell-coral-gables",
   city: "Coral Gables",
   seo: {
-    title: "Sell Your Home in Coral Gables, FL | Luxury MLS Positioning",
+    title: "Sell Your Home in Coral Gables, FL | Listing Agent",
     description: "Coral Gables listing agent Carlos Uzcategui, United Realty Group. Pricing by street, lot and architecture, MLS listing and a free seller review. FL SL705771.",
     ogTitle: "Sell Your Coral Gables Home | Carlos Uzcategui",
     ogDescription: "Seller representation in Coral Gables, FL: pricing by street, lot and architecture, a Miami MLS listing and a free, confidential seller review.",

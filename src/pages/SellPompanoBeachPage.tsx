@@ -5,7 +5,7 @@ const PAGE: CitySellerContent = {
   sourcePage: "sell-pompano-beach",
   city: "Pompano Beach",
   seo: {
-    title: "Sell Your Home in Pompano Beach, FL",
+    title: "Sell Your Home in Pompano Beach, FL | Listing Agent",
     description: "Pompano Beach, FL listing agent for beach, canal and inland homes. MLS listing and property-specific pricing. Free review. Carlos Uzcategui, FL SL705771.",
     ogTitle: "Sell Your Pompano Beach, FL Home | Carlos Uzcategui",
     ogDescription: "Seller representation in Pompano Beach, FL: pricing for beach, canal and inland homes, MLS listing and outreach to buyers' agents. Free strategy review.",

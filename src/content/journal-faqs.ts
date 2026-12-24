@@ -1014,7 +1014,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   'seller-closing-costs-south-florida-2026': [
     {
       q: 'What closing costs does a seller pay in South Florida?',
-      a: 'In South Florida, sellers customarily pay the real estate commission, the documentary stamp tax on the deed, the owner’s title insurance policy, prorated property taxes, an HOA estoppel fee where applicable, and a closing/settlement fee. The exact allocation is negotiable in the contract.',
+      a: 'In South Florida, sellers customarily pay the real estate commission, the documentary stamp tax on the deed, prorated property taxes, an HOA estoppel fee where applicable, and a closing/settlement fee. The owner’s title insurance policy is customarily paid by the seller in Palm Beach County and by the buyer in Miami-Dade and Broward. The exact allocation is negotiable in the contract.',
     },
     {
       q: 'How much is the Florida documentary stamp tax when I sell?',
@@ -1026,7 +1026,7 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
     },
     {
       q: 'How do I estimate my net proceeds?',
-      a: 'Start with the expected sale price, then subtract the mortgage payoff, commission, documentary stamp tax, owner’s title insurance, prorated taxes, and any HOA estoppel or settlement fees. A seller net sheet prepared for your specific property gives the most accurate figure; this article is general information, not a guarantee of any amount.',
+      a: 'Start with the expected sale price, then subtract the mortgage payoff, commission, documentary stamp tax, owner’s title insurance if the contract assigns it to you, prorated taxes, and any HOA estoppel or settlement fees. A seller net sheet prepared for your specific property gives the most accurate figure; this article is general information, not a guarantee of any amount.',
     },
   ],
   'what-is-my-home-worth-south-florida-2026': [

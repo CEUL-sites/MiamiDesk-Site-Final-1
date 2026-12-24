@@ -12,7 +12,7 @@ const pages = [
 ];
 
 test("every city seller page uses the shared design and adds no form or testimonial of its own", () => {
-  assert.equal(pages.length, 21);
+  assert.equal(pages.length, 22);
   for (const page of pages) {
     const source = read(page);
     assert.match(source, /<CitySellerPage content=/, page);

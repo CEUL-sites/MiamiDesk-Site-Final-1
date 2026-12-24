@@ -7,7 +7,7 @@ const PAGE: CitySellerContent = {
   condo: true,
   listingsZone: "Downtown Miami",
   seo: {
-    title: "Sell Your Condo in Downtown Miami, FL",
+    title: "Sell Your Condo in Downtown Miami, FL | Listing Agent",
     description: "Downtown Miami, FL condo listing agent Carlos Uzcategui, United Realty Group. Building documents, pricing, MLS listing and a free seller review. FL SL705771.",
     ogTitle: "Sell Your Downtown Miami Condo | Carlos Uzcategui",
     ogDescription: "Seller representation in Downtown Miami: condo pricing, building documents, an MLS listing and a free, confidential seller review.",

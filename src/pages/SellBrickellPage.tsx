@@ -7,7 +7,7 @@ const PAGE: CitySellerContent = {
   condo: true,
   listingsZone: "Brickell",
   seo: {
-    title: "Sell Your Brickell Condo",
+    title: "Sell Your Brickell Condo | Miami Listing Agent",
     description: "Brickell condo listing agent Carlos Uzcategui, United Realty Group. Pricing by building, floor and view, MLS listing and a free seller review. FL SL705771.",
     ogTitle: "Sell Your Brickell Condo | Carlos Uzcategui",
     ogDescription: "Seller representation in Brickell, Miami: pricing by building, floor and view, condo documents, an MLS listing and a free, confidential seller review.",

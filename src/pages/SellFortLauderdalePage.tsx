@@ -5,13 +5,14 @@ const PAGE: CitySellerContent = {
   sourcePage: "sell-fort-lauderdale",
   city: "Fort Lauderdale",
   seo: {
-    title: "Sell Your Home in Fort Lauderdale, FL",
+    title: "Sell Your Home in Fort Lauderdale, FL | Listing Agent",
     description: "Fort Lauderdale listing agent for waterfront and inland homes. Property-specific pricing, MLS listing and a free strategy review. FL SL705771.",
     ogTitle: "Sell Your Fort Lauderdale, FL Home | Carlos Uzcategui",
     ogDescription: "Seller representation in Fort Lauderdale, FL: pricing for waterfront and inland homes, MLS listing and outreach to buyers' agents. Free strategy review.",
     twitterTitle: "Sell Your Fort Lauderdale, FL Home | Carlos Uzcategui, FL SL705771",
     twitterDescription: "Property-specific pricing and MLS listing for Fort Lauderdale, FL home sellers, on or off the water. Free strategy review with no listing commitment.",
   },
+  alternate: { en: "sell-fort-lauderdale", es: "es/vender-fort-lauderdale" },
   trail: [
     { name: "Sell in South Florida", path: "/sell" },
     { name: "Sell in Fort Lauderdale", path: "/sell-fort-lauderdale" },

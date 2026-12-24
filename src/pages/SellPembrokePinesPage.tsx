@@ -7,7 +7,7 @@ const ppThrough = new Intl.DateTimeFormat("en-US", { month: "short", day: "numer
 
 // Publication date of the November 2026 market report (videos + dataset).
 const REPORT_PUBLISHED = "2026-11-24";
-const PAGE_TITLE = "Pembroke Pines Home Value & Seller Review | Carlos Uzcategui";
+const PAGE_TITLE = "Sell Your Home in Pembroke Pines, FL | Listing Agent";
 const PAGE_DESCRIPTION = "See recent Pembroke Pines home sales, including the 4-bedroom market report. Ask Carlos Uzcategui for your price range and estimated proceeds.";
 
 const PAGE: CitySellerContent = {
@@ -22,6 +22,7 @@ const PAGE: CitySellerContent = {
     image: "/images/reports/pembroke-pines-2026-11-og.jpg",
     imageSize: { width: 1200, height: 630 },
   },
+  alternate: { en: "sell-pembroke-pines", es: "es/vender-pembroke-pines" },
   trail: [
     { name: "Sell in South Florida", path: "/sell" },
     { name: "Sell in Pembroke Pines", path: "/sell-pembroke-pines" },
