@@ -2,6 +2,7 @@
 title: "Vender Casa o Condo en Doral (2027): Valoración CMA y Gastos Netos"
 seoTitle: "Vender Casa en Doral (2027): Valoración CMA y Gastos Netos"
 date: "2026-12-17"
+updated: "2026-12-23"
 slug: "vender-casa-doral-valoracion-cma-gastos-netos-2027"
 excerpt: "En Doral (Q3 2026), casas alcanzaron $1,010,000 (6.3 meses) frente a $489,000 en condominios (7.8 meses). Compare CMA, timbre $0.60/$100 y neto 2027."
 category: "Seller Strategy"
@@ -62,8 +63,8 @@ Cuatro fechas entre diciembre de 2026 y marzo de 2027 definen liquidez y neto en
 
 1. **Límite Conforme $855,400 (1 ene 2027):** Eleva el techo con 20% inicial a **$1,069,250**, manteniendo casas (**$1,010,000**) y condominios (**$489,000**) dentro de financiamiento conforme —ver [guía de límites 2027](/journal/south-florida-2027-conforming-loan-limits-855400-guide).
 2. **Citizens e Inundación (1 ene 2027):** Tras recortes promedio de **-8.6%** en Miami-Dade en 2026, Citizens exige póliza de inundación en toda póliza residencial con viento (incluso Zona X; HO-6 exento) —ver [guía Citizens 2027](/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers).
-3. **Ley de Impuestos en Portales (1 feb 2027):** `Fla. Stat. § 689.261` prohíbe mostrar impuestos topados del vendedor como estimado del comprador —ver [guía ley § 689.261](/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida).
-4. **Amendment 3 (31 dic), Portabilidad (1 mar) y FIRPTA:** Residencia al 31 de diciembre fija tramos de **Amendment 3** (**$150,000** en 2027 / **$250,000** en 2028; tope **5%** no *homestead*) y portabilidad **Form DR-501** hasta el 1 de marzo ([guía de portabilidad](/journal/florida-homestead-portability-benefits-2026)). Vendedores extranjeros coordinan retención **FIRPTA** (15% bruto, o 10% entre $300,001 y $1,000,000 en vivienda principal) y **Formulario 8288-B** con su CPA.
+3. **Ley de Impuestos en Portales (1 feb 2027):** `Fla. Stat. § 689.261` obliga a los portales a estimar los impuestos sobre el precio de venta publicado, no sobre la factura topada del vendedor; el material impreso no puede incluir los impuestos actuales del propietario —ver [guía ley § 689.261](/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida).
+4. **Amendment 3 (31 dic), Portabilidad (1 mar) y FIRPTA:** La residencia permanente en Florida al 31 de diciembre de 2026 da acceso a la exención *homestead* ampliada de **Amendment 3** en impuestos no escolares (hasta **$150,000** en 2027 / **$250,000** en 2028; los escolares conservan $25,000); quien llegue después empieza en hasta $50,000. El tope anual no *homestead* baja al **5%**. La exención (**DR-501**) y la portabilidad (**DR-501T**) se solicitan hasta el 1 de marzo ([guía de portabilidad](/journal/florida-homestead-portability-benefits-2026)). Vendedores extranjeros coordinan retención **FIRPTA** (15% bruto, o 10% entre $300,001 y $1,000,000 en vivienda principal) y **Formulario 8288-B** con su CPA.
 
 ## Ejecución Institucional en Tres Pasos
 

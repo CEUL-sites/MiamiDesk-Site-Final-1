@@ -2,6 +2,7 @@
 title: "South Florida and Spain Cross-Border Real Estate 2027: Cash, Tax, and MLS Guide"
 seoTitle: "South Florida & Spain Real Estate 2027: Cross-Border Guide"
 date: "2026-11-28"
+updated: "2026-12-23"
 slug: "south-florida-spain-cross-border-real-estate-2027-guide"
 excerpt: "Compare South Florida cash liquidity, FIRPTA, Amendment 3's 5% cap, Spain's Golden Visa repeal, and bilateral buyer-agent distribution for 2027."
 category: "International"
@@ -38,12 +39,12 @@ Cross-border investors comparing capital deployment between South Florida and pr
 |---|---|---|---|
 | **Residency Linked to Purchase** | Property purchase confers no U.S. visa | Golden Visa (€500,000 route) repealed Apr 3, 2025 (`Ley Orgánica 1/2025`) | Acquisitions must stand on yield, liquidity, and estate goals |
 | **Buyer Closing / Transfer Tax** | Documentary stamps & title costs; no state income tax | Resale ITP: **6%** Madrid / **7%** Andalucía (new build: 10% IVA + AJD) | Spain entry tax base uses higher of deed price or *valor de referencia* |
-| **Annual Property Tax Cap** | **5%** non-homestead cap starts 2027 (Amendment 3); $150K homestead tier if resident by Dec 31, 2026 | IBI municipal tax + **24%** non-EU IRNR tax on **gross** rent (no deductions) | U.S. owners in Spain pay 24% gross vs. 19% net for EU/EEA owners |
+| **Annual Property Tax Cap** | **5%** non-homestead cap starts 2027 (Amendment 3); up to $150K non-school homestead exemption in 2027 if permanent FL resident by Dec 31, 2026 | IBI municipal tax + **24%** non-EU IRNR tax on **gross** rent (no deductions) | U.S. owners in Spain pay 24% gross vs. 19% net for EU/EEA owners |
 | **Exit & Wealth Withholding** | **FIRPTA**: 15% default gross withholding (> $1M or investment); Form 8288-B reduces excess | €700K non-resident wealth allowance; >€3M net assets hit **1.7%–3.5%** Solidarity Tax | Both jurisdictions require pre-listing CPA and legal structuring |
 
 Two dates govern late-2026 cross-border decisions:
 
-1. **Florida Amendment 3 (December 31, 2026 Residency Cutoff):** Starting in 2027, Amendment 3 cuts the annual assessment cap for non-homestead properties (second homes and rentals) from 10% to **5%** for non-school taxes—detailed in our [Amendment 3 investor tax analysis](/journal/florida-amendment-3-property-tax-investors-landlords-2027). Meanwhile, primary-residence buyers who establish permanent Florida residency by **December 31, 2026** unlock the **$150,000** non-school homestead exemption in 2027 ($250,000 in 2028) instead of waiting five years at the baseline ~$50,000 tier.
+1. **Florida Amendment 3 (December 31, 2026 Residency Cutoff):** Starting in 2027, Amendment 3 cuts the annual assessment cap for non-homestead properties (second homes and rentals) from 10% to **5%** for non-school taxes—detailed in our [Amendment 3 investor tax analysis](/journal/florida-amendment-3-property-tax-investors-landlords-2027). Meanwhile, primary-residence buyers who establish permanent Florida residency by **December 31, 2026** are eligible for a non-school homestead exemption of up to **$150,000** in 2027 ($250,000 in 2028) once the home qualifies; later arrivals start at up to $50,000 and generally reach the larger amount in their fifth year of exemption.
 2. **FIRPTA Pre-Listing Readiness & Spain Modelo 210 Deadlines:** Non-U.S. sellers face **15%** gross withholding under FIRPTA (10% on $300,001–$1,000,000 or 0% at $300,000 or below only when a buyer signs a two-year personal-residence test). As outlined in our [FIRPTA guide for foreign sellers](/journal/firpta-withholding-foreign-seller-south-florida-2026), filing IRS Form 8288-B before closing avoids tying up equity in refund delays. In Spain, Order HAC/623/2026 moved non-resident annual Modelo 210 rental filings to **April 1–20** (first governing 2026 rental receipts filed in April 2027)—covered in our [U.S. investor guide to Spain](/journal/spain-american-investors-2026).
 
 ## Long-Run Dollar Equity Context: FHFA 50-Year Indices
@@ -58,7 +59,7 @@ Licensed since 2001 (Florida License SL705771), Carlos Uzcategui brings 25 years
 
 ### 2. The Structural Distribution Advantage
 
-Whether positioning a South Florida asset or preparing eligible Spanish prime inventory for buyer-agent activation (subject to property, brokerage, platform, legal, and compliance review—never direct MLS access or guaranteed placement):
+Whether positioning a South Florida asset or preparing eligible Spanish prime inventory for buyer-agent activation (subject to property, brokerage, platform, legal, and compliance review, with no promise of acceptance or placement):
 
 - **93,000 members** inside the Miami and South Florida REALTORS® ecosystem (the world's largest local Realtor® association, per its April 2026 merger announcement; its MLS is the third-largest in the U.S.).
 - **200+ global consumer portals** syndicating eligible listings across **19 languages**.

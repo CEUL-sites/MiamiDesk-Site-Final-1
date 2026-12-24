@@ -106,7 +106,7 @@ test("the space matches the notice while it shows, and goes when it is answered"
   page.wait();
   assert.equal(page.visible(), true);
   assert.equal(page.space(), `${NOTICE_HEIGHT}px`);
-  page.press("Accept");
+  page.press("Aceptar"); // the notice follows the page language, and this page is /es
   assert.equal(page.visible(), false);
   assert.equal(page.space(), undefined);
 });

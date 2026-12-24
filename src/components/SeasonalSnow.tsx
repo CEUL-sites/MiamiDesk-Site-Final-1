@@ -201,6 +201,12 @@ export function SeasonalSnow() {
         return;
       }
 
+      // 30 frames a second is enough for snow and halves the work on phones.
+      if (now - lastTime < 32) {
+        rafId = window.requestAnimationFrame(draw);
+        return;
+      }
+
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
       elapsed += dt;

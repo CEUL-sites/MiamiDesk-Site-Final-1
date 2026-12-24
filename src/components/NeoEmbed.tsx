@@ -5,6 +5,7 @@ import { removeExistingNeoLoader, shouldLoadNeoEmbed } from "../lib/neoEmbed";
 export function NeoEmbed({ lang = "en" }: { lang?: "en" | "es" }) {
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const loaderRan = useRef(false);
 
   useEffect(() => {
     // Keep the third-party loader out of react-snap output. It must execute only
@@ -25,7 +26,8 @@ export function NeoEmbed({ lang = "en" }: { lang?: "en" | "es" }) {
     script.setAttribute("data-neolang", lang);
 
     script.onload = () => {
-      // Give the script ~4 s to inject content into the iframe before declaring ready
+      // The iframe's own load event usually clears the note first; this is the fallback.
+      loaderRan.current = true;
       timerRef.current = setTimeout(() => setStatus("ready"), 4000);
     };
     script.onerror = () => setStatus("error");
@@ -76,9 +78,9 @@ export function NeoEmbed({ lang = "en" }: { lang?: "en" | "es" }) {
   }
 
   return (
-    <>
+    <div className="relative">
       {status === "loading" && (
-        <div className="flex min-h-[40vh] items-center justify-center">
+        <div className="absolute inset-x-0 top-0 flex min-h-[40vh] items-center justify-center">
           <span className="font-mono text-xs uppercase tracking-[0.12em] text-ink-primary/70">
             Loading inventory…
           </span>
@@ -88,13 +90,15 @@ export function NeoEmbed({ lang = "en" }: { lang?: "en" | "es" }) {
         id="NEOiframe"
         title="MIAMI NEO — New Estate Only pre-construction inventory"
         loading="lazy"
+        onLoad={() => { if (loaderRan.current) setStatus((s) => (s === "loading" ? "ready" : s)); }}
+        // Full height from the start, so the page does not jump when homes appear.
         style={{
           width: "100%",
-          height: status === "ready" ? "200vh" : "0",
+          height: "200vh",
           border: "none",
           display: "block",
         }}
       />
-    </>
+    </div>
   );
 }

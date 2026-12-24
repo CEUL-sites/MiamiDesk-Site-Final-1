@@ -207,7 +207,7 @@ export function AgencyPartnerForm({
         {/* Contact */}
         <div className="grid gap-5 sm:grid-cols-2">
           <Field id="partner-email" label={t("Email *", "Email *")}>
-            <input required id="partner-email" name="email" type="email" placeholder="your@agency.com" className="form-input" value={form.email} onChange={set("email")} />
+            <input required id="partner-email" name="email" type="email" placeholder={t("your@agency.com", "nombre@agencia.com")} className="form-input" value={form.email} onChange={set("email")} />
           </Field>
           <Field id="partner-whatsapp" label={t("WhatsApp or phone", "WhatsApp o teléfono")}>
             <input id="partner-whatsapp" name="whatsapp" type="tel" placeholder="+34 600 000 000" className="form-input" value={form.whatsapp} onChange={set("whatsapp")} />
@@ -215,7 +215,7 @@ export function AgencyPartnerForm({
         </div>
 
         <Field id="partner-website" label={t("Agency website", "Web de la agencia")}>
-          <input id="partner-website" name="website" type="url" placeholder="https://youragency.com" className="form-input" value={form.website} onChange={set("website")} />
+          <input id="partner-website" name="website" type="url" placeholder={t("https://youragency.com", "https://suagencia.com")} className="form-input" value={form.website} onChange={set("website")} />
         </Field>
 
         {/* Inventory */}

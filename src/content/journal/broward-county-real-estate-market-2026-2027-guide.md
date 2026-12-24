@@ -2,7 +2,7 @@
 title: "Broward County Real Estate Market 2026–2027: Fort Lauderdale, Weston & Plantation Guide"
 seoTitle: "Broward Real Estate Market 2027: Q3 Prices & Seller Guide"
 date: "2026-11-30"
-updated: "2026-12-18"
+updated: "2026-12-23"
 slug: "broward-county-real-estate-market-2026-2027-guide"
 excerpt: "Nov 2026: Broward SFH $650,000 (4.4 mos) vs. $257,000 condos (10.9 mos). Q3 2026 Fort Lauderdale, Weston, Coral Springs data, 7.23% rates & 2027 cutoffs."
 category: "Market Analysis"
@@ -66,9 +66,9 @@ Explore verified historical datasets on our [South Florida market data](/market-
 |---|---|---|
 |**Dec 7, 2026**|Florida Realtors **Form SPDR-5** & **Form RCD-9** (Rev. 12/26)|**SPDR-5** adds nutrient-reducing septic, BMAP, and solar disclosures; **RCD-9** splits mandatory statutory condo records from optional contract documents|
 |**Dec 31, 2026**|Condo SIRS & Milestone Cutoff (`Fla. Stat. § 553.899` / HB 913)|Only **21 of 2,397 (0.9%)** tri-county buildings hold FHA approval; prepare Form 1076 & SIRS files upfront ([warrantability guide](/journal/south-florida-condo-warrantability-fannie-mae-full-review-2026))|
-|**Dec 31, 2026**|Florida Amendment 3 Residency Cutoff|Permanent FL residents by Dec 31 qualify for **$150,000** (2027) and **$250,000** (2028) non-school tiers; non-homestead cap drops to **5%** ([Amendment 3 guide](/journal/florida-amendment-3-home-sellers-homestead-portability-2026))|
+|**Dec 31, 2026**|Florida Amendment 3 Residency Cutoff|Homestead owners with permanent FL residence by Dec 31 are eligible for up to **$150,000** (2027) and **$250,000** (2028) non-school tiers; non-homestead cap drops to **5%** ([Amendment 3 guide](/journal/florida-amendment-3-home-sellers-homestead-portability-2026))|
 |**Jan 1, 2027**|Citizens Flood Mandate & **$855,400** Loan Limit|Citizens cuts Broward HO-3 rates **12.6%** while mandating flood coverage on personal wind policies (HO-6 exempt); **$855,400** limit lifts 20%-down ceiling to **$1,069,250** ([flood guide](/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers) · [loan limit guide](/journal/south-florida-2027-conforming-loan-limits-855400-guide))|
-|**Feb 1, 2027**|**Fla. Stat. § 689.261** Portal Tax Law (HB 7031E)|Online portals cannot display sellers' Save Our Homes-capped taxes; run an official Broward Property Appraiser estimate ([portal tax guide](/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida))|
+|**Feb 1, 2027**|**Fla. Stat. § 689.261** Portal Tax Law (HB 7031E)|Online portals must estimate taxes from the listing price, and printed listing materials may not include the owner's current taxes; run an official Broward Property Appraiser estimate ([portal tax guide](/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida))|
 |**Broward Custom**|Deed Doc Stamps & Title Allocation|Broward sellers customarily pay **$0.70 per $100** deed doc stamps (`Fla. Stat. § 201.02`, **$4,550** on the $650,000 November median) and owner's title insurance (`Rule 69O-186.003 F.A.C.`) unless negotiated|
 
 ## Institutional Representation: Three-Part Execution

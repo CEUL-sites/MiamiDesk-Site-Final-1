@@ -5,6 +5,7 @@ import { Navbar } from "../../components/Navbar";
 import { Footer } from "../../components/Footer";
 import { MobileStickyCTA } from "../../components/MobileStickyCTA";
 import { DesktopStickyCTA } from "../../components/DesktopStickyCTA";
+import { EsSellerFaq, EsSellerReviews } from "../../components/es/EsSellerProof";
 import { ExitIntentModal } from "../../components/ExitIntentModal";
 import { EsCityLinks } from "../../components/es/EsCityLinks";
 import { GlobalPartnerNetwork } from "../../components/GlobalPartnerNetwork";
@@ -56,24 +57,24 @@ export default function EsVenderPage() {
     <>
       <Helmet>
         {/* TODO: native Madrid editor review */}
-        <title>Vender en Sur de Florida | Estrategia de Venta</title>
+        <title>Vender su casa en el sur de Florida | Carlos Uzcategui</title>
         {/* TODO: native Madrid editor review */}
         <meta
           name="description"
-          content="Vendedores en Sur de Florida: su listado entra en el ecosistema del MLS de una asociación de 93.000 miembros, con 200+ portales. FL SL705771."
+          content="Vea en cuánto podría vender y cuánto le quedaría después de costos e hipoteca. Revisión privada con Carlos Uzcategui, en español. FL SL705771."
         />
         <link
           rel="canonical"
           href="https://homesprofessional.com/es/vender"
         />
-        <meta property="og:title" content="Vender en Sur de Florida | Carlos Uzcategui" />
-        <meta property="og:description" content="Vendedores en Sur de Florida. Ecosistema MLS de Miami and South Florida REALTORS® (93.000 miembros), 200+ portales. FL SL705771." />
+        <meta property="og:title" content="Vender su casa en el sur de Florida | Carlos Uzcategui" />
+        <meta property="og:description" content="Vea en cuánto podría vender y cuánto le quedaría después de costos e hipoteca. Revisión privada con Carlos Uzcategui, en español. FL SL705771." />
         <meta property="og:url" content="https://homesprofessional.com/es/vender" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Vender en Sur de Florida | Carlos Uzcategui" />
-        <meta name="twitter:description" content="Ecosistema MLS de Miami and South Florida REALTORS® (93.000 miembros), 200+ portales globales. United Realty Group · FL SL705771." />
+        <meta name="twitter:title" content="Vender su casa en el sur de Florida | Carlos Uzcategui" />
+        <meta name="twitter:description" content="Vea en cuánto podría vender y cuánto le quedaría después de costos e hipoteca. Revisión privada con Carlos Uzcategui, en español. FL SL705771." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
         <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/sell" />
         <link rel="alternate" hrefLang="en" href="https://homesprofessional.com/sell" />
@@ -104,6 +105,8 @@ export default function EsVenderPage() {
           <HomeWhyAgents lang="es" />
           <SellerNetCalculator sourcePage="es-vender" lang="es" />
           <NextMoveFilms lang="es" />
+          <EsSellerReviews />
+          <EsSellerFaq />
           <EsCityLinks />
 
           <section className="sv-more" aria-label="Más para propietarios">
@@ -121,7 +124,7 @@ export default function EsVenderPage() {
 
         <Footer />
         <MobileStickyCTA />
-        <DesktopStickyCTA lang="es" />
+        <DesktopStickyCTA lang="es" ctaHref="#contact" />
         <ExitIntentModal lang="es" />
       </main>
     </>
