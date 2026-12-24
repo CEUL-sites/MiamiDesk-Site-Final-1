@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'south-florida-housing-market-november-2026-sellers-buyers': [
+    {
+      q: 'How is the real estate market in South Florida right now?',
+      a: 'In November 2026, single-family median prices rose year over year in all three counties: $700,000 in Miami-Dade (+4.3%), $650,000 in Broward (+8.3%) and $673,000 in Palm Beach (+11.2%), according to the Miami and South Florida REALTORS® releases of December 15, 2026. Condo medians were flat or lower, with 9.1 to 13.1 months of supply.',
+    },
+    {
+      q: 'Is South Florida a buyer\'s or seller\'s market for condos?',
+      a: 'Condo buyers had more choice than house buyers in November 2026. Condo months of supply was 13.1 in Miami-Dade, 10.9 in Broward and 9.1 in Palm Beach, two to three times the single-family figure, and condo sellers received a median 93% of their original list price.',
+    },
+    {
+      q: 'What is the average home price in South Florida?',
+      a: 'The monthly releases publish medians. In November 2026 the single-family median was $700,000 in Miami-Dade, $650,000 in Broward and $673,000 in Palm Beach; the condo and townhouse median was $397,490, $257,000 and $302,000. A county median is not a valuation of a specific home.',
+    },
+    {
+      q: 'Should I sell my South Florida home before 2027?',
+      a: 'It depends on your property type, area and net proceeds, not on the county median. Houses went under contract faster in November 2026 than a year earlier, while condos faced more competition. A written valuation with comparable sales and an estimated net sheet is the way to decide; the property address is enough to start.',
+    },
+  ],
   'boca-raton-home-valuation-cma-net-proceeds-2027': [
     {
       q: 'What Are Boca Raton Home and Condo Prices Entering 2027?',
