@@ -17,7 +17,7 @@ import { pushEvent } from '../lib/analytics';
 import { getAttribution } from '../lib/attribution';
 import { CONTACT } from '../constants';
 import { JsonLd } from '../components/SEO/JsonLd';
-import { isSpanishPost, topicFor, topicImage } from './journalTopics';
+import { isSpanishPost, relatedTo, topicFor, topicImage } from './journalTopics';
 import '../components/landing-entry.css';
 import '../components/home-hero.css';
 import '../components/service-pages.css';
@@ -73,17 +73,7 @@ export default function JournalPostPage() {
     });
   }, [post?.slug]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Same-category posts first (already newest-first), padded with recent ones.
-  const relatedPosts = post
-    ? (() => {
-        const others = getAllPosts().filter((p) => p.slug !== post.slug);
-        // Same language first, then the same subject, then the same category.
-        const spanish = isSpanishPost(post.slug);
-        const closeness = (p: typeof post) =>
-          (isSpanishPost(p.slug) === spanish ? 4 : 0) + (topicFor(p) === topicFor(post) ? 2 : 0) + (p.category === post.category ? 1 : 0);
-        return [...others].sort((a, b) => closeness(b) - closeness(a)).slice(0, 3);
-      })()
-    : [];
+  const relatedPosts = post ? relatedTo(post, getAllPosts()) : [];
 
   if (!post) {
     return <NotFoundPage />;

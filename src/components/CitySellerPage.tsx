@@ -120,11 +120,23 @@ const COPY = {
   },
 };
 
+/** Questions every owner has, whatever the city. Shown after the city's own guides. */
+const SHARED_GUIDES = [
+  { href: "/journal/post-occupancy-agreement-south-florida-2026", title: "How to stay in your home after closing" },
+  { href: "/journal/seller-closing-costs-south-florida-2026", title: "What it costs to sell in South Florida" },
+];
+
 const SPANISH_CITIES = [
   { slug: "es/vender-weston", label: "Weston" },
   { slug: "es/vender-coral-gables", label: "Coral Gables" },
   { slug: "es/vender-brickell", label: "Brickell" },
   { slug: "es/vender-doral", label: "Doral" },
+  { slug: "es/vender-miami", label: "Miami" },
+  { slug: "es/vender-hialeah", label: "Hialeah" },
+  { slug: "es/vender-kendall", label: "Kendall" },
+  { slug: "es/vender-pembroke-pines", label: "Pembroke Pines" },
+  { slug: "es/vender-aventura", label: "Aventura" },
+  { slug: "es/vender-fort-lauderdale", label: "Fort Lauderdale" },
 ];
 
 /** The one design for every city seller page, in English and Spanish. */
@@ -132,6 +144,7 @@ export function CitySellerPage({ content }: { content: CitySellerContent }) {
   useHashScroll();
   const { slug, sourcePage, city, seo, hero, local, faqs, guides = [], lang = "en" } = content;
   const t = COPY[lang];
+  const allGuides = lang === "es" ? guides : [...guides, ...SHARED_GUIDES.filter((shared) => !guides.some((guide) => guide.href === shared.href))];
   const [address, setAddress] = useState<AddressMatch | null>(null);
   const url = `${SITE}/${slug}`;
   const image = `${SITE}${seo.image ?? "/images/og-default.png"}`;
@@ -238,11 +251,11 @@ export function CitySellerPage({ content }: { content: CitySellerContent }) {
 
           <section className="cg">
             <div className="cg-cols">
-              {(guides.length > 0 || t.netSheet) && (
+              {(allGuides.length > 0 || t.netSheet) && (
                 <div>
                   <h2>{t.guides(city)}</h2>
                   <ul className="cg-list">
-                    {guides.map((guide) => <li key={guide.href}><a href={guide.href}>{guide.title}</a></li>)}
+                    {allGuides.map((guide) => <li key={guide.href}><a href={guide.href}>{guide.title}</a></li>)}
                     {t.netSheet && <li><a href={LEAD_MAGNETS.sellerNetSheet.url} download onClick={() => trackFunnelEvent("net_sheet_download", { source: sourcePage })}>{t.netSheet}</a></li>}
                   </ul>
                 </div>

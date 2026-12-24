@@ -6,7 +6,7 @@ const PAGE: CitySellerContent = {
   city: "Hallandale Beach",
   condo: true,
   seo: {
-    title: "Sell Your Home in Hallandale Beach, FL",
+    title: "Sell Your Home in Hallandale Beach, FL | Listing Agent",
     description: "Hallandale Beach, FL listing agent. Condo pricing by building, floor and view, with MLS listing. Free strategy review. Carlos Uzcategui, FL SL705771.",
     ogTitle: "Sell Your Hallandale Beach, FL Home | Carlos Uzcategui",
     ogDescription: "Seller representation in Hallandale Beach, FL: condo pricing by building, floor and view, and MLS listing. Free confidential strategy review.",

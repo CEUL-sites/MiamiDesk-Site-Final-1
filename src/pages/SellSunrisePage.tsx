@@ -5,7 +5,7 @@ const PAGE: CitySellerContent = {
   sourcePage: "sell-sunrise",
   city: "Sunrise",
   seo: {
-    title: "Sell Your Home in Sunrise, FL",
+    title: "Sell Your Home in Sunrise, FL | Listing Agent",
     description: "Sunrise, FL listing agent. Pricing by community, HOA and condo documents ready early, MLS listing. Free strategy review. Carlos Uzcategui, FL SL705771.",
     ogTitle: "Sell Your Sunrise, FL Home | Carlos Uzcategui",
     ogDescription: "Seller representation in Sunrise, FL: pricing by community, MLS listing and outreach to buyers' agents. Free confidential strategy review.",

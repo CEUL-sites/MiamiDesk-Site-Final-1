@@ -5,13 +5,14 @@ const PAGE: CitySellerContent = {
   sourcePage: "sell-miami",
   city: "Miami",
   seo: {
-    title: "Sell Your Home in Miami, FL",
+    title: "Sell Your Home in Miami, FL | Listing Agent",
     description: "Miami, FL listing agent Carlos Uzcategui, United Realty Group. Pricing by neighborhood, MLS listing and a free seller review. FL SL705771.",
     ogTitle: "Sell Your Miami, FL Home | Carlos Uzcategui",
     ogDescription: "Seller representation in Miami, FL: pricing by neighborhood and property type, an MLS listing and a free, confidential seller review.",
     twitterTitle: "Sell Your Miami, FL Home | Carlos Uzcategui, FL SL705771",
     twitterDescription: "Neighborhood pricing, preparation and MLS listing for Miami, FL home sellers. Free seller review with no listing commitment.",
   },
+  alternate: { en: "sell-miami", es: "es/vender-miami" },
   trail: [
     { name: "Sell in South Florida", path: "/sell" },
     { name: "Sell in Miami", path: "/sell-miami" },

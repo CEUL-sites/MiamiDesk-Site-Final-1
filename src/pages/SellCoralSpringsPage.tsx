@@ -5,7 +5,7 @@ const PAGE: CitySellerContent = {
   sourcePage: "sell-coral-springs",
   city: "Coral Springs",
   seo: {
-    title: "Sell Your Home in Coral Springs, FL",
+    title: "Sell Your Home in Coral Springs, FL | Listing Agent",
     description: "Coral Springs, FL listing agent. Pricing by community, MLS listing and a clear plan for your sale. Free strategy review. Carlos Uzcategui, FL SL705771.",
     ogTitle: "Sell Your Coral Springs, FL Home | Carlos Uzcategui",
     ogDescription: "Seller representation in Coral Springs, FL: pricing by community, MLS listing and outreach to buyers' agents. Free confidential strategy review.",

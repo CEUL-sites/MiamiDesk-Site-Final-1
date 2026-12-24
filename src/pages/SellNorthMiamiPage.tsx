@@ -5,7 +5,7 @@ const PAGE: CitySellerContent = {
   sourcePage: "sell-north-miami",
   city: "North Miami",
   seo: {
-    title: "Sell Your Home in North Miami, FL",
+    title: "Sell Your Home in North Miami, FL | Listing Agent",
     description: "North Miami, FL listing agent Carlos Uzcategui, United Realty Group. Pricing by location and condition, MLS listing and a free seller review. FL SL705771.",
     ogTitle: "Sell Your North Miami, FL Home | Carlos Uzcategui",
     ogDescription: "Seller representation in North Miami, FL: pricing by location and condition, an MLS listing and a free, confidential seller review.",

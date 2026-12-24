@@ -26,18 +26,18 @@ const SUBMARKETS: { headingEn: string; headingEs: string; cities: CityLink[] }[]
       { city: "Brickell", href: "/sell-brickell", es: "/es/vender-brickell" },
       { city: "Coral Gables", href: "/sell-coral-gables", es: "/es/vender-coral-gables" },
       { city: "Downtown Miami", href: "/sell-downtown-miami" },
-      { city: "Aventura", href: "/sell-aventura" },
+      { city: "Aventura", href: "/sell-aventura", es: "/es/vender-aventura" },
     ],
   },
   {
     headingEn: "Miami-Dade Communities",
     headingEs: "Miami-Dade: comunidades",
     cities: [
-      { city: "Miami", href: "/sell-miami" },
+      { city: "Miami", href: "/sell-miami", es: "/es/vender-miami" },
       { city: "Doral", href: "/sell-doral", es: "/es/vender-doral" },
-      { city: "Kendall", href: "/sell-kendall" },
+      { city: "Kendall", href: "/sell-kendall", es: "/es/vender-kendall" },
       { city: "North Miami", href: "/sell-north-miami" },
-      { city: "Hialeah", href: "/sell-hialeah" },
+      { city: "Hialeah", href: "/sell-hialeah", es: "/es/vender-hialeah" },
     ],
   },
   {
@@ -45,7 +45,7 @@ const SUBMARKETS: { headingEn: string; headingEs: string; cities: CityLink[] }[]
     headingEs: "Broward: zonas residenciales",
     cities: [
       { city: "Weston", href: "/sell-weston", es: "/es/vender-weston" },
-      { city: "Fort Lauderdale", href: "/sell-fort-lauderdale" },
+      { city: "Fort Lauderdale", href: "/sell-fort-lauderdale", es: "/es/vender-fort-lauderdale" },
       { city: "Plantation", href: "/sell-plantation" },
       { city: "Sunrise", href: "/sell-sunrise" },
       { city: "Cooper City", href: "/sell-cooper-city" },
@@ -55,7 +55,7 @@ const SUBMARKETS: { headingEn: string; headingEs: string; cities: CityLink[] }[]
     headingEn: "Broward Coastal & Suburban",
     headingEs: "Broward: costa y áreas suburbanas",
     cities: [
-      { city: "Pembroke Pines", href: "/sell-pembroke-pines" },
+      { city: "Pembroke Pines", href: "/sell-pembroke-pines", es: "/es/vender-pembroke-pines" },
       { city: "Coral Springs", href: "/sell-coral-springs" },
       { city: "Pompano Beach", href: "/sell-pompano-beach" },
       { city: "Hallandale Beach", href: "/sell-hallandale-beach" },
