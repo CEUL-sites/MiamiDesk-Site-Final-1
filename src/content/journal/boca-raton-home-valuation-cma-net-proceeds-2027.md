@@ -2,6 +2,7 @@
 title: "Boca Raton Home Valuation, CMA & Net Proceeds Guide (2027)"
 seoTitle: "Boca Raton Home Valuation & Net Proceeds (2027)"
 date: "2026-12-21"
+updated: "2026-12-23"
 slug: "boca-raton-home-valuation-cma-net-proceeds-2027"
 excerpt: "Boca Raton SFH hit $1.41M (3.4 mos, 26 days) vs. $569K condos in Q3 2026. Compare CMA pricing, Palm Beach title & doc stamps, and 2027 net proceeds."
 category: "Seller Strategy"
@@ -64,11 +65,11 @@ Four confirmed shifts from December 2026 through March 2027 shape buyer budgets 
 1. **Jan 1 $855,400 Limit vs. Jumbo Cash:** Effective January 1, 2027, FHFA lifts Palm Beach County's 1-unit conforming limit to **$855,400** (**$1,069,250** ceiling at 20% down)—see our [2027 loan limits guide](/journal/south-florida-2027-conforming-loan-limits-855400-guide). Boca Raton's **$569,000** condo median sits inside conforming underwriting, while **$1,410,000+** SFH estates rely on jumbo loans or cash (**45.9%** SFH and **59.7%** condo cash shares in October 2026 Palm Beach closings).
 2. **Citizens Rate Relief & Flood Mandate:** Florida OIR-approved 2026 Citizens filings averaged a **-11.7%** Palm Beach HO-3 cut (~$423 savings), while **January 1, 2027** requires separate flood coverage on remaining wind policies (even Zone X; HO-6 exempt)—see our [Citizens flood guide](/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers).
 3. **Feb 1 Portal Tax Law (§ 689.261):** Portals must stop showing sellers' Save Our Homes-capped taxes as buyer estimates—see our [2027 portal tax law guide](/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida).
-4. **Dec 31 Amendment 3 & Mar 1 Portability:** Residency by December 31 anchors 2027 **Amendment 3** tiers (**$150,000** in 2027 / **$250,000** in 2028; **5%** cap) alongside **March 1, 2027 Form DR-501** portability; review our [homestead portability guide](/journal/florida-homestead-portability-benefits-2026).
+4. **Dec 31 Amendment 3 & Mar 1 Portability:** Residency by December 31 anchors 2027 **Amendment 3** tiers (**$150,000** non-school in 2027 / **$250,000** in 2028; **5%** non-homestead cap); homestead (**Form DR-501**) and portability (**DR-501T**) are due **March 1, 2027**; review our [homestead portability guide](/journal/florida-homestead-portability-benefits-2026).
 
 ## Why Carlos Uzcategui
 
-Licensed since 2001 (Florida License **SL705771**), **Carlos Uzcategui** brings 25 years of South Florida representation as a Sales Associate with **United Realty Group**—operating an active **Boca Raton office (`5550 Glades Road, Suite 101`)** alongside Delray Beach, Boynton Beach, Palm Beach Gardens, Royal Palm Beach, and Wellington among **3,500+** agents across **19 Florida office locations**. Carlos is a CLHMS and Certified Seller Representative advising owners in English and Spanish.
+Licensed since 2001 (Florida License **SL705771**), **Carlos Uzcategui** brings 25 years of South Florida representation as a Sales Associate with **United Realty Group**—operating an active **Boca Raton office (`5550 Glades Road, Suite 101`)** alongside Delray Beach, Boynton Beach, Palm Beach Gardens, Royal Palm Beach, and Wellington among **3,500+** agents across **19 Florida office locations**. Carlos is a CLHMS and Seller Representative Specialist (SRS) advising owners in English and Spanish.
 
 Through the Miami and South Florida REALTORS® MLS, eligible Boca Raton listings enter the daily working ecosystem of **93,000 members**, **260+** U.S. MLSs via RPR, **437+** international bilateral agreements per the MIAMI REALTORS® Global Council, **11** direct MLS data exchanges, and **200+** global consumer portals in **19 languages**. Distribution does not guarantee sale price, inquiries, or timing; it places verified pricing and disclosures before active buyer agents.
 

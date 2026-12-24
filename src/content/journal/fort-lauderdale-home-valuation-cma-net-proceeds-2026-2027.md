@@ -2,6 +2,7 @@
 title: "Fort Lauderdale Home Valuation & Net Proceeds Guide (2026–2027)"
 seoTitle: "Fort Lauderdale Home Valuation & Net Proceeds (2026–2027)"
 date: "2026-12-04"
+updated: "2026-12-23"
 slug: "fort-lauderdale-home-valuation-cma-net-proceeds-2026-2027"
 excerpt: "Fort Lauderdale SFH hit $720,000 (6.0 mos) vs. $500,000 condos (10.5 mos) in Q3 2026. Compare CMA valuation, Broward doc stamps, and net proceeds."
 category: "Seller Strategy"
@@ -59,7 +60,7 @@ Unlike most Florida counties outside Miami-Dade, Broward custom assigns owner's 
 1. **Dec 31, 2026 Condo SIRS:** Associations with Milestone Inspections due by **December 31, 2026** must complete SIRS under Fla. Stat. § 553.899 and HB 913 ($25,000 threshold). With **21 of 2,397 (0.9%)** tri-county buildings FHA-approved and **10.5 months** of Fort Lauderdale condo supply, Fannie Mae Form 1076 packages protect buyer financing—see our [condo warrantability guide](/journal/south-florida-condo-warrantability-fannie-mae-full-review-2026).
 2. **Jan 1, 2027 $855,400 Loan Limit:** FHFA raises Broward's 1-unit conforming limit to **$855,400** (**$1,069,250** purchase ceiling at 20% down), positioning Fort Lauderdale's **$720,000** single-family median squarely inside conforming underwriting.
 3. **Citizens -12.6% Cut & Jan 1 Flood Mandate:** Florida OIR 2026 filings lowered Broward Citizens HO-3 renewals by **12.6%**, while **January 1, 2027** requires separate flood insurance on remaining Citizens personal wind policies (HO-6 condo exempt)—read our [Citizens 2027 flood guide](/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers).
-4. **Feb 1, 2027 Portal Tax Law & Amendment 3:** Starting **February 1, 2027**, Fla. Stat. § 689.261 prohibits online portals from displaying sellers' Save Our Homes-capped tax bills, while **December 31, 2026** closes the residency window for Amendment 3's **$150,000** (2027) and **$250,000** (2028) non-school homestead tiers—see our [2027 listing tax law guide](/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida).
+4. **Feb 1, 2027 Portal Tax Law & Amendment 3:** Starting **February 1, 2027**, Fla. Stat. § 689.261 bars online portals from using sellers' Save Our Homes-capped tax bills as the buyer's estimate and keeps them out of printed listing materials, while **December 31, 2026** closes the residency window for Amendment 3's **$150,000** (2027) and **$250,000** (2028) non-school homestead tiers—see our [2027 listing tax law guide](/journal/florida-2027-online-listing-property-tax-estimate-law-south-florida).
 
 ## Institutional Representation: Three-Part Execution
 
