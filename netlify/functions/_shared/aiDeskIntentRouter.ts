@@ -159,14 +159,19 @@ const detectPropertyType = (text: string) => {
 // "my next home" or "mi primera casa" is one they want to buy.
 const OWN_HOME_RE =
   /(?<![\p{L}\p{N}])(?:my|our|mi|nuestra|nuestro)\s+(?!(?:next|new|first|future|dream|pr[oó]xim[ao]|nuev[ao]|primera?|futur[ao])(?![\p{L}]))(?:[\p{L}\p{N}-]+\s+){0,2}?(?:home|house|condo|condominium|townhouse|townhome|apartment|penthouse|villa|property|casa|apartamento|condominio|propiedad|vivienda|inmueble|piso)(?![\p{L}\p{N}])/iu;
-const OWN_SALE_WORDS = ["sell", "selling", "list", "listing", "worth", "valued", "valuation", "appraisal", "appraised", "get for", "vender", "vendo", "venderla", "venderlo", "vale", "valorar", "valoración", "valoracion", "avalúo", "avaluo", "tasar", "tasación", "tasacion"];
+const OWN_SALE_WORDS = ["sell", "selling", "worth", "valued", "valuation", "appraisal", "appraised", "vender", "vendo", "venderla", "venderlo", "vale", "valorar", "valoración", "valoracion", "avalúo", "avaluo", "tasar", "tasación", "tasacion"];
 // These also fit someone buying near the home they have now, so a word about buying overrules them.
-const PRICE_WORDS = ["price", "value", "ask for", "go for", "precio", "valor", "pedir"];
+const PRICE_WORDS = ["list", "listing", "price", "value", "ask for", "go for", "precio", "valor", "pedir"];
 const BUY_WORDS = ["buy", "buying", "purchase", "looking for", "searching for", "for sale", "comprar", "busco", "buscando", "en venta"];
+
+// "list my house", "get for our condo": the owned home itself is what is listed or priced,
+// unlike "list homes near my apartment" or "what can I get for 900k near my apartment".
+const OWN_HOME_ACTION_RE = new RegExp(`(?<![\\p{L}\\p{N}])(?:list|listing|get for)\\s+(?:it(?![\\p{L}\\p{N}])|${OWN_HOME_RE.source})`, "iu");
 
 /** The visitor owns the home and asks about selling it or what it is worth. */
 const asksAboutOwnSale = (text: string) =>
-  OWN_HOME_RE.test(text) && (hasWord(text, OWN_SALE_WORDS) || (hasWord(text, PRICE_WORDS) && !hasWord(text, BUY_WORDS)));
+  OWN_HOME_RE.test(text) &&
+  (hasWord(text, OWN_SALE_WORDS) || OWN_HOME_ACTION_RE.test(text) || (hasWord(text, PRICE_WORDS) && !hasWord(text, BUY_WORDS)));
 
 /**
  * An owner who is moving, lives abroad or rents the home out is still a seller for the

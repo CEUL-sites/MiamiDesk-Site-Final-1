@@ -102,6 +102,8 @@ for (const question of [
   "What is my home in Weston worth?",
   "How much could I get for my house in Doral?",
   "Our Coral Gables home: what would it go for?",
+  "I'm moving to Texas and want to list my house in Weston for sale",
+  "I have to relocate. Should I list our Doral condo now?",
   "I'm moving to Texas and need to sell my house in Weston",
   "I live in Venezuela. What is my Doral condo worth?",
   "I want to sell my rental property in Miami",
@@ -117,6 +119,8 @@ assert.equal(mlsNeed("What is my home worth?", "/sell-weston"), "seller_context"
 for (const question of [
   "I'm moving to Weston and looking for a home",
   "Homes for sale near my apartment in Brickell",
+  "Can you list homes for sale near my apartment in Brickell?",
+  "I'm looking for a condo. What can I get for 900k near my apartment in Brickell?",
   "I want to buy near my apartment in Brickell, price under $900k",
   "I'm relocating to Weston. What price should I expect for my next home?",
   "Quiero comprar una casa en Doral",
