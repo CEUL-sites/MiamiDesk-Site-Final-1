@@ -1,10 +1,10 @@
 ---
 title: "Florida Amendment 3 Passed: What Real Estate Investors & Landlords Must Know for 2027"
-seoTitle: "Florida Amendment 3: The 5% Cap & Investor Tax Impact"
+seoTitle: "Florida Amendment 3 for Investors: The 5% Cap in 2027"
 date: "2026-11-10"
-updated: "2026-11-10"
+updated: "2026-12-25"
 slug: "florida-amendment-3-property-tax-investors-landlords-2027"
-excerpt: "Florida Amendment 3 lowers the non-homestead assessment cap to 5% in 2027. Understand reassessment, homestead changes and South Florida investor tax risks."
+excerpt: "From 2027, Amendment 3 caps yearly assessment growth on Florida rentals and second homes at 5% for non-school taxes. A buyer's tax bill still resets."
 category: "Market Analysis"
 image: "/images/journal/og/florida-amendment-3-property-tax-investors-landlords-2027.jpg"
 created_by: "codex"
@@ -13,11 +13,13 @@ market: "South Florida"
 funnel_stage: "consideration"
 ---
 
-Florida voters approved Amendment 3 on November 3, 2026. Effective January 1, 2027, the measure lowers the annual assessment-growth limit for qualifying non-homestead property from 10% to 5%. It also expands the homestead exemption for eligible permanent residents. The changes do not affect 2026 property tax bills. [Leon County Property Appraiser](https://www.leonpa.gov/Amendment3)
+Florida Amendment 3 for investors, in one line: from January 1, 2027, the yearly increase in assessed value on qualifying non-homestead property in Florida, including South Florida rentals and second homes, is limited to 5% instead of 10%, for non-school taxes only. Voters approved the amendment on November 3, 2026, under the ballot title "Save Our Homes From Excessive Property Taxes." It also expands the homestead exemption for eligible permanent residents. The changes do not affect 2026 property tax bills. [Enrolled CS/HJR 1F, Article VII, Section 4 and Article XII](https://www.flsenate.gov/Session/Bill/2026F/1F/BillText/er/PDF) and [Leon County Property Appraiser](https://www.leonpa.gov/Amendment3)
 
 For South Florida rental owners, multifamily investors and second-home buyers, the key distinction is straightforward: **a 5% assessment cap is not a 5% cap on the total tax bill.**
 
 The investment question is how the lower limit interacts with an acquisition, existing assessment benefits, improvements and local tax rates.
+
+If you own a rental or second home and are weighing whether to hold under the new cap or sell, a [written valuation with comparable sales and an estimated net sheet](/home-value) puts the sale side of that comparison in numbers before you decide.
 
 ## What the 5% non-homestead assessment cap actually changes
 
@@ -65,6 +67,20 @@ Owners who were not permanent Florida residents by December 31, 2026, face a dif
 
 Purchasing by December 31 does not, by itself, establish permanent residency or homestead eligibility. Owners planning a move should confirm their circumstances with the property appraiser and counsel. An investment or second-home purchase does not automatically qualify for homestead benefits.
 
+## What Buyers Will Check
+
+A buyer for a rental or second home will not inherit the seller's capped assessment, so buyers and their lenders underwrite the post-sale bill. Expect these questions:
+
+| What the buyer checks | Why it matters to the seller |
+|---|---|
+| Estimated taxes at the purchase price | From February 1, 2027, listing platforms must show estimated ad valorem taxes based on the listing price, and the current owner's taxes may appear only as historical information. [s. 689.261(3)(b), Florida Statutes](https://www.flsenate.gov/Laws/Statutes/2026/689.261) |
+| Printed listing materials | From the same date, printed listing materials may not include the current owner's ad valorem taxes. [s. 689.261(3)(c)](https://www.flsenate.gov/Laws/Statutes/2026/689.261) |
+| Recent permits and renovations | Unpermitted or recent work can change both the inspection and the reassessment picture described above. |
+| Non-ad valorem assessments | Special assessments are not covered by the 5% limit and appear separately on the bill. |
+| Rent roll and leases | An investor buyer prices the property on income after the reset tax bill, not on the seller's current bill. |
+
+Pricing that anticipates the buyer's tax math avoids a renegotiation after the inspection period.
+
 ## Local rates and assessments still matter
 
 The revised millage voting rules come from **separate legislation, Chapter 2026-240**, rather than Amendment 3 itself. That law took effect June 24, 2026. It generally uses a rolled-back-rate framework, with a two-thirds vote for certain increases up to 110% of the applicable baseline. Higher rates can require unanimity, a three-fourths vote for governing bodies with nine or more members, or a referendum. Additional exceptions apply. [Chapter 2026-240, Sections 2 and 9](https://laws.flrules.org/2026/240)
@@ -78,13 +94,17 @@ Do not assume either automatic rate increases or permanently frozen rates. Under
 3. **Review ownership and renovation plans.** Have counsel and the property appraiser examine potential reassessment triggers before restructuring or committing to major work.
 4. **Compare holding and selling on net proceeds.** Include operating costs, capital needs, transaction expenses and your tax adviser's analysis. The assessment cap alone is not a reason to sell, refinance or undertake a 1031 exchange.
 
-## Request a private property strategy review
+## What This Means If You Are Selling
+
+The lower cap rewards a long hold, but a sale resets the assessment for the next owner either way. The decision to hold or sell still comes down to net proceeds, operating costs and your tax adviser's view, and the [home value review](/home-value) gives you the sale-side figure.
+
+## First Step
 
 A sound listing strategy starts with understanding the asset: its operating profile, likely buyer questions, competing inventory and the owner's timing.
 
 Carlos Uzcategui has been licensed in Florida since 2001 and is affiliated with United Realty Group. We help South Florida owners evaluate positioning and plan buyer-agent outreach, with bilingual coordination for clients and referral partners in Spain and Latin America.
 
-**[Request a Private Property Strategy Call on WhatsApp](https://wa.me/19548656622?text=I%20would%20like%20a%20private%20property%20strategy%20review.)**, email [contact@carlosre.com](mailto:contact@carlosre.com), or request a [confidential valuation](/home-value) and [Private Seller Strategy Review](/sell) to evaluate your exit timing. Share the property address, current use and anticipated timing. We will clarify your objectives, identify the information needed and outline the next step for a property-specific review, coordinating with your tax and legal advisers where appropriate.
+**[Request a Private Property Strategy Call on WhatsApp](https://wa.me/19548656622?text=I%20would%20like%20a%20private%20property%20strategy%20review.)**, email [contact@carlosre.com](mailto:contact@carlosre.com), or request a [confidential valuation](/home-value): you receive a written valuation with comparable sales and an estimated net sheet, and the property address is enough to start. A [Private Seller Strategy Review](/sell) covers exit timing. Share the current use and anticipated timing if you have them. We will clarify your objectives, identify the information needed and outline the next step for a property-specific review, coordinating with your tax and legal advisers where appropriate.
 
 **Carlos Uzcategui**  
 Certified Luxury Home Marketing Specialist · Seller Representative Specialist (SRS)  
@@ -92,6 +112,6 @@ United Realty Group — Weston Office
 15951 SW 41st Street, Suite 700, Weston, FL 33331  
 [HomesProfessional.com](https://homesprofessional.com) · [contact@carlosre.com](mailto:contact@carlosre.com) · WhatsApp / Direct: +1 954-865-6622
 
-*Reviewed November 10, 2026. Some administrative details remain subject to implementing legislation and state guidance. This article provides general information, not legal, tax or investment advice. Confirm parcel-specific treatment with the county property appraiser and qualified advisers.*
+*First published November 10, 2026; updated December 25, 2026 against the enrolled resolution and s. 689.261. Some administrative details remain subject to implementing legislation and state guidance. This article provides general information, not legal, tax or investment advice. Confirm parcel-specific treatment with the county property appraiser and qualified advisers.*
 
 Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

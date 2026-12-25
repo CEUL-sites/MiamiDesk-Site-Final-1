@@ -1348,6 +1348,10 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
       q: 'How can renovations affect non-homestead property tax assessments in South Florida?',
       a: 'Depending on property category and local rules, qualifying additions and improvements can enter the tax roll at just value on the next assessment cycle, making parcel-specific confirmation with the county property appraiser important.',
     },
+    {
+      q: 'Is the Florida Amendment 3 5% cap a cap on my property tax bill?',
+      a: 'No. From January 1, 2027 it limits the yearly increase in assessed value on qualifying non-homestead property for non-school levies. School taxes, millage rates and non-ad valorem assessments still change the bill, and a sale resets the assessment for the buyer.',
+    },
   ],
   'highest-price-buyer-agent-network-south-florida-2026': [
     {
