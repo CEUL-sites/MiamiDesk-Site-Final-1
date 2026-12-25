@@ -101,12 +101,23 @@ Realtor.com data is not used: its terms do not permit republishing. The Miami ML
 
 **Per-property analysis (Carlos 2026-12-18):** each featured property gets a short buyer's analysis built from `/.netlify/functions/listing-brief?key=<ListingKey>`:
 
-- the annual property tax and tax year, where the feed has them
+- the estimated property tax for a buyer, calculated from the list price (see "Property tax" below), never the current owner's bill
 - the association fee and how often it is charged, where present
 - the year built
 - 3 to 6 recent closed sales in the same ZIP code and property type, from the last 180 days, set out as a table of price, price per sq ft and close date
 
 The post then explains why the property stands out against those sales.
+
+**Property tax (Carlos 2026-12-25):** never publish the current owner's tax bill or an earlier year's bill, and never use either one to work out the estimate. `listing-brief` still returns `TaxAnnualAmount` and `TaxYear`: leave them out of the post, its FAQs, images, video and social copy. From February 1, 2027, [section 689.261(3), Florida Statutes](https://www.flsenate.gov/Laws/Statutes/2026/689.261) requires estimated taxes on homes shown on a listing platform. We apply this rule to every property post, and it is stricter than the law, which allows the owner's taxes as labelled history in some cases.
+
+Each property post shows all four of these:
+
+1. **The estimate:** list price x the county's current countywide average rate / 1,000. Take the rate from the [Florida Department of Revenue page](https://floridarevenue.com/property/Pages/TaxEstimator.aspx) on the day of the post, because it changes every year. Example: $950,000 x 19.5839 (Broward, 2026) / 1,000 = $18,604.71 a year.
+2. **The label:** "Estimated property tax for a buyer", with a note that it is our calculation and not from the MLS.
+3. **The link** to that county property appraiser's tax estimator, or to its homepage if it has none.
+4. **The disclaimer:** "Tax rates vary within a county. The estimate does not include non-ad valorem assessments, exemptions, discounts or other tax benefits, such as the transfer of a homestead assessment difference."
+
+If the rate cannot be confirmed that day, hold the post. If the list price changes, recalculate the estimate. Model to follow: `src/content/journal/available-now-plantation-westport-lakefront-home-2026.md`.
 
 Insurance is shown only as a labelled estimate with its source, for example a published Citizens rate, or else left out. It is never stated as fact.
 
