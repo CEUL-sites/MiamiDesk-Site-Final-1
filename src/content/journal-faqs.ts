@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'available-now-plantation-westport-lakefront-home-2026': [
+    {
+      q: 'How do I know if a Plantation, FL home is priced right?',
+      a: 'Compare its price per square foot with recent closed sales of similar homes in the same ZIP code, then adjust for size, waterfront, pool and condition. For 551 NW 108th Avenue in Westport, the twelve most recent single-family sales in 33324 closed at a median of $340 per square foot (Southeast Florida MLS via IDX, pulled December 22, 2026), against $274 for this listing. The closest match, 10912 NW 2nd Street in the same community, closed on December 2, 2026 at $342 per square foot.',
+    },
+    {
+      q: 'Why do larger homes in Plantation sell for less per square foot?',
+      a: 'Land, kitchens, bathrooms and garages cost roughly the same whatever the living area, so each extra square foot adds less to the price. In the twelve 33324 sales used in this post, the four homes above 2,600 square feet closed at a median of $324 per square foot, below the $340 median for all twelve.',
+    },
+    {
+      q: 'What should a buyer check before making an offer on a Plantation lakefront home?',
+      a: 'An inspection with four-point and wind-mitigation reports, the FEMA flood zone and the seller\'s flood disclosure under section 689.302 of the Florida Statutes, an insurance quote during the inspection period, the tax reassessment after the sale, the association documents and what the lot rights include along the lake.',
+    },
+    {
+      q: 'Does a price reduction mean a seller will negotiate?',
+      a: 'Often, but not always. A long time on the market with a reduction usually means the first price was ahead of what buyers would pay. Carlos Uzcategui builds the offer on recent comparable sales and sets inspection, appraisal and financing deadlines that protect the buyer\'s deposit. No outcome is guaranteed.',
+    },
+  ],
   'boca-raton-home-valuation-cma-net-proceeds-2027': [
     {
       q: 'What Are Boca Raton Home and Condo Prices Entering 2027?',
