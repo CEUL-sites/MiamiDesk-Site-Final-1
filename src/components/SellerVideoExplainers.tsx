@@ -13,20 +13,6 @@ const explainers = [
     poster: "/images/seller-video-showings.webp",
     steps: ["Check recent sales", "Compare active listings", "Read buyer feedback"],
   },
-  {
-    id: "-9kc8ebz2hI",
-    anchor: "post-occupancy-video",
-    title: "Sell first. Move once?",
-    time: "1:07",
-    topic: "Post-closing occupancy",
-    line: "See how your agent can negotiate time to stay after closing.",
-    poster: "/images/seller-video-move-once.webp",
-    steps: [
-      "Before signing, ask your agent to negotiate a move-out date and written terms. The buyer must agree, and any lender requirements must be met.",
-      "Your agent guides the sale to closing. The agreed stay begins at closing, and available net proceeds may help fund your next home.",
-      "Your agent helps coordinate the final walkthrough and key handoff as agreed.",
-    ],
-  },
 ] as const;
 
 export function SellerVideoExplainers() {
@@ -35,7 +21,7 @@ export function SellerVideoExplainers() {
   return (
     <section className="seller-films" aria-labelledby="seller-quick-explainers">
       <div className="seller-films-shell">
-        <h2 id="seller-quick-explainers">Two questions sellers ask first</h2>
+        <h2 id="seller-quick-explainers">Before you cut your price</h2>
         <a className="seller-films-cta" href="#contact" onClick={() => trackFunnelEvent("seller_strategy_cta", { source: "seller_video_section" })}>
           Talk through my sale <ArrowRight size={17} aria-hidden="true" />
         </a>
@@ -44,7 +30,7 @@ export function SellerVideoExplainers() {
             const expanded = active === video.id;
             const playerId = "seller-video-" + video.id;
             return (
-              <article key={video.id} id={"anchor" in video ? video.anchor : undefined} aria-label={video.title} className="seller-film scroll-mt-24">
+              <article key={video.id} aria-label={video.title} className="seller-film">
                 <button
                   type="button"
                   className={expanded ? "seller-film-close" : "seller-film-cover"}
@@ -93,12 +79,6 @@ export function SellerVideoExplainers() {
                   <summary>Read the key points<span className="sr-only">: {video.title}</span></summary>
                   <ul>{video.steps.map((step) => <li key={step}>{step}</li>)}</ul>
                 </details>
-                {"anchor" in video && (
-                  <a className="seller-films-cta px-3.5" href="#contact"
-                    onClick={() => trackFunnelEvent("seller_strategy_cta", { source: "post_occupancy_video" })}>
-                    Plan my sale and move <ArrowRight size={17} aria-hidden="true" />
-                  </a>
-                )}
               </article>
             );
           })}

@@ -3,10 +3,10 @@ import type { HomeLang } from "./homeHeroCopy";
 
 /**
  * The one-minute vertical films Carlos made on December 23, 2026: two for the homepage
- * and two for the seller pages.
+ * and three for the seller pages.
  * Each has its words on screen, so the short teaser reads without sound.
  */
-export type HomeFilmId = "thanks" | "door" | "stay" | "downsize";
+export type HomeFilmId = "thanks" | "door" | "stay" | "downsize" | "homestead";
 
 export interface HomeFilm {
   /** Full film with sound, opened on request. */
@@ -47,6 +47,16 @@ export const HOME_FILMS: Record<HomeFilmId, HomeFilm> = {
     copy: {
       en: { title: "Close the sale. Stay for an agreed time.", line: "Post-occupancy, explained", sources: "Post-occupancy is negotiated, never guaranteed. Not legal advice. Sources: Fannie Mae Selling Guide B2-1.1-01 (60 days); United Realty Group; Florida DBPR." },
       es: { title: "Cierre la venta. Quédese un tiempo acordado.", line: "La ocupación posterior al cierre, explicada", sources: "La ocupación posterior se negocia y nunca está garantizada. No es asesoramiento legal. Fuentes: Fannie Mae Selling Guide B2-1.1-01 (60 días); United Realty Group; Florida DBPR." },
+    },
+  },
+  homestead: {
+    src: "/videos/homestead-dates.mp4",
+    captions: { en: "/videos/homestead-dates-en.vtt", es: "/videos/homestead-dates-es.vtt" },
+    teaser: "/videos/homestead-dates-teaser.mp4",
+    poster: "/images/homestead-dates-poster.webp",
+    copy: {
+      en: { title: "Your homestead dates before you sell", line: "The new homestead rules, explained", sources: "Exemption amounts are maximums on assessed value and apply outside school taxes, where the exemption remains up to $25,000. Newer residents reach the larger amount in the fifth year of exemption. The yearly cap is 3% or inflation, whichever is lower. Portability has a time limit and must be approved. Detailed rules are still being written. Not tax or legal advice; confirm your exemption with your county property appraiser. Sources: Florida Amendment 3 (2026); Miami-Dade County Property Appraiser; Florida Department of Revenue (forms DR-501 and DR-501T); United Realty Group; Florida DBPR." },
+      es: { title: "Sus fechas de homestead antes de vender", line: "Las nuevas reglas del homestead, explicadas", sources: "Las cantidades indicadas son exenciones máximas sobre el valor fiscal (assessed value) y corresponden a los impuestos no escolares; para los impuestos escolares, la exención sigue siendo de hasta $25,000. Los nuevos residentes llegan a la cantidad mayor en el quinto año de exención. El límite anual es el 3% o la inflación, lo que sea menor. La portabilidad tiene un plazo y debe aprobarse. Las reglas detalladas aún se están redactando. No es asesoramiento fiscal ni legal; confirme su exención con el tasador de la propiedad de su condado. Fuentes: Enmienda 3 de Florida (2026); Miami-Dade County Property Appraiser; Florida Department of Revenue (formularios DR-501 y DR-501T); United Realty Group; Florida DBPR." },
     },
   },
   downsize: {

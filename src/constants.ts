@@ -34,9 +34,11 @@ export const CONTACT = {
   whatsappSell: "https://wa.me/19548656622?text=SELL",
   whatsappBuy: "https://wa.me/19548656622?text=BUY",
   whatsappSellEs: "https://wa.me/19548656622?text=VENDER",
-  // Words used in the two seller films.
+  // Words used in the seller films.
   whatsappStay: "https://wa.me/19548656622?text=STAY",
   whatsappDownsize: "https://wa.me/19548656622?text=DOWNSIZE",
+  whatsappHomestead: "https://wa.me/19548656622?text=HOMESTEAD",
+  whatsappHomesteadEs: "https://wa.me/19548656622?text=HOMESTEAD%3A%20quiero%20revisar%20mis%20fechas%20antes%20de%20vender",
   whatsappStayEs: "https://wa.me/19548656622?text=STAY%3A%20quiero%20vender%20y%20quedarme%20un%20tiempo%20despu%C3%A9s%20del%20cierre",
   whatsappDownsizeEs: "https://wa.me/19548656622?text=DOWNSIZE%3A%20quiero%20mudarme%20a%20una%20casa%20m%C3%A1s%20peque%C3%B1a",
   whatsappBuyEs: "https://wa.me/19548656622?text=COMPRAR",
