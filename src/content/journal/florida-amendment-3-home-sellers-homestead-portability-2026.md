@@ -2,7 +2,7 @@
 title: "Florida Amendment 3 for Home Sellers: What Moves With You When You Sell and Buy Again"
 seoTitle: "Florida Amendment 3 for Home Sellers: What Moves With You"
 date: "2026-11-14"
-updated: "2026-12-23"
+updated: "2026-12-26"
 slug: "florida-amendment-3-home-sellers-homestead-portability-2026"
 excerpt: "Florida Amendment 3 for home sellers: what the larger homestead exemption means if you sell and buy again, and what stays the same for Save Our Homes."
 category: "Seller Strategy"
@@ -17,6 +17,18 @@ Florida Amendment 3 raises the homestead exemption, and for home sellers the que
 
 The headline is a larger exemption. *The seller's question is what travels with the owner and what stays with the house.*
 
+## Three dates to know before your next Florida move
+
+**December 26, 2026 update.** The approaching year-end residency cutoff is worth checking, but it is not a deadline to buy a home.
+
+- **December 31, 2026 — Florida residency.** Permanent Florida residents by this date may qualify for the larger exemption when they later establish an eligible homestead, even if they do not own a home yet.
+- **January 1, 2027 — qualifying ownership and primary residence.** To qualify for homestead on a particular property in 2027, you generally need to meet both requirements by this date.
+- **March 1, 2027 — timely filing.** New applicants generally need to file their homestead application and, where applicable, the Save Our Homes portability application by this date. Eligible existing homesteads generally do not need a separate Amendment 3 application.
+
+For qualifying owners, the non-school exemption rises to up to $150,000 of assessed value in 2027 and $250,000 in 2028. The school-tax exemption remains up to $25,000. These are reductions in taxable value, not guaranteed tax savings. If you plan to sell and buy again, confirm your eligibility and portability with your county property appraiser before deciding on your move.
+
+Official guidance: [Florida Department of Revenue's November 2026 bulletin](https://www.floridarevenue.com/property/Documents/PTO_BUL_26-21.pdf), [Miami-Dade Property Appraiser](https://www.miamidadepa.gov/pa/amendment-3.page) and [Broward County Property Appraiser](https://web.bcpa.net/bcpaclient/HomesteadExemption).
+
 ## What Florida Amendment 3 Means for Home Sellers in 2026
 
 Amendment 3 is the ballot number for [CS/HJR 1F](https://www.flsenate.gov/Session/Bill/2026F/1F/BillText/er/PDF), a joint resolution that amends the property tax article of the Florida Constitution. The [Volusia County Property Appraiser](https://vcpa.vcgov.org/info/amendment3) and the [Leon County Property Appraiser](https://www.leonpa.gov/Amendment3) both state that voters approved it on November 3, 2026 and that it takes effect on January 1, 2027. Leon County's office adds that it does not affect 2026 property tax bills. The changes first appear on the August 2027 notices of proposed property taxes and on the bills mailed in November 2027.
@@ -25,7 +37,7 @@ For an owner who lives in the home, the enrolled text does three things:
 
 - **It raises the homestead exemption on non-school levies.** For all levies other than school district levies, the exemption is up to $150,000 of assessed value beginning January 1, 2027, and up to $250,000 beginning January 1, 2028. Both county offices describe an annual inflation adjustment from 2029.
 - **It leaves the school-levy exemption where it was.** For school district levies, the exemption remains up to $25,000 of assessed value.
-- **It creates a separate, smaller tier for newcomers.** A person who had not maintained a permanent residence in Florida as of December 31, 2026 is exempt up to $50,000 for non-school levies, and moves to the larger amount beginning with the fifth year of exemption.
+- **It creates a separate, smaller tier for newcomers.** A person who had not maintained a permanent residence in Florida as of December 31, 2026 is exempt up to $50,000 for non-school levies in 2027, and moves to the larger amount beginning with the fifth year of exemption.
 
 For property that is not a homestead, the same resolution lowers the limit on annual assessment increases from 10% to 5% beginning January 1, 2027, for non-school levies. We covered that side in our guide for [investors and landlords](/journal/florida-amendment-3-property-tax-investors-landlords-2027).
 
@@ -89,7 +101,7 @@ The appraiser pages reviewed for this article do not explain how the larger exem
 The seller's tax bill is not the buyer's tax bill. After Amendment 3, three different buyers can stand in front of the same house with three different answers.
 
 1. **The Florida resident.** A buyer who was a permanent Florida resident as of December 31, 2026 and applies for homestead is in the larger exemption tier. The property itself is still assessed at just value after the change of ownership, unless the buyer brings portability from a prior homestead.
-2. **The newcomer.** A buyer who establishes Florida residency later starts in the $50,000 tier for non-school levies and reaches the larger amount in the fifth year of exemption.
+2. **The newcomer.** A buyer who establishes Florida residency later starts in the smaller tier (up to $50,000 for non-school levies in 2027) and reaches the larger amount in the fifth year of exemption.
 3. **The second-home or investment buyer.** No homestead exemption applies. For residential property of nine units or fewer, annual assessment increases for non-school levies are limited to 5% beginning January 1, 2027. School levies are outside that limit.
 
 A listing that quotes last year's tax bill without context invites a surprise during the buyer's underwriting. County offices are publishing tools that close the gap. The [Miami-Dade County Property Appraiser](https://www.miamidadepa.gov/pa/home.page) site points owners to 2027 and 2028 Amendment 3 estimates, and the [Palm Beach County Property Appraiser](https://pbcpao.gov/calc-amend3-tax.htm) has posted an Amendment 3 homestead calculator.
