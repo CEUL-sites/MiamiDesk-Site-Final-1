@@ -2,7 +2,8 @@
 // ethnicity or religion of its buyers or residents. Rules: scripts/fair-housing.mjs.
 //
 // Scope: per-city seller pages (EN + ES), the Spanish buyer page, the markets
-// page, the county explorer, the Spain market pages (/vender-<market>), and every published journal post except the
+// page, the county explorer, the Spain market pages (/vender-<market>),
+// the Spain MLS and ranch pages, the partner network section, and every published journal post except the
 // Global Desk service posts listed in SERVICE_POSTS, which describe the
 // Spain/LATAM cooperation service rather than any South Florida area.
 import assert from 'node:assert/strict';
@@ -27,6 +28,7 @@ files.push(path.join(root, 'src/components/CountyExplorer.tsx'));
 files.push(path.join(root, 'src/data/urgCityPages.ts'));
 const spainMarkets = path.join(root, 'src/data/spainMarkets.ts');
 files.push(spainMarkets);
+for (const f of ['src/pages/SpainMlsListingPage.tsx', 'src/pages/RanchDeskPage.tsx', 'src/components/GlobalPartnerNetwork.tsx']) files.push(path.join(root, f));
 const journal = path.join(root, 'src/content/journal');
 for (const e of fs.readdirSync(journal, { withFileTypes: true })) {
   if (e.isFile() && e.name.endsWith('.md') && !e.name.startsWith('_') && !SERVICE_POSTS.has(e.name)) files.push(path.join(journal, e.name));

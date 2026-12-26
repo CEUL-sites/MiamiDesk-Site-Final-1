@@ -18,7 +18,7 @@ const COPY = {
     h1a: "Your Spanish listings,",
     h1b: "inside the Miami MLS ecosystem.",
     heroSub:
-      "Spanish prime is overwhelmingly an international buyer market — Americans are its fastest-growing, highest-spending cohort and Latin American capital leads in Madrid. Miami Global Listing Desk helps selected inventory become easier for South Florida buyer agents to understand, share, and evaluate through a professional brokerage framework.",
+      "Miami Global Listing Desk prepares selected listings from Spain in English and Spanish, so South Florida buyer agents can understand, share and evaluate them. Your agency keeps the client and the mandate, and cooperation is agreed in writing.",
     ctaPrimary: "Request a Partnership Conversation",
     ctaWhatsApp: "WhatsApp — Global Desk",
     ctaBrief: "Download the Activation Methodology Brief",
@@ -31,12 +31,12 @@ const COPY = {
     winBody:
       "\"Your property can be prepared for South Florida buyer-agent activation through Miami Global Listing Desk\" is a concrete distribution argument. Use it to explain a professional cooperation path before you ever need to find the buyer.",
     whyEyebrow: "Why Miami",
-    whyH2: "The world's largest local REALTOR® association — built on Latin American demand.",
+    whyH2: "The world's largest local REALTOR® association.",
     stats: [
       { v: "93,000", l: "Members — Miami & South Florida REALTORS®" },
       { v: "437+", l: "International agreements — MIAMI REALTORS® Global Council" },
       { v: "200+", l: "Global portals · 19 languages — eligible syndication" },
-      { v: "LATAM", l: "The buyer pool Miami agents already represent" },
+      { v: "75+", l: "Countries — MIAMI REALTORS® partner associations" },
     ],
     howEyebrow: "How It Works",
     howH2: "Four steps. Your client stays yours.",
@@ -49,7 +49,7 @@ const COPY = {
     whoEyebrow: "Who This Is For",
     whoH2: "Built for professional inventory.",
     who: [
-      { icon: Building2, t: "Luxury Agencies", d: "Prime residential portfolios seeking U.S. and LATAM buyer exposure." },
+      { icon: Building2, t: "Luxury Agencies", d: "Prime residential portfolios prepared for South Florida buyer agents." },
       { icon: Landmark, t: "Developers", d: "New-construction inventory positioned for international distribution." },
       { icon: Handshake, t: "Family Offices & Private Owners", d: "Significant assets handled confidentially, broker-to-broker." },
     ],
@@ -69,7 +69,7 @@ const COPY = {
     h1a: "Sus propiedades en España,",
     h1b: "dentro del ecosistema MLS de Miami.",
     heroSub:
-      "El prime español es mayoritariamente un mercado de compradores internacionales — los americanos son la cohorte de mayor crecimiento y gasto, y el capital latinoamericano lidera en Madrid. Miami Global Listing Desk ayuda a que inventario seleccionado sea más fácil de entender, compartir y evaluar para agentes compradores del sur de Florida dentro de un marco profesional de corretaje.",
+      "Miami Global Listing Desk prepara propiedades seleccionadas de España en español e inglés para que los agentes del sur de Florida que representan a compradores puedan entenderlas, compartirlas y evaluarlas. Su agencia conserva a su cliente y el encargo, y la cooperación se acuerda por escrito.",
     ctaPrimary: "Solicitar una Conversación de Alianza",
     ctaWhatsApp: "WhatsApp — Global Desk",
     ctaBrief: "Descargar el informe metodológico de activación",
@@ -82,12 +82,12 @@ const COPY = {
     winBody:
       "\"Su propiedad puede prepararse para activación con agentes compradores del sur de Florida a través de Miami Global Listing Desk\" es un argumento concreto de distribución. Úselo para explicar una vía profesional de cooperación antes de necesitar al comprador.",
     whyEyebrow: "Por Qué Miami",
-    whyH2: "La asociación local de REALTORS® más grande del mundo — construida sobre demanda latinoamericana.",
+    whyH2: "La asociación local de REALTORS® más grande del mundo.",
     stats: [
       { v: "93.000", l: "Miembros — Miami & South Florida REALTORS®" },
       { v: "437+", l: "Acuerdos internacionales — MIAMI REALTORS® Global Council" },
       { v: "200+", l: "Portales globales · 19 idiomas — sindicación elegible" },
-      { v: "LATAM", l: "El grupo comprador que los agentes de Miami ya representan" },
+      { v: "75+", l: "Países — asociaciones colaboradoras de MIAMI REALTORS®" },
     ],
     howEyebrow: "Cómo Funciona",
     howH2: "Cuatro pasos. Su cliente sigue siendo suyo.",
@@ -100,7 +100,7 @@ const COPY = {
     whoEyebrow: "Para Quién Es",
     whoH2: "Diseñado para inventario profesional.",
     who: [
-      { icon: Building2, t: "Agencias de Lujo", d: "Carteras residenciales prime que buscan exposición a compradores de EE. UU. y LATAM." },
+      { icon: Building2, t: "Agencias de Lujo", d: "Carteras residenciales prime preparadas para agentes del sur de Florida que representan a compradores." },
       { icon: Landmark, t: "Promotores", d: "Obra nueva posicionada para distribución internacional." },
       { icon: Handshake, t: "Family Offices y Propietarios Privados", d: "Activos significativos gestionados confidencialmente, broker a broker." },
     ],
@@ -182,7 +182,7 @@ export default function SpainMlsListingPage() {
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="South Florida Distribution for Spanish Luxury Property" />
-        <meta name="twitter:description" content="Agency & developer partnerships — LATAM and U.S. buyer-agent reach through United Realty Group, the licensed Florida broker." />
+        <meta name="twitter:description" content="Agency & developer partnerships — South Florida buyer-agent cooperation through United Realty Group, the licensed Florida broker." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
       </Helmet>
       <JsonLd id="spain-mls-listing-breadcrumb" data={{
@@ -306,8 +306,8 @@ export default function SpainMlsListingPage() {
             </div>
             <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
               {lang === "es"
-                ? "Fuentes: anuncio de fusión de Miami and South Florida REALTORS® (abril de 2026) para la cifra de 93.000 miembros; MIAMI REALTORS® Global Council para los 437+ acuerdos · Sindicación elegible sujeta a las normas del MLS y a la participación de cada plataforma"
-                : "Sources: Miami and South Florida REALTORS® merger announcement (April 2026) for the 93,000 members figure; MIAMI REALTORS® Global Council for 437+ agreements · Eligible syndication subject to MLS rules and platform participation"}
+                ? "Fuentes: anuncio de fusión de Miami and South Florida REALTORS® (abril de 2026) para la cifra de 93.000 miembros; MIAMI REALTORS® Global Council para los 437+ acuerdos; MIAMI International Referral Network para los 75+ países · Sindicación elegible sujeta a las normas del MLS y a la participación de cada plataforma"
+                : "Sources: Miami and South Florida REALTORS® merger announcement (April 2026) for the 93,000 members figure; MIAMI REALTORS® Global Council for 437+ agreements; MIAMI International Referral Network for 75+ countries · Eligible syndication subject to MLS rules and platform participation"}
             </p>
           </div>
         </section>

@@ -17,7 +17,8 @@ const postLastmod = new Map(posts.map(post => [`/journal/${post.slug}`, post.upd
 // use a shallow clone, and today's date on every build would mean nothing.
 const PAGE_LASTMOD = new Map(
   ['/', '/es', '/sell', '/es/vender', '/home-value', '/buy', '/es/comprar', '/contact', '/es/contacto', '/agents', '/es/agentes', '/global-desk', '/es/spain-desk', '/about', '/reviews', '/journal', '/vender-madrid', '/vender-marbella', '/vender-costa-blanca', '/vender-ibiza', '/vender-barcelona', '/vender-valencia']
-    .map(route => [route, '2026-12-24']),
+    .map(route => [route, '2026-12-24'])
+    .concat(['/spain-mls-listing', '/ranch-and-farmland-sales', '/es/venta-de-fincas-rusticas'].map(route => [route, '2026-12-26'])),
 );
 const HREFLANG_PAIRS = [
   { en: '/', es: '/es' },
