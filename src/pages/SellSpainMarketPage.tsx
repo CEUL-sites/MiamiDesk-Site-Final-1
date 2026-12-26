@@ -62,6 +62,7 @@ const HOW_IT_WORKS: { title: string; text: string }[] = [
 export default function SellSpainMarketPage({ slug }: { slug: string }) {
   const market = getSpainMarket(slug);
   if (!market) return null;
+  const place = market.nameInText ?? market.name;
 
   const pageUrl = `https://homesprofessional.com/${market.slug}`;
   const otherMarkets = SPAIN_MARKETS.filter((m) => m.slug !== market.slug);
@@ -150,7 +151,7 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
               {market.name} · {market.region}
             </p>
-            <HeroTitle lead={`Presente su propiedad de ${market.name}`} payoff={market.heroTitle} keep={[market.name]} />
+            <HeroTitle lead={`Presente su propiedad de ${place}`} payoff={market.heroTitle} keep={[market.name]} />
             <p className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/60">{market.heroSub}</p>
             <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-white/70">
               Carlos Uzcategui, REALTOR® · Florida License SL705771 · United Realty Group
@@ -204,7 +205,7 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
           <div className="mx-auto max-w-5xl px-6">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold-ink">Cobertura local</p>
             <h3 className="mt-3 font-serif text-xl text-navy-deep md:text-2xl">
-              Zonas de {market.name} que preparamos
+              Zonas de {place} que preparamos
             </h3>
             <div className="mt-6 flex flex-wrap gap-2">
               {market.submarkets.map((sub) => (
@@ -276,7 +277,7 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
           <div className="mx-auto max-w-4xl px-6">
             <div className="mb-12 text-center">
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">
-                Preguntas de propietarios en {market.name}
+                Preguntas de propietarios en {place}
               </p>
               <h2 className="mt-4 font-serif text-4xl leading-tight text-white lg:text-5xl">Preguntas frecuentes.</h2>
             </div>
@@ -290,7 +291,7 @@ export default function SellSpainMarketPage({ slug }: { slug: string }) {
             <div className="mb-10 text-center">
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold">Consulta confidencial</p>
               <h2 className="mt-3 font-serif text-3xl text-white">
-                Solicite una valoración de encaje para su propiedad en {market.name}.
+                Solicite una valoración de encaje para su propiedad en {place}.
               </h2>
               <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/60">
                 Sin compromiso. Nuestro equipo revisa cada consulta antes de responder.
