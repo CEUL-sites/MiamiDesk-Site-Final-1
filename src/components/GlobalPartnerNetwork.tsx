@@ -9,8 +9,8 @@ const COPY = {
   en: {
     eyebrow: "Global Partner Network · MIAMI REALTORS®",
     headlineA: "Your buyer may not live in Florida.",
-    headlineB: "Their agent is already in our network.",
-    intro: "South Florida property sells to a global buyer. Listing through a Miami and South Florida REALTORS® member places your property inside a network backed by 437+ international agreements across 75+ countries — reaching the agents who represent Latin American, European, and Gulf buyers.",
+    headlineB: "Their agent may be in the association's network.",
+    intro: "Some buyers of South Florida property work with an agent in another country. Listing through a Miami and South Florida REALTORS® member places your property inside a network backed by 437+ international agreements across 75+ countries, so agents outside Florida can find eligible listings and share them with their clients.",
     stats: [
       { value: GLOBAL_REACH.internationalAgreements, label: "International Agreements" },
       { value: GLOBAL_REACH.languages,               label: "Languages" },
@@ -24,8 +24,8 @@ const COPY = {
   es: {
     eyebrow: "Red Global de Asociaciones · MIAMI REALTORS®",
     headlineA: "Su comprador quizá no viva en Florida.",
-    headlineB: "Su agente ya está en nuestra red.",
-    intro: "La propiedad del Sur de Florida se vende a un comprador global. Listar a través de un miembro de MIAMI & South Florida REALTORS® sitúa su inmueble dentro de una red respaldada por 437+ acuerdos internacionales en 75+ países — los agentes que representan compradores latinoamericanos, europeos y del Golfo ya son socios.",
+    headlineB: "Su agente puede estar en la red de la asociación.",
+    intro: "Algunos compradores de propiedades del sur de Florida trabajan con un agente en otro país. Poner su propiedad en venta a través de un miembro de MIAMI & South Florida REALTORS® la sitúa dentro de una red respaldada por 437+ acuerdos internacionales en 75+ países, para que, si la propiedad es elegible, agentes de fuera de Florida puedan encontrarla y compartirla con sus clientes.",
     stats: [
       { value: GLOBAL_REACH.internationalAgreements, label: "Acuerdos Internacionales" },
       { value: GLOBAL_REACH.languages,               label: "Idiomas" },
