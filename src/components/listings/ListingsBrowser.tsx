@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CONTACT } from "../../constants";
 import { trackMicroConversion } from "../../lib/analytics";
 import { formatListingDate, mostRecentModification, type BridgeListing, type ListingsSearchResponse } from "../../lib/listings";
+import { TAX_NOTE } from "../../lib/propertyTax";
 import { ListingDetail } from "./ListingDetail";
 import { PropertyCards } from "./PropertyCards";
 import { isSouthFloridaZip, type SearchLang } from "./propertySearchModel";
@@ -86,6 +87,7 @@ export function ListingsBrowser({ compact = false, lang = "en" }: { compact?: bo
       <a className="ps-primary ps-more w-fit" href={allHref}>{t.more(area)}</a>
       <p className="ps-small ps-legal">
         {t.legal}{updated && ` ${t.current} ${updated}.`}
+        <br />{TAX_NOTE[lang]}
         <br />{CONTACT.licenseDisplay} · {CONTACT.brokerage} · {t.licence}
       </p>
       {selected && <ListingDetail listing={selected} lang={lang} onClose={() => setSelected(null)} />}

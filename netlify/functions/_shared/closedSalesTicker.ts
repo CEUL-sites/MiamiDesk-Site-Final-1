@@ -14,7 +14,9 @@
  *     SEFMLS source-and-period notice (MLS Rules §15.4).
  * Pure functions only, so `npm run verify:closed-sales-ticker` can assert on it.
  */
+import type { TaxEstimate } from "../../../src/lib/propertyTax";
 import { displayable, listingContact, type Row } from "./bridgeQuery";
+import { taxEstimate } from "./propertyTax";
 
 export interface RawClosedSale extends Row {
   ListingKey?: unknown;
@@ -292,6 +294,7 @@ export interface PendingHome extends Omit<ClosedSale, "closePrice" | "closeDate"
   askingPrice: number;
   /** YYYY-MM-DD the home went under contract, or "" when the feed does not say. */
   contractDate: string;
+  tax: TaxEstimate;
 }
 
 /** Fields that may carry the under-contract date; which exist varies by dataset. */
@@ -320,7 +323,7 @@ export function normalizePending(raw: RawClosedSale, today: string): PendingHome
   const contractDate = CONTRACT_DATE_FIELDS
     .map((field) => text(raw[field]).slice(0, 10))
     .find((day) => /^\d{4}-\d{2}-\d{2}$/.test(day) && day <= today) ?? "";
-  return { ...home, askingPrice: closePrice, contractDate };
+  return { ...home, askingPrice: closePrice, contractDate, tax: taxEstimate(home.county, closePrice) };
 }
 
 /** Newest contracts first; homes without a date go last. */

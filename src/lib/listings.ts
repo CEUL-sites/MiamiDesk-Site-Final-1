@@ -7,6 +7,8 @@
 // Function proxy, which holds BRIDGE_API_TOKEN server-side.
 // ──────────────────────────────────────────────────────────────────────────
 
+import type { TaxEstimate } from "./propertyTax";
+
 export interface BridgeListing {
   ListingId?: string;
   ListingKey?: string;
@@ -29,6 +31,8 @@ export interface BridgeListing {
   Latitude?: number;
   Longitude?: number;
   ModificationTimestamp?: string;
+  /** Added by our server for Florida homes. Never the owner's tax bill. */
+  TaxEstimate?: TaxEstimate;
   Media?: { MediaURL?: string }[];
 }
 

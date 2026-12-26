@@ -17,7 +17,7 @@ const REQUIRED = [
   "BedroomsTotal", "BathroomsTotalDecimal", "LivingArea", "PropertyType", "PropertySubType",
   "StandardStatus", "DaysOnMarket", "ListOfficeName", "ModificationTimestamp", "Media",
 ];
-const OPTIONAL = [...OPT_OUT_FIELDS, ...CONTACT_FIELDS, "Latitude", "Longitude", "Coordinates"];
+const OPTIONAL = [...OPT_OUT_FIELDS, ...CONTACT_FIELDS, "CountyOrParish", "Latitude", "Longitude", "Coordinates"];
 
 const json = (statusCode: number, body: string, cacheStatus?: string) => ({
   statusCode,

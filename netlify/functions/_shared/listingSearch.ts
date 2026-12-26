@@ -3,6 +3,7 @@
  * listing record looks like when it reaches the browser.
  */
 import { displayable, listingContact, type Row } from "./bridgeQuery";
+import { taxEstimate } from "./propertyTax";
 
 export const PER_PAGE = 24;
 export const MAX_PHOTOS = 12;
@@ -136,6 +137,7 @@ export function publicListing(row: Row, byAddress = false): Row | null {
   if (!addressHidden) Object.assign(listing, { UnparsedAddress: row.UnparsedAddress }, coordinates(row));
   const contact = listingContact(row);
   if (contact) listing.ListOfficeContact = contact;
+  if ((row.StateOrProvince ?? "FL") === "FL") listing.TaxEstimate = taxEstimate(row.CountyOrParish, row.ListPrice);
   listing.Media = photos(row);
   return listing;
 }

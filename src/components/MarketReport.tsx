@@ -1,7 +1,9 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { formatNumber, formatPrice } from "../lib/format";
+import { TAX_LABEL, TAX_NOTE, taxAmount } from "../lib/propertyTax";
 import { CLOSED_SALES_CITIES } from "./CityClosedSales";
 import { formatLongDay, sourceNotice, type TickerLang } from "./closedSalesTickerModel";
+import { TaxLine } from "./listings/TaxLine";
 import { pinPrice } from "./listings/propertySearchModel";
 import {
   HOME_TYPES, PUBLISHED_COUNTIES, PUBLISHED_TYPES, dotLanes, pricePosition, priceTicks, publishedFigures, reportRows, typeName,
@@ -122,7 +124,7 @@ export function PriceDots({ rows, status, lang }: { rows: ReportRow[]; status: R
         })}
         <div className="mr-axis"><span /><div>{ticks.map((tick) => <em key={tick} style={{ left: `${pricePosition(tick, ticks)}%` }}>{pinPrice(tick)}</em>)}</div></div>
         <p className="mr-picked">
-          {home ? <><strong>{formatPrice(home.price)}</strong> {[typeName(home.type, lang), home.area, home.city, home.specs].filter(Boolean).join(", ")}. {t.listed} {home.listedBy}</> : t.pick}
+          {home ? <><strong>{formatPrice(home.price)}</strong> {[typeName(home.type, lang), home.area, home.city, home.specs].filter(Boolean).join(", ")}. {home.tax?.annual ? `${TAX_LABEL[lang]}: ${taxAmount(home.tax, lang)}. ` : ""}{t.listed} {home.listedBy}</> : t.pick}
         </p>
       </div>
     </figure>
@@ -140,7 +142,7 @@ export function ReportTable({ rows, status, lang }: { rows: ReportRow[]; status:
         {rows.map((row) => (
           <tr key={row.key}>
             <td><strong>{row.area ? `${row.area}, ${row.city}` : row.city}</strong><br />{[typeName(row.type, lang), row.specs].filter(Boolean).join(", ")}</td>
-            <td data-label={price}>{formatPrice(row.price)}</td>
+            <td data-label={price}>{formatPrice(row.price)}<TaxLine tax={row.tax} lang={lang} /></td>
             <td data-label={date}>{row.date || t.unknown}</td>
             <td data-label={t.listed}>{row.listedBy}</td>
           </tr>
@@ -208,7 +210,7 @@ export function MarketReport({ lang = "en" }: { lang?: TickerLang }) {
             <>
               <Fragment key={`${status}-${city}`}><PriceDots rows={rows} status={status} lang={lang} /></Fragment>
               <ReportTable rows={rows} status={status} lang={lang} />
-              {status === "pending" && <p className="mr-small">{t.pendingNote} {formatLongDay(report.window?.to ?? "")}.</p>}
+              {status === "pending" && <p className="mr-small">{t.pendingNote} {formatLongDay(report.window?.to ?? "")}. {TAX_NOTE[lang]}</p>}
               <p className="mr-small">{t.disclosure} {sourceNotice(report.window)} {t.reliable}</p>
             </>
           )}
