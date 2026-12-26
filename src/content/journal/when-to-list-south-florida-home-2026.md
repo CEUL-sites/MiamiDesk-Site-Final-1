@@ -65,6 +65,8 @@ The question "when should I list?" is secondary to "what is my property worth an
 
 Without that analysis, timing intuitions are guesses.
 
+For the most recent county figures, see our [South Florida housing market report for November 2026](/journal/south-florida-housing-market-november-2026-sellers-buyers), which compares houses and condos in Miami-Dade, Broward and Palm Beach.
+
 The [South Florida seller strategy review](https://homesprofessional.com/sell) covers pricing, timing, positioning, and buyer profile — at no cost and with no listing commitment required.
 
 ---

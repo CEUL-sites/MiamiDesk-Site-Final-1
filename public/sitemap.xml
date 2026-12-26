@@ -233,7 +233,7 @@
   </url>
 <url>
     <loc>https://homesprofessional.com/spain-mls-listing</loc>
-    <lastmod>2026-06-11</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -248,7 +248,7 @@
   </url>
 <url>
     <loc>https://homesprofessional.com/ranch-and-farmland-sales</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -458,7 +458,7 @@
   </url>
 <url>
     <loc>https://homesprofessional.com/es/venta-de-fincas-rusticas</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -551,6 +551,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://homesprofessional.com/sell-weston"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://homesprofessional.com/sell-weston"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://homesprofessional.com/es/vender-weston"/>
+  </url>
+<url>
+    <loc>https://homesprofessional.com/journal/south-florida-housing-market-november-2026-sellers-buyers</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
   </url>
 <url>
     <loc>https://homesprofessional.com/journal/available-now-plantation-westport-lakefront-home-2026</loc>
