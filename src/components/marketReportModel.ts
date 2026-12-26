@@ -1,4 +1,5 @@
 /** Pure helpers for the closed and pending homes report (EN and ES). */
+import type { TaxEstimate } from "../lib/propertyTax";
 import stats from "../data/marketStats.json";
 import { formatShortDay, saleSpecs, saleType, sourceNotice, type TickerClosedSale, type TickerLang } from "./closedSalesTickerModel";
 
@@ -10,6 +11,7 @@ export interface ReportPending extends Omit<TickerClosedSale, "closePrice" | "cl
   askingPrice: number;
   /** "" when the feed does not say when the home went under contract. */
   contractDate: string;
+  tax?: TaxEstimate;
 }
 
 export interface MarketReportResponse {
@@ -30,17 +32,19 @@ export interface ReportRow {
   price: number;
   date: string;
   listedBy: string;
+  /** Pending homes only. */
+  tax?: TaxEstimate;
 }
 
 /** Only live, attributed records are shown; anything else is dropped. */
 export function reportRows(json: MarketReportResponse, status: ReportStatus, lang: TickerLang): ReportRow[] {
   if (json.live !== true || !sourceNotice(json.window)) return [];
   const records = status === "pending"
-    ? (json.pending ?? []).map((home) => ({ home, price: home.askingPrice, date: home.contractDate }))
-    : (json.closed ?? []).map((home) => ({ home, price: home.closePrice, date: home.closeDate }));
+    ? (json.pending ?? []).map((home) => ({ home, price: home.askingPrice, date: home.contractDate, tax: home.tax }))
+    : (json.closed ?? []).map((home) => ({ home, price: home.closePrice, date: home.closeDate, tax: undefined }));
   return records
     .filter(({ home, price }) => home.city && home.listOffice?.trim() && Number.isFinite(price) && price > 0 && HOME_TYPES.includes(home.propertyType))
-    .map(({ home, price, date }) => ({
+    .map(({ home, price, date, tax }) => ({
       key: home.key,
       city: home.city,
       area: home.area ?? "",
@@ -49,6 +53,7 @@ export function reportRows(json: MarketReportResponse, status: ReportStatus, lan
       price,
       date: date ? formatShortDay(date, lang) : "",
       listedBy: [home.listOffice, home.listContact].filter(Boolean).join(", "),
+      ...(tax ? { tax } : {}),
     }));
 }
 

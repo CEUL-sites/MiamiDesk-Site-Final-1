@@ -60,7 +60,7 @@ export const HOME_FILMS: Record<HomeFilmId, HomeFilm> = {
     },
   },
   downsize: {
-    src: "/videos/downsizing-example.mp4",
+    src: "/videos/downsizing-example.mp4?v=2",
     captions: { en: "/videos/downsizing-example-en.vtt?v=2", es: "/videos/downsizing-example-es.vtt?v=2" },
     teaser: "/videos/downsizing-example-teaser.mp4",
     poster: "/images/downsizing-example-poster.webp",

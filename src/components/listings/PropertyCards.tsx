@@ -1,6 +1,7 @@
 import { formatPrice } from "../../lib/format";
 import { listingKey, listingLocality, listingPhoto, type BridgeListing } from "../../lib/listings";
 import { listedBy, sizeLine, typeLabel, type SearchLang } from "./propertySearchModel";
+import { TaxLine } from "./TaxLine";
 import "./property-search.css";
 
 const TEXT = {
@@ -40,6 +41,7 @@ export function PropertyCards({ listings, lang, onOpen, active, onActive, cardRe
                 <span className="sr-only">{t.open}</span>
               </span>
             </button>
+            <TaxLine tax={listing.TaxEstimate} lang={lang} />
           </li>
         );
       })}

@@ -233,7 +233,8 @@ export const handler: Handler = async (event: HandlerEvent) => {
                 Math.max(2_000, Math.min(PER_CALL_MS, TOTAL_BUDGET_MS - (Date.now() - startedAt))),
               ),
               systemInstruction,
-              maxOutputTokens: 380,
+              // Homes for sale carry a tax estimate, a county link and a disclaimer, which must fit.
+              maxOutputTokens: 450,
               temperature: 0.25,
               ...(useThinkingBudget ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
             },

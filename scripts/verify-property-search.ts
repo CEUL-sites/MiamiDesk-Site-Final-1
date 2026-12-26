@@ -1,12 +1,19 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { bridgeQuery, listingContact, resetRejectedFields } from "../netlify/functions/_shared/bridgeQuery";
 import { NEIGHBORHOOD_ZIPS, SEARCH_CITIES, parseSearch, publicListing } from "../netlify/functions/_shared/listingSearch";
+import { describeRecords, sanitizeRecord } from "../netlify/functions/_shared/bridgeMlsForAi";
+import { taxEstimate } from "../netlify/functions/_shared/propertyTax";
+import taxRates from "../netlify/functions/_shared/floridaTaxRates.json";
 import { pendingFilter, selectPending } from "../netlify/functions/_shared/closedSalesTicker";
 import {
   AREA_ZIPS, DEFAULT_FILTERS, SEARCH_AREAS, activeFilterCount, filtersFromSearch, filtersToSearch, isSouthFloridaZip, listedBy, pinPrice, sizeLine,
 } from "../src/components/listings/propertySearchModel";
+import { TaxLine } from "../src/components/listings/TaxLine";
+import { TAX_NOTE, TAX_RATE_YEAR } from "../src/lib/propertyTax";
+import type { BridgeListing } from "../src/lib/listings";
 import { dotLanes, pricePosition, priceTicks, publishedFigures, reportRows } from "../src/components/marketReportModel";
 import { ReportTable } from "../src/components/MarketReport";
 import { deedTax } from "../src/components/saleNumbersModel";
@@ -61,6 +68,43 @@ assert.ok(hidden && !hidden.UnparsedAddress && hidden.Latitude === undefined, "a
 const shown = publicListing(home, false);
 assert.equal(shown?.ListOfficeContact, "(305) 555-1234");
 
+/* ── Estimated property tax (section 689.261, Florida Statutes) ─────────── */
+
+assert.equal(Object.keys(taxRates.counties).length, 67, "every Florida county has a rate");
+assert.equal(taxRates.year, TAX_RATE_YEAR, "the note names the year of the rates");
+for (const [key, county] of Object.entries(taxRates.counties)) {
+  assert.ok(county.rate > 4 && county.rate < 30, `${key}: implausible rate`);
+  assert.match(county.url, /^https?:\/\/[^\s]+$/, `${key}: link`);
+}
+// The example published in docs/JOURNAL-EDITORIAL-MIX.md.
+assert.equal(taxEstimate("Broward County", 950_000).annual, 18_604.71);
+for (const name of ["Miami-Dade County", "Miami-Dade", "Dade", "MIAMI DADE"]) assert.equal(taxEstimate(name, 1).county, "Miami-Dade");
+assert.equal(taxEstimate("Saint Lucie", 1).county, taxEstimate("St. Lucie County", 1).county);
+assert.deepEqual(taxEstimate(undefined, 900_000), { url: taxRates.source }, "an unknown county gets the official list, never a guess");
+assert.equal(taxEstimate("Broward", 0).annual, undefined);
+
+const taxed = publicListing({ ...home, CountyOrParish: "Broward", TaxAnnualAmount: 4_321, TaxYear: 2025, TaxAssessedValue: 98_765 });
+assert.equal((taxed?.TaxEstimate as { annual: number }).annual, 17_625.51);
+assert.doesNotMatch(JSON.stringify(taxed), /4321|98765|TaxAnnualAmount|TaxYear/, "the owner's tax bill never reaches the browser");
+for (const [lang, label] of [["en", "Estimated property tax: <b>$17,626 a year"], ["es", "Impuesto estimado a la propiedad: <b>$17,626 al año"]] as const) {
+  const html = renderToStaticMarkup(createElement(TaxLine, { tax: (taxed as BridgeListing).TaxEstimate, lang }));
+  assert.ok(html.includes(label), `${lang}: estimate shown`);
+  assert.match(html, /href="https:\/\/web\.bcpa\.net[^"]*Tax-Estimator"/, "county estimator linked");
+}
+const cards = readFileSync("src/components/listings/PropertyCards.tsx", "utf8");
+assert.match(cards, /<\/button>\s*<TaxLine tax=\{listing\.TaxEstimate\}/, "every card shows it, with the link outside the button");
+assert.match(readFileSync("src/components/listings/ListingDetail.tsx", "utf8"), /<TaxLine tax=\{listing\.TaxEstimate\}/, "so does the detail window");
+// Every page that lists homes carries the disclaimer.
+for (const file of ["listings/PropertySearch", "listings/ListingsBrowser", "listings/ListingDetail", "CityCompetition", "MarketReport"]) {
+  assert.match(readFileSync(`src/components/${file}.tsx`, "utf8"), /TAX_NOTE\[lang\]/, `${file} shows the tax disclaimer`);
+}
+assert.doesNotMatch(readFileSync("netlify/functions/listing-brief.ts", "utf8").replace(/\/\/.*/g, ""), /TaxAnnualAmount|TaxYear/, "the journal feed never returns the owner's bill");
+
+const chat = describeRecords([sanitizeRecord({ City: "Weston", CountyOrParish: "Broward", PropertyType: "Residential", ListPrice: 900_000, TaxAnnualAmount: 4_321 })]);
+assert.match(chat, /estimated property tax: \$17,626 a year; Broward property tax estimator: https/);
+assert.doesNotMatch(chat, /4,?321/);
+assert.doesNotMatch(describeRecords([sanitizeRecord({ CountyOrParish: "Broward", PropertyType: "Residential Lease", ListPrice: 5_000 })]), /estimated property tax/, "no estimate from a rent");
+
 /* ── Page model ────────────────────────────────────────────────────────── */
 
 const filters = { ...DEFAULT_FILTERS, zone: "Doral", minPrice: "500000" };
@@ -94,6 +138,7 @@ assert.equal(rows[0].price, 990_000);
 assert.equal(reportRows({ live: false, pending, window }, "pending", "en").length, 0);
 const table = renderToStaticMarkup(createElement(ReportTable, { rows, status: "pending", lang: "en" }));
 assert.match(table, /Asking price/);
+assert.match(table, /Estimated property tax: <b>\$19,388 a year/, "pending homes carry the estimate too");
 assert.doesNotMatch(table, /Closed price/, "a pending home never shows a closed price");
 assert.match(table, /Example Realty, \(305\) 555-1234/);
 

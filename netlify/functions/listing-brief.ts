@@ -1,7 +1,8 @@
 import type { Handler, HandlerEvent } from "@netlify/functions";
+import { taxEstimate } from "./_shared/propertyTax";
 
 // Listing brief for journal "Available Now" / "Recent Sale" posts.
-// Read-only. Returns one IDX listing's facts (tax, association fee, year built)
+// Read-only. Returns one IDX listing's facts (estimated tax for a buyer, association fee, year built)
 // plus recent closed sales nearby as reference, or a short candidate list for a city.
 // Fields are picked in code (no $select) so a field missing from the dataset
 // does not fail the request; absent fields come back as null.
@@ -14,7 +15,7 @@ const FIELDS = [
   "ListingKey", "ListingId", "StandardStatus", "UnparsedAddress", "City", "PostalCode",
   "SubdivisionName", "PropertySubType", "ListPrice", "OriginalListPrice", "ClosePrice", "CloseDate",
   "BedroomsTotal", "BathroomsTotalDecimal", "LivingArea", "YearBuilt", "DaysOnMarket",
-  "TaxAnnualAmount", "TaxYear", "AssociationFee", "AssociationFeeFrequency",
+  "AssociationFee", "AssociationFeeFrequency",
   "WaterfrontYN", "PoolPrivateYN", "ListOfficeName", "PublicRemarks",
   "InternetEntireListingDisplayYN", "InternetAddressDisplayYN", "ModificationTimestamp",
 ] as const;
@@ -23,6 +24,8 @@ type Row = Record<string, unknown>;
 const pick = (r: Row) => {
   const out: Row = {};
   for (const f of FIELDS) out[f] = r[f] ?? null;
+  // The owner's own tax bill (TaxAnnualAmount) is never returned: section 689.261, Florida Statutes.
+  if (r.StandardStatus !== "Closed") out.taxEstimate = taxEstimate(r.CountyOrParish, r.ListPrice);
   const media = Array.isArray(r.Media) ? (r.Media as Row[]) : [];
   out.photo = media[0]?.MediaURL ?? null;
   const area = Number(r.LivingArea) || 0;

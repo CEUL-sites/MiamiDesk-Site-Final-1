@@ -3,6 +3,7 @@ import { Loader2, Map as MapIcon, Search, SlidersHorizontal } from "lucide-react
 import { CONTACT } from "../../constants";
 import { trackMicroConversion } from "../../lib/analytics";
 import { formatListingDate, mostRecentModification, type BridgeListing, type ListingsSearchResponse } from "../../lib/listings";
+import { TAX_NOTE } from "../../lib/propertyTax";
 import { ListingDetail } from "./ListingDetail";
 import { PropertyCards } from "./PropertyCards";
 import { SearchMap } from "./SearchMap";
@@ -210,6 +211,7 @@ export function PropertySearch({ lang = "en" }: { lang?: SearchLang }) {
           )}
           <p className="ps-small ps-legal">
             {t.legal}{updated && ` ${t.current} ${updated}.`}
+            <br />{TAX_NOTE[lang]}
             <br />{CONTACT.licenseDisplay} · {CONTACT.brokerage} · {t.licence}
           </p>
         </div>
