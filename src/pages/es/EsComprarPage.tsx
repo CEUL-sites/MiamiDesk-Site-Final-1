@@ -43,21 +43,21 @@ export default function EsComprarPage() {
     <>
       <Helmet>
         {/* TODO: native Madrid editor review */}
-        <title>Comprar en Sur de Florida | Representación de Compradores</title>
+        <title>Comprar casa en el sur de Florida | Carlos Uzcategui</title>
         {/* TODO: native Madrid editor review */}
-        <meta name="description" content="Representación bilingüe para compradores internacionales en Sur de Florida — 25 años y United Realty Group. Carlos Uzcategui, FL SL705771." />
+        <meta name="description" content="Representación bilingüe para compradores internacionales en el sur de Florida — 25 años y United Realty Group. Carlos Uzcategui, FL SL705771." />
         <link
           rel="canonical"
           href="https://homesprofessional.com/es/comprar"
         />
-        <meta property="og:title" content="Comprar en Sur de Florida | Carlos Uzcategui" />
-        <meta property="og:description" content="Representación bilingüe para compradores internacionales en Sur de Florida. También si vive en el extranjero. Carlos Uzcategui, REALTOR® FL SL705771." />
+        <meta property="og:title" content="Comprar casa en el sur de Florida | Carlos Uzcategui" />
+        <meta property="og:description" content="Representación bilingüe para compradores internacionales en el sur de Florida. También si vive en el extranjero. Carlos Uzcategui, REALTOR® FL SL705771." />
         <meta property="og:url" content="https://homesprofessional.com/es/comprar" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://homesprofessional.com/images/og-default.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Comprar en Sur de Florida | Carlos Uzcategui" />
-        <meta name="twitter:description" content="Representación bilingüe para compradores en Sur de Florida, también desde el extranjero. Búsqueda en el MLS de Miami. United Realty Group." />
+        <meta name="twitter:title" content="Comprar casa en el sur de Florida | Carlos Uzcategui" />
+        <meta name="twitter:description" content="Representación bilingüe para compradores en el sur de Florida, también desde el extranjero. Búsqueda en el MLS de Miami. United Realty Group." />
         <meta name="twitter:image" content="https://homesprofessional.com/images/og-default.png" />
         <link rel="alternate" hrefLang="x-default" href="https://homesprofessional.com/buy" />
         <link rel="alternate" hrefLang="en" href="https://homesprofessional.com/buy" />

@@ -155,7 +155,40 @@ const detectPropertyType = (text: string) => {
   return undefined;
 };
 
+// "my home in Weston", "our Doral condo", "mi casa": a property the visitor owns.
+// "my next home" or "mi primera casa" is one they want to buy.
+const OWN_HOME_RE =
+  /(?<![\p{L}\p{N}])(?:my|our|mi|nuestra|nuestro)\s+(?!(?:next|new|first|future|dream|pr[oó]xim[ao]|nuev[ao]|primera?|futur[ao])(?![\p{L}]))(?:[\p{L}\p{N}-]+\s+){0,2}?(?:home|house|condo|condominium|townhouse|townhome|apartment|penthouse|villa|property|casa|apartamento|condominio|propiedad|vivienda|inmueble|piso)(?![\p{L}\p{N}])/iu;
+const OWN_SALE_WORDS = ["sell", "selling", "worth", "valued", "valuation", "appraisal", "appraised", "vender", "vendo", "venderla", "venderlo", "vale", "valorar", "valoración", "valoracion", "avalúo", "avaluo", "tasar", "tasación", "tasacion"];
+// These also fit someone buying near the home they have now, so a word about buying overrules them.
+const PRICE_WORDS = ["price", "value", "ask for", "go for", "precio", "valor", "pedir"];
+const BUY_WORDS = ["buy", "buying", "purchase", "looking for", "searching for", "for sale", "comprar", "busco", "buscando", "en venta"];
+
+// "List" is the owner's word too ("my house is ready to list for sale"), so it counts as selling
+// unless the visitor is buying and their home is only a landmark ("list homes for sale near my apartment").
+const LIST_WORDS = ["list", "listing", "get for"];
+const LANDMARK_HOME_RE = new RegExp(`(?<![\\p{L}\\p{N}])(?:near|nearby|close to|next to|around|by|than|like|similar to)\\s+${OWN_HOME_RE.source}`, "giu");
+const homeIsOnlyLandmark = (text: string) => !OWN_HOME_RE.test(text.replace(LANDMARK_HOME_RE, " "));
+
+/** The visitor owns the home and asks about selling it or what it is worth. */
+const asksAboutOwnSale = (text: string) => {
+  if (!OWN_HOME_RE.test(text)) return false;
+  if (hasWord(text, OWN_SALE_WORDS)) return true;
+  const buying = hasWord(text, BUY_WORDS);
+  if (hasWord(text, LIST_WORDS) && !(buying && homeIsOnlyLandmark(text))) return true;
+  return hasWord(text, PRICE_WORDS) && !buying;
+};
+
+/**
+ * An owner who is moving, lives abroad or rents the home out is still a seller for the
+ * listing lookup: seller_context never puts other owners' asking prices in the reply.
+ */
 export const classifyAiDeskIntent = (messages: DeskMessage[], pagePath?: string): AiDeskIntent => {
+  const intent = classifyVisitor(messages, pagePath);
+  return intent.mlsNeed !== "none" && asksAboutOwnSale(normalizeUserText(messages)) ? { ...intent, mlsNeed: "seller_context" } : intent;
+};
+
+const classifyVisitor = (messages: DeskMessage[], pagePath?: string): AiDeskIntent => {
   const userText = normalizeUserText(messages);
   const pageHint = typeof pagePath === "string" ? pagePath.split(/[?#]/)[0].replace(/[-/_]+/g, " ") : "";
   const city = detectCity(userText) ?? (pageHint ? detectCity(pageHint) : undefined);
@@ -234,7 +267,8 @@ export const classifyAiDeskIntent = (messages: DeskMessage[], pagePath?: string)
 
   if (
     hasWord(userText, ["sell", "selling", "seller", "listing", "valuation", "vender", "venta", "valorar", "valoración", "valoracion"]) ||
-    hasAny(userText, ["list my", "home worth", "value my", "property value", "cuanto vale", "cuánto vale", "seller strategy"])
+    hasAny(userText, ["list my", "home worth", "value my", "property value", "cuanto vale", "cuánto vale", "seller strategy"]) ||
+    asksAboutOwnSale(userText)
   ) {
     return { visitorType: "south_florida_seller", mlsNeed: city ? "seller_context" : "none", language, city, propertyType, ...budget, confidence: "high" };
   }

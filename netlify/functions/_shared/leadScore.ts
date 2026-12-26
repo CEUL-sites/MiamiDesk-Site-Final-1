@@ -96,7 +96,7 @@ type Urgency = "immediate" | "near" | "mid" | "long" | "exploring" | "unknown";
 const classifyUrgency = (timeline?: string): Urgency => {
   const t = normalize(timeline);
   if (!t) return "unknown";
-  if (/(immediately|de inmediato|inmediato|asap|ready now|0-3 (months|meses))/.test(t)) return "immediate";
+  if (/(immediately|de inmediato|inmediato|asap|ready now|listo ahora|0-3 (months|meses))/.test(t)) return "immediate";
   if (/(30-90 (days|dias|días)|3-6 (months|meses)|1-3 (months|meses))/.test(t)) return "near";
   if (/6-12 (months|meses)/.test(t)) return "mid";
   if (/(6\+|12\+|más de 12|mas de 12|over 12)/.test(t)) return "long";
@@ -203,7 +203,7 @@ const scoreReachability = (lead: ScorableLead): { points: number; reasons: strin
   else if (hasPhone) points += 7;
   else if (hasEmail) points += 4;
 
-  if (!hasPhone) reasons.push("Email only — no phone");
+  if (!hasPhone) reasons.push(hasEmail ? "Email only — no phone" : "No contact details yet");
 
   // An explicit WhatsApp/SMS opt-in removes the main barrier to an immediate
   // first touch, which is exactly what this whole module optimises for.

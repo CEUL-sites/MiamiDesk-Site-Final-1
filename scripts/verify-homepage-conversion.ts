@@ -339,7 +339,7 @@ assert.doesNotMatch(
   assert.equal(heroFilmFor(new Date(2027, 0, 15)), "door", "The year-round film leads the hero after January 6");
   for (const film of Object.values(HOME_FILMS)) {
     for (const file of [film.src, film.teaser, film.poster, film.captions.en, film.captions.es]) {
-      assert.ok((await readFile(`public${file}`)).length > 0, `Missing homepage film file: ${file}`);
+      assert.ok((await readFile(`public${file.split("?")[0]}`)).length > 0, `Missing homepage film file: ${file}`);
     }
   }
   for (const { modes } of Object.values(HOME_COPY)) {

@@ -64,8 +64,13 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** Don't load/animate decorative video on data-saver, slow links, or reduce-motion. */
-function shouldSkipVideo(): boolean {
+/**
+ * Don't load/animate decorative video on data-saver, slow links, or reduce-motion.
+ * Nor while prerendering: a source written into the static HTML downloads on
+ * arrival, and again when React replaces the page.
+ */
+export function shouldSkipVideo(): boolean {
+  if (typeof navigator !== "undefined" && navigator.userAgent === "ReactSnap") return true;
   return prefersLightMedia() || prefersReducedMotion();
 }
 

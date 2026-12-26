@@ -4,7 +4,9 @@ import { CONTACT } from "../../constants";
 import { trackContact } from "../../lib/analytics";
 import { formatPrice } from "../../lib/format";
 import { formatListingDate, listingLocality, type BridgeListing } from "../../lib/listings";
+import { TAX_NOTE } from "../../lib/propertyTax";
 import { listedBy, sizeLine, typeLabel, type SearchLang } from "./propertySearchModel";
+import { TaxLine } from "./TaxLine";
 import "./property-search.css";
 
 const TEXT = {
@@ -86,8 +88,9 @@ export function ListingDetail({ listing, lang = "en", onClose }: { listing: Brid
           <dl>
             {facts.filter(([, value]) => value).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl>
+          <TaxLine tax={listing.TaxEstimate} lang={lang} />
           <a className="ps-primary" href={ask} target="_blank" rel="noopener noreferrer" onClick={() => trackContact("whatsapp", "listing_detail")}>{t.ask}</a>
-          <p className="ps-small">{t.note}</p>
+          <p className="ps-small">{t.note}{listing.TaxEstimate && ` ${TAX_NOTE[lang]}`}</p>
         </div>
       </div>
     </dialog>

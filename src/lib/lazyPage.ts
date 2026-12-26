@@ -1,4 +1,5 @@
 import { createElement, lazy, type ComponentType } from "react";
+import { loadChunk } from "./chunkReload";
 
 /**
  * `React.lazy` plus a `preload()` that main.tsx runs for the landing route
@@ -23,11 +24,12 @@ export function lazyPage<P extends object>(
   load: () => Promise<{ default: ComponentType<P> }>,
 ): PreloadablePage<P> {
   let preloaded: ComponentType<P> | null = null;
-  const Lazy = lazy(load);
+  const guarded = () => loadChunk(load);
+  const Lazy = lazy(guarded);
   const Page = ((props: P) =>
     createElement((preloaded ?? Lazy) as ComponentType<P>, props)) as PreloadablePage<P>;
   Page.preload = () =>
-    load().then((m) => {
+    guarded().then((m) => {
       preloaded = m.default;
     });
   return Page;

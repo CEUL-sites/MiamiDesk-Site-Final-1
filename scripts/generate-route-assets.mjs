@@ -13,6 +13,13 @@ const noindex = route =>
   route === '/privacy' ||
   route === '/terms';
 const postLastmod = new Map(posts.map(post => [`/journal/${post.slug}`, post.updated || post.date || '']));
+// Change the date here when a page is rebuilt. Not taken from git: the build may
+// use a shallow clone, and today's date on every build would mean nothing.
+const PAGE_LASTMOD = new Map(
+  ['/', '/es', '/sell', '/es/vender', '/home-value', '/buy', '/es/comprar', '/contact', '/es/contacto', '/agents', '/es/agentes', '/global-desk', '/es/spain-desk', '/about', '/reviews', '/journal', '/vender-madrid', '/vender-marbella', '/vender-costa-blanca', '/vender-ibiza', '/vender-barcelona', '/vender-valencia']
+    .map(route => [route, '2026-12-24'])
+    .concat(['/spain-mls-listing', '/ranch-and-farmland-sales', '/es/venta-de-fincas-rusticas'].map(route => [route, '2026-12-26'])),
+);
 const HREFLANG_PAIRS = [
   { en: '/', es: '/es' },
   { en: '/sell', es: '/es/vender' },
@@ -62,6 +69,8 @@ function formatSitemapBlock(route, existing) {
       }
     }
   }
+  const pageDate = PAGE_LASTMOD.get(route);
+  if (pageDate) block = block.replace(/<lastmod>([^<]+)<\/lastmod>/, (tag, date) => (pageDate > date ? `<lastmod>${pageDate}</lastmod>` : tag));
   const pair = pairByRoute.get(route);
   if (pair) {
     const hreflangLines = [

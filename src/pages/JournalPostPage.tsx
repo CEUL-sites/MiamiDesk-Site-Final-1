@@ -42,6 +42,11 @@ function formatDate(iso: string, locale = 'en-US'): string {
   return d.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' });
 }
 
+export async function preloadPost(pathname: string): Promise<void> {
+  const slug = pathname.match(/^\/journal\/([^/]+)\/?$/)?.[1];
+  if (slug) await loadPostHtml(slug).catch(() => {});
+}
+
 export default function JournalPostPage() {
   const { slug } = useParams<{ slug: string }>();
   const post = slug ? getPostBySlug(slug) : undefined;
@@ -52,6 +57,8 @@ export default function JournalPostPage() {
     let active = true;
     loadPostHtml(slug).then((html) => {
       if (active) setBodyHtml(html);
+    }).catch(() => {
+      if (active) setBodyHtml(`<p>${isSpanishPost(slug) ? 'El texto no se cargó. Vuelva a cargar la página.' : 'The article text did not load. Please reload the page.'}</p>`);
     });
     return () => {
       active = false;
@@ -239,7 +246,7 @@ export default function JournalPostPage() {
             <h1>{post.title}</h1>
             <p className="ja-dek">{post.excerpt}</p>
             <div className="ja-by">
-              <img src={CONTACT.headshotSmall} alt="" width="56" height="56" decoding="async" />
+              <img src={CONTACT.headshotSmall} alt="" width="56" height="56" loading="lazy" decoding="async" />
               <p>
                 <strong>{t.by} <Link to="/about">Carlos Uzcategui</Link></strong>
                 <span>{t.role}</span>

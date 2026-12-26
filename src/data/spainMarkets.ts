@@ -18,8 +18,12 @@
 //     agencies. The template renders it on every page — it is not optional
 //     garnish, it is the compliance spine of the Spain proposition.
 //
-// Each record's substance is market-specific (who actually buys there, which
-// submarkets, and why that connects to a Miami-area buyer agent). Two markets
+//   · Fair housing: describe the property, the place and the agents it is
+//     presented to. Never describe buyers by nationality, region of origin,
+//     family status or wealth. scripts/verify-fair-housing.mjs checks this file.
+//
+// Each record's substance is market-specific (which property types, which
+// submarkets, and what a Miami-area buyer agent will ask about them). Two markets
 // read differently because the facts differ — not because wording was
 // shuffled. Keep it that way when adding one.
 // ──────────────────────────────────────────────────────────────────────────
@@ -29,6 +33,8 @@ export interface SpainMarket {
   slug: string;
   /** Market name as used in prose and headings */
   name: string;
+  /** Name with its article, for running text ("de la Costa Blanca"); defaults to name */
+  nameInText?: string;
   /** Wider region, for meta and breadcrumbs */
   region: string;
   /** <title> */
@@ -40,7 +46,7 @@ export interface SpainMarket {
   heroTitle: string;
   /** Hero supporting paragraph */
   heroSub: string;
-  /** Why this market connects to a Miami buyer — the core argument */
+  /** What a Miami-area buyer agent needs to know about this market's property */
   whyHeading: string;
   whyBody: string;
   /** Three qualitative cards. No numbers — see compliance note above. */
@@ -65,28 +71,28 @@ export const SPAIN_MARKETS: SpainMarket[] = [
     description:
       "Prepare su villa o ático de Marbella para agentes compradores del área de Miami. Su agencia española sigue siendo la suya. Carlos Uzcategui, FL SL705771.",
     keywords:
-      "vender villa Marbella, vender propiedad Marbella comprador americano, Marbella Puerto Banús vender, vender ático Marbella, Milla de Oro Marbella venta, comprador estadounidense Marbella, Costa del Sol vender propiedad internacional",
+      "vender villa Marbella, vender propiedad Marbella comprador internacional, Marbella Puerto Banús vender, vender ático Marbella, Milla de Oro Marbella venta, Costa del Sol vender propiedad internacional",
     heroTitle: "ante los agentes compradores del área de Miami.",
     heroSub:
-      "Marbella ya vende a un comprador internacional. Lo que rara vez ocurre es que ese inventario llegue preparado —con datos claros y materiales bilingües— al escritorio del agente que representa al comprador estadounidense. Ese es el hueco que cubre esta mesa.",
-    whyHeading: "El comprador americano de Marbella casi nunca llega solo. Llega con su agente.",
+      "Carlos prepara la ficha de su villa o ático en español e inglés y la presenta a agentes del sur de Florida que representan a compradores. Su agencia en Marbella conserva el encargo.",
+    whyHeading: "En Florida, muchos compradores trabajan con un agente. La ficha de su propiedad debe responder a las preguntas de ese agente.",
     whyBody:
-      "En Estados Unidos el comprador trabaja con su propio agente, y ese agente espera una ficha profesional: superficie construida y parcela declaradas por separado, régimen de propiedad, cargas comunitarias, IBI, estado de licencias y una descripción que no dependa de adjetivos. Un anuncio de portal español, traducido literalmente, no responde a ninguna de esas preguntas — y el agente pasa a la siguiente propiedad. Preparar la propiedad para esa conversación es un trabajo distinto de publicarla.",
+      "Un agente comprador espera una ficha profesional: superficie construida y parcela por separado, régimen de propiedad, gastos de comunidad, IBI, estado de licencias y una descripción que no dependa de adjetivos. Un anuncio de portal traducido literalmente no siempre incluye esos datos. Preparar la propiedad para esa conversación es un trabajo distinto de publicarla.",
     cards: [
       {
-        label: "Perfil del comprador",
-        value: "Internacional consolidado",
-        sub: "Norte de Europa, Reino Unido y Oriente Medio, con presencia estadounidense creciente en el segmento villa",
+        label: "A quién se presenta",
+        value: "Agentes compradores",
+        sub: "Profesionales del sur de Florida que representan a compradores",
       },
       {
         label: "Producto dominante",
         value: "Villa y ático en urbanización",
-        sub: "Parcela privada, seguridad perimetral y servicios — el formato que el comprador de Miami ya entiende",
+        sub: "Parcela privada, seguridad perimetral y servicios comunes",
       },
       {
         label: "Paralelismo con Miami",
-        value: "Estilo de vida equivalente",
-        sub: "Golf, puerto deportivo y residencia de temporada — el mismo criterio de compra que un agente de Miami trabaja a diario",
+        value: "Villa y casa junto al agua o al golf",
+        sub: "Tipos de vivienda que un agente de Coral Gables o Fort Lauderdale compara a diario",
       },
     ],
     submarkets: [
@@ -102,7 +108,7 @@ export const SPAIN_MARKETS: SpainMarket[] = [
       "Estepona (Nueva Milla de Oro)",
     ],
     miamiLink:
-      "El comprador de una villa en la Milla de Oro y el de una casa frente al agua en Coral Gables o Fort Lauderdale evalúan lo mismo: privacidad, seguridad, agua o golf a pie de parcela, y una comunidad internacional ya formada. Un agente comprador de Miami no necesita que le expliquen ese perfil — necesita la ficha técnica en un formato que pueda reenviar a su cliente.",
+      "Una villa en la Milla de Oro y una casa frente al agua en Coral Gables o Fort Lauderdale plantean preguntas parecidas: privacidad, seguridad, acceso al agua o al golf y gastos de mantenimiento. La ficha las responde en un formato que el agente puede reenviar a su cliente.",
     faqs: [
       {
         q: "¿Pierdo a mi agencia de Marbella si entro en esta mesa?",
@@ -110,7 +116,7 @@ export const SPAIN_MARKETS: SpainMarket[] = [
       },
       {
         q: "¿Qué tipo de propiedad de Marbella encaja?",
-        a: "Encaja mejor la propiedad que soporta el escrutinio de un comprador extranjero: titularidad clara, licencias en regla, superficies verificables y comunidad con cuentas ordenadas. El formato —villa, ático, obra nueva— importa menos que la calidad de la documentación. Nuestro equipo revisa cada solicitud y responde con una valoración de encaje franca, incluida la respuesta negativa cuando la propiedad no tiene recorrido con este comprador.",
+        a: "Encaja mejor la propiedad que se puede evaluar a distancia: titularidad clara, licencias en regla, superficies verificables y comunidad con cuentas ordenadas. El formato —villa, ático, obra nueva— importa menos que la calidad de la documentación. Nuestro equipo revisa cada solicitud y responde con una valoración de encaje franca, incluida la respuesta negativa cuando la propiedad no encaja en este canal.",
       },
       {
         q: "¿Se publica mi propiedad en el MLS de Miami?",
@@ -130,18 +136,18 @@ export const SPAIN_MARKETS: SpainMarket[] = [
     description:
       "Salamanca, Chamberí, La Moraleja: prepare su propiedad de Madrid para agentes compradores del área de Miami. Carlos Uzcategui, FL SL705771.",
     keywords:
-      "vender piso Madrid comprador internacional, vender propiedad barrio Salamanca, vender chalet La Moraleja, Madrid vender comprador latinoamericano, vender ático Madrid, Puerta de Hierro venta, Chamberí vender piso",
-    heroTitle: "ante el mismo comprador que ya opera en Miami.",
+      "vender piso Madrid comprador internacional, vender propiedad barrio Salamanca, vender chalet La Moraleja, vender ático Madrid, Puerta de Hierro venta, Chamberí vender piso",
+    heroTitle: "ante agentes compradores del sur de Florida.",
     heroSub:
-      "Madrid y Miami comparten comprador. Las familias mexicanas, venezolanas, colombianas y argentinas que compran en Salamanca o La Moraleja son, con frecuencia, las mismas que ya tienen patrimonio en Brickell, Key Biscayne o Coral Gables — y muchas trabajan con un agente en Miami.",
-    whyHeading: "Madrid es el mercado español con el solape más directo con la cartera de un agente de Miami.",
+      "Carlos prepara la ficha de su propiedad en español e inglés y la presenta a agentes del sur de Florida que representan a compradores. Su agencia en Madrid conserva el encargo.",
+    whyHeading: "Una propiedad de Madrid se entiende en Miami cuando la ficha está completa.",
     whyBody:
-      "No es una afinidad cultural genérica: es el mismo perfil patrimonial moviéndose entre dos ciudades. Un agente comprador de Miami que ya representa a una familia latinoamericana en Brickell entiende sin traducción qué significa un piso en Jerónimos o un chalet en Puerta de Hierro. Lo que le falta no es contexto — es una ficha profesional en su formato, con superficies, régimen de comunidad y cargas expresados como él los lee.",
+      "Un agente de Miami necesita datos que el anuncio habitual no siempre incluye: superficies construidas y útiles, régimen de comunidad, gastos, cargas y estado de la reforma. Con esa ficha en español e inglés puede evaluar un piso en Jerónimos o un chalet en Puerta de Hierro y enviarlo a su cliente.",
     cards: [
       {
-        label: "Perfil del comprador",
-        value: "Capital latinoamericano",
-        sub: "El grupo que los agentes del área de Miami ya representan a diario en su propio mercado",
+        label: "A quién se presenta",
+        value: "Agentes compradores",
+        sub: "Profesionales del sur de Florida que representan a compradores",
       },
       {
         label: "Producto dominante",
@@ -150,8 +156,8 @@ export const SPAIN_MARKETS: SpainMarket[] = [
       },
       {
         label: "Paralelismo con Miami",
-        value: "Cartera compartida",
-        sub: "Una misma familia con patrimonio en las dos ciudades — el solape más directo de todos los mercados españoles",
+        value: "Piso y torre, chalet y casa",
+        sub: "Tipos de vivienda que un agente de Brickell o Coral Gables compara a diario",
       },
     ],
     submarkets: [
@@ -167,11 +173,11 @@ export const SPAIN_MARKETS: SpainMarket[] = [
       "Pozuelo de Alarcón",
     ],
     miamiLink:
-      "La familia que compra en Recoletos y la que compra en Key Biscayne responden al mismo criterio: seguridad jurídica, colegio internacional cerca, liquidez de la zona y una comunidad que ya conoce. Un agente de Miami que trabaja ese perfil puede evaluar una propiedad de Madrid en minutos — siempre que la ficha esté completa y en su idioma profesional.",
+      "Quien compra en Recoletos y quien compra en Key Biscayne hacen preguntas parecidas: seguridad jurídica, gastos de comunidad, estado del edificio y facilidad para volver a vender. La ficha las responde antes de la primera llamada.",
     faqs: [
       {
         q: "¿Por qué un comprador de Miami miraría Madrid?",
-        a: "Porque en muchos casos ya está mirando. El patrimonio latinoamericano que sostiene buena parte del prime madrileño tiene con frecuencia presencia simultánea en el sur de Florida, y ese comprador se apoya en su agente estadounidense para operar. La mesa no crea esa demanda: la hace visible en el canal profesional donde ese agente trabaja.",
+        a: "Algunos compradores del sur de Florida también buscan vivienda en Europa y consultan primero a su agente habitual. La mesa pone la ficha de su propiedad al alcance de ese agente. No se garantiza comprador, precio ni plazo.",
       },
       {
         q: "¿Mi agencia de Madrid sigue llevando la operación?",
@@ -190,23 +196,24 @@ export const SPAIN_MARKETS: SpainMarket[] = [
   {
     slug: "vender-costa-blanca",
     name: "Costa Blanca",
+    nameInText: "la Costa Blanca",
     region: "Alicante, Comunidad Valenciana",
     title: "Vender una Villa en la Costa Blanca | Global Listing Desk",
     description:
       "Jávea, Moraira, Altea, Dénia: prepare su propiedad de la Costa Blanca para agentes compradores de Miami. Carlos Uzcategui, FL SL705771.",
     keywords:
-      "vender villa Jávea, vender casa Moraira, vender propiedad Altea, Costa Blanca vender comprador extranjero, vender villa Dénia, Alicante vender propiedad internacional, Benissa vender casa",
-    heroTitle: "ante un canal profesional que aún no ha explorado.",
+      "vender villa Jávea, vender casa Moraira, vender propiedad Altea, Costa Blanca vender comprador internacional, vender villa Dénia, Alicante vender propiedad internacional, Benissa vender casa",
+    heroTitle: "ante agentes que representan a compradores en Florida.",
     heroSub:
-      "La Costa Blanca lleva décadas vendiendo a comprador extranjero, casi siempre por el mismo canal: portales y agencias orientadas al mercado británico, alemán, belga y neerlandés. El comprador estadounidense apenas aparece — no por falta de encaje, sino porque el inventario nunca llega a su agente.",
-    whyHeading: "Un mercado con recorrido internacional demostrado y un canal sin explotar.",
+      "Carlos prepara la ficha de su villa en español e inglés y la presenta a agentes del sur de Florida que representan a compradores. Es un canal distinto de los portales, y sus agencias locales siguen a cargo en España.",
+    whyHeading: "Una villa de la Costa Blanca se puede evaluar a distancia cuando los datos están completos.",
     whyBody:
-      "Jávea, Moraira o Altea ya han resuelto lo difícil: producto consolidado, comunidad extranjera establecida, servicios y conectividad. Lo que no se ha construido es la vía hacia el agente comprador estadounidense, un profesional acostumbrado a trabajar con ficha técnica formal y compensación documentada entre corredores. Presentar la propiedad en ese formato abre una demanda que el canal norteeuropeo no cubre.",
+      "Un agente de Miami que no conoce Jávea, Moraira o Altea necesita algo más que fotos: parcela y superficie construida, orientación, vistas, distancia al mar y a los servicios, licencias y gastos anuales. Con esos datos en español e inglés puede valorar si la propiedad responde a lo que busca su cliente.",
     cards: [
       {
-        label: "Perfil del comprador",
-        value: "Norteeuropeo establecido",
-        sub: "Británico, alemán, belga y neerlandés — un canal maduro, pero uno solo",
+        label: "A quién se presenta",
+        value: "Agentes compradores",
+        sub: "Profesionales del sur de Florida que representan a compradores",
       },
       {
         label: "Producto dominante",
@@ -214,9 +221,9 @@ export const SPAIN_MARKETS: SpainMarket[] = [
         sub: "Parcela independiente, piscina y orientación — producto de segunda residencia consolidado",
       },
       {
-        label: "Oportunidad",
-        value: "Canal estadounidense abierto",
-        sub: "El agente comprador de EE. UU. es un interlocutor que este mercado aún no ha trabajado de forma sistemática",
+        label: "Paralelismo con Miami",
+        value: "Villa y casa con piscina",
+        sub: "Tipos de vivienda que un agente de Fort Lauderdale o Pompano Beach compara a diario",
       },
     ],
     submarkets: [
@@ -232,11 +239,11 @@ export const SPAIN_MARKETS: SpainMarket[] = [
       "Santa Pola",
     ],
     miamiLink:
-      "El comprador de una villa con vistas en Jávea y el de una casa en un canal navegable de Fort Lauderdale o Pompano Beach comparten criterio: segunda residencia, mantenimiento previsible, clima y una comunidad internacional ya asentada. El agente de Miami trabaja ese perfil todo el año; lo que no ha visto es inventario español presentado en su formato profesional.",
+      "Una villa con vistas en Jávea y una casa en un canal navegable de Fort Lauderdale o Pompano Beach plantean preguntas parecidas: mantenimiento, seguros, gastos anuales y uso como segunda residencia. La ficha las responde antes de la primera llamada.",
     faqs: [
       {
         q: "Mi propiedad no es de lujo extremo. ¿Encaja igualmente?",
-        a: "Puede encajar. El criterio no es el precio sino la claridad: titularidad sin cargas ocultas, licencias en regla, superficies verificables y comunidad ordenada. Una villa correctamente documentada en un rango medio compite mejor por la atención de un agente comprador que una propiedad cara con documentación confusa. Nuestro equipo responde con una valoración de encaje franca en ambos sentidos.",
+        a: "Puede encajar. El criterio no es el precio sino la claridad: titularidad sin cargas ocultas, licencias en regla, superficies verificables y comunidad ordenada. Una villa bien documentada es más fácil de evaluar para un agente comprador, sea cual sea su rango de precio. Nuestro equipo responde con una valoración de encaje franca en ambos sentidos.",
       },
       {
         q: "Ya trabajo con varias agencias en la zona. ¿Hay conflicto?",
@@ -244,11 +251,11 @@ export const SPAIN_MARKETS: SpainMarket[] = [
       },
       {
         q: "¿Qué recibo exactamente?",
-        a: "Preparación profesional del material en español e inglés, con los datos que un agente comprador estadounidense necesita para evaluar y reenviar, y una vía de cooperación profesional a través de United Realty Group cuando corresponda. La exposición es infraestructura: no se garantiza colocación, comprador ni venta.",
+        a: "Preparación profesional del material en español e inglés, con los datos que un agente comprador de Florida necesita para evaluar y reenviar, y una vía de cooperación profesional a través de United Realty Group cuando corresponda. La exposición es infraestructura: no se garantiza colocación, comprador ni venta.",
       },
       {
         q: "¿Cuánto tarda el proceso?",
-        a: "La revisión inicial y la propuesta escrita son rápidas. La preparación del material depende de la documentación disponible de la propiedad. Lo que no puede fijarse por adelantado es el tiempo hasta un comprador: eso depende del mercado, del precio y de factores fuera del control de cualquier profesional, y nadie que le prometa un plazo se lo puede sostener.",
+        a: "El proceso empieza con una revisión inicial y, si la propiedad encaja, sigue una propuesta escrita. La preparación del material depende de la documentación disponible de la propiedad. Lo que no puede fijarse por adelantado es el tiempo hasta un comprador: eso depende del mercado, del precio y de factores fuera del control de cualquier profesional, y nadie que le prometa un plazo se lo puede sostener.",
       },
     ],
   },
@@ -260,28 +267,28 @@ export const SPAIN_MARKETS: SpainMarket[] = [
     description:
       "Prepare su villa o finca de Ibiza para agentes compradores del área de Miami. Su agencia balear sigue siendo la suya. Carlos Uzcategui, FL SL705771.",
     keywords:
-      "vender villa Ibiza, vender finca Ibiza, vender propiedad Ibiza comprador americano, Ibiza venta propiedad lujo, Santa Eulalia vender casa, San José Ibiza vender villa, Baleares vender propiedad internacional",
-    heroTitle: "ante el comprador estadounidense que ya conoce la isla.",
+      "vender villa Ibiza, vender finca Ibiza, vender propiedad Ibiza comprador internacional, Ibiza venta propiedad lujo, Santa Eulalia vender casa, San José Ibiza vender villa, Baleares vender propiedad internacional",
+    heroTitle: "ante agentes compradores de Miami, con discreción.",
     heroSub:
-      "Ibiza es una marca global antes que un mercado inmobiliario. El comprador estadounidense de alto patrimonio conoce la isla — el problema no es el reconocimiento, es que cuando decide comprar, su agente no encuentra inventario presentado en un formato profesional que pueda evaluar.",
-    whyHeading: "Reconocimiento de marca máximo, canal profesional mínimo.",
+      "Carlos prepara la ficha de su villa o finca en español e inglés para agentes del sur de Florida que representan a compradores. Usted decide por escrito qué se comparte y con quién. Su agencia balear conserva el encargo.",
+    whyHeading: "Una propiedad de Ibiza puede darse a conocer a agentes sin un anuncio abierto.",
     whyBody:
-      "Pocos mercados españoles tienen la notoriedad internacional de Ibiza y, a la vez, tan poca infraestructura de cooperación entre corredores con Estados Unidos. La operación ultra-prime en la isla se mueve por redes privadas y discreción, lo que protege al vendedor pero estrecha el conjunto de compradores. Una vía profesional y confidencial hacia agentes compradores del área de Miami amplía ese conjunto sin publicar la propiedad en abierto.",
+      "Algunos propietarios de la isla prefieren no publicar. En ese caso, la ficha se comparte de forma privada con agentes compradores del área de Miami e incluye lo que necesitan para evaluarla: superficies, parcela, accesos, licencias y situación urbanística.",
     cards: [
       {
-        label: "Perfil del comprador",
-        value: "Ultra-prime internacional",
-        sub: "Patrimonio alto, decisión rápida y expectativa de discreción absoluta",
+        label: "A quién se presenta",
+        value: "Agentes compradores",
+        sub: "Profesionales del sur de Florida que representan a compradores",
       },
       {
         label: "Producto dominante",
         value: "Villa y finca payesa",
-        sub: "Parcela amplia, privacidad y a menudo licencia turística — con documentación que exige rigor",
+        sub: "Parcela amplia y privacidad; si existe licencia turística, debe acreditarse con documentación",
       },
       {
         label: "Requisito operativo",
         value: "Confidencialidad",
-        sub: "La cooperación profesional entre corredores permite alcance sin exposición pública",
+        sub: "La cooperación entre agentes permite dar a conocer la propiedad sin un anuncio público",
       },
     ],
     submarkets: [
@@ -297,15 +304,15 @@ export const SPAIN_MARKETS: SpainMarket[] = [
       "Formentera",
     ],
     miamiLink:
-      "El comprador de una finca en San José y el de una propiedad en Star Island o Bal Harbour operan igual: por referencia, con discreción y a través de un profesional de confianza que filtra antes de enseñar. La cooperación entre corredores está diseñada exactamente para eso — alcanzar al comprador correcto sin poner la propiedad en un escaparate público.",
+      "Una finca en San José y una casa en Star Island o Bal Harbour plantean preguntas parecidas: privacidad, accesos, seguridad, mantenimiento y licencias. La ficha las responde sin poner la propiedad en un escaparate público.",
     faqs: [
       {
         q: "No quiero que mi propiedad se publique en abierto. ¿Es posible?",
-        a: "Sí, y es el modo habitual en este segmento. La cooperación profesional entre corredores permite que agentes compradores cualificados conozcan una propiedad sin publicación pública. El alcance del material y quién puede verlo se define por escrito antes de cualquier actividad.",
+        a: "Sí. La cooperación profesional entre agentes permite que agentes compradores conozcan una propiedad sin necesidad de anunciarla. El alcance del material y quién puede verlo se define por escrito antes de cualquier actividad.",
       },
       {
         q: "Mi propiedad tiene licencia turística. ¿Cambia algo?",
-        a: "Cambia la documentación, y para mejor si está en regla: el rendimiento por alquiler es un argumento que el comprador de inversión estadounidense entiende bien. También exige rigor — la normativa balear es estricta y un agente comprador preguntará por la licencia en la primera conversación. La ficha profesional debe recogerlo con precisión.",
+        a: "Cambia la documentación. Si la licencia está en regla, la ficha puede recoger los ingresos por alquiler que usted acredite. La normativa balear es estricta y un agente comprador preguntará por la licencia en la primera conversación, así que los datos deben ser exactos.",
       },
       {
         q: "¿Carlos está colegiado en España?",
@@ -313,7 +320,7 @@ export const SPAIN_MARKETS: SpainMarket[] = [
       },
       {
         q: "¿Qué pasa si no encaja?",
-        a: "Se lo dirá. Nuestro equipo revisa cada solicitud y responde con una valoración de encaje franca, incluida la negativa. Una propiedad sin recorrido con este comprador no mejora por entrar en un programa de activación, y decírselo cuesta menos que descubrirlo seis meses después.",
+        a: "Se lo diremos. Nuestro equipo revisa cada solicitud y responde con una valoración de encaje franca, incluida la negativa. Una propiedad que no encaja en este canal no mejora por entrar en un programa de activación, y decírselo cuesta menos que descubrirlo seis meses después.",
       },
     ],
   },
@@ -325,18 +332,18 @@ export const SPAIN_MARKETS: SpainMarket[] = [
     description:
       "Eixample, Sarrià-Sant Gervasi, Pedralbes: prepare su propiedad de Barcelona para agentes compradores de Miami. Carlos Uzcategui, FL SL705771.",
     keywords:
-      "vender piso Barcelona comprador internacional, vender casa Pedralbes, vender ático Eixample, Sarrià Sant Gervasi vender piso, Barcelona vender propiedad extranjero, Diagonal Mar vender, vender torre Barcelona",
+      "vender piso Barcelona comprador internacional, vender casa Pedralbes, vender ático Eixample, Sarrià Sant Gervasi vender piso, Barcelona vender propiedad internacional, Diagonal Mar vender, vender torre Barcelona",
     heroTitle: "ante agentes compradores del área de Miami.",
     heroSub:
-      "Barcelona vende a comprador internacional con naturalidad, pero casi siempre europeo. El comprador estadounidense —que asocia la ciudad con calidad de vida urbana, no con segunda residencia de playa— llega por otra vía y con otras preguntas.",
-    whyHeading: "Una ciudad que el comprador estadounidense evalúa como destino urbano, no como resort.",
+      "Carlos prepara la ficha de su piso o casa en español e inglés y la presenta a agentes del sur de Florida que representan a compradores. Su agencia en Barcelona conserva el encargo.",
+    whyHeading: "En Barcelona, el edificio cuenta tanto como el piso.",
     whyBody:
-      "Eso cambia la ficha. Donde el comprador de costa pregunta por parcela y orientación, el comprador urbano estadounidense pregunta por año de rehabilitación, ascensor, eficiencia energética, régimen de la comunidad, ruido y aparcamiento. Son datos que el anuncio español medio no destaca y que un agente de Miami necesita antes de enseñar nada a su cliente. Preparar la propiedad para esa conversación es un trabajo de traducción técnica, no solo idiomática.",
+      "Un agente de Miami preguntará por el año de rehabilitación, el ascensor, la eficiencia energética, el régimen de la comunidad, el ruido y el aparcamiento. El anuncio habitual no siempre destaca esos datos, y el agente los necesita antes de enseñar nada a su cliente. Prepararlos es un trabajo de traducción técnica, no solo idiomática.",
     cards: [
       {
-        label: "Perfil del comprador",
-        value: "Urbano internacional",
-        sub: "Europeo consolidado, con demanda estadounidense ligada a traslado profesional y calidad de vida",
+        label: "A quién se presenta",
+        value: "Agentes compradores",
+        sub: "Profesionales del sur de Florida que representan a compradores",
       },
       {
         label: "Producto dominante",
@@ -346,7 +353,7 @@ export const SPAIN_MARKETS: SpainMarket[] = [
       {
         label: "Dato decisivo",
         value: "Rehabilitación y comunidad",
-        sub: "Año de reforma, estado del edificio y cuentas de la comunidad pesan más aquí que en cualquier mercado de costa",
+        sub: "Año de reforma, estado del edificio y cuentas de la comunidad: lo primero que conviene documentar",
       },
     ],
     submarkets: [
@@ -362,7 +369,7 @@ export const SPAIN_MARKETS: SpainMarket[] = [
       "Sitges",
     ],
     miamiLink:
-      "El comprador de un ático en el Eixample y el de un piso alto en Brickell o Downtown Miami buscan lo mismo: ciudad densa y caminable, servicios a pie de calle y un activo urbano con liquidez. El agente de Miami que trabaja producto de torre reconoce ese perfil de inmediato — necesita la ficha del edificio, no solo fotos del salón.",
+      "Un ático en el Eixample y un piso alto en Brickell o Downtown Miami plantean preguntas parecidas: estado del edificio, gastos de comunidad, servicios a pie de calle y facilidad para volver a vender. Un agente que trabaja con torres pedirá la ficha del edificio, no solo fotos del salón.",
     faqs: [
       {
         q: "¿Qué documentación necesito reunir?",
@@ -373,8 +380,8 @@ export const SPAIN_MARKETS: SpainMarket[] = [
         a: "Sí. Carlos está colegiado en Florida, no en España. Su agencia catalana con licencia mantiene las visitas, la negociación local y la cualificación del comprador. La mesa aporta la preparación bilingüe del material y la vía de cooperación con agentes compradores del área de Miami.",
       },
       {
-        q: "¿Hay demanda estadounidense real en Barcelona?",
-        a: "La demanda estadounidense en Barcelona se asocia sobre todo a traslado profesional, estancias prolongadas y compra patrimonial urbana, con un perfil distinto al de la costa. Es un conjunto más reducido que el europeo, y por eso llegar a él exige un canal profesional en lugar de esperar a que aparezca en un portal. No se garantiza comprador ni resultado.",
+        q: "¿Por qué un comprador de Miami miraría Barcelona?",
+        a: "Algunos compradores del sur de Florida también buscan vivienda en Europa y pueden consultarlo con su agente. La mesa pone la ficha de su propiedad al alcance de ese agente. No se garantiza comprador, precio ni plazo.",
       },
       {
         q: "¿Puedo presentar varias propiedades?",
@@ -390,18 +397,18 @@ export const SPAIN_MARKETS: SpainMarket[] = [
     description:
       "Ruzafa, El Cabanyal, La Eliana: prepare su propiedad de Valencia para agentes compradores de Miami. Carlos Uzcategui, FL SL705771.",
     keywords:
-      "vender piso Valencia comprador extranjero, vender casa La Eliana, vender piso Ruzafa, El Cabanyal vender propiedad, Valencia vender comprador internacional, vender chalet Rocafort, Valencia venta propiedad americano",
-    heroTitle: "ante un comprador estadounidense que aún no la ha descubierto.",
+      "vender piso Valencia comprador internacional, vender casa La Eliana, vender piso Ruzafa, El Cabanyal vender propiedad, Valencia vender propiedad internacional, vender chalet Rocafort",
+    heroTitle: "ante agentes compradores de Miami, con el contexto de su barrio.",
     heroSub:
-      "Valencia se ha convertido en uno de los destinos de traslado internacional con mayor tracción de España. El reconocimiento entre compradores estadounidenses, sin embargo, va muy por detrás de la realidad de la ciudad — y ahí hay recorrido.",
-    whyHeading: "Un mercado en fase de descubrimiento, no de saturación.",
+      "Carlos prepara la ficha de su propiedad y una explicación clara de su barrio, en español e inglés, y las presenta a agentes del sur de Florida que representan a compradores. Su agencia en Valencia conserva el encargo.",
+    whyHeading: "En Valencia, la ficha también tiene que explicar la ciudad.",
     whyBody:
-      "A diferencia de Marbella o Ibiza, Valencia no llega al comprador estadounidense con la marca ya hecha. Eso obliga a que el material haga más trabajo: explicar la ciudad, no solo la propiedad. Un agente comprador de Miami que nunca ha operado en Valencia necesita el contexto —conectividad, servicios, tipo de barrio, coste de vida comparado— junto a la ficha técnica. Preparado así, el argumento es sólido; presentado como un anuncio suelto, no llega a ninguna parte.",
+      "Un agente de Miami que nunca ha trabajado en Valencia necesita contexto además de datos técnicos: conectividad, servicios, tipo de edificación de la zona y gastos habituales. Con ambas cosas puede explicar la propiedad a su cliente. Un anuncio suelto no le basta.",
     cards: [
       {
-        label: "Perfil del comprador",
-        value: "Traslado internacional",
-        sub: "Profesionales y familias que se instalan, con reconocimiento estadounidense aún en formación",
+        label: "A quién se presenta",
+        value: "Agentes compradores",
+        sub: "Profesionales del sur de Florida que representan a compradores",
       },
       {
         label: "Producto dominante",
@@ -410,8 +417,8 @@ export const SPAIN_MARKETS: SpainMarket[] = [
       },
       {
         label: "Ventaja del material",
-        value: "El contexto vende",
-        sub: "En un mercado sin marca previa, explicar la ciudad forma parte de la ficha — no es relleno",
+        value: "Contexto del barrio",
+        sub: "Explicar la ciudad forma parte de la ficha, no es relleno",
       },
     ],
     submarkets: [
@@ -427,18 +434,18 @@ export const SPAIN_MARKETS: SpainMarket[] = [
       "Alboraya · Patacona",
     ],
     miamiLink:
-      "El comprador que se traslada a Valencia y el que llega a South Miami o Coral Springs comparten lógica: ciudad manejable, buenos colegios, coste de vida sostenible y una comunidad internacional en crecimiento. Es un argumento de traslado, no de segunda residencia — y se presenta de otra forma.",
+      "Un piso en Ruzafa o un chalet en La Eliana y una casa en South Miami o Coral Springs plantean preguntas parecidas: transporte, servicios cercanos, gastos mensuales y estado de la vivienda. La ficha las responde para alguien que todavía no conoce la ciudad.",
     faqs: [
       {
         q: "Valencia no es un mercado de lujo. ¿Tiene sentido esta vía?",
-        a: "Tiene sentido cuando la propiedad está bien documentada y el argumento de traslado es real. El agente comprador estadounidense que trabaja relocalización valora previsibilidad y claridad por encima del precio. Dicho esto, no todo encaja: nuestro equipo responde con una valoración franca, y en un mercado con menor reconocimiento previo la respuesta negativa es más frecuente que en Marbella o Madrid.",
+        a: "Tiene sentido cuando la propiedad está bien documentada. Un agente comprador necesita datos claros en cualquier rango de precio. Dicho esto, no todo encaja: nuestro equipo revisa cada solicitud y responde con una valoración franca, incluida la respuesta negativa.",
       },
       {
         q: "¿Qué hace que una propiedad de Valencia destaque en este canal?",
         a: "La documentación completa y un contexto bien explicado. Superficies verificables, año de rehabilitación, certificado energético y cuentas de la comunidad resuelven la parte técnica; la parte de contexto —barrio, conectividad, servicios— es la que un agente sin experiencia previa en la ciudad necesita para poder defender la propiedad ante su cliente.",
       },
       {
-        q: "¿Su agencia local sigue interviniendo?",
+        q: "¿Mi agencia de Valencia sigue interviniendo?",
         a: "Sí. Carlos Uzcategui es REALTOR® y titular de la licencia de Florida SL705771, no está licenciado en España y no presta servicios de intermediación en territorio español. Las visitas, la negociación y la cualificación del comprador las mantiene su agencia valenciana con licencia.",
       },
       {

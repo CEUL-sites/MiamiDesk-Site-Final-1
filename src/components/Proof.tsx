@@ -21,7 +21,7 @@ const TRANSITION_MODES = {
     {
       id: "relocation",
       icon: KeyRound,
-      label: "Synchronized Next Move",
+      label: "Sell and buy on one timeline",
       headline: "Align sale closing with your next purchase.",
       summary: "Coordinate contract contingencies and Homestead portability across South Florida or abroad.",
     },
@@ -44,7 +44,7 @@ const TRANSITION_MODES = {
     {
       id: "relocation",
       icon: KeyRound,
-      label: "Próxima Compra Sincronizada",
+      label: "Vender y comprar en un solo calendario",
       headline: "Coordine el cierre con su siguiente etapa.",
       summary: "Alineamos plazos contractuales y portabilidad de Homestead en Florida o el exterior.",
     },

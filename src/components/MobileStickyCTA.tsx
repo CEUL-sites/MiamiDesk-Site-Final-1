@@ -1,7 +1,8 @@
 import { MessageSquare } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { CONTACT, isSpainMarketRoute, isSpanishLangRoute, spainMarketWhatsapp } from "../constants";
+import { COOPERATION_REGISTER_PATH } from "./CooperationRoutes";
+import { isSpainMarketRoute, isSpanishLangRoute, pageWhatsapp } from "../constants";
 import { trackContact, trackMicroConversion } from "../lib/analytics";
 import { getConsent } from "../lib/consent";
 import { shouldRenderMobileSticky } from "./mobileStickyModel";
@@ -25,17 +26,22 @@ export function MobileStickyCTA({ lang, action }: Props = {}) {
   // Agents and Global Desk answer on the U.S. line in both languages.
   const agentRoute = normalizedPathname === "/agents" || normalizedPathname === "/es/agentes";
   const spainMarket = !globalDeskRoute && !agentRoute && isSpainMarketRoute(pathname);
+  // Spanish pages for owners with a property in Spain.
+  const spainOwnerRoute = normalizedPathname.startsWith("/vender-");
   const buyerRoute = normalizedPathname === "/buy" || normalizedPathname === "/es/comprar";
   // The GILMAR desk converts agents and Spain-portfolio buyers, not sellers:
   // the action must open its own registration desk, never the Miami /sell form.
   const gilmarRoute = normalizedPathname === "/gilmar-spain";
-  const defaultActionHref = gilmarRoute ? "#register-desk" : globalDeskRoute ? "#listing-request" : agentRoute ? "#south-florida-referral" : buyerRoute
+  const defaultActionHref = gilmarRoute ? "#register-desk" : globalDeskRoute ? `${COOPERATION_REGISTER_PATH[spanishLabels ? "es" : "en"]}#campaign-review` : spainOwnerRoute ? "#consulta" : agentRoute ? "#south-florida-referral" : buyerRoute
     ? normalizedPathname === "/buy"
       ? "#buyer-mandate"
       : "/es/contacto"
     : spanishLabels
       ? "/es/vender#contact"
       : "/sell#contact";
+
+  // These pages act on the default above even when they also carry a longer form further down.
+  const keepsDefault = agentRoute || globalDeskRoute || spainOwnerRoute;
 
   const [hidden, setHidden] = useState(false);
   const [consentPending, setConsentPending] = useState(true);
@@ -48,11 +54,11 @@ export function MobileStickyCTA({ lang, action }: Props = {}) {
   useEffect(() => {
     const el = buyerRoute
       ? document.getElementById("buyer-mandate") ?? document.getElementById("contact")
-      : agentRoute ? document.getElementById("agent-intake") : document.getElementById("register-desk") ??
+      : agentRoute ? document.getElementById("agent-intake") : spainOwnerRoute ? document.getElementById("consulta") : document.getElementById("register-desk") ??
         document.getElementById("list-here") ??
         document.getElementById("listing-request") ??
         document.getElementById("contact");
-    setActionHref(el && !agentRoute ? `#${el.id}` : defaultActionHref);
+    setActionHref(el && !keepsDefault ? `#${el.id}` : defaultActionHref);
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => setHidden(entry.isIntersecting),
@@ -60,7 +66,7 @@ export function MobileStickyCTA({ lang, action }: Props = {}) {
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [agentRoute, buyerRoute, defaultActionHref]);
+  }, [agentRoute, buyerRoute, defaultActionHref, keepsDefault, spainOwnerRoute]);
 
   // Elements marked data-sticky-cta-guard (e.g. the review spotlight card)
   // must never sit under the pill. The observer root is shrunk to the bottom
@@ -128,8 +134,8 @@ export function MobileStickyCTA({ lang, action }: Props = {}) {
 
   // One US line (+1) for every page except the GILMAR Spain desk. Spanish pages
   // get a Spanish prefill, and Spain pages a message about Spain.
-  const whatsappHref = agentRoute || globalDeskRoute ? (spanishLabels ? CONTACT.whatsappBrokerUSEs : CONTACT.whatsappBroker) : spainMarket ? spainMarketWhatsapp(pathname) : spanishLabels ? CONTACT.whatsappUSEs : CONTACT.whatsappUS;
-  const actionLabel = gilmarRoute ? (spanishLabels ? "Registrarse" : "Register") : globalDeskRoute ? (spanishLabels ? "Consultar" : "Discuss property") : agentRoute ? (spanishLabels ? "Referir cliente" : "Refer a client") : buyerRoute
+  const whatsappHref = pageWhatsapp(pathname, spanishLabels);
+  const actionLabel = gilmarRoute ? (spanishLabels ? "Registrarse" : "Register") : globalDeskRoute ? (spanishLabels ? "Evaluar campaña" : "Campaign review") : spainOwnerRoute ? "Presentar mi propiedad" : agentRoute ? (spanishLabels ? "Referir cliente" : "Refer a client") : buyerRoute
     ? spanishLabels
       ? "Iniciar búsqueda"
       : "Start My Search"

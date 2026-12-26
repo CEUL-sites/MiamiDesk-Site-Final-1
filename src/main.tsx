@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, useLocation, Routes, Route, Navigate, createRoutesFromChildren, matchRoutes } from 'react-router-dom';
 import { lazyPage as lazy, type PreloadablePage } from './lib/lazyPage';
 import { HelmetProvider } from 'react-helmet-async';
+import { ChunkErrorBoundary } from './components/ChunkErrorBoundary';
 import { SchemaOrg } from './components/SEO/SchemaOrg';
 import { HtmlLang } from './components/SEO/HtmlLang';
 import { CookieBanner } from './components/CookieBanner';
@@ -57,7 +58,13 @@ const SellerThanksPage   = lazy(() => import('./pages/thanks/SellerThanksPage'))
 const BuyerThanksPage    = lazy(() => import('./pages/thanks/BuyerThanksPage'));
 const AgentThanksPage    = lazy(() => import('./pages/thanks/AgentThanksPage'));
 const JournalListPage    = lazy(() => import('./pages/JournalListPage'));
-const JournalPostPage    = lazy(() => import('./pages/JournalPostPage'));
+// The article text is a second file. Load it with the page, so the prerendered
+// article is not replaced by an empty one while it arrives.
+const JournalPostPage    = lazy(async () => {
+  const page = await import('./pages/JournalPostPage');
+  await page.preloadPost(window.location.pathname);
+  return page;
+});
 const EsHomePage         = lazy(() => import('./pages/es/EsHomePage'));
 const EsVenderPage       = lazy(() => import('./pages/es/EsVenderPage'));
 const EsComprarPage      = lazy(() => import('./pages/es/EsComprarPage'));
@@ -216,9 +223,11 @@ if (rootElement) {
           <BrowserRouter>
             <SchemaOrg />
             <HtmlLang />
-            <Suspense fallback={null}>
-              {routes}
-            </Suspense>
+            <ChunkErrorBoundary>
+              <Suspense fallback={null}>
+                {routes}
+              </Suspense>
+            </ChunkErrorBoundary>
             <Analytics />
             <SiteExtras />
             <AssistantDialog />
@@ -241,11 +250,12 @@ if (rootElement) {
   // Load the landing route's page chunk BEFORE the first render. Rendering
   // first would suspend, commit the null Suspense fallback and blank the
   // prerendered page until the chunk arrived (~400 ms on a mid-range phone).
-  // A failed preload (e.g. a stale chunk after a deploy) still mounts.
+  // A missing page file reloads the page once (see chunkReload.ts). If it still
+  // fails, the prerendered page stays: mounting would replace it with an error.
   const mount = () => createRoot(rootElement).render(app);
   const matches = matchRoutes(createRoutesFromChildren(routes.props.children), window.location.pathname);
   const leaf = matches?.[matches.length - 1]?.route.element as ReactElement | undefined;
   const preload = (leaf?.type as Partial<PreloadablePage<object>> | undefined)?.preload;
-  if (preload) preload().then(mount, mount);
+  if (preload) preload().then(mount, () => { if (!rootElement.childElementCount) mount(); });
   else mount();
 }

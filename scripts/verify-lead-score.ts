@@ -21,6 +21,8 @@ const timelineTier = (timeline: string) => scoreLead({ timeline }).signals.timel
 assert.equal(timelineTier("Immediately"), 30, "LeadForm / HeroSellerForm immediate");
 assert.equal(timelineTier("De inmediato"), 30, "Spanish immediate");
 assert.equal(timelineTier("0 – 3 months"), 30, "SellerIntakeForm spaced en-dash immediate");
+assert.equal(timelineTier("Ready now"), 30, "RanchListingForm immediate");
+assert.equal(timelineTier("Listo ahora"), 30, "RanchListingForm Spanish immediate");
 assert.equal(timelineTier("30-90 days"), 22, "LeadForm hyphen");
 assert.equal(timelineTier("30–90 days"), 22, "HeroSellerForm en-dash");
 assert.equal(timelineTier("30–90 días"), 22, "Spanish en-dash");
@@ -141,6 +143,16 @@ const pdfDownload = scoreLead({
 });
 assert.equal(pdfDownload.tier, "P3", "an exploratory content download is never urgent");
 assert.ok(pdfDownload.reasons.includes("Email only — no phone"));
+
+// A homepage owner who leaves the timeline unanswered gave a name, phone and
+// address: that is a call for today. Choosing "Exploring options" is a real answer.
+const homepageOwner = { name: "Test Owner", phone: "+13055550147", propertyAddress: "100 Test Lead Street, Miami, FL 33131", city: "Miami", formName: "seller-hero" };
+assert.equal(scoreLead({ ...homepageOwner, timeline: "" }).tier, "P2", "an unanswered timeline must not hold back a reachable owner");
+assert.equal(scoreLead({ ...homepageOwner, timeline: "Exploring options" }).tier, "P3", "an owner who says they are exploring");
+
+const addressOnly = scoreLead({ propertyAddress: "100 Test Lead Street, Miami, FL 33131", formName: "seller-valuation-step1" });
+assert.ok(addressOnly.reasons.includes("No contact details yet"));
+assert.ok(!addressOnly.reasons.includes("Email only — no phone"), "no email was given");
 
 assert.ok(
   hotSeller.score > pdfDownload.score,

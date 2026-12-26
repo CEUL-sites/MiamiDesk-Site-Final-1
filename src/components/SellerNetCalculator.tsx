@@ -185,7 +185,8 @@ export function SellerNetCalculator({ sourcePage, lang = "en" }: { sourcePage: s
           "bot-field": "",
           formRenderedAt: String(renderedAt.current),
           name, email, phone, propertyAddress: "", city: "",
-          timeline: "Exploring options",
+          // The calculator never asks for a timeline, so it must not send an answer.
+          timeline: "",
           message: summary,
           source: "net-proceeds-calculator",
           sourcePage,

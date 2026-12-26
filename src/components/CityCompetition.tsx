@@ -3,6 +3,7 @@ import "./service-pages.css";
 import { useEffect, useRef, useState } from "react";
 import { CONTACT } from "../constants";
 import { formatListingDate, mostRecentModification, type BridgeListing, type ListingsSearchResponse } from "../lib/listings";
+import { TAX_NOTE } from "../lib/propertyTax";
 import { ListingDetail } from "./listings/ListingDetail";
 import { LISTINGS_LEGAL } from "./listings/ListingsBrowser";
 import { PropertyCards } from "./listings/PropertyCards";
@@ -68,6 +69,7 @@ export function CityCompetition({ zone, condo = false, lang = "en" }: { zone: st
       <PropertyCards listings={listings} lang={lang} onOpen={setSelected} />
       <p className="ps-small ps-legal">
         {LISTINGS_LEGAL[lang]}{updated && ` ${t.current} ${updated}.`}
+        <br />{TAX_NOTE[lang]}
         <br />{CONTACT.licenseDisplay} · {CONTACT.brokerage} · {t.licence}
       </p>
       {selected && <ListingDetail listing={selected} lang={lang} onClose={() => setSelected(null)} />}

@@ -39,6 +39,9 @@
 .mr-table th { font-size: 15px; }
 .mr-table :is(th, td):nth-child(2) { text-align: right; font-variant-numeric: lining-nums tabular-nums; }
 .mr-table td:nth-child(2) { font-weight: 700; }
+.mr-table .ps-tax { display: block; margin-top: 4px; color: #46536b; font-size: 14px; font-weight: 500; }
+.mr-table .ps-tax :is(span, a) { display: block; }
+.mr-table .ps-tax a { padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
 .mr-table td:nth-child(3) { white-space: nowrap; }
 .mr-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 30px clamp(18px, 3vw, 40px); border-radius: 5px; background: #0b1e3f; color: #fff; }
 .mr-next p { max-width: 36em; margin-top: 8px; }

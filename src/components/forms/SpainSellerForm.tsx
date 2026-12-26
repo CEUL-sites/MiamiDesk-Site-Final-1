@@ -52,6 +52,7 @@ const COPY = {
     bandLabel: "Valor aproximado",
     bands: ["Menos de 500.000 €", "500.000 € – 1M €", "1M € – 3M €", "3M € – 10M €", "Más de 10M €", "Prefiero no decirlo"],
     timelineLabel: "Plazo",
+    timelineEmpty: "Plazo (opcional)",
     timelines: ["Explorando opciones", "De inmediato", "3–6 meses", "6–12 meses", "Más de 12 meses"],
     consent: "Acepto recibir respuesta por WhatsApp o email. Puede solicitar la baja en cualquier momento.",
     submit: "Solicitar valoración de encaje",
@@ -91,6 +92,7 @@ const COPY = {
     bandLabel: "Approximate value",
     bands: ["Under €500,000", "€500,000 – €1M", "€1M – €3M", "€3M – €10M", "Over €10M", "Prefer not to say"],
     timelineLabel: "Timeline",
+    timelineEmpty: "Timeline (optional)",
     timelines: ["Exploring options", "Immediately", "3–6 months", "6–12 months", "12+ months"],
     consent: "I agree to be contacted by WhatsApp or email. You may opt out at any time.",
     submit: "Request a fit assessment",
@@ -129,7 +131,8 @@ export function SpainSellerForm({
     role: "owner",
     propertyType: "",
     valueBand: "",
-    timeline: t.timelines[0],
+    // Unanswered until the owner picks one: a preset answer lowers the lead's call priority.
+    timeline: "",
     messagingConsent: "no",
   };
   const [form, setForm] = useState(initial);
@@ -390,6 +393,7 @@ export function SpainSellerForm({
           value={form.timeline}
           onChange={update("timeline")}
           className={selectCls}
+          placeholder={t.timelineEmpty}
         >
           {t.timelines.map((v) => (
             <option key={v}>{v}</option>

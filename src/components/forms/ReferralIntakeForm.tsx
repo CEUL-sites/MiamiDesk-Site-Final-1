@@ -154,8 +154,8 @@ function FullReferralIntakeForm({language = "en", initialPurpose = "agent_regist
           <select id={id("referralType")} name="referralType" className="form-input w-full" value={form.referralType} onChange={set("referralType")}>
             <option value="">{t("Select…", "Seleccionar…")}</option>
             {spainProgram && <option value={dominican?"Dominican Republic buyer":"Spain buyer"}>{dominican?t("Buyer in the Dominican Republic","Comprador en República Dominicana"):t("Buyer in Spain","Comprador en España")}</option>}
-            <option value="Buyer mandate — client buying in South Florida">{t("Buyer in South Florida", "Comprador en South Florida")}</option>
-            <option value="Seller mandate — client selling in South Florida">{t("Seller in South Florida", "Vendedor en South Florida")}</option>
+            <option value="Buyer mandate — client buying in South Florida">{t("Buyer in South Florida", "Comprador en el sur de Florida")}</option>
+            <option value="Seller mandate — client selling in South Florida">{t("Seller in South Florida", "Vendedor en el sur de Florida")}</option>
             <option value="Co-listing — joint MLS representation">{t("Co-listing / professional cooperation", "Colaboración profesional / co-listing")}</option>
             <option value="Spain inventory activation — developer / owner into Miami MLS">{t("International listing exposure", "Exposición internacional de propiedades")}</option>
             <option value="URG affiliation inquiry">{t("URG affiliation inquiry", "Consulta sobre afiliación a URG")}</option>
@@ -173,8 +173,8 @@ function FullReferralIntakeForm({language = "en", initialPurpose = "agent_regist
             <Field id={id("clientNeed")} label={t("Client requirement *", "Necesidad del cliente *")}>
               <select id={id("clientNeed")} required name="clientNeed" className="form-input w-full" value={form.clientNeed} onChange={set("clientNeed")}>
                 <option value="">{t("Select…", "Seleccionar…")}</option>
-                <option value="buyer">{dominican ? t("Buying in the Dominican Republic","Comprar en República Dominicana") : spainProgram ? t("Buying in Spain", "Comprar en España") : t("Buying in South Florida", "Comprar en South Florida")}</option>
-                <option value="seller">{t("Selling in South Florida", "Vender en South Florida")}</option>
+                <option value="buyer">{dominican ? t("Buying in the Dominican Republic","Comprar en República Dominicana") : spainProgram ? t("Buying in Spain", "Comprar en España") : t("Buying in South Florida", "Comprar en el sur de Florida")}</option>
+                <option value="seller">{t("Selling in South Florida", "Vender en el sur de Florida")}</option>
                 <option value="international_owner">{t("International property owner", "Propietario de un inmueble internacional")}</option>
               </select>
             </Field>

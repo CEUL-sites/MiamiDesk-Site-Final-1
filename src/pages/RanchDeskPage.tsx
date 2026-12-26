@@ -4,7 +4,7 @@ import { JsonLd } from "../components/SEO/JsonLd";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
-import { InViewVideo } from "../components/InViewVideo";
+import { LazyVideo } from "../components/LazyVideo";
 import { RanchListingForm, RANCH_WHATSAPP } from "../components/forms/RanchListingForm";
 import { FIGURES } from "../data/figures";
 
@@ -29,7 +29,7 @@ const COPY = {
     eyebrow: "Ranch Desk · Spain · Florida · Venezuela",
     h1a: "Sell your ranch to",
     h1b: "international buyers.",
-    sub: "A pricing read, a buyer profile and a marketing plan that puts your ranch or farmland in front of Latin American, U.S. and European buyers.",
+    sub: "A pricing read, a complete property file and a marketing plan that presents your ranch or farmland to agents who represent buyers, in Florida and abroad.",
     ctaPrimary: "List my ranch",
     ctaWhatsApp: "WhatsApp Carlos",
     cardEyebrow: "Your ranch listing advisor",
@@ -57,7 +57,7 @@ const COPY = {
     illustrative: "Illustrative image",
     heroIllustrative: "Background video: illustrative images, not actual listings.",
     agentsLine:
-      "We cooperate with licensed local agents who know your area, and with international agents who bring buyers from abroad.",
+      "We cooperate with licensed local agents who know your area, and with agents in Florida and abroad who represent buyers.",
     mgmtEyebrow: "Ranch management, coordinated",
     mgmtH2: "We can coordinate the management of your ranch while it sells.",
     mgmtBody:
@@ -73,19 +73,19 @@ const COPY = {
     faqs: [
       { q: "Which ranches do you list?", a: "Cattle ranches, rural fincas and farmland with a main house in Spain, Florida and Venezuela, for owners, heirs and the agents who represent them." },
       { q: "Do I have to stop running the ranch to sell it?", a: "No. If you prefer, we coordinate ranch management while it is on the market, to help keep the operation documented for buyers." },
-      { q: "Who will see my ranch?", a: "Licensed local agents in your area and international agents with buyers in Latin America, the United States and Europe. Florida ranches are marketed through United Realty Group and the MLS. No sale result is guaranteed." },
+      { q: "Who will see my ranch?", a: "Licensed local agents in your area and agents in Florida and abroad who represent buyers. Florida ranches are marketed through United Realty Group and the MLS. No sale result is guaranteed." },
     ],
     breadcrumb: "Ranch & Farmland Sales",
   },
   es: {
     title: "Venta de fincas rústicas y ganaderas | Ranch Desk",
     description:
-      "Fincas rústicas y ganaderas en el norte de España, Florida y Venezuela, presentadas a compradores internacionales junto a agencias locales con licencia.",
+      "Fincas rústicas y ganaderas en el norte de España, Florida y Venezuela, presentadas a agentes que representan a compradores, junto a agencias locales con licencia.",
     ogTitle: "Ranch Desk · Venda su finca a compradores internacionales",
     eyebrow: "Ranch Desk · España · Florida · Venezuela",
     h1a: "Venda su finca a",
     h1b: "compradores internacionales.",
-    sub: "Una lectura de precio, un perfil de comprador y un plan de comercialización que lleva su finca rústica o ganadera ante compradores latinoamericanos, estadounidenses y europeos.",
+    sub: "Una lectura de precio, una ficha completa de la propiedad y un plan de comercialización que presenta su finca rústica o ganadera a agentes que representan a compradores, en Florida y en otros países.",
     ctaPrimary: "Vender mi finca",
     ctaWhatsApp: "WhatsApp con Carlos",
     cardEyebrow: "Su asesor para vender la finca",
@@ -113,7 +113,7 @@ const COPY = {
     illustrative: "Imagen ilustrativa",
     heroIllustrative: "Vídeo de fondo: imágenes ilustrativas, no propiedades en venta.",
     agentsLine:
-      "Cooperamos con agentes locales con licencia que conocen su zona y con agentes internacionales que traen compradores del exterior.",
+      "Cooperamos con agentes locales con licencia que conocen su zona y con agentes de Florida y de otros países que representan a compradores.",
     mgmtEyebrow: "Gestión de la finca, coordinada",
     mgmtH2: "Podemos coordinar la gestión de su finca mientras se vende.",
     mgmtBody:
@@ -129,7 +129,7 @@ const COPY = {
     faqs: [
       { q: "¿Qué fincas comercializan?", a: "Fincas ganaderas, fincas rústicas y tierra agrícola con vivienda en el norte de España, Florida y Venezuela, para propietarios, herederos y los agentes que los representan." },
       { q: "¿Tengo que dejar de explotar la finca para venderla?", a: "No. Si lo prefiere, coordinamos la gestión de la finca mientras está en venta, para ayudar a mantener la explotación documentada ante los compradores." },
-      { q: "¿Quién verá mi finca?", a: "Agentes locales con licencia de su zona y agentes internacionales con compradores en Latinoamérica, Estados Unidos y Europa. Los ranchos de Florida se comercializan a través de United Realty Group y el MLS. No se garantiza ningún resultado de venta." },
+      { q: "¿Quién verá mi finca?", a: "Agentes con licencia que trabajan en su zona y agentes de Florida y de otros países que representan a compradores. Los ranchos de Florida se comercializan a través de United Realty Group y el MLS. No se garantiza ningún resultado de venta." },
     ],
     breadcrumb: "Venta de fincas rústicas",
   },
@@ -212,16 +212,11 @@ export default function RanchDeskPage({ lang = "en" }: { lang?: Lang }) {
 
         {/* ── Hero: the three ranch markets fade behind the headline ── */}
         <section className="relative overflow-hidden bg-[#091622] px-6 pb-12 pt-24 text-white md:pb-16 md:pt-32">
-          <video
+          <LazyVideo
+            idle
             className="absolute inset-0 h-full w-full object-cover"
             src="/videos/ranch_markets_hero.mp4"
             poster="/images/ranch/ranch-hero-poster.webp"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-hidden="true"
           />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#091622]/95 via-[#091622]/80 to-[#091622]/60" />
 
@@ -281,7 +276,7 @@ export default function RanchDeskPage({ lang = "en" }: { lang?: Lang }) {
           <div className="mx-auto max-w-6xl">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-gold-ink">{t.marketsEyebrow}</p>
             <h2 className="mt-3 font-serif text-4xl leading-tight text-navy-deep md:text-5xl">
-              {t.marketsH2a} <em className="italic text-gold">{t.marketsH2b}</em>
+              {t.marketsH2a} <em className="italic text-gold-ink">{t.marketsH2b}</em>
             </h2>
             <div className="mt-10 grid gap-5 md:grid-cols-3">
               {t.markets.map((m) => (
@@ -291,7 +286,7 @@ export default function RanchDeskPage({ lang = "en" }: { lang?: Lang }) {
                     <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-gold-ink">{m.region}</p>
                     <h3 className="font-serif text-2xl leading-snug text-navy-deep">{m.name}</h3>
                     <p className="font-sans text-[15px] leading-relaxed text-ink-primary/70">{m.body}</p>
-                    <p className="mt-auto pt-1 font-sans text-xs text-ink-primary/50">{t.illustrative}</p>
+                    <p className="mt-auto pt-1 font-sans text-xs text-ink-primary/70">{t.illustrative}</p>
                   </div>
                 </article>
               ))}
@@ -322,22 +317,21 @@ export default function RanchDeskPage({ lang = "en" }: { lang?: Lang }) {
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-gold-ink">{t.formEyebrow}</p>
               <h2 className="mt-3 font-serif text-4xl leading-tight text-navy-deep">
-                {t.formH2a} <em className="italic text-gold">{t.formH2b}</em>
+                {t.formH2a} <em className="italic text-gold-ink">{t.formH2b}</em>
               </h2>
               <p className="mt-3 mb-6 font-sans text-[15px] leading-relaxed text-ink-primary/70">{t.formSub}</p>
               <RanchListingForm lang={lang} sourcePage={`ranch-desk-${lang}`} />
             </div>
             <figure className="flex flex-col gap-3">
               <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-navy-deep bg-cover bg-center" style={{ backgroundImage: "url(/images/urg-corporate-hq-aerial.webp)" }}>
-                <InViewVideo
+                <video
+                  controls
+                  muted
+                  playsInline
+                  preload="none"
                   src="/videos/urg_corporate_hq.mp4"
                   poster="/images/urg-corporate-hq-aerial.webp"
-                  title={t.urgVideoTitle}
-                  muted
-                  autoPlay
-                  loop
-                  playsInline
-                  preload="metadata"
+                  aria-label={t.urgVideoTitle}
                   className="absolute inset-0 h-full w-full object-cover"
                 />
               </div>

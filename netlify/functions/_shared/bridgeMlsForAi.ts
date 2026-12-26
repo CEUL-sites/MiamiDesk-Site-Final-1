@@ -1,4 +1,6 @@
 import type { AiDeskIntent } from "./aiDeskIntentRouter";
+import type { TaxEstimate } from "../../../src/lib/propertyTax";
+import { taxEstimate } from "./propertyTax";
 
 const getBridgeToken = () => (process.env.BRIDGE_API_TOKEN ?? "").trim();
 const getBridgeBase = () => {
@@ -20,6 +22,7 @@ export type SafeMlsRecord = {
   bathrooms?: number;
   squareFeet?: number;
   daysOnMarket?: number;
+  tax?: TaxEstimate;
   listingPhotoUrl?: string;
 };
 
@@ -34,7 +37,7 @@ export type AiMlsContext = {
 };
 
 const DISCLAIMER =
-  "MLS information is deemed reliable but not guaranteed and is subject to change, prior sale, withdrawal, price change, correction, or MLS update. Carlos can verify the details directly.";
+  "MLS information is deemed reliable but not guaranteed and is subject to change, prior sale, withdrawal, price change, correction, or MLS update. Carlos can verify the details directly. Estimated property tax is the list price multiplied by the county average rate: rates may vary within a county, and it does not include all non-ad valorem assessments, or exemptions, discounts and other tax benefits, including the transfer of a homestead assessment difference.";
 
 const NO_DATA =
   "I do not have confirmed MLS data for that request at this moment. Carlos can review the MLS directly and respond with verified information.";
@@ -72,7 +75,7 @@ const toNumber = (value: unknown) => {
 
 const toStringValue = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : undefined);
 
-const sanitizeRecord = (record: BridgeRecord): SafeMlsRecord => ({
+export const sanitizeRecord = (record: BridgeRecord): SafeMlsRecord => ({
   mlsNumber: toStringValue(record.ListingId),
   address: toStringValue(record.UnparsedAddress),
   city: toStringValue(record.City),
@@ -84,10 +87,12 @@ const sanitizeRecord = (record: BridgeRecord): SafeMlsRecord => ({
   bathrooms: toNumber(record.BathroomsTotalInteger) ?? toNumber(record.BathroomsTotalDecimal),
   squareFeet: toNumber(record.LivingArea),
   daysOnMarket: toNumber(record.DaysOnMarket),
+  // A rent is not a price to estimate property tax from.
+  tax: taxEstimate(record.CountyOrParish, /lease|rent/i.test(String(record.PropertyType)) ? undefined : record.ListPrice),
   listingPhotoUrl: pickPhotoUrl(record.Media),
 });
 
-const describeRecords = (records: SafeMlsRecord[]) => {
+export const describeRecords = (records: SafeMlsRecord[]) => {
   if (records.length === 0) return NO_DATA;
 
   return records
@@ -103,6 +108,8 @@ const describeRecords = (records: SafeMlsRecord[]) => {
         record.bathrooms ? `${record.bathrooms} baths` : undefined,
         record.squareFeet ? `${record.squareFeet.toLocaleString()} sq ft` : undefined,
         record.daysOnMarket ? `${record.daysOnMarket} days on market` : undefined,
+        record.tax?.annual ? `estimated property tax: $${Math.round(record.tax.annual).toLocaleString("en-US")} a year` : undefined,
+        record.tax ? `${record.tax.county ?? "county"} property tax estimator: ${record.tax.url}` : undefined,
       ].filter(Boolean);
       return facts.join("; ");
     })
@@ -145,6 +152,7 @@ export const getBridgeMlsContextForAi = async (intent: AiDeskIntent): Promise<Ai
     "ListingKey",
     "UnparsedAddress",
     "City",
+    "CountyOrParish",
     "PostalCode",
     "ListPrice",
     "BedroomsTotal",

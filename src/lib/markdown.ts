@@ -1,3 +1,4 @@
+import { loadChunk } from './chunkReload';
 import journalIndex from '../data/journalIndex.json';
 
 // Lazy loaders for on-demand article body rendering — splits each markdown
@@ -209,7 +210,7 @@ function markdownToHtml(md: string): string {
         const posterAttr = poster ? ` poster="${poster}"` : '';
         html.push(
           `<figure class="my-10"><video src="${src}"${posterAttr} controls playsinline muted preload="metadata" aria-label="${caption}" class="w-full max-h-[80vh] bg-navy border border-bone"></video>` +
-            (img[1] ? `<figcaption class="mt-3 text-sm text-navy/60">${inline(img[1])}</figcaption>` : '') +
+            (img[1] ? `<figcaption class="mt-3 text-sm text-navy/70">${inline(img[1])}</figcaption>` : '') +
             '</figure>',
         );
         continue;
@@ -264,7 +265,7 @@ export async function loadPostHtml(slug: string): Promise<string> {
   const loader = postLoaders[loaderKey];
   if (!loader) return '';
 
-  const raw = await loader();
+  const raw = await loadChunk(loader);
   const { body } = parseFrontmatter(raw);
   const html = markdownToHtml(body);
   htmlCache.set(slug, html);
