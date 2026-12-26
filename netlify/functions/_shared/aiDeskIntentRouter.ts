@@ -167,12 +167,84 @@ const BUY_WORDS = ["buy", "buying", "purchase", "looking for", "searching for", 
 // "List" is the owner's word too ("my house is ready to list for sale"), so it counts as selling
 // unless the visitor is buying and their home is only a landmark ("list homes for sale near my apartment").
 const LIST_WORDS = ["list", "listing", "get for"];
-const LANDMARK_HOME_RE = new RegExp(`(?<![\\p{L}\\p{N}])(?:near|nearby|close to|next to|around|by|than|like|similar to)\\s+${OWN_HOME_RE.source}`, "giu");
+const LANDMARK_HOME_RE = new RegExp(`(?<![\\p{L}\\p{N}])(?:near|nearby|close to|next to|around|by|than|like|similar to|cerca de|junto a|al lado de|parecid[oa]s? a|similar(?:es)? a)\\s+${OWN_HOME_RE.source}`, "giu");
 const homeIsOnlyLandmark = (text: string) => !OWN_HOME_RE.test(text.replace(LANDMARK_HOME_RE, " "));
+
+// Spanish buyers type "en venta" ("¿Qué casas hay en venta en Weston?"), but so do owners ("tengo la casa en
+// venta y no hay ofertas"). "Venta" stays a seller's word unless one message is a home search from its first
+// word to its last, and nothing else the visitor wrote sounds like an owner. An unknown word keeps the seller
+// reading: quoting other owners' prices to a seller is the worse mistake.
+const HOMES_ES = "casas?|casitas?|apartamentos?|aptos?|departamentos?|deptos?|condominios?|condos?|townhouses?|townhomes?|propiedad(?:es)?|viviendas?|inmuebles?|pisos?|penthouses?|villas?|estudios?";
+const FOR_SALE_ES_RE = new RegExp(`(?<![\\p{L}\\p{N}])(?:(?:en|a\\s+la)\\s+venta|(?:${HOMES_ES})\\s+(?:de|para(?:\\s+la)?)\\s+venta)(?![\\p{L}\\p{N}])`, "giu");
+const plainEs = (text: string) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const HOME_SEARCH_WORDS_ES = new Set(
+  [
+    "a al algo algun alguna algunas alguno algunos con cual cuales cuantas cuantos de del desde donde e el en entre es estan hasta hay la las los mas me menos muy nos o para por que son su sus tan tiene tienen tienes todas todos un una unas uno unos y ya",
+    "hola buen buena buenas bueno buenos dia dias tarde tardes noche noches gracias favor saludos ahora ahorita hoy actualmente disponible disponibles",
+    "ayudame ayudenme avisame busca buscan buscando buscamos buscar busco comprar compramos compro dame deme desea deseo ensename enseneme enviame gustaria interesa interesan mandame mostrarme muestrame muestreme necesita necesitamos necesito opcion opciones queremos quiere quieren quiero quisiera quisieramos ver",
+    "agua alberca amplia amplias bano banos barata baratas barato baratos bonita bonitas buenas cerca cochera comunidad cerrada cuarto cuartos cuadrados dormitorio dormitorios economica economicas economico economicos escuelas estacionamiento familia familiar familiares frente garage garaje grande grandes habitacion habitaciones jardin lago lujo mar metros moderna modernas nueva nuevas nuevo nuevos patio pequena pequenas pequeno pequenos pies piscina planta plantas playa primera recamara recamaras remodelada remodeladas segura terraza unifamiliar unifamiliares vista vistas",
+    "area ciudad condado norte sur este oeste zona florida broward dade miami",
+    "dos tres cuatro cinco alrededor cuesta cuestan dolar dolares k m m2 maximo mil millon millones minimo presupuesto usd",
+  ].join(" ").split(" ").concat(SOUTH_FLORIDA_CITIES.flatMap((city) => city.toLowerCase().split(" "))),
+);
+/** Every word belongs to a home search: "Busco casas en venta en Doral con piscina hasta 900 mil". */
+const isHomeSearchEs = (message: string) => {
+  // Phrases about the buyer, not about a home they own.
+  const text = plainEs(message.replace(LANDMARK_HOME_RE, " "))
+    .replace(/\bestoy (?:buscando|(?:muy )?interesad[oa] en)\b/g, " ")
+    .replace(/\btengo (?:un )?presupuesto\b/g, " ")
+    .replace(/\bmi (?:espos[oa]|marido|mujer|pareja|familia) (?=y yo |(?:busca|quiere|necesita)\b)(?:y yo )?/g, " ")
+    .replace(/\bmi (?=(?:primer|proxim|futur)[ao]? )/g, " ")
+    .replace(/\b(primera|primer|proxima|proximo|futura|futuro) (?=[a-z])/g, " ");
+  if (!new RegExp(`\\b(?:${HOMES_ES}|algo|que hay)\\b`).test(text)) return false;
+  // "La casa", "el apartamento": one particular home. "En venta casa en Doral": an owner's ad. So is a phone number.
+  if (new RegExp(`\\b(?:la|el|su) (?:${HOMES_ES})\\b`).test(text) || /^\W*en venta\b/.test(text) || /\d{3}\D{0,2}\d{3}\D{0,2}\d{4}/.test(text)) return false;
+  return hasOnlySearchWordsEs(text);
+};
+const hasOnlySearchWordsEs = (message: string) =>
+  (plainEs(message).replace(FOR_SALE_ES_RE, " ").match(/[a-z0-9.,]*[a-z0-9]/g) ?? []).every(
+    (word) => /^\d[\d.,]*(?:k|m|mil)?$/.test(word) || HOME_SEARCH_WORDS_ES.has(word) || new RegExp(`^(?:${HOMES_ES})$`).test(word),
+  );
+const OWNER_TALK_ES_RE = new RegExp(
+  `\\b(?:(?:mis?|nuestr[oa]s?) (?!(?:primer|proxim|futur|nuev))(?:(?!(?:busca|quiere|necesita)n?\\b)[a-z0-9]+ ){0,2}(?:${HOMES_ES})|(?:la|el|las|los) (?:mi[oa]s?|nuestr[oa]s?|actual)|(?:es|son) nuestr[oa]s?|mi[oa]s?|duen[oa]s?|propietari[oa]s?|hered[a-z]+|herencia|inquilin[oa]s?|vend[a-z]+|ofrez[a-z]+|ofrec[a-z]+|pon(?:er|go|ga|dr|ie)[a-z]*|puse|puest[oa]|sacar[a-z]*|publicar[a-z]*|anunciar[a-z]*|listar[a-z]*|comprador(?:es)?|nadie|competencia|compit[a-z]+|tasacion|avaluo|comision|cuanto (?:pedir|pido|pediria)|vivo ahi|(?:la|lo) (?:tengo|tenemos|tenia)|(?:tengo|tenemos|tenia|teniamos|tuve) (?:en venta|(?:(?:una?|la|el|dos|tres|[0-9]+) (?:[a-z]+ )?)?(?:${HOMES_ES})))\\b`,
+);
+// "Casa en venta en Doral 3 cuartos" is a search, but also how an owner words an ad. On its own it counts as a
+// search; beside other messages, only if they are searches too.
+const ASKS_TO_SEE_HOMES_ES_RE =
+  /\b(?:casas|apartamentos|aptos|departamentos|deptos|condominios|condos|townhouses|propiedades|viviendas|inmuebles|penthouses|estudios|que|cuales|cuantas|cuantos|hay|tienen?|algun[oa]?|busc[a-z]+|compr[a-z]+|quier[a-z]+|queremos|quisier[a-z]+|necesit[a-z]+|interes[a-z]+|ver|muestr[a-z]+|ensen[a-z]+)\b/;
+const talksLikeOwnerEs = (texts: string[]) => texts.some((text) => OWNER_TALK_ES_RE.test(plainEs(text.replace(LANDMARK_HOME_RE, " "))));
+const userTexts = (messages: DeskMessage[]) => messages.filter((message) => message.role === "user").map((message) => message.content);
+const searchesForSaleEs = (messages: DeskMessage[]) => {
+  const texts = userTexts(messages);
+  const searches = texts.filter((text) => text.search(FOR_SALE_ES_RE) >= 0 && isHomeSearchEs(text));
+  if (!searches.length || talksLikeOwnerEs(texts)) return false;
+  return searches.some((text) => ASKS_TO_SEE_HOMES_ES_RE.test(plainEs(text))) || texts.every((text) => isHomeSearchEs(text) || hasOnlySearchWordsEs(text));
+};
+
+/** "Quiero comprar una casa en Doral por unos 800.000 dólares". Read only from a clean home search, so a down payment, fee or past sale never counts. */
+const budgetFromSearchEs = (messages: DeskMessage[]): Pick<AiDeskIntent, "budgetMin" | "budgetMax"> => {
+  const texts = userTexts(messages);
+  if (talksLikeOwnerEs(texts)) return {};
+  for (const text of texts) {
+    const found = plainEs(text).match(/\bpor (?:unos|alrededor de) \$?\s*(\d[\d.,]*\d|\d)\s*(millones|millon|mil|k)?\b(?!\s*(?:\d|pies|metros|m2|m\b))/);
+    if (!found || !isHomeSearchEs(text)) continue;
+    const digits = /^\d{1,3}(?:[.,]\d{3})+$/.test(found[1]) ? found[1].replace(/[.,]/g, "") : found[1].replace(",", ".");
+    const amount = Number(digits) * (found[2]?.startsWith("millon") ? 1_000_000 : found[2] ? 1_000 : 1);
+    if (amount >= 50_000 && amount <= 100_000_000) return { budgetMin: Math.round(amount * 0.85), budgetMax: Math.round(amount * 1.15) };
+  }
+  return {};
+};
+
+// "Quiero poner mi casa en venta", "mi casa lleva seis meses en venta": an owner, also when moving away.
+const OFFERS_OWN_HOME_ES_RE = new RegExp(
+  `(?<![\\p{L}\\p{N}])(?:poner|pongo|pondr[eé]|sacar|publicar|anunciar|listar)\\s+(?:(?:en|a\\s+la)\\s+venta\\s+)?${OWN_HOME_RE.source}|${OWN_HOME_RE.source}(?:\\s+[\\p{L}\\p{N}]+){0,4}?\\s+(?:est[aá]|lleva|sigue|estuvo|estaba)(?:\\s+[\\p{L}\\p{N}]+){0,4}?\\s+(?:en|a\\s+la)\\s+venta`,
+  "iu",
+);
 
 /** The visitor owns the home and asks about selling it or what it is worth. */
 const asksAboutOwnSale = (text: string) => {
   if (!OWN_HOME_RE.test(text)) return false;
+  if (OFFERS_OWN_HOME_ES_RE.test(text)) return true;
   if (hasWord(text, OWN_SALE_WORDS)) return true;
   const buying = hasWord(text, BUY_WORDS);
   if (hasWord(text, LIST_WORDS) && !(buying && homeIsOnlyLandmark(text))) return true;
@@ -192,7 +264,9 @@ const classifyVisitor = (messages: DeskMessage[], pagePath?: string): AiDeskInte
   const userText = normalizeUserText(messages);
   const pageHint = typeof pagePath === "string" ? pagePath.split(/[?#]/)[0].replace(/[-/_]+/g, " ") : "";
   const city = detectCity(userText) ?? (pageHint ? detectCity(pageHint) : undefined);
-  const budget = parseBudget(userText);
+  const stated = parseBudget(userText);
+  const budget = stated.budgetMin || stated.budgetMax ? stated : budgetFromSearchEs(messages);
+  const searchingEs = searchesForSaleEs(messages);
   // Reply language follows the visitor's LATEST message, not the whole thread or the page.
   const latestUser = [...messages].reverse().find((m) => m.role === "user")?.content ?? userText;
   const language = detectLanguage(latestUser);
@@ -266,7 +340,7 @@ const classifyVisitor = (messages: DeskMessage[], pagePath?: string): AiDeskInte
   }
 
   if (
-    hasWord(userText, ["sell", "selling", "seller", "listing", "valuation", "vender", "venta", "valorar", "valoración", "valoracion"]) ||
+    hasWord(searchingEs ? userText.replace(FOR_SALE_ES_RE, " ") : userText, ["sell", "selling", "seller", "listing", "valuation", "vender", "venta", "valorar", "valoración", "valoracion"]) ||
     hasAny(userText, ["list my", "home worth", "value my", "property value", "cuanto vale", "cuánto vale", "seller strategy"]) ||
     asksAboutOwnSale(userText)
   ) {
@@ -275,7 +349,8 @@ const classifyVisitor = (messages: DeskMessage[], pagePath?: string): AiDeskInte
 
   if (
     hasWord(userText, ["buy", "buyer", "buying", "purchase", "showing", "comprar", "comprador", "busco", "buscando"]) ||
-    hasAny(userText, ["looking for", "searching for", "homes for sale", "condos for sale"])
+    hasAny(userText, ["looking for", "searching for", "homes for sale", "condos for sale"]) ||
+    searchingEs
   ) {
     return { visitorType: "south_florida_buyer", mlsNeed: city ? "buyer_search" : "none", language, city, propertyType, ...budget, confidence: "high" };
   }
