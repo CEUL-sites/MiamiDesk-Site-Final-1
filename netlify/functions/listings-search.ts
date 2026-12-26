@@ -13,11 +13,11 @@ const CACHE_TTL_MS = 1800 * 1000; // 30-minute cache for listings page
 const MAX_CACHED = 200;
 
 const REQUIRED = [
-  "ListingId", "ListingKey", "UnparsedAddress", "City", "StateOrProvince", "PostalCode", "ListPrice",
+  "ListingId", "ListingKey", "UnparsedAddress", "City", "CountyOrParish", "StateOrProvince", "PostalCode", "ListPrice",
   "BedroomsTotal", "BathroomsTotalDecimal", "LivingArea", "PropertyType", "PropertySubType",
   "StandardStatus", "DaysOnMarket", "ListOfficeName", "ModificationTimestamp", "Media",
 ];
-const OPTIONAL = [...OPT_OUT_FIELDS, ...CONTACT_FIELDS, "CountyOrParish", "Latitude", "Longitude", "Coordinates"];
+const OPTIONAL = [...OPT_OUT_FIELDS, ...CONTACT_FIELDS, "Latitude", "Longitude", "Coordinates"];
 
 const json = (statusCode: number, body: string, cacheStatus?: string) => ({
   statusCode,
