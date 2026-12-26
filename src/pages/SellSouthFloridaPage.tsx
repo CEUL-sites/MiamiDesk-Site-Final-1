@@ -6,6 +6,7 @@ import { SellerVideoExplainers } from "../components/SellerVideoExplainers";
 import { Helmet } from "react-helmet-async";
 import { JsonLd } from "../components/SEO/JsonLd";
 import { Navbar } from "../components/Navbar";
+import { PageExplainer } from "../components/PageExplainer";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { DesktopStickyCTA } from "../components/DesktopStickyCTA";
@@ -141,6 +142,7 @@ export default function SellSouthFloridaPage() {
             </div>
           </section>
 
+          <PageExplainer film="sellers" />
           <div id="selling-system"><SellerSellingSystem /></div>
           <HomeWhyAgents />
           <SellerVideoExplainers />

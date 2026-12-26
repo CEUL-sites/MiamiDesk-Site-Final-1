@@ -7,6 +7,7 @@ import { ClosedSalesTicker } from "../components/ClosedSalesTicker";
 import { HomeNetwork, HomeSaleNumbers, HomeWhyAgents } from "../components/HomeBelowTicker";
 import { ListingsBrowser } from "../components/listings/ListingsBrowser";
 import { HomepageListingApproach } from "../components/HomepageListingApproach";
+import { PageExplainer } from "../components/PageExplainer";
 import { Proof } from "../components/Proof";
 import { TwoSides } from "../components/TwoSides";
 import { HomepageObjectives } from "../components/HomepageObjectives";
@@ -54,6 +55,7 @@ export default function HomePage() {
         <Hero onAddressSubmit={handleHeroAddressSubmit} />
         {/* Month-to-date closed sales (other brokerages), live from the MLS IDX feed. */}
         <ClosedSalesTicker period="month" />
+        <PageExplainer film="home" />
         <HomeWhyAgents />
         {/* Keep the seller story and intake together before the secondary journeys. */}
         <HomepageConsultation
