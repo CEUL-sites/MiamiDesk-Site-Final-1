@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { JsonLd } from "../components/SEO/JsonLd";
 import { Navbar } from "../components/Navbar";
+import { PageExplainer } from "../components/PageExplainer";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { BuyerBrief, BuyerChecks, BuyerFromAbroad, BuyerHero } from "../components/BuyerSections";
@@ -133,6 +134,7 @@ export default function BuyersPage() {
           {/* Month-to-date closed sales (other brokerages), live from the MLS IDX feed. */}
           <ClosedSalesTicker period="month" />
           <ListingsBrowser compact />
+          <PageExplainer film="buyers" />
           <BuyerBrief />
           <ProofStrip />
           <BuyerChecks />

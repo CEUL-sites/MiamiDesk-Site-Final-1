@@ -11,6 +11,7 @@ import { HomeWhyAgents } from "../components/HomeBelowTicker";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { Navbar } from "../components/Navbar";
 import { NextSteps } from "../components/NextSteps";
+import { PageExplainer } from "../components/PageExplainer";
 import { Explore } from "../components/PageGuide";
 import { PortalBrowser } from "../components/portal/PortalBrowser";
 import { JsonLd } from "../components/SEO/JsonLd";
@@ -129,6 +130,7 @@ export function GlobalDeskBody({ lang }: { lang: Lang }) {
       <div className="sv" lang={lang}>
         <GlobalDeskHero lang={lang} />
         <CooperationRoutes lang={lang} compact />
+        <PageExplainer film={lang === "es" ? "globalDeskEs" : "globalDeskEn"} />
 
         <GlobalDeskWork lang={lang}>
           <div id="brokerage-partnership" className="sv-invite scroll-mt-24">

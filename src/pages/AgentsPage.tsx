@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { JsonLd } from "../components/SEO/JsonLd";
 import { Navbar } from "../components/Navbar";
+import { PageExplainer } from "../components/PageExplainer";
 import { Footer } from "../components/Footer";
 import { MobileStickyCTA } from "../components/MobileStickyCTA";
 import { AgentCarlos, AgentHero, AgentIntake, AgentPaths, AgentProof, JoinUrg } from "../components/AgentSections";
@@ -108,6 +109,7 @@ export default function AgentsPage() {
         <div className="sv">
           <AgentHero />
           <AgentProof />
+          <PageExplainer film="agents" />
           <AgentPaths />
           <AgentIntake referral={<ReferralIntakeForm initialPurpose="client_referral" />} listing={<AgencyPartnerForm />} />
           <AgentCarlos />
