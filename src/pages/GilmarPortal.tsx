@@ -46,7 +46,7 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
   const [edition,setEdition]=useState("");
   const [focus,setFocus]=useState<number|null>(null);
   const title=dr?t("Dominican Republic real estate","Viviendas en República Dominicana"):t("Spain real estate for Florida agents","Inmuebles en España para agentes de Florida");
-  const desc=dr?t("Compare Bonita Beach and Bonita Golf in Cap Cana. Review floor plans with your client before requesting a specific unit.","Compara Bonita Beach y Bonita Golf en Cap Cana. Revisa los planos con tu cliente antes de consultar por una unidad."):t("Bring your client’s search to GILMAR. Our teams in Spain and Florida coordinate property details and visits through you.","Traslada la búsqueda de tu cliente a GILMAR. Los equipos de España y Florida coordinan contigo la información y las visitas.");
+  const desc=dr?t("Compare Bonita Beach and Bonita Golf in Cap Cana. Review floor plans with your client before requesting a specific unit.","Compare Bonita Beach y Bonita Golf en Cap Cana. Revise los planos con su cliente antes de consultar por una unidad."):t("Bring your client’s search to GILMAR. Our teams in Spain and Florida coordinate property details and visits through you.","Traslade la búsqueda de su cliente a GILMAR. Los equipos de España y Florida coordinan con usted la información y las visitas.");
   const href="https://homesprofessional.com"+(dr?island:base);
   const market=dr?t("Dominican Republic","República Dominicana"):t("Spain","España");
   const selected=homes.filter(([i])=>saved.includes(i)).map(h=>h[1]).join(", ");
@@ -85,7 +85,7 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
     <main id="main-content" className="gcp" lang={lang}>
       <nav aria-label="GILMAR" className="gc-nav">
         <a href={base+suffix}><img src="/images/gilmar/gilmar-logo-trimmed.png" alt="GILMAR"/></a>
-        <span>{t("Florida Agent Desk","Agentes de Florida")}</span>
+        <span>{t("Miami Global Desk","Miami Global Desk")}</span>
         <div><a href={base+suffix} aria-current={!dr?"page":undefined}>{t("Spain","España")}</a>
         <a href={island+suffix} aria-current={dr?"page":undefined}>{t("Dominican Republic","Rep. Dominicana")}</a>
         <button aria-pressed={only} onClick={()=>{reset();setOnly(!only);requestAnimationFrame(results)}}><Heart size={17}/>{t("Saved","Guardadas")} ({saved.length})</button></div>
@@ -94,8 +94,8 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
         <a href={"/"+suffix}>HomesProfessional <ArrowUpRight size={15}/></a>
       </nav>
       <section className="gc-poster" style={{backgroundImage:"linear-gradient(90deg,rgba(5,22,51,.93),rgba(8,26,52,.56) 37%,transparent 84%),url("+hero+")"}}>
-        <h1>{t("Find a home","Encuentra casa")}<br/>{dr?t("in Cap Cana","en Cap Cana"):t("in Spain","en España")}</h1>
-        <p>{dr?t("Compare Bonita Beach and Bonita Golf floor plans before requesting a unit for your client.","Compara los planos de Bonita Beach y Bonita Golf antes de consultar por una unidad."):t("Build a shortlist for your client. We’ll coordinate availability and visits with GILMAR through you.","Prepara una selección para tu cliente. Coordinaremos contigo la disponibilidad y las visitas con GILMAR.")}</p>
+        <h1>{t("Find a home","Encuentre casa")}<br/>{dr?t("in Cap Cana","en Cap Cana"):t("in Spain","en España")}</h1>
+        <p>{dr?t("Compare Bonita Beach and Bonita Golf floor plans before requesting a unit for your client.","Compare los planos de Bonita Beach y Bonita Golf antes de consultar por una unidad."):t("Build a shortlist for your client. We’ll coordinate availability and visits with GILMAR through you.","Prepare una selección para su cliente. Coordinaremos con usted la disponibilidad y las visitas con GILMAR.")}</p>
         <button onClick={()=>show(-1)}><Play size={16} fill="currentColor"/>{t("Watch collection","Ver vídeo")}</button>
         <a href="#client-referral" onClick={()=>setPurpose("client_referral")}>{t("Refer a client","Presentar cliente")} →</a>
         {dr&&<small>Bonita Beach · {t("Rendering","Recreación")}</small>}
@@ -114,8 +114,8 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
         <header><h2>{only?t("Saved homes","Viviendas guardadas"):dr?"Cap Cana":t("Madrid collection","Colección Madrid")}</h2>
         <span role="status">{list.length} / {dr?3:6} {t("dossiers","dosieres")}</span>
         <select aria-label={t("Sort","Ordenar")} value={sort} onChange={e=>setSort(e.target.value)}><option value="">{t("Featured","Destacadas")}</option><option value="1">{t("Price ↑","Precio ↑")}</option><option value="-1">{t("Price ↓","Precio ↓")}</option></select></header>
-        <p>{t("Selected properties only. Confirm prices and availability before sharing.","Selección de inmuebles. Confirma los precios y la disponibilidad antes de compartirlos.")} {filtered&&<button className="gc-text" onClick={reset}>{t("Clear filters","Borrar filtros")}</button>}</p>
-        {!list.length&&<p>{only?t("Save a home with the heart icon or clear filters.","Guarda una vivienda con el corazón o borra los filtros."):t("No match in these dossiers. Request a tailored search below.","Sin coincidencias en estos dosieres. Solicita una búsqueda personalizada.")}</p>}
+        <p>{t("Selected properties only. Confirm prices and availability before sharing.","Selección de inmuebles. Confirme los precios y la disponibilidad antes de compartirlos.")} {filtered&&<button className="gc-text" onClick={reset}>{t("Clear filters","Borrar filtros")}</button>}</p>
+        {!list.length&&<p>{only?t("Save a home with the heart icon or clear filters.","Guarde una vivienda con el corazón o borre los filtros."):t("No match in these dossiers. Request a tailored search below.","Sin coincidencias en estos dosieres. Solicite una búsqueda personalizada.")}</p>}
         <div className="gc-grid">{list.map(([id,name,area,price,en,spanish])=>
           <article key={id}>
           <button className="gc-photo" onClick={()=>show(id)} aria-label={name}><img loading="lazy" src={cover(id)} alt={name}/><span>{dr?t("Gallery & plan","Galería y plano"):t("View gallery","Ver galería")} ↗</span></button>
@@ -141,20 +141,20 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
         <button className="gc-text" onClick={()=>{track("ask_desk");openMiamiDeskChat()}}>{t("Ask the desk","Consultar al equipo")} ↗</button></div>
       </section>
       <section className="gc-network">
-        <div><h2>{dr?t("From Florida to Cap Cana","De Florida a Cap Cana"):t("Your local team in Spain","Tu equipo local en España")}</h2>
-        <p>{dr?t("Bonita Beach emphasizes terrace living near Playa Juanillo. Bonita Golf sits at Las Iguanas. Ask for the unit number, floor, orientation and current terms before presenting either project.","Bonita Beach destaca por sus terrazas cerca de Playa Juanillo. Bonita Golf está en Las Iguanas. Solicita unidad, planta, orientación y condiciones antes de presentar el proyecto."):t("From Salamanca to the Costa del Sol, GILMAR’s local offices handle property searches and visits. Its specialist teams cover new developments, rentals and investment property.","Desde Salamanca hasta la Costa del Sol, las oficinas de GILMAR gestionan búsquedas y visitas. Sus equipos especializados cubren obra nueva, alquileres e inversión.")}</p>
+        <div><h2>{dr?t("From Florida to Cap Cana","De Florida a Cap Cana"):t("Your local team in Spain","Su equipo local en España")}</h2>
+        <p>{dr?t("Bonita Beach emphasizes terrace living near Playa Juanillo. Bonita Golf sits at Las Iguanas. Ask for the unit number, floor, orientation and current terms before presenting either project.","Bonita Beach destaca por sus terrazas cerca de Playa Juanillo. Bonita Golf está en Las Iguanas. Solicite unidad, planta, orientación y condiciones antes de presentar el proyecto."):t("From Salamanca to the Costa del Sol, GILMAR’s local offices handle property searches and visits. Its specialist teams cover new developments, rentals and investment property.","Desde Salamanca hasta la Costa del Sol, las oficinas de GILMAR gestionan búsquedas y visitas. Sus equipos especializados cubren obra nueva, alquileres e inversión.")}</p>
         {!dr&&<><dl>{[["1983",t("Founded","Fundación")],["40+",t("Sales teams in Spain","Equipos en España")],["29",t("Teams in Madrid","Equipos en Madrid")]].map(([v,k])=><div key={v}><dt>{v}</dt><dd>{k}</dd></div>)}</dl>
-        <a href="#register-desk" onClick={e=>{e.preventDefault();register(false,t("Local office introduction","Presentación a una oficina local"))}}>{t("Register for a local office introduction","Regístrate para conocer tu oficina local")} →</a></>}
-        <p>{t("Carlos Uzcategui, licensed in Florida since 2001, coordinates your introduction in English or Spanish through United Realty Group. We confirm the local contact and written cooperation terms with your brokerage before a handoff.","Carlos Uzcategui, con licencia en Florida desde 2001, coordina tu presentación en inglés o español a través de United Realty Group. Confirmamos con tu agencia el contacto local y las condiciones de colaboración por escrito antes de la derivación.")}</p>
+        <a href="#register-desk" onClick={e=>{e.preventDefault();register(false,t("Local office introduction","Presentación a una oficina local"))}}>{t("Register for a local office introduction","Regístrese para conocer su oficina local")} →</a></>}
+        <p>{t("Carlos Uzcategui, licensed in Florida since 2001, coordinates your introduction in English or Spanish through the Miami Global Desk at United Realty Group, which introduces selected international properties to South Florida licensed real estate agents. We confirm the local contact and written cooperation terms with your brokerage before a handoff.","Carlos Uzcategui, con licencia en Florida desde 2001, coordina su presentación en inglés o español a través del Miami Global Desk de United Realty Group, que presenta inmuebles internacionales seleccionados a agentes inmobiliarios con licencia en el sur de Florida. Confirmamos con su agencia el contacto local y las condiciones de colaboración por escrito antes de la derivación.")}</p>
         <a href="https://wa.me/19548656622">WhatsApp · Carlos ↗</a></div>
-      <section id="client-referral" className="gc-intro"><h2>{t("Present properties to your client","Presenta viviendas a tu cliente")}</h2><div>
-        <p>{t("Save the homes you want to present and register your client with permission. We review the introduction and confirm your brokerage before preparing materials. Agent branding requires separate approval.","Guarda las viviendas y registra al cliente con su permiso. Revisamos la presentación y verificamos tu agencia antes de preparar el material. Tu marca requiere aprobación adicional.")}</p>
+      <section id="client-referral" className="gc-intro"><h2>{t("Present properties to your client","Presente viviendas a su cliente")}</h2><div>
+        <p>{t("Save the homes you want to present and register your client with permission. We review the introduction and confirm your brokerage before preparing materials. Agent branding requires separate approval.","Guarde las viviendas y registre al cliente con su autorización. Revisamos la presentación y verificamos su agencia antes de preparar el material. La marca de su agencia requiere aprobación adicional.")}</p>
         {selected&&<p>{selected}</p>}
         <select aria-label={t("Presentation","Presentación")} value={edition} onChange={e=>setEdition(e.target.value)}><option value="">{t("Presentation preference","Preferencia de presentación")}</option><option value="Neutral">{t("Unbranded","Sin marca")}</option><option value="Agent branding requested">{t("With my brokerage branding","Con la marca de mi agencia")}</option></select>
         <button className="gc-btn" onClick={()=>register(true,selected)}>{t("Register your client","Registrar cliente")}</button></div></section>
 
       </section>
-      <section id="register-desk"><h2>{t("Work with the local team","Trabaja con el equipo local")}</h2>
+      <section id="register-desk"><h2>{t("Work with the local team","Trabaje con el equipo local")}</h2>
         <button className="gc-text" onClick={()=>register(false)}>{t("Register as an agent","Registro de agente")}</button>
         <button className="gc-text" onClick={()=>register(true,selected)}>{t("Client referral","Registro de cliente")}</button>
         {!dr&&<button className="gc-text" onClick={()=>setBuyer(true)}>{t("I’m a buyer","Soy comprador")}</button>}
@@ -164,7 +164,7 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
         </div>
       </section>
 
-      <p className="gc-legal"><a href="/privacy">{t("Privacy","Privacidad")}</a> · {t("Carlos Uzcategui, REALTOR® · Florida Licensed Real Estate Sales Associate SL705771 · Listing promoted by United Realty Group · Equal Housing Opportunity","Carlos Uzcategui, REALTOR® · Asociado de ventas inmobiliarias con licencia en Florida SL705771 · Propiedad promocionada por United Realty Group · Equal Housing Opportunity")}</p>
+      <p className="gc-legal"><a href="/privacy">{t("Privacy","Privacidad")}</a> · {t("Carlos Uzcategui, REALTOR® · Florida Licensed Real Estate Sales Associate SL705771 · Listing promoted by United Realty Group · Equal Housing Opportunity","Carlos Uzcategui, REALTOR® · Asociado de ventas inmobiliarias con licencia en Florida SL705771 · Propiedad promocionada por United Realty Group · Equal Housing Opportunity")} · {t("REALTORS® are members of the National Association of REALTORS®.","Los REALTORS® son miembros de la National Association of REALTORS®.")}</p>
     </main></>
 }
 
