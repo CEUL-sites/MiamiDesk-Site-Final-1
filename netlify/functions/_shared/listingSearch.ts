@@ -50,7 +50,8 @@ function whole(value: string | undefined, max: number): number {
   return Number.isFinite(number) && number > 0 ? Math.min(number, max) : 0;
 }
 
-function placeFilter(name: string): string {
+/** The MLS filter for a city, or for a neighborhood by its ZIP codes. */
+export function placeFilter(name: string): string {
   const zips = NEIGHBORHOOD_ZIPS[name];
   return zips ? `(${zips.map((zip) => `PostalCode eq '${zip}'`).join(" or ")})` : `City eq '${quote(name)}'`;
 }

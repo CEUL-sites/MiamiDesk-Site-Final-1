@@ -1,3 +1,5 @@
+import { cityFor, withPlainCities } from "./aiDeskCities";
+
 export type AiDeskVisitorType =
   | "south_florida_seller"
   | "south_florida_buyer"
@@ -35,36 +37,6 @@ export type DeskMessage = {
   content: string;
 };
 
-const SOUTH_FLORIDA_CITIES = [
-  "Miami",
-  "Weston",
-  "Coral Gables",
-  "Doral",
-  "Brickell",
-  "Aventura",
-  "Miami Beach",
-  "Sunny Isles",
-  "Bal Harbour",
-  "Key Biscayne",
-  "Coconut Grove",
-  "Pinecrest",
-  "Fort Lauderdale",
-  "Hollywood",
-  "Pembroke Pines",
-  "Miramar",
-  "Plantation",
-  "Coral Springs",
-  "Parkland",
-  "Boca Raton",
-  "Palm Beach",
-  "Pompano Beach",
-  "Hallandale",
-  "Homestead",
-  "Kendall",
-  "Miami Lakes",
-  "Sunrise",
-];
-
 const hasAny = (text: string, terms: string[]) => terms.some((term) => text.includes(term));
 const hasWord = (text: string, terms: string[]) =>
   terms.some((term) => new RegExp(`(?:^|[^\\p{L}\\p{N}])${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:$|[^\\p{L}\\p{N}])`, "iu").test(text));
@@ -94,9 +66,6 @@ export const detectLanguage = (text: string): AiDeskIntent["language"] => {
   const en = words.filter((w) => EN_WORDS.includes(w)).length;
   return es > en ? "spanish" : "english";
 };
-
-const detectCity = (text: string) =>
-  SOUTH_FLORIDA_CITIES.find((city) => hasWord(text, [city.toLowerCase()]));
 
 const NON_MONEY_UNIT_RE =
   /^\s*(?:bed(?:room)?s?|bath(?:room)?s?|br\b|ba\b|sq\.?\s*ft|sqft|square\s*feet|m2|months?|mes(?:es)?|weeks?|semanas?|days?|d[ií]as?|years?|a[ñn]os?|habitacion(?:es)?|dormitorios?|ba[ñn]os?|agents?|agentes?|offices?|oficinas?|languages?|idiomas?|questions?|preguntas?|minutes?|minutos?|hours?|horas?)/i;
@@ -167,7 +136,7 @@ const BUY_WORDS = ["buy", "buying", "purchase", "looking for", "searching for", 
 // "List" is the owner's word too ("my house is ready to list for sale"), so it counts as selling
 // unless the visitor is buying and their home is only a landmark ("list homes for sale near my apartment").
 const LIST_WORDS = ["list", "listing", "get for"];
-const LANDMARK_HOME_RE = new RegExp(`(?<![\\p{L}\\p{N}])(?:near|nearby|close to|next to|around|by|than|like|similar to|cerca de|junto a|al lado de|parecid[oa]s? a|similar(?:es)? a)\\s+${OWN_HOME_RE.source}`, "giu");
+const LANDMARK_HOME_RE = new RegExp(`(?<![\\p{L}\\p{N}])(?:near|nearby|close to|next to|around|by|(?:street|blocks?|miles?|minutes|far|across) from|than|like|similar to|cerca de|junto a|al lado de|parecid[oa]s? a|similar(?:es)? a)\\s+${OWN_HOME_RE.source}`, "giu");
 const homeIsOnlyLandmark = (text: string) => !OWN_HOME_RE.test(text.replace(LANDMARK_HOME_RE, " "));
 
 // Spanish buyers type "en venta" ("¿Qué casas hay en venta en Weston?"), but so do owners ("tengo la casa en
@@ -183,9 +152,9 @@ const HOME_SEARCH_WORDS_ES = new Set(
     "hola buen buena buenas bueno buenos dia dias tarde tardes noche noches gracias favor saludos ahora ahorita hoy actualmente disponible disponibles",
     "ayudame ayudenme avisame busca buscan buscando buscamos buscar busco comprar compramos compro dame deme desea deseo ensename enseneme enviame gustaria interesa interesan mandame mostrarme muestrame muestreme necesita necesitamos necesito opcion opciones queremos quiere quieren quiero quisiera quisieramos ver",
     "agua alberca amplia amplias bano banos barata baratas barato baratos bonita bonitas buenas cerca cochera comunidad cerrada cuarto cuartos cuadrados dormitorio dormitorios economica economicas economico economicos escuelas estacionamiento familia familiar familiares frente garage garaje grande grandes habitacion habitaciones jardin lago lujo mar metros moderna modernas nueva nuevas nuevo nuevos patio pequena pequenas pequeno pequenos pies piscina planta plantas playa primera recamara recamaras remodelada remodeladas segura terraza unifamiliar unifamiliares vista vistas",
-    "area ciudad condado norte sur este oeste zona florida broward dade miami",
+    "area ciudad condado norte sur este oeste zona florida broward dade miami weston beach aventura bal harbour biscayne boca brickell coconut coral doral fort gables grove hallandale hollywood homestead isles kendall key lakes lauderdale miramar palm parkland pembroke pinecrest pines plantation pompano raton springs sunny sunrise",
     "dos tres cuatro cinco alrededor cuesta cuestan dolar dolares k m m2 maximo mil millon millones minimo presupuesto usd",
-  ].join(" ").split(" ").concat(SOUTH_FLORIDA_CITIES.flatMap((city) => city.toLowerCase().split(" "))),
+  ].join(" ").split(" "),
 );
 /** Every word belongs to a home search: "Busco casas en venta en Doral con piscina hasta 900 mil". */
 const isHomeSearchEs = (message: string) => {
@@ -241,8 +210,60 @@ const OFFERS_OWN_HOME_ES_RE = new RegExp(
   "iu",
 );
 
+// Every city now has a lookup, so an owner the rules miss would be shown other owners' prices. Two more ways to
+// see one, both read without accents and without homes that are only landmarks ("next to my apartment").
+const OWNER_HOMES = "homes?|houses?|condos?|condominiums?|townhouses?|townhomes?|apartments?|duplex(?:es)?|propert(?:y|ies)|villas?|ranch(?:es)?|ranchos?|quintas?|units?|penthouses?|rentals?|listings?|casas?|casitas?|apartamentos?|aptos?|deptos?|condominios?|propiedad(?:es)?|inmuebles?|viviendas?|edificio";
+// 1. They say they are selling. "Buy a house, fix it and sell it" is not this, nor "nothing we need to sell first".
+const SELLS_OWN_RE = new RegExp(
+  "\\b(?:" +
+    [
+      `(?:sell|selling|list|listing|put|putting) (?:my|our) (?:[a-z0-9-]+ ){0,4}?(?:${OWNER_HOMES}|place)`,
+      `(?:vend(?:o|emos) en|venda (?:mi|la|el) (?:[a-z]+ )?(?:${OWNER_HOMES})|(?:vender|vendo|vendemos) (?:(?:mi|nuestr[oa]|la|el|un|una) )?(?:[a-z]+ )?(?:${OWNER_HOMES})(?! (?:para|si) comprar))`,
+      "(?:tengo|tenemos) [^.!?;]{0,60}para vender",
+      "(?:la|lo|las|los) (?:mia |mio )?(?:vendo|(?:quiero|queremos|necesito|voy a|vamos a) vender)",
+      `(?:buy|buying|pay for|comprar|compren?) (?:my|our|mi|nuestr[oa]) (?!(?:next|new|first|future|dream|proxim[ao]|nuev[ao]|primera?|futur[ao])\\b)(?:(?!an? |una? )[a-z0-9-]+ ){0,3}?(?:${OWNER_HOMES})(?! propia)`,
+      "(?:looking for|find|need) a buyer for|we listed (?:in|with|our)|busco (?:un )?comprador(?:es)?|do you (?:guys )?buy (?:houses|homes)|compran casas",
+    ].join("|") +
+    ")\\b",
+);
+const WANTS_TO_SELL_RE =
+  /\b(?:i|we|i['’]?m|we['’]?re|i['’]?d|we['’]?d)\b(?: [a-z]+){0,4} (?:to|of|about) sell(?:ing)?\b|\b(?:need|want|ready|like) to sell\b|\b(?:quiero|queremos|quisiera|quisieramos|necesito|necesitamos|pienso|pensando en|pensamos|deseo|voy a|vamos a)(?: [a-z]+)? vender(?:l[ao]s?)?\b/;
+const NOT_SELLING_RE = /\b(?:nothing|landlord|seller|owners?|not?|don['’]?t|without|sin|no)\b[^.!?;|]{0,60}\b(?:sell|vender)/;
+const STRICT_BUY_RE = /\b(?:buy|buying|purchase|comprar|compro|compramos)\b/;
+// 2. They mention a home they own and nothing about buying, moving in or paying for one.
+const OWNS_HOME_RE = new RegExp(
+  "\\b(?:" +
+    [
+      `(?:my|our|mi|mis|nuestr[oa]s?) (?!(?:next|new|first|future|dream|friends?|sister|brother|proxim[ao]|nuev[ao]|primera?|futur[ao])\\b)(?:[a-z0-9-]+ ){0,3}?(?:${OWNER_HOMES}|place|building|street|community|neighborhood|calle|comunidad|urbanizacion)(?! (?:propia|nueva|ideal|sonada))`,
+      `(?:i|we)(?: [a-z]+)? own|own an? (?:[a-z0-9-]+ ){0,2}?(?:${OWNER_HOMES})`,
+      `(?:i|we)(?: [a-z]+)? have (?:an?|one|two|three|\\d) (?:[a-z0-9-]+ ){0,2}?(?:${OWNER_HOMES})`,
+      `(?:tengo|tenemos) (?:una?|dos|tres|\\d) (?:[a-z0-9]+ )?(?:${OWNER_HOMES})`,
+      "mine|ours|(?:la|el) mi[ao]|(?:la|el) nuestr[ao]|home ?owner here|as (?:an|a home) ?owner|(?:i['’]?m|i am|we are|we['’]?re) (?:the |an? )?(?:home ?)?owners?|para el vendedor|(?:my|our|mi) homestead",
+      "(?<!por )(?<!por su )duen[oa]|propietari[oa]",
+      `(?:inherited|left (?:us|me)|herede|heredamos|me dejo|nos dejo) (?:[a-z0-9]+ ){0,3}?(?:${OWNER_HOMES})`,
+      "no se (?:ha |me )?vend(?:e|io|ido)|cuanto me (?:dan|darian|pagan|pagarian|pueden (?:dar|pagar))",
+      "zestimate|home value estimate|commission to (?:list|sell)|to list a (?:home|house|condo)|cash offer on",
+    ].join("|") +
+    ")\\b",
+);
+const BUYING_RE = new RegExp(
+  "\\b(?:buy|buying|buyers?|purchase|looking (?:for|at|to)|searching|show me|see (?:homes|houses|condos)|tour|for sale|moving|move to|relocat[a-z]*|budget|afford|mortgage|loan|lender|down ?payment|monthly payment|closing costs?|make an offer|offer on an?|paying cash|sold my|i (?:like|love|saw)|me gust[a-z]+|interested in|second home|winter home|vacation home|" +
+    `(?:want|need|find) (?:an?|another) (?:(?!my |our )[a-z0-9-]+ ){0,3}?(?:${OWNER_HOMES})|` +
+    "comprar|compro|compramos|comprador[ae]?|busc[a-z]+|en venta|a la venta|mudar[a-z]*|mudo|mudamos|muestr[a-z]+|ver (?:casas|apartamentos)|presupuesto|hipoteca|prestamo|credito|banco|cuota|enganche|inicial|casa propia|alquilar|rent an?|to rent)\\b",
+);
+const readPlain = (text: string) => plainEs(text.replace(LANDMARK_HOME_RE, " ")).replace(/\s+/g, " ");
+const saysTheyAreSelling = (text: string) => {
+  const plain = readPlain(text);
+  return SELLS_OWN_RE.test(plain) || (WANTS_TO_SELL_RE.test(plain) && !NOT_SELLING_RE.test(plain) && !STRICT_BUY_RE.test(plain));
+};
+const isOwnerNotBuying = (text: string) => {
+  const plain = readPlain(text);
+  return OWNS_HOME_RE.test(plain) && !BUYING_RE.test(plain);
+};
+
 /** The visitor owns the home and asks about selling it or what it is worth. */
 const asksAboutOwnSale = (text: string) => {
+  if (saysTheyAreSelling(text)) return true;
   if (!OWN_HOME_RE.test(text)) return false;
   if (OFFERS_OWN_HOME_ES_RE.test(text)) return true;
   if (hasWord(text, OWN_SALE_WORDS)) return true;
@@ -256,14 +277,20 @@ const asksAboutOwnSale = (text: string) => {
  * listing lookup: seller_context never puts other owners' asking prices in the reply.
  */
 export const classifyAiDeskIntent = (messages: DeskMessage[], pagePath?: string): AiDeskIntent => {
-  const intent = classifyVisitor(messages, pagePath);
-  return intent.mlsNeed !== "none" && asksAboutOwnSale(normalizeUserText(messages)) ? { ...intent, mlsNeed: "seller_context" } : intent;
+  // Every city sorts the same way: "Lake Worth" is not "what is it worth", nor "Lauderdale By The Sea" English.
+  const plain = messages.map((message) => (message.role === "user" ? { ...message, content: withPlainCities(message.content) } : message));
+  const texts = userTexts(messages);
+  const pageHint = typeof pagePath === "string" ? pagePath.split(/[?#]/)[0].replace(/[-/_]+/g, " ") : "";
+  const city = cityFor("search", texts) ?? cityFor("search", [pageHint]);
+  const intent = classifyVisitor(plain, city);
+  const userText = normalizeUserText(plain);
+  if (intent.mlsNeed !== "none" && asksAboutOwnSale(userText)) intent.mlsNeed = "seller_context";
+  if (intent.mlsNeed === "general_market" && intent.visitorType === "general_real_estate_question" && isOwnerNotBuying(userText)) intent.mlsNeed = "seller_context";
+  return intent.mlsNeed === "seller_context" ? { ...intent, city: cityFor("sale", texts) ?? city } : intent;
 };
 
-const classifyVisitor = (messages: DeskMessage[], pagePath?: string): AiDeskIntent => {
+const classifyVisitor = (messages: DeskMessage[], city: string | undefined): AiDeskIntent => {
   const userText = normalizeUserText(messages);
-  const pageHint = typeof pagePath === "string" ? pagePath.split(/[?#]/)[0].replace(/[-/_]+/g, " ") : "";
-  const city = detectCity(userText) ?? (pageHint ? detectCity(pageHint) : undefined);
   const stated = parseBudget(userText);
   const budget = stated.budgetMin || stated.budgetMax ? stated : budgetFromSearchEs(messages);
   const searchingEs = searchesForSaleEs(messages);
