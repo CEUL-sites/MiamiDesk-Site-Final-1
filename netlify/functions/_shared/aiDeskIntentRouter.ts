@@ -282,13 +282,17 @@ const homeKindOf = (texts: string[]): AiDeskIntent["homeKind"] => {
   return undefined;
 };
 
+/** The MLS's own names: "Land" alone matches nothing there. */
+export const LAND = "Land/Boat Docks";
+export const COMMERCIAL_LAND = "Commercial Land";
 const PROPERTY_TYPES = [
-  ["Land", /(?<!\p{L})(?:land|lots?|terrenos?|lotes?|parcelas?)(?!\p{L})[^.!?]{0,30}(?<!\p{L})(?:to build|para construir)(?!\p{L})/iu],
+  [COMMERCIAL_LAND, /(?<!\p{L})(?:(?:commercial|industrial)\s+(?:vacant\s+)?(?:land|lots?|parcels?)|(?:terrenos?|lotes?|parcelas?)\s+(?:comercial(?:es)?|industrial(?:es)?))(?!\p{L})/iu],
+  [LAND, /(?<!\p{L})(?:land|lots?|terrenos?|lotes?|parcelas?)(?!\p{L})[^.!?]{0,30}(?<!\p{L})(?:to build|para construir)(?!\p{L})/iu],
   ["Residential Income", /(?<!\p{L})(?:d[uú]plex(?:es)?|triplex(?:es)?|fourplex(?:es)?|multi[\s-]?family|multifamiliar(?:es)?)(?!\p{L})/iu],
   ["Residential", new RegExp(`(?<!\\p{L})(?:${KIND_WORDS}|homes?|single[\\s-]family|villas?|units?|pisos?)(?!\\p{L})`, "iu")],
   // Not "my office is in Doral" or "the local market".
   ["Commercial Sale", /(?<!\p{L})(?:commercial|retail|restaurant space|industrial|warehouses?|comercial(?:es)?|bodegas?|offices|(?:an?|buy|small|medical)\s+office|office\s+(?:space|building|condo|unit|for sale)|(?<!(?:mi|nuestra|la|su)\s)oficinas?|locales|(?:un|busco|buscando|comprar|alg[uú]n)\s+local)(?!\p{L})/iu],
-  ["Land", /(?<!\p{L})(?:land|vacant lots?|lots? for sale|terrenos?|lotes?|parcelas?)(?!\p{L})/iu],
+  [LAND, /(?<!\p{L})(?:land|vacant lots?|lots? for sale|terrenos?|lotes?|parcelas?)(?!\p{L})/iu],
 ] as const;
 /** As the MLS files it. The latest message that names a property decides. */
 const detectPropertyType = (texts: string[]) => {

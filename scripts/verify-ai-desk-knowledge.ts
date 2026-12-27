@@ -677,13 +677,22 @@ for (const text of ["Homes for sale in Weston", "Mi esposa busca casa en venta e
       ["Warehouses for sale in Doral", "Commercial Sale"],
       ["Busco local en Doral para un restaurante", "Commercial Sale"],
       ["Busco una oficina en Coral Gables para comprar", "Commercial Sale"],
-      ["Looking for land in Davie to buy", "Land"],
-      ["I want to buy land in Homestead to build a house", "Land"],
+      ["Looking for land in Davie to buy", "Land/Boat Docks"],
+      ["I want to buy land in Homestead to build a house", "Land/Boat Docks"],
+      ["Are there any vacant lots of land for sale in Homestead?", "Land/Boat Docks"],
+      ["Busco un terreno en Homestead", "Land/Boat Docks"],
+      ["Commercial land for sale in Homestead", "Commercial Land"],
+      ["Busco terreno comercial en Doral", "Commercial Land"],
       ["Duplex for sale in Hollywood", "Residential Income"],
     ]) {
       await look(text);
       assert.match(asked[0].get("$filter") ?? "", new RegExp(`PropertyType eq '${type}'`), text);
     }
+    // Dock and lot rentals are filed with land, at their rent.
+    await look("Vacant lots for sale in Miami Beach");
+    assert.match(asked[0].get("$filter") ?? "", /ListPrice ge 25000/);
+    await look("Homes for sale in Miami Beach");
+    assert.doesNotMatch(asked[0].get("$filter") ?? "", /ListPrice ge/);
     // A stated budget is used, however it is put.
     for (const [text, min, max] of [
       ["Houses in Weston between $700k and $900k", 700_000, 900_000],
