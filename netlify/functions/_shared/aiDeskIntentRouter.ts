@@ -1,4 +1,5 @@
 import { cityFor, withPlainCities } from "./aiDeskCities";
+import { toAmount } from "./aiDeskMoney";
 
 export type AiDeskVisitorType =
   | "south_florida_seller"
@@ -29,6 +30,10 @@ export type AiDeskIntent = {
   budgetMin?: number;
   budgetMax?: number;
   propertyType?: string;
+  /** Set when the visitor asks for one kind of home, as the MLS names it. */
+  homeKind?: "Condominium" | "Townhouse" | "Single Family Residence";
+  /** Asked for luxury homes. */
+  luxury?: boolean;
   confidence: "low" | "medium" | "high";
 };
 
@@ -68,60 +73,53 @@ export const detectLanguage = (text: string): AiDeskIntent["language"] => {
 };
 
 const NON_MONEY_UNIT_RE =
-  /^\s*(?:bed(?:room)?s?|bath(?:room)?s?|br\b|ba\b|sq\.?\s*ft|sqft|square\s*feet|m2|months?|mes(?:es)?|weeks?|semanas?|days?|d[ií]as?|years?|a[ñn]os?|habitacion(?:es)?|dormitorios?|ba[ñn]os?|agents?|agentes?|offices?|oficinas?|languages?|idiomas?|questions?|preguntas?|minutes?|minutos?|hours?|horas?)/i;
+  /^\s*(?:bed(?:room)?s?|bath(?:room)?s?|br\b|ba\b|sq\.?\s*ft|sqft|square\s*feet|m2|months?|mes(?:es)?|weeks?|semanas?|days?|d[ií]as?|years?|a[ñn]os?|habitacion(?:es)?|dormitorios?|ba[ñn]os?|(?:dollars |d[oó]lares )?(?:in |de |(?:for|para) (?:an?|the|my|el|la|un|mi)? ?)?(?:cash )?(?:down|deposit|inicial|enganche|entrada)|a year|per year|al a[ñn]o|income|salary|agents?|agentes?|offices?|oficinas?|languages?|idiomas?|questions?|preguntas?|minutes?|minutos?|hours?|horas?)/i;
+
+const MONEY = "([$€])?\\s*(\\d[\\d.,]*)\\s*(?:(millones|mill[oó]n|million|thousand|mil|[mk])(?![\\p{L}\\d]))?";
+const AMOUNT_RE = new RegExp(`(?<![\\p{L}\\d.,$])${MONEY}`, "giu");
+const RANGE_RE = new RegExp(`(?<![\\p{L}\\d.,$])${MONEY}\\s*(?:-|–|to|a|hasta|(?<=\\bbetween\\b.{0,24})and|(?<=\\bentre\\b.{0,24})y)\\s*${MONEY}`, "giu");
+const cue = (words: string) => new RegExp(`(?<!\\p{L})(?:${words})(?:\\s+(?:budget|price|presupuesto|precio))?(?:\\s*:|\\s+(?:of|de|is|es|a|los|las|unos|the))*\\s*$`, "iu");
+const AT_MOST_RE = cue("under|below|less than|no(?:t)? (?:more than|over|above)|max(?:imum)?|up to|hasta|menos de|no m[aá]s de|(?:por )?debajo de|m[aá]ximo|tope|afford|(?:pre-?)?approved (?:for|at|up to)|(?:pre-?)?aprobad[oa]s? (?:por|para|en)|(?:get|buy|find)(?: \\w+)? (?:for|with)|comprar con|invest|invertir");
+const AT_LEAST_RE = cue("over|above|more than|at least|min(?:imum)?|starting at|m[aá]s de|(?:por )?encima de|m[ií]nimo|desde|a partir de");
+const ABOUT_RE = cue("budget|around|about|approx(?:\\.|imately)?|roughly|price|worth|valued at|presupuesto|precio|alrededor|cerca|sobre|valor|aprox(?:\\.|imadamente)?");
+const AT_MOST_AFTER_RE = /^\s*(?:max|or less|m[aá]ximo|tope|o menos)(?!\p{L})/iu;
+// Money that is not the price of the home they want: "HOA under $900", "ingresos de 95 mil", "we paid 380k".
+const OTHER_MONEY_RE = /(?<!\p{L})(?:hoa|fees?|payments?|rent|monthly|mensual(?:es)?|cuotas?|mantenimiento|alquiler|renta|down|deposit|inicial|enganche|entrada|income|ingresos|salary|salario|earn|gano|ganamos|paid|bought|sold|pagu[eé]|pagamos|compr[eé]|vend[ií])(?!\p{L})(?:(?!\s(?:and|y|but|pero)\s)[^.,;!?]){0,25}$/iu;
+const HOME_BUDGETS = { lowest: 50_000, highest: 150_000_000 };
 
 const parseBudget = (text: string): Pick<AiDeskIntent, "budgetMin" | "budgetMax"> => {
-  const normalized = text.toLowerCase().replace(/,/g, "");
-
-  const toNumber = (value: string, unit?: string, hasCurrency = false): number | undefined => {
-    const parsed = Number(value);
-    if (!Number.isFinite(parsed) || parsed <= 0) return undefined;
-    if (unit === "m" || unit === "million" || unit === "millon" || unit === "millón" || unit === "millones") {
-      return Math.round(parsed * 1_000_000);
-    }
-    if (unit === "k" || unit === "thousand" || unit === "mil") {
-      return Math.round(parsed * 1_000);
-    }
-    if (parsed >= 50_000) return Math.round(parsed);
-    if (hasCurrency && parsed >= 100) return Math.round(parsed * 1_000);
-    return undefined;
+  const said = text.toLowerCase().replace(/(?<!\p{L})(?:un|one|a) (?=mill[oó]n(?!\p{L})|million)/gu, "1 ");
+  /** Undefined when it is not the size of a home price. "$700" is short for $700,000; "$3,500" is not. */
+  const amountOf = (digits: string, unit?: string, hasCurrency = false) => {
+    const amount = Math.round(toAmount(digits, unit));
+    const short = hasCurrency && !unit && /^\d{3}$/.test(digits.replace(/[.,]+$/, ""));
+    const value = short ? amount * 1_000 : amount;
+    return Number.isFinite(value) && value >= HOME_BUDGETS.lowest && value <= HOME_BUDGETS.highest ? value : undefined;
   };
 
-  // Range: requires currency symbol or scale unit (e.g. "$1.5M - $2M", "800k to 1.2m", "$900,000 - $1,200,000")
-  const rangeRe =
-    /(?:([$€])\s*)?(\d+(?:\.\d+)?)\s*(?:(m|million|mill[oó]n|millones|k|thousand|mil)\b)?\s*(?:-|–|to|a)\s*(?:([$€])\s*)?(\d+(?:\.\d+)?)\s*(?:(m|million|mill[oó]n|millones|k|thousand|mil)\b)?/gi;
-  for (const m of normalized.matchAll(rangeRe)) {
-    const after = normalized.slice((m.index ?? 0) + m[0].length);
-    if (NON_MONEY_UNIT_RE.test(after)) continue;
-    const hasSignal = Boolean(m[1] || m[3] || m[4] || m[6] || Number(m[2]) >= 50_000 || Number(m[5]) >= 50_000);
-    if (!hasSignal) continue;
-    const min = toNumber(m[2], m[3] || m[6], Boolean(m[1] || m[4]));
-    const max = toNumber(m[5], m[6] || m[3], Boolean(m[4] || m[1]));
-    if (min || max) return { budgetMin: min, budgetMax: max };
+  for (const m of said.matchAll(RANGE_RE)) {
+    if (NON_MONEY_UNIT_RE.test(said.slice(m.index + m[0].length)) || OTHER_MONEY_RE.test(said.slice(0, m.index))) continue;
+    const hasCurrency = Boolean(m[1] || m[4]);
+    const min = amountOf(m[2], m[3] || m[6], hasCurrency);
+    const max = amountOf(m[5], m[6] || m[3], hasCurrency);
+    if (min && max && min <= max) return { budgetMin: min, budgetMax: max };
   }
 
-  // Single budget phrase: requires explicit budget keyword + currency/scale or >= $50k
-  const singleRe =
-    /(?:budget|under|up to|around|price|worth|valued at|presupuesto|hasta|sobre|valor|aprox(?:\.|imadamente)?)\s*(?:of|de|is|es)?\s*(?:([$€])\s*)?(\d+(?:\.\d+)?)\s*(?:(m|million|mill[oó]n|millones|k|thousand|mil)\b)?/gi;
-  for (const m of normalized.matchAll(singleRe)) {
-    const after = normalized.slice((m.index ?? 0) + m[0].length);
-    if (NON_MONEY_UNIT_RE.test(after)) continue;
-    const amount = toNumber(m[2], m[3], Boolean(m[1]));
-    if (!amount) continue;
-    const prefix = m[0];
-    return /\b(under|up to|hasta)\b/.test(prefix)
-      ? { budgetMax: amount }
-      : { budgetMin: Math.round(amount * 0.85), budgetMax: Math.round(amount * 1.15) };
+  let budgetMin: number | undefined;
+  let budgetMax: number | undefined;
+  let about: number | undefined;
+  for (const m of said.matchAll(AMOUNT_RE)) {
+    const before = said.slice(0, m.index);
+    const after = said.slice(m.index + m[0].length);
+    const amount = amountOf(m[2], m[3], Boolean(m[1]));
+    if (!amount || NON_MONEY_UNIT_RE.test(after) || OTHER_MONEY_RE.test(before)) continue;
+    if (AT_MOST_RE.test(before) || AT_MOST_AFTER_RE.test(after)) budgetMax ??= amount;
+    else if (AT_LEAST_RE.test(before)) budgetMin ??= amount;
+    else if (ABOUT_RE.test(before)) about ??= amount;
   }
-
-  return {};
-};
-
-const detectPropertyType = (text: string) => {
-  if (hasWord(text, ["condo", "condominium", "apartment", "apartamento", "piso", "penthouse", "unit"])) return "Residential";
-  if (hasWord(text, ["house", "home", "single family", "single-family", "casa", "villa", "townhouse", "townhome"])) return "Residential";
-  if (hasWord(text, ["commercial", "retail", "office", "industrial", "comercial", "local"])) return "Commercial Sale";
-  return undefined;
+  if (budgetMin && budgetMax && budgetMin > budgetMax) budgetMin = undefined;
+  if (budgetMin || budgetMax) return { ...(budgetMin && { budgetMin }), ...(budgetMax && { budgetMax }) };
+  return about ? { budgetMin: Math.round(about * 0.85), budgetMax: Math.round(about * 1.15) } : {};
 };
 
 // "my home in Weston", "our Doral condo", "mi casa": a property the visitor owns.
@@ -261,6 +259,47 @@ const isOwnerNotBuying = (text: string) => {
   return OWNS_HOME_RE.test(plain) && !BUYING_RE.test(plain);
 };
 
+const HOME_KINDS = [
+  ["Townhouse", /(?<!\p{L})(?:town\s?(?:house|home)s?)(?!\p{L})/iu],
+  ["Condominium", /(?<!\p{L})(?:condos?|condominiums?|condominios?|apartments?|apartamentos?|aptos?|departamentos?|deptos?|penthouses?)(?!\p{L})/iu],
+  ["Single Family Residence", /(?<!\p{L}|town\s|open\s)(?:houses?|single[\s-]family|casas?)(?!\p{L})/iu],
+] as const;
+const KIND_WORDS = "town\\s?(?:house|home)s?|condos?|condominiums?|condominios?|apartments?|apartamentos?|aptos?|departamentos?|deptos?|penthouses?|houses?|casas?";
+// Where they live now, or what they rule out: "we live in a condo right now", "no condos please".
+const NOT_WANTED_RE = new RegExp(
+  `(?<!\\p{L})(?:(?:i|we)(?:['’]?(?:m|re))?\\s+(?:(?:currently|now|still|am|are)\\s+)*(?:live|living|rent|renting|have|own)|(?:tengo|tenemos|vivo|vivimos|alquilo|alquilamos|rento|rentamos))(?:\\s+(?:in|en|an?|una?|the|el|la|this|small|now|ahora))*\\s+(?:${KIND_WORDS})(?!\\p{L})|(?<!\\p{L})(?:no|not|don['’]?t|sin|except|excepto|salvo|menos|(?:any|every)thing but|other than|nada de|instead of|en vez de)\\s+(?:(?:an?|any|una?|the|el|la|los|las|for|want|interested in|looking for|quiero|queremos|busco|me interesan?)\\s+)*(?:${KIND_WORDS})(?!\\p{L})`,
+  "giu",
+);
+/** What the visitor asks for, without the home they own, live in, rule out or only use as a landmark. */
+const wantedText = (text: string) => text.replace(LANDMARK_HOME_RE, " ").replace(new RegExp(OWN_HOME_RE.source, "giu"), " ").replace(NOT_WANTED_RE, " ");
+/** The latest message that names a kind decides, unless it names several. */
+const homeKindOf = (texts: string[]): AiDeskIntent["homeKind"] => {
+  for (const text of [...texts].reverse()) {
+    const wanted = wantedText(text);
+    const kinds = HOME_KINDS.filter(([, words]) => words.test(wanted));
+    if (kinds.length) return kinds.length === 1 ? kinds[0][0] : undefined;
+  }
+  return undefined;
+};
+
+const PROPERTY_TYPES = [
+  ["Land", /(?<!\p{L})(?:land|lots?|terrenos?|lotes?|parcelas?)(?!\p{L})[^.!?]{0,30}(?<!\p{L})(?:to build|para construir)(?!\p{L})/iu],
+  ["Residential Income", /(?<!\p{L})(?:d[uú]plex(?:es)?|triplex(?:es)?|fourplex(?:es)?|multi[\s-]?family|multifamiliar(?:es)?)(?!\p{L})/iu],
+  ["Residential", new RegExp(`(?<!\\p{L})(?:${KIND_WORDS}|homes?|single[\\s-]family|villas?|units?|pisos?)(?!\\p{L})`, "iu")],
+  // Not "my office is in Doral" or "the local market".
+  ["Commercial Sale", /(?<!\p{L})(?:commercial|retail|restaurant space|industrial|warehouses?|comercial(?:es)?|bodegas?|offices|(?:an?|buy|small|medical)\s+office|office\s+(?:space|building|condo|unit|for sale)|(?<!(?:mi|nuestra|la|su)\s)oficinas?|locales|(?:un|busco|buscando|comprar|alg[uú]n)\s+local)(?!\p{L})/iu],
+  ["Land", /(?<!\p{L})(?:land|vacant lots?|lots? for sale|terrenos?|lotes?|parcelas?)(?!\p{L})/iu],
+] as const;
+/** As the MLS files it. The latest message that names a property decides. */
+const detectPropertyType = (texts: string[]) => {
+  for (const text of [...texts].reverse()) {
+    const wanted = wantedText(text);
+    const type = PROPERTY_TYPES.find(([, words]) => words.test(wanted));
+    if (type) return type[0];
+  }
+  return undefined;
+};
+
 /** The visitor owns the home and asks about selling it or what it is worth. */
 const asksAboutOwnSale = (text: string) => {
   if (saysTheyAreSelling(text)) return true;
@@ -283,6 +322,8 @@ export const classifyAiDeskIntent = (messages: DeskMessage[], pagePath?: string)
   const pageHint = typeof pagePath === "string" ? pagePath.split(/[?#]/)[0].replace(/[-/_]+/g, " ") : "";
   const city = cityFor("search", texts) ?? cityFor("search", [pageHint]);
   const intent = classifyVisitor(plain, city);
+  if (!intent.propertyType || intent.propertyType === "Residential") intent.homeKind = homeKindOf(userTexts(plain));
+  intent.luxury = /(?<!\p{L})(?:luxury|luxurious|high[\s-]end|mansions?|lujo|lujos[oa]s?|mansi[oó]n(?:es)?)(?!\p{L})/iu.test(normalizeUserText(plain));
   const userText = normalizeUserText(plain);
   if (intent.mlsNeed !== "none" && asksAboutOwnSale(userText)) intent.mlsNeed = "seller_context";
   if (intent.mlsNeed === "general_market" && intent.visitorType === "general_real_estate_question" && isOwnerNotBuying(userText)) intent.mlsNeed = "seller_context";
@@ -297,7 +338,7 @@ const classifyVisitor = (messages: DeskMessage[], city: string | undefined): AiD
   // Reply language follows the visitor's LATEST message, not the whole thread or the page.
   const latestUser = [...messages].reverse().find((m) => m.role === "user")?.content ?? userText;
   const language = detectLanguage(latestUser);
-  const propertyType = detectPropertyType(userText);
+  const propertyType = detectPropertyType(userTexts(messages));
 
   if (hasWord(userText, ["press", "media", "vendor", "seo", "advertising", "solicitation", "partnership proposal"])) {
     return { visitorType: "press_vendor_unrelated", mlsNeed: "none", language, city, propertyType, ...budget, confidence: "medium" };

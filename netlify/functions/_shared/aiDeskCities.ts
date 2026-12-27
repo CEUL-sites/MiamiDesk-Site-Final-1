@@ -4,7 +4,7 @@
 
 // Spelled as the MLS files them (each one checked against the live MLS, December 27, 2026): the lookup
 // matches the name exactly. "El Portal" and "Medley" are left out, as they are also ordinary words.
-const SOUTH_FLORIDA_CITIES = [
+export const SOUTH_FLORIDA_CITIES = [
   "Aventura", "Bal Harbour", "Bay Harbor Islands", "Biscayne Park", "Boca Raton", "Boynton Beach", "Coconut Creek",
   "Cooper City", "Coral Gables", "Coral Springs", "Cutler Bay", "Dania Beach", "Davie", "Deerfield Beach",
   "Delray Beach", "Doral", "Florida City", "Fort Lauderdale", "Golden Beach", "Hallandale Beach", "Hialeah",
@@ -19,6 +19,12 @@ const SOUTH_FLORIDA_CITIES = [
   // Neighborhoods: bridgeMlsForAi looks these up by ZIP code.
   "Brickell", "Coconut Grove", "Downtown Miami", "Kendall",
 ];
+/** Cities and neighborhoods with no price report of their own, so the chat can quote their county instead. */
+export const COUNTY_WITHOUT_REPORT: Record<string, string> = {
+  "Biscayne Park": "Miami-Dade", "Florida City": "Miami-Dade", "Golden Beach": "Miami-Dade", "Hialeah Gardens": "Miami-Dade",
+  "Miami Shores": "Miami-Dade", "Miami Springs": "Miami-Dade", "North Bay Village": "Miami-Dade", "Opa-Locka": "Miami-Dade",
+  "Pembroke Park": "Broward", Brickell: "Miami-Dade", "Coconut Grove": "Miami-Dade", "Downtown Miami": "Miami-Dade", "Virginia Gardens": "Miami-Dade", "West Miami": "Miami-Dade",
+};
 /** Other ways visitors write a city → the MLS name. */
 const CITY_ALIASES: Record<string, string> = {
   "Boca Ratón": "Boca Raton", "Miami Dade": "Miami", "North Miami Dade": "Miami", "South Miami Dade": "Miami", "West Miami Dade": "Miami",

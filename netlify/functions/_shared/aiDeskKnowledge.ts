@@ -6,6 +6,7 @@
 // ~45k tokens per call, so each question gets only the few entries that match
 // it: a small keyword/IDF ranker, no external service, no embeddings bill.
 
+import { COUNTY_WITHOUT_REPORT } from "./aiDeskCities";
 import pack from "./aiDeskKnowledge.generated.json";
 
 type Lang = "en" | "es";
@@ -39,7 +40,9 @@ const P = pack as unknown as {
   marketSource: string;
   marketPeriod: string;
   docs: Doc[];
+  countySource: string;
   market: CityRow[];
+  counties: Omit<CityRow, "city">[];
   journal: Post[];
 };
 
@@ -99,9 +102,24 @@ export function rankDocs(query: string, lang: Lang, limit = MAX_DOCS): Doc[] {
     .map((s) => s.d);
 }
 
+const COUNTY_NAMES = ["Miami-Dade", "Palm Beach County", "Condado de Palm Beach"];
+/** Longest name first and used up once found, so "Miami Gardens" does not also bring in Miami, nor "Miami-Dade" the city. */
+function placesIn(text: string): Set<string> {
+  let n = ` ${normalize(text)} `;
+  const found = new Set<string>();
+  const names = [...P.market.map((c) => c.city), ...Object.keys(COUNTY_WITHOUT_REPORT), ...COUNTY_NAMES];
+  for (const name of names.sort((a, b) => b.length - a.length)) {
+    const spaced = ` ${normalize(name)} `;
+    if (!n.includes(spaced)) continue;
+    found.add(name);
+    n = n.split(spaced).join(" | ");
+  }
+  return found;
+}
+
 export function citiesIn(text: string): CityRow[] {
-  const n = ` ${normalize(text)} `;
-  return P.market.filter((c) => n.includes(` ${normalize(c.city)} `));
+  const found = placesIn(text);
+  return P.market.filter((c) => found.has(c.city));
 }
 
 function rankPosts(query: string, limit = 2): Post[] {
@@ -126,6 +144,37 @@ const clip = (s: string) => (s.length > MAX_TEXT ? `${s.slice(0, MAX_TEXT)}…` 
 function formatSegment(label: string, s: Segment | undefined): string {
   if (!s) return "";
   return `${label}: median sale price ${usd(s.medianSalePrice)}, ${s.monthsSupply} months of supply, ${s.medianDaysToContract} median days to contract (${s.period})`;
+}
+
+/** "median", "price", "worth": the question may be answered with a market figure. */
+const PRICE_TALK_RE = /\b(?:median|average|prices?|priced|worth|value|valued|market|cost|costs|mediana|medio|promedio|precios?|vale|valen|valor|mercado|cuesta|cuestan|cuanto)\b/;
+const segmentsOf = (row: Omit<CityRow, "city">) => [formatSegment("Single-family", row.singleFamily), formatSegment("Condo/townhome", row.condoTownhome)].filter(Boolean).join("; ");
+
+/** Published figures for the cities named, and for their county where a city has none. */
+function marketLines(cities: CityRow[], city: string | undefined, text: string): string[] {
+  const lines: string[] = [];
+  const withFigures = cities.filter((c) => c.singleFamily || c.condoTownhome);
+  if (withFigures.length) {
+    lines.push(`Market figures (source: ${P.marketSource}):`);
+    for (const c of withFigures) lines.push(`- ${c.city} (${c.county} County): ${segmentsOf(c)}`);
+  }
+  const missing = cities.filter((c) => !c.singleFamily || !c.condoTownhome).map((c) => ({ city: c.city, county: c.county, single: Boolean(c.singleFamily), condo: Boolean(c.condoTownhome) }));
+  for (const name of new Set([city ?? "", ...placesIn(text)])) {
+    if (COUNTY_WITHOUT_REPORT[name]) missing.push({ city: name, county: COUNTY_WITHOUT_REPORT[name], single: false, condo: false });
+  }
+  const n = normalize(text);
+  const wanted = new Set(missing.map((m) => m.county));
+  for (const { county } of P.counties) if (n.includes(`${normalize(county)} county`) || n.includes(`condado de ${normalize(county)}`) || (county !== "Palm Beach" && n.includes(normalize(county)))) wanted.add(county);
+  if (!wanted.size && !cities.length && PRICE_TALK_RE.test(n)) for (const { county } of P.counties) wanted.add(county);
+  if (wanted.size) {
+    for (const m of missing) {
+      const gap = !m.single && !m.condo ? "city" : m.condo ? "single-family" : "condo/townhome";
+      lines.push(`- There is no ${gap} figure for ${m.city}: never state one for it. Use the ${m.county} County figure below and say it is for the whole county.`);
+    }
+    lines.push(`County figures (source: ${P.countySource}):`);
+    for (const row of P.counties) if (wanted.has(row.county)) lines.push(`- ${row.county} County: ${segmentsOf(row)}`);
+  }
+  return lines;
 }
 
 const SITE = "https://homesprofessional.com";
@@ -163,6 +212,7 @@ export function buildKnowledgeContext(
   messages: { role: string; content: string }[],
   language: string,
   pagePath?: string | null,
+  city?: string,
 ): string {
   const users = messages.filter((m) => m.role === "user").map((m) => m.content);
   const latest = users[users.length - 1] ?? "";
@@ -185,10 +235,14 @@ export function buildKnowledgeContext(
   const pageCityHint = currentPage
     ? `${currentPage.page?.title ?? ""} ${currentPage.post?.title ?? ""} ${currentPage.url.replace(SITE, "").replace(/[-/]+/g, " ")}`
     : "";
-  const cities = citiesIn(`${recent} ${pageCityHint}`).slice(0, 3);
+  const named = citiesIn(`${recent} ${pageCityHint}`);
+  // The city the conversation is about comes first, however the visitor wrote it ("Hallandale").
+  const main = P.market.find((c) => c.city === city);
+  const cities = (main ? [main, ...named.filter((c) => c !== main)] : named).slice(0, 3);
+  const market = marketLines(cities, city, recent);
   const posts = rankPosts(`${latest} ${recent}`).filter((p) => p.url !== currentPage?.url);
 
-  if (!currentPage && !docs.length && !cities.length && !posts.length) {
+  if (!currentPage && !docs.length && !market.length && !posts.length) {
     return "Website knowledge: no published page matched this question. Do not improvise facts about Carlos's services or the market; ask a clarifying question or offer Carlos's direct review.";
   }
 
@@ -211,13 +265,7 @@ export function buildKnowledgeContext(
   for (const d of docs) {
     lines.push(formatDocLine(d));
   }
-  if (cities.length) {
-    lines.push(`Market figures (source: ${P.marketSource}):`);
-    for (const c of cities) {
-      const segs = [formatSegment("Single-family", c.singleFamily), formatSegment("Condo/townhome", c.condoTownhome)].filter(Boolean);
-      lines.push(`- ${c.city} (${c.county} County): ${segs.join("; ")}`);
-    }
-  }
+  lines.push(...market);
   if (posts.length) {
     lines.push("Related journal articles:");
     for (const p of posts) lines.push(`- ${p.title} — ${p.url}`);

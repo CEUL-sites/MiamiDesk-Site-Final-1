@@ -5,6 +5,7 @@ import { getBridgeMlsContextForAi } from "./_shared/bridgeMlsForAi";
 import { buildAiDeskSystemInstruction, HANDOFF_SIGNAL } from "./_shared/aiDeskSystemPrompt";
 import { formatLeadCaptureSummary } from "./_shared/leadCaptureFormatter";
 import { guardAiDeskResponse } from "./_shared/aiDeskResponseGuardrails";
+import { keepSuppliedFigures } from "./_shared/aiDeskFigureCheck";
 import { buildKnowledgeContext } from "./_shared/aiDeskKnowledge";
 import {
   classifyGeminiError,
@@ -186,7 +187,7 @@ export const handler: Handler = async (event: HandlerEvent) => {
   const leadSummary = formatLeadCaptureSummary(intent, mlsContext);
   const systemInstruction = [
     buildAiDeskSystemInstruction(intent, mlsContext, leadSummary, turnCount),
-    buildKnowledgeContext(messages, intent.language, pagePath),
+    buildKnowledgeContext(messages, intent.language, pagePath, intent.city),
   ].join("\n\n");
 
   try {
@@ -264,7 +265,10 @@ export const handler: Handler = async (event: HandlerEvent) => {
     // An empty reply (blocked, truncated, or a bare handoff token) must never
     // reach the browser: the next request would carry an empty assistant turn,
     // fail validation, and lock the visitor out of the conversation.
-    const text = guardAiDeskResponse(cleanedText) || (intent.language === "spanish" ? EMPTY_REPLY_ES : EMPTY_REPLY_EN);
+    // Only the visitor's own numbers count beside ours: earlier replies come back from the browser and prove nothing.
+    const supplied = [systemInstruction, ...messages.filter((message) => message.role === "user").map((message) => message.content)].join("\n");
+    const sourcedText = keepSuppliedFigures(cleanedText, supplied);
+    const text = guardAiDeskResponse(sourcedText) || (intent.language === "spanish" ? EMPTY_REPLY_ES : EMPTY_REPLY_EN);
 
     // A registered visitor's lead was already delivered by the registration. An
     // unregistered one who typed contact details goes to HubSpot + email here.
