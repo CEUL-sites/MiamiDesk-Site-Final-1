@@ -567,6 +567,7 @@ const ownerCases: [string, string | null, string?][] = [
   ["tengo un rancho en southwest ranches con caballos, cuanto puedo pedir", "Southwest Ranches", "seller_context"],
   ["I sold my home in Boston and will be paying cash for a condo in Boca Raton", "Boca Raton", "general_market"],
   ["Quiero comprar mi primera casa en Tamarac", "Tamarac", "buyer_search"],
+  ["I would like to buy my parents a condo in Aventura", "Aventura", "buyer_search"],
 ];
 for (const [text, city, need] of ownerCases) {
   const intent = classifyAiDeskIntent(turns(text), "/");

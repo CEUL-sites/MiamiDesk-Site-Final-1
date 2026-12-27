@@ -221,7 +221,7 @@ const SELLS_OWN_RE = new RegExp(
       `(?:vend(?:o|emos) en|venda (?:mi|la|el) (?:[a-z]+ )?(?:${OWNER_HOMES})|(?:vender|vendo|vendemos) (?:(?:mi|nuestr[oa]|la|el|un|una) )?(?:[a-z]+ )?(?:${OWNER_HOMES})(?! (?:para|si) comprar))`,
       "(?:tengo|tenemos) [^.!?;]{0,60}para vender",
       "(?:la|lo|las|los) (?:mia |mio )?(?:vendo|(?:quiero|queremos|necesito|voy a|vamos a) vender)",
-      `(?:buy|buying|pay for|comprar|compren?) (?:my|our|mi|nuestr[oa]) (?!(?:next|new|first|future|dream|proxim[ao]|nuev[ao]|primera?|futur[ao])\\b)(?:[a-z0-9-]+ ){0,3}?(?:${OWNER_HOMES})(?! propia)`,
+      `(?:buy|buying|pay for|comprar|compren?) (?:my|our|mi|nuestr[oa]) (?!(?:next|new|first|future|dream|proxim[ao]|nuev[ao]|primera?|futur[ao])\\b)(?:(?!an? |una? )[a-z0-9-]+ ){0,3}?(?:${OWNER_HOMES})(?! propia)`,
       "(?:looking for|find|need) a buyer for|we listed (?:in|with|our)|busco (?:un )?comprador(?:es)?|do you (?:guys )?buy (?:houses|homes)|compran casas",
     ].join("|") +
     ")\\b",
