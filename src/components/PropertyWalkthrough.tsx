@@ -45,8 +45,8 @@ export function PropertyWalkthroughExample({lang}: {lang: Lang}) {
       <div className="walk-example-header">
         <div>
           <p className="walk-example-kicker">{t("Fictional example · Not for sale","Ejemplo ficticio · No está en venta")}</p>
-          <h2 id="global-desk-example-heading">{t("From property brief to buyer inquiry.","De la ficha a la consulta del comprador.")}</h2>
-          <p>{t("The public-facing presentation and inquiry follow-up illustrate the paid campaign, not the free private review.", "La ficha para el comprador y el seguimiento ilustran la campaña de pago, no la revisión privada gratuita.")}</p>
+          <h2 id="global-desk-example-heading">{t("From property brief to documented referral.","De la ficha a una referencia documentada.")}</h2>
+          <p>{t("This fictional example shows what a buyer can open and how an agent can register an introduction. The public property page is part of the paid campaign, not the free private review.", "Este ejemplo ficticio muestra lo que vería un comprador y cómo un agente puede registrar una presentación. La ficha pública forma parte de la campaña de pago, no de la revisión privada gratuita.")}</p>
         </div>
         <figure>
           <img src="/images/hero/home.webp" loading="lazy" decoding="async" width="1280" height="720" alt={t("Illustration of a two-storey villa with a pool at dusk","Ilustración de una villa de dos plantas con piscina al atardecer")}/>
@@ -54,7 +54,7 @@ export function PropertyWalkthroughExample({lang}: {lang: Lang}) {
         </figure>
       </div>
       <nav aria-label={t("Property example","Ejemplo de inmueble")}>
-        {["submission","presentation","inquiry"].map((id,i)=><a key={id} href={"#"+id}><b>0{i+1}</b>{[t("Private review","Revisión privada"),t("Presentation","Ficha"),t("Inquiry","Consulta")][i]}</a>)}
+        {["submission","presentation","inquiry"].map((id,i)=><a key={id} href={"#"+id}><b>0{i+1}</b>{[t("Private review","Revisión privada"),t("Presentation","Ficha"),t("Referral","Referencia")][i]}</a>)}
       </nav>
       <div className="walk-story">
         <article id="submission">
@@ -84,7 +84,7 @@ export function PropertyWalkthroughExample({lang}: {lang: Lang}) {
           <small><MessageCircle/>03 · {t("Paid campaign","Campaña de pago")}</small>
           <h2>{t("Who handles the tour?","¿Quién gestiona la visita?")}</h2>
           <div className="walk-chat"><strong>{t("Miami agent · Sample inquiry","Agente de Miami · Consulta ficticia")}</strong><q>{t("Can my client tour next week?","¿Puede mi cliente visitarla la semana que viene?")}</q></div>
-          <p>{t("With consent, Carlos forwards the request to your Marbella representative.","Con permiso, Carlos remite la consulta a su representante en Marbella.")}</p>
+          <p>{t("With the buyer’s permission, the Florida agent registers the introduction for that property. In this example, the desk records the date and sends it to the designated partner contact for review. A receipt does not mean the referral has been accepted.","Con permiso del comprador, el agente de Florida registra la presentación para ese inmueble. En este ejemplo, el equipo registra la fecha y envía la solicitud al contacto designado para su revisión. El justificante no implica que se haya aceptado la referencia.")}</p>
           <div className="walk-chat reply"><strong>{t("Marbella agency → Miami agent","Agencia de Marbella → Agente de Miami")}</strong><q>{t("I’ll check Tuesday with the owner and confirm with you.","Consultaré con el propietario si puede el martes y le confirmaré la hora.")}</q></div>
           <p>{t("Your team manages visits and negotiation. The Florida agent follows up with the buyer.","Su equipo gestiona visitas y negociación. El agente de Florida informa al comprador.")}</p>
         </article>

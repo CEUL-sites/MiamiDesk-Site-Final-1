@@ -11,7 +11,7 @@ const galleries:Record<number,number[]>={0:[5,9,13,20],1:[2,20,21,3],2:[4,6,13],
 const beds=[6,2,4,4,4,4,1,2,3];
 const references:Record<number,string>={5:"199940",6:"244",8:"244"};
 const homes = [
-  [1,"Alcalá 109","Recoletos",4600000,"Duplex penthouse opposite El Retiro · 222 m² · Two suites · 14 m² terrace · Parking","Ático dúplex frente al Retiro · 222 m² · Dos suites · Terraza de 14 m² · Garaje"],
+  [1,"Alcalá 109","Recoletos",4600000,"Duplex penthouse opposite El Retiro · 222 m² · Two suites · 10 m² terrace · Parking","Ático dúplex frente al Retiro · 222 m² · Dos suites · Terraza de 10 m² · Garaje"],
   [5,"Castellana","Salamanca",4950000,"High floor · 383 m² · Four bedrooms · Five bathrooms · 12 m² terrace · Parking optional","Planta alta · 383 m² · Cuatro dormitorios · Cinco baños · Terraza de 12 m² · Garaje opcional"],
   [0,"Garza 7","Ciudalcampo",3500000,"1,200 m² villa · Three parking spaces · Six bedrooms · Eight bathrooms · Garden","Chalet de 1.200 m² · Tres plazas de garaje · Seis dormitorios · Ocho baños · Jardín"],
   [2,"León 394","Ciudalcampo",4100000,"638 m² built · Four bedrooms and an office · 3,020 m² plot","638 m² construidos · Cuatro dormitorios y despacho · Parcela de 3.020 m²"],
@@ -114,7 +114,7 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
         <header><h2>{only?t("Saved homes","Viviendas guardadas"):dr?"Cap Cana":t("Madrid collection","Colección Madrid")}</h2>
         <span role="status">{list.length} / {dr?3:6} {t("dossiers","dosieres")}</span>
         <select aria-label={t("Sort","Ordenar")} value={sort} onChange={e=>setSort(e.target.value)}><option value="">{t("Featured","Destacadas")}</option><option value="1">{t("Price ↑","Precio ↑")}</option><option value="-1">{t("Price ↓","Precio ↓")}</option></select></header>
-        <p>{t("Selected properties only. Confirm prices and availability before sharing.","Selección de inmuebles. Confirma los precios y la disponibilidad antes de compartirlos.")} {filtered&&<button className="gc-text" onClick={reset}>{t("Clear filters","Borrar filtros")}</button>}</p>
+        <p>{t("Browse these selected properties without registering. Confirm prices and availability before sharing.","Consulta esta selección sin registrarte. Confirma los precios y la disponibilidad antes de compartirla.")} {filtered&&<button className="gc-text" onClick={reset}>{t("Clear filters","Borrar filtros")}</button>}</p>
         {!list.length&&<p>{only?t("Save a home with the heart icon or clear filters.","Guarda una vivienda con el corazón o borra los filtros."):t("No match in these dossiers. Request a tailored search below.","Sin coincidencias en estos dosieres. Solicita una búsqueda personalizada.")}</p>}
         <div className="gc-grid">{list.map(([id,name,area,price,en,spanish])=>
           <article key={id}>
@@ -148,10 +148,10 @@ export default function GilmarPortal({dr=false}:{dr?:boolean}){
         <p>{t("Carlos Uzcategui, licensed in Florida since 2001, coordinates your introduction in English or Spanish through United Realty Group. We confirm the local contact and written cooperation terms with your brokerage before a handoff.","Carlos Uzcategui, con licencia en Florida desde 2001, coordina tu presentación en inglés o español a través de United Realty Group. Confirmamos con tu agencia el contacto local y las condiciones de colaboración por escrito antes de la derivación.")}</p>
         <a href="https://wa.me/19548656622">WhatsApp · Carlos ↗</a></div>
       <section id="client-referral" className="gc-intro"><h2>{t("Present properties to your client","Presenta viviendas a tu cliente")}</h2><div>
-        <p>{t("Save the homes you want to present and register your client with permission. We review the introduction and confirm your brokerage before preparing materials. Agent branding requires separate approval.","Guarda las viviendas y registra al cliente con su permiso. Revisamos la presentación y verificamos tu agencia antes de preparar el material. Tu marca requiere aprobación adicional.")}</p>
+        <p>{t("Browse and save homes without registering. When you’re ready to introduce a buyer, register the referral with their permission. We review the introduction and verify your brokerage; submission does not mean acceptance. Agent branding requires separate approval.","Consulta y guarda inmuebles sin registrarte. Cuando quieras presentar a un comprador, registra la referencia con su permiso. Revisamos la presentación y verificamos tu agencia; el envío no implica aceptación. Compartir con tu marca requiere aprobación aparte.")}</p>
         {selected&&<p>{selected}</p>}
         <select aria-label={t("Presentation","Presentación")} value={edition} onChange={e=>setEdition(e.target.value)}><option value="">{t("Presentation preference","Preferencia de presentación")}</option><option value="Neutral">{t("Unbranded","Sin marca")}</option><option value="Agent branding requested">{t("With my brokerage branding","Con la marca de mi agencia")}</option></select>
-        <button className="gc-btn" onClick={()=>register(true,selected)}>{t("Register your client","Registrar cliente")}</button></div></section>
+        <button className="gc-btn" onClick={()=>register(true,selected)}>{t("Register a buyer referral","Registrar una referencia de comprador")}</button></div></section>
 
       </section>
       <section id="register-desk"><h2>{t("Work with the local team","Trabaja con el equipo local")}</h2>
