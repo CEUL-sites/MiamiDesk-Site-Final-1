@@ -71,7 +71,7 @@ export function PageExplainer({ film }: { film: PageFilmId }) {
         </div>
         <div className="px-screen">
           {src ? (
-            <video ref={video} key={src} src={src} controls playsInline tabIndex={-1} aria-labelledby={headingId}
+            <video ref={video} key={src} src={src} controls playsInline tabIndex={0} aria-labelledby={headingId}
               onError={() => setFailed(true)}
               onEnded={() => trackMicroConversion("page_film_complete", { film, language: lang })}>
               {/* The main words are on screen in the film's own language, so captions start switched off. */}
