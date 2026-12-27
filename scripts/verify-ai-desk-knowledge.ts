@@ -418,4 +418,192 @@ assert.match(prompt, /Private Seller Strategy Review/);
 assert.match(prompt, /do not solicit the listing/);
 assert.match(prompt, /never give a value/);
 
+// The city a visitor names is the one looked up, spelled as the MLS files it.
+const turns = (text: string) => text.split("||").map((content) => ({ role: "user", content: content.trim() }));
+const cityCases: [string, string | undefined][] = [
+  ["Homes for sale in Miami Beach", "Miami Beach"],
+  ["casas en venta en Miami Lakes", "Miami Lakes"],
+  ["Homes for sale in North Miami Beach", "North Miami Beach"],
+  ["homes in West Palm Beach, FL", "West Palm Beach"],
+  ["homes in Palm Beach Gardens", "Palm Beach Gardens"],
+  ["condos in Sunny Isles", "Sunny Isles Beach"],
+  ["apartamentos en venta en Hallandale", "Hallandale Beach"],
+  ["casas en venta en Hialeah", "Hialeah"],
+  ["homes in Lauderdale-by-the-Sea", "Lauderdale By The Sea"],
+  ["Ft. Lauderdale condos", "Fort Lauderdale"],
+  ["Casa en Kendall, Miami", "Kendall"],
+  ["Downtown Miami condos", "Downtown Miami"],
+  ["Looking for Homestead homes under 500k", "Homestead"],
+  ["Can I keep my homestead if I move?", undefined],
+  ["Homestead exemption in Weston?", "Weston"],
+  ["I live in Doral and want to buy in Miami", "Miami"],
+  ["Vivo en Doral y busco casa en Tamarac", "Tamarac"],
+  ["house at 1200 Miami Gardens Drive, Aventura", "Aventura"],
+  ["Homes in Doral || And in Hialeah?", "Hialeah"],
+  ["Homes in Doral || How far from the Fort Lauderdale airport?", "Doral"],
+  ["I want to sell my house in Weston || we are moving to Tamarac", "Weston"],
+];
+for (const [text, city] of cityCases) assert.equal(classifyAiDeskIntent(turns(text), "/").city, city, text);
+// What is said about each city decides, and an owner in any city is never shown other owners' prices.
+const ownerCases: [string, string | null, string?][] = [
+  ["I want to sell || the house is in Palmetto Bay || We will move to Orlando", "Palmetto Bay", "seller_context"],
+  ["Me mudo a Orlando y quiero vender. La casa está en Hialeah", "Hialeah", "seller_context"],
+  ["I need to sell. We are moving to Orlando. The house is in Lauderhill", "Lauderhill", "seller_context"],
+  ["Vendo casa en Cutler Bay", "Cutler Bay", "seller_context"],
+  ["Tengo una casa en Tamarac y quiero venderla", "Tamarac", "seller_context"],
+  ["mi casa en Hialeah no se vendió", "Hialeah", "seller_context"],
+  ["my Hialeah house has not sold", "Hialeah", "seller_context"],
+  ["my house in Davie hasn't sold", "Davie", "seller_context"],
+  ["I own a home in Davie, what can I get for it?", "Davie", "seller_context"],
+  ["comps for my house in Hialeah", "Hialeah", "seller_context"],
+  ["I want to sell my rental in Hialeah", "Hialeah", "seller_context"],
+  ["I want to sell my Homestead property", "Homestead", "seller_context"],
+  ["My Homestead listing expired", "Homestead", "seller_context"],
+  ["Sell my Homestead place", "Homestead", "seller_context"],
+  ["I want to sell our Homestead 3 bedroom house", "Homestead", "seller_context"],
+  ["I want to sell my Homestead property and buy in Kendall", "Homestead", "seller_context"],
+  ["My job is in Doral, looking for a home in Weston", "Weston", "buyer_search"],
+  ["My office is in Brickell and I want to buy in Coral Gables", "Coral Gables", "buyer_search"],
+  ["I currently rent in Kendall, looking to buy in Miramar", "Miramar", "buyer_search"],
+  ["Alquilo en Hialeah y quiero comprar en Miramar", "Miramar", "buyer_search"],
+  ["Estoy en Hialeah y busco casa en Weston", "Weston", "buyer_search"],
+  ["Mi familia vive en Hialeah y busco casa en Pembroke Pines", "Pembroke Pines", "buyer_search"],
+  ["Vendí mi casa en Hialeah y busco casa en Weston", "Weston", "buyer_search"],
+  ["I sold my house in Davie, now looking to buy in Parkland", "Parkland", "buyer_search"],
+  ["My house is in Hialeah. I want to buy in Weston", "Weston", "buyer_search"],
+  ["Quiero mudarme de Hialeah a Weston, busco casa", "Weston", "buyer_search"],
+  ["I want to buy in Parkland and sell my house in Aventura", "Aventura", "seller_context"],
+  ["Cuánto cuestan las casas en Hialeah? || la mía está en Hialeah Gardens y la quiero vender", "Hialeah Gardens", "seller_context"],
+  ["Homes for sale in Weston || is it close to Davie?", "Weston", "buyer_search"],
+  ["Casas en venta en Weston || queda lejos de Hialeah?", "Weston"],
+  ["Homes for sale in Doral || my sister is in Tamarac", "Doral", "buyer_search"],
+  ["No quiero Hialeah, busco casa en Doral", "Doral", "buyer_search"],
+  ["I'm not interested in Hialeah, looking in Doral", "Doral"],
+  ["I want a home in Miami, not Miami Beach", "Miami"],
+  ["Looking for a house in Miami. My mother lives in Hialeah", "Miami", "buyer_search"],
+  ["Does the homestead transfer if I buy in Weston?", "Weston", "buyer_search"],
+  ["Mi casa tiene homestead, vivo en Weston, la quiero vender", "Weston", "seller_context"],
+  ["I have a homestead property in Doral, want to sell", "Doral", "seller_context"],
+  ["Is homestead worth filing in Doral?", "Doral"],
+  ["Casas en venta en el Homestead", "Homestead"],
+  ["What are Homestead taxes on a 500k home?", "Homestead"],
+  ["What is my house on the lake worth in Weston?", "Weston", "seller_context"],
+  ["I live in Weston. What is my home on the lake worth?", "Weston", "seller_context"],
+  ["How much is my Miami Lakes home on the lake worth?", "Miami Lakes", "seller_context"],
+  ["Casa en venta en Weston 2000 ft", "Weston", "seller_context"],
+  ["I live in Weston and want to sell my house, moving to Parkland", "Weston", "seller_context"],
+  ["I live in Weston. I want to sell my house and buy in Parkland", "Weston", "seller_context"],
+  ["I'm moving from Weston to Doral and want to sell my house", "Weston", "seller_context"],
+  ["Vivo en Weston y quiero vender mi casa para comprar en Doral", "Weston", "seller_context"],
+  ["I want to sell my house, I live in Doral || We are moving to Tamarac", "Doral", "seller_context"],
+  ["Looking for homes in Doral || What is my home in Weston worth?", "Weston", "seller_context"],
+  ["Homes in Doral || I want to sell my house in Weston", "Weston", "seller_context"],
+  ["How is the market in Miami Beach? || I want to sell my condo in Aventura", "Aventura", "seller_context"],
+  ["We are moving to Tamarac and need to sell our house in Weston", "Weston", "seller_context"],
+  ["I want to sell my house in Doral and buy in Weston", "Doral", "seller_context"],
+  ["I love the sunrise, looking for a condo in Miami", "Miami", "buyer_search"],
+  ["I want a condo with sunrise views in Aventura", "Aventura"],
+  ["sunrise view condo in Miami Beach", "Miami Beach"],
+  ["My name is Davie and I want a home in Miami", "Miami"],
+  ["Kendall here, looking to buy in Weston", "Weston", "buyer_search"],
+  ["my agent Davie sold a house in Weston", "Weston"],
+  ["Homes in Doral || I want to live in Weston", "Weston"],
+  ["Homes in Doral || we decided on living in Weston", "Weston"],
+  ["I want to live in Weston. My sister is in Doral", "Weston"],
+  ["Do you have Homestead listings?", "Homestead", "general_market"],
+  ["Homes in Homestead status active", "Homestead"],
+  ["taxes with homestead in Weston", "Weston"],
+  ["descuento homestead en Weston", "Weston"],
+  ["homestead-exemption in Florida", null],
+  ["flying into Fort Lauderdale International Airport, homes in Doral", "Doral"],
+  ["homes in N. Miami Beach", "North Miami Beach"],
+  ["N Miami Beach", "North Miami Beach"],
+  ["West Miami-Dade homes", "Miami"],
+  ["casas en Boca Ratón", "Boca Raton"],
+  ["my condo in Weston is listed with another agent", "Weston", "seller_context"],
+  ["How much is my Hialeah property?", "Hialeah", "seller_context"],
+  ["Homes for sale in Doral, Weston or Davie", "Doral"],
+  ["Homes in Doral || Hialeah?", "Hialeah"],
+  ["Homes in Doral || y en Tamarac?", "Tamarac"],
+  ["Can Carlos sell me a house in Weston?", "Weston"],
+  ["quien me puede vender una casa en Weston", "Weston"],
+  ["soy dueño de un duplex en Hialeah, busco comprador", "Hialeah", "seller_context"],
+  ["I inherited a house in Hialeah", "Hialeah", "seller_context"],
+  ["I need a buyer agent in Hialeah, looking for a condo", "Hialeah", "buyer_search"],
+  ["What is my duplex in Hialeah worth?", "Hialeah", "seller_context"],
+  ["What's my place in Cooper City worth?", "Cooper City", "seller_context"],
+  ["¿Cuánto cuesta mi casa en Hialeah?", "Hialeah", "seller_context"],
+  ["Can I get a cash offer on my house in Hialeah?", "Hialeah", "seller_context"],
+  ["My mother left us a condo in Tamarac, what is it worth?", "Tamarac", "seller_context"],
+  ["I'm thinking of putting my house in Palmetto Bay on the market", "Palmetto Bay", "seller_context"],
+  ["What are houses like mine going for in Margate?", "Margate", "seller_context"],
+  ["mi casa en tamarac esta listada y no recibe ofertas", "Tamarac", "seller_context"],
+  ["dueño de condo en lauderhill, no se vende por el seguro y el hoa", "Lauderhill", "seller_context"],
+  ["quiero saber por cuanto se vendieron las unidades en mi edificio de surfside", "Surfside", "seller_context"],
+  ["What can I get for my budget in Doral?", "Doral", "general_market"],
+  ["How much is my monthly payment on a 500k house in Hollywood?", "Hollywood", "general_market"],
+  ["Do I need a buyer broker agreement to see homes in Weston?", "Weston", "buyer_search"],
+  ["We own a home in Ohio and are moving to Weston, what are homes there like?", "Weston", "buyer_search"],
+  ["Relocating to Miramar for work, nothing we need to sell first, budget 650k", "Miramar", "buyer_search"],
+  ["We are relocating to Parkland, the seller of the house we like is ready to sell", "Parkland", "buyer_search"],
+  ["The house next to my apartment in Weston is on the market, can I see it?", "Weston", "general_market"],
+  ["I want to buy a house in Hollywood, fix it and sell it", "Hollywood"],
+  ["busco mi primera casa propia en miramar", "Miramar", "buyer_search"],
+  ["mi sueño es una casa propia en doral", "Doral", "general_market"],
+  ["necesito un agente que me venda una casa en doral", "Doral", "general_market"],
+  ["quiero comprar una casa en miami, arreglarla y venderla", "Miami", "buyer_search"],
+  ["vendo mi negocio en colombia y quiero comprar casa en weston", "Weston", "buyer_search"],
+  ["Busco casa por dueño en Hialeah", "Hialeah", "buyer_search"],
+  ["¿Cuánto me dan de hipoteca para comprar en Doral?", "Doral", "buyer_search"],
+  ["Mis padres buscan casa en Doral", "Doral", "general_market"],
+  ["me mudo de orlando a homestead, busco casa", "Homestead", "buyer_search"],
+  ["busco casas por homestead", "Homestead", "buyer_search"],
+  ["Homes in Doral || Can I see the house in Weston?", "Weston"],
+  ["Homes for sale in the Lake Worth area", "Lake Worth", "buyer_search"],
+  ["my parents home in Delray Beach is in probate, when can it be listed", "Delray Beach", "seller_context"],
+  ["hello i need an estimate for my townhome in dania beach", "Dania Beach", "seller_context"],
+  ["what would a buyer pay for our waterfront home in Lighthouse Point", "Lighthouse Point", "seller_context"],
+  ["un inversionista quiere comprar mi casa en miami gardens cash, es buen precio?", "Miami Gardens", "seller_context"],
+  ["tengo un rancho en southwest ranches con caballos, cuanto puedo pedir", "Southwest Ranches", "seller_context"],
+  ["I sold my home in Boston and will be paying cash for a condo in Boca Raton", "Boca Raton", "general_market"],
+  ["Quiero comprar mi primera casa en Tamarac", "Tamarac", "buyer_search"],
+];
+for (const [text, city, need] of ownerCases) {
+  const intent = classifyAiDeskIntent(turns(text), "/");
+  assert.equal(intent.city ?? null, city, text);
+  if (need) assert.equal(intent.mlsNeed, need, text);
+}
+assert.equal(classifyAiDeskIntent(turns("What is the market like?"), "/sell-miami-beach").city, "Miami Beach");
+
+// Words inside a city name never change how the visitor is read ("Lake Worth" is not "what is it worth").
+for (const text of ["Homes for sale in Weston", "Mi esposa busca casa en venta en Weston", "I rent out my Weston house, what is it worth?", "my condo in Weston is listed with another agent", "Me mudo a Texas y mi casa de Weston lleva meses en venta"]) {
+  const { city: _weston, ...expected } = classifyAiDeskIntent(turns(text), "/");
+  for (const name of ["Lake Worth", "Lauderdale By The Sea", "Opa-Locka", "North Miami Beach", "Homestead", "Hialeah", "Palmetto Bay"]) {
+    const { city, ...rest } = classifyAiDeskIntent(turns(text.replace("Weston", name)), "/");
+    assert.equal(city, name, text);
+    assert.deepEqual(rest, expected, `${name}: ${text}`);
+  }
+}
+
+// Neighborhoods are looked up by ZIP code, because the MLS files them under Miami.
+{
+  const saved = { fetch: globalThis.fetch, token: process.env.BRIDGE_API_TOKEN };
+  const filters: string[] = [];
+  process.env.BRIDGE_API_TOKEN = "test";
+  globalThis.fetch = (async (url: string) => {
+    filters.push(new URL(url).searchParams.get("$filter") ?? "");
+    return Response.json({ value: [] });
+  }) as typeof fetch;
+  try {
+    for (const text of ["condos for sale in Brickell", "condos for sale in Sunny Isles"]) await getBridgeMlsContextForAi(classifyAiDeskIntent(turns(text), "/"));
+  } finally {
+    globalThis.fetch = saved.fetch;
+    if (saved.token === undefined) delete process.env.BRIDGE_API_TOKEN;
+    else process.env.BRIDGE_API_TOKEN = saved.token;
+  }
+  assert.match(filters[0], /\(PostalCode eq '33129' or PostalCode eq '33130' or PostalCode eq '33131'\)/);
+  assert.doesNotMatch(filters[0], /City eq/);
+  assert.match(filters[1], /City eq 'Sunny Isles Beach'/);
+}
+
 console.log(`verify:ai-desk-knowledge ✓ ${p.docs.length} published docs, ${p.market.length} cities, ${p.journal.length} posts; retrieval + guardrails + router + formatter + history`);

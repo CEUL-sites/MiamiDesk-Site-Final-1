@@ -1,5 +1,6 @@
 import type { AiDeskIntent } from "./aiDeskIntentRouter";
 import type { TaxEstimate } from "../../../src/lib/propertyTax";
+import { placeFilter } from "./listingSearch";
 import { taxEstimate } from "./propertyTax";
 
 const getBridgeToken = () => (process.env.BRIDGE_API_TOKEN ?? "").trim();
@@ -50,7 +51,7 @@ const numericFilter = (field: string, value?: number, operator: "ge" | "le" = "g
 const buildFilters = (intent: AiDeskIntent, status: string) => {
   const filters = [`StandardStatus eq '${escapeOData(status)}'`];
 
-  if (intent.city) filters.push(`City eq '${escapeOData(intent.city)}'`);
+  if (intent.city) filters.push(placeFilter(intent.city));
   if (intent.propertyType) filters.push(`PropertyType eq '${escapeOData(intent.propertyType)}'`);
 
   const min = numericFilter("ListPrice", intent.budgetMin, "ge");
