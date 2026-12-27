@@ -1,6 +1,7 @@
 import type { AiDeskIntent } from "./aiDeskIntentRouter";
 import type { TaxEstimate } from "../../../src/lib/propertyTax";
 import { placeFilter } from "./listingSearch";
+import { median } from "./mlsCity";
 import { taxEstimate } from "./propertyTax";
 
 const getBridgeToken = () => (process.env.BRIDGE_API_TOKEN ?? "").trim();
@@ -24,7 +25,6 @@ export type SafeMlsRecord = {
   squareFeet?: number;
   daysOnMarket?: number;
   tax?: TaxEstimate;
-  listingPhotoUrl?: string;
 };
 
 export type AiMlsContext = {
@@ -48,11 +48,13 @@ const escapeOData = (value: string) => value.replace(/'/g, "''");
 const numericFilter = (field: string, value?: number, operator: "ge" | "le" = "ge") =>
   value && Number.isFinite(value) ? `${field} ${operator} ${Math.round(value)}` : undefined;
 
-const buildFilters = (intent: AiDeskIntent, status: string) => {
+const buildFilters = (intent: AiDeskIntent, status: string, propertyType: string, homeKind?: string) => {
   const filters = [`StandardStatus eq '${escapeOData(status)}'`];
 
   if (intent.city) filters.push(placeFilter(intent.city));
-  if (intent.propertyType) filters.push(`PropertyType eq '${escapeOData(intent.propertyType)}'`);
+  // Homes unless the visitor asked for something else, so no shop, office or land comes up for "homes in Miami Lakes".
+  filters.push(`PropertyType eq '${escapeOData(propertyType)}'`);
+  if (homeKind) filters.push(`PropertySubType eq '${escapeOData(homeKind)}'`);
 
   const min = numericFilter("ListPrice", intent.budgetMin, "ge");
   const max = numericFilter("ListPrice", intent.budgetMax, "le");
@@ -60,13 +62,6 @@ const buildFilters = (intent: AiDeskIntent, status: string) => {
   if (max) filters.push(max);
 
   return filters.join(" and ");
-};
-
-const pickPhotoUrl = (media: unknown) => {
-  if (!Array.isArray(media)) return undefined;
-  const first = media.find((item) => item && typeof item === "object") as BridgeRecord | undefined;
-  const url = first?.MediaURL ?? first?.MediaUrl ?? first?.ThumbnailURL ?? first?.ThumbnailUrl;
-  return typeof url === "string" ? url : undefined;
 };
 
 const toNumber = (value: unknown) => {
@@ -81,7 +76,7 @@ export const sanitizeRecord = (record: BridgeRecord): SafeMlsRecord => ({
   address: toStringValue(record.UnparsedAddress),
   city: toStringValue(record.City),
   subdivision: toStringValue(record.MLSAreaMajor),
-  propertyType: toStringValue(record.PropertyType),
+  propertyType: toStringValue(record.PropertySubType) ?? toStringValue(record.PropertyType),
   status: toStringValue(record.StandardStatus),
   listPrice: toNumber(record.ListPrice),
   bedrooms: toNumber(record.BedroomsTotal),
@@ -90,7 +85,6 @@ export const sanitizeRecord = (record: BridgeRecord): SafeMlsRecord => ({
   daysOnMarket: toNumber(record.DaysOnMarket),
   // A rent is not a price to estimate property tax from.
   tax: taxEstimate(record.CountyOrParish, /lease|rent/i.test(String(record.PropertyType)) ? undefined : record.ListPrice),
-  listingPhotoUrl: pickPhotoUrl(record.Media),
 });
 
 export const describeRecords = (records: SafeMlsRecord[]) => {
@@ -115,6 +109,20 @@ export const describeRecords = (records: SafeMlsRecord[]) => {
       return facts.join("; ");
     })
     .join("\n");
+};
+
+const SHOWN = 3;
+/** The largest page the MLS returns; the site's own city figures use the same sample. */
+const SAMPLE = 200;
+const LOOKUP_MS = 8_000;
+
+/** The homes priced closest to the middle of the sample, or to the start of its top tenth. */
+export const typicalHomes = (records: SafeMlsRecord[], luxury = false) => {
+  const priced = records.filter((record) => record.listPrice);
+  const prices = priced.map((record) => record.listPrice as number).sort((a, b) => a - b);
+  const middle = (luxury ? prices[Math.floor(prices.length * 0.9)] : median(prices)) ?? 0;
+  const distance = (record: SafeMlsRecord) => Math.abs((record.listPrice as number) - middle);
+  return priced.sort((a, b) => distance(a) - distance(b)).slice(0, SHOWN);
 };
 
 const statusesForIntent = (intent: AiDeskIntent) => {
@@ -161,42 +169,67 @@ export const getBridgeMlsContextForAi = async (intent: AiDeskIntent): Promise<Ai
     "BathroomsTotalDecimal",
     "LivingArea",
     "PropertyType",
+    "PropertySubType",
     "StandardStatus",
     "DaysOnMarket",
     "MLSAreaMajor",
-    "Media",
   ].join(",");
 
-  const records: SafeMlsRecord[] = [];
-
-  for (const status of statusesForIntent(intent)) {
-    const params = new URLSearchParams({
-      $filter: buildFilters(intent, status),
-      $orderby: "ListPrice desc",
-      $top: "3",
-      $select: selectedFields,
-    });
-
-    try {
-      const response = await fetch(`${getBridgeBase()}?${params.toString()}`, {
-        headers: { Authorization: `Bearer ${token}` },
+  // "Under $700k" starts at $700k and goes down. Anything else starts in the middle of what matches: with the
+  // highest price first, "homes in West Palm Beach" was answered with an $85,000,000 penthouse.
+  const onlyMaximum = Boolean(intent.budgetMax && !intent.budgetMin);
+  const luxury = Boolean(intent.luxury && !intent.budgetMin && !intent.budgetMax);
+  // One limit for both lookups, so the reply still fits in the page's own time limit.
+  const signal = AbortSignal.timeout(LOOKUP_MS);
+  /** Null when the MLS did not answer: that is not the same as having no match. */
+  const lookUp = async (propertyType: string, homeKind?: string) => {
+    const records: SafeMlsRecord[] = [];
+    let answered = false;
+    for (const status of statusesForIntent(intent)) {
+      const params = new URLSearchParams({
+        $filter: buildFilters(intent, status, propertyType, homeKind),
+        $orderby: onlyMaximum ? "ListPrice desc" : "ModificationTimestamp desc",
+        $top: String(onlyMaximum ? SHOWN : SAMPLE),
+        $select: selectedFields,
       });
-      if (!response.ok) {
-        console.error(`[ai-desk] Bridge MLS lookup failed with status ${response.status}`);
-        continue;
+
+      try {
+        const response = await fetch(`${getBridgeBase()}?${params.toString()}`, {
+          headers: { Authorization: `Bearer ${token}` },
+          signal,
+        });
+        if (!response.ok) {
+          console.error(`[ai-desk] Bridge MLS lookup failed with status ${response.status}`);
+          continue;
+        }
+
+        const data = await response.json();
+        const value = Array.isArray(data?.value) ? data.value : [];
+        records.push(...value.map((record: BridgeRecord) => sanitizeRecord(record)));
+        answered = true;
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown Bridge lookup error";
+        console.error("[ai-desk] Bridge MLS lookup error:", message);
       }
-
-      const data = await response.json();
-      const value = Array.isArray(data?.value) ? data.value : [];
-      records.push(...value.map((record: BridgeRecord) => sanitizeRecord(record)));
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Unknown Bridge lookup error";
-      console.error("[ai-desk] Bridge MLS lookup error:", message);
     }
-  }
+    if (!answered) return null;
+    return onlyMaximum ? records.slice(0, SHOWN) : typicalHomes(records, luxury);
+  };
 
-  const limitedRecords = records.slice(0, 4);
-  const summary = describeRecords(limitedRecords);
+  const propertyType = intent.propertyType ?? "Residential";
+  const kindAsked = intent.homeKind ?? (propertyType === "Residential Income" ? "multi-unit property" : undefined);
+  const first = await lookUp(propertyType, intent.homeKind);
+  // Nothing of that kind: other homes may still help, if the reply says that is what they are.
+  const others = first?.length === 0 && kindAsked ? await lookUp("Residential") : null;
+  const limitedRecords = (first?.length ? first : others) ?? [];
+  const notes = [
+    others?.length ? `No match was found for the kind of home asked for (${kindAsked}). These are other kinds: say so.` : "",
+    onlyMaximum
+      ? ""
+      : `These homes sit ${luxury ? "in the upper part" : "in the middle"} of current asking prices for this request; many others cost less or more. Never give an average, median or price range worked out from them.`,
+    intent.budgetMin || intent.budgetMax ? "" : "No price limit was used in this search. If the visitor gave one, say these homes may not fit it; if not, ask for the price range.",
+  ].filter(Boolean);
+  const summary = limitedRecords.length ? [describeRecords(limitedRecords), ...notes].join("\n") : NO_DATA;
 
   return {
     used: true,

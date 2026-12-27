@@ -6,6 +6,8 @@ import pack from "../netlify/functions/_shared/aiDeskKnowledge.generated.json" w
 import { buildKnowledgeContext, citiesIn, normalizePagePath, rankDocs } from "../netlify/functions/_shared/aiDeskKnowledge.ts";
 import { classifyAiDeskIntent } from "../netlify/functions/_shared/aiDeskIntentRouter.ts";
 import { getBridgeMlsContextForAi } from "../netlify/functions/_shared/bridgeMlsForAi.ts";
+import { SOUTH_FLORIDA_CITIES } from "../netlify/functions/_shared/aiDeskCities.ts";
+import { keepSuppliedFigures, moneyIn } from "../netlify/functions/_shared/aiDeskFigureCheck.ts";
 import { guardAiDeskResponse } from "../netlify/functions/_shared/aiDeskResponseGuardrails.ts";
 import { parseAssistantMessage, sanitizePersistedChatState } from "../src/components/assistant/chatMessageModel.ts";
 import { COPY as CHAT_COPY } from "../src/components/assistant/assistantCopy.ts";
@@ -397,7 +399,7 @@ for (const langCopy of [CHAT_COPY.en, CHAT_COPY.es]) {
 }
 
 // Wiring: the function sends the knowledge with every request; UI passes pagePath; postbuild regenerates it.
-assert.match(readFileSync("netlify/functions/ai-desk.ts", "utf8"), /buildKnowledgeContext\(messages, intent\.language, pagePath\)/);
+assert.match(readFileSync("netlify/functions/ai-desk.ts", "utf8"), /buildKnowledgeContext\(messages, intent\.language, pagePath, intent\.city\)/);
 assert.match(readFileSync("netlify/functions/ai-desk.ts", "utf8"), /classifyAiDeskIntent\(messages,\s*pagePath\)/);
 assert.match(readFileSync("netlify/functions/ai-desk.ts", "utf8"), /thinkingBudget:\s*0/);
 const maxTokensMatch = readFileSync("netlify/functions/ai-desk.ts", "utf8").match(/maxOutputTokens:\s*(\d+)/);
@@ -604,7 +606,212 @@ for (const text of ["Homes for sale in Weston", "Mi esposa busca casa en venta e
   }
   assert.match(filters[0], /\(PostalCode eq '33129' or PostalCode eq '33130' or PostalCode eq '33131'\)/);
   assert.doesNotMatch(filters[0], /City eq/);
-  assert.match(filters[1], /City eq 'Sunny Isles Beach'/);
+  assert.match(filters.at(-1) ?? "", /City eq 'Sunny Isles Beach'/);
 }
+
+// Which homes the chat shows. A West Palm Beach question once got an $85,000,000 penthouse, and "homes" got shops.
+{
+  const saved = { fetch: globalThis.fetch, token: process.env.BRIDGE_API_TOKEN };
+  const asked: URLSearchParams[] = [];
+  let rows: Record<string, unknown>[] = [];
+  let noneOfKind = false;
+  process.env.BRIDGE_API_TOKEN = "test";
+  globalThis.fetch = (async (url: string) => {
+    const params = new URL(url).searchParams;
+    asked.push(params);
+    return Response.json({ value: noneOfKind && /PropertySubType/.test(params.get("$filter") ?? "") ? [] : rows });
+  }) as typeof fetch;
+  const look = async (text: string) => {
+    asked.length = 0;
+    return getBridgeMlsContextForAi(classifyAiDeskIntent(turns(text), "/"));
+  };
+  const home = (ListPrice: number, PropertySubType = "Condominium") => ({ UnparsedAddress: `${ListPrice} Test St`, City: "West Palm Beach", CountyOrParish: "Palm Beach", PropertyType: "Residential", PropertySubType, StandardStatus: "Active", ListPrice });
+  try {
+    rows = [85_000_000, 43_000_000, 90_000, 310_000, 320_000, 335_000, 700_000].map((price) => home(price));
+    const typical = await look("Homes for sale in West Palm Beach");
+    assert.deepEqual(typical.records.map((record) => record.listPrice), [335_000, 320_000, 310_000], "no budget: homes near the middle price");
+    assert.match(typical.summary, /No price limit was used in this search/);
+    assert.match(typical.summary, /type: Condominium/);
+    assert.match(asked[0].get("$filter") ?? "", /PropertyType eq 'Residential'/, "shops and land stay out");
+    assert.equal(asked[0].get("$orderby"), "ModificationTimestamp desc");
+
+    rows = [700_000, 690_000, 650_000].map((price) => home(price));
+    const under = await look("Homes for sale in Hialeah under 700k");
+    assert.equal(asked[0].get("$orderby"), "ListPrice desc", "a maximum starts at the top of the budget");
+    assert.match(asked[0].get("$filter") ?? "", /ListPrice le 700000/);
+    assert.equal(under.records[0].listPrice, 700_000);
+    assert.doesNotMatch(under.summary, /No price limit/);
+
+    for (const [text, kind] of [
+      ["Condos for sale in Brickell", "Condominium"],
+      ["Busco apartamento en venta en Doral", "Condominium"],
+      ["Townhouses for sale in Weston", "Townhouse"],
+      ["I am looking for a house in Weston", "Single Family Residence"],
+      ["Busco casa en venta en Tamarac", "Single Family Residence"],
+      ["Looking for a house in Weston near my apartment", "Single Family Residence"],
+      ["Condos for sale in Doral || and houses for sale in Doral?", "Single Family Residence"],
+      ["Homes for sale in Miami Lakes", ""],
+      ["Looking for a condo or a townhouse in Weston", ""],
+      ["What is the local market like in Weston?", ""],
+      ["My office is in Doral, looking for homes in Weston", ""],
+      ["I'm looking for a home in Weston, I currently rent an apartment", ""],
+      ["I want a 3 bedroom home in Weston. We live in a condo right now.", ""],
+      ["Busco propiedad en Weston, ahora vivo en un apartamento", ""],
+      ["Houses in Doral || no condos please", "Single Family Residence"],
+      ["Houses with land in Davie", "Single Family Residence"],
+      ["Anything but a condo in Miami Beach", ""],
+      ["Cualquier cosa menos un condominio en Miami Beach", ""],
+      ["No quiero condominios, busco un townhouse en Coral Springs", "Townhouse"],
+      ["I have a condo in Doral and I am looking for a house in Weston", "Single Family Residence"],
+      ["Tengo un apartamento en Doral y busco una casa en Weston", "Single Family Residence"],
+      ["Homes near retail shops in Aventura", ""],
+    ]) {
+      await look(text);
+      const filter = asked[0].get("$filter") ?? "";
+      assert.equal(filter.match(/PropertySubType eq '([^']+)'/)?.[1] ?? "", kind, text);
+      assert.match(filter, /PropertyType eq 'Residential'/, text);
+    }
+    for (const [text, type] of [
+      ["Commercial property for sale in Doral", "Commercial Sale"],
+      ["I want to buy an office in Brickell", "Commercial Sale"],
+      ["Warehouses for sale in Doral", "Commercial Sale"],
+      ["Busco local en Doral para un restaurante", "Commercial Sale"],
+      ["Busco una oficina en Coral Gables para comprar", "Commercial Sale"],
+      ["Looking for land in Davie to buy", "Land"],
+      ["I want to buy land in Homestead to build a house", "Land"],
+      ["Duplex for sale in Hollywood", "Residential Income"],
+    ]) {
+      await look(text);
+      assert.match(asked[0].get("$filter") ?? "", new RegExp(`PropertyType eq '${type}'`), text);
+    }
+    // A stated budget is used, however it is put.
+    for (const [text, min, max] of [
+      ["Houses in Weston between $700k and $900k", 700_000, 900_000],
+      ["Homes in Boynton Beach below $400,000", 0, 400_000],
+      ["Homes in Delray Beach less than $600k", 0, 600_000],
+      ["Condos in Pompano Beach, max $350k", 0, 350_000],
+      ["Condos in Pompano Beach, 350k max", 0, 350_000],
+      ["Busco casa en Pembroke Pines entre 500 mil y 700 mil", 500_000, 700_000],
+      ["Apartamento en Hallandale máximo 300 mil", 0, 300_000],
+      ["Busco casa en Boca Ratón alrededor de $900,000", 765_000, 1_035_000],
+      ["Homes over $2M in Coral Gables", 2_000_000, 0],
+      ["Casas en Boca Raton desde 500 mil hasta 750 mil", 500_000, 750_000],
+      ["At least $500k but no more than $650k, condo in Hallandale Beach", 500_000, 650_000],
+      ["Mínimo 500 mil y máximo 650 mil, apartamento en Hallandale Beach", 500_000, 650_000],
+      ["Aproximadamente 1,2 millones para una casa en Pinecrest", 1_020_000, 1_380_000],
+      ["Casas en Pembroke Pines de más de 700.000 dólares", 700_000, 0],
+      ["What can I get for $450,000 in Miramar?", 0, 450_000],
+      // Other money is not the price of the home.
+      ["I want a condo in Fort Lauderdale with a monthly payment under $3,500", 0, 0],
+      ["Condo in Aventura with HOA under $900 and price under $700k", 0, 700_000],
+      ["My rent is going up to $4,000. Are there houses in Miramar under $600k?", 0, 600_000],
+    ] as const) {
+      await look(text);
+      const filter = asked[0].get("$filter") ?? "";
+      assert.equal(Number(filter.match(/ListPrice ge (\d+)/)?.[1] ?? 0), min, text);
+      assert.equal(Number(filter.match(/ListPrice le (\d+)/)?.[1] ?? 0), max, text);
+    }
+    rows = [300_000, 400_000, 500_000, 600_000, 700_000, 800_000, 900_000, 1_000_000, 4_000_000, 9_000_000].map((price) => home(price));
+    assert.ok((await look("Luxury homes in Coral Gables")).records.some((record) => record.listPrice === 9_000_000), "luxury starts near the top");
+
+    noneOfKind = true;
+    const other = await look("Townhouses for sale in Surfside");
+    assert.ok(other.records.length > 0 && /No match was found for the kind of home asked for \(Townhouse\)/.test(other.summary), "another kind is shown only when it is said");
+    noneOfKind = false;
+    // An MLS error is not "no match".
+    const working = globalThis.fetch;
+    globalThis.fetch = (async (url: string) => (/PropertySubType eq/.test(new URL(url).searchParams.get("$filter") ?? "") ? new Response("", { status: 503 }) : working(url))) as typeof fetch;
+    const failed = await look("Townhouses for sale in Weston");
+    assert.equal(failed.records.length, 0);
+    assert.doesNotMatch(failed.summary, /No match/);
+    globalThis.fetch = working;
+    rows = [];
+    assert.match((await look("Homes for sale in Weston")).summary, /I do not have confirmed MLS data/);
+  } finally {
+    globalThis.fetch = saved.fetch;
+    if (saved.token === undefined) delete process.env.BRIDGE_API_TOKEN;
+    else process.env.BRIDGE_API_TOKEN = saved.token;
+  }
+}
+
+// Every city the chat knows brings a published figure: its own, or its county's named as such.
+const figuresFor = (city: string, text = `What is a condo in ${city} worth?`) => buildKnowledgeContext([{ role: "user", content: text }], "english", "/", city);
+for (const city of SOUTH_FLORIDA_CITIES) assert.match(figuresFor(city), /median sale price \$[\d,]+/, `no market figure at all for ${city}`);
+const cutler = figuresFor("Cutler Bay");
+assert.match(cutler, /Cutler Bay \(Miami-Dade County\): Single-family: median sale price \$[\d,]+/);
+assert.match(cutler, /There is no condo\/townhome figure for Cutler Bay/);
+assert.match(cutler, /- Miami-Dade County: .*Condo\/townhome: median sale price \$[\d,]+/);
+assert.doesNotMatch(cutler, /Broward County:/);
+assert.match(figuresFor("Hallandale Beach", "condos in Hallandale"), /Hallandale Beach \(Broward County\)/, "found by the MLS name when the visitor shortens it");
+assert.deepEqual(citiesIn("homes in Miami Gardens").map((c: { city: string }) => c.city), ["Miami Gardens"], "not Miami as well");
+assert.match(figuresFor("", "What is the median condo price in Broward?"), /- Broward County: /);
+
+for (const place of ["Brickell", "Miami Shores", "Hialeah Gardens"]) {
+  const lines = figuresFor(place);
+  assert.match(lines, new RegExp(`no city figure for ${place}`));
+  assert.doesNotMatch(lines, /- (?:Miami|Hialeah) \(|- (?:Broward|Palm Beach) County:/, `${place}: only its own county`);
+}
+assert.deepEqual(citiesIn("prices in Miami-Dade and Palm Beach County"), [], "a county is not the city of the same name");
+
+// A market price the chat was not given never reaches the visitor.
+assert.deepEqual(moneyIn("$1.41M, **$706K**, $410,000, US$ 1.410.000, 410 mil dólares, $1,41 millones, 375,000 dollars."), [1_410_000, 706_000, 410_000, 1_410_000, 410_000, 1_410_000, 375_000]);
+const given = "Miami-Dade County: Condo/townhome: median sale price $397,490 (November 2026). list price: $1,250,000. single-family $815,070";
+const kept = (reply: string) => assert.equal(keepSuppliedFigures(reply, given), reply);
+kept("The median condo price in Miami-Dade County was **$397,490** in November 2026.");
+kept("The median is about $815,000.");
+kept("La mediana fue de $397.490 en noviembre de 2026.");
+kept("12 Main St is listed at $1,250,000.\n\nWhat is your budget?");
+kept("On a $600,000 sale, the state deed stamps are $3,600.");
+assert.equal(
+  keepSuppliedFigures("I am sorry for your loss.\n\nThe median sale price for condos in Miami-Dade County was **$410,000** in March 2026. Which building is it?", given),
+  "I am sorry for your loss.\n\nI do not have a published market figure for that here. Carlos can confirm it from recent closed sales. Which building is it?",
+);
+assert.equal(
+  keepSuppliedFigures("El precio medio de venta fue de $410,000. ¿En qué edificio está?", given),
+  "No tengo aquí una cifra de mercado publicada para eso. Carlos puede confirmarla con ventas cerradas recientes. ¿En qué edificio está?",
+);
+const supply = "Weston (Broward County): Single-family: median sale price $900,000; Condo/townhome: median sale price $444,500. Parkland: $1,247,000. Broward: $650,000, $257,000. list price: $549,000; 1,100 sq ft; estimated property tax: $9,812 a year. Miami-Dade: $397,490. My house is worth about 600k. I want $1,200,000";
+for (const reply of [
+  "The median single-family sale price in Parkland was **$1.247 million** in Q3 2026.",
+  "La mediana de casas en Parkland fue de $1.247 millones.",
+  "Your $1,200,000 target is $300,000 above the Weston single-family median of $900,000 (Q3 2026).",
+  "At the county condo median of $397,490, a 20% down payment is about $79,500.",
+  "In Weston the single-family median was $900,000 and the condo median $444,500, a gap of $455,500.",
+  "At $600,000, your home sits below the Weston single-family median of $900,000.",
+  "The county median for condos was just under $400,000 ($397,490) in November 2026.",
+  "1201 Brickell Bay Dr is listed at $549,000, about $499 per square foot.",
+  "The estimated tax of $9,812, based on a county average rate, is about $818 a month.",
+  "Sume cerca de $818 al mes de impuesto a la propiedad, estimado con la tasa promedio del condado.",
+  "It is priced at $549,000, which is $351,000 under the city median.",
+  "Hay una casa en $549,000, es decir, $351,000 por debajo de la mediana de la ciudad.",
+  "That is about $499 per square foot.",
+]) assert.equal(keepSuppliedFigures(reply, supply), reply);
+for (const reply of [
+  "El precio mediano de venta en Atlantis fue de $895,000.",
+  "La media de precios es de $895,000.",
+  "Precios medianos en Cutler Bay:\n- Condos: $333,000\n- Townhomes: $415,000",
+  "The average price in Ft. Lauderdale was $845,000 last year.",
+  "In Ft. Lauderdale, the median house price was $845,000 last year.",
+  "Homes in Atlantis sell for about $895,000.",
+  "Market prices in Atlantis are around $895,000 right now.",
+  "Una casa típica en Atlantis cuesta alrededor de $895,000.",
+  "La mayoría de las casas en Atlantis se vende entre $895,000 y $950,000.",
+  "El valor típico de una casa en Atlantis es de $895,000.",
+  "Las casas en Atlantis se venden por unos $895,000.",
+  "The median is approximately 895,000.",
+  "La mediana ronda los 895 mil.",
+  "La mediana de condos en Surfside fue de 1,31 millones.",
+  "Weston homes trade at $412/sq ft.",
+  "The median is published. It was $333,000 in Q3 2026.",
+  "**The Weston median was $950,000. That is for houses only.**",
+]) {
+  const checked = keepSuppliedFigures(reply, supply);
+  assert.match(checked, /published market figure|cifra de mercado publicada/, reply);
+  assert.doesNotMatch(checked, /895|845|333|415|412|950|1,31|In Ft\.|\*\*/, reply);
+}
+const list = keepSuppliedFigures("Median sale prices:\n- Condos: $397,490\n- Houses: $999,000\n- Townhouses: $888,000\n\nWhich one is yours?", given);
+assert.match(list, /- Condos: \$397,490/);
+assert.doesNotMatch(list, /999|888/);
+assert.match(readFileSync("netlify/functions/ai-desk.ts", "utf8"), /sourcedText = keepSuppliedFigures\(cleanedText, supplied\)/);
 
 console.log(`verify:ai-desk-knowledge ✓ ${p.docs.length} published docs, ${p.market.length} cities, ${p.journal.length} posts; retrieval + guardrails + router + formatter + history`);

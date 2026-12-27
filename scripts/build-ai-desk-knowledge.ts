@@ -7,6 +7,7 @@
 //     JSON-LD FAQPage Q&As and Service descriptions each page publishes.
 //   - src/data/cityMarketStats.ts: city medians / months of supply / days to
 //     contract, carried with their report period and source.
+//   - src/data/marketStats.json: the same official figures for the other cities, and for each county.
 //   - src/data/journalIndex.json: journal titles, excerpts and URLs.
 //
 // Output: netlify/functions/_shared/aiDeskKnowledge.generated.json
@@ -24,6 +25,7 @@ const DIST = "dist";
 const OUT = "netlify/functions/_shared/aiDeskKnowledge.generated.json";
 const SITE = "https://homesprofessional.com";
 const MARKET_SOURCE = "MIAMI REALTORS® / Florida REALTORS® Local Residential Market Metrics city reports";
+const COUNTY_SOURCE = "Miami and South Florida REALTORS® county reports";
 
 // Pages that are not useful answers (legal boilerplate, conversion pages).
 const SKIP = /^\/(thanks|es\/gracias|privacy|terms|404|200|leave-a-review)(\/|$)/;
@@ -139,7 +141,44 @@ function dedupe(docs: Doc[]): Doc[] {
   return [...seen.values()];
 }
 
+interface StatRecord {
+  area: string;
+  county: string;
+  reportType: string;
+  period: string;
+  medianPrice: number | null;
+  monthsSupply: number | null;
+  medianDaysOnMarket: number | null;
+  flagged: boolean;
+}
+/** One row per area. A record the report flags as too thin to trust is left out, but its area keeps its county. */
+function rowsOf(records: StatRecord[]) {
+  const rows = new Map<string, Record<string, unknown>>();
+  for (const r of records) {
+    const city = r.area.replace(/ \((?:City|Town)\)$/, "").replace(/-by-the-/, " By The ");
+    const row = rows.get(city) ?? { city, county: r.county };
+    rows.set(city, row);
+    if (r.flagged || !r.medianPrice || !r.monthsSupply || !r.medianDaysOnMarket) continue;
+    row[r.reportType.startsWith("Single") ? "singleFamily" : "condoTownhome"] = {
+      medianSalePrice: r.medianPrice,
+      monthsSupply: r.monthsSupply,
+      medianDaysToContract: r.medianDaysOnMarket,
+      period: r.period,
+    };
+  }
+  return [...rows.values()];
+}
+const STATS = JSON.parse(readFileSync("src/data/marketStats.json", "utf8")) as { countyRecords: StatRecord[]; cityRecords: StatRecord[] };
+
 function market() {
+  return [...cityMarketStats(), ...rowsOf(STATS.cityRecords).filter((row) => !((row.city as string) in CITY_MARKET_STATS))];
+}
+
+function counties() {
+  return rowsOf(STATS.countyRecords).map(({ city: _area, ...row }) => row);
+}
+
+function cityMarketStats() {
   return Object.entries(CITY_MARKET_STATS).map(([city, s]) => ({
     city,
     county: s.county,
@@ -182,7 +221,9 @@ const pack = {
   marketSource: MARKET_SOURCE,
   marketPeriod: MARKET_STATS_PERIOD,
   docs,
+  countySource: COUNTY_SOURCE,
   market: market(),
+  counties: counties(),
   journal: journal(),
 };
 

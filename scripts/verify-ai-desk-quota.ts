@@ -142,7 +142,7 @@ assert.match(prompt, /When the current turn count reaches \$\{REGISTERED_TURNS\}
 assert.doesNotMatch(prompt, /After 8 or more user messages/);
 // An empty model reply must never reach the browser (it would lock the chat).
 const deskSrc = readFileSync("netlify/functions/ai-desk.ts", "utf8");
-assert.match(deskSrc, /guardAiDeskResponse\(cleanedText\) \|\| /, "empty replies fall back to a contact message");
+assert.match(deskSrc, /guardAiDeskResponse\(sourcedText\) \|\| /, "empty replies fall back to a contact message");
 assert.match(readFileSync("src/components/assistant/AssistantPanel.tsx", "utf8"), /if \(!res\.ok \|\| data\.error \|\| !answer\)/, "the chat never stores an empty assistant turn");
 // Chat registration delivers the lead even when the unlock call fails.
 const regPanel = readFileSync("src/components/assistant/saveRegistration.ts", "utf8");
