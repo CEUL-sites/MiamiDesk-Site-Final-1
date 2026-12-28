@@ -59,8 +59,8 @@ const buildFilters = (intent: AiDeskIntent, status: string, propertyType: string
   filters.push(`PropertyType eq '${escapeOData(propertyType)}'`);
   if (homeKind) filters.push(`PropertySubType eq '${escapeOData(homeKind)}'`);
 
-  const lowest = propertyType.startsWith("Residential") ? undefined : LOWEST_SALE_PRICE;
-  const min = numericFilter("ListPrice", intent.budgetMin ?? lowest, "ge");
+  const saleOnly = !propertyType.startsWith("Residential") && !intent.toRent && !(intent.budgetMax && intent.budgetMax <= LOWEST_SALE_PRICE);
+  const min = numericFilter("ListPrice", intent.budgetMin ?? (saleOnly ? LOWEST_SALE_PRICE : undefined), "ge");
   const max = numericFilter("ListPrice", intent.budgetMax, "le");
   if (min) filters.push(min);
   if (max) filters.push(max);
@@ -88,7 +88,7 @@ export const sanitizeRecord = (record: BridgeRecord): SafeMlsRecord => ({
   squareFeet: toNumber(record.LivingArea),
   daysOnMarket: toNumber(record.DaysOnMarket),
   // A rent is not a price to estimate property tax from.
-  tax: taxEstimate(record.CountyOrParish, /lease|rent/i.test(String(record.PropertyType)) ? undefined : record.ListPrice),
+  tax: taxEstimate(record.CountyOrParish, /lease|rent/i.test(String(record.PropertyType)) || (/^(?:Commercial|Land)/.test(String(record.PropertyType)) && Number(record.ListPrice) < LOWEST_SALE_PRICE) ? undefined : record.ListPrice),
 });
 
 export const describeRecords = (records: SafeMlsRecord[]) => {

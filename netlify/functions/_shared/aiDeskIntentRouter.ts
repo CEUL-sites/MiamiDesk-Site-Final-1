@@ -34,6 +34,8 @@ export type AiDeskIntent = {
   homeKind?: "Condominium" | "Townhouse" | "Single Family Residence";
   /** Asked for luxury homes. */
   luxury?: boolean;
+  /** Asked for a space to rent, not to buy. */
+  toRent?: boolean;
   confidence: "low" | "medium" | "high";
 };
 
@@ -285,11 +287,14 @@ const homeKindOf = (texts: string[]): AiDeskIntent["homeKind"] => {
 /** The MLS's own names: "Land" alone matches nothing there. */
 const LAND = "Land/Boat Docks";
 const COMMERCIAL_LAND = "Commercial Land";
+const MULTI_UNIT_WORDS = "d[uú]plex(?:es)?|triplex(?:es)?|fourplex(?:es)?|multi[\\s-]?family|multifamiliar(?:es)?";
+const HOME_WORDS = `${KIND_WORDS}|homes?|single[\\s-]family|villas?|units?|pisos?`;
 const PROPERTY_TYPES = [
-  [COMMERCIAL_LAND, /(?<!\p{L})(?:(?:commercial|industrial)\s+(?:vacant\s+)?(?:land|lots?|parcels?)|(?:terrenos?|lotes?|parcelas?)\s+(?:comercial(?:es)?|industrial(?:es)?))(?!\p{L})/iu],
+  // The land itself, not a home near it or a "warehouse on industrial land".
+  [COMMERCIAL_LAND, new RegExp(`^(?![\\s\\S]*(?<!\\p{L})(?:${MULTI_UNIT_WORDS}|${HOME_WORDS})(?!\\p{L}))[\\s\\S]*(?<!(?<!\\p{L})(?:on|with|near|en|con|sobre|cerca de)\\s+(?:(?:an?|the|una?|el|la)\\s+)?)(?<!\\p{L})(?:(?:commercial|industrial)\\s+(?:vacant\\s+)?(?:land|lots?|parcels?)|(?:terrenos?|lotes?|parcelas?)\\s+(?:comercial(?:es)?|industrial(?:es)?))(?!\\p{L})`, "iu")],
   [LAND, /(?<!\p{L})(?:land|lots?|terrenos?|lotes?|parcelas?)(?!\p{L})[^.!?]{0,30}(?<!\p{L})(?:to build|para construir)(?!\p{L})/iu],
-  ["Residential Income", /(?<!\p{L})(?:d[uú]plex(?:es)?|triplex(?:es)?|fourplex(?:es)?|multi[\s-]?family|multifamiliar(?:es)?)(?!\p{L})/iu],
-  ["Residential", new RegExp(`(?<!\\p{L})(?:${KIND_WORDS}|homes?|single[\\s-]family|villas?|units?|pisos?)(?!\\p{L})`, "iu")],
+  ["Residential Income", new RegExp(`(?<!\\p{L})(?:${MULTI_UNIT_WORDS})(?!\\p{L})`, "iu")],
+  ["Residential", new RegExp(`(?<!\\p{L})(?:${HOME_WORDS})(?!\\p{L})`, "iu")],
   // Not "my office is in Doral" or "the local market".
   ["Commercial Sale", /(?<!\p{L})(?:commercial|retail|restaurant space|industrial|warehouses?|comercial(?:es)?|bodegas?|offices|(?:an?|buy|small|medical)\s+office|office\s+(?:space|building|condo|unit|for sale)|(?<!(?:mi|nuestra|la|su)\s)oficinas?|locales|(?:un|busco|buscando|comprar|alg[uú]n)\s+local)(?!\p{L})/iu],
   [LAND, /(?<!\p{L})(?:land|vacant lots?|lots? for sale|terrenos?|lotes?|parcelas?)(?!\p{L})/iu],
@@ -303,6 +308,9 @@ const detectPropertyType = (texts: string[]) => {
   }
   return undefined;
 };
+
+const TO_RENT_RE =
+  /(?<!\p{L})(?:(?:for|to) (?:rent|lease)|renting|leasing|(?:a|per) month|monthly|alquilar|(?:en|de) (?:alquiler|renta|arriendo)|rentar|arrendar|al mes|mensual(?:es)?)(?!\p{L})/iu;
 
 /** The visitor owns the home and asks about selling it or what it is worth. */
 const asksAboutOwnSale = (text: string) => {
@@ -329,6 +337,7 @@ export const classifyAiDeskIntent = (messages: DeskMessage[], pagePath?: string)
   if (!intent.propertyType || intent.propertyType === "Residential") intent.homeKind = homeKindOf(userTexts(plain));
   intent.luxury = /(?<!\p{L})(?:luxury|luxurious|high[\s-]end|mansions?|lujo|lujos[oa]s?|mansi[oó]n(?:es)?)(?!\p{L})/iu.test(normalizeUserText(plain));
   const userText = normalizeUserText(plain);
+  intent.toRent = TO_RENT_RE.test(userText) && !/(?<!\p{L})(?:buy|buying|purchase|for sale|invest|comprar|en venta|inver)/iu.test(userText);
   if (intent.mlsNeed !== "none" && asksAboutOwnSale(userText)) intent.mlsNeed = "seller_context";
   if (intent.mlsNeed === "general_market" && intent.visitorType === "general_real_estate_question" && isOwnerNotBuying(userText)) intent.mlsNeed = "seller_context";
   return intent.mlsNeed === "seller_context" ? { ...intent, city: cityFor("sale", texts) ?? city } : intent;

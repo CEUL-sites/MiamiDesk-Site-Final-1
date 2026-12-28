@@ -683,6 +683,13 @@ for (const text of ["Homes for sale in Weston", "Mi esposa busca casa en venta e
       ["Busco un terreno en Homestead", "Land/Boat Docks"],
       ["Commercial land for sale in Homestead", "Commercial Land"],
       ["Busco terreno comercial en Doral", "Commercial Land"],
+      ["Commercial lot in Hialeah to build a warehouse", "Commercial Land"],
+      ["3 bedroom house in Davie, not next to commercial land", "Residential"],
+      ["Homes in Doral that do not back up to a commercial lot", "Residential"],
+      ["Busco casa en Hialeah que no esté al lado de un terreno comercial", "Residential"],
+      ["Duplex on a commercial lot in Hollywood", "Residential Income"],
+      ["Warehouse on industrial land in Hialeah", "Commercial Sale"],
+      ["Looking for a retail store with a commercial lot in Doral", "Commercial Sale"],
       ["Duplex for sale in Hollywood", "Residential Income"],
     ]) {
       await look(text);
@@ -695,6 +702,10 @@ for (const text of ["Homes for sale in Weston", "Mi esposa busca casa en venta e
       ["Commercial property for sale in Doral", 50_000],
       ["Commercial property in Doral under $900k", 50_000],
       ["Commercial property in Doral over $900k", 900_000],
+      ["I want to buy a warehouse in Hialeah to rent out", 50_000],
+      ["Office space for rent in Doral under $3,000 a month", 0],
+      ["Busco local para alquilar en Doral", 0],
+      ["Office space in Doral under $50k", 0],
       ["Homes for sale in Miami Beach", 0],
       ["Duplex for sale in Hollywood", 0],
     ] as const) {
