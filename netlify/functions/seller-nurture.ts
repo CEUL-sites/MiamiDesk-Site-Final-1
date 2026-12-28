@@ -1,5 +1,4 @@
-import type { Handler, HandlerEvent } from "@netlify/functions";
-import { connectLambda, getStore } from "@netlify/blobs";
+import { getStore } from "@netlify/blobs";
 import { NURTURE_STORE, nurtureToken, type NurtureLead } from "./_shared/nurture";
 
 // Daily seller nurture — scheduled via netlify.toml.
@@ -15,7 +14,6 @@ import { NURTURE_STORE, nurtureToken, type NurtureLead } from "./_shared/nurture
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY ?? "";
 const FROM_ADDRESS = process.env.RESEND_FROM ?? "Carlos Uzcategui <no-reply@homesprofessional.com>";
-const REFRESH_SECRET = process.env.NURTURE_REFRESH_SECRET ?? process.env.MARKET_FEED_REFRESH_SECRET ?? "";
 const CARLOS_EMAIL = "contact@carlosre.com";
 const WHATSAPP_US = "+1 954-865-6622";
 const WHATSAPP_LINK = "https://wa.me/19548656622";
@@ -271,25 +269,16 @@ async function sendEmail(to: string, subject: string, html: string): Promise<boo
   return true;
 }
 
-export const handler: Handler = async (event: HandlerEvent) => {
+// Netlify's schedule configuration in netlify.toml blocks direct URL invocation.
+// The modern runtime also supplies the complete Blobs context for strong reads.
+export default async () => {
   if (process.env.SELLER_NURTURE_ENABLED !== "true") {
-    return { statusCode: 200, body: JSON.stringify({ skipped: "Seller nurture is disabled" }) };
-  }
-  connectLambda(event as HandlerEvent & Parameters<typeof connectLambda>[0]);
-  // Scheduled invocations have no httpMethod; manual HTTP runs need the secret.
-  if (event.httpMethod) {
-    if (event.httpMethod !== "POST") {
-      return { statusCode: 405, body: "Method Not Allowed" };
-    }
-    const incoming = event.headers?.["x-refresh-secret"] ?? "";
-    if (!REFRESH_SECRET || incoming !== REFRESH_SECRET) {
-      return { statusCode: 401, body: JSON.stringify({ ok: false, error: "Unauthorized" }) };
-    }
+    return Response.json({ skipped: "Seller nurture is disabled" });
   }
 
   if (!RESEND_API_KEY) {
     console.warn("RESEND_API_KEY not set — nurture run skipped");
-    return { statusCode: 200, body: JSON.stringify({ ok: true, skipped: "no_key" }) };
+    return Response.json({ ok: true, skipped: "no_key" });
   }
 
   const store = getStore(NURTURE_STORE);
@@ -332,5 +321,5 @@ export const handler: Handler = async (event: HandlerEvent) => {
   }
 
   console.log(`seller-nurture run: sent=${sent} failed=${failed} skipped=${skipped} total=${blobs.length}`);
-  return { statusCode: 200, body: JSON.stringify({ ok: true, sent, failed, skipped, total: blobs.length }) };
+  return Response.json({ ok: true, sent, failed, skipped, total: blobs.length });
 };
