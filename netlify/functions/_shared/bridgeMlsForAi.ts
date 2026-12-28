@@ -1,4 +1,4 @@
-import { COMMERCIAL_LAND, LAND, type AiDeskIntent } from "./aiDeskIntentRouter";
+import type { AiDeskIntent } from "./aiDeskIntentRouter";
 import type { TaxEstimate } from "../../../src/lib/propertyTax";
 import { placeFilter } from "./listingSearch";
 import { median } from "./mlsCity";
@@ -48,7 +48,8 @@ const escapeOData = (value: string) => value.replace(/'/g, "''");
 const numericFilter = (field: string, value?: number, operator: "ge" | "le" = "ge") =>
   value && Number.isFinite(value) ? `${field} ${operator} ${Math.round(value)}` : undefined;
 
-const LOWEST_LAND_PRICE = 25_000;
+/** Below this, a commercial or land "sale" is nearly always a space, lot or dock for rent, listed at its rent. */
+const LOWEST_SALE_PRICE = 50_000;
 
 const buildFilters = (intent: AiDeskIntent, status: string, propertyType: string, homeKind?: string) => {
   const filters = [`StandardStatus eq '${escapeOData(status)}'`];
@@ -58,9 +59,8 @@ const buildFilters = (intent: AiDeskIntent, status: string, propertyType: string
   filters.push(`PropertyType eq '${escapeOData(propertyType)}'`);
   if (homeKind) filters.push(`PropertySubType eq '${escapeOData(homeKind)}'`);
 
-  // The land category also holds dock and lot rentals, listed at their rent.
-  const isLand = propertyType === LAND || propertyType === COMMERCIAL_LAND;
-  const min = numericFilter("ListPrice", intent.budgetMin ?? (isLand ? LOWEST_LAND_PRICE : undefined), "ge");
+  const lowest = propertyType.startsWith("Residential") ? undefined : LOWEST_SALE_PRICE;
+  const min = numericFilter("ListPrice", intent.budgetMin ?? lowest, "ge");
   const max = numericFilter("ListPrice", intent.budgetMax, "le");
   if (min) filters.push(min);
   if (max) filters.push(max);

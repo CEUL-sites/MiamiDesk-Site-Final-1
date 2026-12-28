@@ -283,8 +283,8 @@ const homeKindOf = (texts: string[]): AiDeskIntent["homeKind"] => {
 };
 
 /** The MLS's own names: "Land" alone matches nothing there. */
-export const LAND = "Land/Boat Docks";
-export const COMMERCIAL_LAND = "Commercial Land";
+const LAND = "Land/Boat Docks";
+const COMMERCIAL_LAND = "Commercial Land";
 const PROPERTY_TYPES = [
   [COMMERCIAL_LAND, /(?<!\p{L})(?:(?:commercial|industrial)\s+(?:vacant\s+)?(?:land|lots?|parcels?)|(?:terrenos?|lotes?|parcelas?)\s+(?:comercial(?:es)?|industrial(?:es)?))(?!\p{L})/iu],
   [LAND, /(?<!\p{L})(?:land|lots?|terrenos?|lotes?|parcelas?)(?!\p{L})[^.!?]{0,30}(?<!\p{L})(?:to build|para construir)(?!\p{L})/iu],

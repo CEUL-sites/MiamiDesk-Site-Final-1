@@ -688,11 +688,19 @@ for (const text of ["Homes for sale in Weston", "Mi esposa busca casa en venta e
       await look(text);
       assert.match(asked[0].get("$filter") ?? "", new RegExp(`PropertyType eq '${type}'`), text);
     }
-    // Dock and lot rentals are filed with land, at their rent.
-    await look("Vacant lots for sale in Miami Beach");
-    assert.match(asked[0].get("$filter") ?? "", /ListPrice ge 25000/);
-    await look("Homes for sale in Miami Beach");
-    assert.doesNotMatch(asked[0].get("$filter") ?? "", /ListPrice ge/);
+    // The MLS files rentals with commercial and land sales, at their rent: a $3,000 office is not for sale at $3,000.
+    for (const [text, lowest] of [
+      ["Vacant lots for sale in Miami Beach", 50_000],
+      ["Commercial land for sale in Homestead", 50_000],
+      ["Commercial property for sale in Doral", 50_000],
+      ["Commercial property in Doral under $900k", 50_000],
+      ["Commercial property in Doral over $900k", 900_000],
+      ["Homes for sale in Miami Beach", 0],
+      ["Duplex for sale in Hollywood", 0],
+    ] as const) {
+      await look(text);
+      assert.equal(Number((asked[0].get("$filter") ?? "").match(/ListPrice ge (\d+)/)?.[1] ?? 0), lowest, text);
+    }
     // A stated budget is used, however it is put.
     for (const [text, min, max] of [
       ["Houses in Weston between $700k and $900k", 700_000, 900_000],
