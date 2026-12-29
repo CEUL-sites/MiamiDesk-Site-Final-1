@@ -83,7 +83,7 @@ Our guide for owners leaving South Florida, [how to sequence the sale when reloc
 
 ## How Carlos Represents a Relocating Buyer
 
-Representation starts with a written buyer agreement that sets out the scope of the work and how Carlos is paid. Then the work is practical:
+Representation starts with a written buyer agreement that sets out the scope of the work and how Carlos is paid. Our guide to [the written buyer agreement in Miami](/journal/buyer-agent-agreement-miami-2026) explains what it must say and who pays. Then the work is practical:
 
 - **A shortlist built on building records,** not just photos: reserve studies, inspections and assessments are requested before you fly down.
 - **Offers priced against the building,** using recent closed sales in that building and its neighbors, not the county median.
