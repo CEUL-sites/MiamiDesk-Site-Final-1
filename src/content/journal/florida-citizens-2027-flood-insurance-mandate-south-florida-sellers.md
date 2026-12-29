@@ -1,9 +1,10 @@
 ---
 title: "Florida Citizens 2027 Flood Insurance Mandate: South Florida Seller & Buyer Guide"
-seoTitle: "Florida Citizens 2027 Flood Insurance Mandate (Guide)"
+seoTitle: "Citizens Flood Insurance Requirement 2027: Seller Guide"
 date: "2026-11-26"
 slug: "florida-citizens-2027-flood-insurance-mandate-south-florida-sellers"
-excerpt: "Starting Jan 1, 2027, all Citizens wind policies require flood insurance, even in Zone X. Compare 2026 tri-county rate cuts, takeout rules, seller steps."
+excerpt: "From Jan 1, 2027 every Citizens policy with wind coverage needs flood insurance, in any flood zone. What South Florida sellers and buyers should do now."
+updated: "2026-12-29"
 category: "Seller Strategy"
 image: "/images/journal/og/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers.jpg"
 created_by: "claude"
@@ -12,44 +13,57 @@ funnel_stage: "consideration"
 content_goal: "seller_lead"
 ---
 
-Effective **January 1, 2027**, Florida Statutes § 627.351(6) enters its final phase: **every remaining Citizens Property Insurance personal residential policyholder with wind coverage must carry separate flood insurance**, regardless of FEMA flood zone—including low-risk Zone X—or dwelling value. While Florida OIR-approved **2026 Citizens rate decreases** trimmed tri-county HO-3 renewals by **11.7% to 13.0%**, the incoming flood mandate and the **20% private-carrier takeout rule** directly shape buyer debt-to-income (DTI) qualification and seller net proceeds across Miami-Dade, Broward, and Palm Beach. Because NFIP policies often carry a 30-day waiting period, late November 2026 is the final planning window for January renewals and winter listings.
+The Citizens flood insurance requirement reaches its last step on **January 1, 2027**: from that date, every Citizens Property Insurance personal residential policy with wind coverage needs a separate flood policy to renew or to be written, whatever the FEMA flood zone (including low-risk Zone X) and whatever the dwelling value. For South Florida owners selling in 2027, that changes what a buyer will pay to insure the home, and so what a financed buyer can qualify for. This guide covers the schedule, the exemptions, what buyers will check and what to prepare before listing in Miami-Dade, Broward and Palm Beach.
 
-> Research note from The Miami Desk: cross-verified against Florida Statutes § 627.351(6) and § 627.715, Citizens 2026–2027 flood eligibility rules, Florida OIR 2026 rate filings, Freddie Mac PMMS (November 19, 2026), MIAMI REALTORS® October 2026 county reports, and 50-year FHFA repeat-sales data; reviewed by Carlos Uzcategui.
+If you plan to sell a house insured with Citizens this year, start with a [written valuation with comparable sales and an estimated net sheet](/home-value) and bring your current declarations page, so the insurance cost a buyer will face is part of the pricing conversation from the start.
 
-## The January 1, 2027 Citizens Flood Mandate Schedule
+> Research note from The Miami Desk: re-checked on December 29, 2026 against Citizens Property Insurance's flood requirement page, section 627.351(6)(c)5, Florida Statutes (2026), Freddie Mac's Primary Mortgage Market Survey of December 24, 2026, the Miami and South Florida REALTORS® county releases for November 2026 and FHFA repeat-sales data; reviewed by Carlos Uzcategui.
 
-Enacted in December 2022, Florida's rollout tied mandatory flood coverage to FEMA hazard zones first and stepped down by Coverage A dwelling value until every remaining wind policy enters the mandate on January 1, 2027:
+## The January 1, 2027 Citizens Flood Requirement Schedule
 
-| Effective Date | Covered Citizens Policies (With Wind) | FEMA Zone Scope | Compliance Requirement |
-|---|---|---|---|
-| **Apr / Jul 2023** | Properties in FEMA SFHA | Zones A / AE / VE | Separate NFIP or private flood |
-| **Jan 1, 2024** | Coverage A **$600,000+** | All zones (incl. Zone X) | Proof of flood + `CIT FW01` |
-| **Jan 1, 2025** | Coverage A **$500,000+** | All zones (incl. Zone X) | Proof of flood + `CIT FW01` |
-| **Jan 1, 2026** | Coverage A **$400,000+** | All zones (incl. Zone X) | Proof of flood + `CIT FW01` |
-| **Jan 1, 2027** | **All remaining wind policies** | **All zones, any value** | **Mandatory for renewal/new** |
+Florida phased the requirement in by Coverage A (dwelling) value for homes outside the FEMA special flood hazard area. Homes inside that area already had to carry flood coverage. Citizens publishes the schedule as follows:
 
-**Exemptions:** Condominium unit-owner policies (**HO-6**), tenant policies (**HO-4**), and policies excluding windstorm/hail remain exempt from this personal mandate. Condo buyers and sellers still face building-level master insurance and Fannie Mae warrantability checks, detailed in our [2026 South Florida condo warrantability guide](/journal/south-florida-condo-warrantability-fannie-mae-full-review-2026).
+| Effective date | Citizens personal residential policies with wind coverage, outside the special flood hazard area |
+|---|---|
+| January 1, 2024 | Coverage A of $600,000 or more |
+| January 1, 2025 | Coverage A of $500,000 or more |
+| January 1, 2026 | Coverage A of $400,000 or more |
+| **January 1, 2027** | **All policies, regardless of value** |
 
-Citizens does not sell flood insurance directly. Affected owners must bind separate NFIP or private flood coverage and submit proof plus Form `CIT FW01` before renewal to avoid non-renewal notices.
+**Exemptions:** according to Citizens, condominium unit-owner policies, tenant contents policies and policies that exclude windstorm or hail are not required to buy flood insurance. Condo buyers and sellers still deal with the association's master insurance and lender review of the building, covered in our [2026 South Florida condo warrantability guide](/journal/south-florida-condo-warrantability-fannie-mae-full-review-2026).
 
-## 2026 Tri-County Rate Relief vs. 2027 Carrying Cost
+Citizens does not sell flood insurance. The owner buys a separate NFIP or private flood policy and confirms it to Citizens on its Policyholder Affirmation Regarding Flood Insurance (form `CIT FW01`). Ask your insurance agent about any waiting period before a new flood policy takes effect, and plan the purchase ahead of the renewal date.
 
-Florida OIR approved Citizens HO-3 rate reductions effective on renewals on or after July 1, 2026. Yet total monthly escrow still depends on whether a separate flood policy is now required:
+## The Carrying Cost a Buyer Underwrites in 2027
 
-| County | 2026 Citizens HO-3 Change | Est. Avg. Savings | Oct 2026 SFH Median (Supply) | Underwriting Impact |
-|---|---|---|---|---|
-| **Miami-Dade** | **~ -13.0%** | ~$433 / policy | $706,000 (5.4 mos) | Lower base hazard rate offsets part of Zone X flood cost |
-| **Broward** | **~ -12.6%** | ~$462 / policy | $610,000 (4.4 mos) | Sub-$400K Coverage A homes enter Jan 1, 2027 flood net |
-| **Palm Beach** | **~ -11.7%** | ~$423 / policy | $682,500 (3.9–4.5 mos) | Winter listings face stricter buyer escrow scrutiny |
+A financed buyer qualifies on the full monthly payment: principal, interest, taxes, homeowners insurance and, now, flood insurance where Citizens is the wind carrier. Freddie Mac's survey put the 30-year fixed average at **7.21%** for the week of December 24, 2026, and the 2027 conforming loan limit in all three counties is **$855,400** (see our [2027 South Florida conforming loan limits guide](/journal/south-florida-2027-conforming-loan-limits-855400-guide)). At those rates, a flood premium the buyer learns about only after the contract can tighten their debt-to-income ratio or reopen the price.
 
-With Freddie Mac's 30-year fixed average at **7.28%** (November 19, 2026) and the 2027 conforming limit rising to **$855,400** (see our [2027 South Florida conforming loan limits guide](/journal/south-florida-2027-conforming-loan-limits-855400-guide)), financed buyers underwrite monthly PITI precisely. An unexpected flood premium discovered mid-contract can tighten DTI or trigger credit renegotiations during inspection.
+| November 2026 | Single-family median sale price | Months of supply |
+|---|---|---|
+| Miami-Dade | $700,000 | 5.5 |
+| Broward | $650,000 | 4.4 |
+| Palm Beach | $673,000 | 4.9 |
 
-## Four Pre-Listing Insurance Rules for South Florida Sellers
+Source: Miami and South Florida REALTORS® county releases for November 2026, published December 15, 2026. Full detail in our [November 2026 South Florida market report](/journal/south-florida-housing-market-november-2026-sellers-buyers).
 
-1. **Assemble a Pre-Listing Insurance Packet:** Pair your current declarations page with a current **4-Point Inspection**, a **Uniform Mitigation Verification Inspection (OIR-B1-1802)** documenting roof age and opening protection, and your mandatory [Florida statutory flood disclosure](/journal/florida-flood-disclosure-home-sellers-2026). See our [roof and wind-mitigation insurability guide](/journal/insurability-roof-wind-mitigation-south-florida-sale-2026) for credits that strengthen buyer quotes.
-2. **Use the 20% Private-Carrier Takeout Rule:** Under Citizens depopulation rules, if an approved private carrier offers comparable coverage within **20%** of the Citizens premium, the home is generally ineligible for Citizens. Because private carriers do not impose the Zone X flood mandate on non-SFHA homes, a private quote can lower a buyer's *combined* hazard-plus-flood escrow.
-3. **Prepare Sub-$400K Coverage A Homes Early:** Established single-family homes across [Plantation](/sell-plantation), [Pembroke Pines](/sell-pembroke-pines), [Sunrise](/sell-sunrise), and [Kendall](/sell-kendall) that remained exempt through 2026 enter the mandatory flood tier on January 1, 2027. Disclosing insurability upfront preserves contract certainty.
-4. **Separate Condo Unit Rules From Master Policies:** While HO-6 policies are exempt from the personal Citizens flood mandate, buyers in [Brickell](/sell-brickell), [Aventura](/sell-aventura), and [Fort Lauderdale](/sell-fort-lauderdale) still underwrite association master policies and December 31, 2026 SIRS reserve compliance.
+## Four Pre-Listing Insurance Steps for South Florida Sellers
+
+1. **Assemble a pre-listing insurance packet:** your current declarations page, a current **4-point inspection**, a **Uniform Mitigation Verification Inspection (form OIR-B1-1802)** documenting roof age and opening protection, and your [Florida flood disclosure](/journal/florida-flood-disclosure-home-sellers-2026). Our [roof and wind-mitigation insurability guide](/journal/insurability-roof-wind-mitigation-south-florida-sale-2026) explains the credits that improve a buyer's quote.
+2. **Know the 20% eligibility rule:** under section 627.351(6)(c)5, Florida Statutes, a primary residence is generally not eligible for Citizens when an authorized private insurer offers comparable coverage at a premium no more than 20% above Citizens' premium. The Citizens flood requirement applies to Citizens policies; a private carrier sets its own underwriting rules, so a buyer's agent may compare both routes.
+3. **Prepare homes under $400,000 of Coverage A early:** established single-family homes in [Plantation](/sell-plantation), [Pembroke Pines](/sell-pembroke-pines), [Sunrise](/sell-sunrise) and [Kendall](/sell-kendall) that were outside the requirement through 2026 come under it on January 1, 2027. Knowing the flood cost before listing keeps it out of the inspection-period negotiation.
+4. **Separate condo unit rules from the master policy:** unit-owner policies are exempt from the Citizens requirement, but buyers in [Brickell](/sell-brickell), [Aventura](/sell-aventura) and [Fort Lauderdale](/sell-fort-lauderdale) still review the association's master policy, reserves and structural integrity reserve study.
+
+## What Buyers Will Check
+
+A buyer's agent and lender will look at the same file in 2027, usually in this order:
+
+1. **Who insures the home now and whether flood coverage is in place.** If Citizens is the carrier, the buyer will ask for the flood policy and its premium.
+2. **The flood zone and any elevation certificate**, which drive the flood quote.
+3. **Roof age, the 4-point report and the wind-mitigation form**, which drive the homeowners quote.
+4. **Past insurance claims on the property.**
+5. **For condos, the master policy, reserves and any special assessments.**
+
+A seller who hands over that packet with the listing gives the buyer a full monthly cost before the offer, not after it.
 
 ## Long-Run Equity Context: 50-Year FHFA Repeat-Sales Baseline (1975 Q4 – 2026 Q2)
 
@@ -77,22 +91,23 @@ Clean pre-listing insurance documentation converts into leverage when paired wit
 - **200+ global consumer portals** syndicating eligible listings across 19 languages.
 - **260+ U.S. MLSs** connected via Realtors Property Resource (RPR).
 - **437+ international bilateral agreements** linking South Florida inventory abroad.
-- **11 direct MLS data exchanges** across North America's primary feeder markets.
+- **11 MLS data exchanges** across North America's primary feeder markets.
 - **3,500+ licensed agents** across 19 Florida office locations with United Realty Group.
 
 Distribution does not guarantee a sale price, buyer inquiry, or closing timeline; it places prepared inventory where qualified agents and buyers compete on verified facts.
 
-### 3. Next Step: Private Seller Strategy Review
+## First Step
 
-- **Sellers:** Request a [Private Seller Strategy Review](/home-value) or review [South Florida seller representation](/sell) to align pricing, insurability documentation, and winter launch timing.
-- **Buyers:** Start a [South Florida buyer consultation](/buy) or browse [live MLS inventory](/listings) with full escrow visibility.
+Request a [written valuation of your property](/home-value). You receive a pricing analysis built on recent comparable sales and an estimated net sheet showing what you keep after closing costs, with the insurance and flood cost a buyer will face taken into account. The property address is enough to start.
 
-Message Carlos on [WhatsApp (+1 954-865-6622)](https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20read%20your%20HomesProfessional%20Journal%202027%20Citizens%20flood%20insurance%20guide%20and%20would%20like%20to%20request%20a%20Private%20Seller%20Strategy%20Review.) or email [contact@carlosre.com](mailto:contact@carlosre.com).
+- **Buying instead?** Start a [South Florida buyer consultation](/buy), or browse [current listings](/listings).
+
+WhatsApp or call Carlos at [+1 954-865-6622](https://wa.me/19548656622?text=Hello%20Carlos%2C%20I%20read%20your%20HomesProfessional%20Journal%202027%20Citizens%20flood%20insurance%20guide%20and%20would%20like%20a%20written%20valuation.) or email [contact@carlosre.com](mailto:contact@carlosre.com).
 
 ## Source and Compliance Notes
 
-Sources: Florida Statutes § 627.351(6) & § 627.715 · Citizens 2026–2027 Flood Eligibility & Form `CIT FW01` · Florida OIR 2026 Citizens Rate Filings · Freddie Mac PMMS (Nov 19, 2026: 7.28% 30-year fixed) · MIAMI REALTORS® Oct 2026 County Reports · FHFA All-Transactions HPI via FRED (`ATNHPIUS33124Q`, `FLSTHPI`, `USSTHPI`) · HomesProfessional verified figures register.
+Sources: [Citizens Property Insurance, flood insurance requirement](https://www.citizensfla.com/flood) · [Section 627.351, Florida Statutes (2026)](https://www.flsenate.gov/Laws/Statutes/2026/627.351) · [Freddie Mac Primary Mortgage Market Survey, December 24, 2026](https://globenewswire.com/news-release/2026/12/24/3427322/0/en/mortgage-rates-average-7-21.html) · Miami and South Florida REALTORS® county releases for November 2026 (December 15, 2026) · FHFA All-Transactions HPI via FRED (`ATNHPIUS33124Q`, `FLSTHPI`, `USSTHPI`) · HomesProfessional verified figures register. Checked December 29, 2026.
 
-Information is for general informational purposes only and does not constitute insurance underwriting, legal, or tax advice. Consult a licensed Florida insurance agent, mortgage loan officer, or Florida real estate attorney before binding coverage or executing a contract.
+Information is for general informational purposes only and does not constitute insurance underwriting, legal, or tax advice. Consult a licensed Florida insurance agent, mortgage loan officer, or Florida real estate attorney before binding coverage or executing a contract. No sale price, terms or timeline is guaranteed.
 
 Carlos Uzcategui, REALTOR® · Florida licensed real estate sales associate SL705771 · United Realty Group · Equal Housing Opportunity.

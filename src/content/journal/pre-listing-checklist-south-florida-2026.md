@@ -70,7 +70,7 @@ Buyers and their agents work through their own version of this list during the i
 
 1. The inspection report, plus four-point and wind-mitigation reports that drive the insurance quote.
 2. Permit history in the city or county records, including any open or expired permits.
-3. The flood zone, the seller's flood disclosure and any past claims.
+3. The flood zone, the seller's flood disclosure and any past claims. If Citizens insures the home, a buyer will also ask about flood coverage, which [Citizens requires on every policy with wind coverage from January 1, 2027](/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers).
 4. For condos and HOA homes, the budget, reserves, minutes and any special assessments.
 5. Whether the list price matches recent closed sales of similar homes nearby.
 
