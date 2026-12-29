@@ -30,7 +30,7 @@ A defined acquisition process protects an investor from paying for a story inste
 
 - **A clear mandate** — asset type, target basis, hold horizon, and the return profile the investor is actually solving for, not a vague "something in Miami."
 - **Independent valuation** — recent comparable sales and active competing inventory, not the list price or the seller's narrative.
-- **Income and cost realism** — rents, association dues, insurance, taxes, vacancy, and capital reserves modeled conservatively.
+- **Income and cost realism** — rents, association dues, insurance, taxes, vacancy, and capital reserves modeled conservatively. From 2027, model taxes on the post-purchase assessment under [Florida's Amendment 3 rules for investors](/journal/florida-amendment-3-property-tax-investors-landlords-2027), not on the seller's bill.
 - **Financing clarity** — how the purchase is funded, and how foreign-buyer financing terms differ from a domestic purchase.
 - **Due diligence** — title, association health, condition, litigation, and any rental or occupancy restrictions.
 - **An exit view** — who the eventual buyer is and what would make this asset easy or hard to sell later.

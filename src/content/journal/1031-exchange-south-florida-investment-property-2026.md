@@ -53,7 +53,7 @@ As a general guideline, to defer the **entire** gain, an investor must reinvest 
 
 ## Why investors plan this early
 
-Because the clock starts at closing and the intermediary must be in place beforehand, a 1031 exchange is not something to arrange after a property is under contract. Investors who intend to exchange typically line up the structure — and begin scouting replacement properties — well before listing. Coordinating the sale of the relinquished property with the search for the replacement is exactly the kind of sequencing where a listing strategy and a tax professional's guidance need to work together.
+Because the clock starts at closing and the intermediary must be in place beforehand, a 1031 exchange is not something to arrange after a property is under contract. Investors who intend to exchange typically line up the structure — and begin scouting replacement properties — well before listing. Coordinating the sale of the relinquished property with the search for the replacement is exactly the kind of sequencing where a listing strategy and a tax professional's guidance need to work together. Property taxes belong in the same comparison: from 2027, Florida's [Amendment 3 changes the assessment cap on rentals and second homes](/journal/florida-amendment-3-property-tax-investors-landlords-2027), while the replacement property starts from a reset assessment.
 
 ---
 
