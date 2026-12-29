@@ -71,6 +71,8 @@ In a market with fewer active listings, the seller's advantage comes from reachi
 
 When a home is listed with Carlos Uzcategui, it is positioned through the **Miami and South Florida REALTORS®** distribution infrastructure — the world's largest local REALTOR® association (per its April 2026 merger announcement), with roughly **93,000 members**, **200+ global property portals** in **19 languages**, and **437+ international cooperation agreements** — and carried by **United Realty Group**, with **3,500+ agents across 19 Florida office locations**. None of that guarantees a price or timeline. It creates a structural advantage: more qualified exposure at the moment supply is tight and well-positioned homes are moving. As the principle goes — *features describe a property; distribution determines its price.* That thesis is unpacked in [Listing a Home Online vs. Activating the Market](/journal/listing-online-vs-activating-the-market-south-florida-2026).
 
+For the newer figures, read our [South Florida housing market report for November 2026](/journal/south-florida-housing-market-november-2026-sellers-buyers).
+
 ## Recommended Next Step
 
 If you are considering a sale in Miami-Dade or Broward, [request a Current-Market Property Position Review](/sell#contact) before deciding price, timing, and launch plan. The outcome is a property-level reading of the relevant competition and buyer profile—not a regional headline applied to your address.
