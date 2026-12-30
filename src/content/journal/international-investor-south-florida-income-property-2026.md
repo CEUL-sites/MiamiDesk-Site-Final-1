@@ -20,7 +20,7 @@ That is a representation problem before it is a real estate problem. The investo
 
 A serious income or investment property rarely rewards the buyer who simply reacts to portal alerts. The most attractive opportunities are often evaluated first by the professionals who already work the market — buyer's agents with active mandates, relationships with listing agents, and the ability to move before a property becomes a public bidding contest.
 
-For a cross-border investor, that access gap is wider still. Time zones, financing differences, and unfamiliarity with local norms all slow a foreign buyer down. The counterweight is representation: an agent inside the local professional network who can source, screen, and present opportunities in the investor's language, then run a disciplined process against them.
+For a cross-border investor, that access gap is wider still. Time zones, financing differences, and unfamiliarity with local norms all slow a foreign buyer down. The counterweight is representation: an agent inside the local professional network who can source, screen, and present opportunities in the investor's language, then run a disciplined process against them. Buyers coming from Latin America can start with our guide to [what a Miami property advisor handles for Latin American buyers](/journal/latin-american-buyers-miami-property-advisor-2026), including Florida's buyer affidavit and how U.S. rental income is taxed.
 
 Access opens the door. Discipline decides whether walking through it was a good idea.
 
