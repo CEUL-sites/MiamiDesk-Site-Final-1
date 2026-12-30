@@ -60,7 +60,7 @@ export function supplyMeaning(supply: number | null | undefined): string {
 export const CITY_GUIDES: Record<string, string> = {
   Aventura: "/sell-aventura", "Boca Raton": "/sell-boca-raton", "Boynton Beach": "/sell-boynton-beach",
   "Cooper City": "/sell-cooper-city", "Coral Gables": "/sell-coral-gables", "Coral Springs": "/sell-coral-springs",
-  "Delray Beach": "/sell-delray-beach", Doral: "/sell-doral", "Fort Lauderdale": "/sell-fort-lauderdale",
+  Davie: "/sell-davie", "Delray Beach": "/sell-delray-beach", Doral: "/sell-doral", "Fort Lauderdale": "/sell-fort-lauderdale",
   "Hallandale Beach": "/sell-hallandale-beach", Hialeah: "/sell-hialeah", Kendall: "/sell-kendall",
   "Lighthouse Point": "/sell-lighthouse-point", "Miami (City)": "/sell-miami", Miramar: "/sell-miramar", "North Miami": "/sell-north-miami",
   "Palm Beach Gardens": "/sell-palm-beach-gardens", "Pembroke Pines": "/sell-pembroke-pines", Plantation: "/sell-plantation",

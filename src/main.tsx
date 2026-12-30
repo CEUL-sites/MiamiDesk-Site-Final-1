@@ -135,6 +135,7 @@ if (rootElement) {
                 <Route path="/sell-boca-raton"              element={<SellUrgCityPage slug="sell-boca-raton" />} />
                 <Route path="/sell-boynton-beach"           element={<SellUrgCityPage slug="sell-boynton-beach" />} />
                 <Route path="/sell-cooper-city"             element={<SellUrgCityPage slug="sell-cooper-city" />} />
+                <Route path="/sell-davie"                   element={<SellUrgCityPage slug="sell-davie" />} />
                 <Route path="/sell-delray-beach"            element={<SellUrgCityPage slug="sell-delray-beach" />} />
                 <Route path="/sell-hialeah"                 element={<SellUrgCityPage slug="sell-hialeah" />} />
                 <Route path="/sell-lighthouse-point"        element={<SellUrgCityPage slug="sell-lighthouse-point" />} />

@@ -80,6 +80,7 @@ export const CITY_MARKET_STATS: Record<string, CityMarketStats> = {
   // Added 2026-12-19 for the URG coverage-city pages, transcribed from the same
   // Q3 2026 Broward city reports (SF closed sales column used for ytdClosedSales).
   "Cooper City":        { county: "Broward", singleFamily: s(675_000, 2.8, 23, 89), condoTownhome: s(400_000, 3.6, 36, 13) },
+  "Davie":              { county: "Broward", singleFamily: s(810_000, 3.5, 31, 158), condoTownhome: s(270_000, 6.9, 44, 110) },
   "Tamarac":            { county: "Broward", singleFamily: s(375_000, 4.6, 52, 133), condoTownhome: s(158_500, 8.7, 81, 150) },
   "Lighthouse Point":   { county: "Broward", singleFamily: s(1_510_000, 4.5, 55, 46), condoTownhome: s(167_000, 8.7, 99, 27) },
 

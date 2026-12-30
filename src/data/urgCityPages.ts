@@ -3,8 +3,9 @@
 // Carlos's licence is held at the URG Weston office (his Google Business
 // Profile address). The other URG Florida office cities are his coverage area.
 // Seven of them already have hand-built Sell<City>Page files; this file holds
-// the cities that did not, rendered by src/pages/SellUrgCityPage.tsx. Miramar has
-// no URG office: it is here for its sales volume and is served from Weston.
+// the cities that did not, rendered by src/pages/SellUrgCityPage.tsx. Miramar
+// and Davie have no URG office: they are here for their sales volume and are
+// served from Weston. The Davie page also covers Southwest Ranches.
 //
 // Rules for this file (CLAUDE.md compliance section applies in full):
 // - Describe the place and the housing, never the people who live there.
@@ -325,6 +326,59 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
       {
         q: "Why do the condo figures differ so much from the house figures?",
         a: "Most condos in the city are in older buildings, while single-family homes are mostly waterfront. The official figures on this page report the two separately for that reason.",
+      },
+    ],
+  },
+  {
+    slug: "sell-davie",
+    city: "Davie",
+    county: "Broward",
+    mlsZone: "Davie",
+    title: "Sell Your Home in Davie, FL | Listing Agent",
+    metaDescription:
+      "Selling a home in Davie or Southwest Ranches? See official Davie figures, recent closed sales and how land, fees and age change the price. United Realty Group.",
+    heroTitle: "Sell your Davie home.",
+    heroSecond: "The land can matter as much.",
+    heroIntro:
+      "A house in Forest Ridge and a home on an acre need different comparable sales. Carlos works from the nearby Weston office and prices the house, the land and the association fees together.",
+    contextHeading: "Acreage and subdivision homes need different comparisons.",
+    context: [
+      "Davie has planned communities, many built in the 1980s and 1990s, beside older homes on acreage with no homeowners association. Two houses of the same size can sell far apart because of lot size, permitted uses, fees and condition.",
+      "Southwest Ranches, next to Davie, is a town of its own, where most recent sales were homes on about an acre or more. Few homes sell there in any quarter, so Carlos looks further back in time and compares land first.",
+    ],
+    areasHeading: "Where Davie pricing changes",
+    areas: [
+      { name: "Forest Ridge, Shenandoah and Hawkes Bluff", note: "Planned communities where the model, updates, roof age and association fee set homes apart." },
+      { name: "Homes on acreage", note: "Lot size, fencing, outbuildings and permitted uses are priced along with the house." },
+      { name: "Southwest Ranches", note: "A separate town of larger lots. Sales are few, so each comparison needs closer study." },
+      { name: "Condos and townhomes", note: "Pine Island Ridge and similar communities, where fees, reserves and rules affect what buyers can pay." },
+    ],
+    dataNote:
+      "The official figures at the top of this page cover Davie only. Southwest Ranches is reported separately.",
+    guides: [
+      { href: "/journal/west-broward-home-price-reductions-2026", title: "What a price reduction does to a sale in Davie and six nearby cities" },
+    ],
+    buyerPoints: [
+      "Permitted uses of the land confirmed with the town before you offer",
+      "Well, septic, fencing and outbuilding permits checked early where they apply",
+      "Davie homes compared with Cooper City, Plantation and Weston",
+    ],
+    faqs: [
+      {
+        q: "How is a Davie home on acreage priced?",
+        a: "Carlos starts with sales of similar lots, then adjusts for the house, its condition, outbuildings, fencing and what the zoning allows. Price per square foot of the house alone can mislead, because it leaves out the land.",
+      },
+      {
+        q: "Does Carlos also sell homes in Southwest Ranches?",
+        a: "Yes. It is a separate town with its own rules and few sales in any quarter. Carlos looks at a longer period and compares lot size and use before the house itself.",
+      },
+      {
+        q: "What should I gather before listing a property with land?",
+        a: "Start with the survey, permits for barns, sheds, fences and additions, and any well or septic records. The town can confirm zoning and permitted uses. Having these ready helps you answer a buyer’s questions early.",
+      },
+      {
+        q: "Does United Realty Group have an office in Davie?",
+        a: "No. Carlos’s license is held at the United Realty Group Weston office, and he works with Davie owners from there. He can meet you at your property, by appointment, in English or Spanish.",
       },
     ],
   },

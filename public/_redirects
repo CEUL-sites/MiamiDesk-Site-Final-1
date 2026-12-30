@@ -236,6 +236,8 @@ https://www.homesprofessional.com/* https://homesprofessional.com/:splat 301!
 /sell-boynton-beach/ /sell-boynton-beach 301!
 /sell-cooper-city /sell-cooper-city/index.html 200!
 /sell-cooper-city/ /sell-cooper-city 301!
+/sell-davie /sell-davie/index.html 200!
+/sell-davie/ /sell-davie 301!
 /sell-delray-beach /sell-delray-beach/index.html 200!
 /sell-delray-beach/ /sell-delray-beach 301!
 /sell-hialeah /sell-hialeah/index.html 200!
