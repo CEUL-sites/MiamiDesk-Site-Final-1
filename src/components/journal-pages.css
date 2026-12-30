@@ -88,7 +88,9 @@ section.jn-hero[data-hp-entry] { min-height: min(620px, 92svh); }
 
 .ja-body { max-width: 760px; margin: auto; padding: clamp(36px, 5vw, 72px) 20px; }
 .ja-body table { min-width: 100%; }
-.ja-body :is(td, th) { overflow-wrap: anywhere; }
+/* Whole words: a wide table scrolls inside its own box on phones. */
+.ja-body :is(td, th) { overflow-wrap: break-word; }
+@media (max-width: 640px) { .ja-body :is(td, th) { padding-inline: 0.6rem; } }
 
 .ja-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(24px, 4vw, 72px); padding: clamp(40px, 5vw, 72px) max(clamp(20px, 2.25vw, 32px), calc((100% - 1120px) / 2)); background: #0b1e3f; color: #f9f7f2; scroll-margin-top: 64px; }
 .ja-form p { max-width: 36em; font-size: 17px; line-height: 1.6; }
