@@ -138,6 +138,7 @@ if (rootElement) {
                 <Route path="/sell-delray-beach"            element={<SellUrgCityPage slug="sell-delray-beach" />} />
                 <Route path="/sell-hialeah"                 element={<SellUrgCityPage slug="sell-hialeah" />} />
                 <Route path="/sell-lighthouse-point"        element={<SellUrgCityPage slug="sell-lighthouse-point" />} />
+                <Route path="/sell-miramar"                 element={<SellUrgCityPage slug="sell-miramar" />} />
                 <Route path="/sell-palm-beach-gardens"      element={<SellUrgCityPage slug="sell-palm-beach-gardens" />} />
                 <Route path="/sell-royal-palm-beach"        element={<SellUrgCityPage slug="sell-royal-palm-beach" />} />
                 <Route path="/sell-tamarac"                 element={<SellUrgCityPage slug="sell-tamarac" />} />

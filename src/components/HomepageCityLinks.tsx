@@ -20,6 +20,7 @@ const COUNTIES = [
     cities: [
       { label: "Weston", to: "/sell-weston" },
       { label: "Pembroke Pines", to: "/sell-pembroke-pines" },
+      { label: "Miramar", to: "/sell-miramar" },
       { label: "Coral Springs", to: "/sell-coral-springs" },
       { label: "Plantation", to: "/sell-plantation" },
       { label: "Sunrise", to: "/sell-sunrise" },
