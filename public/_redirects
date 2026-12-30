@@ -242,6 +242,8 @@ https://www.homesprofessional.com/* https://homesprofessional.com/:splat 301!
 /sell-hialeah/ /sell-hialeah 301!
 /sell-lighthouse-point /sell-lighthouse-point/index.html 200!
 /sell-lighthouse-point/ /sell-lighthouse-point 301!
+/sell-miramar /sell-miramar/index.html 200!
+/sell-miramar/ /sell-miramar 301!
 /sell-palm-beach-gardens /sell-palm-beach-gardens/index.html 200!
 /sell-palm-beach-gardens/ /sell-palm-beach-gardens 301!
 /sell-royal-palm-beach /sell-royal-palm-beach/index.html 200!

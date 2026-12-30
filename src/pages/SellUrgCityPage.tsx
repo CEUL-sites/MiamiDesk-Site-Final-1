@@ -40,6 +40,7 @@ function toContent(page: UrgCityPageContent): CitySellerContent {
       note: page.dataNote,
     },
     faqs: page.faqs,
+    guides: page.guides,
     officeId: page.officeId,
     buyerPoints: page.buyerPoints,
   };

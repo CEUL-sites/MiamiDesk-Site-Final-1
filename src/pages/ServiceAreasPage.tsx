@@ -10,7 +10,7 @@ import { CARLOS_OFFICE, CarlosOfficeCard } from "../components/CarlosOfficeCard"
 import urgOffices from "../data/urgOffices.json";
 
 // Hub for the coverage area: every South Florida city with a United Realty
-// Group office, each linked to its city page, with the URG branch shown as part
+// Group office, plus Miramar, which has no office and is served from Weston. Each is linked to its city page, with the URG branch shown as part
 // of the brokerage network. Carlos's own office (Weston) leads the page so the
 // name, address and phone match his Google Business Profile.
 //
@@ -29,6 +29,7 @@ const COVERAGE: { county: string; cities: { city: string; slug: string; branchId
       { city: "Cooper City", slug: "sell-cooper-city", branchIds: ["cooper-city"] },
       { city: "Plantation", slug: "sell-plantation", branchIds: ["corporate-plantation", "plantation-nob-hill"] },
       { city: "Pembroke Pines", slug: "sell-pembroke-pines", branchIds: ["pembroke-pines"] },
+      { city: "Miramar", slug: "sell-miramar", branchIds: [] },
       { city: "Fort Lauderdale", slug: "sell-fort-lauderdale", branchIds: ["fort-lauderdale"] },
       { city: "Coral Springs", slug: "sell-coral-springs", branchIds: ["coral-springs"] },
       { city: "Tamarac", slug: "sell-tamarac", branchIds: ["tamarac"] },
@@ -144,7 +145,7 @@ export default function ServiceAreasPage() {
               </div>
             ))}
             <p className="mt-10 max-w-3xl font-sans text-xs leading-relaxed text-ink-primary/65">
-              Office addresses from the United Realty Group office directory (urgfl.com/office-locations). United Realty Group also has an office in Orlando and branches in San Antonio, Texas and Greensboro, North Carolina; Carlos's practice covers Miami-Dade, Broward and Palm Beach counties. For other South Florida cities, see the <Link to="/sell" className="underline underline-offset-4 hover:text-gold-ink">seller hub</Link>.
+              Office addresses from the United Realty Group office directory (urgfl.com/office-locations). There is no office in Miramar; Carlos serves it from Weston. United Realty Group also has an office in Orlando and branches in San Antonio, Texas and Greensboro, North Carolina; Carlos's practice covers Miami-Dade, Broward and Palm Beach counties. For other South Florida cities, see the <Link to="/sell" className="underline underline-offset-4 hover:text-gold-ink">seller hub</Link>.
             </p>
           </div>
         </section>

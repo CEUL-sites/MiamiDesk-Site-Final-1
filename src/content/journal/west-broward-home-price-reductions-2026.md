@@ -25,7 +25,7 @@ We compared 842 closed sales from the Southeast Florida MLS, July 3 to December 
 | [Coral Springs](/sell-coral-springs) | 215 | 82 (38%) | 10 | 53 |
 | [Pembroke Pines](/sell-pembroke-pines) | 169 | 68 (40%) | 14 | 65.5 |
 | [Plantation](/sell-plantation) | 117 | 48 (41%) | 15 | 82 |
-| Miramar | 113 | 43 (38%) | 18 | 70 |
+| [Miramar](/sell-miramar) | 113 | 43 (38%) | 18 | 70 |
 | Davie | 89 | 43 (48%) | 13.5 | 64 |
 | [Weston](/sell-weston) | 86 | 42 (49%) | 13 | 94 |
 | [Cooper City](/sell-cooper-city) | 53 | 18 (34%) | 9 | 51 |
