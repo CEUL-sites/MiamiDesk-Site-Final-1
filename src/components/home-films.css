@@ -40,6 +40,8 @@ section.hh-hero--home[data-hp-entry] h1 em { display: block; color: #e6c88f; fon
   .hh-hero--home .hh-film { padding: 0 clamp(20px, 2.25vw, 32px) 18px; }
   .hh-film .hf-card { display: flex; align-items: center; gap: 14px; max-width: 620px; padding: 8px; border: 1px solid rgba(230, 200, 143, .55); border-radius: 6px; background: rgba(6, 17, 31, .72); }
   .hh-film .hf-screen { flex: 0 0 62px; aspect-ratio: 1; border-radius: 3px; box-shadow: none; }
+  /* The countdown still has large words at its top and bottom; the small square shows only the fireworks between them. */
+  .hh-film .hf-screen img[src*="new-year-2027"] { transform: scale(1.36); }
   .hh-film .hf-play { inset: 0; width: 34px; height: 34px; margin: auto; }
   .hh-film .hf-play svg { width: 14px; }
   .hh-film .hf-label { margin: 0; font-size: 14px; }
