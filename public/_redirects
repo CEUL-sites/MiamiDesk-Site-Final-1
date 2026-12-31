@@ -236,12 +236,16 @@ https://www.homesprofessional.com/* https://homesprofessional.com/:splat 301!
 /sell-boynton-beach/ /sell-boynton-beach 301!
 /sell-cooper-city /sell-cooper-city/index.html 200!
 /sell-cooper-city/ /sell-cooper-city 301!
+/sell-davie /sell-davie/index.html 200!
+/sell-davie/ /sell-davie 301!
 /sell-delray-beach /sell-delray-beach/index.html 200!
 /sell-delray-beach/ /sell-delray-beach 301!
 /sell-hialeah /sell-hialeah/index.html 200!
 /sell-hialeah/ /sell-hialeah 301!
 /sell-lighthouse-point /sell-lighthouse-point/index.html 200!
 /sell-lighthouse-point/ /sell-lighthouse-point 301!
+/sell-miramar /sell-miramar/index.html 200!
+/sell-miramar/ /sell-miramar 301!
 /sell-palm-beach-gardens /sell-palm-beach-gardens/index.html 200!
 /sell-palm-beach-gardens/ /sell-palm-beach-gardens 301!
 /sell-royal-palm-beach /sell-royal-palm-beach/index.html 200!
@@ -354,6 +358,8 @@ https://www.homesprofessional.com/* https://homesprofessional.com/:splat 301!
 /es/vender-coral-gables/ /es/vender-coral-gables 301!
 /es/vender-weston /es/vender-weston/index.html 200!
 /es/vender-weston/ /es/vender-weston 301!
+/journal/west-broward-home-price-reductions-2026 /journal/west-broward-home-price-reductions-2026/index.html 200!
+/journal/west-broward-home-price-reductions-2026/ /journal/west-broward-home-price-reductions-2026 301!
 /journal/buyer-agent-agreement-miami-2026 /journal/buyer-agent-agreement-miami-2026/index.html 200!
 /journal/buyer-agent-agreement-miami-2026/ /journal/buyer-agent-agreement-miami-2026 301!
 /journal/south-florida-housing-market-november-2026-sellers-buyers /journal/south-florida-housing-market-november-2026-sellers-buyers/index.html 200!

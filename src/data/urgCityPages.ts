@@ -3,7 +3,9 @@
 // Carlos's licence is held at the URG Weston office (his Google Business
 // Profile address). The other URG Florida office cities are his coverage area.
 // Seven of them already have hand-built Sell<City>Page files; this file holds
-// the cities that did not, rendered by src/pages/SellUrgCityPage.tsx.
+// the cities that did not, rendered by src/pages/SellUrgCityPage.tsx. Miramar
+// and Davie have no URG office: they are here for their sales volume and are
+// served from Weston. The Davie page also covers Southwest Ranches.
 //
 // Rules for this file (CLAUDE.md compliance section applies in full):
 // - Describe the place and the housing, never the people who live there.
@@ -27,8 +29,8 @@ export interface UrgCityPageContent {
   slug: string;
   city: string;
   county: "Miami-Dade" | "Broward" | "Palm Beach";
-  /** urgOffices.json branch id for the URG office in this city. */
-  officeId: string;
+  /** urgOffices.json branch id for the URG office in this city. Left out when there is none. */
+  officeId?: string;
   /** MLS `City` value for the closed sales and current listings. */
   mlsZone: string;
   title: string;
@@ -45,6 +47,8 @@ export interface UrgCityPageContent {
   /** Explains what the official city figures do and do not cover. */
   dataNote?: string;
   buyerPoints: string[];
+  /** Journal reports about this city, listed before the shared seller guides. */
+  guides?: { href: string; title: string }[];
   faqs: UrgCityFaq[];
 }
 
@@ -322,6 +326,110 @@ export const URG_CITY_PAGES: UrgCityPageContent[] = [
       {
         q: "Why do the condo figures differ so much from the house figures?",
         a: "Most condos in the city are in older buildings, while single-family homes are mostly waterfront. The official figures on this page report the two separately for that reason.",
+      },
+    ],
+  },
+  {
+    slug: "sell-davie",
+    city: "Davie",
+    county: "Broward",
+    mlsZone: "Davie",
+    title: "Sell Your Home in Davie, FL | Listing Agent",
+    metaDescription:
+      "Selling a home in Davie or Southwest Ranches? See official Davie figures, recent closed sales and how land, fees and age change the price. United Realty Group.",
+    heroTitle: "Sell your Davie home.",
+    heroSecond: "The land can matter as much.",
+    heroIntro:
+      "A house in Forest Ridge and a home on an acre need different comparable sales. Carlos works from the nearby Weston office and prices the house, the land and the association fees together.",
+    contextHeading: "Acreage and subdivision homes need different comparisons.",
+    context: [
+      "Davie has planned communities, many built in the 1980s and 1990s, beside older homes on acreage with no homeowners association. Two houses of the same size can sell far apart because of lot size, permitted uses, fees and condition.",
+      "Southwest Ranches, next to Davie, is a town of its own, where most recent sales were homes on about an acre or more. Few homes sell there in any quarter, so Carlos looks further back in time and compares land first.",
+    ],
+    areasHeading: "Where Davie pricing changes",
+    areas: [
+      { name: "Forest Ridge, Shenandoah and Hawkes Bluff", note: "Planned communities where the model, updates, roof age and association fee set homes apart." },
+      { name: "Homes on acreage", note: "Lot size, fencing, outbuildings and permitted uses are priced along with the house." },
+      { name: "Southwest Ranches", note: "A separate town of larger lots. Sales are few, so each comparison needs closer study." },
+      { name: "Condos and townhomes", note: "Pine Island Ridge and similar communities, where fees, reserves and rules affect what buyers can pay." },
+    ],
+    dataNote:
+      "The official figures at the top of this page cover Davie only. Southwest Ranches is reported separately.",
+    guides: [
+      { href: "/journal/west-broward-home-price-reductions-2026", title: "What a price reduction does to a sale in Davie and six nearby cities" },
+    ],
+    buyerPoints: [
+      "Permitted uses of the land confirmed with the town before you offer",
+      "Well, septic, fencing and outbuilding permits checked early where they apply",
+      "Davie homes compared with Cooper City, Plantation and Weston",
+    ],
+    faqs: [
+      {
+        q: "How is a Davie home on acreage priced?",
+        a: "Carlos starts with sales of similar lots, then adjusts for the house, its condition, outbuildings, fencing and what the zoning allows. Price per square foot of the house alone can mislead, because it leaves out the land.",
+      },
+      {
+        q: "Does Carlos also sell homes in Southwest Ranches?",
+        a: "Yes. It is a separate town with its own rules and few sales in any quarter. Carlos looks at a longer period and compares lot size and use before the house itself.",
+      },
+      {
+        q: "What should I gather before listing a property with land?",
+        a: "Start with the survey, permits for barns, sheds, fences and additions, and any well or septic records. The town can confirm zoning and permitted uses. Having these ready helps you answer a buyer’s questions early.",
+      },
+      {
+        q: "Does United Realty Group have an office in Davie?",
+        a: "No. Carlos’s license is held at the United Realty Group Weston office, and he works with Davie owners from there. He can meet you at your property, by appointment, in English or Spanish.",
+      },
+    ],
+  },
+  {
+    slug: "sell-miramar",
+    city: "Miramar",
+    county: "Broward",
+    mlsZone: "Miramar",
+    title: "Sell Your Home in Miramar, FL | Listing Agent",
+    metaDescription:
+      "Selling a home in Miramar, FL? See official city figures, recent closed sales and what changes the price from east Miramar to Silver Lakes. United Realty Group.",
+    heroTitle: "Sell your Miramar home.",
+    heroSecond: "East and west are priced differently.",
+    heroIntro:
+      "An older house in east Miramar and a newer one in a west Miramar community need different comparable sales. Carlos works from the nearby Weston office and prices yours against homes of its own kind.",
+    contextHeading: "One city average can misprice your home.",
+    context: [
+      "Many houses in east Miramar were built from the 1950s to the 1970s. West of there, most communities date from the 1990s and 2000s, with a few newer ones such as Tuscan Isles. Age, lot, association fees and lake views change what a buyer will pay.",
+      "Miramar also shares a long border with Pembroke Pines, and Silver Lakes has homes in both cities. Buyers compare across that line, so Carlos checks sales on both sides when the homes are truly comparable.",
+    ],
+    areasHeading: "Where Miramar pricing changes",
+    areas: [
+      { name: "East Miramar", note: "Older houses, priced on condition, roof age, permits and lot." },
+      { name: "Monarch Lakes, Riviera Isles and Vizcaya", note: "Planned communities where the model, view and association fee separate one home from the next." },
+      { name: "Silver Lakes and Sunset Lakes", note: "Lake communities in the west. Lot position and updates carry weight." },
+      { name: "Condos and townhomes", note: "Priced apart from houses, with the association’s fees, reserves and rules in view." },
+    ],
+    guides: [
+      { href: "/journal/west-broward-home-price-reductions-2026", title: "What a price reduction does to a sale in Miramar and six nearby cities" },
+    ],
+    buyerPoints: [
+      "Homes in Miramar and Pembroke Pines compared side by side",
+      "Association fees, rules and approval steps reviewed before you offer",
+      "Roof age, permits and insurance questions raised early on older homes",
+    ],
+    faqs: [
+      {
+        q: "How is a Miramar home priced?",
+        a: "Carlos starts with recent sales in your own community or on nearby streets, then adjusts for size, condition, roof age, lot, view and association fees. A city average is only background, because east and west Miramar have very different homes.",
+      },
+      {
+        q: "Should I replace an older roof before selling?",
+        a: "Not always. Roof age can affect a buyer’s insurance options, so it comes up early. Carlos compares likely repair costs with what similar homes sold for, and a licensed roofer and an insurance agent can confirm the condition and the coverage.",
+      },
+      {
+        q: "What does my homeowners association need to provide?",
+        a: "Most sales in an association need an estoppel certificate, which shows what is owed at closing, plus the governing documents and any buyer approval steps. Carlos asks for these at the start so they do not hold up the closing.",
+      },
+      {
+        q: "Does United Realty Group have an office in Miramar?",
+        a: "No. Carlos’s license is held at the United Realty Group Weston office, and he works with Miramar owners from there. He can meet you at your home, by appointment, in English or Spanish.",
       },
     ],
   },

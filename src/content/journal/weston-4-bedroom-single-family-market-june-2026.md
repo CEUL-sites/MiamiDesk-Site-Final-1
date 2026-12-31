@@ -41,6 +41,8 @@ The current pending group matters because it shows active buyer movement in the 
 
 Pending examples included homes on Paddock Road, Opal Creek Drive, Chenille Circle, Waters Edge Drive, and Oak Ridge Lane. The range was broad, from the low-$700,000s to above $2.6M, which reinforces an important point: Weston is not one uniform price band. A [Weston seller's strategy](/sell-weston) has to be built around the specific competing set, not around a citywide average.
 
+For newer figures, see [what 842 closed sales show about price reductions in West Broward](/journal/west-broward-home-price-reductions-2026).
+
 ## The Seller Interpretation
 
 For a Weston homeowner, the current message is not that the market is weak. The message is that buyers are selective and the pricing gap between asking expectations and closed outcomes needs to be studied carefully before launch.
