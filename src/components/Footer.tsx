@@ -56,6 +56,8 @@ const SUBMARKETS: { headingEn: string; headingEs: string; cities: CityLink[] }[]
     headingEs: "Broward: costa y áreas suburbanas",
     cities: [
       { city: "Pembroke Pines", href: "/sell-pembroke-pines", es: "/es/vender-pembroke-pines" },
+      { city: "Miramar", href: "/sell-miramar" },
+      { city: "Davie", href: "/sell-davie" },
       { city: "Coral Springs", href: "/sell-coral-springs" },
       { city: "Pompano Beach", href: "/sell-pompano-beach" },
       { city: "Hallandale Beach", href: "/sell-hallandale-beach" },

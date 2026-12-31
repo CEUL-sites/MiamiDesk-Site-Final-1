@@ -156,6 +156,8 @@ const sitewideSchema: JsonLdSchema[] = [
       "Kendall",
       "Coral Springs",
       "Pembroke Pines",
+      "Miramar",
+      "Davie",
       "Plantation",
       "Sunrise",
       "Downtown Miami",

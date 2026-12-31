@@ -27,6 +27,24 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
       a: 'Yes. Since August 17, 2024, an agent who is an MLS participant must have a written buyer agreement signed before the first tour, including live virtual tours. The agreement states the agent compensation in a specific amount, and that amount is negotiable.',
     },
   ],
+  'west-broward-home-price-reductions-2026': [
+    {
+      q: 'How long does it take to sell a house in Broward after a price reduction?',
+      a: 'In seven West Broward cities, four-bedroom houses that closed from July 3 to December 30, 2026 after a price reduction took a median of 51 to 94 days on the market, depending on the city. Homes that sold with no reduction took a median of 9 to 18 days. Source: Southeast Florida MLS.',
+    },
+    {
+      q: 'What percentage of homes reduce their price before selling?',
+      a: 'Of 842 four-bedroom houses that closed in seven West Broward cities from July 3 to December 30, 2026, 344 had reduced their price, about 4 in 10. The share ran from 34% in Cooper City to 49% in Weston. Source: Southeast Florida MLS.',
+    },
+    {
+      q: 'How much below the asking price do homes sell for in Pembroke Pines?',
+      a: 'Four-bedroom houses that sold with no price reduction closed at a median of 98.9% of the first asking price. Those that reduced their price closed at a median of 94.2% of it. The period is July 3 to December 30, 2026. Source: Southeast Florida MLS.',
+    },
+    {
+      q: 'What is the median price of a four-bedroom house in Miramar and Davie?',
+      a: 'Among four-bedroom houses that closed from July 3 to December 30, 2026, the median sale price was $715,000 in Miramar and $900,000 in Davie. A median is not a valuation of a specific home. Source: Southeast Florida MLS.',
+    },
+  ],
   'south-florida-housing-market-november-2026-sellers-buyers': [
     {
       q: 'How is the real estate market in South Florida right now?',
