@@ -99,6 +99,7 @@ const OFFERS_BY_SLUG: Record<string, JournalOffer> = {
   'miami-listing-desk-spanish-prime-real-estate': GLOBAL_OFFER,
   'global-luxury-investment-buyer-agent-network-2026': GLOBAL_OFFER,
   'moving-from-new-york-to-miami-beach-buying-primary-residence-2026': BUYER_OFFER,
+  'buyer-agent-agreement-miami-2026': BUYER_OFFER,
   'south-florida-2027-conforming-loan-limits-855400-guide': BUYER_OFFER,
   'international-investor-south-florida-income-property-2026': BUYER_OFFER,
   'latin-american-buyers-miami-property-advisor-2026': BUYER_OFFER,
