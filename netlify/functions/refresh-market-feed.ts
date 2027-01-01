@@ -1,37 +1,16 @@
-import type { Handler, HandlerEvent } from "@netlify/functions";
-import { connectBlobs } from "./_shared/connectBlobs";
 import { getStore } from "@netlify/blobs";
 
 import { FEED_CONFIGS, fetchFeed, hasBridgeToken } from "./_shared/marketFeed";
 
-const REFRESH_SECRET = process.env.MARKET_FEED_REFRESH_SECRET ?? "";
-
-export const handler: Handler = async (event: HandlerEvent) => {
-  connectBlobs(event);
+// Netlify's schedule configuration in netlify.toml blocks direct URL invocation.
+// The modern runtime also supplies the complete Blobs context for strong reads.
+export default async () => {
   // ── 503 if Bridge token not configured ─────────────────────────────────────
   if (!hasBridgeToken()) {
-    return {
-      statusCode: 503,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ok: false, error: "BRIDGE_API_TOKEN not configured" }),
-    };
-  }
-
-  // ── Auth: HTTP POST requires x-refresh-secret header ──────────────────────
-  // Scheduled invocations have no httpMethod — allow them through unconditionally.
-  if (event.httpMethod) {
-    if (event.httpMethod !== "POST") {
-      return { statusCode: 405, body: "Method Not Allowed" };
-    }
-
-    const incomingSecret = event.headers?.["x-refresh-secret"] ?? "";
-    if (!REFRESH_SECRET || incomingSecret !== REFRESH_SECRET) {
-      return {
-        statusCode: 401,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ok: false, error: "Unauthorized" }),
-      };
-    }
+    return Response.json(
+      { ok: false, error: "BRIDGE_API_TOKEN not configured" },
+      { status: 503 }
+    );
   }
 
   // ── Fetch and store each feed config ────────────────────────────────────────
@@ -59,15 +38,14 @@ export const handler: Handler = async (event: HandlerEvent) => {
   }
 
   const ok = errors.length === 0;
-  const statusCode = ok ? 200 : errors.length === FEED_CONFIGS.length ? 502 : 207;
+  const status = ok ? 200 : errors.length === FEED_CONFIGS.length ? 502 : 207;
 
-  return {
-    statusCode,
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
+  return Response.json(
+    {
       ok,
       results,
       ...(errors.length > 0 ? { errors } : {}),
-    }),
-  };
+    },
+    { status }
+  );
 };

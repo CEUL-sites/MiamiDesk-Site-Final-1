@@ -16,7 +16,7 @@
   schedule = "@daily"
 
 [functions."hubspot-inquiry-sync"]
-  schedule = "* * * * *"
+  schedule = "*/5 * * * *"
 
 [build.environment]
   NODE_VERSION = "22"

@@ -139,11 +139,18 @@ export const handler: Handler = async (event: HandlerEvent) => {
   // Same assessment as submission-created, so both racing paths agree.
   // lead-notify is only called by the site's own forms, which always send
   // formRenderedAt — a missing one is a hard fail here, as before.
+  // Agency / referral forms pass brokerage name in `propertyAddress` for email
+  // display, while submission-created leaves `propertyAddress` blank on those forms.
+  const isBrokerageField =
+    raw.formName === "agency-partner-intake" ||
+    raw.sourcePage === "agency-partner-intake" ||
+    raw.formName === "referral-intake" ||
+    raw.formName === "referral-intake-es";
   const spam = assessLeadSpam({
     name: raw.name || raw.licenseeName || raw.agentName || "",
     email: raw.email || "",
     phone: raw.phone || raw.whatsapp || "",
-    propertyAddress: raw.propertyAddress || "",
+    propertyAddress: isBrokerageField ? "" : (raw.propertyAddress || ""),
     botField: raw.botField || "",
     formRenderedAt: raw.formRenderedAt || "",
     userAgent: event.headers["user-agent"] || "",

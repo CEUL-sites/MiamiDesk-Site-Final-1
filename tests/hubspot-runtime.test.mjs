@@ -71,3 +71,45 @@ test('delivery status can read the same strongly consistent queue without reveal
  assert.equal(body.marketingEnrollment,false);
  assert.ok(!JSON.stringify(body).includes('test-only'));
 });
+test('scheduled refresh-market-feed and seller-nurture run without x-refresh-secret header', async t => {
+ hostedRuntime(t);
+ const prevBridge = process.env.BRIDGE_API_TOKEN;
+ delete process.env.BRIDGE_API_TOKEN;
+ t.after(() => { if (prevBridge === undefined) delete process.env.BRIDGE_API_TOKEN; else process.env.BRIDGE_API_TOKEN = prevBridge; });
+ const refreshMod = await import('../netlify/functions/refresh-market-feed.ts');
+ const refreshRes = await invoke(refreshMod, new Request('https://site.example.invalid/scheduled',{method:'POST',body:'{"next_run":"2026-12-27T00:00:00Z"}'}), true);
+ assert.equal(refreshRes.status, 503, 'Missing Bridge token should return 503, never 401');
+
+ process.env.SELLER_NURTURE_ENABLED = 'true';
+ const nurtureMod = await import('../netlify/functions/seller-nurture.ts');
+ const nurtureRes = await invoke(nurtureMod, new Request('https://site.example.invalid/scheduled',{method:'POST',body:'{"next_run":"2026-12-28T00:00:00Z"}'}), true);
+ assert.equal(nurtureRes.status, 200, 'Enabled scheduled seller-nurture must not fail with 401');
+ assert.equal((await nurtureRes.json()).ok, true);
+});
+test('lead-notify does not spam-screen brokerage names on agency-partner-intake', async t => {
+ const requests = hostedRuntime(t);
+ const mod = await import('../netlify/functions/lead-notify.ts');
+ const now = Date.now();
+ const res = await mod.handler({
+  httpMethod: 'POST',
+  headers: {
+   origin: 'https://homesprofessional.com',
+   'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+   'x-nf-client-connection-ip': '203.0.113.42',
+  },
+  blobs: Buffer.from(JSON.stringify({ url: context.edgeURL, token: context.token })).toString('base64'),
+  body: JSON.stringify({
+   formName: 'agency-partner-intake',
+   sourcePage: 'agency-partner-intake',
+   name: 'Jordan Partner',
+   email: 'partner@example.invalid',
+   phone: '+19545550101',
+   city: 'Barbados',
+   propertyAddress: 'Bjornstad Global Realty Inc.',
+   formRenderedAt: String(now - 30_000),
+  }),
+ }, {});
+ assert.equal(res.statusCode, 200);
+ const quarantined = requests.some(r => decodeURIComponent(r.url.pathname).includes('lead-quarantine'));
+ assert.equal(quarantined, false, 'International brokerage names must not be quarantined as non-existent places');
+});
