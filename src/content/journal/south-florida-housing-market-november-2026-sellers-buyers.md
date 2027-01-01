@@ -67,7 +67,7 @@ The November figures point to three decisions for owners.
 
 1. **Price your property type, not the county.** A house in a county where single-family supply is 4.4 to 5.5 months and a condo in a building competing with 9 to 13 months of supply need different pricing and different marketing.
 2. **Know your net before you list.** Documentary stamp tax on the deed, title charges, the commission and any association estoppel fees come out of the sale price. Our guide to the [Florida closing process for sellers](/journal/florida-real-estate-closing-process-sellers-2026) walks through each charge.
-3. **Condo owners: prepare the documents first.** A buyer facing many choices will move to the next unit if the budget, reserves or insurance answers are slow.
+3. **Condo owners: prepare the documents first.** A buyer facing many choices will move to the next unit if the budget, reserves or insurance answers are slow. House owners insured with Citizens should also read our guide to the [Citizens flood insurance requirement from January 1, 2027](/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers).
 
 The first step is a [written valuation of your property with comparable sales and an estimated net sheet](/home-value). The property address is enough to start. For a city-level view, see our [South Florida seller hub](/sell) and the [market data page](/market-data).
 

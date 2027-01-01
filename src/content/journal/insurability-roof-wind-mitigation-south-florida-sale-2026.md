@@ -34,7 +34,7 @@ Underwriting standards differ by carrier and change over time, and a licensed Fl
 
 **The four-point inspection.** For older homes, carriers commonly request a review of four systems: roof, electrical, plumbing, and HVAC. Federal Pacific or Zinsco panels, cloth or aluminum branch wiring, polybutylene supply lines, and aging water heaters are recurring flags.
 
-**Flood zone and elevation.** Flood coverage is separate from a standard homeowners policy. The flood zone designation and, where relevant, an elevation certificate affect what the buyer will pay to carry the property — and a current certificate in the seller's file can meaningfully shorten the buyer's diligence.
+**Flood zone and elevation.** Flood coverage is separate from a standard homeowners policy. The flood zone designation and, where relevant, an elevation certificate affect what the buyer will pay to carry the property — and a current certificate in the seller's file can meaningfully shorten the buyer's diligence. Where Citizens is the carrier, see our guide to the [Citizens flood insurance requirement from January 1, 2027](/journal/florida-citizens-2027-flood-insurance-mandate-south-florida-sellers).
 
 **Loss history.** Prior claims on the property follow the address, not the owner. A seller who knows the property's claims history can address it in context rather than let the buyer discover it as a surprise.
 

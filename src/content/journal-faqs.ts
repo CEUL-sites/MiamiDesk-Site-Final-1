@@ -573,20 +573,20 @@ export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
   ],
   'florida-citizens-2027-flood-insurance-mandate-south-florida-sellers': [
     {
-      q: 'Who is affected by the January 1, 2027 Florida Citizens flood insurance requirement?',
-      a: 'Effective January 1, 2027, under Florida Statutes § 627.351(6), all remaining Citizens Property Insurance personal residential policyholders with wind coverage must carry separate flood insurance, regardless of FEMA flood zone (including Zone X) or Coverage A dwelling value.',
+      q: 'Does Citizens require flood insurance in 2027?',
+      a: 'Yes. According to Citizens Property Insurance, from January 1, 2027 every Citizens personal residential policy with wind coverage must also have a separate flood policy, regardless of the FEMA flood zone or the dwelling value. Homes in a special flood hazard area already had to carry flood coverage.',
     },
     {
-      q: 'Are Florida condominium unit owners exempt from the Citizens 2027 flood mandate?',
-      a: 'Yes. Personal HO-6 condominium unit-owner policies, HO-4 tenant contents policies, and policies excluding windstorm coverage are exempt from the personal Citizens flood mandate, though condo associations remain subject to master insurance and lender warrantability standards.',
+      q: 'Are Florida condominium unit owners exempt from the Citizens 2027 flood requirement?',
+      a: 'Citizens states that condominium unit-owner policies, tenant contents policies and policies that exclude windstorm or hail are not required to buy flood insurance. Condo buyers still review the association master policy, reserves and lender approval of the building.',
     },
     {
-      q: 'How much did Citizens HO-3 insurance rates drop in South Florida in 2026?',
-      a: 'Under Florida OIR-approved 2026 filings effective on renewals on or after July 1, 2026, Citizens HO-3 average renewal rates declined roughly 13.0% in Miami-Dade, 12.6% in Broward, and 11.7% in Palm Beach, though individual premiums vary by roof age, wind mitigation, and territory.',
+      q: 'How does the Citizens flood requirement affect a South Florida home sale?',
+      a: 'A financed buyer qualifies on the full monthly payment, including insurance. If Citizens insures the home, the buyer will need a flood policy too, so sellers who show the current declarations page, flood zone, 4-point and wind-mitigation reports with the listing give buyers the full cost before the offer.',
     },
     {
-      q: 'How does the 20% Citizens takeout rule affect South Florida home sellers and buyers?',
-      a: 'If an approved private insurer offers comparable coverage within 20% of the Citizens premium, the homeowner or buyer is generally ineligible for Citizens. Because private carriers do not require flood insurance in low-risk Zone X, a private policy with strong wind-mitigation credits can sometimes lower a buyer\'s total monthly escrow.',
+      q: 'What is the Citizens 20% eligibility rule?',
+      a: 'Under section 627.351(6)(c)5, Florida Statutes, a primary residence is generally not eligible for Citizens when an authorized private insurer offers comparable coverage at a premium no more than 20% above the Citizens premium. A private carrier sets its own underwriting rules, so buyers may compare both routes with their insurance agent.',
     },
   ],
   'south-florida-2027-conforming-loan-limits-855400-guide': [
