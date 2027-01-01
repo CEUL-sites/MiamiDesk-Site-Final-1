@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'buyer-agent-agreement-miami-2026': [
+    {
+      q: 'Do I have to sign a buyer agreement before touring a home in Miami?',
+      a: 'In most cases, yes. Since August 17, 2024, an MLS participant working with a buyer must have a written agreement before touring a home, in person or live virtual. Visiting an open house on your own does not require one.',
+    },
+    {
+      q: 'Who pays the buyer agent in Florida after the NAR settlement?',
+      a: 'Your written agreement sets what your agent earns. The seller may still offer to pay it outside the MLS, you can ask the seller to pay it in your offer, or you pay all or part of it yourself. The agent cannot collect more than the agreed amount from any source.',
+    },
+    {
+      q: 'What is the difference between a single agent and a transaction broker in Florida?',
+      a: 'Under section 475.278, Florida Statutes, licensees are presumed to be transaction brokers, who give limited representation without loyalty. A single agent, established in writing, owes loyalty, confidentiality, obedience and full disclosure to the buyer.',
+    },
+    {
+      q: 'Is buyer agent compensation negotiable in Miami?',
+      a: 'Yes. The written agreement must state that broker commissions are not set by law and are fully negotiable, and the amount must be clear rather than open-ended.',
+    },
+  ],
   'west-broward-home-price-reductions-2026': [
     {
       q: 'How long does it take to sell a house in Broward after a price reduction?',

@@ -93,7 +93,7 @@ The price has already come down by $150,000, and the home has been on the market
 - set the inspection, appraisal and financing deadlines in the contract to protect the buyer's deposit
 - decide, with the inspection results in hand, whether to ask for a price change, a credit or specific repairs
 
-No outcome is guaranteed. The offer strategy depends on the inspection, the appraisal and the buyer's financing.
+No outcome is guaranteed. The offer strategy depends on the inspection, the appraisal and the buyer's financing. Before the first tour, a buyer signs a written agreement with their agent; [here is what it must say and who pays](/journal/buyer-agent-agreement-miami-2026).
 
 ## Where Distribution Fits
 
