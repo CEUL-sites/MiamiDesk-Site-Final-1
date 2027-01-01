@@ -14,7 +14,7 @@ content_goal: "international_listing"
 
 ## Who the long-distance buyer is
 
-Some South Florida buyers do not live here when they start their search. Some are relocating for work or family from another state. Some are buying a second home. Some live abroad and are buying a residence, a base for children at university, or an investment. What they have in common is distance: they shop from far away, visit on short trips, and depend heavily on their agent.
+Some South Florida buyers do not live here when they start their search. Some are relocating for work or family from another state. Some are buying a second home. Some live abroad and are buying a residence, a base for children at university, or an investment. What they have in common is distance: they shop from far away, visit on short trips, and depend heavily on their agent. Our [guide for Latin American buyers](/journal/latin-american-buyers-miami-property-advisor-2026) shows the checks their advisor runs before an offer.
 
 For a seller, the useful question is not where these buyers come from. It is what a buyer who cannot drop by on a Saturday needs before making an offer, and how the listing reaches the agents who represent them.
 

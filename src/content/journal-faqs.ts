@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'latin-american-buyers-miami-property-advisor-2026': [
+    {
+      q: 'Can a foreigner from Latin America buy property in Miami?',
+      a: 'Yes. Most buyers from Latin America can buy Miami property in their own name or through an entity. At purchase every buyer signs an affidavit under section 692.203, Florida Statutes, confirming they are not a prohibited foreign principal. Buyers domiciled in Cuba or under the Venezuelan regime of Nicolás Maduro who are not U.S. citizens or permanent residents should have the law reviewed by a Florida real estate attorney before choosing a property.',
+    },
+    {
+      q: 'What does a Miami property advisor do for a Latin American buyer?',
+      a: 'The advisor, a Florida licensed real estate professional working under a written buyer agreement, compares each property with recent closed sales, reviews condominium documents and ownership costs, raises the Florida foreign-principal and tax questions early, negotiates the offer and inspection items, and coordinates a remote closing with the title company or closing attorney.',
+    },
+    {
+      q: 'How is rental income from a Miami property taxed for a nonresident?',
+      a: 'According to the IRS, rental income from U.S. real property owned by a nonresident alien is taxed at 30%, or a lower treaty rate, when it is not effectively connected with a U.S. trade or business. Under Internal Revenue Code section 871(d) the owner can elect to be taxed on net income instead. A U.S. tax advisor should review the choice before the purchase.',
+    },
+    {
+      q: 'Do I need to sign a buyer agreement to tour Miami homes from abroad?',
+      a: 'Yes. Since August 17, 2024, an agent who is an MLS participant must have a written buyer agreement signed before the first tour, including live virtual tours. The agreement states the agent compensation in a specific amount, and that amount is negotiable.',
+    },
+  ],
   'buyer-agent-agreement-miami-2026': [
     {
       q: 'Do I have to sign a buyer agreement before touring a home in Miami?',
