@@ -3,10 +3,10 @@ import type { HomeLang } from "./homeHeroCopy";
 
 /**
  * The one-minute vertical films Carlos made on December 23, 2026: two for the homepage
- * and three for the seller pages.
+ * and three for the seller pages. The New Year countdown followed on December 31.
  * Each has its words on screen, so the short teaser reads without sound.
  */
-export type HomeFilmId = "thanks" | "door" | "stay" | "downsize" | "homestead";
+export type HomeFilmId = "newYear" | "thanks" | "door" | "stay" | "downsize" | "homestead";
 
 export interface HomeFilm {
   /** Full film with sound, opened on request. */
@@ -15,10 +15,20 @@ export interface HomeFilm {
   /** Silent loop shown on wide screens. */
   teaser: string;
   poster: string;
-  copy: Record<HomeLang, { title: string; line: string; /** Shown in the player when the film quotes figures. */ sources?: string }>;
+  copy: Record<HomeLang, { title: string; line: string; /** Shown in the player when the film quotes figures or needs a fuller disclosure. */ sources?: string }>;
 }
 
 export const HOME_FILMS: Record<HomeFilmId, HomeFilm> = {
+  newYear: {
+    src: "/videos/new-year-2027-countdown.mp4",
+    captions: { en: "/videos/new-year-2027-countdown-en.vtt", es: "/videos/new-year-2027-countdown-es.vtt" },
+    teaser: "/videos/new-year-2027-teaser.mp4",
+    poster: "/images/new-year-2027-poster.webp",
+    copy: {
+      en: { title: "Happy New Year 2027", line: "A New Year message from Carlos", sources: "The presenter and the music are also AI-generated. The Brickell skyline is a real photo with night and fireworks added." },
+      es: { title: "Feliz Año Nuevo 2027", line: "Un mensaje de Carlos", sources: "El presentador y la música también están generados con IA. La vista de Brickell es una foto real, con la noche y los fuegos artificiales añadidos." },
+    },
+  },
   thanks: {
     src: "/videos/thank-you-holiday-2026.mp4",
     captions: { en: "/videos/thank-you-holiday-2026-en.vtt", es: "/videos/thank-you-holiday-2026-es.vtt" },
@@ -71,7 +81,13 @@ export const HOME_FILMS: Record<HomeFilmId, HomeFilm> = {
   },
 };
 
-/** The thank-you film leads through January 6; after that the hero shows the year-round film. */
+/** The 2027 countdown leads from December 31, 2026 through January 6, 2027, and never in another year. */
+function isNewYear2027(date: Date): boolean {
+  return date >= new Date(2026, 11, 31) && date < new Date(2027, 0, 7);
+}
+
+/** Holiday films lead in season (the thank-you film, then the countdown); after January 6 the hero shows the year-round film. */
 export function heroFilmFor(date: Date = new Date()): HomeFilmId {
+  if (isNewYear2027(date)) return "newYear";
   return isSeasonalWindowActive(date) ? "thanks" : "door";
 }

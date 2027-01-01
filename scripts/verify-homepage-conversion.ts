@@ -336,6 +336,11 @@ assert.doesNotMatch(
   const { HOME_FILMS, heroFilmFor } = await import("../src/components/homeFilms");
   const { HOME_COPY } = await import("../src/components/homeHeroCopy");
   assert.equal(heroFilmFor(new Date(2026, 11, 24)), "thanks", "The thank-you film leads the hero in the holidays");
+  assert.equal(heroFilmFor(new Date(2026, 11, 30, 23, 59)), "thanks", "The thank-you film leads until December 31");
+  assert.equal(heroFilmFor(new Date(2026, 11, 31)), "newYear", "The countdown takes over on December 31, 2026");
+  assert.equal(heroFilmFor(new Date(2027, 0, 6, 23, 59)), "newYear", "The countdown stays through January 6, 2027");
+  assert.equal(heroFilmFor(new Date(2027, 0, 7)), "door", "The countdown leaves by itself on January 7");
+  assert.notEqual(heroFilmFor(new Date(2027, 11, 31)), "newYear", "The 2027 countdown never returns the next year");
   assert.equal(heroFilmFor(new Date(2027, 0, 15)), "door", "The year-round film leads the hero after January 6");
   for (const film of Object.values(HOME_FILMS)) {
     for (const file of [film.src, film.teaser, film.poster, film.captions.en, film.captions.es]) {
