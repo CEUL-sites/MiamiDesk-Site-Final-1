@@ -9,6 +9,24 @@ export interface JournalFaq {
 }
 
 export const JOURNAL_FAQS: Record<string, JournalFaq[]> = {
+  'moving-to-south-florida-choosing-county-2027': [
+    {
+      q: 'Which is cheaper to buy in, Miami-Dade, Broward or Palm Beach?',
+      a: 'In November 2026 the median single-family sale price was $650,000 in Broward, $673,000 in Palm Beach and $700,000 in Miami-Dade, and the median condo price was $257,000 in Broward, $302,000 in Palm Beach and $397,490 in Miami-Dade, according to Miami and South Florida REALTORS®. Prices vary widely by neighborhood within each county.',
+    },
+    {
+      q: 'Is it a buyer\'s or seller\'s market in South Florida right now?',
+      a: 'It depends on the property type. In November 2026 single-family supply was 4.4 to 5.5 months across the three counties, which the association describes as a seller\'s market, while condo supply was 9.1 to 13.1 months, which it describes as a buyer\'s market.',
+    },
+    {
+      q: 'When can I get the Florida homestead exemption after moving?',
+      a: 'You qualify if you hold title and make the home your permanent residence on January 1, and you apply to the county property appraiser on or before March 1. A buyer who closes and moves in during 2027 is looking at the January 1, 2028 status date.',
+    },
+    {
+      q: 'What should I check before buying a condo in South Florida?',
+      a: 'For buildings of three or more habitable stories, ask for the milestone inspection report required by section 553.899, the structural integrity reserve study required by section 718.112(2)(g), the budget and recent board minutes. They show the building\'s condition, likely assessments and whether lenders will finance the unit.',
+    },
+  ],
   'latin-american-buyers-miami-property-advisor-2026': [
     {
       q: 'Can a foreigner from Latin America buy property in Miami?',

@@ -90,6 +90,8 @@ Representation starts with a written buyer agreement that sets out the scope of 
 - **Remote coverage:** video walk-throughs, attendance at inspections and appraisal access when you cannot be there.
 - **Coordination with your New York attorney, your Florida closing agent and your lender,** so the closing date fits the residency plan you set with your advisers.
 
+Still deciding between counties? Our guide to [choosing between Miami-Dade, Broward and Palm Beach](/journal/moving-to-south-florida-choosing-county-2027) compares prices, supply and condo rules side by side.
+
 ## Where Distribution Fits
 
 Buyers benefit from distribution too. The Miami MLS is the daily working ecosystem of 93,000 Miami and South Florida REALTORS® members, so new listings, price changes and back-on-market units are entered there, and cooperating agents present them to their buyers. Association listings are featured on 200+ global portals in 19 languages and shared with 260+ U.S. MLSs through RPR. For a buyer, that means Carlos sees what comes to market as soon as it is entered in the MLS and can act on it for you. It does not guarantee a property, a price or a timeline.

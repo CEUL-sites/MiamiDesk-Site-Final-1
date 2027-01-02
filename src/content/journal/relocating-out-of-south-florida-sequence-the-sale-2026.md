@@ -62,6 +62,8 @@ When the sale closes before the new home is ready, a **post-closing occupancy ag
 - Plan the interim: short-term rental or a post-closing occupancy agreement
 - Build the listing for distribution before it launches, since you may be managing it remotely
 
+Relocating buyers moving in the other direction compare homes across county lines; our guide for people [moving to South Florida in 2027](/journal/moving-to-south-florida-choosing-county-2027) shows what they check.
+
 ## Your Next Step
 
 If a move out of South Florida is on the horizon, the time to plan the sale is *before* the moving date is fixed. Request a [Private Seller Strategy Review](/sell) and our team will help you map the sale, the net proceeds, and the sequence as one coordinated plan. You can also [request a review directly](/contact).
