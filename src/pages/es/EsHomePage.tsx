@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { AssociationFilms } from "../../components/AssociationFilms";
+import { PageExplainer } from "../../components/PageExplainer";
 import { JsonLd } from "../../components/SEO/JsonLd";
 import { useState, lazy, Suspense } from "react";
 import { Navbar } from "../../components/Navbar";
@@ -69,6 +70,7 @@ export default function EsHomePage() {
         <Hero lang="es" onAddressSubmit={(address) => setAddressTransfer((prev) => ({ address, seq: (prev?.seq ?? 0) + 1 }))} />
         {/* Ventas cerradas del mes (otras corredurías), en vivo desde el feed IDX del MLS. */}
         <ClosedSalesTicker period="month" lang="es" />
+        <PageExplainer film="homeEs" />
         <HomeWhyAgents lang="es" />
 
         {/* ─── Solicitud del vendedor ───────────────────────────── */}

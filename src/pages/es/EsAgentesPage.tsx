@@ -6,6 +6,7 @@ import { MobileStickyCTA } from "../../components/MobileStickyCTA";
 import { AgentCarlos, AgentHero, AgentIntake, AgentPaths, AgentProof, JoinUrg } from "../../components/AgentSections";
 import { AssociationReach } from "../../components/AssociationReach";
 import { Explore } from "../../components/PageGuide";
+import { PageExplainer } from "../../components/PageExplainer";
 import { FaqAccordion, type FaqItem } from "../../components/FaqAccordion";
 import { AgencyPartnerForm } from "../../components/forms/AgencyPartnerForm";
 import { ReferralIntakeForm } from "../../components/forms/ReferralIntakeForm";
@@ -93,6 +94,7 @@ export default function EsAgentesPage() {
         <div className="sv">
           <AgentHero lang="es" />
           <AgentProof lang="es" />
+          <PageExplainer film="agentsEs" />
           <AgentPaths lang="es" />
           <AgentIntake lang="es" referral={<ReferralIntakeForm language="es" initialPurpose="client_referral" />} listing={<AgencyPartnerForm lang="es" />} />
           <AgentCarlos lang="es" />

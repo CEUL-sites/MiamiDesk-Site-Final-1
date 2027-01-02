@@ -7,6 +7,7 @@ import { BuyerBrief, BuyerChecks, BuyerFromAbroad, BuyerHero } from "../../compo
 import { ClosedSalesTicker } from "../../components/ClosedSalesTicker";
 import { ListingsBrowser } from "../../components/listings/ListingsBrowser";
 import { Explore } from "../../components/PageGuide";
+import { PageExplainer } from "../../components/PageExplainer";
 import { RealtorAssociationVideoHub } from "../../components/RealtorAssociationVideoHub";
 import { ProofStrip } from "../../components/SellersReachHero";
 import { useHashScroll } from "../../lib/useHashScroll";
@@ -71,6 +72,7 @@ export default function EsComprarPage() {
           <BuyerHero lang="es" />
           <ClosedSalesTicker period="month" lang="es" />
           <ListingsBrowser compact lang="es" />
+          <PageExplainer film="buyersEs" />
           <BuyerBrief lang="es" />
           <ProofStrip lang="es" />
           <BuyerChecks lang="es" />

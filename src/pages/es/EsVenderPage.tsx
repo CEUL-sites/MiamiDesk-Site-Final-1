@@ -18,6 +18,7 @@ import { SellerSellingSystem } from "../../components/SellerSellingSystem";
 import { SellersReachHero } from "../../components/SellersReachHero";
 import { useHashScroll } from "../../lib/useHashScroll";
 import { CarlosBand } from "../../components/CarlosBand";
+import { PageExplainer } from "../../components/PageExplainer";
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -101,6 +102,7 @@ export default function EsVenderPage() {
             </div>
           </section>
 
+          <PageExplainer film="sellersEs" />
           <SellerSellingSystem lang="es" />
           <HomeWhyAgents lang="es" />
           <SellerNetCalculator sourcePage="es-vender" lang="es" />

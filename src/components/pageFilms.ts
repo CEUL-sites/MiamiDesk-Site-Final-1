@@ -1,10 +1,12 @@
 import type { CONTACT } from "../constants";
 
 /**
- * One narrated explainer per main page, finished December 24, 2026. Each exists in a wide cut
+ * One narrated explainer per main page, finished December 24, 2026, with the Spanish
+ * cuts of Home, Sellers, Buyers and Agents finished January 2, 2027. Each exists in a wide cut
  * and a tall cut for phones. The transcript is the narration, word for word.
  */
-export type PageFilmId = "home" | "sellers" | "buyers" | "agents" | "globalDeskEn" | "globalDeskEs";
+export type PageFilmId = "home" | "sellers" | "buyers" | "agents" | "globalDeskEn" | "globalDeskEs"
+  | "homeEs" | "sellersEs" | "buyersEs" | "agentsEs";
 
 export interface PageFilm {
   lang: "en" | "es";
@@ -14,6 +16,8 @@ export interface PageFilm {
   posterTall: string;
   captions: { en: string; es: string };
   seconds: number;
+  /** Release date, when it is not December 24, 2026. */
+  uploaded?: string;
   title: string;
   line: string;
   /** The one word a viewer sends on WhatsApp, and what to send with it. */
@@ -173,6 +177,108 @@ export const PAGE_FILMS: Record<PageFilmId, PageFilm> = {
       "Nadie puede prometerle un comprador, un precio ni una fecha. Lo que recibe es un plan claro, por escrito.",
       "Carlos tiene licencia en Florida desde hace 25 años y trabaja con United Realty Group.",
       "¿Tiene tres o más inmuebles en venta? Envíe la palabra GLOBAL por WhatsApp, con los enlaces, y pida la revisión de campaña de 90 días.",
+    ],
+  },
+  homeEs: {
+    lang: "es",
+    wide: "/videos/explainer-home-es-wide-v1.mp4",
+    tall: "/videos/explainer-home-es-tall-v1.mp4",
+    poster: "/images/explainer-home-es-wide-v1.webp",
+    posterTall: "/images/explainer-home-es-tall-v1.webp",
+    captions: { en: "/videos/explainer-home-es-en.vtt", es: "/videos/explainer-home-es-es.vtt" },
+    seconds: 61,
+    uploaded: "2027-01-02T12:00:00-05:00",
+    title: "¿Quién va a hacer realmente el trabajo?",
+    line: "Vender o comprar no es una sola tarea. Vea las cuatro que importan y quién se ocupa de ellas con usted.",
+    word: "CASA",
+    contact: "whatsappHomeEs",
+    sendWith: "Añada su vecindario.",
+    note: "Esto no es una solicitud si su casa ya está listada o si ya trabaja con un agente. Fuentes: United Realty Group; Florida DBPR.",
+    transcript: [
+      "Antes de vender o comprar una casa, hágase una pregunta. ¿Quién va a hacer realmente el trabajo?",
+      "Porque no es una sola tarea. Alguien tiene que revisar el precio, llegar a los agentes adecuados, leer las ofertas y vigilar cada fecha hasta el cierre.",
+      "Si algo de eso falla, puede costarle dinero, o la casa que quería.",
+      "Carlos Uzcategui hace ese trabajo con usted, en español o en inglés, desde la primera llamada hasta el cierre.",
+      "Empieza por lo que se ha vendido cerca de usted, para que vea los números antes de decidir.",
+      "Tiene licencia en Florida desde hace 25 años. Trabaja con United Realty Group, una firma con más de 3,500 agentes.",
+      "Si quiere vender o comprar, envíe la palabra CASA por WhatsApp, con su vecindario. Carlos le responde personalmente.",
+    ],
+  },
+  sellersEs: {
+    lang: "es",
+    wide: "/videos/explainer-sellers-es-wide-v1.mp4",
+    tall: "/videos/explainer-sellers-es-tall-v1.mp4",
+    poster: "/images/explainer-sellers-es-wide-v1.webp",
+    posterTall: "/images/explainer-sellers-es-tall-v1.webp",
+    captions: { en: "/videos/explainer-sellers-es-en.vtt", es: "/videos/explainer-sellers-es-es.vtt" },
+    seconds: 73,
+    uploaded: "2027-01-02T12:00:00-05:00",
+    title: "¿Con qué oferta le queda más?",
+    line: "La oferta más alta no siempre es la mejor. Un ejemplo y cuatro cosas que conviene leer en cada oferta.",
+    word: "NETO",
+    contact: "whatsappKeepEs",
+    sendWith: "Añada su vecindario.",
+    note: "Las ofertas son un ejemplo, antes de otros costos. Cifra nacional: el 90% de los compradores usó un agente, NAR 2026 Profile of Home Buyers and Sellers. No es asesoría legal ni fiscal. Consulte a un abogado o contador público (CPA) de Florida. Esto no es una solicitud si su casa ya está listada. Fuentes: United Realty Group; Florida DBPR.",
+    transcript: [
+      "Dos ofertas por su casa. Una es más alta. ¿Con cuál le queda más?",
+      "Puede que no sea la más alta.",
+      "Un ejemplo. La primera oferta es de $610,000, pero el comprador pide un crédito de $20,000. La segunda es de $600,000, sin crédito. Con la oferta más baja, al vendedor le quedan $10,000 más.",
+      "Por eso, lea cuatro cosas en cada oferta: el precio, los créditos, el financiamiento y la fecha de cierre.",
+      "Pero primero necesita ofertas para comparar. En Estados Unidos, nueve de cada diez compradores compran con un agente. Por eso su casa tiene que llegar a los agentes.",
+      "Carlos Uzcategui presenta su casa a los agentes de los compradores. Después pone las ofertas lado a lado, según lo que le quedaría a usted.",
+      "Tiene licencia en Florida desde hace 25 años y trabaja con United Realty Group.",
+      "Envíe la palabra NETO por WhatsApp, con su vecindario, y Carlos revisará con usted cuánto podría quedarle de una venta.",
+    ],
+  },
+  buyersEs: {
+    lang: "es",
+    wide: "/videos/explainer-buyers-es-wide-v1.mp4",
+    tall: "/videos/explainer-buyers-es-tall-v1.mp4",
+    poster: "/images/explainer-buyers-es-wide-v1.webp",
+    posterTall: "/images/explainer-buyers-es-tall-v1.webp",
+    captions: { en: "/videos/explainer-buyers-es-en.vtt", es: "/videos/explainer-buyers-es-es.vtt" },
+    seconds: 63,
+    uploaded: "2027-01-02T12:00:00-05:00",
+    title: "El precio le alcanza. ¿Y el pago mensual?",
+    line: "Tres costos que conviene revisar antes de hacer una oferta: el impuesto a la propiedad, el seguro y la cuota de la asociación.",
+    word: "COSTO",
+    contact: "whatsappCostEs",
+    sendWith: "Añada el enlace de una casa que le guste.",
+    note: "Tras un cambio de dueño, el condado generalmente vuelve a tasar la propiedad a valor de mercado el 1 de enero siguiente (Florida Statutes 193.155); hay excepciones. Las exenciones y la portabilidad a las que tenga derecho pueden cambiar lo que usted paga. No es asesoría fiscal, de seguros ni de préstamos. Confirme con el tasador de propiedades del condado, su aseguradora y su prestamista. Consulte a un abogado o contador público (CPA) de Florida. Fuentes: United Realty Group; Florida DBPR.",
+    transcript: [
+      "Encontró la casa. El precio está a su alcance. ¿Y el pago mensual?",
+      "Empiece por el impuesto a la propiedad. Lo que paga hoy el dueño puede no ser lo que pagará usted.",
+      "En Florida, cuando una casa cambia de dueño, el condado normalmente la vuelve a tasar a valor de mercado el primero de enero siguiente. Por eso, usted podría pagar más que el dueño actual.",
+      "Después sume el seguro y la cuota de la asociación. Pida esos números antes de hacer una oferta, no después.",
+      "Carlos Uzcategui los revisa con usted, junto con los precios de venta de casas similares.",
+      "Si los números cuadran, usted hace su oferta sabiendo por qué. Si no cuadran, sigue buscando.",
+      "Tiene licencia en Florida desde hace 25 años y trabaja con United Realty Group.",
+      "Envíe la palabra COSTO por WhatsApp, con el enlace de una casa que le guste, y Carlos la revisará con usted.",
+    ],
+  },
+  agentsEs: {
+    lang: "es",
+    wide: "/videos/explainer-agents-es-wide-v1.mp4",
+    tall: "/videos/explainer-agents-es-tall-v1.mp4",
+    poster: "/images/explainer-agents-es-wide-v1.webp",
+    posterTall: "/images/explainer-agents-es-tall-v1.webp",
+    captions: { en: "/videos/explainer-agents-es-en.vtt", es: "/videos/explainer-agents-es-es.vtt" },
+    seconds: 67,
+    uploaded: "2027-01-02T12:00:00-05:00",
+    title: "Refiera a un cliente y sepa cómo le va.",
+    line: "Carlos le responde primero a usted, y el acuerdo de referido se firma antes de cualquier presentación.",
+    word: "REFERIR",
+    contact: "whatsappReferEs",
+    sendWith: "Añada la ciudad y la fecha prevista. No incluya el nombre de su cliente.",
+    note: "Para profesionales inmobiliarios con licencia. Las condiciones del referido se acuerdan por escrito entre las dos agencias. Fuentes: United Realty Group; Florida DBPR.",
+    transcript: [
+      "Su cliente se muda al sur de Florida. Usted no tiene licencia aquí. ¿Qué pasa con esa relación?",
+      "Si solo entrega un número de teléfono, quizá nunca sepa cómo le fue.",
+      "Con Carlos Uzcategui, todo empieza con usted. Le responde primero a usted, antes de que nadie contacte a su cliente.",
+      "Después, las condiciones quedan por escrito. United Realty Group y su agencia firman el acuerdo de referido antes de la presentación.",
+      "Carlos representa a su cliente aquí, en español o en inglés. Y usted recibe noticias en cada etapa: las visitas, la oferta, el contrato y el cierre.",
+      "Tiene licencia en Florida desde hace 25 años. United Realty Group tiene 19 oficinas en el estado.",
+      "Envíe la palabra REFERIR por WhatsApp, con la ciudad y la fecha prevista. No incluya el nombre de su cliente. Carlos le responderá primero a usted.",
     ],
   },
 };
