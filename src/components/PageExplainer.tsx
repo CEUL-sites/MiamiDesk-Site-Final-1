@@ -25,7 +25,7 @@ const UI = {
  * the tall cut on phones and the wide cut everywhere else.
  */
 export function PageExplainer({ film }: { film: PageFilmId }) {
-  const { lang, wide, tall, poster, posterTall, captions, seconds, title, line, word, contact, sendWith, note, transcript } = PAGE_FILMS[film];
+  const { lang, wide, tall, poster, posterTall, captions, seconds, uploaded, title, line, word, contact, sendWith, note, transcript } = PAGE_FILMS[film];
   const t = UI[lang];
   const video = useRef<HTMLVideoElement>(null);
   const [src, setSrc] = useState<string | null>(null);
@@ -58,7 +58,7 @@ export function PageExplainer({ film }: { film: PageFilmId }) {
           description: line,
           thumbnailUrl: [`${ORIGIN}${poster}`],
           contentUrl: `${ORIGIN}${wide}`,
-          uploadDate: "2026-12-24T12:00:00-05:00",
+          uploadDate: uploaded ?? "2026-12-24T12:00:00-05:00",
           duration: `PT${seconds}S`,
           inLanguage: lang,
           transcript: transcript.join(" "),
