@@ -103,6 +103,7 @@ const OFFERS_BY_SLUG: Record<string, JournalOffer> = {
   'south-florida-2027-conforming-loan-limits-855400-guide': BUYER_OFFER,
   'international-investor-south-florida-income-property-2026': BUYER_OFFER,
   'latin-american-buyers-miami-property-advisor-2026': BUYER_OFFER,
+  'moving-to-south-florida-choosing-county-2027': BUYER_OFFER,
   'post-occupancy-agreement-south-florida-2026': {
     eyebrow: 'Sell first, move later',
     heading: 'Do you need time in the home after closing?',
